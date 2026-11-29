@@ -4791,6 +4791,131 @@ html.no-anim .page.anim-in,html.no-anim .page.anim-in *{animation:none!important
   .pgrid{grid-template-columns:minmax(0,1fr);gap:var(--space-3)}
 }
 
+/* ===== AI Boshqaruv Markazi — buyruq oynasi, ruxsatlar (ALLOW/ASK/NEVER), harakatlar tarixi ===== */
+.aimc-tabs{display:inline-flex;gap:2px;padding:3px;background:var(--surface-3);border:1px solid var(--line);border-radius:11px;flex:0 0 auto;min-width:0}
+.aimc-tabs button{border:0;background:transparent;color:var(--ink-3);font-size:12px;font-weight:650;padding:6px 13px;border-radius:8px;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.aimc-tabs button:hover{color:var(--ink)}
+.aimc-tabs button.on{background:var(--surface);color:var(--ink);box-shadow:var(--sh-1)}
+
+.aimc-hero{display:flex;align-items:center;gap:14px;padding:13px 16px;border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(118deg,var(--accent-soft),transparent 58%),var(--surface-3);margin-bottom:var(--space-4);flex-wrap:wrap;color:var(--ink)}
+.aimc-hero-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--accent-soft-2);color:var(--accent);flex:0 0 auto}
+.aimc-hero-t{min-width:0;flex:1 1 240px}
+.aimc-hero-t b{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.aimc-hero-t span{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px;line-height:1.4}
+.aimc-stats{display:flex;gap:16px;flex-wrap:wrap}
+.aimc-stats>div{min-width:58px}
+.aimc-stats em{display:block;font-style:normal;font-size:10.5px;color:var(--ink-3);font-weight:600}
+.aimc-stats b{display:block;font-size:17px;font-weight:750;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.aimc-stats b.amber{color:var(--warn)}
+.aimc-stats b.red{color:var(--danger)}
+
+.aimc-card{margin-top:0}
+.aimc-h{display:flex;align-items:center;gap:9px;min-width:0}
+.aimc-h h2{white-space:nowrap}
+.aimc-step{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-variant-numeric:tabular-nums;font-weight:750;flex:0 0 auto}
+
+.aimc-thread{max-height:290px;overflow-y:auto;overflow-x:hidden;padding:2px 2px 4px;display:flex;flex-direction:column-reverse;gap:12px;scrollbar-width:thin;overscroll-behavior:contain}
+.aimc-entry{display:flex;flex-direction:column;gap:10px;min-width:0}
+.aimc-msg{display:flex;gap:8px;align-items:flex-start;min-width:0}
+.aimc-msg.user{justify-content:flex-end;align-items:center}
+.aimc-av{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-4);color:var(--accent);flex:0 0 auto;margin-top:1px}
+.aimc-body{min-width:0;flex:0 1 auto;max-width:min(88%,620px);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.aimc-bub{font-size:12.5px;line-height:1.45;padding:8px 11px;border-radius:12px 12px 12px 4px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);word-break:break-word;max-width:100%}
+.aimc-msg.user .aimc-bub{background:var(--accent-soft);border-color:var(--accent-line);border-radius:12px 12px 4px 12px;max-width:min(80%,520px)}
+.aimc-bub.bad{border-color:var(--danger-line);background:var(--danger-soft)}
+.aimc-res{border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden;width:100%;max-width:100%}
+.aimc-row{display:flex;align-items:center;gap:10px;padding:6px 10px;font-size:11.5px;border-top:1px solid var(--line-soft);min-width:0}
+.aimc-row:first-child{border-top:0}
+.aimc-row>span{color:var(--ink-3);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aimc-row>b{font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+.aimc-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.aimc-time{font-size:10.5px;color:var(--ink-4);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.aimc-ask{display:flex;gap:8px;flex-wrap:wrap}
+.aimc-ask .btn{flex:0 0 auto}
+.aimc-note{display:flex;gap:8px;flex-wrap:wrap}
+.aimc-note .btn{flex:0 0 auto}
+
+.aimc-quick{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0 9px}
+.aimc-chip{border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);font-size:11.5px;font-weight:600;
+  padding:6px 10px;border-radius:999px;cursor:pointer;transition:border-color .2s,color .2s,background .2s;max-width:100%;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aimc-chip:hover{border-color:var(--accent-line);color:var(--ink);background:var(--accent-soft)}
+.aimc-compose{display:flex;gap:8px;align-items:center;min-width:0}
+.aimc-compose .input{flex:1 1 auto;min-width:0}
+.aimc-compose .btn{flex:0 0 auto;gap:6px}
+.aimc-hint{display:flex;gap:6px;align-items:flex-start;margin-top:8px;font-size:11px;color:var(--ink-4);line-height:1.4}
+.aimc-hint svg{flex:0 0 auto;margin-top:1px}
+
+.aimc-split{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:var(--space-4);margin-top:var(--space-4);align-items:start}
+.aimc-legend{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.aimc-legend>span{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:var(--ink-3);
+  padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2)}
+.aimc-legend i{width:6px;height:6px;border-radius:50%;display:block}
+.aimc-legend .allow i{background:var(--accent)}
+.aimc-legend .ask i{background:var(--warn)}
+.aimc-legend .never i{background:var(--danger)}
+.aimc-prow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line-soft);min-width:0}
+.aimc-prow:first-of-type{border-top:0;padding-top:2px}
+.aimc-pic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--ink-2);flex:0 0 auto}
+.aimc-ptxt{flex:1 1 auto;min-width:0}
+.aimc-ptxt b{display:block;font-size:11.8px;font-weight:650;line-height:1.3}
+.aimc-ptxt>span{display:block;font-size:10.5px;color:var(--ink-4);line-height:1.35;margin-top:1px}
+.aimc-pseg{display:inline-flex;gap:1px;padding:2px;border-radius:8px;background:var(--surface);border:1px solid var(--line);flex:0 0 auto}
+.aimc-pseg button{border:0;background:transparent;color:var(--ink-4);font-size:9px;font-weight:750;letter-spacing:.03em;
+  padding:5px 7px;border-radius:6px;cursor:pointer;transition:background .2s,color .2s}
+.aimc-pseg button:hover{color:var(--ink-2)}
+.aimc-pseg button.on{color:var(--ink)}
+.aimc-pseg button.on.allow{background:var(--accent-soft-2);color:var(--accent)}
+.aimc-pseg button.on.ask{background:var(--warn-soft);color:var(--warn)}
+.aimc-pseg button.on.never{background:var(--danger-soft);color:var(--danger)}
+
+.aimc-log{display:flex;flex-direction:column;max-height:330px;overflow-y:auto;scrollbar-width:thin}
+.aimc-lrow{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid var(--line-soft);min-width:0}
+.aimc-lrow:first-child{border-top:0;padding-top:2px}
+.aimc-ltime{font-size:10.5px;color:var(--ink-4);font-variant-numeric:tabular-nums;flex:0 0 auto;width:32px}
+.aimc-lcmd{flex:1 1 auto;min-width:0}
+.aimc-lcmd b{display:block;font-size:11.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aimc-lcmd em{display:block;font-style:normal;font-size:10px;color:var(--ink-4);margin-top:1px}
+.aimc-lacts{display:flex;gap:4px;flex:0 0 auto}
+.aimc-ib{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;border:1px solid var(--line);
+  background:var(--surface-2);color:var(--ink-2);cursor:pointer;padding:0;transition:border-color .2s,color .2s,background .2s}
+.aimc-ib.ok{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft)}
+.aimc-ib.no{color:var(--danger);border-color:var(--danger-line);background:var(--danger-soft)}
+
+@media (max-width:900px){
+  .aimc-split{grid-template-columns:minmax(0,1fr)}
+  .aimc-log{max-height:none}
+}
+@media (max-width:600px){
+  .aimc-tabs{flex:1 1 100%;display:flex}
+  .aimc-card > .card-h .chip{display:none}
+  .aimc-tabs button{flex:1 1 0;padding:7px 4px;font-size:11.5px}
+  .aimc-hero{padding:12px 13px;gap:11px}
+  .aimc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+  .aimc-stats>div{min-width:0}
+  .aimc-stats em{font-size:10px;line-height:1.25}
+  .aimc-stats b{font-size:16px}
+  .aimc-h h2{white-space:normal}
+  /* telefonda suhbat oynasi sahifani cho'zib yubormasin: oxirgi 2 buyruq ko'rinadi,
+     to'liq tarix quyida «Harakatlar tarixi»da */
+  .aimc-thread{max-height:none}
+  .aimc-thread > .aimc-entry:nth-child(n+3){display:none}
+  .aimc-body{max-width:calc(100% - 34px)}
+  .aimc-msg.user .aimc-bub{max-width:88%}
+  .aimc-prow{flex-wrap:wrap}
+  .aimc-ptxt{flex:1 1 calc(100% - 36px)}
+  .aimc-pseg{margin-left:36px}
+  .aimc-pseg button{padding:6px 10px;font-size:10px}
+  .aimc-compose .btn span{display:none}
+  .aimc-compose .btn{padding:0 12px}
+  .aimc-legend>span{font-size:10px;padding:3px 7px}
+  /* tasdiq kutayotgan qator: buyruq matni to'liq ko'rinadi, nishon va tugmalar pastki qatorga tushadi */
+  .aimc-lrow.act{flex-wrap:wrap;row-gap:6px}
+  .aimc-lrow.act .aimc-lcmd{flex:1 1 calc(100% - 42px)}
+  .aimc-lrow.act .chip{margin-left:41px}
+}
+
 </style>
 </head>
 <body>
@@ -4824,7 +4949,7 @@ const I18N = {
     "page.orders.title": "Buyurtmalar", "page.orders.sub": "To'liq buyurtma holati va tarix",
     "page.payments.title": "To'lovlar", "page.payments.sub": "Payme, Click, Uzum Bank tranzaksiyalari",
     "page.delivery.title": "Yetkazib berish", "page.delivery.sub": "Yandex Delivery va taksi orqali yetkazish",
-    "page.ai.title": "AI sozlamalari", "page.ai.sub": "Agent uslubi, tillari va vakolatlari",
+    "page.ai.title": "AI markazi", "page.ai.sub": "Buyruq, ruxsatlar va harakatlar tarixi",
     "page.connectors.title": "Integratsiyalar", "page.connectors.sub": "Kanallar, AI modellari va to'lov provayderlari",
     "page.settings.title": "Sozlamalar", "page.settings.sub": "Biznes profili, jamoa, rollar va tarif",
 
@@ -5307,6 +5432,106 @@ const I18N = {
     "tool.request_human_support": "Operatorga uzatish",
     "ai.enabled": "Yoqilgan", "ai.disabled": "O'chirilgan",
     "ai.readonly": "faqat o'qish",
+    /* ===== AI Boshqaruv Markazi (buyruq · ruxsatlar · tarix) ===== */
+    "aic.tab.center": "Boshqaruv markazi",
+    "aic.tab.settings": "Agent sozlamalari",
+    "aic.settings.sub": "Agent uslubi, tillari, bildirishnomalar va vositalari",
+    "aic.hero.title": "AI Boshqaruv Markazi",
+    "aic.hero.sub": "Buyruq bering — AI darhol bajaradi yoki tasdiq so'raydi. Pul, qoldiq va hisobot backend hisob-kitobidan olinadi.",
+    "aic.stat.total": "Jami amallar",
+    "aic.stat.pending": "Tasdiq kutayotgan",
+    "aic.stat.blocked": "Bloklangan",
+    "aic.s1.title": "Buyruq va suhbat",
+    "aic.s1.sub": "Tabiiy tilda yozing — AI tushunadi va bajaradi",
+    "aic.s1.chip": "Command Center",
+    "aic.s2.title": "Ruxsatlar",
+    "aic.s2.sub": "Har bir amal turi uchun rejim — darhol kuchga kiradi",
+    "aic.s2.chip": "ALLOW · ASK · NEVER",
+    "aic.s3.title": "Harakatlar tarixi",
+    "aic.s3.sub": "Bajarilgan, tasdiq kutayotgan va bloklangan amallar",
+    "aic.s3.chip": "Action Log",
+    "aic.legend.allow": "ALLOW — avtomatik",
+    "aic.legend.ask": "ASK — so'rab bajaradi",
+    "aic.legend.never": "NEVER — taqiqlangan",
+    "aic.mode.allow": "ALLOW",
+    "aic.mode.ask": "ASK",
+    "aic.mode.never": "NEVER",
+    "aic.p.view": "Tovar qoldig'i va savdo hisoboti",
+    "aic.p.view_d": "Hisobot, qoldiq va buyurtmalar ro'yxatini o'qish",
+    "aic.p.reply": "Mijozga javob va narx aytish",
+    "aic.p.reply_d": "Mahsulot narxi va mavjud sonini aytish",
+    "aic.p.stockin": "Omborga kirim qo'shish (+5/+10)",
+    "aic.p.stockin_d": "Qoldiqni ko'paytirish va kirim jurnaliga yozish",
+    "aic.p.price": "Chegirma va narx o'zgartirish",
+    "aic.p.price_d": "Tovar narxini yoki chegirmani yangilash",
+    "aic.p.order": "Buyurtmani tasdiqlash / kuryer",
+    "aic.p.order_d": "Buyurtmani tasdiqlash va yetkazishni chaqirish",
+    "aic.p.danger": "To'lov qaytarish / tovarni o'chirish",
+    "aic.p.danger_d": "Pul qaytarish va tovarni o'chirish — eng xavfli amallar",
+    "aic.ph": "Buyruq yozing — masalan: «Bugungi savdo qancha?»",
+    "aic.send": "Yuborish",
+    "aic.hint": "AI faqat ruxsat berilgan amallarni bajaradi; har bir amal tarixga yoziladi.",
+    "aic.q.report": "Bugungi savdo qancha?",
+    "aic.q.low": "Kam qolgan tovarlar",
+    "aic.q.orders": "Oxirgi buyurtmalar",
+    "aic.q.stock": "iPhone 15 128GB ga +5 ta qo'sh",
+    "aic.q.disc": "iPhone 15 128GB ga 10% chegirma",
+    "aic.q.del": "AirPods Pro 2 ni o'chir",
+    "aic.confirm": "Tasdiqlash",
+    "aic.reject": "Bekor qilish",
+    "aic.open_delivery": "Yetkazish sahifasini ochish",
+    "aic.st.done": "Bajarildi",
+    "aic.st.confirmed": "Tasdiqlandi",
+    "aic.st.pending": "Tasdiq kutilyapti",
+    "aic.st.blocked": "Bloklandi",
+    "aic.st.cancelled": "Bekor qilindi",
+    "aic.cat.view": "Hisobot",
+    "aic.cat.reply": "Javob",
+    "aic.cat.stockin": "Kirim",
+    "aic.cat.price": "Narx",
+    "aic.cat.order": "Buyurtma",
+    "aic.cat.danger": "Xavfli",
+    "aic.k.rev": "Bugungi oborot",
+    "aic.k.orders": "Buyurtmalar",
+    "aic.k.pending": "To'lov kutilmoqda",
+    "aic.k.price": "Narxi",
+    "aic.k.avail": "Mavjud",
+    "aic.k.stock": "Qoldiq",
+    "aic.k.old": "Avvalgi narx",
+    "aic.k.new": "Yangi narx",
+    "aic.k.pct": "Chegirma",
+    "aic.k.num": "Buyurtma",
+    "aic.k.customer": "Mijoz",
+    "aic.k.total": "Jami",
+    "aic.pcs": "dona",
+    "aic.r.report": "Bugungi savdo — {{rev}}. {{orders}} ta buyurtma, {{pending}} ta to'lov kutilmoqda.",
+    "aic.r.low": "{{n}} ta variantda qoldiq kam yoki tugagan — ro'yxati quyida.",
+    "aic.r.low0": "Hozircha kam qolgan variant yo'q — barcha qoldiq yetarli.",
+    "aic.r.orders": "Oxirgi {{n}} ta buyurtma.",
+    "aic.r.product": "{{name}} — narxi {{price}}, mavjud {{avail}} dona.",
+    "aic.r.stockin_ask": "{{name}} · {{variant}}: {{from}} → {{to}} dona. Kirim qo'shilsinmi?",
+    "aic.r.stockin_done": "{{name}} · {{variant}}: {{from}} → {{to}} dona. Kirim jurnaliga yozildi.",
+    "aic.r.price_ask": "{{name}}: {{from}} → {{to}} ({{pct}}% chegirma). Tasdiqlasangiz qo'llayman.",
+    "aic.r.price_done": "{{name}} yangi narxi — {{to}}.",
+    "aic.r.order_ask": "{{num}} · {{customer}} — {{total}}. Tasdiqlasangiz buyurtma «To'langan» holatiga o'tadi.",
+    "aic.r.order_done": "{{num}} buyurtmasi tasdiqlandi.",
+    "aic.r.order_already": "{{num}} allaqachon «{{status}}» holatida — o'zgartirish kerak emas.",
+    "aic.r.cancel_ask": "{{num}} · {{customer}} — bekor qilinsinmi? Band qilingan qoldiq bo'shaydi.",
+    "aic.r.cancel_done": "{{num}} bekor qilindi, qoldiq qaytarildi.",
+    "aic.r.courier": "{{num}} uchun yetkazish tayyorlandi — sahifada Yandex Delivery yoki taksi tanlanadi.",
+    "aic.r.deleted": "{{name}} o'chirildi.",
+    "aic.r.refunded": "{{num}} bo'yicha {{amount}} qaytarildi.",
+    "aic.r.blocked": "Bu amal «NEVER» rejimida — AI bajarmaydi: {{what}}. Ruxsatlar bo'limida o'zgartirishingiz mumkin.",
+    "aic.r.gone": "Amalni bajarib bo'lmadi — yozuv topilmadi yoki allaqachon o'zgargan.",
+    "aic.r.help": "Buyruqni tushunmadim. Masalan: «Bugungi savdo qancha?», «Kam qolgan tovarlar», «iPhone 15 128GB ga +5 ta qo'sh».",
+    "aic.empty": "Hali amal yo'q — yuqorida buyruq yozib ko'ring.",
+    "aic.done_toast": "AI amalni bajardi",
+    "aic.pending_toast": "Tasdiq so'ralmoqda",
+    "aic.confirm_toast": "Amal tasdiqlandi",
+    "aic.cancel_toast": "Amal bekor qilindi",
+    "aic.block_toast": "Amal bloklandi — NEVER",
+    "aic.perm_saved": "{{name}} — {{mode}}",
+    "aic.w.refund": "to'lovni qaytarish",
 
     "con.title": "Ulanishlar", "con.sub": "Kanallar, AI modellari, to'lov va POS tizimlari",
     "con.search": "Integratsiya qidirish...", "con.add": "Maxsus qo'shish",
@@ -5663,7 +5888,7 @@ const I18N = {
     "page.orders.title": "Orders", "page.orders.sub": "Full order lifecycle and history",
     "page.payments.title": "Payments", "page.payments.sub": "Payme, Click and Uzum Bank transactions",
     "page.delivery.title": "Delivery", "page.delivery.sub": "Delivery with Yandex Delivery and taxi",
-    "page.ai.title": "AI Settings", "page.ai.sub": "Agent tone, languages and permissions",
+    "page.ai.title": "AI Center", "page.ai.sub": "Commands, permissions and action history",
     "page.connectors.title": "Integrations", "page.connectors.sub": "Channels, AI models and payment providers",
     "page.settings.title": "Settings", "page.settings.sub": "Business profile, team, roles and plan",
 
@@ -6145,6 +6370,106 @@ const I18N = {
     "tool.request_human_support": "Request human support",
     "ai.enabled": "Enabled", "ai.disabled": "Disabled",
     "ai.readonly": "read-only",
+    /* ===== AI Control Center (commands · permissions · history) ===== */
+    "aic.tab.center": "Control center",
+    "aic.tab.settings": "Agent settings",
+    "aic.settings.sub": "Agent tone, languages, notifications and tools",
+    "aic.hero.title": "AI Control Center",
+    "aic.hero.sub": "Give a command — the AI runs it at once or asks for approval. Money, stock and reports come from backend calculations.",
+    "aic.stat.total": "Total actions",
+    "aic.stat.pending": "Awaiting approval",
+    "aic.stat.blocked": "Blocked",
+    "aic.s1.title": "Command and chat",
+    "aic.s1.sub": "Type in plain language — the AI understands and acts",
+    "aic.s1.chip": "Command Center",
+    "aic.s2.title": "Permissions",
+    "aic.s2.sub": "A mode for every kind of action — takes effect at once",
+    "aic.s2.chip": "ALLOW · ASK · NEVER",
+    "aic.s3.title": "Action history",
+    "aic.s3.sub": "Actions performed, awaiting approval and blocked",
+    "aic.s3.chip": "Action Log",
+    "aic.legend.allow": "ALLOW — automatic",
+    "aic.legend.ask": "ASK — asks first",
+    "aic.legend.never": "NEVER — forbidden",
+    "aic.mode.allow": "ALLOW",
+    "aic.mode.ask": "ASK",
+    "aic.mode.never": "NEVER",
+    "aic.p.view": "Stock and sales reports",
+    "aic.p.view_d": "Read reports, stock levels and the order list",
+    "aic.p.reply": "Reply to customers and quote prices",
+    "aic.p.reply_d": "State a product's price and available quantity",
+    "aic.p.stockin": "Receive stock (+5/+10)",
+    "aic.p.stockin_d": "Increase the quantity and write it to the stock journal",
+    "aic.p.price": "Discount and price change",
+    "aic.p.price_d": "Update a product price or discount",
+    "aic.p.order": "Confirm orders / courier",
+    "aic.p.order_d": "Confirm an order and call delivery",
+    "aic.p.danger": "Refunds / deleting products",
+    "aic.p.danger_d": "Returning money and deleting a product — the riskiest actions",
+    "aic.ph": "Type a command — e.g. “How much did I sell today?”",
+    "aic.send": "Send",
+    "aic.hint": "The AI only performs permitted actions; every action is written to the history.",
+    "aic.q.report": "How much did I sell today?",
+    "aic.q.low": "Low stock items",
+    "aic.q.orders": "Recent orders",
+    "aic.q.stock": "Add 5 to iPhone 15 128GB",
+    "aic.q.disc": "Give 10% discount on iPhone 15 128GB",
+    "aic.q.del": "Delete AirPods Pro 2",
+    "aic.confirm": "Approve",
+    "aic.reject": "Cancel",
+    "aic.open_delivery": "Open the delivery page",
+    "aic.st.done": "Done",
+    "aic.st.confirmed": "Approved",
+    "aic.st.pending": "Awaiting approval",
+    "aic.st.blocked": "Blocked",
+    "aic.st.cancelled": "Cancelled",
+    "aic.cat.view": "Report",
+    "aic.cat.reply": "Reply",
+    "aic.cat.stockin": "Stock in",
+    "aic.cat.price": "Price",
+    "aic.cat.order": "Order",
+    "aic.cat.danger": "Risky",
+    "aic.k.rev": "Revenue today",
+    "aic.k.orders": "Orders",
+    "aic.k.pending": "Awaiting payment",
+    "aic.k.price": "Price",
+    "aic.k.avail": "Available",
+    "aic.k.stock": "On hand",
+    "aic.k.old": "Previous price",
+    "aic.k.new": "New price",
+    "aic.k.pct": "Discount",
+    "aic.k.num": "Order",
+    "aic.k.customer": "Customer",
+    "aic.k.total": "Total",
+    "aic.pcs": "pcs",
+    "aic.r.report": "Sales today — {{rev}}. {{orders}} orders, {{pending}} awaiting payment.",
+    "aic.r.low": "{{n}} variants are low or out of stock — listed below.",
+    "aic.r.low0": "No low-stock variants right now — every quantity is sufficient.",
+    "aic.r.orders": "The last {{n}} orders.",
+    "aic.r.product": "{{name}} — price {{price}}, {{avail}} pcs available.",
+    "aic.r.stockin_ask": "{{name}} · {{variant}}: {{from}} → {{to}} pcs. Receive this stock?",
+    "aic.r.stockin_done": "{{name}} · {{variant}}: {{from}} → {{to}} pcs. Written to the stock journal.",
+    "aic.r.price_ask": "{{name}}: {{from}} → {{to}} ({{pct}}% off). I'll apply it once you approve.",
+    "aic.r.price_done": "{{name}} new price — {{to}}.",
+    "aic.r.order_ask": "{{num}} · {{customer}} — {{total}}. Approving moves the order to Paid.",
+    "aic.r.order_done": "Order {{num}} approved.",
+    "aic.r.order_already": "{{num}} is already “{{status}}” — nothing to change.",
+    "aic.r.cancel_ask": "{{num}} · {{customer}} — cancel it? The reserved stock is released.",
+    "aic.r.cancel_done": "{{num}} cancelled, stock returned.",
+    "aic.r.courier": "Delivery prepared for {{num}} — choose Yandex Delivery or a taxi on the page.",
+    "aic.r.deleted": "{{name}} deleted.",
+    "aic.r.refunded": "{{amount}} refunded for {{num}}.",
+    "aic.r.blocked": "This action is set to NEVER — the AI will not do it: {{what}}. You can change it in Permissions.",
+    "aic.r.gone": "The action could not be completed — the record was not found or has already changed.",
+    "aic.r.help": "I didn't catch that. For example: “Sales today”, “Low stock items”, “Add 5 to iPhone 15 128GB”.",
+    "aic.empty": "No actions yet — type a command above.",
+    "aic.done_toast": "The AI performed the action",
+    "aic.pending_toast": "Approval requested",
+    "aic.confirm_toast": "Action approved",
+    "aic.cancel_toast": "Action cancelled",
+    "aic.block_toast": "Action blocked — NEVER",
+    "aic.perm_saved": "{{name}} — {{mode}}",
+    "aic.w.refund": "a refund",
 
     "con.title": "Connections", "con.sub": "Channels, AI models, payments and POS systems",
     "con.search": "Search integrations...", "con.add": "Add custom",
@@ -6501,7 +6826,7 @@ const I18N = {
     "page.orders.title": "Заказы", "page.orders.sub": "Полный жизненный цикл заказа",
     "page.payments.title": "Платежи", "page.payments.sub": "Транзакции Payme, Click и Uzum Bank",
     "page.delivery.title": "Доставка", "page.delivery.sub": "Доставка через Yandex Delivery и такси",
-    "page.ai.title": "Настройки AI", "page.ai.sub": "Стиль агента, языки и полномочия",
+    "page.ai.title": "Центр AI", "page.ai.sub": "Команды, права и история действий",
     "page.connectors.title": "Интеграции", "page.connectors.sub": "Каналы, AI-модели и платёжные провайдеры",
     "page.settings.title": "Настройки", "page.settings.sub": "Профиль бизнеса, команда, роли и тариф",
 
@@ -6983,6 +7308,106 @@ const I18N = {
     "tool.request_human_support": "Передать оператору",
     "ai.enabled": "Включено", "ai.disabled": "Отключено",
     "ai.readonly": "только чтение",
+    /* ===== Центр управления AI (команды · права · история) ===== */
+    "aic.tab.center": "Центр управления",
+    "aic.tab.settings": "Настройки агента",
+    "aic.settings.sub": "Стиль агента, языки, уведомления и инструменты",
+    "aic.hero.title": "Центр управления AI",
+    "aic.hero.sub": "Дайте команду — AI выполнит её сразу или спросит подтверждение. Деньги, остатки и отчёты берутся из расчётов бэкенда.",
+    "aic.stat.total": "Всего действий",
+    "aic.stat.pending": "Ждут подтверждения",
+    "aic.stat.blocked": "Заблокировано",
+    "aic.s1.title": "Команда и диалог",
+    "aic.s1.sub": "Пишите обычным языком — AI поймёт и выполнит",
+    "aic.s1.chip": "Command Center",
+    "aic.s2.title": "Права",
+    "aic.s2.sub": "Режим для каждого типа действий — действует сразу",
+    "aic.s2.chip": "ALLOW · ASK · NEVER",
+    "aic.s3.title": "История действий",
+    "aic.s3.sub": "Выполненные, ожидающие подтверждения и заблокированные",
+    "aic.s3.chip": "Action Log",
+    "aic.legend.allow": "ALLOW — автоматически",
+    "aic.legend.ask": "ASK — спросит",
+    "aic.legend.never": "NEVER — запрещено",
+    "aic.mode.allow": "ALLOW",
+    "aic.mode.ask": "ASK",
+    "aic.mode.never": "NEVER",
+    "aic.p.view": "Остатки и отчёты о продажах",
+    "aic.p.view_d": "Читать отчёты, остатки и список заказов",
+    "aic.p.reply": "Ответ клиенту и цена",
+    "aic.p.reply_d": "Сообщать цену товара и доступное количество",
+    "aic.p.stockin": "Приход на склад (+5/+10)",
+    "aic.p.stockin_d": "Увеличить количество и записать в журнал прихода",
+    "aic.p.price": "Скидка и смена цены",
+    "aic.p.price_d": "Обновить цену товара или скидку",
+    "aic.p.order": "Подтвердить заказ / курьер",
+    "aic.p.order_d": "Подтвердить заказ и вызвать доставку",
+    "aic.p.danger": "Возврат денег / удаление товара",
+    "aic.p.danger_d": "Возврат денег и удаление товара — самые рискованные действия",
+    "aic.ph": "Напишите команду — например: «Сколько я продал сегодня?»",
+    "aic.send": "Отправить",
+    "aic.hint": "AI выполняет только разрешённые действия; каждое действие пишется в историю.",
+    "aic.q.report": "Сколько я продал сегодня?",
+    "aic.q.low": "Товары на исходе",
+    "aic.q.orders": "Последние заказы",
+    "aic.q.stock": "Добавить 5 к iPhone 15 128GB",
+    "aic.q.disc": "Скидка 10% на iPhone 15 128GB",
+    "aic.q.del": "Удалить AirPods Pro 2",
+    "aic.confirm": "Подтвердить",
+    "aic.reject": "Отменить",
+    "aic.open_delivery": "Открыть страницу доставки",
+    "aic.st.done": "Выполнено",
+    "aic.st.confirmed": "Подтверждено",
+    "aic.st.pending": "Ждёт подтверждения",
+    "aic.st.blocked": "Заблокировано",
+    "aic.st.cancelled": "Отменено",
+    "aic.cat.view": "Отчёт",
+    "aic.cat.reply": "Ответ",
+    "aic.cat.stockin": "Приход",
+    "aic.cat.price": "Цена",
+    "aic.cat.order": "Заказ",
+    "aic.cat.danger": "Риск",
+    "aic.k.rev": "Оборот за сегодня",
+    "aic.k.orders": "Заказы",
+    "aic.k.pending": "Ожидают оплаты",
+    "aic.k.price": "Цена",
+    "aic.k.avail": "Доступно",
+    "aic.k.stock": "Остаток",
+    "aic.k.old": "Прежняя цена",
+    "aic.k.new": "Новая цена",
+    "aic.k.pct": "Скидка",
+    "aic.k.num": "Заказ",
+    "aic.k.customer": "Клиент",
+    "aic.k.total": "Итого",
+    "aic.pcs": "шт",
+    "aic.r.report": "Продажи сегодня — {{rev}}. Заказов: {{orders}}, ожидают оплаты: {{pending}}.",
+    "aic.r.low": "Мало или нет в наличии у {{n}} вариантов — список ниже.",
+    "aic.r.low0": "Сейчас нет вариантов с малым остатком — запасов достаточно.",
+    "aic.r.orders": "Последние заказы: {{n}}.",
+    "aic.r.product": "{{name}} — цена {{price}}, доступно {{avail}} шт.",
+    "aic.r.stockin_ask": "{{name}} · {{variant}}: {{from}} → {{to}} шт. Добавить приход?",
+    "aic.r.stockin_done": "{{name}} · {{variant}}: {{from}} → {{to}} шт. Записано в журнал прихода.",
+    "aic.r.price_ask": "{{name}}: {{from}} → {{to}} (скидка {{pct}}%). Применю после подтверждения.",
+    "aic.r.price_done": "{{name}} новая цена — {{to}}.",
+    "aic.r.order_ask": "{{num}} · {{customer}} — {{total}}. После подтверждения заказ перейдёт в «Оплачен».",
+    "aic.r.order_done": "Заказ {{num}} подтверждён.",
+    "aic.r.order_already": "{{num}} уже в статусе «{{status}}» — менять нечего.",
+    "aic.r.cancel_ask": "{{num}} · {{customer}} — отменить? Резерв остатка освободится.",
+    "aic.r.cancel_done": "{{num}} отменён, остаток возвращён.",
+    "aic.r.courier": "Доставка для {{num}} подготовлена — выберите Yandex Delivery или такси на странице.",
+    "aic.r.deleted": "{{name}} удалён.",
+    "aic.r.refunded": "По {{num}} возвращено {{amount}}.",
+    "aic.r.blocked": "Это действие в режиме NEVER — AI его не выполнит: {{what}}. Изменить можно в разделе «Права».",
+    "aic.r.gone": "Действие не выполнено — запись не найдена или уже изменилась.",
+    "aic.r.help": "Не понял команду. Например: «Продажи сегодня», «Товары на исходе», «Добавить 5 к iPhone 15 128GB».",
+    "aic.empty": "Действий пока нет — введите команду выше.",
+    "aic.done_toast": "AI выполнил действие",
+    "aic.pending_toast": "Запрошено подтверждение",
+    "aic.confirm_toast": "Действие подтверждено",
+    "aic.cancel_toast": "Действие отменено",
+    "aic.block_toast": "Действие заблокировано — NEVER",
+    "aic.perm_saved": "{{name}} — {{mode}}",
+    "aic.w.refund": "возврат платежа",
 
     "con.title": "Подключения", "con.sub": "Каналы, AI-модели, оплата и POS-системы",
     "con.search": "Поиск интеграций...", "con.add": "Добавить своё",
@@ -8322,6 +8747,8 @@ const ui = {
   supPriority: "normal",
   planPeriod: "monthly",
   setSection: null,
+  /* AI sahifasi: «center» — AI Boshqaruv Markazi, «settings» — agent sozlamalari */
+  aiTab: "center",
   theme: "dark", /* faqat Tungi rejim — kunduzgi va tizim rejimlari olib tashlangan */
   prodView: viewPref("products"), invView: viewPref("inventory"), orderView: viewPref("orders"),
   /* «Mahsulotlar va Ombor» filtri: holat (all/low/out) va kategoriya */
@@ -10167,6 +10594,20 @@ function bindChartTips() {
 }
 
 function afterRender() {
+  /* AI Markazi: suhbat oynasi doim oxirgi buyruqda turadi va Enter bilan yuboriladi */
+  const aicThread = document.getElementById("aimc-thread");
+  /* column-reverse: scrollTop 0 — eng yangi xabar ko'rinadigan pastki chekka */
+  if (aicThread) aicThread.scrollTop = 0;
+  const aicInput = document.getElementById("aimc-cmd");
+  if (aicInput && !aicInput.dataset.bound) {
+    aicInput.dataset.bound = "1";
+    aicInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendAgentCommand(aicInput.value);
+      }
+    });
+  }
   const thread = document.getElementById("thread");
   if (thread) {
     thread.scrollTop = thread.scrollHeight;
@@ -13569,18 +14010,547 @@ PAGES.delivery = function () {
     '<div class="card-b"><div class="grid g3" style="gap:12px">' + (jobs.length ? jobs.map(dlvJobCard).join("") : '<div class="empty">' + esc(t("dlv.no_jobs")) + "</div>") + "</div></div></div>";
 };
 
-/* ---------------- AI settings ---------------- */
+/* ================= AI Boshqaruv Markazi =================
+   Do'kon egasi tabiiy tilda buyruq beradi (buyruq oynasi STATE bilan haqiqiy ishlaydi);
+   har bir amal turi uchun ruxsat rejimi (ALLOW / ASK / NEVER) tanlanadi;
+   bajarilgan, tasdiq kutayotgan va bloklangan amallar tarixga yoziladi. */
+
+const AI_PERM_MODES = ["allow", "ask", "never"];
+const AI_PERM_DEFAULTS = { view: "allow", reply: "allow", stockin: "allow", price: "ask", order: "ask", danger: "never" };
+const AI_PERMS = [
+  { id: "view", icon: "search", title: "aic.p.view", desc: "aic.p.view_d" },
+  { id: "reply", icon: "inbox", title: "aic.p.reply", desc: "aic.p.reply_d" },
+  { id: "stockin", icon: "plus", title: "aic.p.stockin", desc: "aic.p.stockin_d" },
+  { id: "price", icon: "cash", title: "aic.p.price", desc: "aic.p.price_d" },
+  { id: "order", icon: "orders", title: "aic.p.order", desc: "aic.p.order_d" },
+  { id: "danger", icon: "alert", title: "aic.p.danger", desc: "aic.p.danger_d" }
+];
+const AI_QUICK = ["aic.q.report", "aic.q.low", "aic.q.orders", "aic.q.stock", "aic.q.disc", "aic.q.del"];
+const AIC_ST_CLS = { done: "green", confirmed: "blue", pending: "amber", blocked: "red", cancelled: "slate" };
+
+/* ruxsatlar: saqlanmagan yoki buzuq qiymat — standart rejimga tushadi */
+function agentPerms() {
+  if (!state.agentPerms || typeof state.agentPerms !== "object") state.agentPerms = Object.assign({}, AI_PERM_DEFAULTS);
+  AI_PERMS.forEach((p) => {
+    if (AI_PERM_MODES.indexOf(state.agentPerms[p.id]) < 0) state.agentPerms[p.id] = AI_PERM_DEFAULTS[p.id];
+  });
+  return state.agentPerms;
+}
+/* tarix: birinchi ochilishda namuna yozuvlar (faqat bir marta) */
+function agentLog() {
+  if (!Array.isArray(state.agentLog)) state.agentLog = [];
+  if (!state.agentLog.length && !state.agentSeeded) seedAgentLog();
+  return state.agentLog;
+}
+function seedAgentLog() {
+  state.agentSeeded = true;
+  const k = computeKPIs();
+  const now = ts();
+  const p1 = productById("p1");
+  const air = productById("p4");
+  const list = [];
+  list.push({ id: "alg1", cmdKey: "aic.q.report", cat: "view", intent: "report", status: "done",
+    ts: now - 42 * MIN, payload: { rev: k.revenue, orders: k.todays.length, pending: k.pending } });
+  if (p1) list.push({ id: "alg2", cmdKey: "aic.q.disc", cat: "price", intent: "price", status: "confirmed",
+    ts: now - 96 * MIN, payload: { pid: p1.id, old: p1.price, to: aiDiscountPrice(p1.price, 10), pct: 10 } });
+  if (air) list.push({ id: "alg3", cmdKey: "aic.q.del", cat: "danger", intent: "delete", status: "blocked",
+    ts: now - 154 * MIN, payload: { pid: air.id, name: air.name } });
+  state.agentLog = list;
+  try { save(); } catch (e) { /* saqlash imkoni bo'lmasa ham tarix ko'rinadi */ }
+}
+function aiDiscountPrice(price, pct) {
+  const p = clamp(parseInt(pct, 10) || 0, 0, 90);
+  return Math.round((price * (100 - p)) / 100 / 1000) * 1000;
+}
+
+/* ---------------- buyruqni tushunish ---------------- */
+function normCmd(s) {
+  return String(s || "").toLowerCase()
+    .replace(/[\u2019\u2018\u02bc`\u00b4]/g, "'")
+    .replace(/[^0-9a-z\u0430-\u044f\u0451'#+%.\- ]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+function aicProduct(n) {
+  let best = null, score = 0;
+  (state.products || []).forEach((p) => {
+    const nm = normCmd(p.name);
+    let s = 0;
+    if (nm && n.indexOf(nm) >= 0) s = 100 + nm.length;
+    else {
+      const toks = nm.split(" ").filter((x) => x.length > 1);
+      const hit = toks.filter((tk) => n.indexOf(tk) >= 0).length;
+      if (hit && toks.length && hit >= Math.ceil(toks.length / 2)) s = 20 * hit;
+    }
+    (p.kw || []).forEach((k) => {
+      const kk = normCmd(k);
+      if (kk.length > 2 && n.indexOf(kk) >= 0) s = Math.max(s, 10 + kk.length);
+    });
+    if (s > score) { score = s; best = p; }
+  });
+  return score >= 10 ? best : null;
+}
+function aicRest(n, p) {
+  if (!p) return n;
+  const nm = normCmd(p.name);
+  return normCmd(n.split(nm).join(" "));
+}
+function aicOrder(n) {
+  const m = n.match(/#?\s*(\d{3,5})/);
+  if (m) {
+    const d = m[1];
+    const hit = (state.orders || []).find((o) => {
+      const num = String(o.num).replace("#", "");
+      return num === d || num.slice(-4) === d;
+    });
+    if (hit) return hit;
+  }
+  return (state.orders || []).find((o) => {
+    const c = normCmd(o.customer);
+    return c.length > 3 && n.indexOf(c) >= 0;
+  }) || null;
+}
+function aicQty(rest, def) {
+  const m = rest.match(/([+\-]?\d+)\s*(?:ta|dona|pcs|шт|ед|unit|units)?/);
+  if (!m) return def;
+  const v = parseInt(m[1], 10);
+  return isNaN(v) || v === 0 ? def : v;
+}
+function aicPct(n) {
+  const m = n.match(/(\d{1,2})\s*%/);
+  if (m) return clamp(parseInt(m[1], 10), 1, 90);
+  const m2 = n.match(/(?:chegirma|скидк|discount)[^\d]{0,14}(\d{1,2})/);
+  if (m2) return clamp(parseInt(m2[1], 10), 1, 90);
+  return 0;
+}
+/* buyruqdagi rang yoki o'lchamga mos variant (topilmasa — birinchi variant) */
+function aicVariant(p, rest) {
+  const vs = (p && p.variants) || [];
+  if (!vs.length) return null;
+  const colorHit = vs.find((v) => {
+    const c = COLORS[v.color];
+    const words = c ? [c.uz, c.en, c.ru].map(normCmd).join(" ").split(" ").filter((x) => x.length > 2) : [];
+    return words.some((w) => rest.indexOf(w) >= 0);
+  });
+  const sizeHit = vs.find((v) => v.size && rest.indexOf(normCmd(v.size)) >= 0);
+  if (sizeHit && colorHit && sizeHit.id === colorHit.id) return sizeHit;
+  if (sizeHit) return sizeHit;
+  if (colorHit) return colorHit;
+  return vs[0];
+}
+function agentIntent(text) {
+  const n = normCmd(text);
+  const has = function () {
+    for (let i = 0; i < arguments.length; i++) if (n.indexOf(arguments[i]) >= 0) return true;
+    return false;
+  };
+  const prod = aicProduct(n);
+  const rest = aicRest(n, prod);
+  const ordHit = aicOrder(n);
+  const open = ordHit || (state.orders || []).find((o) => o.status === "draft" || o.status === "pending_payment") || null;
+  const ordPayload = () => ({
+    oid: open ? open.id : null, num: open ? open.num : "",
+    customer: open ? open.customer : "", total: open ? orderTotal(open) : 0
+  });
+
+  /* 1) xavfli amallar — standart rejim NEVER */
+  if (has("o'chir", "ochir", "delete", "remove", "удал", "olib tashla")) {
+    return { cat: "danger", intent: "delete", payload: { pid: prod ? prod.id : null, name: prod ? prod.name : "" } };
+  }
+  if (has("qaytar", "refund", "возврат", "верни", "возмещ")) {
+    return { cat: "danger", intent: "refund", payload: ordPayload() };
+  }
+  /* 2) buyurtma amallari */
+  if (has("kuryer", "courier", "курьер", "dostavka", "доставка")) {
+    return { cat: "order", intent: "courier", payload: ordPayload() };
+  }
+  if (has("bekor", "отмен", "cancel")) {
+    return { cat: "order", intent: "order_cancel", payload: ordPayload() };
+  }
+  if (has("tasdiqla", "confirm", "подтверд")) {
+    return { cat: "order", intent: "order_confirm", payload: ordPayload() };
+  }
+  /* 3) narx va chegirma */
+  const pct = aicPct(n);
+  if (has("chegirma", "скидк", "discount")) {
+    const to = prod && pct ? aiDiscountPrice(prod.price, pct) : (prod ? prod.price : 0);
+    return { cat: "price", intent: "price", payload: { pid: prod ? prod.id : null, pct: pct || 10, old: prod ? prod.price : 0, to: to } };
+  }
+  if (has("narx", "цена", "price") && has("o'zgartir", "ozgartir", "yangila", "change", "измен", "обнов")) {
+    const num = (rest.match(/(\d[\d ]{3,})/) || [])[1];
+    const to = pct && prod ? aiDiscountPrice(prod.price, pct) : (num ? parseInt(num.replace(/ /g, ""), 10) : (prod ? prod.price : 0));
+    return { cat: "price", intent: "price", payload: { pid: prod ? prod.id : null, pct: pct || 0, old: prod ? prod.price : 0, to: to } };
+  }
+  /* 4) omborga kirim */
+  if (has("qo'sh", "qosh", "добав", "add", "kirim", "поступл", "приход", "завоз")) {
+    if (!prod) return { cat: "stockin", intent: "help", payload: { q: String(text).slice(0, 40) } };
+    const qty = Math.abs(aicQty(rest, 5)) || 5;
+    const v = aicVariant(prod, rest);
+    const from = v ? parseInt(v.on_hand, 10) || 0 : 0;
+    return { cat: "stockin", intent: "stockin", payload: { pid: prod.id, vid: v ? v.id : null, qty: qty, from: from, to: from + qty } };
+  }
+  /* 5) hisobot, qoldiq, buyurtmalar ro'yxati, mahsulot javobi */
+  if (has("kam qolgan", "kam qoldi", "tugagan", "tugay", "low stock", "остат", "мало", "заканч", "qoldiq")) {
+    const k = computeKPIs();
+    return { cat: "view", intent: "lowstock", payload: {
+      n: k.low.length,
+      rows: k.low.slice(0, 6).map((x) => ({ pid: x.p.id, vid: x.v.id, avail: x.avail }))
+    } };
+  }
+  if (has("savdo", "hisobot", "oborot", "tushum", "sales", "sell", "sold", "revenue", "report", "продаж", "продал", "оборот", "отчет", "выручк")) {
+    const k = computeKPIs();
+    return { cat: "view", intent: "report", payload: { rev: k.revenue, orders: k.todays.length, pending: k.pending } };
+  }
+  if (has("buyurtma", "order", "заказ")) {
+    const list = (state.orders || []).slice().sort((a, b) => b.createdAt - a.createdAt).slice(0, 5)
+      .map((o) => ({ num: o.num, customer: o.customer, status: o.status, total: orderTotal(o) }));
+    return { cat: "view", intent: "orders", payload: { list: list } };
+  }
+  if (prod && has("narx", "qancha", "bormi", "цена", "сколько", "есть", "price", "how much", "stock")) {
+    const avail = productAvailable(prod);
+    return { cat: "reply", intent: "product", payload: { pid: prod.id, price: prod.price, avail: avail } };
+  }
+  return { cat: "view", intent: "help", payload: { q: String(text).slice(0, 40) } };
+}
+
+/* ---------------- bajarish ---------------- */
+function agentApply(e) {
+  const p = e.payload || {};
+  if (e.intent === "stockin") {
+    const f = p.vid ? variantById(p.vid) : null;
+    if (!f) { e.status = "blocked"; p.err = "gone"; return; }
+    const before = parseInt(f.variant.on_hand, 10) || 0;
+    f.variant.on_hand = Math.max(0, before + (p.qty || 0));
+    p.from = before; p.to = f.variant.on_hand; p.name = f.product.name;
+    pushMove("in", f.variant.id, p.qty || 0, "AI · " + String(e.cmd || "").slice(0, 32));
+    return;
+  }
+  if (e.intent === "price") {
+    const pr = p.pid ? productById(p.pid) : null;
+    if (!pr) { e.status = "blocked"; p.err = "gone"; return; }
+    p.old = pr.price;
+    if (p.to > 0) pr.price = p.to;
+    return;
+  }
+  if (e.intent === "order_confirm") {
+    const o = p.oid ? orderById(p.oid) : null;
+    if (!o) { e.status = "blocked"; p.err = "gone"; return; }
+    p.num = o.num; p.customer = o.customer; p.total = orderTotal(o); p.status = o.status;
+    if (o.status === "draft" || o.status === "pending_payment") changeStatus(o.id, "paid");
+    else p.already = true;
+    return;
+  }
+  if (e.intent === "order_cancel") {
+    const o = p.oid ? orderById(p.oid) : null;
+    if (!o || o.status === "cancelled") { e.status = "blocked"; p.err = "gone"; return; }
+    p.num = o.num; p.customer = o.customer;
+    cancelOrder(o.id);
+    return;
+  }
+  if (e.intent === "delete") {
+    const pr = p.pid ? productById(p.pid) : null;
+    if (!pr) { e.status = "blocked"; p.err = "gone"; return; }
+    p.name = pr.name;
+    state.products = state.products.filter((x) => x.id !== pr.id);
+    return;
+  }
+  if (e.intent === "refund") {
+    const o = p.oid ? orderById(p.oid) : null;
+    if (!o || o.status === "cancelled") { e.status = "blocked"; p.err = "gone"; return; }
+    p.num = o.num; p.amount = orderTotal(o);
+    cancelOrder(o.id);
+    return;
+  }
+}
+
+function sendAgentCommand(raw) {
+  const text = String(raw || "").trim();
+  if (!text) return;
+  const inp = document.getElementById("aimc-cmd");
+  if (inp) inp.value = "";
+  runAgentCommand(text);
+}
+function runAgentCommand(text) {
+  const raw = String(text || "").trim();
+  if (!raw) return;
+  if (!state.agentLog) state.agentLog = [];
+  const perms = agentPerms();
+  const it = agentIntent(raw);
+  const e = {
+    id: "al" + ts().toString(36) + Math.floor(Math.random() * 900),
+    ts: ts(), cmd: raw, cat: it.cat, intent: it.intent, payload: it.payload || {}, status: "done"
+  };
+  const mode = perms[it.cat] || "allow";
+  if (mode === "never") e.status = "blocked";
+  else if (mode === "ask") e.status = "pending";
+  else agentApply(e);
+  state.agentLog.unshift(e);
+  if (state.agentLog.length > 40) state.agentLog = state.agentLog.slice(0, 40);
+  save();
+  render();
+  if (e.status === "blocked") toast(t("aic.block_toast"), "warn");
+  else if (e.status === "pending") toast(t("aic.pending_toast"));
+  else toast(t("aic.done_toast"));
+}
+function confirmAgentEntry(id) {
+  const e = (state.agentLog || []).find((x) => x.id === id);
+  if (!e || e.status !== "pending") return;
+  agentApply(e);
+  if (e.status !== "blocked") e.status = "confirmed";
+  save();
+  render();
+  toast(e.status === "blocked" ? t("aic.block_toast") : t("aic.confirm_toast"), e.status === "blocked" ? "warn" : "");
+}
+function rejectAgentEntry(id) {
+  const e = (state.agentLog || []).find((x) => x.id === id);
+  if (!e || e.status !== "pending") return;
+  e.status = "cancelled";
+  save();
+  render();
+  toast(t("aic.cancel_toast"), "warn");
+}
+function setAgentPerm(id, mode) {
+  if (!AI_PERM_DEFAULTS[id] || AI_PERM_MODES.indexOf(mode) < 0) return;
+  const perms = agentPerms();
+  perms[id] = mode;
+  save();
+  render();
+  toast(t("aic.perm_saved", { name: t("aic.p." + id), mode: mode.toUpperCase() }));
+}
+
+/* ---------------- javob matni va natija kartasi ---------------- */
+function aicCmdText(e) {
+  return e.cmdKey ? t(e.cmdKey) : String(e.cmd || "");
+}
+function agentReplyParts(e) {
+  const p = e.payload || {};
+  const rows = [];
+  let text = "", note = "";
+  const prodName = () => {
+    const pr = p.pid ? productById(p.pid) : null;
+    return pr ? pr.name : (p.name || "—");
+  };
+  if (e.status === "blocked" && !p.err) {
+    /* ruxsat rejimi amalni to'sdi — sabab ko'rsatiladi */
+    const what = e.intent === "delete" ? (p.name || t("aic.p.danger")) : e.intent === "refund" ? t("aic.w.refund") : t("aic.p." + e.cat);
+    return { text: t("aic.r.blocked", { what: what }), rows: [], note: "" };
+  }
+  if (p.err === "gone") return { text: t("aic.r.gone"), rows: [], note: "" };
+
+  switch (e.intent) {
+    case "report":
+      text = t("aic.r.report", { rev: fmtMoney(p.rev || 0), orders: fmtNum(p.orders || 0), pending: fmtNum(p.pending || 0) });
+      rows.push([t("aic.k.rev"), fmtMoney(p.rev || 0)]);
+      rows.push([t("aic.k.orders"), fmtNum(p.orders || 0)]);
+      rows.push([t("aic.k.pending"), fmtNum(p.pending || 0)]);
+      break;
+    case "lowstock":
+      text = p.n ? t("aic.r.low", { n: fmtNum(p.n) }) : t("aic.r.low0");
+      (p.rows || []).forEach((r) => {
+        const pr = r.pid ? productById(r.pid) : null;
+        const f = r.vid ? variantById(r.vid) : null;
+        const nm = pr ? pr.name : "—";
+        const vl = f ? variantLabel(f.variant) : "";
+        rows.push([nm + (vl ? " · " + vl : ""), fmtNum(r.avail) + " " + t("aic.pcs")]);
+      });
+      break;
+    case "orders":
+      text = t("aic.r.orders", { n: fmtNum((p.list || []).length) });
+      (p.list || []).forEach((o) => {
+        rows.push([o.num + " · " + o.customer, t("st." + o.status) + " · " + fmtMoney(o.total)]);
+      });
+      break;
+    case "product":
+      text = t("aic.r.product", { name: prodName(), price: fmtMoney(p.price || 0), avail: fmtNum(p.avail || 0) });
+      rows.push([t("aic.k.price"), fmtMoney(p.price || 0)]);
+      rows.push([t("aic.k.avail"), fmtNum(p.avail || 0) + " " + t("aic.pcs")]);
+      break;
+    case "stockin": {
+      const f = p.vid ? variantById(p.vid) : null;
+      const vl = f ? variantLabel(f.variant) : "";
+      text = e.status === "pending"
+        ? t("aic.r.stockin_ask", { name: prodName(), variant: vl || "—", qty: fmtNum(p.qty || 0), from: fmtNum(p.from || 0), to: fmtNum(p.to || 0) })
+        : t("aic.r.stockin_done", { name: prodName(), variant: vl || "—", from: fmtNum(p.from || 0), to: fmtNum(p.to || 0) });
+      rows.push([t("aic.k.stock"), fmtNum(p.from || 0) + " → " + fmtNum(p.to || 0) + " " + t("aic.pcs")]);
+      break;
+    }
+    case "price": {
+      const pct = p.pct || 0;
+      text = e.status === "pending"
+        ? t("aic.r.price_ask", { name: prodName(), from: fmtMoney(p.old || 0), to: fmtMoney(p.to || 0), pct: fmtNum(pct) })
+        : t("aic.r.price_done", { name: prodName(), from: fmtMoney(p.old || 0), to: fmtMoney(p.to || 0) });
+      rows.push([t("aic.k.old"), fmtMoney(p.old || 0)]);
+      rows.push([t("aic.k.new"), fmtMoney(p.to || 0)]);
+      if (pct) rows.push([t("aic.k.pct"), fmtNum(pct) + "%"]);
+      break;
+    }
+    case "order_confirm":
+      text = e.status === "pending"
+        ? t("aic.r.order_ask", { num: p.num || "—", customer: p.customer || "—", total: fmtMoney(p.total || 0) })
+        : p.already
+          ? t("aic.r.order_already", { num: p.num || "—", status: t("st." + (p.status || "paid")) })
+          : t("aic.r.order_done", { num: p.num || "—" });
+      rows.push([t("aic.k.num"), p.num || "—"]);
+      rows.push([t("aic.k.customer"), p.customer || "—"]);
+      rows.push([t("aic.k.total"), fmtMoney(p.total || 0)]);
+      break;
+    case "order_cancel":
+      text = e.status === "pending"
+        ? t("aic.r.cancel_ask", { num: p.num || "—", customer: p.customer || "—" })
+        : t("aic.r.cancel_done", { num: p.num || "—" });
+      rows.push([t("aic.k.num"), p.num || "—"]);
+      rows.push([t("aic.k.customer"), p.customer || "—"]);
+      break;
+    case "courier":
+      text = t("aic.r.courier", { num: p.num || "—" });
+      rows.push([t("aic.k.num"), p.num || "—"]);
+      rows.push([t("aic.k.customer"), p.customer || "—"]);
+      note = '<div class="aimc-note"><button class="btn btn-soft btn-sm" data-act="nav" data-page="delivery">' +
+        icon("delivery", 14) + esc(t("aic.open_delivery")) + "</button></div>";
+      break;
+    case "delete":
+      text = t("aic.r.deleted", { name: prodName() });
+      break;
+    case "refund":
+      text = t("aic.r.refunded", { num: p.num || "—", amount: fmtMoney(p.amount || 0) });
+      break;
+    default:
+      text = t("aic.r.help");
+      break;
+  }
+  return { text: text, rows: rows, note: note };
+}
+
+/* ---------------- ko'rinish ---------------- */
+function aicStatusChip(st) {
+  const k = AIC_ST_CLS[st] ? st : "done";
+  return '<span class="chip ' + AIC_ST_CLS[k] + '"><i></i>' + esc(t("aic.st." + k)) + "</span>";
+}
+function aicMsgHTML(e) {
+  const r = agentReplyParts(e);
+  return '<div class="aimc-entry"><div class="aimc-msg user"><div class="aimc-bub">' + esc(aicCmdText(e)) + "</div>" +
+      '<span class="aimc-time">' + fmtTime(e.ts) + "</span></div>" +
+    '<div class="aimc-msg ai"><span class="aimc-av">' + icon("ai", 14) + "</span>" +
+      '<div class="aimc-body">' +
+        '<div class="aimc-bub' + (e.status === "blocked" ? " bad" : "") + '">' + esc(r.text) + "</div>" +
+        (r.rows.length ? '<div class="aimc-res">' + r.rows.map((row) =>
+          '<div class="aimc-row"><span>' + esc(row[0]) + "</span><b>" + esc(row[1]) + "</b></div>").join("") + "</div>" : "") +
+        (r.note || "") +
+        (e.status === "pending"
+          ? '<div class="aimc-ask"><button class="btn btn-primary btn-sm" data-act="ai_yes" data-id="' + esc(e.id) + '">' +
+              icon("check", 14) + esc(t("aic.confirm")) + "</button>" +
+            '<button class="btn btn-ghost btn-sm" data-act="ai_no" data-id="' + esc(e.id) + '">' +
+              icon("x", 14) + esc(t("aic.reject")) + "</button></div>"
+          : "") +
+        '<div class="aimc-foot">' + aicStatusChip(e.status) + '<span class="aimc-time">' + fmtTime(e.ts) + "</span></div>" +
+      "</div></div></div>";
+}
+function aicCmdCard() {
+  const log = agentLog();
+  /* thread `column-reverse`: eng yangi buyruq pastda turadi va oyna doim pastga yopishgan bo'ladi */
+  const feed = log;
+  return '<div class="card aimc-card"><div class="card-h"><div class="aimc-h"><span class="aimc-step">1</span>' +
+      "<div><h2>" + esc(t("aic.s1.title")) + "</h2><p>" + esc(t("aic.s1.sub")) + "</p></div></div>" +
+      '<div class="spacer"></div><span class="chip green"><i></i>' + esc(t("aic.s1.chip")) + "</span></div>" +
+    '<div class="card-b">' +
+      '<div class="aimc-thread" id="aimc-thread">' +
+        (feed.length ? feed.map(aicMsgHTML).join("") : '<div class="empty">' + esc(t("aic.empty")) + "</div>") +
+      "</div>" +
+      '<div class="aimc-quick">' + AI_QUICK.map((q) =>
+        '<button type="button" class="aimc-chip" data-act="ai_quick" data-q="' + q + '">' + esc(t(q)) + "</button>").join("") + "</div>" +
+      '<div class="aimc-compose">' +
+        '<input class="input" id="aimc-cmd" autocomplete="off" placeholder="' + esc(t("aic.ph")) + '" aria-label="' + esc(t("aic.ph")) + '">' +
+        '<button type="button" class="btn btn-primary" data-act="ai_cmd">' + icon("send", 16) + "<span>" + esc(t("aic.send")) + "</span></button>" +
+      "</div>" +
+      '<div class="hint aimc-hint">' + icon("lock", 12) + "<span>" + esc(t("aic.hint")) + "</span></div>" +
+    "</div></div>";
+}
+function aicPermCard() {
+  const perms = agentPerms();
+  return '<div class="card aimc-card"><div class="card-h"><div class="aimc-h"><span class="aimc-step">2</span>' +
+      "<div><h2>" + esc(t("aic.s2.title")) + "</h2><p>" + esc(t("aic.s2.sub")) + "</p></div></div>" +
+      '<div class="spacer"></div><span class="chip slate">' + esc(t("aic.s2.chip")) + "</span></div>" +
+    '<div class="card-b">' +
+      '<div class="aimc-legend">' +
+        '<span class="allow"><i></i>' + esc(t("aic.legend.allow")) + "</span>" +
+        '<span class="ask"><i></i>' + esc(t("aic.legend.ask")) + "</span>" +
+        '<span class="never"><i></i>' + esc(t("aic.legend.never")) + "</span>" +
+      "</div>" +
+      AI_PERMS.map((p) => '<div class="aimc-prow"><span class="aimc-pic">' + icon(p.icon, 14) + "</span>" +
+        '<span class="aimc-ptxt"><b>' + esc(t(p.title)) + "</b><span>" + esc(t(p.desc)) + "</span></span>" +
+        '<span class="aimc-pseg" role="group" aria-label="' + esc(t(p.title)) + '">' +
+          AI_PERM_MODES.map((m) => '<button type="button" class="' + m + (perms[p.id] === m ? " on " + m : "") + '" data-act="ai_perm" data-p="' + p.id + '" data-m="' + m + '"' +
+            ' aria-pressed="' + (perms[p.id] === m ? "true" : "false") + '">' + esc(t("aic.mode." + m)) + "</button>").join("") +
+        "</span></div>").join("") +
+    "</div></div>";
+}
+function aicLogRow(e) {
+  const st = AIC_ST_CLS[e.status] ? e.status : "done";
+  return '<div class="aimc-lrow' + (st === "pending" ? " act" : "") + '"><span class="aimc-ltime">' + fmtTime(e.ts) + "</span>" +
+    '<span class="aimc-lcmd"><b>' + esc(aicCmdText(e)) + "</b><em>" + esc(t("aic.cat." + e.cat)) + "</em></span>" +
+    aicStatusChip(st) +
+    (st === "pending"
+      ? '<span class="aimc-lacts"><button type="button" class="aimc-ib ok" data-act="ai_yes" data-id="' + esc(e.id) + '" aria-label="' + esc(t("aic.confirm")) + '">' + icon("check", 13) + "</button>" +
+        '<button type="button" class="aimc-ib no" data-act="ai_no" data-id="' + esc(e.id) + '" aria-label="' + esc(t("aic.reject")) + '">' + icon("x", 13) + "</button></span>"
+      : "") + "</div>";
+}
+function aicLogCard() {
+  const log = agentLog();
+  return '<div class="card aimc-card"><div class="card-h"><div class="aimc-h"><span class="aimc-step">3</span>' +
+      "<div><h2>" + esc(t("aic.s3.title")) + "</h2><p>" + esc(t("aic.s3.sub")) + "</p></div></div>" +
+      '<div class="spacer"></div><span class="chip slate">' + esc(t("aic.s3.chip")) + "</span></div>" +
+    '<div class="card-b"><div class="aimc-log">' +
+      (log.length ? log.map(aicLogRow).join("") : '<div class="empty">' + esc(t("aic.empty")) + "</div>") +
+    "</div></div></div>";
+}
+function aicHero() {
+  const log = agentLog();
+  const pend = log.filter((e) => e.status === "pending").length;
+  const blocked = log.filter((e) => e.status === "blocked").length;
+  return '<div class="aimc-hero"><span class="aimc-hero-ic">' + icon("ai", 19) + "</span>" +
+    '<div class="aimc-hero-t"><b>' + esc(t("aic.hero.title")) + "</b><span>" + esc(t("aic.hero.sub")) + "</span></div>" +
+    '<div class="aimc-stats">' +
+      "<div><em>" + esc(t("aic.stat.total")) + "</em><b>" + fmtNum(log.length) + "</b></div>" +
+      '<div><em>' + esc(t("aic.stat.pending")) + '</em><b class="amber">' + fmtNum(pend) + "</b></div>" +
+      '<div><em>' + esc(t("aic.stat.blocked")) + '</em><b class="red">' + fmtNum(blocked) + "</b></div>" +
+    "</div></div>";
+}
+function aiCenter() {
+  return aicHero() + aicCmdCard() +
+    '<div class="aimc-split">' + aicPermCard() + aicLogCard() + "</div>";
+}
+/* mavjud AI sozlamalari — avvalgi mazmun o'zgarishsiz, alohida tab ichida */
+function aiSettingsTabs(tab) {
+  return '<div class="aimc-tabs" role="tablist">' +
+    [["center", "aic.tab.center"], ["settings", "aic.tab.settings"]].map((x) =>
+      '<button type="button" class="' + (tab === x[0] ? "on" : "") + '" role="tab" aria-selected="' + (tab === x[0] ? "true" : "false") + '"' +
+      ' data-act="ai_tab" data-tab="' + x[0] + '">' + esc(t(x[1])) + "</button>").join("") +
+    "</div>";
+}
+
+/* ---------------- AI settings (mavjud sahifa — AI Markazi ichida tab) ---------------- */
 PAGES.ai = function () {
+  const tab = ui.aiTab === "settings" ? "settings" : "center";
+  const onCount = state.tools.filter((x) => x.on).length;
+  const head = pageHead(
+    '<span class="chip green"><i></i>' + esc(t("ai.enabled")) + " · " + onCount + " / " + state.tools.length + " tools</span>" +
+      aiSettingsTabs(tab),
+    tab === "settings"
+      ? '<button class="btn btn-primary" data-act="ai_save">' + icon("check", 16) + esc(t("c.save")) + "</button>"
+      : ""
+  );
+  if (tab === "center") return head + aiCenter();
+  return head + aiSettingsBody();
+};
+
+function aiSettingsBody() {
   const a = state.aiSettings;
   const lim = a.limits || { perCustomerDaily: 15, stayOnTopic: true, handoffOnLimit: true };
   const toneOpts = [["friendly", "ai.tone.friendly"], ["pro", "ai.tone.pro"], ["brief", "ai.tone.brief"]];
   const langs = [["uz", "O'zbekcha"], ["ru", "Русский"], ["en", "English"]];
   const handoffs = [["angry", "ai.handoff.angry"], ["price", "ai.handoff.price"], ["refund", "ai.handoff.refund"], ["unknown", "ai.handoff.unknown"]];
-  const onCount = state.tools.filter((x) => x.on).length;
-  return pageHead('<span class="chip green"><i></i>' + esc(t("ai.enabled")) + " · " + onCount + " / " + state.tools.length + " tools</span>",
-    '<button class="btn btn-primary" data-act="ai_save">' + icon("check", 16) + esc(t("c.save")) + "</button>") +
-  '<div class="dash-split" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">' +
-    '<div class="card"><div class="card-h"><div><h2>' + esc(t("page.ai.title")) + "</h2><p>" + esc(t("page.ai.sub")) + "</p></div></div>" +
+  return '<div class="dash-split" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">' +
+    '<div class="card"><div class="card-h"><div><h2>' + esc(t("aic.tab.settings")) + "</h2><p>" + esc(t("aic.settings.sub")) + "</p></div></div>" +
       '<div class="card-b">' +
         '<div class="form-grid">' +
           '<label class="field"><span>' + esc(t("ai.store_name")) + '</span><input class="input" id="ai-store" value="' + esc(a.storeName) + '"></label>' +
@@ -13657,7 +14627,8 @@ PAGES.ai = function () {
     '<div class="row wrap" style="gap:8px"><span class="chip slate">' + esc(t("ai.rule.noprice")) + "</span>" +
       '<span class="chip slate">' + esc(t("ai.rule.stock")) + "</span>" +
       '<span class="chip slate">' + esc(t("ai.rule.audit")) + "</span></div></div></div>";
-};
+
+}
 
 /* ---------------- connectors ---------------- */
 function connectorCard(c) {
@@ -16171,6 +17142,8 @@ function addConnector() {
 
 function saveAISettings() {
   const a = state.aiSettings;
+  /* Sozlamalar tabi ko'rinmagan bo'lsa maydonlar yo'q — saqlash hech narsani buzmaydi */
+  if (!document.getElementById("ai-store")) return;
   const v = (id) => { const el = document.getElementById(id); return el ? el.value : ""; };
   a.storeName = v("ai-store") || a.storeName;
   a.tone = v("ai-tone") || a.tone;
@@ -17181,6 +18154,17 @@ function onClick(e) {
     case "con_add_submit": addConnector(); break;
     case "con_filter": ui.conFilter = el.getAttribute("data-f"); render(); break;
     case "ai_save": saveAISettings(); break;
+    /* AI Boshqaruv Markazi: tab, tezkor buyruq, tasdiq va ruxsat rejimi */
+    case "ai_tab": ui.aiTab = el.getAttribute("data-tab") === "settings" ? "settings" : "center"; render(); break;
+    case "ai_quick": sendAgentCommand(t(el.getAttribute("data-q") || "")); break;
+    case "ai_cmd": {
+      const inp = document.getElementById("aimc-cmd");
+      sendAgentCommand(inp ? inp.value : "");
+      break;
+    }
+    case "ai_yes": confirmAgentEntry(el.getAttribute("data-id")); break;
+    case "ai_no": rejectAgentEntry(el.getAttribute("data-id")); break;
+    case "ai_perm": setAgentPerm(el.getAttribute("data-p"), el.getAttribute("data-m")); break;
     case "settings_save": saveBusiness(); break;
     /* oylik maqsad: tez tanlov, pencildan oyna va saqlash */
     case "goal_set": {
