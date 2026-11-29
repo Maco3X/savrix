@@ -12,6 +12,7 @@
 <meta property="og:description" content="AI savdo agenti, ombor, buyurtma, to'lov va kuryer tarmog'i — bitta veb-ilovada.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M22.1 11.1c0-2.7-2.7-4.4-6.1-4.4s-6.1 1.7-6.1 4.3c0 2.6 1.9 3.9 6.1 5s6.1 2.4 6.1 5c0 2.6-2.7 4.3-6.1 4.3s-6.1-1.6-6.1-4.3' fill='none' stroke='%2310B981' stroke-width='2.9' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
+
 /* Hallmark v2.0.0 | app | modern-minimal | obsidian + emerald */
 /* critique: one accent on an obsidian neutral scale, glass only on the chrome, labels in sentence case, numbers in tabular figures */
 :root{
@@ -4602,6 +4603,14 @@ html.no-anim .page.anim-in,html.no-anim .page.anim-in *{animation:none!important
 .job-actions .btn.btn-primary{flex:1 1 100%}
 .job-actions .btn.btn-soft,.job-actions .btn.btn-ghost{flex:1 1 44%}
 
+
+/* ===== batch25: iOS Safari — maydon bosilganda ekran yaqinlashmasin ===== */
+@media (max-width:640px){
+  input,select,textarea,
+  .input,.select,.textarea,
+  .field input,.field select,.field textarea{font-size:16px!important}
+}
+
 </style>
 </head>
 <body>
@@ -8882,7 +8891,10 @@ const CHAN_BRAND = {
 /* ---- kanal plitkalari: rasmiy brend logotiplari ----
    Telegram — ko'k doirada oq samolyotcha · Instagram — rasmiy gradientda oq kamera ·
    Veb-sayt — emerald/ko'k fonda oq globus (bo'sh kulrang kvadrat o'rniga). */
-const TG_PLANE = "M" + CHAN_BRAND.telegram.d.split("zm")[1];
+/* Samolyotcha ichki yo'li nisbiy `m4.962 7.224` bilan boshlanadi: doira yo'li
+   `M11.944 0` dan boshlanib `z` bilan shu nuqtaga qaytadi, shuning uchun mutlaq
+   nuqta 11.944 + 4.962 = 16.906, 0 + 7.224 = 7.224 bo'ladi. */
+const TG_PLANE = "M16.906 7.224" + CHAN_BRAND.telegram.d.split("m4.962 7.224")[1];
 function chanTile(key, size) {
   const s = size || 16;
   if (key === "telegram" || key === "telegrambiz") {
@@ -12090,7 +12102,7 @@ function productModal(pid) {
         '<label class="field"><span>' + esc(t("prod.niche")) + '</span><select class="select" id="pf-niche">' + nicheOpts + "</select></label>" +
       "</div>" +
       '<label class="field"><span>' + esc(t("prod.desc")) + '</span><textarea class="input pf-desc" id="pf-desc" rows="2" placeholder="' + esc(t("prod.desc_ph")) + '">' + esc(d.desc) + "</textarea></label>" +
-      prodBuilderHTML(d) +
+      '<div id="pf-builder">' + prodBuilderHTML(d) + "</div>" +
       ((attrFields.length || freeRows) ? '<div class="pf-sec"><div class="pf-sec-h">' + icon("tag", 13) + "<b>" + esc(t("prod.attrs")) + "</b><span>" + esc(t("prod.attrs_hint")) + "</span></div>" +
         '<div class="form-grid pf-attrs">' + attrs + freeRows + "</div>" +
         (d.niche === "other" ? '<button type="button" class="btn btn-ghost btn-sm" data-act="pf_free_add">' + icon("plus", 13) + esc(t("prod.var.add_row")) + "</button>" : "") +
@@ -12128,6 +12140,44 @@ function pfRepaintPhone() {
   if (chipsBox) chipsBox.innerHTML = colorChipsHTML(ph.colors || [], "pf_ph_color", null, colorKeys);
   const rows = document.getElementById("pf-ph-rows");
   if (rows) rows.innerHTML = phoneColorRowsHTML(ph);
+}
+/* <select> ro'yxatini joyida yangilash: elementning o'zi saqlanadi (iOS'da
+   tanlangan maydon yo'qolmaydi, oyna sakramaydi), faqat variantlar almashadi. */
+function pfSetOptions(sel, values, current) {
+  if (!sel) return;
+  const list = (values || []).map((v) => String(v));
+  if (!list.length) return;
+  const sig = list.join("\u0001");
+  if (sel.getAttribute("data-sig") !== sig) {
+    sel.innerHTML = list.map((v) => '<option value="' + esc(v) + '">' + esc(v) + "</option>").join("");
+    sel.setAttribute("data-sig", sig);
+  }
+  if (sel.value !== current && list.indexOf(String(current)) >= 0) sel.value = current;
+}
+/* Telefon kaskadi (brend → model → turi → xotira) o'zgarganda butun modal emas,
+   faqat yig'uvchi qism joyida yangilanadi. Muvaffaqiyatli bo'lsa true qaytaradi. */
+function pfRepaintPhoneCascade() {
+  const d = ui.prodDraft;
+  if (!d || !d.phone) return false;
+  const box = document.getElementById("pf-builder");
+  const brandSel = document.getElementById("pf-ph-brand");
+  if (!box || !brandSel) return false;
+  const ph = d.phone;
+  const brand = phoneBrand(ph.brand);
+  pfSetOptions(document.getElementById("pf-ph-model"), brand.models.map((m) => m.name), ph.model);
+  pfSetOptions(document.getElementById("pf-ph-type"), phoneTypes(brand.id, ph.model), ph.type);
+  pfSetOptions(document.getElementById("pf-ph-storage"), phoneStorageList(brand.id, ph.model, ph.type), ph.storage);
+  const price = parseInt(String(d.price || "").replace(/[^0-9]/g, ""), 10) || 0;
+  const dp = phoneDelta(price, ph.storage, ph);
+  const auto = box.querySelector(".pcas-auto");
+  if (auto) {
+    auto.innerHTML = icon("spark", 13) + "<b>" + esc(phoneAutoName(ph)) + "</b><em>· " + esc(t("prod.phone.auto")) +
+      (dp ? " · +" + esc(fmtMoney(dp)) : "") + "</em>";
+  }
+  pfRepaintPhone();
+  const nameEl = document.getElementById("pf-name");
+  if (nameEl && document.activeElement !== nameEl) nameEl.value = d.name || "";
+  return true;
 }
 
 function saveProductDraft() {
@@ -13966,13 +14016,26 @@ function refreshModal(html) {
   const body = root.querySelector(".modal-b");
   const st = body ? body.scrollTop : 0;
   const sl = body ? body.scrollLeft : 0;
+  /* telefon ekranida skroll `.modal-back` da bo'ladi — u ham saqlanadi,
+     aks holda modal yangilanganda yuqoriga sakraydi */
+  const back = root.querySelector(".modal-back");
+  const bst = back ? back.scrollTop : 0;
   const act = document.activeElement;
   const focusId = act && act.id ? act.id : null;
   ui.modal = html;
   root.innerHTML = '<div class="modal-back still" data-act="modal_close">' + html + "</div>";
   const nb = root.querySelector(".modal-b");
   if (nb) { nb.scrollTop = st; nb.scrollLeft = sl; }
-  if (focusId) { const el = document.getElementById(focusId); if (el && el.focus) { try { el.focus(); } catch (e) {} } }
+  const nback = root.querySelector(".modal-back");
+  if (nback && bst) nback.scrollTop = bst;
+  /* Faqat matn maydoniga qayta fokus beriladi: iOS Safari'da <select> yoki
+     <button> ga dasturiy fokus berilsa sahifa/oyna yuqoriga sakraydi. */
+  if (focusId) {
+    const el = document.getElementById(focusId);
+    if (el && el.focus && (el.tagName === "INPUT" || el.tagName === "TEXTAREA")) {
+      try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) {} }
+    }
+  }
   if (typeof bindChartTips === "function") bindChartTips();
 }
 function closeModal() {
@@ -17058,6 +17121,8 @@ function onChange(e) {
       d.name = phoneAutoName(ph);
       d.nameEdited = false;
     }
+    /* modal butunlay qayta qurilmaydi: kaskad joyida yangilanadi (iOS'da sakrash yo'q) */
+    if (pfRepaintPhoneCascade()) return;
     refreshModal(productModal(d ? d.id : null));
     return;
   }
