@@ -8625,7 +8625,7 @@ function phoneStorageList(brandId, modelName, type) {
   const m = String(modelName || "");
   if (brandId === "iphone") {
     /* 7–XS: oxirgi 512GB faqat XS/XS Max'da */
-    if (/^iPhone 7( |$)/.test(m)) return ["32GB", "128GB", "256GB"];
+    if (/^iPhone 7( |$)/.test(m)) return ["64GB", "128GB", "256GB"];
     if (/^iPhone 8( |$)/.test(m) || /^iPhone X( |$)/.test(m)) return ["64GB", "256GB"];
     if (/^iPhone XR$/.test(m)) return ["64GB", "128GB", "256GB"];
     if (/^iPhone XS( |$)/.test(m)) return ["64GB", "256GB", "512GB"];
