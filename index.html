@@ -4611,6 +4611,186 @@ html.no-anim .page.anim-in,html.no-anim .page.anim-in *{animation:none!important
   .field input,.field select,.field textarea{font-size:16px!important}
 }
 
+/* ===== batch26: «Mahsulotlar va Ombor» — birlashgan bo'lim (#36818) ===== */
+/* --- sahifa amallar qatori (qidiruv · ko'rinish · AI Intake · CSV · + qo'shish) --- */
+.page-toolbar .pt-acts{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;flex:0 0 auto;min-width:0}
+.page-toolbar .pt-acts .btn{flex:0 0 auto}
+.page-toolbar .pt-acts .btn-primary{font-weight:600}
+@media (max-width:900px){
+  .page-toolbar .pt-acts{flex:1 1 100%;gap:var(--space-2)}
+  .page-toolbar .pt-acts .btn{flex:1 1 0;min-width:0}
+  .page-toolbar .pt-acts .btn-primary{flex:1 1 100%}
+  .page-toolbar .pt-acts .view-seg{flex:0 0 auto}
+}
+@media (max-width:600px){
+  .page-toolbar .pt-acts .btn{padding:0 var(--space-2)}
+  .page-toolbar .pt-acts .hide-sm{display:none}
+}
+
+/* --- ombor izohi: Mavjud = Ombordagi − Band --- */
+.inv-note{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;
+  margin-bottom:var(--space-3);padding:0 2px;font-size:11.5px;line-height:1.4;color:var(--ink-3);min-width:0}
+.inv-note svg{flex:0 0 auto;color:var(--accent)}
+.inv-note > span:first-of-type{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.inv-note .spacer{flex:1 1 auto}
+.inv-note .chip{white-space:nowrap}
+@media (max-width:600px){
+  .inv-note{font-size:10.5px;gap:var(--space-1) var(--space-2)}
+  .inv-note .chip{display:none}
+}
+
+/* --- holat filtri + kategoriya tanlash --- */
+.listbar{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-3)}
+.listbar .pills{flex:0 0 auto}
+.listbar .spacer{flex:1 1 auto}
+.catsel{display:inline-flex;align-items:center;gap:var(--space-1);height:32px;padding:0 var(--space-2) 0 var(--space-3);
+  border:1px solid var(--line-strong);border-radius:9px;background:var(--glass-4);color:var(--ink-3);min-width:0}
+.catsel:focus-within{border-color:var(--accent-line);color:var(--accent)}
+.catsel select{border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:11.75px;font-weight:550;
+  height:100%;outline:none;max-width:190px;padding-right:2px;cursor:pointer}
+.catsel select option{background:var(--surface-2);color:var(--ink)}
+@media (max-width:600px){
+  .listbar{gap:var(--space-2)}
+  .listbar .pills{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .listbar .pills::-webkit-scrollbar{display:none}
+  .catsel{flex:1 1 auto;height:30px}
+  .catsel select{max-width:100%;flex:1 1 auto}
+}
+
+/* --- ro'yxat ko'rinishi: mahsulot qatori + variantlar tasmasi --- */
+.plist-wrap{padding:0}
+.plist-head,.prow{display:grid;grid-template-columns:minmax(0,1.75fr) 104px 84px 132px 104px minmax(0,.9fr) 186px;
+  gap:var(--space-3);align-items:center}
+.plist-head{padding:9px 14px;border-bottom:1px solid var(--line-soft);
+  font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.pitem{border-bottom:1px solid var(--line-soft)}
+.pitem:last-child{border-bottom:0}
+.pitem:hover{background:var(--glass-1)}
+.prow{padding:var(--space-3) 14px}
+.popen{display:flex;align-items:center;gap:var(--space-3);min-width:0;border:0;background:transparent;
+  color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0;border-radius:10px}
+.popen:focus-visible{outline:2px solid var(--accent-line);outline-offset:3px}
+.pthumb{position:relative;width:46px;height:46px;border-radius:10px;overflow:hidden;flex:0 0 46px;
+  border:1px solid var(--line);background:var(--surface-2)}
+.pthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pthumb em{position:absolute;right:2px;bottom:2px;display:inline-flex;align-items:center;gap:2px;
+  padding:0 4px;height:14px;border-radius:5px;background:var(--overlay);color:var(--ink);
+  font-size:9px;font-style:normal;font-weight:650}
+.ptx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ptx b{font-size:13px;font-weight:600;line-height:1.35;color:var(--ink);
+  overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pcode{font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptx .pattrs{margin-top:2px}
+.pcol{display:flex;flex-direction:column;gap:1px;min-width:0;font-size:12px;color:var(--ink-2)}
+.pcol > em{display:none;font-style:normal;font-size:9.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-3)}
+.pcol b{font-size:13px;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+.pprice b{white-space:nowrap}
+.psub{font-size:10px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pstock{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 3px}
+.pstock b{flex:0 0 auto}
+.pstock .psub{flex:0 0 auto}
+.pstock .bar-mini{flex:1 1 100%;width:100%;max-width:96px;margin-top:3px}
+.pstate{flex-direction:row;align-items:center;gap:4px;flex-wrap:wrap}
+.prow-acts{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex:0 0 auto}
+@media (max-width:1180px){
+  .plist-head,.prow{grid-template-columns:minmax(0,1.7fr) 112px 104px minmax(0,.9fr) 186px}
+  .pcat,.pvars{display:none}
+}
+@media (max-width:900px){
+  .plist-head,.prow{grid-template-columns:minmax(0,1.6fr) 120px minmax(0,.9fr) 150px}
+  .plist-head >span:nth-child(6),.pstate{display:none}
+  .prow-open{font-size:0;gap:0;padding:0 var(--space-2)}
+  .prow-open svg{width:15px;height:15px}
+}
+@media (max-width:600px){
+  .plist-head{display:none}
+  .prow{grid-template-columns:minmax(0,1fr) auto;gap:var(--space-2) var(--space-3);padding:var(--space-3) var(--space-3) 10px}
+  .popen{grid-column:1/-1}
+  .pthumb{width:42px;height:42px;flex-basis:42px}
+  .pstock{grid-column:2;grid-row:2;text-align:right;justify-content:flex-end}
+  .pstock .bar-mini{max-width:88px;margin-left:auto}
+  .pstate{display:flex;grid-column:1;grid-row:3;gap:4px}
+  .prow-acts{grid-column:2;grid-row:3;gap:2px}
+  .prow-open{display:none}
+  .pcol > em{display:block}
+  .psub{white-space:normal}
+}
+
+/* --- variant tasmasi: Omborda · Band · Mavjud · +5 / +10 --- */
+.vstrip{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.pitem > .vstrip{padding:0 14px 11px;margin-top:-2px}
+.pcard-vars{margin-top:var(--space-2)}
+.vstock{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;min-width:0;max-width:100%;
+  padding:3px 5px 3px 8px;border:1px solid var(--line-soft);border-radius:9px;background:var(--surface-2)}
+.pitem:hover .vstock{background:var(--surface)}
+.pcard-vars .vstock{width:100%}
+/* karta ichida: nomi + tugmalar birinchi qatorda, sonlar ikkinchi qatorda */
+.pcard-vars .vs-var{order:1}
+.pcard-vars .vs-acts{order:2}
+.pcard-vars .vs-nums{order:3;flex:1 1 100%;padding-top:1px}
+.pcard-vars .vs-n + .vs-n{margin-left:6px;padding-left:6px}
+.pcard-vars .vs-n em{font-size:8px}
+.pcard-vars .vs-n b{font-size:11px}
+.vs-var{display:inline-flex;align-items:center;gap:5px;min-width:0;font-size:11px;font-weight:550;color:var(--ink)}
+.vs-var > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:118px}
+.cdot{display:inline-block;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 1px var(--line-strong) inset}
+.vs-nums{display:inline-flex;align-items:baseline;gap:0}
+.vs-n{display:inline-flex;align-items:baseline;gap:3px;font-size:10.5px;color:var(--ink-3);white-space:nowrap}
+.vs-n + .vs-n{position:relative;margin-left:9px;padding-left:9px}
+.vs-n + .vs-n::before{content:"";position:absolute;left:0;top:12%;bottom:12%;width:1px;background:var(--line-strong);opacity:.75}
+.vs-n em{font-style:normal;font-size:8.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-3)}
+.vs-n b{font-size:11.5px;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+.vs-n b.vs-ok{color:var(--accent)}
+.vs-n b.vs-low{color:var(--warn)}
+.vs-n b.vs-out{color:var(--danger)}
+.vs-acts{display:inline-flex;align-items:center;gap:3px;margin-left:auto}
+.vs-btn{height:24px;min-width:33px;padding:0 6px;border-radius:7px;border:1px solid var(--line-strong);
+  background:var(--glass-4);color:var(--ink-2);font:inherit;font-size:10.5px;font-weight:650;
+  display:inline-grid;place-items:center;cursor:pointer;
+  transition:background .24s var(--ease-out),border-color .24s var(--ease-out),color .24s var(--ease-out)}
+.vs-btn:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.vs-btn:active{transform:translateY(1px)}
+.vs-edit{min-width:27px;padding:0 4px}
+.vs-edit svg{width:12px;height:12px}
+@media (max-width:600px){
+  .pitem > .vstrip{padding:0 var(--space-3) 11px;gap:5px}
+  .vstrip{width:100%}
+  .pitem > .vstrip .vstock,.pcard-vars .vstock{width:100%}
+/* karta ichida: nomi + tugmalar birinchi qatorda, sonlar ikkinchi qatorda */
+.pcard-vars .vs-var{order:1}
+.pcard-vars .vs-acts{order:2}
+.pcard-vars .vs-nums{order:3;flex:1 1 100%;padding-top:1px}
+.pcard-vars .vs-n + .vs-n{margin-left:6px;padding-left:6px}
+.pcard-vars .vs-n em{font-size:8px}
+.pcard-vars .vs-n b{font-size:11px}
+  .vs-var{order:1}
+  .vs-var > span{max-width:none;flex:1 1 auto}
+  .vs-acts{order:2}
+  .vs-nums{order:3;flex:1 1 100%;padding-top:1px}
+  .vs-n + .vs-n{margin-left:7px;padding-left:7px}
+  .vs-btn{height:28px;min-width:38px}
+  .vs-edit{min-width:32px}
+}
+
+/* --- karta: galereya soni, tannarx va variantlar --- */
+.pcard-count{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:3px;
+  height:19px;padding:0 6px;border-radius:6px;background:var(--overlay);color:var(--ink);
+  font-size:10px;font-weight:650}
+.pcard-count svg{width:11px;height:11px}
+.pcard-cost{display:block;font-size:10px;color:var(--ink-3);margin-top:1px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.pcard-nums{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-2);align-items:start}
+.pcard-nums .pn{min-width:0}
+.pcard-acts-row{margin-top:auto}
+@media (max-width:600px){
+  .pcard-count{height:17px;padding:0 4px;font-size:9px;top:6px;right:6px}
+  .pcard-nums{grid-template-columns:minmax(0,1fr) auto;gap:6px}
+}
+/* telefonda birlashgan karta keng: qoldiq va tugmalar kesilmasin — bitta ustun */
+@media (max-width:480px){
+  .pgrid{grid-template-columns:minmax(0,1fr);gap:var(--space-3)}
+}
+
 </style>
 </head>
 <body>
@@ -4629,17 +4809,17 @@ const I18N = {
     "app.plan_left": "oyiga 3 kanal · 4 800 / 5 000 xabar",
     "app.plan_btn": "Tarifni ko'rish",
     "nav.main": "Asosiy", "nav.catalog": "Katalog", "nav.system": "Tizim",
-    "short.dashboard": "Panel", "short.inbox": "Chat", "short.products": "Mahsulot",
+    "short.dashboard": "Panel", "short.inbox": "Chat", "short.products": "Mahsulotlar",
     "short.inventory": "Ombor", "short.orders": "Buyurtma", "short.payments": "To'lov",
     "short.delivery": "Yetkazish", "short.ai": "AI", "short.connectors": "Integratsiya", "short.settings": "Sozlama",
-    "nav.dashboard": "Boshqaruv paneli", "nav.inbox": "Chat Inbox", "nav.products": "Mahsulotlar",
+    "nav.dashboard": "Boshqaruv paneli", "nav.inbox": "Chat Inbox", "nav.products": "Mahsulotlar va Ombor",
     "nav.inventory": "Ombor", "nav.orders": "Buyurtmalar", "nav.payments": "To'lovlar",
     "nav.delivery": "Yetkazib berish", "nav.ai": "AI sozlamalari", "nav.connectors": "Integratsiyalar",
     "nav.settings": "Sozlamalar",
 
     "page.dashboard.title": "Boshqaruv paneli", "page.dashboard.sub": "Do'konning bugungi savdosi va AI faoliyati",
     "page.inbox.title": "Chat Inbox", "page.inbox.sub": "Instagram va Telegram — yagona kiruvchi oyna",
-    "page.products.title": "Mahsulotlar", "page.products.sub": "Katalog, variantlar va narxlar",
+    "page.products.title": "Mahsulotlar va Ombor", "page.products.sub": "Katalog, variantlar, qoldiq va rezerv",
     "page.inventory.title": "Ombor", "page.inventory.sub": "Qoldiq, rezerv va kirim-chiqim tarixi",
     "page.orders.title": "Buyurtmalar", "page.orders.sub": "To'liq buyurtma holati va tarix",
     "page.payments.title": "To'lovlar", "page.payments.sub": "Payme, Click, Uzum Bank tranzaksiyalari",
@@ -4985,6 +5165,9 @@ const I18N = {
     "inv.kpi.reserved_foot": "{{n}} ta buyurtma", "inv.kpi.avail_foot": "{{n}} ta variant kam qoldi",
     "inv.table.title": "Qoldiq va rezerv", "inv.table.sub": "Mavjud = Ombordagi − Band",
     "inv.formula": "Mavjud miqdor = Ombordagi miqdor − Band qilingan miqdor",
+    "merged.cat_all": "Barcha kategoriyalar",
+    "inv.quick.add": "{{n}} dona kirim qilish", "inv.quick.ref": "Tezkor kirim",
+    "inv.quick.done": "{{name}} · {{v}}: +{{n}} dona omborga qo‘shildi",
     "inv.moves.title": "Harakatlar jurnali", "inv.moves.sub": "Har bir o'zgarish inventory_movements jadvaliga yoziladi",
     "inv.col.type": "Amal", "inv.col.change": "O'zgarish", "inv.col.ref": "Hujjat", "inv.col.time": "Vaqt",
     "inv.import": "CSV import", "inv.export": "CSV eksport",
@@ -5416,7 +5599,7 @@ const I18N = {
     "more.store": "Do'kon", "more.store_current": "Joriy", "more.change_store": "Almashtirish",
     "more.add_store": "Yangi do'kon", "more.plan_status": "Tarif", "more.view_plan": "Tarifni ko'rish",
     "more.hint": "Panel, Chat va Buyurtma pastdagi menyuda — qolgan hamma bo'lim shu ro'yxatda",
-    "more.products_d": "{{n}} ta mahsulot · katalog va narxlar",
+    "more.products_d": "{{n}} ta mahsulot · {{v}} ta variant, qoldiq va rezerv",
     "more.inventory_d": "{{n}} ta variant · qoldiq va rezerv",
     "more.payments_d": "{{n}} ta to'lov kutilmoqda",
     "more.delivery_d": "{{n}} ta ochiq jo'natma · {{online}} yo'lda",
@@ -5468,14 +5651,14 @@ const I18N = {
     "short.dashboard": "Panel", "short.inbox": "Chat", "short.products": "Products",
     "short.inventory": "Inventory", "short.orders": "Orders", "short.payments": "Payments",
     "short.delivery": "Delivery", "short.ai": "AI", "short.connectors": "Integrations", "short.settings": "Settings",
-    "nav.dashboard": "Dashboard", "nav.inbox": "Chat Inbox", "nav.products": "Products",
+    "nav.dashboard": "Dashboard", "nav.inbox": "Chat Inbox", "nav.products": "Products & Stock",
     "nav.inventory": "Inventory", "nav.orders": "Orders", "nav.payments": "Payments",
     "nav.delivery": "Delivery", "nav.ai": "AI Settings", "nav.connectors": "Integrations",
     "nav.settings": "Settings",
 
     "page.dashboard.title": "Dashboard", "page.dashboard.sub": "Today's sales and AI activity",
     "page.inbox.title": "Chat Inbox", "page.inbox.sub": "Instagram and Telegram in one inbox",
-    "page.products.title": "Products", "page.products.sub": "Catalog, variants and pricing",
+    "page.products.title": "Products & Stock", "page.products.sub": "Catalogue, variants, stock and reservations",
     "page.inventory.title": "Inventory", "page.inventory.sub": "Stock, reservations and movement log",
     "page.orders.title": "Orders", "page.orders.sub": "Full order lifecycle and history",
     "page.payments.title": "Payments", "page.payments.sub": "Payme, Click and Uzum Bank transactions",
@@ -5821,6 +6004,9 @@ const I18N = {
     "inv.kpi.reserved_foot": "{{n}} orders", "inv.kpi.avail_foot": "{{n}} variants low",
     "inv.table.title": "Stock and reservations", "inv.table.sub": "Available = On hand − Reserved",
     "inv.formula": "Available quantity = On hand − Reserved",
+    "merged.cat_all": "All categories",
+    "inv.quick.add": "Add {{n}} units", "inv.quick.ref": "Quick stock-in",
+    "inv.quick.done": "{{name}} · {{v}}: +{{n}} added to stock",
     "inv.moves.title": "Movement log", "inv.moves.sub": "Every change is written to inventory_movements",
     "inv.col.type": "Action", "inv.col.change": "Change", "inv.col.ref": "Document", "inv.col.time": "Time",
     "inv.import": "CSV import", "inv.export": "CSV export",
@@ -6251,7 +6437,7 @@ const I18N = {
     "more.store": "Store", "more.store_current": "Current", "more.change_store": "Switch",
     "more.add_store": "New store", "more.plan_status": "Plan", "more.view_plan": "View plan",
     "more.hint": "Home, Chat and Orders live in the bottom bar — every other section is listed here",
-    "more.products_d": "{{n}} products · catalog and prices",
+    "more.products_d": "{{n}} products · {{v}} variants, stock and reservations",
     "more.inventory_d": "{{n}} variants · stock and reservations",
     "more.payments_d": "{{n}} payments pending",
     "more.delivery_d": "{{n}} open dispatches · {{online}} on the way",
@@ -6303,14 +6489,14 @@ const I18N = {
     "short.dashboard": "Панель", "short.inbox": "Чат", "short.products": "Товары",
     "short.inventory": "Склад", "short.orders": "Заказы", "short.payments": "Платежи",
     "short.delivery": "Доставка", "short.ai": "AI", "short.connectors": "Интеграции", "short.settings": "Настройки",
-    "nav.dashboard": "Панель управления", "nav.inbox": "Chat Inbox", "nav.products": "Товары",
+    "nav.dashboard": "Панель управления", "nav.inbox": "Chat Inbox", "nav.products": "Товары и склад",
     "nav.inventory": "Склад", "nav.orders": "Заказы", "nav.payments": "Платежи",
     "nav.delivery": "Доставка", "nav.ai": "Настройки AI", "nav.connectors": "Интеграции",
     "nav.settings": "Настройки",
 
     "page.dashboard.title": "Панель управления", "page.dashboard.sub": "Продажи за сегодня и работа AI",
     "page.inbox.title": "Chat Inbox", "page.inbox.sub": "Instagram и Telegram в одном окне",
-    "page.products.title": "Товары", "page.products.sub": "Каталог, варианты и цены",
+    "page.products.title": "Товары и склад", "page.products.sub": "Каталог, варианты, остаток и резерв",
     "page.inventory.title": "Склад", "page.inventory.sub": "Остатки, резервы и журнал движений",
     "page.orders.title": "Заказы", "page.orders.sub": "Полный жизненный цикл заказа",
     "page.payments.title": "Платежи", "page.payments.sub": "Транзакции Payme, Click и Uzum Bank",
@@ -6656,6 +6842,9 @@ const I18N = {
     "inv.kpi.reserved_foot": "{{n}} заказов", "inv.kpi.avail_foot": "{{n}} вариантов мало",
     "inv.table.title": "Остатки и резервы", "inv.table.sub": "Доступно = На складе − Резерв",
     "inv.formula": "Доступное количество = На складе − В резерве",
+    "merged.cat_all": "Все категории",
+    "inv.quick.add": "Принять {{n}} шт.", "inv.quick.ref": "Быстрый приход",
+    "inv.quick.done": "{{name}} · {{v}}: +{{n}} шт. на склад",
     "inv.moves.title": "Журнал движений", "inv.moves.sub": "Каждое изменение пишется в inventory_movements",
     "inv.col.type": "Операция", "inv.col.change": "Изменение", "inv.col.ref": "Документ", "inv.col.time": "Время",
     "inv.import": "Импорт CSV", "inv.export": "Экспорт CSV",
@@ -7086,7 +7275,7 @@ const I18N = {
     "more.store": "Магазин", "more.store_current": "Текущий", "more.change_store": "Сменить",
     "more.add_store": "Новый магазин", "more.plan_status": "Тариф", "more.view_plan": "Смотреть тариф",
     "more.hint": "Панель, Чат и Заказы — в нижней панели, все остальные разделы — в этом списке",
-    "more.products_d": "{{n}} товаров · каталог и цены",
+    "more.products_d": "{{n}} товаров · {{v}} вариантов, остаток и резерв",
     "more.inventory_d": "{{n}} вариантов · остаток и резерв",
     "more.payments_d": "{{n}} платежей ожидают",
     "more.delivery_d": "{{n}} открытых доставок · {{online}} в пути",
@@ -8135,6 +8324,8 @@ const ui = {
   setSection: null,
   theme: "dark", /* faqat Tungi rejim — kunduzgi va tizim rejimlari olib tashlangan */
   prodView: viewPref("products"), invView: viewPref("inventory"), orderView: viewPref("orders"),
+  /* «Mahsulotlar va Ombor» filtri: holat (all/low/out) va kategoriya */
+  prodCat: "all",
   /* mahsulot statistikasi oynasi: davr (7/30 kun) va tanlangan mahsulot */
   statsDays: 7, statsPid: null,
   otpOpen: false, otpState: "form", otpTarget: "", otpName: "",
@@ -9318,11 +9509,11 @@ const ROLES = [
 ];
 /* Har rol uchun ochiq sahifalar (Do'kon egasi — hammasi) */
 const ROLE_PAGES = {
-  owner: ["dashboard", "inbox", "products", "inventory", "orders", "pos", "payments", "delivery", "analytics", "ai", "connectors", "settings", "support", "more"],
-  manager: ["dashboard", "inbox", "products", "inventory", "orders", "pos", "payments", "delivery", "analytics", "settings", "support", "more"],
-  operator: ["dashboard", "inbox", "orders", "products", "inventory", "settings", "support", "more"],
-  cashier: ["dashboard", "pos", "orders", "inventory", "settings", "support", "more"],
-  warehouse: ["dashboard", "products", "inventory", "orders", "settings", "support", "more"]
+  owner: ["dashboard", "inbox", "products", "orders", "pos", "payments", "delivery", "analytics", "ai", "connectors", "settings", "support", "more"],
+  manager: ["dashboard", "inbox", "products", "orders", "pos", "payments", "delivery", "analytics", "settings", "support", "more"],
+  operator: ["dashboard", "inbox", "orders", "products", "settings", "support", "more"],
+  cashier: ["dashboard", "pos", "orders", "products", "settings", "support", "more"],
+  warehouse: ["dashboard", "products", "orders", "settings", "support", "more"]
 };
 function roleId() {
   const r = (ui && ui.role) || "owner";
@@ -9367,8 +9558,8 @@ const NAV = [
     { id: "inbox", icon: "inbox", label: "nav.inbox" }
   ] },
   { sec: "nav.catalog", items: [
+    /* Mahsulotlar va Ombor — bitta bo'lim: katalog, qoldiq, rezerv va variantlar */
     { id: "products", icon: "products", label: "nav.products" },
-    { id: "inventory", icon: "inventory", label: "nav.inventory" },
     { id: "orders", icon: "orders", label: "nav.orders" },
     /* do'kon kassasi: onlayn oqimdan alohida, lekin ombor va hisobot bilan bitta */
     { id: "pos", icon: "cash", label: "nav.pos" },
@@ -9885,6 +10076,7 @@ function render(softForce) {
   /* Telefon/planshetda chap yon menyu ochiq bo'lsa, pastki kapsula pastga surilib yashiriladi (#32756) */
   document.body.classList.toggle("drawer-open", !!(ui.authed && ui.menuOpen));
   if (!ui.authed) { __lastPage = null; __lastSec = null; renderAuth(softForce === true); return; }
+  ui.page = canonPage(ui.page);
   if (!roleCan(ui.page)) ui.page = homePage();
   const page = PAGES[ui.page] || PAGES.dashboard;
   const secKey = ui.page === "settings" ? ui.setSection || "" : "";
@@ -10070,7 +10262,13 @@ function onResizeRail() {
   syncRail();
 }
 
+/* Eski havolalar: «Ombor» sahifasi «Mahsulotlar va Ombor» bilan birlashgan (#36818).
+   #/inventory ham, go("inventory") ham xatosiz birlashgan sahifani ochadi. */
+const PAGE_ALIAS = { inventory: "products" };
+function canonPage(p) { return PAGE_ALIAS[p] || p; }
+
 function go(page) {
+  page = canonPage(page);
   /* rol uchun yopiq sahifa: o'z bosh sahifasiga qaytariladi */
   if (!roleCan(page)) { toast(t("role.no_access", { role: roleName() }), "warn"); page = homePage(); }
   ui.page = page;
@@ -11632,6 +11830,7 @@ function reelsOrder(pid, vid) {
 function visibleProducts() {
   const q = norm(ui.prodSearch || "");
   return state.products.filter((p) => {
+    if (ui.prodCat && ui.prodCat !== "all" && p.cat !== ui.prodCat) return false;
     if (q && norm(p.name + " " + p.sku).indexOf(q) < 0) return false;
     if (ui.prodFilter === "low") { const a = productAvailable(p); return a > 0 && a <= 3; }
     if (ui.prodFilter === "out") return productAvailable(p) <= 0;
@@ -12398,97 +12597,181 @@ function productDetailModal(pid) {
       '<button class="btn btn-primary" data-act="prod_edit" data-id="' + esc(p.id) + '">' + icon("edit", 15) + esc(t("prod.edit")) + "</button></div></div>";
 }
 
+/* ============================================================
+   📦 Mahsulotlar va Ombor — yagona sahifa
+   Tepa: ombor ko'rsatkichlari (4 KPI · formula · AI hisobot)
+   Pastda: mahsulotlar — har birida variant qoldig'i va tezkor kirim
+   ============================================================ */
+function stockMetrics() {
+  const m = { onHand: 0, reserved: 0, avail: 0, variants: 0, low: 0, out: 0 };
+  state.products.forEach((p) => {
+    p.variants.forEach((v) => {
+      const r = reservedFor(v.id);
+      const a = v.on_hand - r;
+      m.variants += 1;
+      m.onHand += v.on_hand;
+      m.reserved += r;
+      m.avail += a;
+      if (a <= 0) m.out += 1;
+      else if (a <= lowLimit(v)) m.low += 1;
+    });
+  });
+  return m;
+}
+/* rang doirasi — variant nomi oldida */
+function colorDot(color, size) {
+  const s = size || 9;
+  return '<i class="cdot" style="width:' + s + 'px;height:' + s + 'px;background:' +
+    (COLORS[color] ? COLORS[color].hex : "#CBD5E1") + '"></i>';
+}
+/* bitta variant: nomi · Omborda / Band / Mavjud · +5 / +10 / qoldiqni tahrirlash */
+function variantStockHTML(v) {
+  const r = reservedFor(v.id);
+  const a = Math.max(0, v.on_hand - r);
+  const st = stockState(a, lowLimit(v));
+  const tone = st.cls === "green" ? "vs-ok" : st.cls === "amber" ? "vs-low" : "vs-out";
+  const addBtn = function (n) {
+    return '<button type="button" class="vs-btn" data-act="inv_quick" data-vid="' + esc(v.id) + '" data-n="' + n + '"' +
+      ' title="' + esc(t("inv.quick.add", { n: n })) + '" aria-label="' + esc(t("inv.quick.add", { n: n })) + '">+' + n + "</button>";
+  };
+  return '<div class="vstock">' +
+    '<span class="vs-var">' + colorDot(v.color) + "<span>" + esc(shortVariant(v) || "—") + "</span></span>" +
+    '<span class="vs-nums">' +
+      '<span class="vs-n"><em>' + esc(t("c.on_hand")) + "</em><b>" + v.on_hand + "</b></span>" +
+      '<span class="vs-n"><em>' + esc(t("c.reserved")) + "</em><b" + (r ? ' class="vs-low"' : "") + ">" + r + "</b></span>" +
+      '<span class="vs-n"><em>' + esc(t("c.available")) + '</em><b class="' + tone + '">' + a + "</b></span>" +
+    "</span>" +
+    '<span class="vs-acts">' + addBtn(5) + addBtn(10) +
+      '<button type="button" class="vs-btn vs-edit inv-edit-btn" data-act="inv_edit" data-vid="' + esc(v.id) + '"' +
+        ' title="' + esc(t("inv.edit")) + '" aria-label="' + esc(t("inv.edit") + " — " + shortVariant(v)) + '">' + icon("edit", 12) + "</button>" +
+    "</span></div>";
+}
+/* ro'yxatdagi bitta mahsulot qatori + ostida variantlar tasmasi */
+function prodRowHTML(p) {
+  const qty = productQty(p);
+  const avail = productAvailable(p);
+  const res = p.variants.reduce((a, v) => a + reservedFor(v.id), 0);
+  const st = stockState(avail);
+  const photos = productPhotos(p);
+  return '<div class="pitem">' +
+    '<div class="prow">' +
+      '<button type="button" class="popen" data-act="prod_open" data-id="' + esc(p.id) + '" aria-label="' + esc(p.name) + '">' +
+        '<span class="pthumb"><img src="' + esc(p.photo) + '" alt="">' +
+          (photos.length > 1 ? "<em>" + icon("image", 9) + photos.length + "</em>" : "") + "</span>" +
+        '<span class="ptx"><b>' + esc(p.name) + '</b><span class="pcode mono">' + esc(p.sku) + " · " + esc(t("cat." + p.cat)) + "</span>" +
+          attrsInlineHTML(p, 2) + "</span>" +
+      "</button>" +
+      '<span class="pcol pcat"><em>' + esc(t("c.category")) + "</em>" + esc(t("cat." + p.cat)) + "</span>" +
+      '<span class="pcol pvars"><em>' + esc(t("prod.col.variants")) + "</em>" + p.variants.length + "</span>" +
+      '<span class="pcol pprice"><em>' + esc(t("c.price")) + "</em><b>" + fmtMoney(p.price) + '</b><span class="psub">' +
+        esc(t("c.cost")) + ": " + fmtCompact(p.cost) + "</span></span>" +
+      '<span class="pcol pstock"><em>' + esc(t("c.available")) + "</em><b>" + avail + '</b><span class="psub">/ ' + qty + '</span><span class="bar-mini"><i style="width:' +
+        (qty ? clamp(Math.round((avail / qty) * 100), 2, 100) : 0) + "%;background:" +
+        (st.cls === "green" ? "#059669" : st.cls === "amber" ? "#D97706" : "#DC2626") + '"></i></span></span>' +
+      '<span class="pcol pstate">' + statusChipStock(st) +
+        (res ? '<span class="chip amber"><i></i>' + res + " " + esc(t("c.reserved").toLowerCase()) + "</span>" : "") + "</span>" +
+      '<span class="prow-acts">' +
+        '<button type="button" class="icon-btn sm" data-act="prod_stats" data-id="' + esc(p.id) + '" title="' + esc(t("ps.btn")) +
+          '" aria-label="' + esc(t("ps.btn")) + '">' + icon("chart", 14) + "</button>" +
+        prodActionsHTML(p.id) +
+        '<button type="button" class="btn btn-ghost btn-sm prow-open" data-act="prod_open" data-id="' + esc(p.id) + '">' +
+          esc(t("c.details")) + icon("chevright", 13) + "</button>" +
+      "</span>" +
+    "</div>" +
+    '<div class="vstrip">' + p.variants.map(variantStockHTML).join("") + "</div>" +
+  "</div>";
+}
+/* karta ko'rinishidagi mahsulot — rasm, narx, statistika va variantlar */
+function prodCardHTML(p) {
+  const qty = productQty(p);
+  const avail = productAvailable(p);
+  const res = p.variants.reduce((a, v) => a + reservedFor(v.id), 0);
+  const st = stockState(avail);
+  const photos = productPhotos(p);
+  return '<article class="pcard"><div class="pcard-img"><img src="' + esc(p.photo) + '" alt="' + esc(p.name) +
+      '" data-act="prod_open" data-id="' + esc(p.id) + '">' +
+      (photos.length > 1 ? '<span class="pcard-count">' + icon("image", 11) + photos.length + "</span>" : "") +
+      '<span class="pcard-flag">' + statusChipStock(st) + "</span></div>" +
+    '<div class="pcard-body"><div class="row" style="gap:6px"><span class="tiny muted mono">' + esc(p.sku) + '</span><span class="spacer"></span>' +
+      (res ? '<span class="chip amber"><i></i>' + res + "</span>" : "") + "</div>" +
+      '<b class="pcard-name">' + esc(p.name) + "</b>" + photoThumbsHTML(p) +
+      '<div class="pcard-meta">' + esc(t("cat." + p.cat)) + " · " + p.variants.length + " " + esc(t("c.variant").toLowerCase()) + "</div>" +
+      attrsInlineHTML(p, 3) +
+      '<div class="pcard-nums"><div class="pn"><span class="kpi-label">' + esc(t("c.price")) + '</span><div class="b">' + fmtMoney(p.price) + "</div>" +
+        '<span class="pcard-cost">' + esc(t("c.cost")) + ": " + fmtCompact(p.cost) + "</span></div>" +
+        '<div class="pn right"><span class="kpi-label">' + esc(t("c.available")) + '</span><div class="b">' + avail +
+        ' <span class="tiny muted">/ ' + qty + "</span></div></div></div>" +
+      '<div class="bar-mini" style="width:100%"><i style="width:' + (qty ? clamp(Math.round((avail / qty) * 100), 2, 100) : 0) +
+        "%;background:" + (st.cls === "green" ? "#059669" : st.cls === "amber" ? "#D97706" : "#DC2626") + '"></i></div>' +
+      '<div class="vstrip pcard-vars">' + p.variants.map(variantStockHTML).join("") + "</div>" +
+      pstatsBlockHTML(p) +
+      '<div class="pcard-acts-row"><button class="btn btn-ghost btn-sm" data-act="prod_open" data-id="' + p.id + '">' +
+        esc(t("c.details")) + icon("chevright", 13) + "</button>" + prodActionsHTML(p.id) + "</div>" +
+    "</div></article>";
+}
+
 PAGES.products = function () {
+  const m = stockMetrics();
   const total = state.products.length;
-  const lowCount = state.products.filter((p) => { const a = productAvailable(p); return a > 0 && a <= 3; }).length;
-  const outCount = state.products.filter((p) => productAvailable(p) <= 0).length;
   const list = visibleProducts();
-
-  const rows = list.map((p) => {
-    const qty = productQty(p);
-    const avail = productAvailable(p);
-    const res = p.variants.reduce((a, v) => a + reservedFor(v.id), 0);
-    const st = stockState(avail);
-    const open = !!ui.expanded[p.id];
-    const childRows = open ? p.variants.map((v) => {
-      const a = v.on_hand - reservedFor(v.id);
-      const vs = stockState(a);
-      return '<tr class="child-row"><td></td>' +
-        '<td><div class="row"><span style="width:9px;height:9px;border-radius:50%;background:' + (COLORS[v.color] ? COLORS[v.color].hex : "#CBD5E1") + ';border:1px solid #CBD5E1;display:inline-block"></' + 'span>' +
-        '<span style="font-size:12.5px">' + esc(colorName(v.color)) + (v.size ? " · " + esc(v.size) : "") + "</span>" +
-        '<span class="mono tiny muted">' + esc(v.id) + "</span></div></td>" +
-        '<td class="tiny muted">' + esc(p.sku) + "</td>" +
-        '<td class="right">' + v.on_hand + "</td><td>" + reservedFor(v.id) + '</td><td class="right b">' + a + "</td>" +
-        '<td><span class="chip ' + vs.cls + '"><i></i>' + esc(t(vs.key)) + "</span></td>" +
-        '<td class="right tiny muted">' + fmtMoney(p.price) + "</td></tr>";
-    }).join("") : "";
-
-    return '<tr style="cursor:pointer">' +
-      '<td style="width:30px"><button class="expander" data-act="expand" data-id="' + p.id + '">' + (open ? icon("chevdown", 14) : icon("chevright", 14)) + "</button></td>" +
-      '<td><div class="prod-cell"><img class="thumb" src="' + p.photo + '" alt="' + esc(p.name) + '">' +
-        '<div><div class="cell-main">' + esc(p.name) + '</div><div class="cell-sub mono">' + esc(p.sku) + "</div>" +
-        attrsInlineHTML(p, 2) + "</div></div></td>" +
-      "<td>" + esc(t("cat." + p.cat)) + "</td>" +
-      '<td><span class="chip slate">' + p.variants.length + " " + esc(t("c.variant").toLowerCase()) + "</span></td>" +
-      '<td class="nowrap b">' + fmtMoney(p.price) + '<div class="cell-sub">' + esc(t("c.cost")) + ": " + fmtCompact(p.cost) + "</div></td>" +
-      '<td><b style="font-size:13px">' + avail + '</b> <span class="tiny muted">/ ' + qty + "</span>" +
-        '<div class="bar-mini"><i style="width:' + (qty ? clamp(Math.round((avail / qty) * 100), 2, 100) : 0) + "%;background:" + (st.cls === "green" ? "#059669" : st.cls === "amber" ? "#D97706" : "#DC2626") + '"></i></div></td>' +
-      "<td>" + (res ? '<span class="chip amber"><i></i>' + res + " " + esc(t("c.reserved").toLowerCase()) + "</span>" : '<span class="chip slate">0</span>') + "</td>" +
-      "<td>" + statusChipStock(st) + "</td>" +
-      '<td class="right nowrap"><div class="row" style="justify-content:flex-end;gap:4px">' + prodActionsHTML(p.id) +
-        '<button class="btn btn-ghost btn-sm" data-act="prod_open" data-id="' + p.id + '">' + esc(t("c.details")) + icon("chevright", 13) + "</button></div></td></tr>" + childRows;
-  }).join("");
-
-  const cards = list.map((p) => {
-    const avail = productAvailable(p);
-    const qty = productQty(p);
-    const res = p.variants.reduce((a, v) => a + reservedFor(v.id), 0);
-    const st = stockState(avail);
-    return '<article class="pcard"><div class="pcard-img"><img src="' + p.photo + '" alt="' + esc(p.name) + '" data-act="lb_open" data-id="' + esc(p.id) + '">' +
-        '<span class="pcard-flag">' + statusChipStock(st) + "</span></div>" +
-      '<div class="pcard-body"><div class="row" style="gap:6px"><span class="tiny muted mono">' + esc(p.sku) + '</span><span class="spacer"></span>' +
-        (res ? '<span class="chip amber"><i></i>' + res + "</span>" : "") + "</div>" +
-        '<b class="pcard-name">' + esc(p.name) + '</b>' + photoThumbsHTML(p) +
-        '<div class="pcard-meta">' + esc(t("cat." + p.cat)) + " · " + p.variants.length + " " + esc(t("c.variant").toLowerCase()) + "</div>" +
-        attrsInlineHTML(p, 3) +
-        '<div class="pcard-nums"><div><span class="kpi-label">' + esc(t("c.price")) + '</span><div class="b">' + fmtMoney(p.price) + "</div></div>" +
-          '<div class="right"><span class="kpi-label">' + esc(t("c.available")) + '</span><div class="b">' + avail + ' <span class="tiny muted">/ ' + qty + "</span></div></div></div>" +
-        '<div class="bar-mini" style="width:100%"><i style="width:' + (qty ? clamp(Math.round((avail / qty) * 100), 2, 100) : 0) + "%;background:" + (st.cls === "green" ? "#059669" : st.cls === "amber" ? "#D97706" : "#DC2626") + '"></i></div>' +
-        pstatsBlockHTML(p) +
-        '<div class="pcard-acts-row"><button class="btn btn-ghost btn-sm" data-act="prod_open" data-id="' + p.id + '">' + esc(t("c.details")) + icon("chevright", 13) + "</button>" +
-          prodActionsHTML(p.id) + "</div>" +
-      "</div></article>";
-  }).join("");
+  const holdingOrders = state.orders.filter((o) => HOLDING.includes(o.status)).length;
+  const cats = [];
+  state.products.forEach((p) => { if (cats.indexOf(p.cat) < 0) cats.push(p.cat); });
+  const rows = list.map(prodRowHTML).join("");
+  const cards = list.map(prodCardHTML).join("");
 
   return pageHead(
     '<div class="searchbox" style="width:230px">' + icon("search", 15) +
       '<input id="prod-search" placeholder="' + esc(t("prod.search")) + '" value="' + esc(ui.prodSearch) + '">' +
     "</div>",
-    viewSeg("prod", ui.prodView) +
-    '<button class="btn btn-ghost" data-act="intake_open">' + icon("upload", 16) + esc(t("prod.ai_short")) + "</button>" +
-    '<button class="btn btn-primary" data-act="prod_add">' + icon("plus", 16) + esc(t("prod.add")) + "</button>"
+    '<div class="pt-acts">' +
+      viewSeg("prod", ui.prodView) +
+      '<button class="btn btn-ghost" data-act="intake_open" title="' + esc(t("prod.ai")) + '">' + icon("upload", 16) +
+        '<span class="pt-tx">' + esc(t("prod.ai_short")) + "</span></button>" +
+      '<button class="btn btn-ghost" data-act="csv_export" title="' + esc(t("inv.export")) + '" aria-label="' + esc(t("inv.export")) + '">' +
+        icon("download", 16) + '<span class="pt-tx">' + esc(t("inv.export")) + "</span></button>" +
+      '<button class="btn btn-primary" data-act="prod_add">' + icon("plus", 16) + esc(t("prod.add")) + "</button>" +
+    "</div>"
   ) +
-  '<div class="grid g3 mb12">' +
-    miniStat("products", t("prod.total"), total, "#EEF2FF", "#4338CA") +
-    miniStat("alert", t("prod.low_count"), lowCount, "#FFFBEB", "#B45309") +
-    miniStat("box", t("prod.out_count"), outCount, "#FEF2F2", "#B91C1C") +
+  /* ombor ko'rsatkichlari */
+  '<div class="inv-note">' + icon("inventory", 13) + "<span>" + esc(t("inv.formula")) +
+    '</span><span class="spacer"></span><span class="chip slate">' + esc(t("inv.wh")) + "</span></div>" +
+  '<div class="inv-kpis">' +
+    kpiCard("box", t("inv.kpi.sku"), m.variants, "#EFF6FF", "#1D4ED8", t("inv.kpi.sku_foot", { n: total }), "stock_open", "all") +
+    kpiCard("inventory", t("inv.kpi.onhand"), m.onHand, "#F1F5F9", "#334155", t("inv.kpi.onhand_foot", { n: m.variants }), "stock_open", "all") +
+    kpiCard("lock", t("inv.kpi.reserved"), m.reserved, "#FFFBEB", "#B45309", t("inv.kpi.reserved_foot", { n: holdingOrders }), "stock_open", "reserved") +
+    kpiCard("check", t("inv.kpi.avail"), m.avail, "#ECFDF5", "#047857", t("inv.kpi.avail_foot", { n: m.low }), "stock_open", "all") +
   "</div>" +
-  '<div class="pills mb12">' +
-    [["all", "prod.tab.all"], ["low", "prod.tab.low"], ["out", "prod.tab.out"]].map((x) =>
-      '<button class="pill' + (ui.prodFilter === x[0] ? " on" : "") + '" data-act="prod_filter" data-f="' + x[0] + '">' + esc(t(x[1])) + "</button>").join("") +
+  '<div class="aiinv-hero mt16"><div class="ah-tx"><span class="ah-ic">' + icon("spark", 17) + "</span>" +
+    "<div><b>" + esc(t("aiinv.hero_t")) + "</b><p>" + esc(t("aiinv.hero_d")) + "</p></div></div>" +
+    '<button class="btn btn-primary" data-act="ai_inv_open">' + icon("spark", 15) + esc(t("aiinv.title")) + "</button></div>" +
+  /* amallar qatori: holat filtri · kategoriya · qidiruv natijasi */
+  '<div class="listbar mt16">' +
+    '<div class="pills">' +
+      [["all", "prod.tab.all"], ["low", "prod.tab.low"], ["out", "prod.tab.out"]].map((x) =>
+        '<button class="pill' + (ui.prodFilter === x[0] ? " on" : "") + '" data-act="prod_filter" data-f="' + x[0] + '">' +
+          esc(t(x[1])) + "</button>").join("") +
+    "</div>" +
+    '<label class="catsel">' + icon("tag", 14) +
+      '<select id="prod-cat" aria-label="' + esc(t("c.category")) + '">' +
+        '<option value="all">' + esc(t("merged.cat_all")) + "</option>" +
+        cats.map((c) => '<option value="' + esc(c) + '"' + (ui.prodCat === c ? " selected" : "") + ">" +
+          esc(t("cat." + c)) + "</option>").join("") +
+      "</select></label>" +
+    '<span class="spacer"></span>' +
+    '<span class="chip slate">' + list.length + " / " + total + "</span>" +
   "</div>" +
   '<div class="card"><div class="card-h"><div><h2>' + esc(t("nav.catalog")) + "</h2><p>" + esc(t("page.products.sub")) + "</p></div>" +
-    '<div class="spacer"></div><span class="chip slate">' + list.length + " / " + total + "</span>" +
-    '<button class="btn btn-ghost btn-sm" data-act="intake_open">' + icon("spark", 14) + esc(t("prod.ai_short")) + "</button></div>" +
+    '<div class="spacer"></div><span class="chip slate">' + esc(t("inv.wh")) + "</span></div>" +
     (ui.prodView === "grid"
       ? '<div class="card-b">' + (cards ? '<div class="pgrid">' + cards + "</div>" : '<div class="empty">' + esc(t("con.no_results")) + "</div>") + "</div>"
-      : '<div class="card-b" style="padding:0"><div class="table-wrap"><table><thead><tr>' +
-          "<th></th><th>" + esc(t("prod.col.product")) + "</th><th>" + esc(t("c.category")) + "</th><th>" + esc(t("prod.col.variants")) + "</th>" +
-          "<th>" + esc(t("c.price")) + "</th><th>" + esc(t("prod.col.stock")) + "</th><th>" + esc(t("c.reserved")) + "</th><th>" + esc(t("c.status")) + "</th><th></th>" +
-        "</tr></thead><tbody>" + (rows || '<tr><td colspan="9" class="empty">' + esc(t("con.no_results")) + "</td></tr>") + "</tbody></table></div></div>") + "</div>" +
+      : '<div class="card-b plist-wrap">' + (list.length
+          ? '<div class="plist-head"><span>' + esc(t("prod.col.product")) + "</span><span>" + esc(t("c.category")) + "</span><span>" +
+            esc(t("prod.col.variants")) + "</span><span>" + esc(t("c.price")) + "</span><span>" + esc(t("c.available")) + "</span><span>" +
+            esc(t("c.status")) + "</span><span></span></div>" + '<div class="plist">' + rows + "</div>"
+          : '<div class="empty">' + esc(t("con.no_results")) + "</div>") + "</div>") + "</div>" +
   '<div class="card mt16"><div class="card-h"><div><h2>' + esc(t("inv.moves.title")) + "</h2><p>" + esc(t("inv.moves.sub")) + "</p></div>" +
-    '<div class="spacer"></div><button class="btn btn-ghost btn-sm" data-act="nav" data-page="inventory">' + esc(t("c.view")) + icon("chevright", 13) + "</button></div>" +
-    '<div class="card-b" style="padding:0">' + movesTable(6) + "</div></div>";
+    "</div>" + '<div class="card-b" style="padding:0">' + movesTable(8) + "</div></div>";
 };
 
 function viewSeg(kind, current) {
@@ -12540,83 +12823,6 @@ function movesTable(limit) {
     "<th class='right'>" + esc(t("inv.col.change")) + "</th><th>" + esc(t("inv.col.ref")) + "</th></tr></thead><tbody>" +
     (rows || '<tr><td colspan="5" class="empty">' + esc(t("inv.empty_moves")) + "</td></tr>") + "</tbody></table></div>";
 }
-
-PAGES.inventory = function () {
-  let onHand = 0, reserved = 0, avail = 0, skus = 0;
-  state.products.forEach((p) => {
-    skus += p.variants.length;
-    p.variants.forEach((v) => {
-      onHand += v.on_hand;
-      reserved += reservedFor(v.id);
-      avail += v.on_hand - reservedFor(v.id);
-    });
-  });
-  /* KPI kartalar ostidagi izohlar — hammasi real qoldiqdan hisoblanadi */
-  const lowVariants = state.products.reduce((n, p) => n + p.variants.filter((v) => v.on_hand - reservedFor(v.id) <= lowLimit(v)).length, 0);
-  const holdingOrders = state.orders.filter((o) => HOLDING.includes(o.status)).length;
-  const rows = state.products.map((p) => p.variants.map((v) => {
-    const r = reservedFor(v.id);
-    const a = v.on_hand - r;
-    const st = stockState(a, lowLimit(v));
-    return '<tr><td><div class="cell-main">' + esc(p.name) + '</div><div class="cell-sub mono">' + esc(p.sku) + "</div></td>" +
-      '<td><span style="width:9px;height:9px;border-radius:50%;background:' + (COLORS[v.color] ? COLORS[v.color].hex : "#CBD5E1") + ';display:inline-block;border:1px solid #CBD5E1;margin-right:6px;vertical-align:middle"></span>' + esc(colorName(v.color)) + (v.size ? " / " + esc(v.size) : "") + "</td>" +
-      '<td class="right">' + v.on_hand + "</td>" +
-      '<td class="right">' + (r ? '<span style="color:var(--ic-amber-fg);font-weight:600">' + r + "</span>" : "0") + "</td>" +
-      '<td class="right b">' + a + "</td>" +
-      '<td><div class="bar-mini" style="width:100px"><i style="width:' + clamp(Math.round((a / Math.max(1, v.on_hand)) * 100), 2, 100) + "%;background:" + (st.cls === "green" ? "#059669" : st.cls === "amber" ? "#D97706" : "#DC2626") + '"></i></div></td>' +
-      '<td><span class="chip ' + st.cls + '"><i></i>' + esc(t(st.key)) + "</span></td>" +
-      '<td class="right"><div class="row" style="justify-content:flex-end;gap:4px">' +
-        '<button type="button" class="btn btn-ghost btn-sm inv-edit-btn" data-act="inv_edit" data-vid="' + v.id + '" title="' + esc(t("inv.edit")) + '" aria-label="' + esc(t("inv.edit") + " — " + p.name) + '">' + icon("edit", 13) + '<span class="inv-edit-tx">' + esc(t("inv.edit")) + "</span></button>" +
-        prodActionsHTML(p.id) + "</div></td></tr>";
-  }).join("")).join("");
-
-  const invCards = state.products.map((p) => p.variants.map((v) => {
-    const r = reservedFor(v.id);
-    const a = v.on_hand - r;
-    const st = stockState(a, lowLimit(v));
-    return '<article class="pcard inv-card"><div class="pcard-img"><img src="' + p.photo + '" alt="' + esc(p.name) + '">' +
-        '<span class="pcard-flag">' + statusChipStock(st) + "</span></div>" +
-      '<div class="pcard-body"><div class="row" style="gap:6px"><span class="tiny muted mono">' + esc(p.sku) + '</span><span class="spacer"></span>' +
-        '<span style="width:9px;height:9px;border-radius:50%;background:' + (COLORS[v.color] ? COLORS[v.color].hex : "#CBD5E1") + ';display:inline-block"></span></div>' +
-        '<b class="pcard-name">' + esc(p.name) + '</b>' +
-        '<div class="pcard-meta">' + esc(variantLabel(v)) + "</div>" +
-        attrsInlineHTML(p, 2) +
-        '<div class="pcard-nums"><div><span class="kpi-label">' + esc(t("c.on_hand")) + '</span><div class="b">' + v.on_hand + "</div></div>" +
-          '<div><span class="kpi-label">' + esc(t("c.reserved")) + '</span><div class="b">' + r + "</div></div>" +
-          '<div class="right"><span class="kpi-label">' + esc(t("c.available")) + '</span><div class="b">' + a + "</div></div></div>" +
-        '<div class="bar-mini" style="width:100%"><i style="width:' + clamp(Math.round((a / Math.max(1, v.on_hand)) * 100), 2, 100) + "%;background:" + (st.cls === "green" ? "#059669" : st.cls === "amber" ? "#D97706" : "#DC2626") + '"></i></div>' +
-        '<div class="inv-card-actions"><button class="btn btn-soft btn-sm inv-edit-btn" data-act="inv_edit" data-vid="' + v.id + '" aria-label="' + esc(t("inv.edit") + " — " + p.name) + '">' + icon("edit", 13) + esc(t("inv.edit")) + "</button>" +
-          '<button class="btn btn-ghost btn-sm" data-act="prod_open" data-id="' + p.id + '">' + esc(t("c.details")) + icon("chevright", 13) + "</button>" +
-          prodActionsHTML(p.id) + "</div>" +
-      "</div></article>";
-  }).join("")).join("");
-
-  return pageHead(
-    '<span class="chip green"><i></i>' + esc(t("inv.formula")) + "</span>",
-    viewSeg("inv", ui.invView) +
-    '<button class="btn btn-ghost" data-act="csv_export">' + icon("download", 16) + esc(t("inv.export")) + "</button>" +
-    '<button class="btn btn-ghost" data-act="intake_open" title="' + esc(t("prod.ai")) + '">' + icon("upload", 16) + esc(t("prod.ai_short")) + "</button>" +
-    '<button class="btn btn-primary" data-act="prod_add">' + icon("plus", 16) + esc(t("prod.add")) + "</button>"
-  ) +
-  '<div class="aiinv-hero"><div class="ah-tx"><span class="ah-ic">' + icon("spark", 17) + "</span>" +
-    "<div><b>" + esc(t("aiinv.hero_t")) + "</b><p>" + esc(t("aiinv.hero_d")) + "</p></div></div>" +
-    '<button class="btn btn-primary" data-act="ai_inv_open">' + icon("spark", 15) + esc(t("aiinv.title")) + "</button></div>" +
-  '<div class="inv-kpis">' +
-    kpiCard("box", t("inv.kpi.sku"), skus, "#EFF6FF", "#1D4ED8", t("inv.kpi.sku_foot", { n: state.products.length }), "stock_open", "all") +
-    kpiCard("inventory", t("inv.kpi.onhand"), onHand, "#F1F5F9", "#334155", t("inv.kpi.onhand_foot", { n: skus }), "stock_open", "all") +
-    kpiCard("lock", t("inv.kpi.reserved"), reserved, "#FFFBEB", "#B45309", t("inv.kpi.reserved_foot", { n: holdingOrders }), "stock_open", "reserved") +
-    kpiCard("check", t("inv.kpi.avail"), avail, "#ECFDF5", "#047857", t("inv.kpi.avail_foot", { n: lowVariants }), "stock_open", "all") +
-  "</div>" +
-  '<div class="card mt16"><div class="card-h"><div><h2>' + esc(t("inv.table.title")) + "</h2><p>" + esc(t("inv.table.sub")) + '</p></div><div class="spacer"></div><span class="chip slate">' + esc(t("inv.wh")) + "</span></div>" +
-    (ui.invView === "grid"
-      ? '<div class="card-b"><div class="pgrid">' + invCards + "</div></div>"
-      : '<div class="card-b" style="padding:0"><div class="table-wrap"><table class="inv-table"><thead><tr>' +
-          "<th>" + esc(t("prod.col.product")) + "</th><th>" + esc(t("c.variant")) + "</th><th class='right'>" + esc(t("c.on_hand")) + "</th>" +
-          "<th class='right'>" + esc(t("c.reserved")) + "</th><th class='right'>" + esc(t("c.available")) + "</th><th></th><th>" + esc(t("c.status")) + "</th><th></th>" +
-        "</tr></thead><tbody>" + rows + "</tbody></table></div></div>") + "</div>" +
-  '<div class="card mt16"><div class="card-h"><div><h2>' + esc(t("inv.moves.title")) + "</h2><p>" + esc(t("inv.moves.sub")) + "</p></div></div>" +
-    '<div class="card-b" style="padding:0">' + movesTable(40) + "</div></div>";
-};
 
 /* ---------------- Ombor: bitta variantning qoldig'ini tahrirlash ---------------- */
 function inventoryEditModal(vid) {
@@ -13935,8 +14141,7 @@ PAGES.more = function () {
       "</div>" +
     "</div>" +
     '<div class="set-group more-g" id="more-catalog"><div class="set-group-h">' + esc(t("more.group.catalog")) + "</div>" +
-      moreRow("products", "nav.products", t("more.products_d", { n: state.products.length }), "products", String(state.products.length)) +
-      moreRow("inventory", "nav.inventory", t("more.inventory_d", { n: variants }), "inventory", String(variants)) +
+      moreRow("products", "nav.products", t("more.products_d", { n: state.products.length, v: variants }), "products", String(state.products.length)) +
       moreRow("pos", "nav.pos", t("more.pos_d"), "cash", "") +
       moreRow("payments", "nav.payments", t("more.payments_d", { n: pendingPay }), "payments", pendingPay ? String(pendingPay) : "", !!pendingPay) +
       moreRow("delivery", "nav.delivery", t("more.delivery_d", { n: jobs, online: dlvActive }), "delivery", jobs ? String(jobs) : "", !!jobs) +
@@ -13952,7 +14157,7 @@ PAGES.more = function () {
 };
 
 /* ---------------- telefon: tezkor qidiruv oynasi (yuqori paneldagi 🔍) ---------------- */
-const QS_PAGES = ["products", "inventory", "orders", "inbox", "payments", "delivery", "analytics", "pos", "ai", "connectors", "settings", "support"];
+const QS_PAGES = ["products", "orders", "inbox", "payments", "delivery", "analytics", "pos", "ai", "connectors", "settings", "support"];
 function pageIcon(id) {
   for (let i = 0; i < NAV.length; i++) {
     const it = NAV[i].items.filter((x) => x.id === id)[0];
@@ -16536,7 +16741,7 @@ function onClick(e) {
       break;
     }
     case "stock_filter": ui.stockFilter = el.getAttribute("data-f"); refreshStock(); break;
-    case "stock_manage": closeModal(); go("inventory"); break;
+    case "stock_manage": closeModal(); go("products"); break;
     case "kpi_open": openModal(kpiModal(el.getAttribute("data-k"))); break;
     case "customer_open": openModal(customerModal(el.getAttribute("data-name"))); break;
     case "cust_addr_edit":
@@ -16663,8 +16868,9 @@ function onClick(e) {
       ui.prodView = el.getAttribute("data-v") === "grid" ? "grid" : "list";
       setViewPref("products", ui.prodView); render(); break;
     case "view_inv":
-      ui.invView = el.getAttribute("data-v") === "grid" ? "grid" : "list";
-      setViewPref("inventory", ui.invView); render(); break;
+      /* eski tugma nomi — birlashgan sahifada bitta ko'rinish holati */
+      ui.prodView = el.getAttribute("data-v") === "grid" ? "grid" : "list";
+      setViewPref("products", ui.prodView); render(); break;
     case "view_order":
       ui.orderView = ["grid", "board"].indexOf(el.getAttribute("data-v")) >= 0 ? el.getAttribute("data-v") : "grid";
       setViewPref("orders", ui.orderView); render(); break;
@@ -16853,6 +17059,19 @@ function onClick(e) {
     case "inv_edit":
       openModal(inventoryEditModal(el.getAttribute("data-vid")));
       break;
+    case "inv_quick": {
+      /* tezkor kirim: +5 / +10 dona — omborga qo'shiladi va jurnalga yoziladi */
+      const vid = el.getAttribute("data-vid");
+      const add = Math.max(1, parseInt(el.getAttribute("data-n"), 10) || 0);
+      const found = variantById(vid);
+      if (!found) break;
+      found.variant.on_hand = Math.max(0, (parseInt(found.variant.on_hand, 10) || 0) + add);
+      pushMove("in", vid, add, t("inv.quick.ref"));
+      save();
+      render();
+      toast(t("inv.quick.done", { n: add, name: found.product.name, v: shortVariant(found.variant) }));
+      break;
+    }
     case "inv_save": {
       const vid = el.getAttribute("data-vid");
       const found = variantById(vid);
@@ -17054,6 +17273,12 @@ function onClick(e) {
 function onChange(e) {
   const el = e.target;
   const act = el.getAttribute && el.getAttribute("data-act");
+  /* «Mahsulotlar va Ombor»: kategoriya filtri */
+  if (el.id === "prod-cat") {
+    ui.prodCat = el.value || "all";
+    render();
+    return;
+  }
   /* mahsulot oynasi: soha almashsa xususiyat maydonlari qayta quriladi */
   if (el.id === "pf-niche") {
     syncProdDraft();
@@ -17341,7 +17566,7 @@ function boot() {
   if (__booted) return;
   __booted = true;
   state = load();
-  const h = (location.hash || "").replace(/^#\/?/, "");
+  const h = canonPage((location.hash || "").replace(/^#\/?/, ""));
   ui.page = PAGES[h] ? h : "dashboard";
   applyTheme();
   if (!state.conversations.some((c) => c.id === ui.activeConv)) ui.activeConv = state.conversations[0].id;
@@ -17358,7 +17583,10 @@ function boot() {
   window.addEventListener("resize", onResizeRail);
   /* Tungi rejim qat'iy: qurilma mavzusi o'zgarsa ham ilova qorong'i qoladi */
   window.addEventListener("hashchange", () => {
-    const p = (location.hash || "").replace(/^#\/?/, "");
+    const raw = (location.hash || "").replace(/^#\/?/, "");
+    const p = canonPage(raw);
+    /* birlashgan sahifa: eski #/inventory manzili #/products ga tuzatiladi */
+    if (p !== raw) location.hash = "#/" + p;
     if (PAGES[p] && p !== ui.page) { ui.page = p; render(); }
   });
   render();
