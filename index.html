@@ -3893,7 +3893,7 @@ html[data-theme] .auth.land,html[data-theme] .auth.auth--form{display:block}
 .land-badge-float b{font-size:11.5px;color:var(--ink)}
 .land-badge-float em{display:block;font-style:normal;font-size:10px;color:var(--ink-3)}
 
-.land-sec{padding:44px 0 0}
+.land-sec{padding:36px 0 0;scroll-margin-top:86px}
 .land-sec-h{max-width:36em;margin-bottom:20px}
 .land-sec-h span{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
 .land-sec-h h2{margin:8px 0 0;font-size:28px;line-height:1.2;letter-spacing:-.03em;font-weight:800;color:var(--ink)}
@@ -3912,19 +3912,21 @@ html[data-theme] .auth.land,html[data-theme] .auth.auth--form{display:block}
 .land-feat.wide{grid-column:span 3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center}
 .land-feat.wide .lf-ic{margin-bottom:2px}
 
-.land-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.land-plan{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--surface-2);display:flex;flex-direction:column;min-width:0}
+.land-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.land-plan{border:1px solid var(--line);border-radius:14px;padding:15px 16px;background:var(--surface-2);display:flex;flex-direction:column;min-width:0}
 .land-plan.hot{border-color:var(--accent-line);box-shadow:0 0 0 1px var(--accent-line),0 24px 48px -34px rgba(16,185,129,.5);background:linear-gradient(170deg,rgba(16,185,129,.08),var(--surface-2))}
 .land-plan .lp-name{display:flex;align-items:center;gap:8px}
 .land-plan .lp-name b{font-size:14px;font-weight:700;color:var(--ink)}
-.land-plan .lp-price{margin-top:12px;display:flex;align-items:baseline;gap:6px}
-.land-plan .lp-price b{font-size:27px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
-.land-plan .lp-price span{font-size:11.5px;color:var(--ink-3)}
-.land-plan .lp-year{margin-top:4px;font-size:11px;color:var(--accent);font-weight:600}
-.land-plan ul{margin:14px 0 18px;padding:0;list-style:none;display:grid;gap:7px}
-.land-plan li{display:flex;gap:7px;align-items:flex-start;font-size:12px;color:var(--ink-2);line-height:1.45}
+.land-plan .lp-price{margin-top:9px;display:flex;align-items:baseline;gap:5px}
+.land-plan .lp-price b{font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.land-plan .lp-price span{font-size:11px;color:var(--ink-3)}
+.land-plan .lp-year{margin-top:3px;font-size:10.5px;color:var(--accent);font-weight:600}
+.land-plan ul{margin:10px 0 13px;padding:0;list-style:none;display:grid;gap:5px}
+.land-plan li{display:flex;gap:6px;align-items:flex-start;font-size:11.5px;color:var(--ink-2);line-height:1.42}
 .land-plan li svg{flex:0 0 13px;color:var(--accent);margin-top:2px}
-.land-plan .btn{margin-top:auto}
+.land-plan .btn{margin-top:auto;height:34px;font-size:12.5px}
+.land-plans-common{margin:12px 0 0;font-size:11.5px;line-height:1.5;color:var(--ink-4);display:flex;gap:7px;align-items:flex-start}
+.land-plans-common svg{color:var(--accent);flex:0 0 12px;margin-top:2px}
 .land-year-toggle{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-size:11.5px;color:var(--ink-3)}
 .land-foot{margin-top:46px;padding:18px 0 0;border-top:1px solid var(--line-soft);
   display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-4)}
@@ -3961,32 +3963,39 @@ html[data-theme] .auth.auth--form{display:grid;grid-template-columns:minmax(0,1.
 .pstats-conv em,.pstats-rev em{font-style:normal;font-size:9px;color:var(--ink-4);white-space:nowrap}
 .pstats-btn{margin-top:7px;width:100%;justify-content:center;padding:0 8px;height:27px;font-size:10.5px;gap:4px}
 .ps-list{display:flex;flex-direction:column}
-.ps-head,.ps-row{display:grid;grid-template-columns:minmax(190px,1.6fr) repeat(5,minmax(64px,.7fr)) 90px minmax(92px,.8fr);
-  align-items:center;gap:10px;padding:10px 14px}
+.ps-head,.ps-row{display:grid;grid-template-columns:minmax(230px,1.8fr) repeat(5,minmax(64px,.7fr)) 90px minmax(92px,.8fr);
+  align-items:center;gap:10px;padding:8px 14px;min-height:64px}
 .ps-head{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-4);
-  border-bottom:1px solid var(--line-soft);background:var(--glass-1)}
-.ps-row{border-bottom:1px solid var(--line-soft);transition:.2s var(--ease-out)}
+  border-bottom:1px solid var(--line-soft);background:var(--glass-1);min-height:38px}
+.ps-head span:not(:first-child){text-align:right}
+.ps-head span:first-child{text-align:left}
+.ps-row{height:64px;border-bottom:1px solid var(--line-soft);transition:.2s var(--ease-out);overflow:hidden}
+.ps-sub{height:15px}
 .ps-row:last-child{border-bottom:0}
 .ps-row:hover{background:var(--glass-1)}
-.ps-prod{display:flex;align-items:center;gap:9px;min-width:0}
+.ps-prod{display:flex;align-items:center;gap:9px;min-width:0;overflow:hidden}
 .ps-prod img{width:34px;height:34px;border-radius:9px;object-fit:cover;border:1px solid var(--line);flex:0 0 34px}
-.ps-prod span{min-width:0;display:flex;flex-direction:column}
+.ps-prod span{min-width:0;display:flex;flex-direction:column;flex:1 1 auto}
+.ps-sub{display:flex;align-items:center;gap:6px;min-width:0}
 .ps-prod b{font-size:12.5px;font-weight:650;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ps-prod em{font-style:normal;font-size:10px;color:var(--ink-4)}
-.ps-top-tag{display:inline-flex;align-items:center;gap:3px;font-style:normal;font-size:9px;font-weight:700;
-  color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:1px 6px;white-space:nowrap}
-.ps-cell{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.ps-prod em{font-style:normal;font-size:10px;color:var(--ink-4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ps-top-tag{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;font-style:normal;font-size:9px;font-weight:700;
+  color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:1px 6px;
+  white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.ps-cell{display:flex;flex-direction:column;align-items:flex-end;text-align:right;line-height:1.15;min-width:0}
 .ps-cell em{font-style:normal;font-size:9.5px;color:var(--ink-4);display:none}
-.ps-cell b{font-size:12.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.ps-cell b{font-size:12.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ps-cell b.ps-conv{color:var(--accent)}
-.ps-cell.spark{display:grid;place-items:center}
+.ps-cell.spark{display:grid;place-items:center;align-items:center}
 .ps-act{display:flex;justify-content:flex-end}
 .stats-modal .modal-b{padding-top:0}
 .st-head{display:flex;align-items:center;gap:12px;min-width:0}
 .st-head img{width:44px;height:44px;border-radius:12px;object-fit:cover;border:1px solid var(--line)}
 .st-bar{display:flex;align-items:center;gap:10px;padding:10px 0 12px;flex-wrap:wrap}
 .st-seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
-.st-seg button{height:28px;padding:0 12px;background:transparent;border:0;color:var(--ink-3);font-size:11.5px;font-weight:600;cursor:pointer}
+.st-seg button{width:auto!important;height:28px;min-width:0;padding:0 12px;background:transparent;border:0;color:var(--ink-3);
+  font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.st-seg button.on{background:var(--accent-soft);color:var(--accent)}
 .st-seg button.on{background:var(--accent-soft);color:var(--accent)}
 .st-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .st-tile{border:1px solid var(--line);border-radius:12px;background:var(--glass-1);padding:10px 11px;min-width:0}
@@ -4295,6 +4304,33 @@ html[data-theme] .modal,.modal{animation:popSoft .42s var(--ease-soft) both}
 .lowline .ll-name em{font-style:normal;font-size:10px;color:var(--ink-4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .goal-modal{max-width:460px}
 
+
+/* ---------- 15. Grafik tooltip'i va teng plitkalar ---------- */
+.chart-tip{position:absolute;z-index:6;transform:translateX(-50%);pointer-events:none;
+  background:var(--surface-4,#212733);border:1px solid var(--accent-line);border-radius:8px;padding:5px 9px;
+  font-size:10.5px;font-weight:650;color:var(--ink);white-space:nowrap;
+  box-shadow:0 10px 24px -12px rgba(0,0,0,.85);transition:opacity .16s var(--ease-soft)}
+.chart-tip[hidden]{display:none}
+.ps-chart{position:relative}
+.ps-hit{fill:transparent;cursor:pointer;outline:none}
+.ps-hit.on{fill:rgba(52,211,153,.07)}
+.ps-mark line{stroke-dasharray:3 3}
+.ana-bars{position:relative}
+.ana-col{cursor:pointer;outline:none;border-radius:8px}
+.ana-col.on{background:var(--accent-soft)}
+.st-tiles{grid-auto-rows:1fr}
+.st-tile{display:flex;flex-direction:column;justify-content:center}
+.st-block-h{align-items:baseline;row-gap:6px}
+.st-block-h b{flex:0 0 auto;white-space:nowrap}
+.st-block-h span{margin-left:auto;text-align:right;overflow-wrap:anywhere}
+.st-block{margin-top:12px}
+.st-cols{gap:12px}
+
+
+/* ---------- 16. Lipillashsiz yangilash ---------- */
+html.no-anim *,html.no-anim *::before,html.no-anim *::after{animation:none!important;transition:none!important}
+html.no-anim .page,html.no-anim .auth-card{opacity:1!important;transform:none!important}
+
 /* ---------- 9. Moslashuvchanlik ---------- */
 @media (max-width:980px){
   html[data-theme] .auth.auth--form{grid-template-columns:minmax(0,1fr)}
@@ -4332,6 +4368,8 @@ html[data-theme] .modal,.modal{animation:popSoft .42s var(--ease-soft) both}
   .land-feats{grid-template-columns:minmax(0,1fr)}
   .land-feat.wide{grid-column:span 1}
   .land-sec-h h2{font-size:22px}
+  .land-plan{padding:14px 15px}
+  .land-sec{scroll-margin-top:104px}
   .land-badge-float{position:static;margin-top:10px;width:100%}
   .pf-photo{grid-template-columns:minmax(0,1fr)}
   .pf-photo-main{width:100%;height:160px}
@@ -4339,7 +4377,11 @@ html[data-theme] .modal,.modal{animation:popSoft .42s var(--ease-soft) both}
   .pd-top{grid-template-columns:minmax(0,1fr)}
   .pd-img{width:100%;height:200px}
   .pd-price-big b{font-size:21px}
-  .st-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .st-seg button{padding:0 10px}
+  .st-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .st-tile:last-child{grid-column:span 2}
+  .st-cols{gap:12px}
+  .st-block-h span{margin-left:0;flex:1 1 100%;text-align:left}
   .st-cols{grid-template-columns:minmax(0,1fr)}
   .ps-row{grid-template-columns:minmax(0,1fr) repeat(2,minmax(46px,.7fr)) minmax(78px,.9fr)}
   .ps-row .ps-cell:nth-child(4){display:none}
@@ -4396,6 +4438,10 @@ const I18N = {
 
     "c.search": "Qidirish", "c.search_ph": "Mahsulot, buyurtma yoki mijoz...",
     "c.save": "Saqlash", "c.cancel": "Bekor qilish", "c.close": "Yopish", "c.add": "Qo'shish",
+    "store.goal_title": "Oylik sotuv maqsadi",
+    "store.goal_sub": "{{store}} uchun — Panel kartasi shu summadan hisoblanadi",
+    "store.goal_hint": "Panelda shu summa ko'rsatiladi: {{sum}} so'm",
+    "goal.live": "{{sum}}",
     "set.goal_quick": "Tez tanlash:",
     "goal.mln": "mln", "goal.bln": "mlrd",
     "goal.edit_title": "Oylik sotuv maqsadi", "goal.edit_sub": "Maqsadni o'zgartirsangiz — Panel kartasi darhol yangilanadi.",
@@ -4944,11 +4990,12 @@ const I18N = {
     "plan.topup": "Hisobni to'ldirish (+{{sum}} Demo)", "plan.topup_done": "Balans to'ldirildi: +{{sum}} (demo)",
     "plan.start.f1": "Oyiga 3 000 ta AI javob", "plan.start.f2": "Instagram + Telegram",
     "plan.start.f3": "Limit tugasa Balansdan davom etadi",
+    "plan.common": "Barcha tariflarda: katalog, ombor, kuryer, chek nazorati, jamoa va hisobotlar",
     "plan.biz.f1": "Oyiga 10 000 ta AI javob", "plan.biz.f2": "Barcha kanallar: IG, TG, TG Business, veb",
-    "plan.biz.f3": "Ombor, kuryerlar va P2P chek nazorati",
-    "plan.biz.f4": "Jamoa rollari va hisobotlar",
-    "plan.pro.f1": "Oyiga 30 000+ ta AI javob", "plan.pro.f2": "Bir nechta filial va ombor",
-    "plan.pro.f3": "Jamoa rollari, audit log", "plan.pro.f4": "Ustuvor yordam 24/7",
+    "plan.biz.f3": "Bir nechta xodim va rollar",
+    "plan.biz.f4": "Bir nechta xodim va rollar",
+    "plan.pro.f1": "Oyiga 30 000 ta AI javob", "plan.pro.f2": "Bir nechta do'kon va ombor",
+    "plan.pro.f3": "Barcha kanallar + ustuvor navbat", "plan.pro.f4": "Barcha kanallar + ustuvor navbat",
     "plan.bal.f1": "Yangi do'konlar uchun — oylik to'lovsiz", "plan.bal.f2": "Hisobga pul tashlanadi, har javobdan yechiladi",
     "plan.bal.f3": "Balans tugasa bir bosishda to'ldirish",
     "side.balance": "Balans: {{sum}}", "side.ai_used": "{{used}} / {{limit}} AI javob",
@@ -5065,7 +5112,7 @@ const I18N = {
     "ps.ch.ig": "Instagram", "ps.ch.tg": "Telegram", "ps.ch.pos": "Kassa",
     "ps.foot": "Oxirgi {{n}} kun · demo ma'lumot", "ps.open": "To'liq tahlil",
     "ps.today": "Bugun", "ps.avg": "Kuniga o'rtacha ko'rish",
-    "ps.top": "Eng ko'p ko'rilgan mahsulot", "ps.link": "Mahsulotni ochish",
+    "ps.top": "Eng ko'p ko'rilgan", "ps.link": "Mahsulotni ochish",
     "niche.apparel": "Kiyim", "niche.tech": "Texnika", "niche.beauty": "Kosmetika", "niche.food": "Oziq-ovqat", "niche.other": "Boshqa",
     "qs.sub": "Mahsulot yoki bo'limni tez toping", "qs.sections": "Bo'limlar", "qs.products": "Mahsulotlar",
     "qs.empty": "«{{q}}» bo'yicha hech narsa topilmadi",
@@ -5099,6 +5146,7 @@ const I18N = {
     "note.stock_left": "{{n}} dona qoldi",
     "pd.color": "Rang", "pd.left": "{{n}} dona qoldi", "pd.out": "Tugagan",
     "pd.chosen": "Tanlangan",
+    "prod.color.other": "Boshqa rang (qo'lda yozish)",
     "prod.vm.colors": "Ranglar", "prod.vm.colors_hint": "keraklilarini bosing — bir nechta bo'ladi",
     "prod.vm.sizes": "O'lchamlar", "prod.vm.sizes_hint": "kerakli razmerlarni tanlang",
     "prod.vm.size_ph": "Boshqa razmer (46, 3XL…)", "prod.vm.total": "Jami qoldiq",
@@ -5200,6 +5248,10 @@ const I18N = {
 
     "c.search": "Search", "c.search_ph": "Search products, orders or customers...",
     "c.save": "Save", "c.cancel": "Cancel", "c.close": "Close", "c.add": "Add",
+    "store.goal_title": "Monthly sales goal",
+    "store.goal_sub": "For {{store}} — the dashboard card is calculated from this amount",
+    "store.goal_hint": "The dashboard shows this amount: {{sum}} UZS",
+    "goal.live": "{{sum}}",
     "set.goal_quick": "Quick pick:",
     "goal.mln": "M", "goal.bln": "bln",
     "goal.edit_title": "Monthly sales goal", "goal.edit_sub": "Change the goal — the dashboard card updates instantly.",
@@ -5747,11 +5799,12 @@ const I18N = {
     "plan.topup": "Top up (+{{sum}} Demo)", "plan.topup_done": "Balance topped up: +{{sum}} (demo)",
     "plan.start.f1": "3 000 AI replies a month", "plan.start.f2": "Instagram + Telegram",
     "plan.start.f3": "After the limit it continues from Balance",
+    "plan.common": "In every plan: catalogue, stock, couriers, receipt control, team and reports",
     "plan.biz.f1": "10 000 AI replies a month", "plan.biz.f2": "All channels: IG, TG, TG Business, web",
-    "plan.biz.f3": "Inventory, couriers and P2P receipt control",
-    "plan.biz.f4": "Team roles and reports",
-    "plan.pro.f1": "30 000+ AI replies a month", "plan.pro.f2": "Several branches and warehouses",
-    "plan.pro.f3": "Team roles, audit log", "plan.pro.f4": "Priority support 24/7",
+    "plan.biz.f3": "Several staff members and roles",
+    "plan.biz.f4": "Several staff members and roles",
+    "plan.pro.f1": "30 000 AI replies a month", "plan.pro.f2": "Several stores and warehouses",
+    "plan.pro.f3": "All channels + a priority queue", "plan.pro.f4": "All channels + a priority queue",
     "plan.bal.f1": "For new shops — no monthly fee", "plan.bal.f2": "Top up the account, charged per reply",
     "plan.bal.f3": "One-tap top up when the balance runs low",
     "side.balance": "Balance: {{sum}}", "side.ai_used": "{{used}} / {{limit}} AI replies",
@@ -5868,7 +5921,7 @@ const I18N = {
     "ps.ch.ig": "Instagram", "ps.ch.tg": "Telegram", "ps.ch.pos": "POS",
     "ps.foot": "Last {{n}} days · demo data", "ps.open": "Full analysis",
     "ps.today": "Today", "ps.avg": "Average views per day",
-    "ps.top": "Most viewed product", "ps.link": "Open product",
+    "ps.top": "Top product", "ps.link": "Open product",
     "niche.apparel": "Apparel", "niche.tech": "Electronics", "niche.beauty": "Beauty", "niche.food": "Food", "niche.other": "Other",
     "qs.sub": "Find a product or a section fast", "qs.sections": "Sections", "qs.products": "Products",
     "qs.empty": "Nothing found for \u201c{{q}}\u201d",
@@ -5902,6 +5955,7 @@ const I18N = {
     "note.stock_left": "{{n}} left",
     "pd.color": "Color", "pd.left": "{{n}} left", "pd.out": "Out of stock",
     "pd.chosen": "Selected",
+    "prod.color.other": "Other color (type it)",
     "prod.vm.colors": "Colors", "prod.vm.colors_hint": "tap the ones you sell — multiple allowed",
     "prod.vm.sizes": "Sizes", "prod.vm.sizes_hint": "choose the sizes you stock",
     "prod.vm.size_ph": "Other size (46, 3XL…)", "prod.vm.total": "Total stock",
@@ -6003,6 +6057,10 @@ const I18N = {
 
     "c.search": "Поиск", "c.search_ph": "Товар, заказ или клиент...",
     "c.save": "Сохранить", "c.cancel": "Отмена", "c.close": "Закрыть", "c.add": "Добавить",
+    "store.goal_title": "Месячная цель продаж",
+    "store.goal_sub": "Для «{{store}}» — карточка на панели считается от этой суммы",
+    "store.goal_hint": "На панели будет эта сумма: {{sum}} сум",
+    "goal.live": "{{sum}}",
     "set.goal_quick": "Быстрый выбор:",
     "goal.mln": "млн", "goal.bln": "млрд",
     "goal.edit_title": "Месячная цель продаж", "goal.edit_sub": "Измените цель — карточка на панели обновится сразу.",
@@ -6550,11 +6608,12 @@ const I18N = {
     "plan.topup": "Пополнить (+{{sum}} демо)", "plan.topup_done": "Баланс пополнен: +{{sum}} (демо)",
     "plan.start.f1": "3 000 AI-ответов в месяц", "plan.start.f2": "Instagram + Telegram",
     "plan.start.f3": "После лимита — продолжение из Баланса",
+    "plan.common": "Во всех тарифах: каталог, склад, курьеры, контроль чеков, команда и отчёты",
     "plan.biz.f1": "10 000 AI-ответов в месяц", "plan.biz.f2": "Все каналы: IG, TG, TG Business, сайт",
-    "plan.biz.f3": "Склад, курьеры и P2P-контроль чеков",
-    "plan.biz.f4": "Роли команды и отчёты",
-    "plan.pro.f1": "30 000+ AI-ответов в месяц", "plan.pro.f2": "Несколько филиалов и складов",
-    "plan.pro.f3": "Роли команды, журнал аудита", "plan.pro.f4": "Приоритетная поддержка 24/7",
+    "plan.biz.f3": "Несколько сотрудников и ролей",
+    "plan.biz.f4": "Несколько сотрудников и ролей",
+    "plan.pro.f1": "30 000 AI-ответов в месяц", "plan.pro.f2": "Несколько магазинов и складов",
+    "plan.pro.f3": "Все каналы + приоритетная очередь", "plan.pro.f4": "Все каналы + приоритетная очередь",
     "plan.bal.f1": "Для новых магазинов — без месячной платы", "plan.bal.f2": "Пополняете счёт, с каждого ответа списывается",
     "plan.bal.f3": "Пополнение в один клик, когда баланс кончается",
     "side.balance": "Баланс: {{sum}}", "side.ai_used": "{{used}} / {{limit}} AI-ответов",
@@ -6671,7 +6730,7 @@ const I18N = {
     "ps.ch.ig": "Instagram", "ps.ch.tg": "Telegram", "ps.ch.pos": "Касса",
     "ps.foot": "Последние {{n}} дней · демо-данные", "ps.open": "Полный анализ",
     "ps.today": "Сегодня", "ps.avg": "Просмотров в день в среднем",
-    "ps.top": "Самый просматриваемый товар", "ps.link": "Открыть товар",
+    "ps.top": "Топ товар", "ps.link": "Открыть товар",
     "niche.apparel": "Одежда", "niche.tech": "Техника", "niche.beauty": "Косметика", "niche.food": "Продукты", "niche.other": "Другое",
     "qs.sub": "Быстро найти товар или раздел", "qs.sections": "Разделы", "qs.products": "Товары",
     "qs.empty": "По запросу «{{q}}» ничего не найдено",
@@ -6705,6 +6764,7 @@ const I18N = {
     "note.stock_left": "осталось {{n}}",
     "pd.color": "Цвет", "pd.left": "осталось {{n}}", "pd.out": "Нет в наличии",
     "pd.chosen": "Выбрано",
+    "prod.color.other": "Другой цвет (впишите)",
     "prod.vm.colors": "Цвета", "prod.vm.colors_hint": "нажмите нужные — можно несколько",
     "prod.vm.sizes": "Размеры", "prod.vm.sizes_hint": "выберите нужные размеры",
     "prod.vm.size_ph": "Другой размер (46, 3XL…)", "prod.vm.total": "Всего на складе",
@@ -7394,11 +7454,11 @@ const SEED = {
     { id: "balance", name: "Balans", price: 0, payg: true, aiLimit: 0, used: 0, rollover: 0, extra: 0,
       features: ["plan.bal.f1", "plan.bal.f2", "plan.bal.f3"], current: false },
     { id: "start", name: "Start", price: 99900, weekly: 29900, yearly: 84900, aiLimit: 3000, weeklyLimit: 750, used: 1240, rollover: 120, extra: 0,
-      features: ["plan.start.f2", "plan.start.f3"], current: false },
+      features: ["plan.start.f1", "plan.start.f2", "plan.start.f3"], current: false },
     { id: "business", name: "Biznes", price: 299000, weekly: 89900, yearly: 254150, aiLimit: 10000, weeklyLimit: 2500, used: 4800, rollover: 420, extra: 0,
-      features: ["plan.biz.f2", "plan.biz.f3", "plan.biz.f4"], current: true },
+      features: ["plan.biz.f1", "plan.biz.f2", "plan.biz.f3"], current: true },
     { id: "pro", name: "Pro", price: 500000, weekly: 139900, yearly: 425000, aiLimit: 30000, weeklyLimit: 7500, used: 12480, rollover: 950, extra: 0,
-      features: ["plan.pro.f2", "plan.pro.f3", "plan.pro.f4"], current: false }
+      features: ["plan.pro.f1", "plan.pro.f2", "plan.pro.f3"], current: false }
   ],
 
   /* Yordam sahifasi: aloqa kanallari + seed qilingan murojaatlar */
@@ -8752,8 +8812,7 @@ function aiEngine(conv, raw) {
 const ROLES = [
   { id: "owner", label: "role.owner", icon: "shield" },
   { id: "operator", label: "role.operator", icon: "inbox" },
-  { id: "cashier", label: "role.cashier", icon: "cash" },
-  { id: "courier", label: "role.courier", icon: "delivery" }
+  { id: "cashier", label: "role.cashier", icon: "cash" }
 ];
 /* Har rol uchun ochiq sahifalar (Do'kon egasi — hammasi) */
 const ROLE_PAGES = {
@@ -8762,9 +8821,13 @@ const ROLE_PAGES = {
   operator: ["dashboard", "inbox", "orders", "products", "inventory", "settings", "support", "more"],
   cashier: ["dashboard", "pos", "orders", "inventory", "settings", "support", "more"],
   warehouse: ["dashboard", "products", "inventory", "orders", "settings", "support", "more"],
-  courier: ["dashboard", "delivery", "orders", "settings", "support", "more"]
+  courier: ["mydeliveries", "orders", "settings", "support", "more"]
 };
-function roleId() { return (ui && ui.role) || "owner"; }
+function roleId() {
+  const r = (ui && ui.role) || "owner";
+  /* kuryer roli kirishdan olib tashlangan — eski saqlangan holat owner'ga tushadi */
+  return ["owner", "operator", "cashier"].indexOf(r) >= 0 ? r : "owner";
+}
 function roleCan(page) {
   if (page === "more") return true;
   const list = ROLE_PAGES[roleId()] || ROLE_PAGES.owner;
@@ -8781,10 +8844,26 @@ function homePage() {
   return list.indexOf("dashboard") >= 0 ? "dashboard" : list[0];
 }
 function roleName(id) { return t("role." + (id || roleId())); }
+function roleChipCls() {
+  const r = roleId();
+  return r === "owner" ? "green" : r === "operator" ? "blue" : r === "cashier" ? "slate" : r === "courier" ? "amber" : "slate";
+}
+/* Kuryer kimligi: xodim ismi bo'yicha kuryer yozuvi (bo'lmasa — demo kuryer) */
+function myCourierId() {
+  const nm = norm((ui.user && ui.user.name) || "");
+  const hit = (state.couriers || []).find((c) => norm(c.name) === nm || norm(c.name).split(" ")[0] === nm.split(" ")[0]);
+  return hit ? hit.id : "c2";
+}
+/* Kuryerga tegishli buyurtmalar (o'ziga biriktirilgan yoki chaqirilgan) */
+function myOrders() {
+  const cid = myCourierId();
+  return state.orders.filter((o) => o.courier === cid || (o.courierCall && o.courierCall.courierId === cid));
+}
 
 const NAV = [
   { sec: "nav.main", items: [
     { id: "dashboard", icon: "dashboard", label: "nav.dashboard" },
+    { id: "mydeliveries", icon: "delivery", label: "nav.mydeliveries" },
     { id: "inbox", icon: "inbox", label: "nav.inbox" }
   ] },
   { sec: "nav.catalog", items: [
@@ -8855,7 +8934,7 @@ function sidebarHTML() {
     '<nav class="nav">' + items + "</nav>" +
     '<div class="sidebar-foot">' +
       '<div class="user-row"><div class="user-av" data-tip="' + esc(ui.user.name) + '">' + esc((ui.user.name || "M").split(" ").map((x) => x[0]).slice(0, 2).join("")) + "</div>" +
-        '<div class="user-meta"><b>' + esc(ui.user.name) + "</b><span>" + esc(ui.user.email) + "</span></div>" +
+        '<div class="user-meta"><b>' + esc(ui.user.name) + "</b><span>" + esc(roleName() + " · " + (state.business.name || "")) + "</span></div>" +
         '<button class="user-out" data-act="profile" title="' + esc(t("auth.profile")) + '" aria-label="' + esc(t("auth.profile")) + '">' + icon("user", 15) + "</button>" +
         '<button class="user-out" data-act="logout" title="' + esc(t("auth.logout")) + '" aria-label="' + esc(t("auth.logout")) + '">' + icon("logout", 15) + "</button></div>" +
       '<div class="plan-card">' +
@@ -8900,16 +8979,16 @@ function topbarHTML() {
       : "") +
     '<div class="crumb"><h1><span class="hide-mobile">' + esc(t("page." + ui.page + ".title")) + '</span><span class="only-mobile">' + esc(t("short." + ui.page)) + "</span></h1><p>" + esc(t("page." + ui.page + ".sub")) + "</p></div>" +
     '<div class="topbar-spacer"></div>' +
-    '<div class="searchbox">' + icon("search", 16) +
-      '<input id="gsearch" placeholder="' + esc(t("c.search_ph")) + '" aria-label="' + esc(t("c.search")) + '"><kbd>⌘K</kbd></div>' +
+    (roleId() === "courier" ? "" : '<div class="searchbox">' + icon("search", 16) +
+      '<input id="gsearch" placeholder="' + esc(t("c.search_ph")) + '" aria-label="' + esc(t("c.search")) + '"><kbd>⌘K</kbd></div>') +
     /* Telefon: yozish maydoni sig'maydi — ikonka bosilganda ixcham qidiruv oynasi ochiladi */
-    '<button class="icon-btn tb-search" data-act="tb_search" aria-label="' + esc(t("c.search")) + '">' + icon("search", 17) + "</button>" +
+    (roleId() === "courier" ? "" : '<button class="icon-btn tb-search" data-act="tb_search" aria-label="' + esc(t("c.search")) + '">' + icon("search", 17) + "</button>") +
     /* rejim almashtirgich (quyosh/oy) olib tashlandi — ilova faqat tungi rejimda */
     '<div class="lang-seg" role="group" aria-label="language">' +
       langs.map((l) => '<button data-act="lang" data-lang="' + l[0] + '" class="' + (lang === l[0] ? "on" : "") + '">' + l[1] + "</button>").join("") +
     "</div>" +
     '<button class="icon-btn notif-btn" data-act="notif" aria-label="' + esc(t("note.notif")) + '">' + icon("bell", 18) + notifBadgeHTML() + "</button>" +
-    '<button class="avatar" data-act="profile" title="' + esc(ui.user.name) + '">' + esc((ui.user.name || "M").split(" ").map((x) => x[0]).slice(0, 2).join("")) + "</button>" +
+    '<button class="avatar" data-act="profile" title="' + esc(ui.user.name + " · " + roleName()) + '">' + esc((ui.user.name || "M").split(" ").map((x) => x[0]).slice(0, 2).join("")) + "</button>" +
     "</header>";
 }
 
@@ -8948,22 +9027,62 @@ function authBgHTML() {
     '<div class="auth-veil" aria-hidden="true"></div>' +
     '<div class="auth-glow" aria-hidden="true"></div>';
 }
-function renderAuth() {
-  document.documentElement.lang = (state && state.lang) || "uz";
-  const view = authViewName();
-  const signup = view === "signup";
-  document.title = "SAVRIX — " + t(ui.otpOpen ? "otp.title" : view === "land" ? "land.head" : "auth.title");
-  if (view === "land") {
-    document.getElementById("app").innerHTML = '<div class="auth land">' + authBgHTML() + landingHTML() + "</div>";
-    afterAuth();
-    return;
+/* ---------------- lipillashsiz qayta chizish ----------------
+   soft=true: kirish animatsiyasi o'ynalmaydi, scroll/fokus/forma qiymatlari saqlanadi.
+   InnerHTML almashganda CSS animatsiya va transition'lar bir zumga o'chiriladi (html.no-anim). */
+function captureViewState() {
+  const st = { values: {}, checks: {}, focus: null, scrollY: 0 };
+  st.scrollY = window.scrollY || window.pageYOffset || 0;
+  document.querySelectorAll("#app input[id], #app textarea[id], #app select[id]").forEach((el) => {
+    if (el.type === "checkbox" || el.type === "radio") st.checks[el.id] = !!el.checked;
+    else st.values[el.id] = el.value;
+  });
+  const a = document.activeElement;
+  if (a && a.id && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) {
+    st.focus = { id: a.id, s: a.selectionStart, e: a.selectionEnd };
   }
-  const body = ui.otpOpen ? otpCardHTML() : (signup && ui.authStep === "niche" ? nicheStepHTML() : authCardHTML(signup));
-  document.getElementById("app").innerHTML =
-    '<div class="auth auth--form">' + authBgHTML() + authArtHTML() +
-      '<section class="auth-panel">' + body + "</section>" +
-    "</div>";
-  afterAuth();
+  return st;
+}
+function restoreViewState(st) {
+  if (!st) return;
+  Object.keys(st.values).forEach((id) => {
+    const el = document.getElementById(id);
+    if (el && el.value !== st.values[id]) el.value = st.values[id];
+  });
+  Object.keys(st.checks).forEach((id) => { const el = document.getElementById(id); if (el) el.checked = st.checks[id]; });
+  if (st.focus) {
+    const el = document.getElementById(st.focus.id);
+    if (el) { try { el.focus({ preventScroll: true }); el.setSelectionRange(st.focus.s, st.focus.e); } catch (e) {} }
+  }
+  if (st.scrollY) { try { window.scrollTo(0, st.scrollY); } catch (e) {} }
+}
+function softPaint(fn) {
+  const st = captureViewState();
+  document.documentElement.classList.add("no-anim");
+  fn();
+  restoreViewState(st);
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove("no-anim")));
+}
+
+function renderAuth(soft) {
+  const paint = () => {
+    document.documentElement.lang = (state && state.lang) || "uz";
+    const view = authViewName();
+    const signup = view === "signup";
+    document.title = "SAVRIX — " + t(ui.otpOpen ? "otp.title" : view === "land" ? "land.head" : "auth.title");
+    if (view === "land") {
+      document.getElementById("app").innerHTML = '<div class="auth land">' + authBgHTML() + landingHTML() + "</div>";
+      afterAuth();
+      return;
+    }
+    const body = ui.otpOpen ? otpCardHTML() : (signup && ui.authStep === "niche" ? nicheStepHTML() : authCardHTML(signup));
+    document.getElementById("app").innerHTML =
+      '<div class="auth auth--form">' + authBgHTML() + authArtHTML() +
+        '<section class="auth-panel">' + body + "</section>" +
+      "</div>";
+    afterAuth();
+  };
+  if (soft) softPaint(paint); else paint();
 }
 
 /* ---------------- Bosh sahifa: platforma nima qiladi va foydasi ---------------- */
@@ -9002,7 +9121,7 @@ function landPreviewHTML() {
 function landPlanCard(pid, hot) {
   const pl = (state.plans || []).find((x) => x.id === pid) || { price: 0 };
   const year = pl.yearly || Math.round((pl.price || 0) * 0.85);
-  const feats = (pl.features || []).concat(pid === "start" ? ["plan.start.f1"] : []);
+  const feats = pl.features || [];
   return '<article class="land-plan' + (hot ? " hot" : "") + '">' +
     '<div class="lp-name"><b>' + esc(t("planname." + pid)) + '</b>' +
       (hot ? '<span class="chip green">' + esc(t("plan.business.note")) + "</span>" : '<span class="chip slate">' + esc(t("plan." + (pid === "start" ? "start" : pid) + ".note")) + "</span>") +
@@ -9055,6 +9174,7 @@ function landingHTML() {
     '<section class="land-sec" id="land-plans">' +
       '<div class="land-sec-h"><span>' + esc(t("land.plans_kicker")) + "</span><h2>" + esc(t("land.plans_title")) + "</h2><p>" + esc(t("land.plans_sub")) + "</p></div>" +
       '<div class="land-plans">' + landPlanCard("start") + landPlanCard("business", true) + landPlanCard("pro") + "</div>" +
+      '<p class="land-plans-common">' + icon("check", 12) + "<span>" + esc(t("plan.common")) + "</span></p>" +
     "</section>" +
     '<footer class="land-foot"><span>' + esc(t("land.note")) + "</span><span class=\"spacer\"></span><span>" + esc(t("misc.footer")) + "</span></footer>" +
   "</div>";
@@ -9144,6 +9264,7 @@ function finishLogin(email, name, phone, role) {
   ui.authed = true;
   ui.role = role || "owner";
   ui.user = { name: name || "Mako A.", email: email || "maco@abcshop.uz", role: ui.role };
+  if (state && state.business) state.business.lastRole = ui.role;
   if (phone) ui.user.phone = phone;
   /* Ro'yxatdan o'tishda tanlangan soha do'kon profiliga saqlanadi */
   if (state && state.business && ui.niche) state.business.niche = ui.niche;
@@ -9241,7 +9362,7 @@ function profileModal() {
     '<div class="modal-b"><div class="row" style="gap:12px;padding:6px 0 14px">' +
       '<div class="avatar" style="width:46px;height:46px;font-size:15px">' + esc((ui.user.name || "M").split(" ").map((x) => x[0]).slice(0, 2).join("")) + "</div>" +
       '<div><div class="b" style="font-size:14px">' + esc(ui.user.name) + '</div><div class="tiny muted">' + esc(ui.user.email) + "</div></div>" +
-      '<div class="spacer"></div><span class="chip green"><i></i>' + esc(t("set.role.owner")) + "</span></div>" +
+      '<div class="spacer"></div><span class="chip ' + roleChipCls() + '"><i></i>' + esc(roleName()) + "</span></div>" +
       '<div class="stat-line"><span class="muted">' + esc(t("auth.store")) + "</span><b>" + esc(state.business.name) + "</b></div>" +
       '<div class="stat-line"><span class="muted">' + esc(t("app.plan")) + '</span><b>' + esc(t("planname." + currentPlan().id) + (currentPlan().payg ? "" : " · " + fmtMoney(currentPlan().price))) + '</b></div></div>' +
     '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.close")) + "</button>" +
@@ -9257,11 +9378,11 @@ const PAGES = {};
 let __lastPage = null;
 /* Sozlamalar ichidagi bo'lim ham alohida «oyna»: unga kirish/qaytish ham sahifa o'tishi kabi silliq bo'ladi */
 let __lastSec = null;
-function render() {
+function render(softForce) {
   applyTheme();
   /* Telefon/planshetda chap yon menyu ochiq bo'lsa, pastki kapsula pastga surilib yashiriladi (#32756) */
   document.body.classList.toggle("drawer-open", !!(ui.authed && ui.menuOpen));
-  if (!ui.authed) { __lastPage = null; __lastSec = null; renderAuth(); return; }
+  if (!ui.authed) { __lastPage = null; __lastSec = null; renderAuth(softForce === true); return; }
   if (!roleCan(ui.page)) ui.page = homePage();
   const page = PAGES[ui.page] || PAGES.dashboard;
   const secKey = ui.page === "settings" ? ui.setSection || "" : "";
@@ -9275,10 +9396,64 @@ function render() {
   document.documentElement.lang = state.lang;
   document.title = "SAVRIX — " + t("page." + ui.page + ".title");
   const app = document.getElementById("app");
-  app.innerHTML = '<div class="app' + (railActive() ? " rail" : "") + '">' + sidebarHTML() +
-    '<div class="shell">' + topbarHTML() + '<main class="content"><div class="page ' + (enter ? "anim-in" : "still") + '" id="page">' + page() + "</div></main></div>" +
-    mobileBarHTML() + "</div>";
-  afterRender();
+  const paint = () => {
+    app.innerHTML = '<div class="app' + (railActive() ? " rail" : "") + '">' + sidebarHTML() +
+      '<div class="shell">' + topbarHTML() + '<main class="content"><div class="page ' + (enter ? "anim-in" : "still") + '" id="page">' + page() + "</div></main></div>" +
+      mobileBarHTML() + "</div>";
+    afterRender();
+  };
+  /* sahifa/bo'lim o'zgargan bo'lsa — yumshoq kirish animatsiyasi; aks holda lipillashsiz yangilash */
+  if (enter) paint(); else softPaint(paint);
+}
+
+/* Grafik tooltip'i: nuqta/ustun ustiga hover yoki tap bo'lganda sana va qiymat chiqadi */
+function bindChartTips() {
+  document.querySelectorAll(".ps-chart, .ana-bars").forEach((chart) => {
+    if (chart.dataset.tipBound) return;
+    chart.dataset.tipBound = "1";
+    const host = chart.parentElement;
+    if (!host) return;
+    let tip = host.querySelector(":scope > .chart-tip");
+    if (!tip) {
+      tip = document.createElement("div");
+      tip.className = "chart-tip";
+      tip.hidden = true;
+      host.appendChild(tip);
+    }
+    const mark = chart.querySelector(".ps-mark");
+    const show = (el) => {
+      const text = el.getAttribute("data-tip") || "";
+      if (!text) return;
+      tip.textContent = text;
+      tip.hidden = false;
+      const hr = host.getBoundingClientRect(), er = el.getBoundingClientRect();
+      const left = clamp(((er.left + er.width / 2 - hr.left) / Math.max(1, hr.width)) * 100, 12, 88);
+      tip.style.left = left + "%";
+      tip.style.top = Math.max(0, Math.round(er.top - hr.top - (tip.offsetHeight || 0) - 6)) + "px";
+      chart.querySelectorAll("[data-tip]").forEach((x) => x.classList.toggle("on", x === el));
+      if (mark && el.classList.contains("ps-hit")) {
+        const cx = parseFloat(el.getAttribute("data-x") || "0");
+        const cy = parseFloat(el.getAttribute("data-y") || "0");
+        const ln = mark.querySelector("line"), dot = mark.querySelector("circle");
+        if (ln) { ln.setAttribute("x1", cx); ln.setAttribute("x2", cx); }
+        if (dot) { dot.setAttribute("cx", cx); dot.setAttribute("cy", cy); }
+        mark.hidden = false;
+      }
+    };
+    const hide = () => {
+      tip.hidden = true;
+      chart.querySelectorAll("[data-tip]").forEach((x) => x.classList.remove("on"));
+      if (mark && !chart.dataset.pinned) mark.hidden = true;
+    };
+    chart.querySelectorAll("[data-tip]").forEach((el) => {
+      el.addEventListener("pointerenter", () => show(el));
+      el.addEventListener("focus", () => show(el));
+      el.addEventListener("click", (e) => { e.preventDefault(); chart.dataset.pinned = "1"; show(el); });
+      el.addEventListener("pointerleave", () => { if (!chart.dataset.pinned) hide(); });
+      el.addEventListener("blur", () => { if (!chart.dataset.pinned) hide(); });
+    });
+    chart.addEventListener("pointerleave", () => { if (!chart.dataset.pinned) hide(); });
+  });
 }
 
 function afterRender() {
@@ -9295,6 +9470,7 @@ function afterRender() {
   if (ui.enterAnim) animateCounts();
   bindSpark();
   bindBars();
+  bindChartTips();
   bindKanban();
   /* joylashgan karta animatsiyasi bir marta o'ynaydi */
   if (ui.kJust) setTimeout(() => { ui.kJust = null; }, 700);
@@ -10952,10 +11128,17 @@ function phoneDelta(price, storage) {
 
 /* rang kartochkalari (ko'p tanlov) */
 function colorChipsHTML(sel, act, extraCls) {
+  /* 23 tayyor rang + ro'yxatda yo'q rangni qo'lda yozish */
+  const custom = (sel || []).filter((k) => !COLORS[k]);
   return '<div class="chips-sel">' + Object.keys(COLORS).map((k) =>
     '<button type="button" class="cchip' + (sel.indexOf(k) >= 0 ? " on" : "") + (extraCls ? " " + extraCls : "") +
       '" data-act="' + act + '" data-k="' + k + '" aria-pressed="' + (sel.indexOf(k) >= 0 ? "true" : "false") + '">' +
-      '<i style="background:' + COLORS[k].hex + '"></i>' + esc(colorName(k)) + "</button>").join("") + "</div>";
+      '<i style="background:' + COLORS[k].hex + '"></i>' + esc(colorName(k)) + "</button>").join("") +
+    custom.map((k) => '<button type="button" class="cchip on" data-act="' + act + '" data-k="' + esc(k) + '" aria-pressed="true">' +
+      '<i style="background:#CBD5E1"></i>' + esc(k) + " ×</button>").join("") + "</div>" +
+    '<div class="row wrap mt8" style="gap:6px"><input class="input" id="pf-color-new" placeholder="' + esc(t("prod.color.other")) +
+      '" style="max-width:210px;height:32px"><button type="button" class="btn btn-ghost btn-sm" data-act="pf_color_add">' +
+      icon("plus", 13) + esc(t("c.add")) + "</button></div>";
 }
 
 /* O'lcham × Rang jadvali */
@@ -10966,7 +11149,7 @@ function vmTableHTML(d) {
       esc(t("prod.vm.need")) + "</div>";
   }
   const head = '<thead><tr><th>' + esc(t("attr.size")) + "</th>" + colors.map((c) =>
-    '<th><span class="cdot" style="background:' + COLORS[c].hex + '"></span>' + esc(colorName(c)) + "</th>").join("") + "</tr></thead>";
+    '<th><span class="cdot" style="background:' + (COLORS[c] ? COLORS[c].hex : "#CBD5E1") + '"></span>' + esc(colorName(c)) + "</th>").join("") + "</tr></thead>";
   const body = sizes.map((sz, si) => '<tr><th>' + esc(sz) + "</th>" + colors.map((c, ci) => {
     const q = vmQty(d, sz, c);
     return '<td><input type="number" min="0" step="1" inputmode="numeric" class="' + (q > 0 ? "filled" : "") +
@@ -11019,7 +11202,7 @@ function prodBuilderHTML(d) {
       colorChipsHTML(ph.colors || [], "pf_ph_color") +
       '<div class="pf-vars" style="margin-top:8px">' + (ph.colors || []).map((c) =>
         '<div class="row" style="gap:10px;padding:6px 0;border-bottom:1px solid var(--line-soft)">' +
-          '<span class="cchip on" style="pointer-events:none"><i style="background:' + COLORS[c].hex + '"></i>' + esc(colorName(c)) + "</span>" +
+          '<span class="cchip cchip-mini on" style="pointer-events:none"><i style="background:' + (COLORS[c] ? COLORS[c].hex : "#CBD5E1") + '"></i>' + esc(colorName(c)) + "</span>" +
           '<span class="spacer"></span><span class="tiny muted">' + esc(t("c.on_hand")) + "</span>" +
           '<input class="input" style="max-width:96px;height:34px" type="number" min="0" id="pf-ph-q-' + c + '" value="' + (parseInt((d.phone.qty || {})[c], 10) || 0) + '">' +
         "</div>").join("") + "</div>" +
@@ -11175,6 +11358,38 @@ function productModal(pid) {
       '<span class="spacer"></span>' +
       '<button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.cancel")) + "</button>" +
       '<button class="btn btn-primary" data-act="pf_save">' + icon("check", 15) + esc(t("c.save")) + "</button></div></div>";
+}
+
+/* Muharrir ichidagi qismlarni joyida yangilash — modal butunlay qayta qurilmaydi */
+function pfRepaintMatrix() {
+  const d = ui.prodDraft;
+  if (!d || !d.vm) return;
+  const box = document.getElementById("pf-vm-box");
+  if (box) box.innerHTML = vmTableHTML(d);
+  const tot = document.getElementById("pf-vm-total");
+  if (tot) tot.textContent = String(vmTotal(d));
+  const chipsBox = document.getElementById("pf-color-chips");
+  if (chipsBox) chipsBox.innerHTML = colorChipsHTML(d.vm.colors || [], "pf_vm_color");
+  document.querySelectorAll('[data-act="pf_vm_size"]').forEach((b) => {
+    const on = (d.vm.sizes || []).indexOf(b.getAttribute("data-k")) >= 0;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+function pfRepaintPhone() {
+  const d = ui.prodDraft;
+  if (!d || !d.phone) return;
+  const chipsBox = document.getElementById("pf-ph-chips");
+  if (chipsBox) chipsBox.innerHTML = colorChipsHTML(d.phone.colors || [], "pf_ph_color");
+  const rows = document.getElementById("pf-ph-rows");
+  if (rows) {
+    rows.innerHTML = (d.phone.colors || []).map((c) =>
+      '<div class="row" style="gap:10px;padding:6px 0;border-bottom:1px solid var(--line-soft)">' +
+        '<span class="cchip cchip-mini on" style="pointer-events:none"><i style="background:' + (COLORS[c] ? COLORS[c].hex : "#CBD5E1") + '"></i>' + esc(colorName(c)) + "</span>" +
+        '<span class="spacer"></span><span class="tiny muted">' + esc(t("c.on_hand")) + "</span>" +
+        '<input class="input" style="max-width:96px;height:34px" type="number" min="0" id="pf-ph-q-' + esc(c) + '" value="' + (parseInt((d.phone.qty || {})[c], 10) || 0) + '">' +
+      "</div>").join("");
+  }
 }
 
 function saveProductDraft() {
@@ -11528,6 +11743,54 @@ function movesTable(limit) {
     "<th class='right'>" + esc(t("inv.col.change")) + "</th><th>" + esc(t("inv.col.ref")) + "</th></tr></thead><tbody>" +
     (rows || '<tr><td colspan="5" class="empty">' + esc(t("inv.empty_moves")) + "</td></tr>") + "</tbody></table></div>";
 }
+
+/* ---------------- Kuryer: faqat o'z yetkazishlari ---------------- */
+function courierOrderCard(o) {
+  const p = o.items[0] ? productById(o.items[0].pid) : null;
+  const units = o.items.reduce((a, it) => a + it.qty, 0);
+  const call = o.courierCall || {};
+  const addr = orderAddress(o) || (call && call.address) || "";
+  return '<article class="card cur-card"><div class="cur-top">' +
+      '<span class="cur-num mono">' + esc(o.num) + "</span>" +
+      '<span class="chip ' + (o.status === "delivered" ? "green" : o.status === "picked_up" ? "amber" : "blue") + '"><i></i>' + esc(t("status." + o.status)) + "</span>" +
+      '<span class="spacer"></span><span class="tiny muted">' + esc(fmtTime(o.createdAt)) + "</span></div>" +
+    '<div class="cur-who"><span class="cur-av">' + esc(String(o.customer || "?").split(" ").map((x) => x[0]).slice(0, 2).join("")) + "</span>" +
+      "<span><b>" + esc(o.customer) + "</b><span>" + esc(o.phone || (call && call.phone) || "—") + "</span></span></div>" +
+    '<div class="cur-addr">' + icon("pin", 13) + "<span>" + esc(addr || "—") + "</span></div>" +
+    '<div class="cur-items">' + icon("box", 13) + "<span>" + esc((p ? p.name : t("c.items")) + " · " + units + " " + t("c.units")) + "</span></div>" +
+    (o.note ? '<div class="cur-note">' + icon("note", 12) + "<span>" + esc(o.note) + "</span></div>" : "") +
+    '<div class="cur-acts">' +
+      (o.status !== "delivered" && o.status !== "cancelled"
+        ? '<button class="btn btn-soft btn-sm" data-act="cur_go" data-id="' + esc(o.id) + '">' + icon("delivery", 14) + esc(t("cur.go")) + "</button>" +
+          '<button class="btn btn-primary btn-sm" data-act="cur_done" data-id="' + esc(o.id) + '">' + icon("check", 14) + esc(t("cur.done")) + "</button>" +
+          '<button class="btn btn-ghost btn-sm" data-act="cur_issue" data-id="' + esc(o.id) + '">' + icon("alert", 14) + esc(t("cur.issue")) + "</button>"
+        : '<span class="chip green"><i></i>' + esc(t("cur.delivered")) + "</span>") +
+    "</div></article>";
+}
+PAGES.mydeliveries = function () {
+  const mine = myOrders();
+  const today = mine.filter((o) => sameDay(o.createdAt, ts()));
+  const road = today.filter((o) => o.status === "picked_up" || o.status === "courier_assigned");
+  const done = today.filter((o) => o.status === "delivered");
+  const next = road[0] || today.find((o) => o.status !== "delivered" && o.status !== "cancelled") || null;
+  return pageHead('<span class="chip ' + roleChipCls() + '"><i></i>' + esc(roleName()) + "</span>",
+      '<button class="btn btn-ghost btn-sm" data-act="lang" data-lang="' + (state.lang === "uz" ? "en" : state.lang === "en" ? "ru" : "uz") + '">' + icon("globe", 14) + "O'zb / EN / РУС</button>") +
+    '<div class="cur-kpis">' +
+      '<div class="cur-kpi"><em>' + esc(t("cur.k.today")) + "</em><b>" + today.length + "</b></div>" +
+      '<div class="cur-kpi amber"><em>' + esc(t("cur.k.road")) + "</em><b>" + road.length + "</b></div>" +
+      '<div class="cur-kpi green"><em>' + esc(t("cur.k.done")) + "</em><b>" + done.length + "</b></div>" +
+    "</div>" +
+    (next ? '<div class="cur-next">' + courierOrderCard(next) + "</div>" : "") +
+    '<div class="card mt16"><div class="card-h"><div><h2>' + esc(t("cur.list")) + "</h2><p>" + esc(t("cur.list_sub")) + "</p></div>" +
+      '<div class="spacer"></div><span class="chip slate">' + mine.length + "</span></div>" +
+      '<div class="card-b"><div class="cur-grid">' + (mine.length ? mine.map(courierOrderCard).join("") : '<div class="empty">' + esc(t("cur.none")) + "</div>") + "</div></div></div>";
+};
+PAGES.orders_courier = function () {
+  const mine = myOrders();
+  return pageHead('<span class="chip ' + roleChipCls() + '"><i></i>' + esc(roleName()) + "</span>", "") +
+    '<div class="card"><div class="card-h"><div><h2>' + esc(t("cur.history")) + "</h2><p>" + esc(t("cur.list_sub")) + "</p></div></div>" +
+      '<div class="card-b"><div class="cur-grid">' + (mine.length ? mine.map(courierOrderCard).join("") : '<div class="empty">' + esc(t("cur.none")) + "</div>") + "</div></div></div>";
+};
 
 PAGES.inventory = function () {
   let onHand = 0, reserved = 0, avail = 0, skus = 0;
@@ -12686,10 +12949,10 @@ function planPayModal(planId) {
           '<span class="pay-m-tx"><b>' + esc(m.name) + "</b><em>" + esc(m.sub) + "</em></span>" +
           (ui.payMethod === m.id ? '<span class="pay-m-check">' + icon("check", 13) + "</span>" : "") +
         "</button>").join("") + "</div>" +
-      (method.id === "card"
+      '<div id="pay-dyn">' + (method.id === "card"
         ? '<div class="form-grid mt12"><label class="field"><span>' + esc(t("plan.card_no")) + '</span><input class="input mono" id="pay-card" placeholder="8600 0000 0000 0000" inputmode="numeric"></label>' +
           '<label class="field"><span>' + esc(t("plan.card_exp")) + '</span><input class="input mono" id="pay-exp" placeholder="12/28" inputmode="numeric"></label></div>'
-        : '<div class="pay-note">' + icon("lock", 12) + "<span>" + esc(t("plan.pay_redirect", { method: method.name })) + "</span></div>") +
+        : '<div class="pay-note">' + icon("lock", 12) + "<span>" + esc(t("plan.pay_redirect", { method: method.name })) + "</span></div>") + "</div>" +
       '<div class="pay-total"><span>' + esc(t("plan.total")) + "</span><b>" + fmtMoney(sum) + "</b></div>" +
       '<div class="tiny muted" style="display:flex;gap:6px;align-items:flex-start;margin-top:8px">' + icon("shield", 12) + "<span>" + esc(t("plan.pay_safe")) + "</span></div>" +
     "</div>" +
@@ -12773,7 +13036,8 @@ function settingsBilling() {
         : '<span class="chip green"><i></i>' + esc(t("plan.staff_active")) + "</span>")) +
     (isOwner() ? "" : '<div class="staff-plan-note">' + icon("shield", 13) + "<span>" + esc(t("plan.staff_note")) + "</span></div>") +
     '<div class="card plans-card"><div class="card-b">' + limitCard +
-      '<div class="grid g4 plan-grid" style="gap:14px">' + plans + "</div></div></div>";
+      '<div class="grid g4 plan-grid" style="gap:14px">' + plans + "</div>" +
+      '<p class="land-plans-common" style="margin-top:14px">' + icon("check", 12) + "<span>" + esc(t("plan.common")) + "</span></p></div></div>";
 }
 
 function settingsNotif() {
@@ -13009,6 +13273,7 @@ function openModal(html) {
   /* holat chizig'i kengroq bo'lsa — joriy bosqich ko'rinadigan joyga suriladi.
      Joriy bosqich baribir to'liq ko'rinib turgan bo'lsa, chiziq surilmaydi:
      aks holda eng chapdagi nuqta kesilib qoladi. */
+  if (typeof bindChartTips === "function") bindChartTips();
   requestAnimationFrame(() => {
     const cur = document.querySelector(".ostep.cur");
     if (!cur) return;
@@ -14253,7 +14518,7 @@ function posCartHTML() {
       icon("check", 17) + "<span>" + esc(t("pos.checkout")) + "</span>" +
       (ui.posCart.length ? '<i class="pos-cta-sum">' + fmtMoney(total) + "</i>" : "") + "</button>";
 
-  return '<section class="card pos-cart-card">' +
+  return '<section class="card pos-cart-card" id="pos-cart">' +
     '<div class="pos-cart-h"><div class="pos-cart-title">' + icon("orders", 16) + "<h2>" + esc(t("pos.cart")) + "</h2>" +
       '<span class="chip slate">' + posCartCount() + " " + esc(t("pos.units")) + "</span></div>" +
       '<span class="spacer"></span>' +
@@ -14411,7 +14676,8 @@ function anaBarsHTML(hPx) {
       const on = d.online ? Math.max(3, Math.round((d.online / peak) * maxBar)) : 0;
       const po = d.pos ? Math.max(3, Math.round((d.pos / peak) * maxBar)) : 0;
       const dd = new Date(d.date);
-      return '<span class="ana-col" title="' + esc(reportDateLabel(dd) + " · " + fmtMoney(d.online + d.pos)) + '">' +
+      const tipTx = reportDateLabel(dd) + " · " + fmtMoney(d.online + d.pos);
+      return '<span class="ana-col" tabindex="0" data-tip="' + esc(tipTx) + '" title="' + esc(tipTx) + '">' +
         '<span class="ana-col-bars"><i class="on" style="height:' + on + 'px"></i>' +
           '<i class="po" style="height:' + po + 'px"></i></span>' +
         '<em>' + dd.getDate() + "</em></span>";
@@ -14593,6 +14859,12 @@ function pstatsBlockHTML(p) {
     '<button type="button" class="btn btn-ghost btn-sm pstats-btn" data-act="prod_stats" data-id="' + esc(p.id) + '">' + icon("chart", 12) + esc(t("ps.btn")) + icon("chevright", 12) + "</button></div>";
 }
 
+/* Qisqa kun yorlig'i: «27 noy» */
+function dayShort(d) {
+  const n = new Date(d);
+  return n.getDate() + " " + String(MONTHS[state.lang][n.getMonth()] || "").slice(0, 3).toLowerCase();
+}
+
 /* Grafik: ko'rishlar chizig'i + sotuv nuqtalari (7/30 kun) */
 function psChartSVG(series) {
   const W = 720, H = 190, L = 34, R = 10, T = 12, B = 26;
@@ -14623,11 +14895,22 @@ function psChartSVG(series) {
   const dots = series.map((d, i) => d.orders
     ? '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(d.views).toFixed(1) + '" r="3.4" fill="var(--canvas)" stroke="var(--accent)" stroke-width="2"><title>' + esc(d.date.getDate() + " · " + fmtNum(d.views) + " " + t("ps.views_short") + " · " + fmtNum(d.orders) + " " + t("ps.orders_short")) + "</title></circle>"
     : "").join("");
+  /* har kunning ko'rinmas ustuni: bosilganda/hoverda sana va sonlar chiqadi */
+  const hits = series.map((d, i) => {
+    const colW = W / n;
+    const tip = dayShort(d.date) + " · " + fmtNum(d.views) + " " + t("ps.views_short").toLowerCase() +
+      " · " + fmtNum(d.orders) + " " + t("ps.orders_short").toLowerCase();
+    return '<rect class="ps-hit" x="' + (x(i) - colW / 2).toFixed(1) + '" y="' + T + '" width="' + colW.toFixed(1) + '" height="' + (H - T - B) +
+      '" fill="transparent" data-tip="' + esc(tip) + '" data-x="' + x(i).toFixed(1) + '" data-y="' + y(d.views).toFixed(1) +
+      '" data-i="' + i + '" tabindex="0" role="button" aria-label="' + esc(tip) + '"></rect>';
+  }).join("");
   return '<svg class="ps-chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(t("ps.chart")) + '">' +
     grid +
     '<path d="' + area + '" fill="var(--accent-soft)"/>' +
     '<path d="' + line + '" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
-    dots + xl + "</svg>";
+    '<g class="ps-mark" hidden><line x1="0" y1="' + T + '" x2="0" y2="' + (H - B) + '" stroke="var(--accent-line)" stroke-width="1" stroke-dasharray="3 3"/>' +
+      '<circle cx="0" cy="0" r="4.2" fill="var(--canvas)" stroke="var(--accent)" stroke-width="2.4"/></g>' +
+    dots + xl + hits + "</svg>";
 }
 
 /* Analitika sahifasi: har mahsulot bo'yicha jadval */
@@ -14649,8 +14932,9 @@ function psRowsHTML() {
     rows.map((r) => {
       const f = r.f, p = r.p;
       return '<div class="ps-row"' + (r === top ? ' data-top="1"' : "") + '>' +
-        '<div class="ps-prod"><img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '"><span><b>' + esc(p.name) + '</b><em class="mono">' + esc(p.sku) + "</em></span>" +
-          (r === top ? '<i class="ps-top-tag">' + icon("trend", 10) + esc(t("ps.top")) + "</i>" : "") + "</div>" +
+        '<div class="ps-prod"><img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '"><span><b>' + esc(p.name) + '</b>' +
+          '<span class="ps-sub"><em class="mono">' + esc(p.sku) + "</em>" +
+          (r === top ? '<i class="ps-top-tag">' + icon("trend", 10) + esc(t("ps.top")) + "</i>" : "") + "</span></span></div>" +
         '<div class="ps-cell"><em>' + esc(t("ps.views")) + '</em><b>' + fmtNum(f.views30) + "</b></div>" +
         '<div class="ps-cell"><em>' + esc(t("ps.chats")) + '</em><b>' + fmtNum(f.chats30) + "</b></div>" +
         '<div class="ps-cell"><em>' + esc(t("ps.orders")) + '</em><b>' + fmtNum(f.orders) + "</b></div>" +
@@ -14828,11 +15112,24 @@ function posOrderInfoHTML(o) {
 
 /* ============ SAVRIX — events, modals glue, init ============ */
 
-function setLang(code) {
+function setLang(code, clicked) {
+  const keep = clicked || (document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute("data-act") === "lang" ? document.activeElement : null);
+  const keepLang = keep ? keep.getAttribute("data-lang") : null;
   state.lang = code;
   store.set(LS_LANG, code);
   save();
-  render();
+  /* butun ekran qayta chizilsa ham til tugmasi DOM'da qoladi: matn almashadi, kadr bo'shab qolmaydi */
+  const paint = () => {
+    if (ui.authed) render(true); else renderAuth(true);
+  };
+  paint();
+  if (keep && document.body.contains(keep)) {
+    document.querySelectorAll('[data-act="lang"][data-lang="' + keepLang + '"]').forEach((twin) => {
+      if (twin !== keep && twin.parentElement) twin.parentElement.replaceChild(keep, twin);
+    });
+    keep.classList.add("on");
+  }
+  document.querySelectorAll('[data-act="lang"]').forEach((b) => b.classList.toggle("on", b.getAttribute("data-lang") === code));
 }
 
 function simulatePayment(id) {
@@ -15051,6 +15348,13 @@ function saveBusiness() {
   render();
   if (closing) { try { window.scrollTo(0, 0); } catch (e) {} }
   toast(t("set.saved"));
+}
+
+/* Kassa savatini joyida yangilash — sahifa qayta chizilmaydi */
+function refreshPosCart() {
+  const box = document.getElementById("pos-cart");
+  if (!box) { render(true); return; }
+  box.outerHTML = posCartHTML();
 }
 
 function choosePlan(id) {
@@ -15350,7 +15654,23 @@ function onClick(e) {
     case "mbar": if (document.querySelector(".modal-back")) closeModal(); go(el.getAttribute("data-page")); break;
     case "rail": toggleRail(); break;
     case "tb_search": ui.qsQuery = ""; openModal(searchModal()); break;
-    case "auth_niche": ui.niche = el.getAttribute("data-niche") || "other"; render(); break;
+    case "auth_niche": {
+      /* tanlov joyida almashadi — karta qayta chizilmaydi, animatsiya takrorlanmaydi */
+      ui.niche = el.getAttribute("data-niche") || "other";
+      const box = document.getElementById("auth-niche");
+      if (box) {
+        box.querySelectorAll(".niche-chip").forEach((b) => {
+          const on = b.getAttribute("data-niche") === ui.niche;
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+      if (ui.authView === "signup" && ui.authStep === "niche") {
+        const btn = document.querySelector('[data-act="auth_continue"]');
+        if (btn) btn.setAttribute("data-niche", ui.niche);
+      }
+      break;
+    }
     /* bosh sahifa → Kirish / Boshlash, soha qadami va 2-qadam orasidagi o'tishlar */
     case "auth_login": ui.authMode = "signin"; ui.authView = "signin"; ui.authStep = "form"; render(); break;
     case "auth_start": ui.authMode = "signup"; ui.authView = "signup"; ui.authStep = "niche"; render(); break;
@@ -15371,7 +15691,7 @@ function onClick(e) {
       if (location.hash !== "#/" + prev) location.hash = "#/" + prev; else render();
       break;
     }
-    case "lang": setLang(el.getAttribute("data-lang")); break;
+    case "lang": setLang(el.getAttribute("data-lang"), el); break;
     case "auth_signin": submitAuth(); break;
     /* rol tanlash va demo xodim ma'lumotlarini to'ldirish */
     case "login_role": {
@@ -15590,7 +15910,7 @@ function onClick(e) {
     }
     case "prod_filter": ui.prodFilter = el.getAttribute("data-f"); render(); break;
     /* ---- Kassa (POS) ---- */
-    case "pos_add": if (posAdd(el.getAttribute("data-pid"), el.getAttribute("data-vid"), 1)) render(); break;
+    case "pos_add": if (posAdd(el.getAttribute("data-pid"), el.getAttribute("data-vid"), 1)) refreshPosCart(); break;
     case "pos_inc": {
       const l = posLineOf(el.getAttribute("data-vid"));
       if (!l) break;
@@ -15672,8 +15992,23 @@ function onClick(e) {
       const v = inp ? String(inp.value || "").trim() : "";
       if (v && (ui.prodDraft.vm.sizes || []).indexOf(v) < 0) {
         (ui.prodDraft.vm.sizes = ui.prodDraft.vm.sizes || []).push(v);
-        openModal(productModal(ui.prodDraft.id));
+        const box = document.getElementById("pf-vm-box");
+        if (box) { box.innerHTML = vmTableHTML(ui.prodDraft); const t2 = document.getElementById("pf-vm-total"); if (t2) t2.textContent = String(vmTotal(ui.prodDraft)); }
+        const inp = document.getElementById("pf-vm-size-new"); if (inp) inp.value = "";
       }
+      break;
+    }
+    /* ro'yxatda yo'q rangni qo'lda qo'shish (masalan «Mokko», «Siren») */
+    case "pf_color_add": {
+      syncProdDraft();
+      const inp = document.getElementById("pf-color-new");
+      const name = inp ? String(inp.value || "").trim() : "";
+      if (!name) break;
+      const d = ui.prodDraft;
+      const kind = catBuilder(d.cat).kind;
+      const target = kind === "phone" ? (d.phone.colors = d.phone.colors || []) : (d.vm.colors = d.vm.colors || []);
+      if (target.indexOf(name) < 0) target.push(name);
+      openModal(productModal(d.id));
       break;
     }
     case "pf_ph_color": {
@@ -15936,7 +16271,31 @@ function onClick(e) {
     case "staff_del": deleteStaff(el.getAttribute("data-id")); break;
     /* tarif to'lovi: karta, Payme, Click, Uzum Bank, Apple Pay, Google Pay */
     case "plan_pay": payPlan(el.getAttribute("data-id")); break;
-    case "pay_method": { ui.payMethod = el.getAttribute("data-m") || "card"; openModal(planPayModal(ui.payPlanId)); break; }
+    /* to'lov usuli: faqat shu oyna ichida almashadi */
+    case "pay_method": {
+      ui.payMethod = el.getAttribute("data-m") || "card";
+      const modal = document.querySelector(".pay-modal");
+      if (!modal) { openModal(planPayModal(ui.payPlanId)); break; }
+      modal.querySelectorAll(".pay-m").forEach((b) => {
+        const on = b.getAttribute("data-m") === ui.payMethod;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        const chk = b.querySelector(".pay-m-check");
+        if (on && !chk) b.insertAdjacentHTML("beforeend", '<span class="pay-m-check">' + icon("check", 13) + "</span>");
+        if (!on && chk) chk.remove();
+      });
+      const m = payMethod(ui.payMethod);
+      const dyn = document.getElementById("pay-dyn");
+      if (dyn) {
+        dyn.innerHTML = (m.id === "card"
+          ? '<div class="form-grid"><label class="field"><span>' + esc(t("plan.card_no")) + '</span><input class="input mono" id="pay-card" placeholder="8600 0000 0000 0000" inputmode="numeric"></label>' +
+            '<label class="field"><span>' + esc(t("plan.card_exp")) + '</span><input class="input mono" id="pay-exp" placeholder="12/28" inputmode="numeric"></label></div>'
+          : '<div class="pay-note">' + icon("lock", 12) + "<span>" + esc(t("plan.pay_redirect", { method: m.name })) + "</span></div>");
+      }
+      const btn = modal.querySelector('[data-act="plan_pay"]');
+      if (btn) btn.innerHTML = icon("lock", 15) + esc(t("plan.pay_btn", { method: m.name }));
+      break;
+    }
     default: break;
   }
 }
