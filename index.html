@@ -4916,11 +4916,151 @@ html.no-anim .page.anim-in,html.no-anim .page.anim-in *{animation:none!important
   .aimc-lrow.act .chip{margin-left:41px}
 }
 
+/* ============================================================
+   🔎 100 ta UX testining 4×P1 + 9×P2 tuzatishlari (2026-11-30)
+   Har blok izohida qaysi UX bandiga tegishli ekani yozilgan.
+   ============================================================ */
+
+/* --- UX-05: yuqori paneldagi qidiruv — yozganda jonli natija ro'yxati --- */
+.searchbox{position:relative}
+.gs-res{
+  position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:80;
+  width:360px;max-width:calc(100vw - 32px);
+  max-height:min(64vh,420px);overflow-y:auto;overscroll-behavior:contain;
+  padding:var(--space-2);border-radius:13px;
+  background:var(--surface-2);border:1px solid var(--glass-line-2);box-shadow:var(--sh-3);
+}
+.gs-res[hidden]{display:none}
+.gs-res .qs-row{padding:7px var(--space-2)}
+.gs-res .qs-row.sel{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent-line)}
+.gs-res .qs-row.sel .qs-ic{background:var(--accent-soft);color:var(--accent)}
+.gs-res .qs-cap:first-child{margin-top:0;padding-top:2px}
+.gs-hint{padding:var(--space-2) var(--space-2) 2px;font-size:10px;color:var(--ink-4);border-top:1px solid var(--line-soft);margin-top:var(--space-1)}
+
+/* --- UX-04: telefon Kassa (POS) — pastdagi ixcham savat paneli --- */
+.pos-mini{display:none}
+@media (max-width:767px){
+  .pos-mini{
+    position:fixed;left:10px;right:10px;
+    bottom:calc(92px + env(safe-area-inset-bottom,0px));
+    z-index:69;display:flex;align-items:center;gap:var(--space-2);
+    padding:7px;border-radius:16px;
+    background:var(--surface-2);border:1px solid var(--glass-line-2);
+    box-shadow:var(--sh-3);
+    animation:posMiniIn .26s var(--ease-out);
+  }
+  .pos-mini.empty{display:none}
+  body.drawer-open .pos-mini{display:none}
+  .pos-mini-info{
+    flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:var(--space-2);
+    background:transparent;border:0;padding:0 2px;color:var(--ink);text-align:left;cursor:pointer}
+  .pos-mini .pm-ic{position:relative;width:34px;height:34px;flex:0 0 34px;border-radius:10px;
+    display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line)}
+  .pos-mini .pm-badge{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;padding:0 4px;
+    border-radius:999px;background:var(--accent);color:var(--on-accent);
+    font-size:9.5px;font-weight:800;font-style:normal;display:grid;place-items:center;line-height:1}
+  .pos-mini .pm-t{min-width:0;display:flex;flex-direction:column;gap:1px}
+  .pos-mini .pm-t b{font-size:12px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pos-mini .pm-t span{font-size:11.5px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+  .pos-mini .pm-chev{color:var(--ink-4);display:flex;margin-left:2px}
+  .pos-mini-cta{flex:0 0 auto;height:38px;padding:0 var(--space-3);font-size:12px;gap:5px}
+  .pos-mini-cta span{display:inline}
+  /* panel ostida qolgan qatorlar ko'rinadigan bo'lsin */
+  body.has-pos-mini .content{padding-bottom:186px}
+}
+@keyframes posMiniIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* --- UX-03: mobil modal pastki qatori ekrandan chiqmasin (2×2 ixcham) --- */
+@media (max-width:560px){
+  .modal-f{flex-wrap:wrap;row-gap:var(--space-2);padding:var(--space-3) var(--space-4)}
+  .modal-f .spacer{display:none}
+  .pd-modal .modal-f{gap:var(--space-2)}
+  .pd-modal .modal-f .btn{flex:1 1 calc(50% - var(--space-2));min-width:0;justify-content:center;height:38px;font-size:12px}
+}
+
+/* --- UX-07: telefon Chat — xabar maydoni pastdagi menyu ustida turadi ---
+   Telefonda suhbat sahifasi ekran balandligiga moslashadi: xabarlar oynasi o'zi
+   aylanadi, yozish maydoni esa pastdagi menyuning ustida turadi (y=872 muammosi). */
+@media (max-width:767px){
+  .page-inbox{display:flex;flex-direction:column;
+    height:calc(100dvh - 166px);min-height:440px}
+  .page-inbox .inbox-card{flex:1;min-height:0;display:flex}
+  .page-inbox .inbox{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column}
+  .page-inbox .conv{min-width:0}
+  .page-inbox .inbox-list{flex:0 0 auto;flex-shrink:0}
+  .page-inbox .chatpane{flex:1;min-height:0;height:auto;display:flex;flex-direction:column}
+  .page-inbox .chat-head{flex:0 0 auto}
+  .page-inbox .thread{flex:1;min-height:0;overscroll-behavior:contain}
+  .page-inbox .composer{flex:0 0 auto;border-radius:0}
+  .page-inbox .composer-tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .page-inbox .composer-tools::-webkit-scrollbar{display:none}
+  .page-inbox .quick{flex:0 0 auto;white-space:nowrap}
+  /* telefonda suhbat oynasi uchun joy: sarlavha, limit chizig'i va demo izohi ixcham */
+  .page-inbox .chat-head{padding:7px 10px;gap:6px}
+  .page-inbox .chat-head .who b{font-size:12.5px;line-height:1.2}
+  .page-inbox .chat-head .who span{font-size:10.5px}
+  .page-inbox .limit-strip{padding:4px 10px;font-size:10px;gap:6px}
+  .page-inbox .demo-banner{padding:5px 9px;font-size:10.5px;line-height:1.35;gap:6px}
+  .page-inbox .demo-banner svg{width:12px;height:12px;flex:0 0 12px}
+  .page-inbox .conv-item{padding:9px 12px}
+}
+
+/* --- UX-06: telefon bosh sahifa headeri — logo va til bir qatorda --- */
+@media (max-width:430px){
+  .land-top-in{gap:6px;padding:8px 10px;flex-wrap:wrap;row-gap:6px}
+  .land-top-in .spacer{flex:1 1 0}
+  .land-top-in .lang-seg{order:0;margin-left:0;padding:2px;border-radius:9px}
+  .land-top-in .lang-seg button{padding:0 5px;min-width:0;height:24px;font-size:10px;letter-spacing:0}
+  .land-top-in .btn{height:30px;padding:0 8px;font-size:11px;gap:4px;border-radius:8px}
+  .land-top-in .btn svg{width:11px;height:11px}
+  .land-login svg{display:none}
+  .land-brand{gap:5px}
+  .land-brand .land-s{width:21px;height:21px}
+  .land-brand b{font-size:12.5px;letter-spacing:.05em}
+}
+
+/* --- UX-08: buyurtma holat chizig'i — yorliq kesilmasin ---
+   Chizig'ida qisqa nom ishlatiladi (st.short.*), to'liq nom title va aria'da qoladi;
+   shunda «Tayyorlanmoqda» ham, uzun tarjimalar ham bir qatorga sig'adi. */
+.ostep-lb{overflow-wrap:normal}
+@media (min-width:601px){
+  .ostep{width:82px}
+}
+
+/* --- UX-10: 360px — Integratsiyalar izoh chiplari kartadan chiqmasin --- */
+.con-note{min-width:0}
+.con-note .chip{white-space:normal;height:auto;max-width:100%;line-height:1.35;text-align:left;word-break:break-word}
+.con-note .chip i{flex:0 0 5px}
+
+/* --- UX-13: KPI kartalari — qiymat bo'linmaydi, raqam karta hajmiga mos --- */
+.kpi-grid .kpi-val{font-size:22px;letter-spacing:-.035em}
+.kpi-grid .kpi-foot b{white-space:nowrap}
+.kpi-accent .ka-val{font-size:17px}
+.kpi-accent .ka-foot .ka-up{white-space:nowrap}
+@media (max-width:600px){
+  .kpi-grid .kpi-val{font-size:19px}
+  .kpi-accent .ka-val{font-size:16px}
+  .kpi-grid .kpi-foot b{white-space:nowrap}
+}
+
+/* --- 360px: maqsad qatoridagi «55.5 mln qoldi» yorlig'i kesilmasin --- */
+@media (max-width:400px){
+  .seg-rest{font-size:8.5px;padding:0 3px;letter-spacing:-.02em;gap:0}
+  .prog-top{font-size:11px;gap:4px}
+}
+
+/* --- toast'lar chat maydoni va savat panelini to'sib qo'ymasin --- */
+@media (max-width:1024px){
+  body[data-page="inbox"] .toasts{top:70px!important;bottom:auto!important}
+  body.has-pos-mini .toasts{bottom:calc(172px + env(safe-area-inset-bottom,0px))!important}
+}
+
 </style>
 </head>
 <body>
 <div class="ambient" id="ambient" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span></div>
 <div id="app"></div>
+<div id="pos-mini-root"></div>
 <div id="modal-root"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <noscript><div style="padding:40px;font-family:system-ui">Bu demo uchun JavaScript yoqilgan bo‘lishi kerak.</div></noscript>
@@ -4980,6 +5120,7 @@ const I18N = {
     "staff.add": "Xodim qo'shish", "staff.add_sub": "Ism, rol, email va parol — shu bilan xodim kiradi",
     "staff.pass": "Parol", "staff.pass_note": "Parolni xodimga o'zingiz bering — u keyin o'zgartira oladi.",
     "staff.dup": "Bu email allaqachon band", "staff.added": "{{name}} qo'shildi", "staff.deleted": "{{name}} o'chirildi",
+    "staff.del_title": "Xodimni o'chirish", "staff.del_confirm": "{{name}} o'chirilsinmi? Uning kirishi ham bekor qilinadi — bu amalni qaytarib bo'lmaydi.",
     "plan.pay_title": "Tarifni to'lash", "plan.pay_sub": "To'lov usulini tanlang — demo rejimda darhol faollashadi",
     "plan.pay_with": "To'lov usuli", "plan.pay_period": "{{n}} so'm / {{period}}",
     "plan.pay_redirect": "{{method}} ilovasida tasdiqlaysiz — demo rejimda darhol",
@@ -5704,7 +5845,7 @@ const I18N = {
 
     /* --- Mobil pastki menyu va «Boshqa» sahifasi --- */
     "mbar.aria": "Asosiy menyu",
-    "mbar.panel": "Panel", "mbar.chat": "Chat", "mbar.order": "Buyurtma", "mbar.more": "Boshqa",
+    "mbar.panel": "Panel", "mbar.chat": "Chat", "mbar.order": "Buyurtma", "mbar.more": "Boshqa", "mbar.pos": "Kassa",
     "mbar.chat_tip": "{{n}} ta o'qilmagan xabar",
     "page.more.title": "Boshqa bo'limlar", "page.more.sub": "Qolgan barcha bo'limlar — bitta ro'yxatda",
     "short.more": "Boshqa",
@@ -5759,6 +5900,7 @@ const I18N = {
     "ps.top": "Eng ko'p ko'rilgan", "ps.link": "Mahsulotni ochish",
     "niche.apparel": "Kiyim", "niche.tech": "Texnika", "niche.beauty": "Kosmetika", "niche.food": "Oziq-ovqat", "niche.other": "Boshqa",
     "qs.sub": "Mahsulot yoki bo'limni tez toping", "qs.sections": "Bo'limlar", "qs.products": "Mahsulotlar",
+    "qs.orders": "Buyurtmalar", "qs.customers": "Mijozlar", "qs.hint": "↑↓ tanlash · Enter ochish",
     "qs.empty": "«{{q}}» bo'yicha hech narsa topilmadi",
     /* --- Mahsulot qo'shish/tahrirlash va soha xususiyatlari --- */
     "cat.electronics": "Texnika", "cat.beauty": "Kosmetika", "cat.food": "Oziq-ovqat", "cat.other": "Boshqa",
@@ -5919,6 +6061,7 @@ const I18N = {
     "staff.add": "Add staff", "staff.add_sub": "Name, role, email and password — that is how staff sign in",
     "staff.pass": "Password", "staff.pass_note": "Give the password to your staff member — they can change it later.",
     "staff.dup": "This email is already taken", "staff.added": "{{name}} added", "staff.deleted": "{{name}} deleted",
+    "staff.del_title": "Delete staff member", "staff.del_confirm": "Remove {{name}}? Their sign-in will be revoked — this cannot be undone.",
     "plan.pay_title": "Pay for the plan", "plan.pay_sub": "Choose a payment method — in demo it activates instantly",
     "plan.pay_with": "Payment method", "plan.pay_period": "{{n}} UZS / {{period}}",
     "plan.pay_redirect": "Confirm in the {{method}} app — instant in demo",
@@ -6642,7 +6785,7 @@ const I18N = {
 
     /* --- Mobile bottom menu and the “More” page --- */
     "mbar.aria": "Main menu",
-    "mbar.panel": "Home", "mbar.chat": "Chat", "mbar.order": "Orders", "mbar.more": "More",
+    "mbar.panel": "Home", "mbar.chat": "Chat", "mbar.order": "Orders", "mbar.more": "More", "mbar.pos": "Register",
     "mbar.chat_tip": "{{n}} unread messages",
     "page.more.title": "More sections", "page.more.sub": "Every remaining section in one clean list",
     "short.more": "More",
@@ -6697,6 +6840,7 @@ const I18N = {
     "ps.top": "Top product", "ps.link": "Open product",
     "niche.apparel": "Apparel", "niche.tech": "Electronics", "niche.beauty": "Beauty", "niche.food": "Food", "niche.other": "Other",
     "qs.sub": "Find a product or a section fast", "qs.sections": "Sections", "qs.products": "Products",
+    "qs.orders": "Orders", "qs.customers": "Customers", "qs.hint": "↑↓ to choose · Enter to open",
     "qs.empty": "Nothing found for \u201c{{q}}\u201d",
     /* --- Product create/edit and niche attributes --- */
     "cat.electronics": "Electronics", "cat.beauty": "Beauty", "cat.food": "Food", "cat.other": "Other",
@@ -6857,6 +7001,7 @@ const I18N = {
     "staff.add": "Добавить сотрудника", "staff.add_sub": "Имя, роль, email и пароль — так сотрудник входит",
     "staff.pass": "Пароль", "staff.pass_note": "Передайте пароль сотруднику — позже он сможет его изменить.",
     "staff.dup": "Этот email уже занят", "staff.added": "{{name}} добавлен", "staff.deleted": "{{name}} удалён",
+    "staff.del_title": "Удалить сотрудника", "staff.del_confirm": "Удалить {{name}}? Вход будет отозван — действие нельзя отменить.",
     "plan.pay_title": "Оплата тарифа", "plan.pay_sub": "Выберите способ оплаты — в демо активируется сразу",
     "plan.pay_with": "Способ оплаты", "plan.pay_period": "{{n}} сум / {{period}}",
     "plan.pay_redirect": "Подтвердите в приложении {{method}} — в демо сразу",
@@ -7580,7 +7725,7 @@ const I18N = {
 
     /* --- Мобильное нижнее меню и страница «Ещё» --- */
     "mbar.aria": "Главное меню",
-    "mbar.panel": "Панель", "mbar.chat": "Чат", "mbar.order": "Заказ", "mbar.more": "Ещё",
+    "mbar.panel": "Панель", "mbar.chat": "Чат", "mbar.order": "Заказ", "mbar.more": "Ещё", "mbar.pos": "Касса",
     "mbar.chat_tip": "{{n}} непрочитанных сообщений",
     "page.more.title": "Остальные разделы", "page.more.sub": "Все оставшиеся разделы одним чистым списком",
     "short.more": "Ещё",
@@ -7635,6 +7780,7 @@ const I18N = {
     "ps.top": "Топ товар", "ps.link": "Открыть товар",
     "niche.apparel": "Одежда", "niche.tech": "Техника", "niche.beauty": "Косметика", "niche.food": "Продукты", "niche.other": "Другое",
     "qs.sub": "Быстро найти товар или раздел", "qs.sections": "Разделы", "qs.products": "Товары",
+    "qs.orders": "Заказы", "qs.customers": "Клиенты", "qs.hint": "↑↓ выбрать · Enter открыть",
     "qs.empty": "По запросу «{{q}}» ничего не найдено",
     /* --- Товар: добавление/редактирование и атрибуты сферы --- */
     "cat.electronics": "Техника", "cat.beauty": "Косметика", "cat.food": "Продукты", "cat.other": "Другое",
@@ -8472,20 +8618,34 @@ function phoneModel(brandId, modelName) {
   return b.models.find((m) => m.name === modelName) || b.models[0];
 }
 function phoneTypes(brandId, modelName) { return phoneModel(brandId, modelName).types; }
-/* modelga (va torga) mos xotiralar: 64GB–2TB chegarasida faqat o'sha qurilmada bo'lganlari */
+/* modelga (va torga) mos xotiralar: 64GB–2TB chegarasida faqat o'sha qurilmada bo'lganlari.
+   Apple'ning rasmiy ro'yxatlari asosida (Pro/Pro Max va oddiy model har xil). */
 function phoneStorageList(brandId, modelName, type) {
   const tp = type || "Asl o'zi";
   const m = String(modelName || "");
   if (brandId === "iphone") {
-    if (/^iPhone (7|8|X|XR|XS)( |$)/.test(m) && !/^(iPhone 17|iPhone 18)/.test(m)) return ["64GB", "128GB", "256GB"];
-    if (/^iPhone (11|12)( |$)/.test(m)) return ["64GB", "128GB", "256GB", "512GB"];
-    if (/^iPhone (13|14)( |$)/.test(m)) return ["128GB", "256GB", "512GB"];
-    if (/^iPhone (15|16)( |$)/.test(m)) return (tp === "Pro" || tp === "Pro Max")
-      ? ["256GB", "512GB", "1TB"] : ["128GB", "256GB", "512GB"];
+    /* 7–XS: oxirgi 512GB faqat XS/XS Max'da */
+    if (/^iPhone 7( |$)/.test(m)) return ["32GB", "128GB", "256GB"];
+    if (/^iPhone 8( |$)/.test(m) || /^iPhone X( |$)/.test(m)) return ["64GB", "256GB"];
+    if (/^iPhone XR$/.test(m)) return ["64GB", "128GB", "256GB"];
+    if (/^iPhone XS( |$)/.test(m)) return ["64GB", "256GB", "512GB"];
+    /* 11–12: oddiy model 64→256, Pro 512GB gacha */
+    if (/^iPhone 11( |$)/.test(m)) return /Pro/.test(tp) ? ["64GB", "256GB", "512GB"] : ["64GB", "128GB", "256GB"];
+    if (/^iPhone 12( |$)/.test(m)) return /Pro/.test(tp) ? ["128GB", "256GB", "512GB"] : ["64GB", "128GB", "256GB"];
+    /* 13–14: 128GB dan boshlanadi, Pro 1TB gacha */
+    if (/^iPhone (13|14)( |$)/.test(m)) return /Pro/.test(tp) ? ["128GB", "256GB", "512GB", "1TB"] : ["128GB", "256GB", "512GB"];
+    /* 15–16: Pro Max 2TB siz, Pro 1TB gacha */
+    if (/^iPhone (15|16)( |$)/.test(m)) {
+      if (/Pro Max/.test(tp)) return ["256GB", "512GB", "1TB"];
+      if (/Pro/.test(tp)) return ["128GB", "256GB", "512GB", "1TB"];
+      return ["128GB", "256GB", "512GB"];
+    }
+    /* 17–18: oddiy model 256GB dan, Pro Max 2TB gacha, Air — 1TB gacha */
     if (/^iPhone (17|18)( |$)/.test(m) || /^iPhone Air$/.test(m)) {
+      if (/Pro Max/.test(tp)) return ["256GB", "512GB", "1TB", "2TB"];
+      if (/Pro/.test(tp)) return ["256GB", "512GB", "1TB"];
       if (tp === "Air") return ["256GB", "512GB", "1TB"];
-      return (tp === "Pro" || tp === "Pro Max")
-        ? ["256GB", "512GB", "1TB", "2TB"] : ["128GB", "256GB", "512GB"];
+      return ["256GB", "512GB"];
     }
     return PHONE_STORAGE;
   }
@@ -8886,6 +9046,7 @@ const P = {
   download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
   external: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="m15 3 6 6"/><path d="M10 14 21 3"/>',
   chevdown: '<path d="m6 9 6 6 6-6"/>',
+  chevup: '<path d="m18 15-6-6-6 6"/>',
   chevright: '<path d="m9 6 6 6-6 6"/>',
   chevleft: '<path d="m15 6-6 6 6 6"/>',
   spark: '<path d="M12 2l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>',
@@ -10067,10 +10228,15 @@ function sidebarHTML() {
 /* Telefon va planshet (<= 1024px): 4 tugma — Panel · Chat · Buyurtma · Boshqa.
    Kompyuterda (> 1024px) kapsula ko'rinmaydi, chap yon menyu ishlaydi. */
 function mobileBarHTML() {
-  const onMore = ui.page !== "dashboard" && ui.page !== "inbox" && ui.page !== "orders";
+  const onMore = ui.page !== "dashboard" && ui.page !== "inbox" && ui.page !== "orders" && ui.page !== "pos";
+  /* operator/kassir uchun Chat o'rniga o'z asosiy ish vositasi turadi:
+     kassir telefonda bir bosishda Kassa (POS) ga o'tadi */
+  const mid = roleCan("inbox")
+    ? { page: "inbox", ic: "inbox", lb: "mbar.chat", on: ui.page === "inbox", badge: unreadTotal(), tone: "" }
+    : { page: "pos", ic: "cash", lb: "mbar.pos", on: ui.page === "pos" };
   const items = [
     { page: "dashboard", ic: "dashboard", lb: "mbar.panel", on: ui.page === "dashboard" },
-    { page: "inbox", ic: "inbox", lb: "mbar.chat", on: ui.page === "inbox", badge: unreadTotal(), tone: "" },
+    mid,
     { page: "orders", ic: "orders", lb: "mbar.order", on: ui.page === "orders", badge: pendingOrders(), tone: "warn" },
     { page: "more", ic: "dots", lb: "mbar.more", on: onMore }
   ].filter((it) => roleCan(it.page));
@@ -10097,8 +10263,9 @@ function topbarHTML() {
       : "") +
     '<div class="crumb"><h1><span class="hide-mobile">' + esc(t("page." + ui.page + ".title")) + '</span><span class="only-mobile">' + esc(t("short." + ui.page)) + "</span></h1><p>" + esc(t("page." + ui.page + ".sub")) + "</p></div>" +
     '<div class="topbar-spacer"></div>' +
-    (roleId() === "courier" ? "" : '<div class="searchbox">' + icon("search", 16) +
-      '<input id="gsearch" placeholder="' + esc(t("c.search_ph")) + '" aria-label="' + esc(t("c.search")) + '"><kbd>⌘K</kbd></div>') +
+    (roleId() === "courier" ? "" : '<div class="searchbox" id="gs-wrap">' + icon("search", 16) +
+      '<input id="gsearch" placeholder="' + esc(t("c.search_ph")) + '" aria-label="' + esc(t("c.search")) + '" autocomplete="off"><kbd>⌘K</kbd>' +
+      '<div class="gs-res search-res" id="gs-res" role="listbox" aria-label="' + esc(t("c.search")) + '" hidden></div></div>') +
     /* Telefon: yozish maydoni sig'maydi — ikonka bosilganda ixcham qidiruv oynasi ochiladi */
     (roleId() === "courier" ? "" : '<button class="icon-btn tb-search" data-act="tb_search" aria-label="' + esc(t("c.search")) + '">' + icon("search", 17) + "</button>") +
     /* rejim almashtirgich (quyosh/oy) olib tashlandi — ilova faqat tungi rejimda */
@@ -10518,8 +10685,9 @@ function render(softForce) {
   document.title = "SAVRIX — " + t("page." + ui.page + ".title");
   const app = document.getElementById("app");
   const paint = () => {
+    document.body.setAttribute("data-page", ui.page);
     app.innerHTML = '<div class="app' + (railActive() ? " rail" : "") + '">' + sidebarHTML() +
-      '<div class="shell">' + topbarHTML() + '<main class="content"><div class="page ' + (enter ? "anim-in" : "still") + '" id="page">' + page() + "</div></main></div>" +
+      '<div class="shell">' + topbarHTML() + '<main class="content"><div class="page page-' + ui.page + ' ' + (enter ? "anim-in" : "still") + '" id="page">' + page() + "</div></main></div>" +
       mobileBarHTML() + "</div>";
     afterRender();
   };
@@ -10530,7 +10698,8 @@ function render(softForce) {
   const pageEl = document.querySelector(".app .shell main.content #page");
   if (!pageEl) { paint(); return; }
   softPaint(() => {
-    pageEl.className = "page still";
+    document.body.setAttribute("data-page", ui.page);
+    pageEl.className = "page page-" + ui.page + " still";
     pageEl.innerHTML = page();
     const tb = document.querySelector(".app .shell > .topbar");
     if (tb) {
@@ -10538,6 +10707,14 @@ function render(softForce) {
       wrap.innerHTML = topbarHTML();
       const fresh = wrap.firstElementChild;
       if (fresh) tb.replaceWith(fresh);
+    }
+    /* pastki kapsula ham yangilanadi (badge, rol va faol tugma o'zgarishi) */
+    const pill = document.getElementById("mpill");
+    if (pill) {
+      const wrap2 = document.createElement("div");
+      wrap2.innerHTML = mobileBarHTML();
+      const fresh2 = wrap2.firstElementChild;
+      if (fresh2) pill.replaceWith(fresh2);
     }
     afterRender();
   });
@@ -10628,14 +10805,55 @@ function afterRender() {
   const gs = document.getElementById("gsearch");
   if (gs) {
     gs.value = ui.prodSearch || "";
+    gs.addEventListener("input", () => { ui.gsIdx = -1; gsRender(); });
+    gs.addEventListener("focus", () => { if (gs.value.trim()) gsRender(); });
     gs.addEventListener("keydown", (e) => {
+      const box = document.getElementById("gs-res");
+      const open = box && !box.hidden;
+      const rows = open ? [].slice.call(box.querySelectorAll(".gs-row")) : [];
+      if (e.key === "ArrowDown" && rows.length) {
+        e.preventDefault();
+        ui.gsIdx = (ui.gsIdx + 1) % rows.length; gsMark(); return;
+      }
+      if (e.key === "ArrowUp" && rows.length) {
+        e.preventDefault();
+        ui.gsIdx = ui.gsIdx <= 0 ? rows.length - 1 : ui.gsIdx - 1; gsMark(); return;
+      }
+      if (e.key === "Escape") { gsClose(); return; }
       if (e.key === "Enter") {
+        /* tanlangan natija bo'lsa — o'sha ochiladi, aks holda Mahsulotlar sahifasida qidiruv */
+        if (rows.length && ui.gsIdx >= 0 && rows[ui.gsIdx]) {
+          e.preventDefault();
+          const target = rows[ui.gsIdx];
+          /* avval bosiladi (element hali DOM'da), keyin oyna yopiladi */
+          target.click();
+          gsClose();
+          return;
+        }
+        gsClose();
         ui.prodSearch = gs.value.trim();
         ui.prodFilter = "all";
         go("products");
       }
     });
+    /* natija bosilganda oyna yopiladi; tashqariga bosilganda ham */
+    const box = document.getElementById("gs-res");
+    if (box && !box.dataset.bound) {
+      box.dataset.bound = "1";
+      box.addEventListener("click", () => gsClose());
+    }
+    if (!window.__gsOutside) {
+      window.__gsOutside = "1";
+      document.addEventListener("pointerdown", (e) => {
+        const wrap = document.getElementById("gs-wrap");
+        if (wrap && !wrap.contains(e.target)) gsClose();
+      });
+    }
   }
+  /* pastki kapsula va POS savat paneli holati */
+  const miniRoot = document.getElementById("pos-mini-root");
+  if (miniRoot) miniRoot.innerHTML = (ui.authed && ui.page === "pos") ? posMiniHTML() : "";
+  syncPosMini();
 }
 
 /* Yon menyu holati: yig'ilgan (ikonkali ustun) yoki to'liq. Butun ilova qayta chizilmaydi —
@@ -12004,7 +12222,7 @@ PAGES.inbox = function () {
     "</div>" +
     '<span class="chip green chan-live"><i></i>Instagram · Telegram Bot · Telegram Business</span>' +
     "</div>" +
-    '<div class="card" style="overflow:hidden"><div class="inbox">' +
+    '<div class="card inbox-card" style="overflow:hidden"><div class="inbox">' +
     '<div class="inbox-list"><div class="inbox-tools"><div class="searchbox" style="width:100%">' + icon("search", 15) +
       '<input placeholder="' + esc(t("c.search_ph")) + '" aria-label="search"></div></div>' +
       '<div class="conv">' + conversationList() + "</div></div>" +
@@ -14661,7 +14879,7 @@ PAGES.connectors = function () {
     '<div class="card-b"><div class="pills mb12">' + pills.map((p) =>
       '<button class="pill' + (ui.conFilter === p[0] ? " on" : "") + '" data-act="con_filter" data-f="' + p[0] + '">' + esc(t(p[1])) + "</button>").join("") + "</div>" +
       '<div class="connector-grid">' + (list.length ? list.map(connectorCard).join("") : '<div class="empty">' + esc(t("con.no_results")) + "</div>") + "</div></div></div>" +
-  '<div class="card mt16"><div class="card-b row wrap" style="gap:8px"><span class="chip slate">Meta Graph API</span><span class="chip slate">Bot API</span><span class="chip slate">Telegram Business API</span>' +
+  '<div class="card mt16 con-note"><div class="card-b row wrap" style="gap:8px"><span class="chip slate">Meta Graph API</span><span class="chip slate">Bot API</span><span class="chip slate">Telegram Business API</span>' +
     '<span class="chip slate">Payme Merchant API</span><span class="chip slate">Click Shop API</span>' +
     '<span class="chip amber"><i></i>' + esc(t("ai.rule.noprice")) + "</span></div></div>";
 };
@@ -15003,6 +15221,21 @@ function settingsTeam() {
       "</tr></thead><tbody>" + roleRows + "</tbody></table></div></div></div>";
 }
 
+/* Xodimni o'chirish tasdig'i — mahsulot o'chirishdagidek: bitta bosishda o'chib ketmaydi */
+function confirmStaffDeleteModal(id) {
+  const st = (state.staff || []).find((x) => x.id === id);
+  if (!st) return "";
+  return '<div class="modal" role="dialog" aria-modal="true">' +
+    '<div class="modal-h"><div><h3>' + esc(t("staff.del_title")) + "</h3><p>" + esc(st.name) + " · " + esc(t("set.role." + st.role)) + "</p></div>" +
+      '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b"><div class="del-warn">' + icon("alert", 16) + "<span>" + esc(t("staff.del_confirm", { name: st.name })) + "</span></div>" +
+      '<div class="staff-row plain"><span class="sr-av">' + esc(st.name.split(" ").map((x) => x[0]).slice(0, 2).join("")) + "</span>" +
+        '<span class="sr-tx"><b>' + esc(st.name) + "</b><span>" + esc(st.email) + "</span></span>" +
+        '<span class="chip ' + (st.role === "operator" ? "blue" : st.role === "cashier" ? "violet" : "slate") + '">' + esc(t("set.role." + st.role)) + "</span></div></div>" +
+    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.cancel")) + "</button>" +
+      '<button class="btn btn-danger" data-act="staff_del_do" data-id="' + esc(st.id) + '">' + icon("trash", 15) + esc(t("c.delete")) + "</button></div></div>";
+}
+
 /* Yangi xodim: ism, rol, email, parol */
 function staffAddModal() {
   const roles = ["operator", "cashier"];
@@ -15041,7 +15274,7 @@ function settingsSecurity() {
 }
 
 PAGES.settings = function () {
-  const sec = ui.setSection || "";
+  let sec = ui.setSection || "";
   if (sec === "profile") return settingsProfile();
   if (sec === "stores") return settingsStores();
   if (sec === "billing") return settingsBilling();
@@ -15061,7 +15294,10 @@ function moreRow(page, titleKey, desc, ic, val, badge) {
     '<span class="srow-chev">' + icon("chevright", 16) + "</span></button>";
 }
 /* Telefon navigatsiyasi: yon menyu yo'q — do'kon, profil va barcha bo'limlar shu sahifada.
-   Panel · Chat · Buyurtma pastdagi kapsulada, qolgan hammasi shu yerda (#rail/mobil). */
+   Panel · Chat · Buyurtma pastdagi kapsulada, qolgan hammasi shu yerda (#rail/mobil).
+   Faqat rolga ruxsat etilgan bo'lim chiqadi: operator/kassir taqiqlangan bo'limni
+   (Kassa, To'lovlar, Yetkazib berish, Analitika, AI, Integratsiyalar) va ularning
+   sonlarini umuman ko'rmaydi — yon menyu NAV bilan bir xil qoida. */
 PAGES.more = function () {
   const a = state.aiSettings || {};
   const h = storeHours();
@@ -15081,6 +15317,14 @@ PAGES.more = function () {
   const planPct = plan.payg ? walletPct() : Math.min(100, Math.round(((plan.used || 0) / Math.max(1, planTotal)) * 100));
   const planUse = plan.payg ? t("side.balance", { sum: fmtMoney(state.wallet.balance) })
     : t("side.ai_used", { used: fmtNum(plan.used || 0), limit: fmtNum(planTotal) });
+  /* ruxsatsiz bo'lim qatori butunlay tushiriladi (soni, izohi bilan) */
+  const row = (page, titleKey, desc, ic, val, badge) =>
+    roleCan(page) ? moreRow(page, titleKey, desc, ic, val, badge) : "";
+  const group = (id, titleKey, rows) => {
+    const body = rows.join("");
+    if (!body) return "";
+    return '<div class="set-group more-g" id="' + id + '"><div class="set-group-h">' + esc(t(titleKey)) + "</div>" + body + "</div>";
+  };
   return '<div class="more-top">' +
       /* 1) do'kon tanlash: joriy do'kon + almashtirish / yangi do'kon */
       '<div class="mcard" id="more-store">' +
@@ -15111,19 +15355,19 @@ PAGES.more = function () {
         "</div>" +
       "</div>" +
     "</div>" +
-    '<div class="set-group more-g" id="more-catalog"><div class="set-group-h">' + esc(t("more.group.catalog")) + "</div>" +
-      moreRow("products", "nav.products", t("more.products_d", { n: state.products.length, v: variants }), "products", String(state.products.length)) +
-      moreRow("pos", "nav.pos", t("more.pos_d"), "cash", "") +
-      moreRow("payments", "nav.payments", t("more.payments_d", { n: pendingPay }), "payments", pendingPay ? String(pendingPay) : "", !!pendingPay) +
-      moreRow("delivery", "nav.delivery", t("more.delivery_d", { n: jobs, online: dlvActive }), "delivery", jobs ? String(jobs) : "", !!jobs) +
-      moreRow("analytics", "nav.analytics", t("more.analytics_d"), "chart", "") +
-    "</div>" +
-    '<div class="set-group more-g" id="more-system"><div class="set-group-h">' + esc(t("more.group.system")) + "</div>" +
-      moreRow("ai", "nav.ai", t("more.ai_d", { open: h.open, close: h.close, tone: t("ai.tone." + (a.tone || "friendly")) }), "ai", "") +
-      moreRow("connectors", "nav.connectors", t("more.connectors_d", { n: connected }), "connectors", String(connected)) +
-      moreRow("settings", "nav.settings", t("more.settings_d", { plan: planName }), "settings", "") +
-      moreRow("support", "nav.support", t("more.support_d", { n: openTickets }), "help", openTickets ? String(openTickets) : "", !!openTickets) +
-    "</div>" +
+    group("more-catalog", "more.group.catalog", [
+      row("products", "nav.products", t("more.products_d", { n: state.products.length, v: variants }), "products", String(state.products.length)),
+      row("pos", "nav.pos", t("more.pos_d"), "cash", ""),
+      row("payments", "nav.payments", t("more.payments_d", { n: pendingPay }), "payments", pendingPay ? String(pendingPay) : "", !!pendingPay),
+      row("delivery", "nav.delivery", t("more.delivery_d", { n: jobs, online: dlvActive }), "delivery", jobs ? String(jobs) : "", !!jobs),
+      row("analytics", "nav.analytics", t("more.analytics_d"), "chart", "")
+    ]) +
+    group("more-system", "more.group.system", [
+      row("ai", "nav.ai", t("more.ai_d", { open: h.open, close: h.close, tone: t("ai.tone." + (a.tone || "friendly")) }), "ai", ""),
+      row("connectors", "nav.connectors", t("more.connectors_d", { n: connected }), "connectors", String(connected)),
+      row("settings", "nav.settings", t("more.settings_d", { plan: planName }), "settings", ""),
+      row("support", "nav.support", t("more.support_d", { n: openTickets }), "help", openTickets ? String(openTickets) : "", !!openTickets)
+    ]) +
     '<div class="set-note">' + icon("alert", 12) + esc(t("more.hint")) + "</div>";
 };
 
@@ -15156,6 +15400,55 @@ function qsResults(q) {
         '<span class="qs-tx"><b>' + esc(p.name) + "</b><span>" + esc(p.sku || p.cat || "") + " · " + esc(fmtMoney(p.price)) + "</span></span>" +
         '<span class="qs-chev">' + icon("chevright", 15) + "</span></button>").join("") : "");
 }
+/* Yuqori paneldagi qidiruv (#gsearch): yozganda mahsulot, buyurtma va mijozlar bo'yicha
+   jonli natija ro'yxati chiqadi; ↑↓ tanlaydi, Enter ochadi (⌘K/Ctrl+K ham shu maydonni ochadi). */
+function gsearchResults(q) {
+  const query = norm(String(q || "").trim());
+  if (!query) return "";
+  const prods = state.products.filter((p) => norm((p.name || "") + " " + (p.sku || "") + " " + (p.brand || "")).indexOf(query) >= 0).slice(0, 4);
+  const ords = state.orders.filter((o) => norm((o.num || "") + " " + (o.customer || "") + " " + (o.phone || "")).indexOf(query) >= 0).slice(0, 4);
+  const custs = (state.customers || []).filter((c) => norm((c.name || "") + " " + (c.phone || "") + " " + (c.handle || "")).indexOf(query) >= 0).slice(0, 4);
+  if (!prods.length && !ords.length && !custs.length) return '<div class="qs-empty">' + esc(t("qs.empty", { q: q })) + "</div>";
+  const cap = (k) => '<div class="qs-cap">' + esc(t(k)) + "</div>";
+  return (prods.length ? cap("qs.products") + prods.map((p) =>
+      '<button type="button" class="qs-row gs-row" data-act="prod_open" data-id="' + esc(p.id) + '">' +
+        '<span class="qs-ic">' + icon("products", 15) + "</span>" +
+        '<span class="qs-tx"><b>' + esc(p.name) + "</b><span>" + esc(p.sku || p.cat || "") + " · " + esc(fmtMoney(p.price)) + "</span></span>" +
+        '<span class="qs-chev">' + icon("chevright", 15) + "</span></button>").join("") : "") +
+    (ords.length ? cap("qs.orders") + ords.map((o) =>
+      '<button type="button" class="qs-row gs-row" data-act="order_open" data-id="' + esc(o.id) + '">' +
+        '<span class="qs-ic">' + icon("orders", 15) + "</span>" +
+        '<span class="qs-tx"><b>' + esc(o.num) + " · " + esc(o.customer) + "</b><span>" + esc(t("st." + o.status)) + " · " + esc(fmtMoney(orderTotal(o))) + "</span></span>" +
+        '<span class="qs-chev">' + icon("chevright", 15) + "</span></button>").join("") : "") +
+    (custs.length ? cap("qs.customers") + custs.map((c) =>
+      '<button type="button" class="qs-row gs-row" data-act="customer_open" data-name="' + esc(c.name) + '">' +
+        '<span class="qs-ic">' + icon("user", 15) + "</span>" +
+        '<span class="qs-tx"><b>' + esc(c.name) + "</b><span>" + esc(c.phone || c.handle || "") + "</span></span>" +
+        '<span class="qs-chev">' + icon("chevright", 15) + "</span></button>").join("") : "") +
+    '<div class="gs-hint">' + esc(t("qs.hint")) + "</div>";
+}
+/* natija oynasini ko'rsatish/yashirish va klaviatura tanlovi */
+function gsRender() {
+  const inp = document.getElementById("gsearch");
+  const box = document.getElementById("gs-res");
+  if (!inp || !box) return;
+  if (!inp.value.trim()) { gsClose(); return; }
+  box.innerHTML = gsearchResults(inp.value);
+  box.hidden = false;
+  ui.gsIdx = -1;
+}
+function gsClose() {
+  const box = document.getElementById("gs-res");
+  if (box) { box.hidden = true; box.innerHTML = ""; }
+  ui.gsIdx = -1;
+}
+function gsMark() {
+  const box = document.getElementById("gs-res");
+  if (!box) return;
+  const rows = [].slice.call(box.querySelectorAll(".gs-row"));
+  rows.forEach((r, i) => r.classList.toggle("sel", i === ui.gsIdx));
+}
+
 function searchModal() {
   return '<div class="modal qs-modal" role="dialog" aria-modal="true">' +
     '<div class="modal-h"><div><h3>' + esc(t("c.search")) + "</h3><p>" + esc(t("qs.sub")) + "</p></div>" +
@@ -15341,9 +15634,9 @@ function orderModal(id) {
     : '<div class="ostepper" role="img" aria-label="' + esc(t("ord.status_line", { cur: t("st." + o.status), n: idx + 1, total: PIPELINE.length })) + '">' +
       '<ol class="ostep-track">' + PIPELINE.map((s, i) => {
         const st = i < idx ? "done" : i === idx ? "cur" : "next";
-        return '<li class="ostep ' + st + '"' + (st === "cur" ? ' aria-current="step"' : "") + ">" +
+        return '<li class="ostep ' + st + '"' + (st === "cur" ? ' aria-current="step"' : "") + ' title="' + esc(t("st." + s)) + '">' +
           '<span class="ostep-dot">' + (st === "done" ? tick : st === "cur" ? tick : "") + "</span>" +
-          '<span class="ostep-lb">' + esc(t("st." + s)) + "</span></li>";
+          '<span class="ostep-lb">' + esc(t("st.short." + s)) + "</span></li>";
       }).join("") + "</ol></div>";
   const items = o.items.map((it) => {
     const p = productById(it.pid);
@@ -15810,6 +16103,7 @@ const I18N_POS = {
     "pos.points_used": "{{n}} ball ishlatildi",
     "pos.pay": "To'lov turi", "pos.pay.cash": "Naqd", "pos.pay.card": "Karta",
     "pos.checkout": "Sotuvni yakunlash", "pos.done": "Sotuv yakunlandi", "pos.new_sale": "Yangi savdo",
+    "pos.mini_cart": "Savat: {{n}} ta", "pos.mini_go": "Savatni ochish",
     "pos.receipt": "Chek", "pos.open_order": "Buyurtmada ochish", "pos.clear": "Tozalash",
     "pos.counter": "Kassada sotilgan",
     "pos.today": "Bugungi kassa savdolari", "pos.today_sub": "Kassa orqali o'tkazilgan barcha sotuvlar",
@@ -15858,6 +16152,7 @@ const I18N_POS = {
     "pos.points_used": "{{n}} points used",
     "pos.pay": "Payment type", "pos.pay.cash": "Cash", "pos.pay.card": "Card",
     "pos.checkout": "Complete sale", "pos.done": "Sale completed", "pos.new_sale": "New sale",
+    "pos.mini_cart": "Cart: {{n}}", "pos.mini_go": "Open the cart",
     "pos.receipt": "Receipt", "pos.open_order": "Open in orders", "pos.clear": "Clear",
     "pos.counter": "Sold at the register",
     "pos.today": "Today's POS sales", "pos.today_sub": "Every sale completed at the register",
@@ -15906,6 +16201,7 @@ const I18N_POS = {
     "pos.points_used": "Использовано {{n}} баллов",
     "pos.pay": "Способ оплаты", "pos.pay.cash": "Наличные", "pos.pay.card": "Карта",
     "pos.checkout": "Завершить продажу", "pos.done": "Продажа завершена", "pos.new_sale": "Новая продажа",
+    "pos.mini_cart": "Корзина: {{n}}", "pos.mini_go": "Открыть корзину",
     "pos.receipt": "Чек", "pos.open_order": "Открыть в заказах", "pos.clear": "Очистить",
     "pos.counter": "Продано на кассе",
     "pos.today": "Продажи кассы за сегодня", "pos.today_sub": "Все продажи, проведённые через кассу",
@@ -16439,6 +16735,20 @@ function posCartHTML() {
       (onlyDone ? "" : custBlock + (linesBlock || emptyBlock) + ptsBlock + totalsBlock + payBlock + ctaBlock) +
     "</div></section>";
 }
+/* Telefon: savatga qo'shilganda pastdagi menyu ustida turadigan ixcham panel.
+   Kassir 2300px pastga tushmasdan yakunlaydi; savatga bosilsa — to'liq savat ochiladi. */
+function posMiniHTML() {
+  const n = posCartCount();
+  const total = posTotal();
+  return '<div class="pos-mini' + (n ? "" : " empty") + '" id="pos-mini">' +
+    '<button type="button" class="pos-mini-info" data-act="pos_mini_go" aria-label="' + esc(t("pos.mini_go")) + '">' +
+      '<span class="pm-ic">' + icon("orders", 16) +
+        (n ? '<i class="pm-badge">' + n + "</i>" : "") + "</span>" +
+      '<span class="pm-t"><b>' + esc(t("pos.mini_cart", { n: n })) + "</b><span>" + fmtMoney(total) + "</span></span>" +
+      '<span class="pm-chev">' + icon("chevup", 14) + "</span></button>" +
+    '<button type="button" class="btn btn-primary pos-mini-cta" data-act="pos_checkout"' + (n ? "" : " disabled") + ">" +
+      icon("check", 16) + "<span>" + esc(t("pos.checkout")) + "</span></button></div>";
+}
 function posTodayRows() {
   const rows = state.orders.filter((o) => o.channel === "pos" && sameDay(o.createdAt, ts()))
     .slice().sort((a, b) => b.createdAt - a.createdAt);
@@ -16473,7 +16783,8 @@ PAGES.pos = function () {
       '<span class="chip slate">' + icon("user", 11) + esc(t("pos.cashier")) + ": " + esc(ui.user.name) + "</span>" +
       '<span class="chip ' + (storeOpenNow() ? "green" : "slate") + '">' + icon("clock", 11) + esc(h.open + "–" + h.close) + "</span>" +
     "</div>",
-    '<button class="btn btn-ghost hide-mobile" data-act="nav" data-page="analytics">' + icon("chart", 16) + esc(t("nav.analytics")) + "</button>"
+    /* kassir uchun Analitika yopiq — ishlamaydigan tugma umuman ko'rsatilmaydi */
+    (roleCan("analytics") ? '<button class="btn btn-ghost hide-mobile" data-act="nav" data-page="analytics">' + icon("chart", 16) + esc(t("nav.analytics")) + "</button>" : "")
   ) +
   '<div class="pos-grid">' +
     '<section class="pos-left">' +
@@ -17224,6 +17535,14 @@ function refreshPosCart() {
   const box = document.getElementById("pos-cart");
   if (!box) { render(true); return; }
   box.outerHTML = posCartHTML();
+  const root = document.getElementById("pos-mini-root");
+  if (root) root.innerHTML = ui.page === "pos" ? posMiniHTML() : "";
+  syncPosMini();
+}
+/* pastdagi kapsula joyi: savat paneli ochiq bo'lsa kontentga qo'shimcha bo'sh joy */
+function syncPosMini() {
+  const mini = document.getElementById("pos-mini");
+  document.body.classList.toggle("has-pos-mini", !!(mini && !mini.classList.contains("empty")));
 }
 
 function choosePlan(id) {
@@ -17272,9 +17591,9 @@ function addStaff() {
 
 function deleteStaff(id) {
   const st = (state.staff || []).find((x) => x.id === id);
-  if (!st) return;
+  if (!st) { closeModal(); return; }
   state.staff = state.staff.filter((x) => x.id !== id);
-  save(); render();
+  save(); closeModal(); render();
   toast(t("staff.deleted", { name: st.name }));
 }
 
@@ -17807,6 +18126,12 @@ function onClick(e) {
     case "prod_filter": ui.prodFilter = el.getAttribute("data-f"); render(); break;
     /* ---- Kassa (POS) ---- */
     case "pos_add": if (posAdd(el.getAttribute("data-pid"), el.getAttribute("data-vid"), 1)) refreshPosCart(); break;
+    /* telefon: pastdagi ixcham savat panelidan to'liq savatga o'tish */
+    case "pos_mini_go": {
+      const box = document.getElementById("pos-cart");
+      if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+      break;
+    }
     case "pos_inc": {
       const l = posLineOf(el.getAttribute("data-vid"));
       if (!l) break;
@@ -18222,7 +18547,8 @@ function onClick(e) {
     /* xodimlar: qo'shish va o'chirish (faqat do'kon egasi) */
     case "staff_add_open": openModal(staffAddModal()); break;
     case "staff_add_submit": addStaff(); break;
-    case "staff_del": deleteStaff(el.getAttribute("data-id")); break;
+    case "staff_del": openModal(confirmStaffDeleteModal(el.getAttribute("data-id"))); break;
+    case "staff_del_do": deleteStaff(el.getAttribute("data-id")); break;
     /* tarif to'lovi: karta, Payme, Click, Uzum Bank, Apple Pay, Google Pay */
     case "plan_pay": payPlan(el.getAttribute("data-id")); break;
     /* to'lov usuli: faqat shu oyna ichida almashadi */
@@ -18500,6 +18826,17 @@ function onInput(e) {
 }
 
 function onKey(e) {
+  /* ⌘K / Ctrl+K — yuqori paneldagi qidiruvni ochadi (telefonda ixcham qidiruv oynasi) */
+  if ((e.metaKey || e.ctrlKey) && (e.key === "k" || e.key === "K")) {
+    const gs = document.getElementById("gsearch");
+    if (gs && gs.offsetParent !== null) {
+      e.preventDefault();
+      try { gs.focus(); gs.select(); } catch (err) { gs.focus(); }
+      if (gs.value.trim() && typeof gsRender === "function") gsRender();
+      return;
+    }
+    if (ui.authed && !ui.modal) { e.preventDefault(); openModal(searchModal()); return; }
+  }
   if (e.key === "Escape" && ui.modal) { closeModal(); return; }
   /* data-act qo'yilgan div (masalan, do'kon almashtirgich) klaviaturadan ham ochiladi */
   if ((e.key === "Enter" || e.key === " ") && e.target && e.target.getAttribute && e.target.getAttribute("data-act")
@@ -18552,6 +18889,11 @@ function boot() {
   state = load();
   const h = canonPage((location.hash || "").replace(/^#\/?/, ""));
   ui.page = PAGES[h] ? h : "dashboard";
+  /* ochilishda ham rol chegarasi: yopiq bo'limga havola bilan kirilgan bo'lsa — bosh sahifa */
+  if (ui.authed && !roleCan(ui.page)) {
+    ui.page = homePage();
+    try { history.replaceState(null, "", "#/" + ui.page); } catch (err) {}
+  }
   applyTheme();
   if (!state.conversations.some((c) => c.id === ui.activeConv)) ui.activeConv = state.conversations[0].id;
   document.addEventListener("click", onClick);
@@ -18571,6 +18913,16 @@ function boot() {
     const p = canonPage(raw);
     /* birlashgan sahifa: eski #/inventory manzili #/products ga tuzatiladi */
     if (p !== raw) location.hash = "#/" + p;
+    /* rolga yopiq sahifa to'g'ridan-to'g'ri havola bilan ochilsa: tushunarli xabar +
+       ruxsatli sahifaga qaytarish (manzil ham tuzatiladi, «hech narsa bo'lmadi» holati yo'q) */
+    if (PAGES[p] && !roleCan(p)) {
+      toast(t("role.no_access", { role: roleName() }), "warn");
+      const home = homePage();
+      ui.page = home;
+      try { history.replaceState(null, "", "#/" + home); } catch (err) { location.hash = "#/" + home; }
+      render();
+      return;
+    }
     if (PAGES[p] && p !== ui.page) { ui.page = p; render(); }
   });
   render();
