@@ -9080,10 +9080,8 @@ function changeStatus(id, status) {
     /* to'lov tasdiqlandi -> mijozga «Buyurtmangiz yaratildi ✅» + buyurtma kodi */
     pushOrderConfirmed(o);
   }
-  if (status === "courier_assigned" && !o.courier) {
-    const c = state.couriers.find((x) => x.online) || state.couriers[0];
-    o.courier = c ? c.id : null;
-  }
+  /* «Yetkazishga berildi» bosqichi xizmat orqali belgilanadi: Yandex Delivery / taksi
+     kartasi buyurtma oynasidan chaqiriladi — kuryer ro'yxati yo'q. */
   save();
   toast(t("ord.status_changed", { status: t("st." + status) }));
 }
@@ -9123,10 +9121,8 @@ function applyOrderStage(o, status) {
     /* to'lov tasdiqlandi -> mijozga «Buyurtmangiz yaratildi ✅» + buyurtma kodi */
     pushOrderConfirmed(o);
   }
-  if (status === "courier_assigned" && !o.courier) {
-    const c = state.couriers.find((x) => x.online) || state.couriers[0];
-    o.courier = c ? c.id : null;
-  }
+  /* «Yetkazishga berildi» bosqichi xizmat orqali belgilanadi: Yandex Delivery / taksi
+     kartasi buyurtma oynasidan chaqiriladi — kuryer ro'yxati yo'q. */
   save();
   return true;
 }
