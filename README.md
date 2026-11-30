@@ -8,6 +8,11 @@ AI sozlamalari, integratsiyalar, sozlamalar va yordam sahifasi.
 **Bitta fayl:** `index.html` — hech qanday server, backend yoki tashqi kutubxona kerak emas.
 Faylni brauzerda ochishning o'zi yetarli. Ma'lumotlar `localStorage`da saqlanadi.
 
+**Ikki rejim:** bosh sahifadagi **«Demo ko'rish»** — lokal demo (o'zgarishsiz). **Kirish / Hisob yaratish**
+esa `https://savrix-api.onrender.com` dagi haqiqiy backendga ulanadi: ro'yxatdan o'tganda haqiqiy do'kon
+(`SVX-00001`, ...) noldan yaratiladi, mahsulot/ombor/buyurtmalar serverda saqlanadi, JWT bilan kiradi.
+Panelda do'kon kodi va `https://t.me/Savrixuzbot?start=SVX-xxxxx` havolasi ko'rinadi.
+
 ---
 
 ## 1. Fayllar
