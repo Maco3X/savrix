@@ -277,6 +277,37 @@ bosqichida ulanadi). `state.alerts`da saqlanadi (bir variant uchun ko'rilmagan o
 
 ---
 
+## 3c. Platforma egasi paneli — `#/admin` (faqat `mahmudjonazodov@gmail.com`)
+
+Yon menyuning oxirida **PLATFORMA → «Platforma paneli»** bandi faqat serverdan
+`is_superadmin: true` kelganda chiziladi. Demo do'kon, oddiy do'kon egasi, operator/kassir
+va mehmon uchun band umuman yo'q; telefon menyusida ham «Boshqa» sahifasidagi
+**PLATFORMA** guruhi faqat shu hisobga ko'rinadi. To'g'ridan-to'g'ri `#/admin`
+havolasi bilan kirilsa **«Kirish yopiq»** kartasi chiqadi (manzil `#/admin` da qoladi,
+hech qanday admin so'rovi yuborilmaydi).
+
+- **KPI (4 karta):** Jami do'konlar · Faol / Bloklangan · Foydalanuvchilar · Buyurtmalar
+  (ostida jami tushum, bugungi yangi do'kon/hisob, faolsiz do'konlar soni).
+- **«Do'konlar» tabi:** qidiruv (do'kon nomi, `SVX-XXXXX`, egasining email/telefoni/ismi) +
+  **Tarif** filtri (Barchasi · Trial · Start · Biznes · Pro — har birida son) va
+  **Holat** filtri (Barchasi · Faol · Bloklangan · Faolsiz). Har bir do'kon kartasida:
+  `SVX-XXXXX`, nom, tarif va holat nishonlari, egasi (ism · email · telefon),
+  ro'yxatdan o'tgan sana, **Oxirgi faollik**, buyurtma/mahsulot soni va tushum.
+  **Tarifni o'zgartirish** — Trial / Start / Biznes / Pro segmenti (bir bosishda PATCH +
+  audit yozuvi + yangilangan KPI), **Bloklash / Faollashtirish** — avval kartada tasdiq
+  qatori (`Haqiqatan ... bloklaysizmi?`), keyin serverga `status` yuboriladi.
+- **«Foydalanuvchilar kirim-chiqimi» tabi:** **Kirim** kartasi (yangi do'konlar va yangi
+  hisoblar — bugun / 7 kun / 30 kun, tarif oshirganlar) va **Chiqim** kartasi
+  (bloklangan do'konlar + 30 kunda bloklanganlar, faolsiz 7+ kun, tarifni pasaytirganlar,
+  bekor qilinganlar) + **Kirim-chiqim jurnali**: sana/vaqt, `SVX-XXXXX`, do'kon va egasi,
+  tur nishoni **`+ Kirim`** (yashil) / **`− Chiqim`** (qizil) / **`Tarif`** (ko'k) /
+  `Kirish` (kulrang), jurnal turi bo'yicha filtr.
+- **Yangilash** tugmasi KPI, do'konlar va jurnalni parallel qayta o'qiydi; xato bo'lsa
+  sabab va «Qayta urinish» ko'rsatiladi. UZ / EN / RU to'liq tarjima qilingan, 390 px va
+  1440 px da gorizontal scroll yo'q.
+- Ma'lumot manbai — `savrix-api` (`/api/v1/admin/overview`, `/admin/stores`,
+  `/admin/movements`, `PATCH /admin/stores/{id}`); sahifa faqat jonli hisobda ishlaydi.
+
 ## 4. Demo ssenariy (qo'lda sinash uchun 7 qadam)
 
 0. **Kirish:** login ekranida **«Demo do'konga kirish»** ni bosing (yoki email/parol bilan kiring,
@@ -364,7 +395,7 @@ Har bir o'zgarish `Ombor → Harakatlar jurnali`da ko'rinadi (kim/hujjat/nima uc
 ```bash
 python3 verify.py
 ```
-**1010 ta tekshiruv** — bo'lib yuritilganda: asosiy suite (`--main-only --skip-v3 --skip-ai`) **486**, yangi bloklar (`--only-new`) **372**, `--suite=v3` **95**, `--suite=ai` **57** — hammasi **PASS**, **0 console xatosi**, **0 pageerror**, **0 yiqilgan so'rov** (to'liq yurish ~8 daqiqa; har bir suite alohida ham yuritiladi):
+**1108 ta tekshiruv** — bo'lib yuritilganda: asosiy suite (`--main-only --skip-otp --skip-ai --skip-v3 --skip-admin`) **496**, `--suite=otp` **18**, `--suite=ai` **80**, `--suite=v3` **95**, `--suite=new` **374**, `--suite=tail` **4**, `--suite=admin` **41** — hammasi **PASS**, **0 console xatosi**, **0 pageerror**, **0 yiqilgan so'rov** (to'liq yurish ~8 daqiqa; har bir suite alohida ham yuritiladi):
 
 **30-noyabr tuzatishi — «To'lovlar» tugmasi haqiqiy hisobda ochilmasligi:** jonli (serverga ulangan) do'konda `state.fraud` massiv (`[]`) bo'lib qolardi, `fraudBlockHTML()` esa `f.checks.slice(...)` ni kutadi — shu sabab «To'lovlar» bosilganda `TypeError: Cannot read properties of undefined (reading 'slice')` chiqib, sahifa chizilmay eski sahifa ekranda qolardi (tugma «ishlamayapti» bo'lib ko'rinardi). Endi `svxBuildState()` anti-fraud holatini demo bilan bir xil `{checks, sms, seq}` shaklida yozadi, `fraudState()` esa brauzerda saqlanib qolgan eski (massiv) holatni ham tiklaydi. Regressiya: `check_to_lovlar.py` — demo va jonli holatda 390/1440 px da sahifa ochiladi, 0 xato.
 

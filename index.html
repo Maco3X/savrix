@@ -5208,6 +5208,179 @@ html.auth-soft .role-chip{
   .staff-demo .link-btn{grid-column:2;justify-self:start;padding:2px 0}
 }
 
+/* ============================================================
+   Super-Admin (Platforma) — #/admin
+   Qorong'i-yashil shisha uslub; 390px telefon va 1440px kompyuterda bir xil
+   tartib: KPI → tablar → qidiruv/filtr → do'kon kartalari yoki kirim-chiqim.
+   ============================================================ */
+.adm{display:flex;flex-direction:column;gap:14px;max-width:1180px}
+.adm-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:34px}
+.adm-head-tx{display:flex;align-items:center;gap:8px;min-width:0}
+.adm-super-chip{font-size:10.5px;letter-spacing:.02em}
+.adm-updated{font-size:11px;color:var(--ink-4)}
+.adm-head .spacer{flex:1}
+
+/* --- KPI kartalar --- */
+.adm-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.adm-kpi{position:relative;display:flex;flex-direction:column;gap:3px;padding:12px 13px 11px;
+  border:1px solid var(--line);border-radius:12px;background:var(--surface-2);min-width:0}
+.adm-kpi-ic{position:absolute;top:11px;right:11px;display:grid;place-items:center;width:26px;height:26px;
+  border-radius:8px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line)}
+.adm-kpi-lb{font-size:11px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:30px}
+.adm-kpi-v{font-size:21px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:var(--ink);
+  font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-kpi-s{font-size:10.5px;color:var(--ink-4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* --- tablar --- */
+.adm-tabs{display:flex;gap:6px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.adm-tab{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;
+  border-radius:9px;border:1px solid transparent;color:var(--ink-3);font-size:12.5px;font-weight:600;background:none}
+.adm-tab span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-tab.on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.adm-tab:hover:not(.on){color:var(--ink)}
+
+/* --- qidiruv va filtrlar --- */
+.adm-toolbar{display:flex;flex-direction:column;gap:8px}
+.adm-search{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid var(--line);
+  border-radius:11px;background:var(--surface-2);color:var(--ink-3)}
+.adm-search:focus-within{border-color:var(--accent-line);box-shadow:var(--ring-accent)}
+.adm-search input{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--ink);font-size:13px;outline:none}
+.adm-search input::placeholder{color:var(--ink-4)}
+.adm-filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.adm-f-lb{font-size:11px;color:var(--ink-4);margin-right:2px}
+.adm-chip{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--ink-3);font-size:11.5px;font-weight:600}
+.adm-chip em{font-style:normal;font-size:10px;color:var(--ink-4);font-variant-numeric:tabular-nums}
+.adm-chip.on{border-color:var(--accent-line);background:var(--accent-soft);color:var(--accent)}
+.adm-chip.on em{color:var(--accent)}
+.adm-chips{display:flex;gap:5px;flex-wrap:wrap}
+.adm-summary{margin:0;font-size:11px;color:var(--ink-4)}
+
+/* --- do'kon kartalari --- */
+.adm-stores{display:flex;flex-direction:column;gap:10px}
+.adm-store{display:flex;flex-direction:column;gap:9px;padding:13px 14px;border:1px solid var(--line);
+  border-radius:13px;background:var(--surface-2)}
+.adm-store-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.adm-code{flex:0 0 auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;letter-spacing:.03em;
+  color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:2px 6px}
+.adm-store-name{font-size:14px;font-weight:650;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-store-h .spacer{flex:1}
+.adm-plan-chip{font-size:10px}
+.adm-st-chip{font-size:10px}
+.adm-st-chip.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
+.adm-st-chip.blocked{background:var(--danger-soft);color:var(--danger);border-color:var(--danger-line)}
+.adm-st-chip.dormant{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+.adm-owner{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3);min-width:0}
+.adm-owner svg{color:var(--ink-4);flex:0 0 auto}
+.adm-owner b{color:var(--ink-2);font-weight:600}
+.adm-owner-em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.adm-dot{color:var(--ink-4)}
+.adm-meta{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:11px;color:var(--ink-4)}
+.adm-meta span{display:inline-flex;align-items:center;gap:4px;min-width:0}
+.adm-meta b{color:var(--ink-2);font-weight:600;font-variant-numeric:tabular-nums}
+.adm-acts{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding-top:3px;border-top:1px solid var(--line-soft);margin-top:1px}
+.adm-acts-lb{font-size:10.5px;color:var(--ink-4)}
+.adm-acts .spacer{flex:1}
+.adm-plans{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.adm-plan-btn{height:26px;padding:0 9px;border-radius:6px;border:1px solid transparent;background:none;
+  color:var(--ink-3);font-size:11px;font-weight:600}
+.adm-plan-btn:hover:not(:disabled){color:var(--ink);background:var(--surface-3)}
+.adm-plan-btn.on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.adm-plan-btn:disabled{opacity:.55}
+.adm-danger-btn{color:var(--danger);border-color:var(--danger-line);background:var(--surface-3)}
+.adm-danger-btn:hover{background:var(--danger-soft)}
+.adm-confirm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 11px;border-radius:10px;
+  border:1px solid var(--danger-line);background:var(--danger-soft);font-size:11.5px;color:var(--ink-2)}
+.adm-confirm span{flex:1 1 220px;min-width:0}
+
+/* --- kirim-chiqim --- */
+.adm-flow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.adm-flow-card{padding:12px 13px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2)}
+.adm-flow-card.in{border-color:rgba(52,211,153,.28)}
+.adm-flow-card.out{border-color:rgba(248,113,113,.26)}
+.adm-flow-card header{display:flex;align-items:center;gap:7px;padding-bottom:9px;margin-bottom:6px;border-bottom:1px solid var(--line-soft)}
+.adm-flow-card header b{font-size:13px;letter-spacing:-.01em}
+.adm-flow-card.in header{color:var(--accent)}
+.adm-flow-card.out header{color:var(--danger)}
+.adm-net{margin-left:auto;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent)}
+.adm-net.neg{color:var(--danger)}
+.adm-trio-head,.adm-trio-row{display:grid;grid-template-columns:1fr 54px 54px 54px;align-items:center;gap:4px;font-size:11px;color:var(--ink-3)}
+.adm-trio-head{padding:2px 0 4px;font-size:9.5px;color:var(--ink-4);text-align:right}
+.adm-trio-head span:first-child{text-align:left}
+.adm-trio-row{padding:5px 0}
+.adm-trio{display:grid;grid-template-columns:54px 54px 54px;text-align:right;font-variant-numeric:tabular-nums}
+.adm-trio b{font-weight:650;color:var(--ink-2)}
+.adm-trio-row:last-child{border-top:1px solid var(--line-soft);margin-top:3px;padding-top:7px}
+.adm-out-row{display:flex;align-items:baseline;gap:8px;padding:6px 0;font-size:11.5px;color:var(--ink-3)}
+.adm-out-row b{margin-left:auto;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.adm-out-row em{font-style:normal;font-size:10px;color:var(--ink-4)}
+
+.adm-journal{margin-top:2px;padding:12px 13px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2)}
+.adm-journal-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.adm-journal-h b{font-size:13px;letter-spacing:-.01em}
+.adm-journal-h .spacer{flex:1}
+.adm-jlist{display:flex;flex-direction:column}
+.adm-jrow{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid var(--line-soft);min-width:0}
+.adm-jrow:first-child{border-top:0}
+.adm-jbadge{flex:0 0 auto;height:20px;display:inline-flex;align-items:center;padding:0 7px;border-radius:6px;
+  font-size:9.5px;font-weight:700;letter-spacing:.02em;border:1px solid transparent}
+.adm-jbadge.in{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
+.adm-jbadge.out{background:var(--danger-soft);color:var(--danger);border-color:var(--danger-line)}
+.adm-jbadge.plan{background:var(--info-soft);color:var(--info);border-color:var(--info-line)}
+.adm-jbadge.login{background:var(--surface-3);color:var(--ink-3);border-color:var(--line)}
+.adm-jtx{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.adm-jtx b{font-size:12px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-jtx span{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--ink-4);min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-j-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink-3)}
+.adm-jtime{flex:0 0 auto;font-size:10.5px;color:var(--ink-4);font-variant-numeric:tabular-nums}
+
+/* --- holat kartalari --- */
+.adm-load,.adm-err,.adm-empty{display:flex;align-items:center;justify-content:center;gap:9px;
+  padding:34px 16px;border:1px dashed var(--line-strong);border-radius:13px;color:var(--ink-3);font-size:12.5px;text-align:center;flex-wrap:wrap}
+.adm-err{border-color:var(--danger-line);color:var(--danger);background:var(--danger-soft)}
+.adm-empty{flex-direction:column;gap:6px;color:var(--ink-4)}
+.adm-load svg{animation:adm-spin 1.1s linear infinite}
+@keyframes adm-spin{to{transform:rotate(360deg)}}
+.adm-closed{max-width:520px;margin:34px auto;align-items:center;text-align:center;padding:30px 22px;
+  border:1px solid var(--line);border-radius:16px;background:var(--surface-2)}
+.adm-closed-ic{display:grid;place-items:center;width:54px;height:54px;border-radius:15px;
+  background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent)}
+.adm-closed h2{margin:0;font-size:18px;letter-spacing:-.02em;color:var(--ink)}
+.adm-closed p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-3);max-width:420px}
+.adm-closed-note{font-size:11.5px;color:var(--ink-4)}
+
+@media (max-width:1000px){
+  .adm-flow{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .adm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* telefon: pastdagi suzuvchi kapsula oxirgi kartani to'smasin */
+.page-admin{padding-bottom:96px}
+@media (max-width:620px){
+  .adm{padding-right:0}
+  .adm-chip{height:26px;padding:0 8px;font-size:10.5px;gap:4px}
+  .adm-filters{gap:4px}
+  .adm-f-lb{font-size:10px}
+  .adm-kpi-s{font-size:10px}
+  .adm-kpi-v{font-size:18px}
+  .adm-tab{height:38px;font-size:11.5px;gap:5px}
+  .adm-tab svg{display:none}
+  .adm-tab span{white-space:normal;line-height:1.2;text-align:center}
+  .adm-store{padding:12px}
+  .adm-meta{gap:4px 10px;font-size:10.5px}
+  .adm-acts{gap:6px}
+  .adm-acts-lb{width:100%}
+  .adm-plans{width:100%;justify-content:space-between}
+  .adm-plan-btn{flex:1;padding:0 6px}
+  .adm-trio-head,.adm-trio-row{grid-template-columns:1fr 44px 44px 44px}
+  .adm-trio{grid-template-columns:44px 44px 44px}
+  .adm-jbadge{min-width:0}
+  .adm-jtime{font-size:9.5px}
+  .adm-jrow{gap:7px}
+}
+
 </style>
 </head>
 <body>
@@ -5234,6 +5407,64 @@ const I18N = {
     "nav.inventory": "Ombor", "nav.orders": "Buyurtmalar", "nav.payments": "To'lovlar",
     "nav.delivery": "Yetkazib berish", "nav.ai": "AI sozlamalari", "nav.connectors": "Integratsiyalar",
     "nav.settings": "Sozlamalar",
+    "nav.platform": "Platforma", "nav.admin": "Platforma paneli", "short.admin": "Platforma",
+    "page.admin.title": "Platforma paneli", "page.admin.sub": "Barcha do'konlar, foydalanuvchilar va kirim-chiqim",
+    "planname.trial": "Trial",
+    "more.group.platform": "Platforma",
+    "more.admin_d": "Barcha do'konlar, hisoblar va kirim-chiqim jurnali",
+
+    "adm.denied_title": "Kirish yopiq",
+    "adm.denied_text": "Bu bo'lim faqat platforma egasi uchun. Hisobingizga kirgan bo'lsangiz ham, bu sahifa sizga ko'rinmaydi.",
+    "adm.denied_back": "Boshqaruv paneliga qaytish",
+    "adm.demo_only": "Bu bo'lim faqat haqiqiy (jonli) hisob bilan ishlaydi.",
+    "adm.kpi_stores": "Jami do'konlar", "adm.kpi_active": "Faol / Bloklangan",
+    "adm.kpi_users": "Foydalanuvchilar", "adm.kpi_orders": "Buyurtmalar",
+    "adm.kpi_revenue": "Jami tushum", "adm.kpi_dormant": "Faolsiz",
+    "adm.tab_stores": "Do'konlar", "adm.tab_flow": "Foydalanuvchilar kirim-chiqimi",
+    "adm.refresh": "Yangilash", "adm.loading": "Yuklanmoqda…",
+    "adm.empty": "Hozircha do'kon yo'q", "adm.empty_flow": "Hozircha kirim-chiqim yozuvi yo'q",
+    "adm.search_ph": "Do'kon nomi, SVX-kod, email yoki telefon",
+    "adm.filter_plan": "Tarif", "adm.filter_status": "Holat",
+    "adm.plan_all": "Barchasi", "adm.status_all": "Barchasi",
+    "adm.status_active": "Faol", "adm.status_blocked": "Bloklangan", "adm.status_dormant": "Faolsiz",
+    "adm.owner": "Egasi", "adm.orders": "buyurtma", "adm.products": "mahsulot",
+    "adm.revenue": "Tushum", "adm.created": "Ro'yxatdan o'tgan",
+    "adm.last_active": "Oxirgi faollik", "adm.last_login": "Oxirgi kirish",
+    "adm.never": "hech qachon", "adm.change_plan": "Tarifni o'zgartirish",
+    "adm.block": "Bloklash", "adm.unblock": "Faollashtirish",
+    "adm.confirm_block": "{{store}} do'konini bloklaysizmi? Egasi do'konga kira olmaydi.",
+    "adm.confirm_yes": "Ha, bloklash",
+    "adm.confirm_unblock": "{{store}} do'konini faollashtirasizmi?",
+    "adm.confirm_unblock_yes": "Ha, faollashtirish",
+    "adm.confirm_no": "Bekor qilish",
+    "adm.plan_done": "{{store}} tarifi: {{plan}}",
+    "adm.blocked_done": "{{store}} bloklandi",
+    "adm.unblocked_done": "{{store}} faollashtirildi",
+    "adm.plan_fail": "Tarifni o'zgartirib bo'lmadi: {{msg}}",
+    "adm.status_fail": "Holatni o'zgartirib bo'lmadi: {{msg}}",
+    "adm.err": "Ma'lumotni yuklab bo'lmadi: {{msg}}", "adm.retry": "Qayta urinish",
+    "adm.flow_in": "Kirim", "adm.flow_out": "Chiqim",
+    "adm.flow_today": "Bugun", "adm.flow_7d": "7 kun", "adm.flow_30d": "30 kun",
+    "adm.flow_new_stores": "Yangi do'konlar", "adm.flow_new_users": "Yangi hisoblar",
+    "adm.flow_upgrades": "Tarif oshirganlar", "adm.flow_blocked": "Bloklangan do'konlar",
+    "adm.flow_blocked_30d": "30 kunda bloklangan", "adm.flow_dormant": "Faolsiz ({{days}}+ kun)",
+    "adm.flow_downgrades": "Tarifni pasaytirganlar", "adm.flow_cancelled": "Bekor qilinganlar",
+    "adm.flow_net": "Kirim − chiqim (30 kun)",
+    "adm.journal": "Kirim-chiqim jurnali",
+    "adm.jtype_all": "Barchasi", "adm.jtype_inflow": "Kirim", "adm.jtype_outflow": "Chiqim",
+    "adm.jtype_plan": "Tarif", "adm.jtype_login": "Kirish",
+    "adm.ev.STORE_CREATED": "Yangi do'kon ro'yxatdan o'tdi",
+    "adm.ev.USER_REGISTERED": "Yangi hisob ro'yxatdan o'tdi",
+    "adm.ev.USER_LOGIN": "Tizimga kirdi",
+    "adm.ev.PLAN_CHANGED": "Tarif: {{from}} → {{to}}",
+    "adm.ev.STORE_BLOCKED": "Do'kon bloklandi",
+    "adm.ev.STORE_ACTIVATED": "Do'kon faollashtirildi",
+    "adm.ev.STORE_CANCELLED": "Do'kon to'xtatildi",
+    "adm.badge_inflow": "+ Kirim", "adm.badge_outflow": "− Chiqim",
+    "adm.badge_plan": "Tarif", "adm.badge_login": "Kirish",
+    "adm.summary": "{{n}} do'kon · birinchi 200 ko'rsatiladi",
+    "adm.store_created_note": "Ro'yxatdan o'tgan do'kon",
+
 
     "page.dashboard.title": "Boshqaruv paneli", "page.dashboard.sub": "Do'konning bugungi savdosi va AI faoliyati",
     "page.inbox.title": "Chat Inbox", "page.inbox.sub": "Instagram va Telegram — yagona kiruvchi oyna",
@@ -6254,6 +6485,64 @@ const I18N = {
     "nav.inventory": "Inventory", "nav.orders": "Orders", "nav.payments": "Payments",
     "nav.delivery": "Delivery", "nav.ai": "AI Settings", "nav.connectors": "Integrations",
     "nav.settings": "Settings",
+    "nav.platform": "Platform", "nav.admin": "Platform panel", "short.admin": "Platform",
+    "page.admin.title": "Platform panel", "page.admin.sub": "Every store, every account and the inflow/outflow",
+    "planname.trial": "Trial",
+    "more.group.platform": "Platform",
+    "more.admin_d": "All stores, accounts and the inflow-outflow journal",
+
+    "adm.denied_title": "Access denied",
+    "adm.denied_text": "This section belongs to the platform owner only. Even while signed in, this page stays closed to your account.",
+    "adm.denied_back": "Back to dashboard",
+    "adm.demo_only": "This section works with a real (live) account only.",
+    "adm.kpi_stores": "Total stores", "adm.kpi_active": "Active / Blocked",
+    "adm.kpi_users": "Users", "adm.kpi_orders": "Orders",
+    "adm.kpi_revenue": "Total revenue", "adm.kpi_dormant": "Dormant",
+    "adm.tab_stores": "Stores", "adm.tab_flow": "User inflow & outflow",
+    "adm.refresh": "Refresh", "adm.loading": "Loading…",
+    "adm.empty": "No stores yet", "adm.empty_flow": "No inflow or outflow recorded yet",
+    "adm.search_ph": "Store name, SVX code, email or phone",
+    "adm.filter_plan": "Plan", "adm.filter_status": "Status",
+    "adm.plan_all": "All", "adm.status_all": "All",
+    "adm.status_active": "Active", "adm.status_blocked": "Blocked", "adm.status_dormant": "Dormant",
+    "adm.owner": "Owner", "adm.orders": "orders", "adm.products": "products",
+    "adm.revenue": "Revenue", "adm.created": "Registered",
+    "adm.last_active": "Last activity", "adm.last_login": "Last sign-in",
+    "adm.never": "never", "adm.change_plan": "Change plan",
+    "adm.block": "Block", "adm.unblock": "Activate",
+    "adm.confirm_block": "Block {{store}}? Its owner will lose access to the store.",
+    "adm.confirm_yes": "Yes, block",
+    "adm.confirm_unblock": "Activate {{store}} again?",
+    "adm.confirm_unblock_yes": "Yes, activate",
+    "adm.confirm_no": "Cancel",
+    "adm.plan_done": "{{store}} is now on {{plan}}",
+    "adm.blocked_done": "{{store}} was blocked",
+    "adm.unblocked_done": "{{store}} was activated",
+    "adm.plan_fail": "Could not change the plan: {{msg}}",
+    "adm.status_fail": "Could not change the status: {{msg}}",
+    "adm.err": "Could not load the data: {{msg}}", "adm.retry": "Try again",
+    "adm.flow_in": "Inflow", "adm.flow_out": "Outflow",
+    "adm.flow_today": "Today", "adm.flow_7d": "7 days", "adm.flow_30d": "30 days",
+    "adm.flow_new_stores": "New stores", "adm.flow_new_users": "New accounts",
+    "adm.flow_upgrades": "Plan upgrades", "adm.flow_blocked": "Blocked stores",
+    "adm.flow_blocked_30d": "Blocked in 30 days", "adm.flow_dormant": "Dormant ({{days}}+ days)",
+    "adm.flow_downgrades": "Plan downgrades", "adm.flow_cancelled": "Cancelled",
+    "adm.flow_net": "Inflow − outflow (30 days)",
+    "adm.journal": "Inflow–outflow journal",
+    "adm.jtype_all": "All", "adm.jtype_inflow": "Inflow", "adm.jtype_outflow": "Outflow",
+    "adm.jtype_plan": "Plan", "adm.jtype_login": "Sign-in",
+    "adm.ev.STORE_CREATED": "New store registered",
+    "adm.ev.USER_REGISTERED": "New account registered",
+    "adm.ev.USER_LOGIN": "Signed in",
+    "adm.ev.PLAN_CHANGED": "Plan: {{from}} → {{to}}",
+    "adm.ev.STORE_BLOCKED": "Store blocked",
+    "adm.ev.STORE_ACTIVATED": "Store activated",
+    "adm.ev.STORE_CANCELLED": "Store cancelled",
+    "adm.badge_inflow": "+ Inflow", "adm.badge_outflow": "− Outflow",
+    "adm.badge_plan": "Plan", "adm.badge_login": "Sign-in",
+    "adm.summary": "{{n}} stores · first 200 shown",
+    "adm.store_created_note": "Registered store",
+
 
     "page.dashboard.title": "Dashboard", "page.dashboard.sub": "Today's sales and AI activity",
     "page.inbox.title": "Chat Inbox", "page.inbox.sub": "Instagram and Telegram in one inbox",
@@ -7273,6 +7562,64 @@ const I18N = {
     "nav.inventory": "Склад", "nav.orders": "Заказы", "nav.payments": "Платежи",
     "nav.delivery": "Доставка", "nav.ai": "Настройки AI", "nav.connectors": "Интеграции",
     "nav.settings": "Настройки",
+    "nav.platform": "Платформа", "nav.admin": "Панель платформы", "short.admin": "Платформа",
+    "page.admin.title": "Панель платформы", "page.admin.sub": "Все магазины, пользователи и движение (приход-уход)",
+    "planname.trial": "Trial",
+    "more.group.platform": "Платформа",
+    "more.admin_d": "Все магазины, аккаунты и журнал прихода-ухода",
+
+    "adm.denied_title": "Доступ закрыт",
+    "adm.denied_text": "Этот раздел только для владельца платформы. Даже после входа страница остаётся закрытой для вашего аккаунта.",
+    "adm.denied_back": "Вернуться на панель",
+    "adm.demo_only": "Раздел работает только с реальным (живым) аккаунтом.",
+    "adm.kpi_stores": "Всего магазинов", "adm.kpi_active": "Активные / Заблокированные",
+    "adm.kpi_users": "Пользователи", "adm.kpi_orders": "Заказы",
+    "adm.kpi_revenue": "Общая выручка", "adm.kpi_dormant": "Неактивные",
+    "adm.tab_stores": "Магазины", "adm.tab_flow": "Приход-уход пользователей",
+    "adm.refresh": "Обновить", "adm.loading": "Загрузка…",
+    "adm.empty": "Магазинов пока нет", "adm.empty_flow": "Записей о приходе-уходе пока нет",
+    "adm.search_ph": "Название, код SVX, email или телефон",
+    "adm.filter_plan": "Тариф", "adm.filter_status": "Статус",
+    "adm.plan_all": "Все", "adm.status_all": "Все",
+    "adm.status_active": "Активен", "adm.status_blocked": "Заблокирован", "adm.status_dormant": "Неактивен",
+    "adm.owner": "Владелец", "adm.orders": "заказов", "adm.products": "товаров",
+    "adm.revenue": "Выручка", "adm.created": "Регистрация",
+    "adm.last_active": "Последняя активность", "adm.last_login": "Последний вход",
+    "adm.never": "никогда", "adm.change_plan": "Сменить тариф",
+    "adm.block": "Заблокировать", "adm.unblock": "Активировать",
+    "adm.confirm_block": "Заблокировать {{store}}? Владелец потеряет доступ к магазину.",
+    "adm.confirm_yes": "Да, заблокировать",
+    "adm.confirm_unblock": "Снова активировать {{store}}?",
+    "adm.confirm_unblock_yes": "Да, активировать",
+    "adm.confirm_no": "Отмена",
+    "adm.plan_done": "{{store}} — тариф {{plan}}",
+    "adm.blocked_done": "{{store}} заблокирован",
+    "adm.unblocked_done": "{{store}} активирован",
+    "adm.plan_fail": "Не удалось сменить тариф: {{msg}}",
+    "adm.status_fail": "Не удалось сменить статус: {{msg}}",
+    "adm.err": "Не удалось загрузить данные: {{msg}}", "adm.retry": "Повторить",
+    "adm.flow_in": "Приход", "adm.flow_out": "Уход",
+    "adm.flow_today": "Сегодня", "adm.flow_7d": "7 дней", "adm.flow_30d": "30 дней",
+    "adm.flow_new_stores": "Новые магазины", "adm.flow_new_users": "Новые аккаунты",
+    "adm.flow_upgrades": "Повышение тарифа", "adm.flow_blocked": "Заблокированные магазины",
+    "adm.flow_blocked_30d": "Заблокировано за 30 дней", "adm.flow_dormant": "Неактивные ({{days}}+ дней)",
+    "adm.flow_downgrades": "Понижение тарифа", "adm.flow_cancelled": "Отменённые",
+    "adm.flow_net": "Приход − уход (30 дней)",
+    "adm.journal": "Журнал прихода-ухода",
+    "adm.jtype_all": "Все", "adm.jtype_inflow": "Приход", "adm.jtype_outflow": "Уход",
+    "adm.jtype_plan": "Тариф", "adm.jtype_login": "Вход",
+    "adm.ev.STORE_CREATED": "Новый магазин зарегистрирован",
+    "adm.ev.USER_REGISTERED": "Новый аккаунт зарегистрирован",
+    "adm.ev.USER_LOGIN": "Вошёл в систему",
+    "adm.ev.PLAN_CHANGED": "Тариф: {{from}} → {{to}}",
+    "adm.ev.STORE_BLOCKED": "Магазин заблокирован",
+    "adm.ev.STORE_ACTIVATED": "Магазин активирован",
+    "adm.ev.STORE_CANCELLED": "Магазин остановлен",
+    "adm.badge_inflow": "+ Приход", "adm.badge_outflow": "− Уход",
+    "adm.badge_plan": "Тариф", "adm.badge_login": "Вход",
+    "adm.summary": "{{n}} магазинов · показаны первые 200",
+    "adm.store_created_note": "Зарегистрированный магазин",
+
 
     "page.dashboard.title": "Панель управления", "page.dashboard.sub": "Продажи за сегодня и работа AI",
     "page.inbox.title": "Chat Inbox", "page.inbox.sub": "Instagram и Telegram в одном окне",
@@ -8435,6 +8782,60 @@ function svxMe() {
   return apiFetch(API_V1 + "/auth/me");
 }
 
+/* ---------- Platforma egasi (Super-Admin) ---------- */
+/* Faqat haqiqiy hisob va serverdan kelgan is_superadmin: true bo'lsa ochiladi.
+   Demo rejim, oddiy do'kon egasi va mehmon uchun bu bo'lim umuman ko'rinmaydi. */
+function svxIsSuperadmin() {
+  return !!(SVX.live && SVX.token && SVX.user && SVX.user.is_superadmin === true);
+}
+function svxAdminOverview() {
+  return apiFetch(API_V1 + "/admin/overview", { store: false, timeout: 90000 });
+}
+function svxAdminStores(params) {
+  const qs = Object.keys(params || {}).filter((k) => params[k] != null && params[k] !== "")
+    .map((k) => encodeURIComponent(k) + "=" + encodeURIComponent(params[k])).join("&");
+  return apiFetch(API_V1 + "/admin/stores" + (qs ? "?" + qs : ""), { store: false, timeout: 90000 });
+}
+function svxAdminMovements(params) {
+  const qs = Object.keys(params || {}).filter((k) => params[k] != null && params[k] !== "")
+    .map((k) => encodeURIComponent(k) + "=" + encodeURIComponent(params[k])).join("&");
+  return apiFetch(API_V1 + "/admin/movements" + (qs ? "?" + qs : ""), { store: false, timeout: 90000 });
+}
+function svxAdminPatchStore(id, body) {
+  return apiFetch(API_V1 + "/admin/stores/" + encodeURIComponent(id), { method: "PATCH", body: body, store: false });
+}
+/* Sahifa ma'lumotini bir marta yuklaydi: KPI, do'konlar va jurnal parallel. */
+async function svxAdminLoad(opts) {
+  opts = opts || {};
+  const adm = (ui && ui.admin) || null;
+  if (!adm || adm.loading) return false;
+  if (!svxIsSuperadmin()) return false;
+  adm.loading = true;
+  adm.err = "";
+  if (!opts.keepData) { adm.stores = adm.stores || []; }
+  try {
+    const [overview, storeList, journal] = await Promise.all([
+      svxAdminOverview(),
+      svxAdminStores({ limit: 200 }),
+      svxAdminMovements({ limit: 40 })
+    ]);
+    adm.overview = overview || null;
+    adm.stores = (storeList && storeList.items) || [];
+    adm.total = (storeList && storeList.total) || adm.stores.length;
+    adm.movements = (journal && journal.items) || [];
+    adm.loaded = true;
+    adm.loadedAt = ts();
+  } catch (e) {
+    adm.err = e.message || String(e);
+    adm.denied = e.status === 403;
+    if (e.status === 401) svxLeaveLive(true);
+  } finally {
+    adm.loading = false;
+  }
+  if (ui.page === "admin") render();
+  return !adm.err;
+}
+
 function svxStoreAuth(res) {
   SVX.token = res.access_token;
   SVX.user = res.user || null;
@@ -8695,8 +9096,11 @@ async function svxLoadData(opts) {
   if (SVX.syncing) { SVX.pending = true; return false; }
   SVX.syncing = true;
   try {
+    const wasSuper = !!(SVX.user && SVX.user.is_superadmin);
     const me = await svxMe();
     SVX.user = me.user || SVX.user;
+    /* platforma egasi bayrog'i birinchi marta kelganda yon menyu qayta chiziladi */
+    if (wasSuper !== !!(SVX.user && SVX.user.is_superadmin) && typeof markChromeStale === "function") markChromeStale();
     SVX.stores = me.stores || SVX.stores;
     if (!SVX.storeCode) SVX.storeCode = me.active_store || (SVX.stores[0] && SVX.stores[0].store_code) || null;
     const [prods, ords, moves] = await Promise.all([
@@ -8720,6 +9124,8 @@ async function svxLoadData(opts) {
     } else if (!opts.silent) {
       toast(t("live.sync_err", { msg: SVX.lastError }), "err");
     }
+    /* yuklash yiqilsa ham qobiq (superadmin bandi) yangilanib qolsin */
+    if (ui.authed) render();
     return false;
   } finally {
     SVX.syncing = false;
@@ -8730,6 +9136,7 @@ async function svxLoadData(opts) {
 /* ---------- Kirish / chiqish ---------- */
 async function svxFinishLive(auth) {
   svxStoreAuth(auth);
+  if (typeof markChromeStale === "function") markChromeStale();
   state = svxBuildState();
   ui.authed = true;
   ui.role = (SVX.stores[0] && SVX.stores[0].role) || "owner";
@@ -8748,6 +9155,7 @@ async function svxFinishLive(auth) {
   await svxLoadData({ render: true });
 }
 function svxLeaveLive(keepPage) {
+  if (typeof markChromeStale === "function") markChromeStale();
   SVX.live = false;
   SVX.token = null;
   SVX.storeCode = null;
@@ -10381,6 +10789,12 @@ const ui = {
   authStep: "form",
   /* rol: owner · operator · cashier · courier — login oynasida tanlanadi */
   role: "owner", loginRole: "owner",
+  /* Platforma egasi (Super-Admin) paneli holati — faqat jonli hisobda to'ladi */
+  admin: {
+    tab: "stores", q: "", plan: "all", status: "all", jtype: "all",
+    loading: false, loaded: false, loadedAt: 0, err: "", denied: false,
+    overview: null, stores: [], total: 0, movements: [], busy: 0, confirm: null
+  },
   user: (() => { try { return JSON.parse(store.get(LS_USER) || "null") || { name: "Macho", email: "maco@abcshop.uz" }; } catch (e) { return { name: "Macho", email: "maco@abcshop.uz" }; } })()
 };
 
@@ -11604,7 +12018,7 @@ const ROLES = [
 ];
 /* Har rol uchun ochiq sahifalar (Do'kon egasi — hammasi) */
 const ROLE_PAGES = {
-  owner: ["dashboard", "inbox", "products", "orders", "pos", "payments", "delivery", "analytics", "ai", "connectors", "settings", "support", "more"],
+  owner: ["dashboard", "inbox", "products", "orders", "pos", "payments", "delivery", "analytics", "ai", "connectors", "admin", "settings", "support", "more"],
   manager: ["dashboard", "inbox", "products", "orders", "pos", "payments", "delivery", "analytics", "settings", "support", "more"],
   operator: ["dashboard", "inbox", "orders", "products", "settings", "support", "more"],
   cashier: ["dashboard", "pos", "orders", "products", "settings", "support", "more"],
@@ -11621,6 +12035,17 @@ function roleCan(page) {
   return list.indexOf(page) >= 0;
 }
 function isOwner() { return roleId() === "owner" || roleId() === "manager"; }
+/* Platforma egasi (Super-Admin): faqat serverdan kelgan `is_superadmin: true` bilan.
+   Demo rejim, mehmon va oddiy do'kon egasi uchun har doim false. */
+function isSuperadmin() {
+  return typeof svxIsSuperadmin === "function" && svxIsSuperadmin();
+}
+/* Yon menyudagi ko'rinish: rol ruxsati + Super-Admin sahifasi uchun alohida darvoza */
+function navAllowed(id) {
+  if (!roleCan(id)) return false;
+  if (id === "admin") return isSuperadmin();
+  return true;
+}
 /* Xodim Sozlamalarda faqat tarif holatini ko'radi (o'zgar tira olmaydi) */
 function setSectionAllowed(sec) {
   if (!sec) return true;
@@ -11667,6 +12092,10 @@ const NAV = [
     { id: "connectors", icon: "connectors", label: "nav.connectors" },
     { id: "settings", icon: "settings", label: "nav.settings" },
     { id: "support", icon: "help", label: "nav.support" }
+  ] },
+  /* Platforma egasi bo'limi — oddiy do'kon egasida umuman chizilmaydi */
+  { sec: "nav.platform", items: [
+    { id: "admin", icon: "shield", label: "nav.admin" }
   ] }
 ];
 
@@ -11696,7 +12125,7 @@ function sidebarHTML() {
     ? t("side.balance", { sum: fmtMoney(state.wallet.balance) })
     : t("side.ai_used", { used: fmtNum(curPlan.used), limit: fmtNum(sideTotal) });
   const items = NAV.map((group) => {
-    const allowed = group.items.filter((it) => roleCan(it.id));
+    const allowed = group.items.filter((it) => navAllowed(it.id));
     if (!allowed.length) return "";
     return '<div class="nav-label">' + esc(t(group.sec)) + "</div>" + allowed.map((it) => {
       return '<a class="nav-item' + (ui.page === it.id ? " active" : "") + '" href="#/' + it.id + '" data-act="nav" data-page="' + it.id + '"' +
@@ -12483,6 +12912,11 @@ function onResizeRail() {
    #/inventory ham, go("inventory") ham xatosiz birlashgan sahifani ochadi. */
 const PAGE_ALIAS = { inventory: "products" };
 function canonPage(p) { return PAGE_ALIAS[p] || p; }
+
+/* Butun qobiqni (yon menyu ham) qayta chizishga majbur qiladi.
+   Super-Admin bandi faqat `is_superadmin` kelgandan keyin paydo bo'ladi va
+   chiqishda yo'qoladi — yumshoq chizish faqat sahifa/topbar'ni yangilaydi. */
+function markChromeStale() { __forceFull = true; }
 
 function go(page) {
   page = canonPage(page);
@@ -17105,6 +17539,10 @@ PAGES.more = function () {
       row("settings", "nav.settings", t("more.settings_d", { plan: planName }), "settings", ""),
       row("support", "nav.support", t("more.support_d", { n: openTickets }), "help", openTickets ? String(openTickets) : "", !!openTickets)
     ]) +
+    /* platforma egasi: telefon menyusida ham faqat shu hisobga ko'rinadi */
+    group("more-platform", "more.group.platform", [
+      isSuperadmin() ? moreRow("admin", "nav.admin", t("more.admin_d"), "shield", "") : ""
+    ]) +
     '<div class="set-note">' + icon("alert", 12) + esc(t("more.hint")) + "</div>";
 };
 
@@ -17849,6 +18287,240 @@ function submitTicket() {
   render();
   toast(t("sup.created", { num: "#" + id }));
 }
+
+/* ============================================================
+   Platforma egasi (Super-Admin) sahifasi — #/admin
+   Faqat serverdan `is_superadmin: true` kelganda ochiladi. Demo rejim,
+   oddiy do'kon egasi va mehmon uchun sahifa «Kirish yopiq» kartasini
+   ko'rsatadi; yon menyu va telefon menyusida band umuman chiqmaydi.
+   ============================================================ */
+/* Tariflar tartibi: Trial → Start → Biznes → Pro (Balans — ishlatgancha to'lov) */
+const ADMIN_PLANS = ["trial", "start", "business", "pro"];
+const ADMIN_PLAN_FILTERS = ["all", "trial", "start", "business", "pro"];
+const ADMIN_STATUS_FILTERS = ["all", "active", "blocked", "dormant"];
+const ADMIN_JTYPES = ["all", "inflow", "outflow", "plan", "login"];
+
+function admNum(v) { return Number(v || 0); }
+function admWhen(value, empty) {
+  const ms = value ? Date.parse(value) : NaN;
+  if (!ms || isNaN(ms)) return empty || t("adm.never");
+  return fmtDate(ms);
+}
+function admPlanName(plan) {
+  return plan ? t("planname." + plan) : "—";
+}
+function admStoreStatus(row) {
+  if (row.status === "blocked") return { key: "blocked", label: t("adm.status_blocked") };
+  if (row.dormant) return { key: "dormant", label: t("adm.status_dormant") };
+  return { key: "active", label: t("adm.status_active") };
+}
+
+function adminClosedHTML() {
+  const live = typeof SVX !== "undefined" && SVX.live;
+  return '<div class="adm adm-closed" role="region" aria-label="' + esc(t("adm.denied_title")) + '">' +
+    '<div class="adm-closed-ic">' + icon("lock", 26) + "</div>" +
+    "<h2>" + esc(t("adm.denied_title")) + "</h2>" +
+    "<p>" + esc(t("adm.denied_text")) + "</p>" +
+    (live ? "" : '<p class="adm-closed-note">' + esc(t("adm.demo_only")) + "</p>") +
+    '<button type="button" class="btn btn-soft" data-act="nav" data-page="dashboard">' +
+      icon("chevleft", 15) + esc(t("adm.denied_back")) + "</button></div>";
+}
+
+function adminHeadHTML() {
+  const a = ui.admin;
+  return '<div class="adm-head">' +
+    '<div class="adm-head-tx"><span class="chip green adm-super-chip"><i></i>' + esc(t("nav.admin")) + "</span>" +
+      '<span class="adm-updated">' + (a.loadedAt ? esc(admWhen(new Date(a.loadedAt).toISOString())) : "") + "</span></div>" +
+    '<div class="spacer"></div>' +
+    '<button type="button" class="btn btn-ghost btn-sm' + (a.loading ? " is-busy" : "") + '" data-act="adm_reload"' +
+      (a.loading ? " disabled" : "") + ">" + icon("refresh", 14) + esc(t("adm.refresh")) + "</button></div>";
+}
+
+function adminKPIHTML(o) {
+  const inf = o.inflow || {}; const out = o.outflow || {};
+  const users = inf.users || { today: 0, days_7: 0, days_30: 0 };
+  const cards = [
+    { ic: "box", k: "adm.kpi_stores", v: fmtNum(o.stores_total), s: "+" + fmtNum((inf.stores || {}).today || 0) + " " + t("adm.flow_today").toLowerCase() },
+    { ic: "shield", k: "adm.kpi_active", v: fmtNum(o.stores_active) + " / " + fmtNum(o.stores_blocked), s: t("adm.kpi_dormant") + ": " + fmtNum(out.dormant || 0) },
+    { ic: "users", k: "adm.kpi_users", v: fmtNum(o.users_total), s: "+" + fmtNum(users.today || 0) + " " + t("adm.flow_today").toLowerCase() },
+    { ic: "orders", k: "adm.kpi_orders", v: fmtNum(o.orders_total), s: fmtMoney(admNum(o.revenue_uzs)) }
+  ];
+  return '<div class="adm-kpis">' + cards.map((c) =>
+    '<div class="adm-kpi"><span class="adm-kpi-ic">' + icon(c.ic, 16) + "</span>" +
+      '<span class="adm-kpi-lb">' + esc(t(c.k)) + "</span>" +
+      '<b class="adm-kpi-v">' + esc(c.v) + "</b>" +
+      '<span class="adm-kpi-s">' + esc(c.s) + "</span></div>").join("") + "</div>";
+}
+
+function adminTabsHTML() {
+  const a = ui.admin;
+  const tabs = [["stores", "adm.tab_stores", "products"], ["flow", "adm.tab_flow", "trend"]];
+  return '<div class="adm-tabs" role="tablist">' + tabs.map((tb) =>
+    '<button type="button" role="tab" aria-selected="' + (a.tab === tb[0] ? "true" : "false") + '"' +
+      ' class="adm-tab' + (a.tab === tb[0] ? " on" : "") + '" data-act="adm_tab" data-tab="' + tb[0] + '">' +
+      icon(tb[2], 15) + "<span>" + esc(t(tb[1])) + "</span></button>").join("") + "</div>";
+}
+
+/* ---------------- do'konlar ---------------- */
+function adminFilteredStores() {
+  const a = ui.admin;
+  const needle = norm(a.q || "");
+  return (a.stores || []).filter((row) => {
+    if (a.plan !== "all" && row.plan !== a.plan) return false;
+    const st = admStoreStatus(row).key;
+    if (a.status !== "all" && st !== a.status) return false;
+    if (!needle) return true;
+    const hay = norm([row.name, row.code, row.owner_name, row.owner_email, row.owner_phone].join(" "));
+    return hay.indexOf(needle) >= 0;
+  });
+}
+
+function adminCountBy(kind, value) {
+  const rows = ui.admin.stores || [];
+  if (kind === "plan") return rows.filter((r) => r.plan === value).length;
+  return rows.filter((r) => admStoreStatus(r).key === value).length;
+}
+
+function adminStoreCard(row) {
+  const a = ui.admin;
+  const st = admStoreStatus(row);
+  const pending = a.confirm && a.confirm.id === row.id ? a.confirm.next : null;
+  const busy = a.busy === row.id;
+  const planBtns = ADMIN_PLANS.map((p) =>
+    '<button type="button" class="adm-plan-btn' + (row.plan === p ? " on" : "") + '"' +
+      ' data-act="adm_plan" data-id="' + row.id + '" data-plan="' + p + '"' +
+      ' aria-pressed="' + (row.plan === p ? "true" : "false") + '"' + (busy || a.loading ? " disabled" : "") + ">" +
+      esc(admPlanName(p)) + "</button>").join("");
+  const statusBtn = row.status === "blocked"
+    ? '<button type="button" class="btn btn-soft btn-sm" data-act="adm_status" data-id="' + row.id + '" data-status="active"' + (busy ? " disabled" : "") + ">" + icon("check", 13) + esc(t("adm.unblock")) + "</button>"
+    : '<button type="button" class="btn btn-sm adm-danger-btn" data-act="adm_status" data-id="' + row.id + '" data-status="blocked"' + (busy ? " disabled" : "") + ">" + icon("lock", 13) + esc(t("adm.block")) + "</button>";
+  const confirmHTML = pending
+    ? '<div class="adm-confirm" role="alertdialog">' +
+        "<span>" + esc(t(pending === "blocked" ? "adm.confirm_block" : "adm.confirm_unblock", { store: row.name })) + "</span>" +
+        '<button type="button" class="btn btn-sm ' + (pending === "blocked" ? "btn-danger" : "btn-primary") + '" data-act="adm_status_yes" data-id="' + row.id + '" data-status="' + pending + '">' +
+          esc(t(pending === "blocked" ? "adm.confirm_yes" : "adm.confirm_unblock_yes")) + "</button>" +
+        '<button type="button" class="btn btn-ghost btn-sm" data-act="adm_confirm_no">' + esc(t("adm.confirm_no")) + "</button>" +
+      "</div>"
+    : "";
+  return '<article class="adm-store" data-code="' + esc(row.code) + '">' +
+    '<div class="adm-store-h">' +
+      '<span class="adm-code">' + esc(row.code) + "</span>" +
+      '<b class="adm-store-name">' + esc(row.name) + "</b>" +
+      '<span class="spacer"></span>' +
+      '<span class="chip adm-plan-chip' + (row.plan === "pro" ? " green" : row.plan === "trial" ? " amber" : "") + '">' + esc(admPlanName(row.plan)) + "</span>" +
+      '<span class="chip adm-st-chip ' + st.key + '"><i></i>' + esc(st.label) + "</span>" +
+    "</div>" +
+    '<div class="adm-owner">' + icon("user", 13) +
+      "<b>" + esc(row.owner_name || "—") + "</b>" +
+      '<span class="adm-dot">·</span><span class="adm-owner-em">' + esc(row.owner_email || row.owner_phone || "—") + "</span>" +
+      (row.owner_phone && row.owner_email ? '<span class="adm-dot">·</span><span>' + esc(row.owner_phone) + "</span>" : "") +
+    "</div>" +
+    '<div class="adm-meta">' +
+      '<span>' + icon("clock", 12) + esc(t("adm.created")) + ": <b>" + esc(admWhen(row.created_at)) + "</b></span>" +
+      '<span>' + icon("zap", 12) + esc(t("adm.last_active")) + ": <b>" + esc(admWhen(row.last_active_at)) + "</b></span>" +
+      "<span>" + esc(fmtNum(row.orders_count) + " " + t("adm.orders")) + "</span>" +
+      "<span>" + esc(fmtNum(row.products_count) + " " + t("adm.products")) + "</span>" +
+      "<span>" + esc(t("adm.revenue")) + ": <b>" + esc(fmtMoney(admNum(row.revenue_uzs))) + "</b></span>" +
+    "</div>" +
+    '<div class="adm-acts"><span class="adm-acts-lb">' + esc(t("adm.change_plan")) + "</span>" +
+      '<div class="adm-plans">' + planBtns + "</div>" +
+      '<span class="spacer"></span>' + statusBtn + "</div>" +
+    confirmHTML + "</article>";
+}
+
+function adminStoresHTML() {
+  const a = ui.admin;
+  const rows = adminFilteredStores();
+  const planChips = ADMIN_PLAN_FILTERS.map((p) =>
+    '<button type="button" class="adm-chip' + (a.plan === p ? " on" : "") + '" data-act="adm_plan_filter" data-plan="' + p + '">' +
+      esc(p === "all" ? t("adm.plan_all") : admPlanName(p)) +
+      (p === "all" ? "" : '<em>' + adminCountBy("plan", p) + "</em>") + "</button>").join("");
+  const statusChips = ADMIN_STATUS_FILTERS.map((s) =>
+    '<button type="button" class="adm-chip' + (a.status === s ? " on" : "") + '" data-act="adm_status_filter" data-status="' + s + '">' +
+      esc(s === "all" ? t("adm.status_all") : s === "active" ? t("adm.status_active") : s === "blocked" ? t("adm.status_blocked") : t("adm.status_dormant")) +
+      (s === "all" ? "" : '<em>' + adminCountBy("status", s) + "</em>") + "</button>").join("");
+  return '<div class="adm-toolbar">' +
+      '<label class="adm-search" for="adm-q">' + icon("search", 15) +
+        '<input id="adm-q" type="search" autocomplete="off" placeholder="' + esc(t("adm.search_ph")) + '" value="' + esc(a.q) + '">' +
+      "</label>" +
+      '<div class="adm-filters"><span class="adm-f-lb">' + esc(t("adm.filter_plan")) + "</span>" + planChips + "</div>" +
+      '<div class="adm-filters"><span class="adm-f-lb">' + esc(t("adm.filter_status")) + "</span>" + statusChips + "</div>" +
+    "</div>" +
+    (a.total > (a.stores || []).length ? '<p class="adm-summary">' + esc(t("adm.summary", { n: fmtNum(a.total) })) + "</p>" : "") +
+    (rows.length ? '<div class="adm-stores">' + rows.map(adminStoreCard).join("") + "</div>"
+      : '<div class="adm-empty">' + icon("box", 22) + "<p>" + esc(t("adm.empty")) + "</p></div>");
+}
+
+/* ---------------- kirim-chiqim ---------------- */
+function adminFlowHTML() {
+  const a = ui.admin;
+  const o = a.overview || {};
+  const inf = o.inflow || {}; const out = o.outflow || {};
+  const stores = inf.stores || { today: 0, days_7: 0, days_30: 0 };
+  const users = inf.users || { today: 0, days_7: 0, days_30: 0 };
+  const trio = (row) => '<span class="adm-trio"><b>' + fmtNum(row.today || 0) + "</b><b>" + fmtNum(row.days_7 || 0) + "</b><b>" + fmtNum(row.days_30 || 0) + "</b></span>";
+  const head = '<div class="adm-trio-head"><span></span><span>' + esc(t("adm.flow_today")) + "</span><span>" + esc(t("adm.flow_7d")) + "</span><span>" + esc(t("adm.flow_30d")) + "</span></div>";
+  const inflow = '<section class="adm-flow-card in">' +
+      '<header>' + icon("arrowup", 16) + "<b>" + esc(t("adm.flow_in")) + "</b>" +
+        '<span class="adm-net">+' + fmtNum((stores.days_30 || 0) + (users.days_30 || 0) + (inf.upgrades_30d || 0)) + "</span></header>" +
+      head +
+      '<div class="adm-trio-row"><span>' + esc(t("adm.flow_new_stores")) + "</span>" + trio(stores) + "</div>" +
+      '<div class="adm-trio-row"><span>' + esc(t("adm.flow_new_users")) + "</span>" + trio(users) + "</div>" +
+      '<div class="adm-trio-row"><span>' + esc(t("adm.flow_upgrades")) + "</span><span class=\"adm-trio\"><b></b><b>+" + fmtNum(inf.upgrades_7d || 0) + "</b><b>+" + fmtNum(inf.upgrades_30d || 0) + "</b></span></div>" +
+    "</section>";
+  const outflow = '<section class="adm-flow-card out">' +
+      '<header>' + icon("arrowdown", 16) + "<b>" + esc(t("adm.flow_out")) + "</b>" +
+        '<span class="adm-net neg">−' + fmtNum((out.blocked || 0) + (out.dormant || 0) + (out.downgrades_30d || 0) + (out.cancelled_30d || 0)) + "</span></header>" +
+      '<div class="adm-out-row"><span>' + esc(t("adm.flow_blocked")) + '</span><b>' + fmtNum(out.blocked || 0) + '</b><em>' + esc(t("adm.flow_blocked_30d")) + ": " + fmtNum(out.blocked_30d || 0) + "</em></div>" +
+      '<div class="adm-out-row"><span>' + esc(t("adm.flow_dormant", { days: 7 })) + "</span><b>" + fmtNum(out.dormant || 0) + "</b></div>" +
+      '<div class="adm-out-row"><span>' + esc(t("adm.flow_downgrades")) + "</span><b>" + fmtNum(out.downgrades_30d || 0) + "</b></div>" +
+      '<div class="adm-out-row"><span>' + esc(t("adm.flow_cancelled")) + "</span><b>" + fmtNum(out.cancelled_30d || 0) + "</b></div>" +
+    "</section>";
+  const jtabs = ADMIN_JTYPES.map((k) =>
+    '<button type="button" class="adm-chip' + (a.jtype === k ? " on" : "") + '" data-act="adm_jtype" data-type="' + k + '">' +
+      esc(t("adm.jtype_" + k)) + "</button>").join("");
+  const items = (a.movements || []).filter((m) => a.jtype === "all" || m.type === a.jtype);
+  const badges = {
+    inflow: ["adm.badge_inflow", "in"], outflow: ["adm.badge_outflow", "out"],
+    plan: ["adm.badge_plan", "plan"], login: ["adm.badge_login", "login"]
+  };
+  const journal = '<section class="adm-journal"><div class="adm-journal-h"><b>' + esc(t("adm.journal")) + "</b>" +
+      '<div class="spacer"></div><div class="adm-chips">' + jtabs + "</div></div>" +
+    (items.length ? '<div class="adm-jlist">' + items.map((m) => {
+      const badge = badges[m.type] || ["adm.badge_login", "login"];
+      let title = t("adm.ev." + m.action);
+      if (title === "adm.ev." + m.action) title = m.title || m.action;
+      if (m.action === "PLAN_CHANGED") title = t("adm.ev.PLAN_CHANGED", { from: admPlanName(m.plan_from), to: admPlanName(m.plan_to) });
+      const who = m.store_code
+        ? '<span class="adm-j-code">' + esc(m.store_code) + "</span>" + (m.store_name ? '<span class="adm-dot">·</span><span>' + esc(m.store_name) + "</span>" : "") +
+          (m.owner_email ? '<span class="adm-dot">·</span><span>' + esc(m.owner_email) + "</span>" : "")
+        : (m.owner_email ? "<span>" + esc(m.owner_email) + "</span>" : "");
+      return '<div class="adm-jrow"><span class="adm-jbadge ' + badge[1] + '">' + esc(t(badge[0])) + "</span>" +
+        '<div class="adm-jtx"><b>' + esc(title) + "</b><span>" + who + "</span></div>" +
+        '<span class="adm-jtime">' + esc(admWhen(m.at, "")) + "</span></div>";
+    }).join("") + "</div>"
+      : '<div class="adm-empty">' + icon("list", 22) + "<p>" + esc(t("adm.empty_flow")) + "</p></div>") +
+    "</section>";
+  return '<div class="adm-flow">' + inflow + outflow + "</div>" + journal;
+}
+
+PAGES.admin = function () {
+  if (!isSuperadmin()) return adminClosedHTML();
+  const a = ui.admin;
+  if (!a.loaded && !a.loading && !a.err && typeof svxAdminLoad === "function") {
+    setTimeout(() => { if (ui.page === "admin" && svxIsSuperadmin()) svxAdminLoad({}); }, 30);
+  }
+  let body;
+  if (a.loading && !a.overview) {
+    body = '<div class="adm-load" role="status">' + icon("refresh", 16) + "<span>" + esc(t("adm.loading")) + "</span></div>";
+  } else if (a.err) {
+    body = '<div class="adm-err" role="alert">' + icon("alert", 16) + "<span>" + esc(t("adm.err", { msg: a.err })) + "</span>" +
+      '<button type="button" class="btn btn-soft btn-sm" data-act="adm_reload">' + esc(t("adm.retry")) + "</button></div>";
+  } else {
+    body = a.tab === "flow" ? adminFlowHTML() : adminStoresHTML();
+  }
+  return '<div class="adm">' + adminHeadHTML() + (a.overview ? adminKPIHTML(a.overview) : "") + adminTabsHTML() + body + "</div>";
+};
 
 /* ============ SAVRIX — Kassa (POS), mijoz ballari, tezkor hisobot ============
    Bu qatlam asosiy oqimni (AI savdo + zakazlar) buzmagan holda qo'shiladi:
@@ -20496,6 +21168,80 @@ function onClick(e) {
       if (btn) btn.innerHTML = icon("lock", 15) + esc(t("plan.pay_btn", { method: m.name }));
       break;
     }
+    /* ---------------- platforma egasi (Super-Admin) ---------------- */
+    case "adm_tab": ui.admin.tab = el.getAttribute("data-tab") === "flow" ? "flow" : "stores"; render(); break;
+    case "adm_reload": {
+      if (ui.admin.loading) break;
+      ui.admin.err = "";
+      ui.admin.loaded = false;
+      render();
+      if (typeof svxAdminLoad === "function") svxAdminLoad({ keepData: true });
+      break;
+    }
+    case "adm_plan_filter": ui.admin.plan = el.getAttribute("data-plan") || "all"; ui.admin.confirm = null; render(); break;
+    case "adm_status_filter": ui.admin.status = el.getAttribute("data-status") || "all"; ui.admin.confirm = null; render(); break;
+    case "adm_jtype": ui.admin.jtype = el.getAttribute("data-type") || "all"; render(); break;
+    case "adm_confirm_no": ui.admin.confirm = null; render(); break;
+    /* Tarifni o'zgartirish: server PATCH + audit; keyin KPI va jurnal yangilanadi */
+    case "adm_plan": {
+      const id = parseInt(el.getAttribute("data-id"), 10);
+      const plan = el.getAttribute("data-plan") || "";
+      const row = (ui.admin.stores || []).find((r) => r.id === id);
+      if (!row || !plan || row.plan === plan || ui.admin.busy) break;
+      ui.admin.busy = id;
+      ui.admin.confirm = null;
+      el.classList.add("is-busy");
+      (async () => {
+        try {
+          const updated = await svxAdminPatchStore(id, { plan: plan });
+          if (updated && typeof updated === "object") {
+            const hit = (ui.admin.stores || []).find((r) => r.id === id);
+            if (hit) { hit.plan = updated.plan || plan; hit.status = updated.status || hit.status; }
+          }
+          toast(t("adm.plan_done", { store: row.name, plan: admPlanName(plan) }));
+          ui.admin.busy = 0;
+          await svxAdminLoad({ keepData: true });
+        } catch (e) {
+          ui.admin.busy = 0;
+          toast(t("adm.plan_fail", { msg: e.message || "" }), "err");
+          render();
+        }
+      })();
+      break;
+    }
+    /* Bloklash/faollashtirish — avval tasdiq qatori, keyin PATCH */
+    case "adm_status": {
+      const id = parseInt(el.getAttribute("data-id"), 10);
+      const next = el.getAttribute("data-status") === "blocked" ? "blocked" : "active";
+      ui.admin.confirm = { id: id, next: next };
+      render();
+      const box = document.querySelector('.adm-store [data-act="adm_status_yes"]');
+      if (box) box.focus();
+      break;
+    }
+    case "adm_status_yes": {
+      const id = parseInt(el.getAttribute("data-id"), 10);
+      const next = el.getAttribute("data-status") === "blocked" ? "blocked" : "active";
+      const row = (ui.admin.stores || []).find((r) => r.id === id);
+      if (!row || ui.admin.busy) break;
+      ui.admin.busy = id;
+      ui.admin.confirm = null;
+      (async () => {
+        try {
+          const updated = await svxAdminPatchStore(id, { status: next });
+          const hit = (ui.admin.stores || []).find((r) => r.id === id);
+          if (hit && updated) { hit.status = updated.status || next; hit.is_active = !!updated.is_active; }
+          toast(t(next === "blocked" ? "adm.blocked_done" : "adm.unblocked_done", { store: row.name }), next === "blocked" ? "warn" : undefined);
+          ui.admin.busy = 0;
+          await svxAdminLoad({ keepData: true });
+        } catch (e) {
+          ui.admin.busy = 0;
+          toast(t("adm.status_fail", { msg: e.message || "" }), "err");
+          render();
+        }
+      })();
+      break;
+    }
     default: break;
   }
 }
@@ -20709,6 +21455,14 @@ function onInput(e) {
     ui.qsQuery = el.value;
     const box = document.getElementById("qs-res");
     if (box) box.innerHTML = qsResults(el.value);
+    return;
+  }
+  /* Super-Admin: do'kon qidiruvi — yuklangan ro'yxat ichida joyida filtrlanadi */
+  if (el.id === "adm-q") {
+    ui.admin.q = el.value;
+    render();
+    const again = document.getElementById("adm-q");
+    if (again) { again.focus(); try { again.setSelectionRange(el.value.length, el.value.length); } catch (err) {} }
     return;
   }
   if (el.id === "prod-search") {
