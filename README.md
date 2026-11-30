@@ -163,9 +163,22 @@ https://raw.githack.com/Maco3X/ai-savdo-agent/main/index.html
    **(3) Harakatlar tarixi (Action Log):** vaqt, buyruq, tur va holat nishoni
    (`Bajarildi · Tasdiqlandi · Tasdiq kutilyapti · Bloklandi · Bekor qilindi`), tasdiq kutayotgan qatorda
    ✓/✕ tugmalari; tarix ham `localStorage`da, 3 tilda qayta tarjima bo'ladi.
-   **Agent sozlamalari tabi:** do'kon nomi, muloqot uslubi, tillar, ish vaqti, maksimal chegirma,
+   **Agent sozlamalari tabi:** birinchi ikkita karta — **«Model va API kalit»** va **«Tizim ko'rsatmasi»**;
+   keyin do'kon nomi, muloqot uslubi, tillar, ish vaqti, maksimal chegirma,
    **operator aloqa raqami**, **muammo bo'lganda bildirishnoma** (Push / Telegram / SMS),
    operatorga uzatish qoidalari va **tool vakolatlari** (faqat ruxsat berilgan funksiyalar).
+   **«Model va API kalit»:** provayder tanlovi (Google Gemini yoki Groq — ikkalasi ham bepul tarif),
+   model ro'yxati (`gemini-3.5-flash-lite` / `gemini-3.8-flash` / `gemini-3.6-flash`;
+   `openai/gpt-oss-120b` / `openai/gpt-oss-20b`), API kalit maydoni (`type=password`, kalit hech qayerda
+   ochiq matnda ko'rinmaydi va kodda saqlanmaydi — egasi o'zi kiritadi) va **«Tekshirish»** tugmasi
+   (modelga bitta `generateContent` so'rovi yuboriladi). Kalit yo'q bo'lsa karta va AI sahifasi sarlavhasida
+   **«API kaliti kiritilmagan»** holati ko'rinadi (jim xato yo'q) va agent demo javoblar bilan ishlaydi;
+   kalit kiritilgach Inbox'dagi mijozga javob haqiqiy modeldan, tizim ko'rsatmasi bo'yicha keladi (xato
+   bo'lsa suhbatda sabab yoziladi). Kalit va tanlov `localStorage`da, shu qurilmada qoladi.
+   **«Tizim ko'rsatmasi»:** agentning to'liq prompti (`docs/ai-agent-prompt.md`) matn maydonida —
+   do'kon nomi va katalog (nom, narx, qoldiq) avtomatik to'ldiriladi; matnni egasi tahrirlaydi yoki
+   **«Standartga qaytarish»** bilan standart holatga qaytaradi. App tili UZ bo'lsa o'zbekcha, EN/RU da
+   inglizcha/ruscha varianti ko'rinadi; egasi saqlagan tahrir til almashganda ham o'zgarishsiz qoladi.
    **«Spam va limit himoyasi»** bloki: bitta mijozga kunlik AI javob limiti (default **15**), «Mavzudan chetga
    chiqmaslik (faqat tovar va buyurtma)», «Limit tugaganda operatorga uzatish» va operator telefon + `@username`
    maydonlari, yonida mijoz ko'radigan xabarning jonli ko'rinishi.
@@ -523,8 +536,10 @@ Bitta ritm — hamma o'tish shu tokenlardan oladi (`src/style.css` :root):
 ## 8. Chegaralar (demo ekanini yodda tuting)
 
 - **Backend yo'q.** Barcha ma'lumot brauzerdagi `localStorage`da; boshqa qurilmada ko'rinmaydi.
-  "AI" — qoidaga asoslangan simulyatsiya (mahsulot qidirish, qoldiq tekshirish, buyurtma yaratish),
-  real LLM API chaqirilmaydi.
+  AI agentning savdo mantiqi (mahsulot qidirish, qoldiq tekshirish, buyurtma yaratish) demo rejimda
+  qoidaga asoslangan; **egasi API kalit kiritgach** mijozga javob brauzerdan to'g'ridan-to'g'ri
+  Gemini yoki Groq modeliga yuboriladi (tizim ko'rsatmasi — «Tizim ko'rsatmasi» kartasi). Kalit faqat
+  shu brauzerda qoladi, serverga yozilmaydi.
 - **To'lovlar simulyatsiya.** Payme/Click/Uzum webhooklari "Simulyatsiya" tugmasi bilan yasaladi;
   haqiqiy merchant kalitlari va server tasdig'i talab qilinadi.
 - **Instagram/Telegram** ulanishlari ko'rsatkich uchun; Meta ruxsatlari va Bot API tokenlari yo'q.

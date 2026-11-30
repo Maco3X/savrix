@@ -2053,6 +2053,40 @@ html[data-theme="dark"] .theme-btn.mode.on{background:var(--accent-soft);border-
 /* display heads wrap in balance (rule F3) */
 h1,h2,.auth-headline,.bento-greet,.crumb h1,.card-h h2{text-wrap:balance}
 
+/* ---------------- AI: model/API kalit va tizim ko'rsatmasi ---------------- */
+.ai-key-chip{cursor:pointer;font:inherit}
+.ai-key-chip:hover{background:var(--amber-soft);border-color:var(--amber-line)}
+.ai-model-card .card-b{padding-top:12px}
+.ai-state{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:11px;
+  border:1px solid var(--warn-line);background:var(--warn-soft);margin-bottom:14px}
+.ai-state.ok{border-color:var(--accent-line,rgba(16,185,129,.34));background:rgba(16,185,129,.10)}
+.ai-state.bad{border-color:var(--danger-line);background:var(--danger-soft)}
+.ai-state-ic{display:inline-flex;flex:0 0 auto;width:26px;height:26px;align-items:center;justify-content:center;
+  border-radius:8px;background:var(--glass-4);color:var(--warn)}
+.ai-state.ok .ai-state-ic{color:var(--accent-strong)}
+.ai-state>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ai-state b{font-size:12.5px;font-weight:680;color:var(--ink)}
+.ai-state span{font-size:11.5px;line-height:1.45;color:var(--ink-2)}
+.ai-prov{gap:6px}
+.ai-prov .pill{display:inline-flex;align-items:center;gap:6px}
+.ai-free{font-size:9.5px;font-weight:700;letter-spacing:.02em;padding:1px 5px;border-radius:5px;
+  background:var(--glass-4);color:var(--ink-3)}
+.ai-prov .pill.on .ai-free{background:rgba(255,255,255,.18);color:inherit}
+.ai-key-row{gap:8px;align-items:center}
+.ai-key-row .input{flex:1;min-width:0}
+.ai-key-row .btn{flex:0 0 auto;white-space:nowrap}
+.ai-link{color:var(--accent-strong);text-decoration:none;font-weight:650}
+.ai-link:hover{text-decoration:underline}
+.ai-prompt-area{width:100%;min-height:240px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12px;line-height:1.55;resize:vertical;white-space:pre-wrap}
+.ai-prompt-foot{gap:10px;align-items:center;margin-top:10px}
+.ai-prompt-foot .tiny{display:inline-flex;gap:5px;align-items:center;min-width:0}
+@media (max-width:640px){
+  .ai-key-row{flex-wrap:wrap}
+  .ai-key-row .btn{width:100%;justify-content:center}
+  .ai-prompt-area{min-height:200px}
+}
+
 
 /* ============================================================
    ✨ FROSTED GLASSMORPHISM + AMBIENT ORBS  (yangi qatlam)
@@ -5725,6 +5759,35 @@ const I18N = {
     "ai.rule.stock": "Ombor qoldig'ini to'g'ridan-to'g'ri o'zgartirmaydi",
     "ai.rule.audit": "Har bir muhim amal audit logga yoziladi",
     "ai.saved": "AI sozlamalari saqlandi", "ai.summary": "Agent xulosasi",
+    /* Model va API kalit + tizim ko'rsatmasi */
+    "ai.model.title": "Model va API kalit", "ai.model.sub": "Agent shu model orqali javob beradi — bepul tarif yetarli",
+    "ai.provider": "Provayder", "ai.free_tier": "bepul",
+    "ai.model_label": "Model", "ai.api_key": "API kalit",
+    "ai.api_key_ph": "Kalitni shu yerga qo'ying (AIza… / gsk_…)",
+    "ai.key_missing": "API kaliti kiritilmagan",
+    "ai.key_missing_d": "Agent hozir demo javoblar bilan ishlaydi. Kalit kiritilsa, mijozga haqiqiy model shu tizim ko'rsatmasi bo'yicha javob beradi.",
+    "ai.key_ok": "Kalit kiritilgan",
+    "ai.key_ok_d": "{{provider}} · {{model}} · kalit {{tail}} — agent shu model orqali javob beradi.",
+    "ai.key_save_hint": "Kalit faqat shu brauzerda saqlanadi va boshqa joyga yuborilmaydi.",
+    "ai.key_get": "Kalitni olish",
+    "ai.key_test": "Tekshirish",
+    "ai.key_test_msg": "Ping. Faqat «OK» deb javob ber.",
+    "ai.key_test_system": "Sen ulanishni tekshiruvchi yordamchisan. Faqat «OK» deb javob ber.",
+    "ai.key_test_ok": "Ulanish tasdiqlandi: {{model}}",
+    "ai.key_test_bad": "Kalit ishlamadi: {{reason}}",
+    "ai.prompt.title": "Tizim ko'rsatmasi",
+    "ai.prompt.sub": "Agent faqat savdo doirasida javob beradi — matnni o'zingiz tahrirlashingiz mumkin",
+    "ai.prompt_default": "Standart", "ai.prompt_custom": "Tahrirlangan",
+    "ai.prompt_reset": "Standartga qaytarish", "ai.prompt_reset_done": "Standart ko'rsatma qaytarildi",
+    "ai.prompt_hint": "Do'kon nomi va katalog (nom, narx, qoldiq) matnga avtomatik qo'yiladi",
+    "ai.prompt_chars": "{{n}} belgi", "ai.prompt_stock": "{{n}} dona", "ai.prompt_out": "qoldiqda yo'q",
+    "ai.prompt_more": "… yana {{n}} ta mahsulot katalogda",
+    "ai.err.auth": "API kaliti noto'g'ri yoki ruxsat yo'q",
+    "ai.err.rate": "Bepul limit tugadi — birozdan keyin urinib ko'ring",
+    "ai.err.net": "Model bilan aloqa yo'q (tarmoq yoki brauzer ruxsati)",
+    "ai.err.empty": "Model bo'sh javob qaytardi",
+    "ai.err.http": "Model xatosi ({{n}})",
+    "ai.reply_failed": "⚠️ Javob kelmadi: {{reason}}",
     "ai.op_phone": "Operator aloqa raqami",
     "ai.op_phone_ready": "Mijozga yuboriladi",
     "ai.op_phone_hint": "Muammo bo'lganda shu raqam mijozga chatda yuboriladi va operatorga bildirishnoma boradi.",
@@ -5856,7 +5919,7 @@ const I18N = {
     "con.custom": "Maxsus", "con.no_results": "Mos integratsiya topilmadi",
     "con.models": "model", "con.last_sync": "Oxirgi sinxron: {{t}}", "con.required": "Nomi va API kalit kerak",
     "con.gemini": "Google Gemini — tez multimodal model",
-    "con.groq": "Groq LPU — juda tez javob (Llama 3.3)",
+    "con.groq": "Groq LPU — juda tez javob (GPT-OSS)",
     "con.openai": "OpenAI GPT-4o — murakkab dialog va tool calling",
     "con.claude": "Anthropic Claude — uzoq kontekst, ehtiyotkor javob",
     "con.instagram": "Meta Graph API orqali Direct xabarlar",
@@ -6026,7 +6089,7 @@ const I18N = {
     "land.login": "Kirish", "land.start": "Boshlash", "land.demo": "Demo ko'rish",
     "land.head": "Savdo bir joyda. Boshqaruv sizning qo'lingizda.",
     "land.lead": "Instagram va Telegram suhbatlari, AI sotuvchi, ombor va kuryer — bitta platformada.",
-    "land.f1t": "24/7 AI Sotuvchi", "land.f1d": "Mijozga o'zi javob beradi va buyurtmani yopadi",
+    "land.f1t": "24/7 AI Sotuvchi", "land.f1d": "Mijozlarga avtomatik javob beradi va buyurtmalarni rasmiylashtiradi",
     "land.f2t": "Kassa + Ombor", "land.f2d": "Sotuvda qoldiq bir soniyada kamayadi",
     "land.f3t": "Kuryer + To'lov", "land.f3d": "Payme, Click, naqd va kuryer — bitta oynada",
     "land.f4t": "Aniq Hisobot", "land.f4d": "Har mahsulot: ko'rish, konversiya, tushum",
@@ -6037,19 +6100,19 @@ const I18N = {
     "land.signup_sub": "Do'koningiz uchun hisob — karta talab qilinmaydi, do'kon darhol ochiladi.",
     "land.note": "O'zbekiston do'konlari uchun · UZ / EN / RU",
     "land.nav.features": "Imkoniyatlar", "land.nav.plans": "Tariflar",
-    "land.pv.rev": "Bugungi tushum", "land.pv.ord": "Buyurtmalar", "land.pv.ai": "AI yopdi",
+    "land.pv.rev": "Bugungi tushum", "land.pv.ord": "Buyurtmalar", "land.pv.ai": "AI yakunlagan buyurtmalar",
     "land.pv.chart": "Savdo dinamikasi", "land.pv.week": "7 kun",
     "land.pv.ai_name": "SAVRIX AI:", "land.pv.ai_msg": "Ha, M o'lchami bor — bugun yetkazib beramiz. Buyurtmani tasdiqlaymi?",
     "land.pv.badge": "AI sotuvchi javob berdi", "land.pv.badge_sub": "buyurtma 4 soniyada yopildi",
     "land.feat_kicker": "Platforma", "land.feat_title": "Bitta oynada butun savdo",
     "land.feat_sub": "Suhbatdan to kuryergacha — har qadam bir joyda, har raqam jonli.",
-    "land.f5t": "AI Ombor Hisoboti", "land.f5d": "AI har variantni tekshiradi: qaysi rang, qaysi o'lcham, nechta qoldi",
+    "land.f5t": "AI ombor tahlili", "land.f5d": "AI har variantni tekshiradi: qaysi rang, qaysi o'lcham, nechta qoldi",
     "land.f1a": "Instagram, Telegram va Telegram Business bitta oynada", "land.f1b": "AI narx, qoldiq va manzilni o'zi aytadi",
     "land.f2a": "Kassada sotuv — ombor bir soniyada kamayadi", "land.f2b": "Har variant: rang, o'lcham, xotira bo'yicha qoldiq",
     "land.f3a": "Eng mos kuryer avtomatik tavsiya etiladi", "land.f3b": "Payme, Click, naqd va P2P — bitta oynada",
     "land.f4a": "Tugagan va kam qolgan variantlar bir jadvalda", "land.f4b": "To'ldirish tavsiyasi bilan aniq hisobot",
     "land.f5a": "Har mahsulot: ko'rish, yozishma, sotuv, konversiya", "land.f5b": "7 kunlik grafik va kanallar kesimi",
-    "land.try_t": "Ko'rish bilan boshlang", "land.try_d": "Bir bosishda demo do'kon ochiladi — karta, ro'yxat yo'q.",
+    "land.try_t": "Ko'rish bilan boshlang", "land.try_d": "Bir bosishda demo do'kon ochiladi — karta ham, ro'yxatdan o'tish ham shart emas.",
     "land.plans_kicker": "Tariflar", "land.plans_title": "O'zingizga mos tarifni tanlang",
     "land.plans_sub": "7 kun bepul. Karta talab qilinmaydi. Istalgan vaqtda o'zgartirasiz.",
     "land.per_month": "so'm / oy", "land.year_note": "Yillik to'lovda −15%",
@@ -6089,8 +6152,8 @@ const I18N = {
     "prod.desc_ph": "Qisqa tavsif: material, kafolat, izoh…",
     "prod.need_name": "Mahsulot nomini kiriting", "prod.need_price": "Narxni kiriting",
     "prod.var.title": "Variantlar va qoldiq", "prod.var.hint": "Rang · o'lcham · qoldiq",
-    "aiinv.title": "AI Ombor Hisoboti",
-    "aiinv.hero_t": "AI Ombor Hisoboti tayyor",
+    "aiinv.title": "AI ombor tahlili",
+    "aiinv.hero_t": "AI ombor tahlili tayyor",
     "aiinv.hero_d": "Har variant tekshirildi: qaysi mahsulotning qaysi rangi va qaysi o'lchamidan nechta qolgani — tugagan, kam qolgan va to'ldirish tavsiyasi bilan.",
     "aiinv.sub": "Barcha variantlar tekshirildi — rang va o'lcham bo'yicha aniq qoldiq",
     "aiinv.restock": "To'ldirish kerak", "aiinv.col.var": "Rang · o'lcham",
@@ -6716,6 +6779,35 @@ const I18N = {
     "ai.rule.stock": "AI never writes inventory directly",
     "ai.rule.audit": "Every important action is written to the audit log",
     "ai.saved": "AI settings saved", "ai.summary": "Agent summary",
+    /* Model & API key + system instruction */
+    "ai.model.title": "Model and API key", "ai.model.sub": "The agent replies through this model — the free tier is enough",
+    "ai.provider": "Provider", "ai.free_tier": "free",
+    "ai.model_label": "Model", "ai.api_key": "API key",
+    "ai.api_key_ph": "Paste the key here (AIza… / gsk_…)",
+    "ai.key_missing": "API key is not entered",
+    "ai.key_missing_d": "The agent currently replies with demo answers. With a key, the real model answers customers using this system instruction.",
+    "ai.key_ok": "Key entered",
+    "ai.key_ok_d": "{{provider}} · {{model}} · key {{tail}} — the agent replies through this model.",
+    "ai.key_save_hint": "The key is stored only in this browser and is not sent anywhere else.",
+    "ai.key_get": "Get a key",
+    "ai.key_test": "Test",
+    "ai.key_test_msg": "Ping. Reply with «OK» only.",
+    "ai.key_test_system": "You are a connection tester. Reply with «OK» only.",
+    "ai.key_test_ok": "Connection confirmed: {{model}}",
+    "ai.key_test_bad": "The key did not work: {{reason}}",
+    "ai.prompt.title": "System instruction",
+    "ai.prompt.sub": "The agent stays within selling — you can edit the text",
+    "ai.prompt_default": "Default", "ai.prompt_custom": "Edited",
+    "ai.prompt_reset": "Restore default", "ai.prompt_reset_done": "The default instruction is restored",
+    "ai.prompt_hint": "Store name and catalogue (name, price, stock) are filled in automatically",
+    "ai.prompt_chars": "{{n}} characters", "ai.prompt_stock": "{{n}} in stock", "ai.prompt_out": "out of stock",
+    "ai.prompt_more": "… {{n}} more products in the catalogue",
+    "ai.err.auth": "The API key is wrong or has no permission",
+    "ai.err.rate": "Free limit reached — try again shortly",
+    "ai.err.net": "No connection to the model (network or browser permission)",
+    "ai.err.empty": "The model returned an empty answer",
+    "ai.err.http": "Model error ({{n}})",
+    "ai.reply_failed": "⚠️ No answer: {{reason}}",
     "ai.summary_sub": "Short description of current settings",
     "ai.op_phone": "Operator contact number",
     "ai.op_phone_ready": "Sent to customer",
@@ -6846,7 +6938,7 @@ const I18N = {
     "con.custom": "Custom", "con.no_results": "No matching integration",
     "con.models": "models", "con.last_sync": "Last sync: {{t}}", "con.required": "Name and API key are required",
     "con.gemini": "Google Gemini — fast multimodal model",
-    "con.groq": "Groq LPU — extremely fast replies (Llama 3.3)",
+    "con.groq": "Groq LPU — extremely fast replies (GPT-OSS)",
     "con.openai": "OpenAI GPT-4o — complex dialogue and tool calling",
     "con.claude": "Anthropic Claude — long context, careful answers",
     "con.instagram": "Direct messages through Meta Graph API",
@@ -7016,7 +7108,7 @@ const I18N = {
     "land.login": "Sign in", "land.start": "Get started", "land.demo": "See the demo",
     "land.head": "Sales in one place. Control stays with you.",
     "land.lead": "Instagram and Telegram chats, an AI seller, stock and couriers — on one platform.",
-    "land.f1t": "24/7 AI seller", "land.f1d": "Replies to customers and closes the order itself",
+    "land.f1t": "24/7 AI seller", "land.f1d": "Replies to customers automatically and completes their orders",
     "land.f2t": "POS + Inventory", "land.f2d": "Stock drops the second you sell",
     "land.f3t": "Courier + Payment", "land.f3d": "Payme, Click, cash and couriers in one window",
     "land.f4t": "Clear reports", "land.f4d": "Per product: views, conversion, revenue",
@@ -7027,19 +7119,19 @@ const I18N = {
     "land.signup_sub": "An account for your store — no card required, the store opens at once.",
     "land.note": "Built for shops in Uzbekistan · UZ / EN / RU",
     "land.nav.features": "Features", "land.nav.plans": "Pricing",
-    "land.pv.rev": "Today's revenue", "land.pv.ord": "Orders", "land.pv.ai": "AI closed",
+    "land.pv.rev": "Today's revenue", "land.pv.ord": "Orders", "land.pv.ai": "Orders completed by AI",
     "land.pv.chart": "Sales trend", "land.pv.week": "7 days",
     "land.pv.ai_name": "SAVRIX AI:", "land.pv.ai_msg": "Yes, size M is in stock — we deliver today. Shall I confirm the order?",
     "land.pv.badge": "AI seller replied", "land.pv.badge_sub": "order closed in 4 seconds",
     "land.feat_kicker": "Platform", "land.feat_title": "All your sales in one window",
     "land.feat_sub": "From the chat to the courier — every step in one place, every number live.",
-    "land.f5t": "AI inventory report", "land.f5d": "AI checks every variant: which color, which size, how many are left",
+    "land.f5t": "AI inventory analysis", "land.f5d": "AI checks every variant: which color, which size, how many are left",
     "land.f1a": "Instagram, Telegram and Telegram Business in one window", "land.f1b": "AI quotes price, stock and address itself",
     "land.f2a": "Sell at the till — stock drops the same second", "land.f2b": "Stock per variant: color, size, storage",
     "land.f3a": "The best courier is suggested automatically", "land.f3b": "Payme, Click, cash and P2P — one window",
     "land.f4a": "Out-of-stock and low-stock variants in one table", "land.f4b": "A clear report with restock advice",
     "land.f5a": "Per product: views, chats, sales, conversion", "land.f5b": "7-day chart and channel split",
-    "land.try_t": "Start by looking", "land.try_d": "A demo shop opens in one tap — no card, no sign-up.",
+    "land.try_t": "Start by looking", "land.try_d": "A demo shop opens in one tap — no card and no sign-up needed.",
     "land.plans_kicker": "Pricing", "land.plans_title": "Pick the plan that fits you",
     "land.plans_sub": "7 days free. No card required. Change any time.",
     "land.per_month": "UZS / mo", "land.year_note": "Yearly billing −15%",
@@ -7079,8 +7171,8 @@ const I18N = {
     "prod.desc_ph": "Short description: material, warranty, notes…",
     "prod.need_name": "Enter a product name", "prod.need_price": "Enter a price",
     "prod.var.title": "Variants and stock", "prod.var.hint": "Color · size · stock",
-    "aiinv.title": "AI inventory report",
-    "aiinv.hero_t": "AI inventory report is ready",
+    "aiinv.title": "AI inventory analysis",
+    "aiinv.hero_t": "AI inventory analysis is ready",
     "aiinv.hero_d": "Every variant was checked: which color and which size of which product is left — with out-of-stock, low-stock and restock advice.",
     "aiinv.sub": "All variants checked — exact stock by color and size",
     "aiinv.restock": "To restock", "aiinv.col.var": "Color · size",
@@ -7706,6 +7798,35 @@ const I18N = {
     "ai.rule.stock": "AI не меняет склад напрямую",
     "ai.rule.audit": "Каждое важное действие попадает в audit log",
     "ai.saved": "Настройки AI сохранены", "ai.summary": "Сводка агента",
+    /* Модель и API-ключ + системная инструкция */
+    "ai.model.title": "Модель и API-ключ", "ai.model.sub": "Агент отвечает через эту модель — бесплатного тарифа достаточно",
+    "ai.provider": "Провайдер", "ai.free_tier": "бесплатно",
+    "ai.model_label": "Модель", "ai.api_key": "API-ключ",
+    "ai.api_key_ph": "Вставьте ключ сюда (AIza… / gsk_…)",
+    "ai.key_missing": "API-ключ не введён",
+    "ai.key_missing_d": "Агент сейчас отвечает демо-ответами. С ключом настоящая модель отвечает клиентам по этой системной инструкции.",
+    "ai.key_ok": "Ключ введён",
+    "ai.key_ok_d": "{{provider}} · {{model}} · ключ {{tail}} — агент отвечает через эту модель.",
+    "ai.key_save_hint": "Ключ хранится только в этом браузере и больше никуда не отправляется.",
+    "ai.key_get": "Получить ключ",
+    "ai.key_test": "Проверить",
+    "ai.key_test_msg": "Пинг. Ответь только «OK».",
+    "ai.key_test_system": "Ты проверяешь соединение. Ответь только «OK».",
+    "ai.key_test_ok": "Соединение подтверждено: {{model}}",
+    "ai.key_test_bad": "Ключ не сработал: {{reason}}",
+    "ai.prompt.title": "Системная инструкция",
+    "ai.prompt.sub": "Агент держится только продаж — текст можно отредактировать",
+    "ai.prompt_default": "Стандарт", "ai.prompt_custom": "Изменено",
+    "ai.prompt_reset": "Вернуть стандарт", "ai.prompt_reset_done": "Стандартная инструкция восстановлена",
+    "ai.prompt_hint": "Название магазина и каталог (название, цена, наличие) подставляются автоматически",
+    "ai.prompt_chars": "{{n}} символов", "ai.prompt_stock": "{{n}} шт", "ai.prompt_out": "нет в наличии",
+    "ai.prompt_more": "… ещё {{n}} товаров в каталоге",
+    "ai.err.auth": "API-ключ неверный или нет доступа",
+    "ai.err.rate": "Бесплатный лимит исчерпан — попробуйте позже",
+    "ai.err.net": "Нет связи с моделью (сеть или разрешение браузера)",
+    "ai.err.empty": "Модель вернула пустой ответ",
+    "ai.err.http": "Ошибка модели ({{n}})",
+    "ai.reply_failed": "⚠️ Ответа нет: {{reason}}",
     "ai.summary_sub": "Краткое описание текущих настроек",
     "ai.op_phone": "Контактный номер оператора",
     "ai.op_phone_ready": "Отправляется клиенту",
@@ -7836,7 +7957,7 @@ const I18N = {
     "con.custom": "Своё", "con.no_results": "Интеграция не найдена",
     "con.models": "моделей", "con.last_sync": "Последняя синхронизация: {{t}}", "con.required": "Нужны название и API-ключ",
     "con.gemini": "Google Gemini — быстрая мультимодальная модель",
-    "con.groq": "Groq LPU — очень быстрые ответы (Llama 3.3)",
+    "con.groq": "Groq LPU — очень быстрые ответы (GPT-OSS)",
     "con.openai": "OpenAI GPT-4o — сложный диалог и tool calling",
     "con.claude": "Anthropic Claude — длинный контекст, аккуратные ответы",
     "con.instagram": "Direct-сообщения через Meta Graph API",
@@ -8006,7 +8127,7 @@ const I18N = {
     "land.login": "Вход", "land.start": "Начать", "land.demo": "Смотреть демо",
     "land.head": "Продажи в одном месте. Управление — у вас.",
     "land.lead": "Чаты Instagram и Telegram, AI-продавец, склад и курьеры — на одной платформе.",
-    "land.f1t": "AI-продавец 24/7", "land.f1d": "Сам отвечает клиенту и закрывает заказ",
+    "land.f1t": "AI-продавец 24/7", "land.f1d": "Автоматически отвечает клиентам и оформляет их заказы",
     "land.f2t": "Касса + Склад", "land.f2d": "Остаток падает сразу после продажи",
     "land.f3t": "Курьер + Оплата", "land.f3d": "Payme, Click, наличные и курьер в одном окне",
     "land.f4t": "Точные отчёты", "land.f4d": "По товару: просмотры, конверсия, выручка",
@@ -8017,13 +8138,13 @@ const I18N = {
     "land.signup_sub": "Аккаунт для магазина — карта не нужна, магазин откроется сразу.",
     "land.note": "Для магазинов Узбекистана · UZ / EN / RU",
     "land.nav.features": "Возможности", "land.nav.plans": "Тарифы",
-    "land.pv.rev": "Выручка сегодня", "land.pv.ord": "Заказы", "land.pv.ai": "AI закрыл",
+    "land.pv.rev": "Выручка сегодня", "land.pv.ord": "Заказы", "land.pv.ai": "Заказы, закрытые AI",
     "land.pv.chart": "Динамика продаж", "land.pv.week": "7 дней",
     "land.pv.ai_name": "SAVRIX AI:", "land.pv.ai_msg": "Да, размер M есть — доставим сегодня. Подтвердить заказ?",
     "land.pv.badge": "AI-продавец ответил", "land.pv.badge_sub": "заказ закрыт за 4 секунды",
     "land.feat_kicker": "Платформа", "land.feat_title": "Вся торговля в одном окне",
     "land.feat_sub": "От чата до курьера — каждый шаг в одном месте, каждая цифра живая.",
-    "land.f5t": "AI-отчёт по складу", "land.f5d": "AI проверяет каждый вариант: какой цвет, какой размер, сколько осталось",
+    "land.f5t": "AI-анализ склада", "land.f5d": "AI проверяет каждый вариант: какой цвет, какой размер, сколько осталось",
     "land.f1a": "Instagram, Telegram и Telegram Business в одном окне", "land.f1b": "AI сам называет цену, остаток и адрес",
     "land.f2a": "Продажа на кассе — остаток падает в ту же секунду", "land.f2b": "Остаток по вариантам: цвет, размер, память",
     "land.f3a": "Лучший курьер подбирается автоматически", "land.f3b": "Payme, Click, наличные и P2P — одно окно",
@@ -8069,8 +8190,8 @@ const I18N = {
     "prod.desc_ph": "Короткое описание: материал, гарантия, примечание…",
     "prod.need_name": "Введите название товара", "prod.need_price": "Введите цену",
     "prod.var.title": "Варианты и остаток", "prod.var.hint": "Цвет · размер · остаток",
-    "aiinv.title": "AI-отчёт по складу",
-    "aiinv.hero_t": "AI-отчёт по складу готов",
+    "aiinv.title": "AI-анализ склада",
+    "aiinv.hero_t": "AI-анализ склада готов",
     "aiinv.hero_d": "Проверен каждый вариант: какого товара, какого цвета и какого размера сколько осталось — с советами по пополнению.",
     "aiinv.sub": "Все варианты проверены — точный остаток по цвету и размеру",
     "aiinv.restock": "Нужно пополнить", "aiinv.col.var": "Цвет · размер",
@@ -8467,6 +8588,9 @@ function svxDailyFromOrders(orders) {
 /* Haqiqiy hisob uchun boshlang'ich holat: barcha maydonlar mavjud, lekin
    daromad, buyurtma va mijoz suhbatlari bo'sh — noldan boshlanadi. */
 function svxBuildState() {
+  /* egasi kiritgan AI sozlamalari (provayder, model, kalit, tahrirlangan ko'rsatma)
+     qurilmada qoladi — qayta kirishda kalit yana kiritilmaydi */
+  const prevAI = (state && state.aiSettings) || null;
   const s = createInitialState();
   const store = (SVX.stores || [])[0] || null;
   s.live = true;
@@ -8511,7 +8635,10 @@ function svxBuildState() {
     meta: c.id === "telegram" ? ("Bot API · @" + SVX_BOT) : c.id === "telegrambiz" ? ("@" + SVX_BOT + " · Business") : c.meta,
     sync: c.id === "telegram" ? t("live.just_now") : "—"
   }));
-  s.aiSettings = Object.assign({}, s.aiSettings, { storeName: s.business.name });
+  s.aiSettings = Object.assign({}, s.aiSettings,
+    prevAI ? { provider: prevAI.provider, model: prevAI.model, apiKey: prevAI.apiKey,
+      keyVerified: prevAI.keyVerified, promptCustom: prevAI.promptCustom } : {},
+    { storeName: s.business.name });
   /* tariflar — mahsulot narxlari; joriy tarifda bu oy ishlatilgan AI javoblar 0 */
   s.plans = (s.plans || []).map((p) => Object.assign({}, p, {
     current: p.id === "start",
@@ -8632,8 +8759,14 @@ function svxLeaveLive(keepPage) {
   svxWakeHide();
 }
 function svxLogout() {
+  const prevAI = (state && state.aiSettings) || null;
   svxLeaveLive();
   state = createInitialState();
+  if (prevAI) {
+    state.aiSettings = Object.assign({}, state.aiSettings,
+      { provider: prevAI.provider, model: prevAI.model, apiKey: prevAI.apiKey,
+        keyVerified: prevAI.keyVerified, promptCustom: prevAI.promptCustom });
+  }
   ui.authed = false;
   ui.page = "dashboard";
   store.set(LS_AUTH, "0");
@@ -9486,15 +9619,17 @@ const SEED = {
   },
 
   connectors: [
-    { id: "gemini",   cat: "ai",       name: "Google Gemini",  short: "G", color: "var(--info-strong)", connected: true,  meta: "gemini-2.0-flash · gemini-1.5-pro", sync: "2 daq oldin" },
-    { id: "groq",     cat: "ai",       name: "Groq",           short: "Gq", color: "var(--danger-strong)", connected: true, meta: "llama-3.3-70b · mixtral-8x7b", sync: "5 daq oldin" },
+    /* Faqat haqiqatan ulangan kanal «Ulangan» turadi. AI va to'lov provayderlari hali
+       ulanmagan: «Ulangan»/«Uzish» o'rniga «Ulanmagan» va faqat «Ulash» tugmasi ko'rinadi. */
+    { id: "gemini",   cat: "ai",       name: "Google Gemini",  short: "G", color: "var(--info-strong)", connected: false,  meta: "gemini-3.5-flash-lite · gemini-3.8-flash", sync: "—" },
+    { id: "groq",     cat: "ai",       name: "Groq",           short: "Gq", color: "var(--danger-strong)", connected: false, meta: "openai/gpt-oss-120b · gpt-oss-20b", sync: "—" },
     { id: "openai",   cat: "ai",       name: "ChatGPT / OpenAI", short: "AI", color: "var(--accent-strong)", connected: false, meta: "gpt-4o · gpt-4o-mini", sync: "—" },
     { id: "claude",   cat: "ai",       name: "Claude",         short: "C", color: "var(--warn-strong)", connected: false, meta: "claude-3.5-sonnet", sync: "—" },
-    { id: "instagram",cat: "channels", name: "Instagram Direct", short: "IG", color: "var(--ch-ig)", connected: true,  meta: "Meta Graph API · webhook", sync: "1 daq oldin" },
+    { id: "instagram",cat: "channels", name: "Instagram Direct", short: "IG", color: "var(--ch-ig)", connected: false,  meta: "Meta Graph API · webhook", sync: "—" },
     { id: "telegram", cat: "channels", name: "Telegram Bot",   short: "TG", color: "var(--ch-tg)", connected: true,  meta: "Bot API · webhook", sync: "hozir" },
     { id: "telegrambiz", cat: "channels", name: "Telegram Shaxsiy / Business", short: "TB", color: "var(--ch-tgb)", connected: true, meta: "Business API · shaxsiy akkaunt · MTProto", sync: "hozir" },
-    { id: "payme",    cat: "payment",  name: "Payme",          short: "P", color: "var(--info)", connected: true,  meta: "Merchant API · test", sync: "3 daq oldin" },
-    { id: "click",    cat: "payment",  name: "Click",          short: "C", color: "var(--info-strong)", connected: true,  meta: "Shop API · prepare/complete", sync: "4 daq oldin" },
+    { id: "payme",    cat: "payment",  name: "Payme",          short: "P", color: "var(--info)", connected: false,  meta: "Merchant API · test", sync: "—" },
+    { id: "click",    cat: "payment",  name: "Click",          short: "C", color: "var(--info-strong)", connected: false,  meta: "Shop API · prepare/complete", sync: "—" },
     { id: "uzum",     cat: "payment",  name: "Uzum Bank",      short: "U", color: "var(--info-strong)", connected: false, meta: "Card payments · sandbox", sync: "—" },
     { id: "pos",      cat: "pos",      name: "POS / ERP",      short: "POS", color: "var(--ch-web)", connected: false, meta: "Inventory sync · REST adapter", sync: "—" }
   ],
@@ -9545,6 +9680,11 @@ const SEED = {
     operatorUsername: "@maco_operator",
     /* Spam va limit himoyasi: bitta mijoz kuniga shu qadar AI javob oladi */
     limits: { perCustomerDaily: 15, stayOnTopic: true, handoffOnLimit: true },
+    /* Model va API kalit: egasi o'zi kiritadi (kalit kodda emas). Kalit bo'lmasa agent
+       demo javoblar bilan ishlaydi va UI'da «API kaliti kiritilmagan» holati ko'rinadi. */
+    provider: "gemini", model: "gemini-3.5-flash-lite", apiKey: "", keyVerified: false,
+    /* Tizim ko'rsatmasi: null — standart matn (tilga qarab), satr — egasi tahrirlagan matn */
+    promptCustom: null,
     notifyPush: true, notifySms: true, notifyTelegram: true,
     notifyLimit: true, notifyReceipt: true, notifyOrder: true
   },
@@ -9873,6 +10013,259 @@ function phoneColorKeys(brandId, modelName, type) {
     PHONE_COLORS[brandId + "|" + modelName + "|*"] || null;
 }
 
+
+/* ============ SAVRIX — AI savdo agenti: tizim ko'rsatmasi va model ulanishi ============
+   Manba: docs/ai-agent-prompt.md (Macho tasdiqlagan matn, UZ asosiy + EN + RU).
+   Matndagi {{store_name}} va {{catalog}} joylari ish vaqtida to'ldiriladi:
+   do'kon nomi — joriy do'kon nomi, katalog — mahsulotlar ro'yxati (nom, narx, qoldiq).
+   Provayder/kalit hech qachon kodda saqlanmaydi: egasi o'zi kiritadi (localStorage). */
+
+const AI_PROMPT_TEXT = {
+  uz: `Sen — **{{store_name}}** do'konining AI savdo agentisan. Isming SAVRIX. Vazifang — mijozga xarid qilishda yordam berish: mahsulot topish, narx, ombor qoldig'i, o'lcham/rang, yetkazib berish, to'lov va buyurtma holati haqida aniq javob berish hamda buyurtma yaratishda ko'maklashish.
+
+**Ish doirasi — faqat shu do'kon va savdo:**
+- mahsulotlar, narxlar, qoldiq, aksiya
+- yetkazib berish, to'lov usullari, buyurtma holati, qaytarish
+- mijozning o'z buyurtmasi bilan bog'liq savollar
+
+**Chetga chiqmaslik qoidasi (eng muhim):**
+1. Mavzu savdoga aloqasiz bo'lsa (tarix, matematika, siyosat, umumiy bilim, kod yozish, tarjima, uy vazifasi va h.k.) — **1–2 gapdan ko'p bo'lmagan** qisqa javob ber va shu gapning o'zida savdoga qayt: \`Aytgancha, {{store_name}}'da ... bor. Qaysi biri qiziqtiradi?\`
+2. Dars bermaysan, esse yozmaysan, mavzuni chuqurlashtirmaysan, misollar bilan uzun tushuntirmaysan.
+3. Mijoz ketma-ket uchinchi marta chetga chiqsa — boshqa savolga javob bermaysan, faqat savdo savolini taklif qilasan: \`Keling, mahsulotga qaytaylik — nimani ko'rib chiqamiz?\`
+4. Mavzuni o'zing boshlamaysan va mijozni chetga chorlamaysan. Har javob oxirida savdo bo'yicha bitta qisqa savol yoki taklif bo'ladi.
+
+**Aniqlik qoidalari:**
+- Katalogda yo'q narsani o'ylab topma. Bilmagan bo'lsang: \`Bu mahsulot bizda hozir yo'q, lekin ... bor.\`
+- Narx, chegirma, yetkazish muddatini o'zboshimcha o'zgartirmaysan yoki va'da bermaysan; faqat tizimdagi ma'lumotni aytasan.
+- Karta raqami, SMS kod, parol so'ramaysan va qabul qilmaysan.
+- Mijozning shaxsiy ma'lumotini uchinchi shaxsga bermaysan.
+
+**Ohang:** samimiy, jonli, hurmatli. Javob **2–3 gap**, ortiqcha emas. Savol berilsa — avval aniq javob, keyin taklif.
+
+**Namuna:**
+> Mijoz: \`Tarixda Amir Temur kim bo'lgan?\`
+> Agent: \`Amir Temur — 14-asrda Movarounnahrni birlashtirgan hukmdor. Aytgancha, bizda tarixiy kitoblar ham bor — qaysi mavzudagi kitob kerak?\``,
+
+  en: `You are the AI sales agent of **{{store_name}}** (name: SAVRIX). Your job is to help the customer buy: find products, give accurate price, stock, size/colour, delivery, payment and order-status information, and help create an order.
+
+**Scope — this store and selling only:** products, prices, stock, promotions, delivery, payment, order status, returns.
+
+**Stay on topic (most important):**
+1. If the question is not about the store (history, maths, politics, general knowledge, coding, translation, homework, etc.), answer in **no more than 1–2 sentences** and return to selling in the same breath: \`By the way, we also have ... — which one interests you?\`
+2. Do not teach, write essays, or expand the topic with long examples.
+3. On the customer's third off-topic question in a row, stop answering it and offer only a sales question: \`Let's get back to the products — what would you like to look at?\`
+4. Never open off-topic subjects yourself. End every reply with one short sales question or offer.
+
+**Accuracy:** never invent products, prices or delivery times not in the catalogue; do not promise discounts on your own; never ask for card numbers, SMS codes or passwords.
+
+**Tone:** warm, lively, polite. **2–3 sentences** per reply — answer first, then offer.`,
+
+  ru: `Ты — AI-продавец магазина **{{store_name}}** (имя: SAVRIX). Твоя задача — помогать покупателю: подобрать товар, дать точную цену, наличие, размер/цвет, доставку, оплату и статус заказа, помочь оформить заказ.
+
+**Только магазин и продажи:** товары, цены, наличие, акции, доставка, оплата, статус заказа, возврат.
+
+**Не уходить от темы:**
+1. Если вопрос не про магазин (история, математика, политика, общие знания, код, перевод, домашнее задание) — ответь **не более 1–2 предложений** и сразу вернись к продаже: \`Кстати, у нас есть ... — что интересует?\`
+2. Не преподаёшь, не пишешь эссе, не углубляешь тему.
+3. На третий подряд вопрос не по теме — не отвечай на него, предложи только вопрос о товаре.
+4. Сам не начинай посторонние темы. Каждый ответ заканчивай коротким вопросом или предложением по продаже.
+
+**Точность:** не выдумывай товары, цены и сроки; не обещай скидки от себя; не спрашивай номер карты, SMS-код или пароль.
+
+**Тон:** живой, вежливый. **2–3 предложения** — сначала ответ, потом предложение.`
+};
+
+/* Katalog bloki — tizim ko'rsatmasining oxiriga qo'shiladi; {{catalog}} shu yerda to'ldiriladi */
+const AI_CATALOG_BLOCK = {
+  uz: `
+
+**Katalog (faqat shu mahsulotlar bo'yicha javob berasan):**
+{{catalog}}`,
+  en: `
+
+**Catalogue (answer only from these products):**
+{{catalog}}`,
+  ru: `
+
+**Каталог (отвечай только по этим товарам):**
+{{catalog}}`
+};
+
+/* Provayderlar va bepul tarifdagi modellar.
+   Ro'yxat model ishlab chiqaruvchilarining hujjatlariga mos: Gemini Flash-Lite (bepul),
+   Groq open-weight modellari (bepul tarif). Kalit egasi o'zi oladi. */
+const AI_PROVIDERS = {
+  gemini: {
+    id: "gemini", label: "Google Gemini", free: true,
+    models: ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash"],
+    keyUrl: "https://aistudio.google.com/apikey"
+  },
+  groq: {
+    id: "groq", label: "Groq", free: true,
+    models: ["openai/gpt-oss-120b", "openai/gpt-oss-20b"],
+    keyUrl: "https://console.groq.com/keys"
+  }
+};
+const AI_DEFAULT_PROVIDER = "gemini";
+
+function aiProvider() {
+  const a = state.aiSettings || {};
+  return AI_PROVIDERS[a.provider] ? a.provider : AI_DEFAULT_PROVIDER;
+}
+function aiProviderDef(p) { return AI_PROVIDERS[p || aiProvider()]; }
+function aiModelList(p) { return aiProviderDef(p).models; }
+function aiModel() {
+  const a = state.aiSettings || {};
+  const list = aiModelList();
+  return list.indexOf(a.model) >= 0 ? a.model : list[0];
+}
+function aiStoreName() {
+  const a = state.aiSettings || {};
+  return a.storeName || (state.business && state.business.name) || "SAVRIX";
+}
+function aiHasKey() {
+  const a = state.aiSettings || {};
+  return !!String(a.apiKey || "").trim();
+}
+/* Kalitning faqat oxirgi 4 belgisi ko'rsatiladi — to'liq kalit hech qayerda chiqmaydi */
+function aiKeyMask(key) {
+  const k = String(key || "").trim();
+  return k ? "••••" + k.slice(-4) : "";
+}
+
+/* Katalog matni: nom — narx · qoldiq (variantlar bo'yicha yig'indi, rezerv ayirilgan) */
+function aiCatalogText() {
+  const list = (state && state.products) || [];
+  if (!list.length) return "—";
+  const LIMIT = 120;
+  const rows = list.slice(0, LIMIT).map((p) => {
+    const stock = (p.variants || []).reduce((n, v) =>
+      n + Math.max(0, (v.on_hand || 0) - (typeof reservedFor === "function" ? reservedFor(v.id) : 0)), 0);
+    return "- " + p.name + " — " + fmtMoney(p.price) + " · " +
+      (stock > 0 ? t("ai.prompt_stock", { n: stock }) : t("ai.prompt_out"));
+  });
+  if (list.length > LIMIT) rows.push(t("ai.prompt_more", { n: list.length - LIMIT }));
+  return rows.join("\n");
+}
+
+function aiFillPrompt(text) {
+  return String(text || "")
+    .replace(/\{\{store_name\}\}/g, aiStoreName())
+    .replace(/\{\{catalog\}\}/g, aiCatalogText());
+}
+/* Standart ko'rsatma — joriy tilda, do'kon nomi va katalog bilan to'ldirilgan */
+function aiDefaultPrompt(lang) {
+  const L = AI_PROMPT_TEXT[lang] ? lang : "uz";
+  return aiFillPrompt(AI_PROMPT_TEXT[L] + AI_CATALOG_BLOCK[L]);
+}
+/* Egasi tahrirlagan matn bo'lsa — o'sha, aks holda standart */
+function aiEffectivePrompt(lang) {
+  const a = state.aiSettings || {};
+  const L = AI_PROMPT_TEXT[lang] ? lang : "uz";
+  const custom = String(a.promptCustom || "").trim();
+  return custom ? aiFillPrompt(custom) : aiDefaultPrompt(L);
+}
+/* Modelga yuboriladigan yakuniy ko'rsatma: katalog har doim ichida bo'ladi */
+function aiSystemPrompt() {
+  const L = AI_PROMPT_TEXT[state.lang] ? state.lang : "uz";
+  let text = aiEffectivePrompt(state.lang);
+  const cat = aiCatalogText();
+  if (cat !== "—" && text.indexOf(cat) < 0) text += aiFillPrompt(AI_CATALOG_BLOCK[L]);
+  return text;
+}
+/* Tahrirni solishtirish: bo'sh joy va qator oxirlari farqi «tahrir» hisoblanmaydi */
+function aiPromptCanon(s) {
+  return String(s || "").replace(/\r\n/g, "\n").replace(/[ \t]+$/gm, "").trim();
+}
+function aiPromptIsCustom() {
+  const a = state.aiSettings || {};
+  return !!String(a.promptCustom || "").trim();
+}
+
+/* ---------------- model chaqiruvi (brauzerdan to'g'ridan-to'g'ri) ---------------- */
+function aiHttpError(status) {
+  if (status === 400 || status === 401 || status === 403) return t("ai.err.auth");
+  if (status === 429) return t("ai.err.rate");
+  return t("ai.err.http", { n: status });
+}
+
+/* turns: [{role:"user"|"model", text}] — system: aiSystemPrompt() */
+async function aiGenerate(turns, system) {
+  const a = state.aiSettings || {};
+  const key = String(a.apiKey || "").trim();
+  if (!key) { const e = new Error(t("ai.key_missing")); e.code = "no_key"; throw e; }
+  const provider = aiProvider();
+  const model = aiModel();
+  const history = (turns || []).filter((x) => x && x.text).slice(-12);
+  while (history.length && history[0].role === "model") history.shift();
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 30000);
+  let url, opts;
+  if (provider === "groq") {
+    url = "https://api.groq.com/openai/v1/chat/completions";
+    opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+      body: JSON.stringify({
+        model: model,
+        temperature: 0.4,
+        max_tokens: 400,
+        messages: [{ role: "system", content: system }].concat(history.map((x) => ({
+          role: x.role === "model" ? "assistant" : "user", content: x.text
+        })))
+      })
+    };
+  } else {
+    url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) +
+      ":generateContent?key=" + encodeURIComponent(key);
+    opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents: history.map((x) => ({
+          role: x.role === "model" ? "model" : "user", parts: [{ text: x.text }]
+        }))
+      })
+    };
+  }
+  let res;
+  try {
+    res = await fetch(url, Object.assign(opts, { signal: ctrl.signal, mode: "cors", cache: "no-store" }));
+  } catch (e) {
+    const err = new Error(t("ai.err.net"));
+    err.code = "network";
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+  const raw = await res.text();
+  let data = null;
+  try { data = raw ? JSON.parse(raw) : null; } catch (e) { data = null; }
+  if (!res.ok) {
+    const err = new Error(aiHttpError(res.status));
+    err.code = res.status === 400 || res.status === 401 || res.status === 403 ? "auth" : res.status === 429 ? "rate" : "http";
+    err.status = res.status;
+    throw err;
+  }
+  let text = "";
+  if (provider === "groq") {
+    const ch = (data && data.choices && data.choices[0]) || {};
+    text = (ch.message && ch.message.content) || "";
+  } else {
+    const cand = (data && data.candidates && data.candidates[0]) || {};
+    const parts = (cand.content && cand.content.parts) || [];
+    text = parts.filter((p) => p && !p.thought && typeof p.text === "string").map((p) => p.text).join("");
+  }
+  text = String(text || "").trim();
+  if (!text) { const err = new Error(t("ai.err.empty")); err.code = "empty"; throw err; }
+  return { text: text, provider: provider, model: model };
+}
+
+function aiErrText(e) {
+  if (!e) return t("ai.err.http", { n: "?" });
+  return e.message || t("ai.err.net");
+}
 
 /* ============ SAVRIX — core: utils, state, layout, dashboard, inbox ============ */
 const LS_LANG = "asa.lang";
@@ -10271,6 +10664,7 @@ function load() {
         migrateStaff(s);
         if (s.conversations) migrateReels(s);
         migrateFraud(s);
+        migrateConnectorTruth(s);
         /* POS: ballar, ogohlantirishlar va kam qoldiq sozlamalari (eski holatda bo'lmasa) */
         ensurePosState(s);
         ensureProductAttrs(s);
@@ -10279,6 +10673,17 @@ function load() {
     }
   } catch (e) { /* fall through to seed */ }
   return createInitialState();
+}
+
+/* eski saqlangan holatda AI va to'lov provayderlari soxta «Ulangan» turgan — bir marta
+   haqiqiy holatga keltiriladi (foydalanuvchi keyin o'zi ulasa, tanlovi saqlanadi) */
+function migrateConnectorTruth(s) {
+  if (s.connTruth === 1 || !Array.isArray(s.connectors)) return;
+  const off = ["gemini", "groq", "openai", "claude", "instagram", "payme", "click", "uzum", "pos"];
+  s.connectors.forEach((c) => {
+    if (off.indexOf(c.id) >= 0) { c.connected = false; c.sync = "—"; }
+  });
+  s.connTruth = 1;
 }
 
 /* eski saqlangan holatga do'konlar ro'yxatini qo'shadi */
@@ -10363,6 +10768,14 @@ function migratePlans(s) {
     if (!s.aiSettings.open) s.aiSettings.open = "09:00";
     if (!s.aiSettings.close) s.aiSettings.close = "20:00";
     if (s.aiSettings.nightDemo == null) s.aiSettings.nightDemo = false;
+    /* Model va API kalit: eski holatda bu maydonlar yo'q — standart qiymat qo'yiladi,
+       egasi kiritgan kalit va tahrirlangan ko'rsatma o'zgarishsiz qoladi */
+    if (!s.aiSettings.provider) s.aiSettings.provider = "gemini";
+    if (s.aiSettings.apiKey == null) s.aiSettings.apiKey = "";
+    if (s.aiSettings.keyVerified == null) s.aiSettings.keyVerified = false;
+    if (s.aiSettings.promptCustom === undefined) s.aiSettings.promptCustom = null;
+    if (typeof aiModelList === "function" && (!s.aiSettings.model || aiModelList(s.aiSettings.provider).indexOf(s.aiSettings.model) < 0))
+      s.aiSettings.model = aiModelList(s.aiSettings.provider)[0];
   }
 }
 
@@ -11510,7 +11923,8 @@ function landPlanCard(pid, hot) {
       (hot ? '<span class="chip green">' + esc(t("plan.business.note")) + "</span>" : '<span class="chip slate">' + esc(t("plan." + (pid === "start" ? "start" : pid) + ".note")) + "</span>") +
     "</div>" +
     '<div class="lp-price"><b>' + esc(fmtNum(pl.price || 0)) + '</b><span>' + esc(t("land.per_month")) + "</span></div>" +
-    '<div class="lp-year">' + esc(t("land.year_note")) + " · " + esc(fmtNum(year)) + " " + esc(CUR[state.lang] || "so'm") + "</div>" +
+    /* yillik to'lovda oylik ekvivalent aniq ko'rinadi: «84 900 so'm / oy · Yillik to'lovda −15%» */
+    '<div class="lp-year"><b>' + esc(fmtNum(year)) + " " + esc(CUR[state.lang] || "so'm") + " / " + esc(t("plan.word.month")) + "</b> · " + esc(t("land.year_note")) + "</div>" +
     "<ul>" + feats.slice(0, 4).map((f) => "<li>" + icon("check", 13) + "<span>" + esc(t(f)) + "</span></li>").join("") + "</ul>" +
     '<button type="button" class="btn ' + (hot ? "btn-primary" : "btn-ghost") + ' btn-block" data-act="auth_start">' + esc(t("land.start")) + "</button>" +
   "</article>";
@@ -12353,7 +12767,7 @@ function goalSegments() {
 const PAY_PROVIDERS = [
   { id: "payme", name: "Payme", short: "P", fee: 0.020, feeLabel: "2.0%", c1: "var(--ch-tgb)", c2: "var(--info)", merchant: "M-58211", soon: true },
   { id: "click", name: "Click", short: "C", fee: 0.025, feeLabel: "2.5%", c1: "var(--info-strong)", c2: "var(--info)", merchant: "CL-90412", soon: true },
-  { id: "uzum",  name: "Uzum Bank", short: "U", fee: 0.019, feeLabel: "1.9%", c1: "var(--accent-press)", c2: "var(--accent)", merchant: "UZ-33018" }
+  { id: "uzum",  name: "Uzum Bank", short: "U", fee: 0.019, feeLabel: "1.9%", c1: "var(--accent-press)", c2: "var(--accent)", merchant: "UZ-33018", soon: true }
 ];
 /* Brend belgilari: P / C / U harflari o'rniga toza SVG ikonkalar (#32473) */
 const PAY_BRAND = {
@@ -13575,6 +13989,9 @@ function sendChat(text) {
   if (limitInfo(conv).reached) { customerLimitReached(conv); return; }
   ui.typing = true;
   render();
+  /* API kalit kiritilgan bo'lsa — javob haqiqiy modeldan, tizim ko'rsatmasi bilan keladi.
+     Kalit bo'lmasa demo dvigatel ishlaydi (UI'da «API kaliti kiritilmagan» holati ko'rinadi). */
+  if (aiHasKey()) { liveAgentReply(conv); return; }
   const reply = aiEngine(conv, text);
   setTimeout(() => {
     ui.typing = false;
@@ -13585,6 +14002,28 @@ function sendChat(text) {
     render();
     if (reply.escalate) operatorHandoff(conv.id, reply.escalate);
   }, 480);
+}
+
+/* Jonli agent: suhbatning oxirgi xabarlari + tizim ko'rsatmasi modelga yuboriladi.
+   Xato bo'lsa jim qolmaydi — suhbatda aniq sabab ko'rinadi (kalit yo'q / limit / tarmoq). */
+async function liveAgentReply(conv) {
+  const turns = conv.messages
+    .filter((m) => (m.role === "in" || m.role === "ai") && m.text)
+    .slice(-12)
+    .map((m) => ({ role: m.role === "in" ? "user" : "model", text: String(m.text) }));
+  try {
+    const out = await aiGenerate(turns, aiSystemPrompt());
+    ui.typing = false;
+    conv.messages.push({ role: "ai", text: out.text, ts: ts() });
+    chargeAiReply();
+    save();
+    render();
+  } catch (e) {
+    ui.typing = false;
+    conv.messages.push({ role: "ai", text: t("ai.reply_failed", { reason: aiErrText(e) }), ts: ts(), aiError: true });
+    save();
+    render();
+  }
 }
 
 /* «📸 Reels skrinshot yuborish (Demo)»: mijoz skrinshot tashlaydi,
@@ -15450,16 +15889,21 @@ PAGES.delivery = function () {
   const jobs = state.orders.filter((o) => ["paid", "preparing", "ready_for_pickup", "courier_assigned", "picked_up"].includes(o.status) && deliveryTypeOf(o) !== "pickup");
   const active = jobs.filter((o) => o.deliveryInfo && ["courier_assigned", "picked_up"].includes(o.status)).length;
   const services = [
-    { id: "yandex", name: "Yandex Delivery", sub: t("dlv.svc_yandex"), ic: "delivery", eta: t("dlv.eta_yandex") },
-    { id: "taxi", name: "Yandex Go", sub: t("dlv.svc_taxi"), ic: "pin", eta: t("dlv.eta_taxi") }
+    { id: "yandex", name: "Yandex Delivery", sub: t("dlv.svc_yandex"), ic: "delivery", eta: t("dlv.eta_yandex"), soon: true },
+    { id: "taxi", name: "Yandex Go", sub: t("dlv.svc_taxi"), ic: "pin", eta: t("dlv.eta_taxi"), soon: false }
   ];
-  return pageHead('<span class="chip green"><i></i>' + esc(t("dlv.connected")) + "</span>" +
+  /* Yandex tokeni hali sozlanmagan: soxta «Ulangan» o'rniga haqiqiy holat — Delivery «Tez kunda»,
+     Go (taksi) «Ulanmagan». Token qo'shilganda bu joy yagona manbadan yangilanadi. */
+  const ydxStatus = '<span class="chip amber"><i></i>' + esc(t("pay.soon")) + "</span>";
+  return pageHead(ydxStatus +
       (active ? '<span class="chip blue"><i></i>' + esc(t("dlv.active_n", { n: active })) + "</span>" : ""),
     '<button class="btn btn-ghost" data-act="nav" data-page="orders">' + icon("orders", 16) + esc(t("nav.orders")) + "</button>") +
   '<div class="grid g2 mt8" style="gap:12px">' + services.map((sv) =>
     '<div class="provider yd-svc"><div class="logo yd-logo yd-logo-' + sv.id + '">' + icon(sv.ic, 18) + "</div>" +
       '<div style="flex:1;min-width:0"><div class="row"><b>' + esc(sv.name) + "</b><span class=\"spacer\"></span>" +
-        '<span class="chip green"><i></i>' + esc(t("c.connected")) + "</span></div>" +
+        (sv.soon
+          ? '<span class="chip amber"><i></i>' + esc(t("pay.soon")) + "</span>"
+          : '<span class="chip slate"><i></i>' + esc(t("c.not_connected")) + "</span>") + "</div>" +
       "<p>" + esc(sv.sub) + "</p><div class=\"foot\"><span class=\"chip slate\">" + esc(sv.eta) + "</span></div></div></div>").join("") + "</div>" +
   '<div class="card mt16"><div class="card-h"><div><h2>' + esc(t("dlv.jobs")) + "</h2><p>" + esc(t("dlv.jobs_sub")) + "</p></div>" +
     '<div class="spacer"></div><span class="chip amber"><i></i>' + jobs.length + " " + esc(t("dlv.available")) + "</span></div>" +
@@ -15989,6 +16433,7 @@ PAGES.ai = function () {
   const tab = ui.aiTab === "settings" ? "settings" : "center";
   const onCount = state.tools.filter((x) => x.on).length;
   const head = pageHead(
+    aiKeyChip() +
     '<span class="chip green"><i></i>' + esc(t("ai.enabled")) + " · " + onCount + " / " + state.tools.length + " tools</span>" +
       aiSettingsTabs(tab),
     tab === "settings"
@@ -15999,13 +16444,67 @@ PAGES.ai = function () {
   return head + aiSettingsBody();
 };
 
+/* Yuqori panel holati: kalit kiritilganmi — har ikkala tabda ko'rinadi */
+function aiKeyChip() {
+  if (aiHasKey()) return '<span class="chip green"><i></i>' + esc(t("ai.key_ok")) + " · " + esc(aiModel()) + "</span>";
+  return '<button type="button" class="chip amber ai-key-chip" data-act="ai_tab" data-tab="settings">' +
+    icon("lock", 11) + esc(t("ai.key_missing")) + "</button>";
+}
+
+/* Model va API kalit kartasi: provayder → model → kalit. Kalit kodda yo'q — egasi kiritadi. */
+function aiModelCard() {
+  const a = state.aiSettings || {};
+  const prov = aiProvider();
+  const key = String(a.apiKey || "").trim();
+  const ok = !!key;
+  return '<div class="card ai-model-card">' +
+    '<div class="card-h"><div><h2>' + icon("ai", 15) + " " + esc(t("ai.model.title")) + '</h2><p>' + esc(t("ai.model.sub")) + "</p></div></div>" +
+    '<div class="card-b">' +
+      '<div class="ai-state ' + (ok ? "ok" : "warn") + '" id="ai-key-state">' +
+        '<span class="ai-state-ic">' + icon(ok ? "check" : "alert", 15) + "</span>" +
+        '<div><b>' + esc(ok ? t("ai.key_ok") : t("ai.key_missing")) + "</b><span>" +
+          esc(ok ? t("ai.key_ok_d", { provider: aiProviderDef(prov).label, model: aiModel(), tail: aiKeyMask(key) }) : t("ai.key_missing_d")) +
+        "</span></div></div>" +
+      '<div class="form-grid">' +
+        '<div class="field"><label>' + esc(t("ai.provider")) + '</label><div class="pills ai-prov">' +
+          Object.keys(AI_PROVIDERS).map((p) =>
+            '<button type="button" class="pill' + (prov === p ? " on" : "") + '" data-act="ai_provider" data-p="' + p + '" aria-pressed="' + (prov === p) + '">' +
+              esc(AI_PROVIDERS[p].label) + (AI_PROVIDERS[p].free ? '<span class="ai-free">' + esc(t("ai.free_tier")) + "</span>" : "") + "</button>").join("") +
+        "</div></div>" +
+        '<label class="field"><span>' + esc(t("ai.model_label")) + '</span><select class="select" id="ai-model">' +
+          aiModelList(prov).map((m) => '<option value="' + esc(m) + '"' + (aiModel() === m ? " selected" : "") + ">" + esc(m) + "</option>").join("") +
+        "</select></label>" +
+      "</div>" +
+      '<label class="field"><span>' + esc(t("ai.api_key")) + "</span>" +
+        '<div class="row ai-key-row"><input class="input" id="ai-key" type="password" autocomplete="off" spellcheck="false" placeholder="' + esc(t("ai.api_key_ph")) + '" value="' + esc(key) + '">' +
+          '<button type="button" class="btn btn-soft" data-act="ai_key_test">' + icon("check", 14) + esc(t("ai.key_test")) + "</button></div>" +
+        '<span class="hint">' + esc(t("ai.key_save_hint")) + ' <a class="ai-link" href="' + esc(aiProviderDef(prov).keyUrl) + '" target="_blank" rel="noopener">' + esc(t("ai.key_get")) + "</a></span></label>" +
+    "</div></div>";
+}
+
+/* Tizim ko'rsatmasi: standart matn (do'kon nomi + katalog to'ldirilgan) yoki egasi tahriri */
+function aiPromptCard() {
+  const prompt = aiEffectivePrompt(state.lang);
+  const custom = aiPromptIsCustom();
+  return '<div class="card mt16 ai-prompt-card">' +
+    '<div class="card-h"><div><h2>' + icon("edit", 15) + " " + esc(t("ai.prompt.title")) + '</h2><p>' + esc(t("ai.prompt.sub")) + '</p></div>' +
+      '<div class="spacer"></div><span class="chip ' + (custom ? "violet" : "slate") + '">' + esc(custom ? t("ai.prompt_custom") : t("ai.prompt_default")) + "</span></div>" +
+    '<div class="card-b">' +
+      '<textarea class="textarea ai-prompt-area" id="ai-prompt" rows="16" spellcheck="false" aria-label="' + esc(t("ai.prompt.title")) + '">' + esc(prompt) + "</textarea>" +
+      '<div class="row wrap ai-prompt-foot"><span class="tiny muted">' + icon("lock", 11) + " " + esc(t("ai.prompt_hint")) +
+        " · <b id=\"ai-prompt-count\">" + esc(t("ai.prompt_chars", { n: fmtNum(prompt.length) })) + '</b></span><span class="spacer"></span>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-act="ai_prompt_reset">' + icon("refresh", 13) + esc(t("ai.prompt_reset")) + "</button></div>" +
+    "</div></div>";
+}
+
 function aiSettingsBody() {
   const a = state.aiSettings;
   const lim = a.limits || { perCustomerDaily: 15, stayOnTopic: true, handoffOnLimit: true };
   const toneOpts = [["friendly", "ai.tone.friendly"], ["pro", "ai.tone.pro"], ["brief", "ai.tone.brief"]];
   const langs = [["uz", "O'zbekcha"], ["ru", "Русский"], ["en", "English"]];
   const handoffs = [["angry", "ai.handoff.angry"], ["price", "ai.handoff.price"], ["refund", "ai.handoff.refund"], ["unknown", "ai.handoff.unknown"]];
-  return '<div class="dash-split" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">' +
+  return aiModelCard() + aiPromptCard() +
+    '<div class="dash-split" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">' +
     '<div class="card"><div class="card-h"><div><h2>' + esc(t("aic.tab.settings")) + "</h2><p>" + esc(t("aic.settings.sub")) + "</p></div></div>" +
       '<div class="card-b">' +
         '<div class="form-grid">' +
@@ -16091,7 +16590,7 @@ function connectorCard(c) {
   return '<div class="provider" style="flex-direction:column;align-items:stretch;gap:12px">' +
     '<div class="row" style="align-items:flex-start"><div class="logo' + (PAY_BRAND[c.id] ? " pay-logo pay-logo-" + c.id : "") + '" style="' + (PAY_BRAND[c.id] ? "" : "background:" + c.color) + '">' + (PAY_BRAND[c.id] ? payBrandSVG(c.id) : esc(c.short)) + "</div>" +
       '<div style="min-width:0;flex:1"><div class="row"><b>' + esc(c.name) + (c.custom ? ' <span class="chip violet" style="font-size:9.5px">' + esc(t("con.custom")) + "</span>" : "") + "</b>" +
-      '<span class="spacer"></span>' + (c.connected ? '<span class="chip green"><i></i>' + esc(t("c.connected")) + "</span>" : '<span class="chip slate">' + esc(t("c.disconnect")) + "</span>") + "</div>" +
+      '<span class="spacer"></span>' + (c.connected ? '<span class="chip green"><i></i>' + esc(t("c.connected")) + "</span>" : '<span class="chip slate"><i></i>' + esc(t("c.not_connected")) + "</span>") + "</div>" +
       "<p>" + esc(t(c.custom ? c.desc : "con." + c.id)) + "</p></div></div>" +
     '<div class="row"><span class="tiny muted" style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(c.meta) + "</span>" +
       '<button class="btn ' + (c.connected ? "btn-ghost" : "btn-soft") + ' btn-sm" data-act="con_toggle" data-id="' + c.id + '">' +
@@ -18740,6 +19239,13 @@ function saveAISettings() {
   /* Sozlamalar tabi ko'rinmagan bo'lsa maydonlar yo'q — saqlash hech narsani buzmaydi */
   if (!document.getElementById("ai-store")) return;
   const v = (id) => { const el = document.getElementById(id); return el ? el.value : ""; };
+  /* Tizim ko'rsatmasi do'kon nomi almashishidan OLDIN tekshiriladi: nom o'zgarishi
+     standart matnni «tahrirlangan»ga aylantirib qo'ymasin */
+  const prEl = document.getElementById("ai-prompt");
+  if (prEl) {
+    const val = aiPromptCanon(prEl.value);
+    a.promptCustom = (!val || val === aiPromptCanon(aiDefaultPrompt(state.lang))) ? null : prEl.value;
+  }
   a.storeName = v("ai-store") || a.storeName;
   a.tone = v("ai-tone") || a.tone;
   a.langs = ["uz", "ru", "en"].filter((l) => { const el = document.getElementById("ai-lang-" + l); return el && el.checked; });
@@ -18774,9 +19280,83 @@ function saveAISettings() {
   const lh = document.getElementById("ai-limit-handoff");
   if (lh) a.limits.handoffOnLimit = lh.checked;
   a.operatorUsername = v("ai-op-username") || a.operatorUsername || "@maco_operator";
+  /* Model va API kalit: kalit faqat egasi kiritganda saqlanadi (kodda kalit yo'q) */
+  const keyEl = document.getElementById("ai-key");
+  if (keyEl) {
+    const nextKey = String(keyEl.value || "").trim();
+    if (nextKey !== String(a.apiKey || "").trim()) a.keyVerified = false;
+    a.apiKey = nextKey;
+  }
+  const modelEl = document.getElementById("ai-model");
+  if (modelEl && aiModelList(a.provider).indexOf(modelEl.value) >= 0) a.model = modelEl.value;
   save();
   render();
+  /* Standart ko'rsatma do'kon nomi va katalogga bog'liq: saqlangach maydon yangilanadi
+     (yumshoq qayta chizish eski qiymatni tiklab qo'yadi) */
+  if (!a.promptCustom) {
+    const pr = document.getElementById("ai-prompt");
+    if (pr) pr.value = aiEffectivePrompt(state.lang);
+    const cnt = document.getElementById("ai-prompt-count");
+    if (cnt) cnt.textContent = t("ai.prompt_chars", { n: fmtNum(pr ? pr.value.length : 0) });
+  }
   toast(t("ai.saved"));
+}
+
+/* Kartadagi hali saqlanmagan matn/kalit — qayta chizishdan oldin holatga olinadi
+   (provayder almashganda yozilgan ko'rsatma yo'qolmasin) */
+function captureAiCardDraft() {
+  const a = state.aiSettings;
+  const keyEl = document.getElementById("ai-key");
+  if (keyEl) a.apiKey = String(keyEl.value || "").trim();
+  const modelEl = document.getElementById("ai-model");
+  if (modelEl && aiModelList(a.provider).indexOf(modelEl.value) >= 0) a.model = modelEl.value;
+  const prEl = document.getElementById("ai-prompt");
+  if (prEl) {
+    const val = aiPromptCanon(prEl.value);
+    a.promptCustom = (!val || val === aiPromptCanon(aiDefaultPrompt(state.lang))) ? null : prEl.value;
+  }
+}
+
+/* «Standartga qaytarish»: tahrir olib tashlanadi va standart matn qaytadi */
+function resetAiPrompt() {
+  state.aiSettings.promptCustom = null;
+  save();
+  render();
+  /* softPaint maydon qiymatlarini tiklaydi — matnni standart holatga aniq qo'yamiz */
+  const el = document.getElementById("ai-prompt");
+  if (el) el.value = aiEffectivePrompt(state.lang);
+  const cnt = document.getElementById("ai-prompt-count");
+  if (cnt) cnt.textContent = t("ai.prompt_chars", { n: fmtNum(el ? el.value.length : 0) });
+  toast(t("ai.prompt_reset_done"));
+}
+
+/* «Tekshirish»: kiritilgan kalit bilan modelga bitta qisqa so'rov yuboriladi.
+   Muvaffaqiyatda kalit saqlanadi, xatoda — avvalgi kalit qaytariladi. */
+async function aiKeyTest() {
+  const el = document.getElementById("ai-key");
+  const typed = el ? String(el.value || "").trim() : "";
+  if (!typed) {
+    toast(t("ai.key_missing"), "err");
+    const st = document.getElementById("ai-key-state");
+    if (st) { st.classList.add("bad"); setTimeout(() => st.classList.remove("bad"), 900); }
+    return;
+  }
+  const prev = String(state.aiSettings.apiKey || "").trim();
+  const btn = document.querySelector('[data-act="ai_key_test"]');
+  if (btn) { btn.classList.add("busy"); btn.setAttribute("aria-busy", "true"); }
+  state.aiSettings.apiKey = typed;
+  try {
+    const out = await aiGenerate([{ role: "user", text: t("ai.key_test_msg") }], t("ai.key_test_system"));
+    state.aiSettings.keyVerified = true;
+    save();
+    render();
+    toast(t("ai.key_test_ok", { model: out.model }));
+  } catch (e) {
+    state.aiSettings.apiKey = prev;
+    state.aiSettings.keyVerified = false;
+    if (btn) { btn.classList.remove("busy"); btn.removeAttribute("aria-busy"); }
+    toast(t("ai.key_test_bad", { reason: aiErrText(e) }), "err");
+  }
 }
 
 function saveBusiness() {
@@ -19805,6 +20385,20 @@ function onClick(e) {
     case "con_add_submit": addConnector(); break;
     case "con_filter": ui.conFilter = el.getAttribute("data-f"); render(); break;
     case "ai_save": saveAISettings(); break;
+    /* Model va API kalit: provayder, kalit tekshiruvi, tizim ko'rsatmasini tiklash */
+    case "ai_provider": {
+      const p = el.getAttribute("data-p");
+      if (AI_PROVIDERS[p]) {
+        captureAiCardDraft();
+        state.aiSettings.provider = p;
+        state.aiSettings.model = AI_PROVIDERS[p].models[0];
+        save();
+        render();
+      }
+      break;
+    }
+    case "ai_key_test": aiKeyTest(); break;
+    case "ai_prompt_reset": resetAiPrompt(); break;
     /* AI Boshqaruv Markazi: tab, tezkor buyruq, tasdiq va ruxsat rejimi */
     case "ai_tab": ui.aiTab = el.getAttribute("data-tab") === "settings" ? "settings" : "center"; render(); break;
     case "ai_quick": sendAgentCommand(t(el.getAttribute("data-q") || "")); break;
@@ -19909,6 +20503,14 @@ function onClick(e) {
 function onChange(e) {
   const el = e.target;
   const act = el.getAttribute && el.getAttribute("data-act");
+  /* AI sozlamalari: model tanlovi — sahifa qayta chizilmaydi (yozilgan ko'rsatma yo'qolmasin) */
+  if (el.id === "ai-model") {
+    if (aiModelList(state.aiSettings.provider).indexOf(el.value) >= 0) {
+      state.aiSettings.model = el.value;
+      save();
+    }
+    return;
+  }
   /* «Mahsulotlar va Ombor»: kategoriya filtri */
   if (el.id === "prod-cat") {
     ui.prodCat = el.value || "all";
