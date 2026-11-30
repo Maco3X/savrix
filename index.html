@@ -474,9 +474,13 @@ input[type=range]{width:100%;accent-color:var(--emerald);height:5px}
   background:var(--surface-3);border-radius:18px;box-shadow:var(--shadow-lg);width:100%;max-width:600px;margin:auto;
   animation:pop .34s var(--ease-out) both;overflow:hidden;
 ;color:var(--ink)}
+/* P2-2: uzun oyna telefonda ham o'z ichida aylanadi — yopish «×» skrollda yo'qolmaydi.
+   Aylanish .modal ichida bo'lgani uchun .modal-h (sarlavha + ×) tepaga yopishib turadi. */
+.modal{max-height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
 .modal.wide{max-width:720px}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-.modal-h{display:flex;align-items:flex-start;gap:var(--space-3);padding:var(--space-5) var(--space-6) var(--space-4)}
+.modal-h{display:flex;align-items:flex-start;gap:var(--space-3);padding:var(--space-5) var(--space-6) var(--space-4);
+  position:sticky;top:0;z-index:3;background:inherit}
 .modal-h h3{margin:0;font-size:16.5px;font-weight:650;letter-spacing:-.015em}
 .modal-h p{margin:2px 0 0;font-size:12.5px;color:var(--ink-3)}
 .modal-x{margin-left:auto;border:0;background:var(--surface-3);color:var(--ink-3);border-radius:9px;width:32px;height:32px;display:grid;place-items:center}
@@ -1238,8 +1242,10 @@ html[data-theme="dark"] .inv-kpis button.inv-kpi:hover{border-color:var(--line)}
   overflow:hidden;border:1px solid var(--line-soft);color:var(--ink)}
 .segb{height:100%;min-width:3px;border-radius:4px;transition:opacity .4s var(--ease-out)}
 .segb:first-child{border-top-left-radius:6px;border-bottom-left-radius:6px}
-.seg-rest{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:var(--space-1);
-  font-size:9.5px;font-weight:650;color:var(--ink-3);white-space:nowrap;overflow:hidden;
+/* «55.5 млн осталось» hech bir tilda kesilmasin: kenglik qat'iy emas, matn o'lchamiga moslashadi
+   (bo'laklar shu qadar qisqaradi, yorliq esa to'liq ko'rinadi) */
+.seg-rest{flex:1 1 auto;min-width:max-content;display:flex;align-items:center;justify-content:center;gap:var(--space-1);
+  font-size:9.5px;font-weight:650;color:var(--ink-3);white-space:nowrap;
   background:var(--surface-3);padding:0 var(--space-2)}
 .seg-rest.reached{color:var(--emerald-dark)}
 /* maqsad bajarilganda bar ostidagi yashil xabar */
@@ -5055,6 +5061,21 @@ html.no-anim .page.anim-in,html.no-anim .page.anim-in *{animation:none!important
   body.has-pos-mini .toasts{bottom:calc(172px + env(safe-area-inset-bottom,0px))!important}
 }
 
+/* ============================================================
+   fix2 — telefon Chat sahifasi: filtr chiplari sarlavha ostida kesilmaydi
+   Sabab: .page-inbox balandligi qat'iy calc(100dvh - 166px) edi, ustidagi
+   kanal chiplari qatori (inbox-top) esa hisobga olinmagan — sahifa ekrandan
+   uzun bo'lib, pastga surilganda chiplar yopishqoq sarlavha ostiga kirib
+   yarim kesilardi. Endi .content ustun bo'lib, chiplar qatori o'z joyini
+   oladi, suhbat kartasi esa qolgan balandlikni egallaydi: sahifa aynan
+   ekranga sig'adi.
+   ============================================================ */
+@media (max-width:767px){
+  body[data-page="inbox"] .content{height:calc(100dvh - 58px);display:flex;flex-direction:column;min-height:0}
+  body[data-page="inbox"] .page-inbox{flex:1 1 auto;height:auto;min-height:0}
+  .inbox-top{flex:0 0 auto}
+}
+
 </style>
 </head>
 <body>
@@ -5255,6 +5276,7 @@ const I18N = {
     "inbox.demo_banner": "Sinov oynasi: mahsulot so'rang yoki «Yangi buyurtma yaratish» tugmasini bosing — ombor va buyurtma haqiqiy yangilanadi.",
     "inbox.mode_ai": "AI javob beradi", "inbox.mode_human": "Operator",
     "inbox.placeholder": "Xabar yozing… (masalan: iPhone 15 bormi?)",
+    "inbox.placeholder_short": "Xabar yozing…",
     "inbox.quick1": "iPhone 15 bormi?", "inbox.quick2": "Krossovka 42 o'lcham bormi?",
     "inbox.quick3": "Yangi buyurtma yaratish", "inbox.quick4": "Narxi qancha?",
     "inbox.typing": "AI yozmoqda", "inbox.linked": "Buyurtmalar", "inbox.no_conv": "Suhbatni tanlang",
@@ -6196,6 +6218,7 @@ const I18N = {
     "inbox.demo_banner": "Test window: ask for a product or press “Create new order” — inventory and orders really update.",
     "inbox.mode_ai": "AI replies", "inbox.mode_human": "Operator",
     "inbox.placeholder": "Write a message… (e.g. Do you have iPhone 15?)",
+    "inbox.placeholder_short": "Write a message…",
     "inbox.quick1": "Do you have iPhone 15?", "inbox.quick2": "Sneakers size 42?",
     "inbox.quick3": "Create new order", "inbox.quick4": "What is the price?",
     "inbox.typing": "AI is typing", "inbox.linked": "Orders", "inbox.no_conv": "Select a conversation",
@@ -7136,6 +7159,7 @@ const I18N = {
     "inbox.demo_banner": "Тестовое окно: спросите товар или нажмите «Создать новый заказ» — склад и заказы обновятся по-настоящему.",
     "inbox.mode_ai": "Отвечает AI", "inbox.mode_human": "Оператор",
     "inbox.placeholder": "Напишите сообщение… (например: iPhone 15 есть?)",
+    "inbox.placeholder_short": "Напишите сообщение…",
     "inbox.quick1": "iPhone 15 есть?", "inbox.quick2": "Кроссовки 42 размер?",
     "inbox.quick3": "Создать новый заказ", "inbox.quick4": "Сколько стоит?",
     "inbox.typing": "AI печатает", "inbox.linked": "Заказы", "inbox.no_conv": "Выберите диалог",
@@ -10795,6 +10819,7 @@ function afterRender() {
   }
   syncSegPills(false);
   syncNavPill();
+  fitChatInput();
   if (ui.enterAnim) animateCounts();
   bindSpark();
   bindBars();
@@ -12162,6 +12187,27 @@ function conversationList() {
   }).join("");
 }
 
+/* Telefonda yozish maydoni tor: uzun ishora ikki qatorga tushib pastidan kesilardi.
+   Tor ekranda ixcham ishora ishlatiladi (kengroq maslahat demo izohida bor). */
+function chatPlaceholderKey() {
+  try {
+    if (window.matchMedia && window.matchMedia("(max-width:560px)").matches) return "inbox.placeholder_short";
+  } catch (e) {}
+  return "inbox.placeholder";
+}
+/* Yozish maydoni yozgan sari o'sadi (96px gacha) — matn hech qachon kesilmaydi */
+function fitChatInput(el) {
+  el = el || document.getElementById("chat-input");
+  if (!el) return;
+  el.style.height = "auto";
+  const cs = window.getComputedStyle(el);
+  const border = (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+  const max = parseFloat(cs.maxHeight) || 96;
+  const full = el.scrollHeight + border;
+  el.style.height = Math.min(full, max) + "px";
+  el.style.overflowY = full > max + 1 ? "auto" : "hidden";
+}
+
 function chatPane() {
   const c = currentConv();
   const isDemo = c.id === "cv0";
@@ -12201,7 +12247,7 @@ function chatPane() {
     '<div class="composer">' +
       (isDemo ? '<div class="demo-banner">' + icon("spark", 14) + "<div>" + esc(t("inbox.demo_banner")) + "</div></div>" : "") +
       '<div class="composer-tools">' + limitBtn + reelsBtn + quick.map((q) => '<button class="quick" data-act="quick" data-text="' + esc(q) + '">' + esc(q) + "</button>").join("") + "</div>" +
-      '<div class="composer-row"><textarea id="chat-input" placeholder="' + esc(t("inbox.placeholder")) + '" rows="1">' + esc(ui.draft[c.id] || "") + "</textarea>" +
+      '<div class="composer-row"><textarea id="chat-input" placeholder="' + esc(t(chatPlaceholderKey())) + '" rows="1">' + esc(ui.draft[c.id] || "") + "</textarea>" +
       '<button class="send" data-act="chat_send" aria-label="' + esc(t("c.send")) + '">' + icon("send", 18) + "</button></div>" +
       (c.mode === "human" && !isDemo ? '<div class="tiny muted" style="margin-top:6px">' + icon("user", 11) + " " + esc(t("inbox.handoff_note")) + "</div>" : "") +
     "</div></div>";
@@ -15489,6 +15535,9 @@ function refreshModal(html) {
      aks holda modal yangilanganda yuqoriga sakraydi */
   const back = root.querySelector(".modal-back");
   const bst = back ? back.scrollTop : 0;
+  /* endi aylanish oynaning o'zida (.modal) — u ham saqlanadi */
+  const mEl = root.querySelector(".modal");
+  const mst = mEl ? mEl.scrollTop : 0;
   const act = document.activeElement;
   const focusId = act && act.id ? act.id : null;
   ui.modal = html;
@@ -15497,6 +15546,8 @@ function refreshModal(html) {
   if (nb) { nb.scrollTop = st; nb.scrollLeft = sl; }
   const nback = root.querySelector(".modal-back");
   if (nback && bst) nback.scrollTop = bst;
+  const nmEl = root.querySelector(".modal");
+  if (nmEl && mst) nmEl.scrollTop = mst;
   /* Faqat matn maydoniga qayta fokus beriladi: iOS Safari'da <select> yoki
      <button> ga dasturiy fokus berilsa sahifa/oyna yuqoriga sakraydi. */
   if (focusId) {
@@ -18737,7 +18788,7 @@ function onChange(e) {
 
 function onInput(e) {
   const el = e.target;
-  if (el.id === "chat-input") { ui.draft[ui.activeConv] = el.value; return; }
+  if (el.id === "chat-input") { ui.draft[ui.activeConv] = el.value; fitChatInput(el); return; }
   /* Oylik sotuv maqsadi: yozayotganda 200 000 000 ko'rinishida guruhlanadi (#32743) */
   if (el.id === "pf-name") {
     /* nom qo'lda yozildi — telefon kaskadi endi nomni o'zi almashtirmaydi */
