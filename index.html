@@ -5495,14 +5495,30 @@ const I18N = {
     "auth.stat_ai": "AI Sotuv", "auth.stat_orders": "Buyurtma",
     "auth.growth_foot": "AI agent kuniga {{n}} ta buyurtmani o'zi yopadi",
     "otp.title": "Tasdiqlash kodi", "otp.sub": "{{to}} manziliga 6 xonali kod yubordik.",
-    "otp.verify": "Tasdiqlash", "otp.demo": "Demo kodni kiritish (482910)",
+    "otp.verify": "Tasdiqlash",
     "otp.fill_all": "6 xonali kodni to'liq kiriting",
     "otp.wrong": "Kod noto'g'ri. Qayta urinib ko'ring.",
     "otp.ok": "Tasdiqlandi", "otp.ok_sub": "Muvaffaqiyatli tasdiqlandi. Boshqaruv paneliga o'tilmoqda…",
     "otp.resend_q": "Kod kelmadimi?", "otp.resend": "Qayta yuborish",
     "otp.resend_in": "{{s}} s dan keyin qayta yuborish", "otp.resent": "Yangi kod yuborildi",
     "otp.back": "Orqaga", "otp.aria": "Tasdiqlash kodi {{n}}-raqam",
-    "otp.note": "Kod bir martalik — 5 daqiqa amal qiladi",
+    "otp.note": "Kod bir martalik — 10 daqiqa amal qiladi",
+    "otp.chip": "Email tasdiqlash",
+    "otp.sending": "{{to}} manziliga kod yuborilmoqda…",
+    "otp.sending_short": "Yuborilmoqda…", "otp.checking": "Tekshirilmoqda…",
+    "otp.wrong_left": "Kod noto'g'ri. Qolgan urinishlar: {{n}}.",
+    "otp.expired": "Kod muddati tugagan. «Qayta yuborish» ni bosing.",
+    "otp.locked": "Urinishlar tugadi. Yangi kod so'rang.",
+    "otp.not_found": "Amaldagi kod topilmadi. «Qayta yuborish» ni bosing.",
+    "otp.cooldown": "Kod yaqinda yuborilgan. {{s}} sekunddan keyin qayta so'rang.",
+    "otp.limit": "Juda ko'p kod so'raldi. Bir soatdan keyin urinib ko'ring.",
+    "otp.send_fail": "Kodni yuborib bo'lmadi. Keyinroq urinib ko'ring.",
+    "otp.no_email_service": "Email xizmati hali sozlanmagan",
+    "otp.account_none": "Bu email bilan hisob topilmadi. Avval ro'yxatdan o'ting.",
+    "otp.off_title": "Email xizmati hali sozlanmagan",
+    "otp.off_sub": "{{to}} manziliga tasdiqlash kodi hozircha yuborilmaydi.",
+    "otp.off_btn": "Parol bilan davom etish",
+    "otp.off_note": "Kod yuborish ulanmaguncha kirish bir bosqichli (parol bilan). Xizmat ulangach, aynan shu ekranda 6 xonali kod so'raladi.",
     "view.group": "Ko'rinish", "view.list": "Ro'yxat ko'rinishi", "view.grid": "Karta ko'rinishi",
     "view.board": "Taxta (Kanban) ko'rinishi", "view.board_short": "Taxta",
     "kanban.pack": "Yangi", "kanban.packed": "Tayyorlanmoqda",
@@ -6470,14 +6486,30 @@ const I18N = {
     "auth.stat_ai": "AI selling", "auth.stat_orders": "Orders",
     "auth.growth_foot": "The AI agent closes {{n}} orders a day on its own",
     "otp.title": "Verification code", "otp.sub": "We sent a 6-digit code to {{to}}.",
-    "otp.verify": "Verify", "otp.demo": "Fill the demo code (482910)",
+    "otp.verify": "Verify",
     "otp.fill_all": "Enter all 6 digits",
     "otp.wrong": "That code is not right. Try again.",
     "otp.ok": "Verified successfully", "otp.ok_sub": "Your identity is confirmed. Opening the dashboard…",
     "otp.resend_q": "Didn't receive the code?", "otp.resend": "Resend",
     "otp.resend_in": "Resend in {{s}} s", "otp.resent": "A new code has been sent",
     "otp.back": "Back", "otp.aria": "Verification digit {{n}}",
-    "otp.note": "The code is one-time and valid for 5 minutes",
+    "otp.note": "The code is one-time and valid for 10 minutes",
+    "otp.chip": "Email verification",
+    "otp.sending": "Sending a code to {{to}}…",
+    "otp.sending_short": "Sending…", "otp.checking": "Checking…",
+    "otp.wrong_left": "That code is not right. Attempts left: {{n}}.",
+    "otp.expired": "The code has expired. Press “Resend”.",
+    "otp.locked": "No attempts left. Request a new code.",
+    "otp.not_found": "No active code. Press “Resend”.",
+    "otp.cooldown": "A code was sent recently. Try again in {{s}} s.",
+    "otp.limit": "Too many codes requested. Try again in an hour.",
+    "otp.send_fail": "The code could not be sent. Please try again later.",
+    "otp.no_email_service": "Email service is not set up yet",
+    "otp.account_none": "No account with this email. Sign up first.",
+    "otp.off_title": "Email service is not set up yet",
+    "otp.off_sub": "A verification code cannot be sent to {{to}} yet.",
+    "otp.off_btn": "Continue with password",
+    "otp.off_note": "Until code delivery is switched on, sign-in stays one step (password). Once it is on, this screen asks for the 6-digit code.",
     "view.group": "View", "view.list": "List view", "view.grid": "Grid view",
     "view.board": "Board (Kanban) view", "view.board_short": "Board",
     "kanban.pack": "To pack", "kanban.packed": "Packed",
@@ -7444,14 +7476,30 @@ const I18N = {
     "auth.stat_ai": "AI-продажи", "auth.stat_orders": "Заказы",
     "auth.growth_foot": "AI-агент сам закрывает {{n}} заказов в день",
     "otp.title": "Код подтверждения", "otp.sub": "Мы отправили 6-значный код на {{to}}.",
-    "otp.verify": "Подтвердить", "otp.demo": "Вставить демо-код (482910)",
+    "otp.verify": "Подтвердить",
     "otp.fill_all": "Введите все 6 цифр",
     "otp.wrong": "Неверный код. Попробуйте ещё раз.",
     "otp.ok": "Подтверждено", "otp.ok_sub": "Личность подтверждена. Открываем панель…",
     "otp.resend_q": "Код не пришёл?", "otp.resend": "Отправить снова",
     "otp.resend_in": "Повторно через {{s}} с", "otp.resent": "Новый код отправлен",
     "otp.back": "Назад", "otp.aria": "Цифра кода {{n}}",
-    "otp.note": "Код одноразовый — действует 5 минут",
+    "otp.note": "Код одноразовый — действует 10 минут",
+    "otp.chip": "Подтверждение email",
+    "otp.sending": "Отправляем код на {{to}}…",
+    "otp.sending_short": "Отправка…", "otp.checking": "Проверяем…",
+    "otp.wrong_left": "Неверный код. Осталось попыток: {{n}}.",
+    "otp.expired": "Срок кода истёк. Нажмите «Отправить снова».",
+    "otp.locked": "Попытки закончились. Запросите новый код.",
+    "otp.not_found": "Активного кода нет. Нажмите «Отправить снова».",
+    "otp.cooldown": "Код недавно отправлен. Повторите через {{s}} с.",
+    "otp.limit": "Слишком много запросов кода. Попробуйте через час.",
+    "otp.send_fail": "Не удалось отправить код. Попробуйте позже.",
+    "otp.no_email_service": "Почтовый сервис ещё не подключён",
+    "otp.account_none": "Аккаунт с этим email не найден. Сначала зарегистрируйтесь.",
+    "otp.off_title": "Почтовый сервис ещё не подключён",
+    "otp.off_sub": "Код подтверждения на {{to}} пока не отправляется.",
+    "otp.off_btn": "Продолжить с паролем",
+    "otp.off_note": "Пока отправка кодов не включена, вход остаётся одношаговым (пароль). После подключения на этом экране появится 6-значный код.",
     "view.group": "Вид", "view.list": "Списком", "view.grid": "Карточками",
     "view.board": "Доска (Kanban)", "view.board_short": "Доска",
     "kanban.pack": "В сборку", "kanban.packed": "Собрано",
@@ -8250,10 +8298,17 @@ async function svxHealth() {
 
 /* ---------- Auth ---------- */
 function svxRegister(payload) {
-  return apiFetch(API_V1 + "/auth/register", { method: "POST", body: payload, auth: false });
+  return apiFetch(API_V1 + "/auth/register", { method: "POST", body: payload, auth: false, store: false });
 }
 function svxLogin(payload) {
-  return apiFetch(API_V1 + "/auth/login", { method: "POST", body: payload, auth: false });
+  return apiFetch(API_V1 + "/auth/login", { method: "POST", body: payload, auth: false, store: false });
+}
+/* Email tasdiqlash kodi: server haqiqiy 6 xonali kodni emailga yuboradi */
+function svxSendOtp(payload) {
+  return apiFetch(API_V1 + "/auth/send-otp", { method: "POST", body: payload, auth: false, store: false, timeout: 60000 });
+}
+function svxVerifyOtp(payload) {
+  return apiFetch(API_V1 + "/auth/verify-otp", { method: "POST", body: payload, auth: false, store: false });
 }
 function svxMe() {
   return apiFetch(API_V1 + "/auth/me");
@@ -9917,9 +9972,12 @@ const ui = {
   /* mahsulot statistikasi oynasi: davr (7/30 kun) va tanlangan mahsulot */
   statsDays: 7, statsPid: null,
   otpOpen: false, otpState: "form", otpTarget: "", otpName: "",
-  /* Tasdiqlash kanali: kirishda email kodi, ro'yxatdan o'tishda telefon SMS kodi */
+  /* Tasdiqlash kanali: kod emailga boradi (SMS shlyuzi hali yo'q) */
   otpChannel: "email", otpEmail: "",
   otpCode: ["", "", "", "", "", ""], otpErr: "", otpResendAt: 0, otpDone: false,
+  /* Haqiqiy OTP: maqsad (register/login), forma nusxasi, yuborilish holati */
+  otpPurpose: "", otpForm: null, otpSending: false, otpBusy: false,
+  otpDelivery: "", otpExpiresIn: 0,
   kJust: null,
   authed: store.get(LS_AUTH) === "1",
   authMode: "signin",
@@ -11605,6 +11663,10 @@ function finishLogin(email, name, phone, role) {
   resetOtp();
   render();
 }
+/* Kirish/ro'yxatdan o'tish: forma tekshiriladi → emailga HAQIQIY 6 xonali kod
+   (POST /auth/send-otp) → kod tasdiqlanadi (POST /auth/verify-otp).
+   Demo hisob (maco@abcshop.uz) serverga murojaat qilmaydi — demo panelga
+   to'g'ridan-to'g'ri kiradi, kod so'ramaydi. */
 function submitAuth() {
   const em = (document.getElementById("auth-email") || {}).value || "";
   const pw = (document.getElementById("auth-pass") || {}).value || "";
@@ -11631,6 +11693,7 @@ function submitAuth() {
   /* telefon: +998 va 9 raqam (bo'shliq/tire hisobga olinmaydi) */
   const digits = ph.replace(/[^0-9]/g, "");
   const phoneOk = digits.length >= 9 && digits.length <= 15 && /^\+?[0-9\s\-()]+$/.test(ph.trim());
+  const nice = nm.trim() || em.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 
   if (signup) {
     /* Ro'yxatdan o'tish: 4 maydon ham majburiy va tekshiriladi (#35070) */
@@ -11645,17 +11708,17 @@ function submitAuth() {
     if (!isDemoAccount && !storeName) return fail(t("live.need_store"), ["auth-store"]);
     mark([]);
     if (err) err.textContent = "";
-    if (!isDemoAccount) {
-      /* serverda haqiqiy hisob va do'kon yaratiladi — SVX-00001 dan noldan */
-      svxAuthSignup({ name: nm.trim(), email: em.trim(), phone: ph.trim(), password: pw, storeName: storeName });
+    if (isDemoAccount) {
+      /* demo hisob: kod yo'q — demo panelga bevosita o'tadi */
+      finishLogin(em.trim(), nm.trim(), ph.trim(), "owner");
+      toast(t("auth.demo_ok"));
       return;
     }
-    ui.otpName = nm.trim();
-    ui.user = { name: nm.trim(), email: em.trim(), phone: ph.trim() };
-    ui.otpEmail = em.trim();
-    /* telefon raqamga 6 xonali SMS kod */
-    startOtp(ph.trim(), nm.trim(), "sms", em.trim());
-    toast(t("auth.sms_sent", { phone: ph.trim() }));
+    /* emailga tasdiqlash kodi, keyin hisob serverda yaratiladi */
+    const form = { name: nm.trim(), email: em.trim(), phone: ph.trim(), password: pw, storeName: storeName };
+    ui.user = { name: form.name, email: form.email, phone: form.phone };
+    ui.role = "owner";
+    startOtp(form.email, form.name, "email", form.email, { purpose: "register", form: form });
     return;
   }
 
@@ -11665,8 +11728,6 @@ function submitAuth() {
   if (!pw.trim()) return fail(t("auth.need_pass"), ["auth-pass"]);
   mark([]);
   if (err) err.textContent = "";
-  const nice = nm.trim() || em.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-  ui.otpEmail = em.trim();
   const loginRole = ui.loginRole || "owner";
   if (loginRole !== "owner") {
     /* xodim: o'z roli, emaili va paroli bilan kiradi — do'kon egasining tarifi ostida */
@@ -11674,26 +11735,28 @@ function submitAuth() {
     if (!st) {
       if (isDemoAccount) return fail(t("role.no_staff", { role: roleName(loginRole) }), ["auth-email"]);
       /* haqiqiy hisob: rol serverdan keladi — tanlangan rol to'sqinlik qilmaydi */
-      svxAuthSignin({ email: em.trim(), password: pw });
+      ui.role = "owner";
+      startOtp(em.trim(), nice, "email", em.trim(), { purpose: "login", form: { email: em.trim(), password: pw } });
       return;
     }
     if (String(st.password) !== String(pw)) return fail(t("role.bad_pass"), ["auth-pass"]);
     ui.staffId = st.id;
     ui.role = loginRole;
-    startOtp(em.trim(), st.name, "email", em.trim());
-    toast(t("auth.email_sent", { email: em.trim() }));
+    /* demo xodim hisobi ham kod so'ramaydi — demo panelga o'tadi */
+    finishLogin(st.email, st.name, st.phone, loginRole);
+    toast(t("auth.demo_ok"));
     return;
   }
   ui.role = "owner";
-  if (!isDemoAccount) {
-    /* haqiqiy kirish: serverdagi hisob tekshiriladi (JWT qaytadi) */
-    svxAuthSignin({ email: em.trim(), password: pw });
+  if (isDemoAccount) {
+    finishLogin(em.trim(), nice, ph.trim(), "owner");
+    toast(t("auth.demo_ok"));
     return;
   }
-  /* demo hisob: email/parol to'g'ri → shisha OTP bosqichi (demo kod bir bosishda) */
-  startOtp(em.trim(), nice, "email", em.trim());
-  toast(t("auth.email_sent", { email: em.trim() }));
+  /* haqiqiy kirish: parol serverda tekshiriladi, kod emailga boradi */
+  startOtp(em.trim(), nice, "email", em.trim(), { purpose: "login", form: { email: em.trim(), password: pw } });
 }
+
 function logout() {
   if (typeof SVX !== "undefined" && (SVX.live || SVX.token)) svxLogout();
   ui.authed = false;
@@ -19120,10 +19183,22 @@ function onClick(e) {
     case "live_refresh": svxLoadData({ render: true }); break;
     case "auth_mode": ui.authMode = el.getAttribute("data-mode") === "signup" ? "signup" : "signin";
       ui.authView = ui.authMode; ui.authStep = "form"; render(); break;
-    case "otp_demo": otpFillDemo(); break;
     case "otp_verify": verifyOtp(); break;
     case "otp_resend": otpResend(); break;
     case "otp_back": resetOtp(); render(); break;
+    /* email xizmati ulanmagan: kod o'rniga parol bilan davom etish */
+    case "otp_fallback": {
+      const form = ui.otpForm || {};
+      const purpose = ui.otpPurpose;
+      resetOtp();
+      render();
+      if (purpose === "register") {
+        svxAuthSignup({ name: form.name, email: form.email, phone: form.phone, password: form.password, storeName: form.storeName });
+      } else {
+        svxAuthSignin({ email: form.email, password: form.password });
+      }
+      break;
+    }
     case "profile": openModal(profileModal()); break;
     case "logout": logout(); break;
     case "handoff": {
@@ -20275,9 +20350,10 @@ function animateAuthCounts() {
   });
 }
 
-/* ---------------- Glassy OTP ---------------- */
-/* demo tasdiqlash kodi: 6 xonali, ekranda ko'rsatiladi */
-const OTP_DEMO = "482910";
+/* ---------------- Glassy OTP — haqiqiy email kodi ---------------- */
+/* Kod endi serverda yaratiladi (POST /auth/send-otp) va faqat emailga boradi;
+   sahifada ko'rsatiladigan "demo kod" yo'q. Tekshirish ham serverda:
+   POST /auth/verify-otp → register uchun verification_token, login uchun JWT. */
 
 function otpFormHTML() {
   const boxes = [0, 1, 2, 3, 4, 5].map((i) => {
@@ -20287,15 +20363,15 @@ function otpFormHTML() {
       'aria-label="' + esc(t("otp.aria", { n: i + 1 })) + '"' + (i === 0 ? " autofocus" : "") + ">";
   }).join("");
   const sms = ui.otpChannel === "sms";
+  const busy = !!ui.otpSending;
   return '<div class="otp-ic">' + icon(sms ? "phone" : "mail", 22) + "</div>" +
     "<h1>" + esc(t(sms ? "otp.title_sms" : "otp.title_email")) + "</h1>" +
-    '<p class="auth-sub" id="otp-sub">' + esc(t(sms ? "otp.sub_sms" : "otp.sub_email", { to: ui.otpTarget || "demo@abcshop.uz" })) + "</p>" +
+    '<p class="auth-sub" id="otp-sub">' + esc(t(busy ? "otp.sending" : (sms ? "otp.sub_sms" : "otp.sub_email"), { to: ui.otpTarget || ui.otpEmail || "" })) + "</p>" +
     '<form id="otp-form" autocomplete="off"><div class="otp-row" role="group" aria-label="' + esc(t(sms ? "otp.title_sms" : "otp.title_email")) + '">' + boxes + "</div>" +
     '<div class="auth-err" id="otp-err">' + esc(ui.otpErr || "") + "</div>" +
-    '<button type="button" class="btn btn-primary btn-block" data-act="otp_verify">' + esc(t("otp.verify")) + "</button></form>" +
-    '<button type="button" class="btn btn-soft btn-block" data-act="otp_demo">' + icon("zap", 14) + esc(t("otp.demo")) + "</button>" +
+    '<button type="button" class="btn btn-primary btn-block" data-act="otp_verify"' + (busy ? " disabled" : "") + ">" + esc(t("otp.verify")) + "</button></form>" +
     '<div class="otp-foot"><span>' + esc(t("otp.resend_q")) + "</span>" +
-      '<button type="button" class="link-btn" data-act="otp_resend" id="otp-resend">' + esc(t("otp.resend")) + "</button>" +
+      '<button type="button" class="link-btn" data-act="otp_resend" id="otp-resend"' + (busy ? " disabled" : "") + ">" + esc(t(busy ? "otp.sending_short" : "otp.resend")) + "</button>" +
       '<span class="spacer"></span>' +
       '<button type="button" class="link-btn ghost" data-act="otp_back">' + esc(t("otp.back")) + "</button></div>" +
     '<p class="otp-note">' + esc(t("otp.note")) + "</p>";
@@ -20311,15 +20387,103 @@ function otpOkHTML() {
   "</div>";
 }
 
+/* Email xizmati hali ulanmagan (server 503): kod yuborilmaydi, lekin kirish
+   to'xtab qolmaydi — parol bilan davom etish taklif qilinadi. */
+function otpFallbackHTML() {
+  const email = ui.otpEmail || "";
+  return '<div class="otp-ic">' + icon("mail", 22) + "</div>" +
+    "<h1>" + esc(t("otp.off_title")) + "</h1>" +
+    '<p class="auth-sub" id="otp-sub">' + esc(t("otp.off_sub", { to: email })) + "</p>" +
+    '<button type="button" class="btn btn-primary btn-block" data-act="otp_fallback">' + icon("chevright", 15) + esc(t("otp.off_btn")) + "</button>" +
+    '<div class="otp-foot"><span class="spacer"></span>' +
+      '<button type="button" class="link-btn ghost" data-act="otp_back">' + esc(t("otp.back")) + "</button></div>" +
+    '<p class="otp-note">' + esc(t("otp.off_note")) + "</p>";
+}
+
 function otpCardHTML() {
   const ok = ui.otpState === "ok";
-  return '<div class="auth-card otp-card' + (ok ? " otp-done" : "") + '">' +
-    '<div class="auth-top"><span class="chip slate">' + esc(t("c.demo")) + " · 2FA</span>" + authLangSeg() + "</div>" +
-    (ok ? otpOkHTML() : otpFormHTML()) +
+  const off = ui.otpState === "off";
+  return '<div class="auth-card otp-card' + (ok ? " otp-done" : "") + (off ? " otp-off" : "") + '">' +
+    '<div class="auth-top"><span class="chip slate">2FA · ' + esc(t("otp.chip")) + "</span>" + authLangSeg() + "</div>" +
+    (ok ? otpOkHTML() : off ? otpFallbackHTML() : otpFormHTML()) +
   "</div>";
 }
 
-function startOtp(target, name, channel, email) {
+/* Xato kodlarini o'zbekcha, aniq matnga aylantirish */
+function otpErrorText(e) {
+  const code = e && e.code;
+  const d = (e && e.details) || {};
+  if (code === "otp_invalid") {
+    return d.attempts_left != null ? t("otp.wrong_left", { n: d.attempts_left }) : t("otp.wrong");
+  }
+  if (code === "otp_expired") return t("otp.expired");
+  if (code === "otp_attempts_exceeded") return t("otp.locked");
+  if (code === "otp_not_found") return t("otp.not_found");
+  if (code === "otp_cooldown") return t("otp.cooldown", { s: d.retry_after || 60 });
+  if (code === "otp_limit") return t("otp.limit");
+  if (code === "email_send_failed") return t("otp.send_fail");
+  if (code === "email_not_configured") return t("otp.no_email_service");
+  if (code === "email_taken") return t("live.email_taken");
+  if (code === "account_not_found") return t("otp.account_none");
+  if (code === "invalid_credentials") return t("live.bad_credentials");
+  return (e && e.message) || t("otp.send_fail");
+}
+
+/* Kodni serverdan so'rash.  isResend=true — «Qayta yuborish» tugmasi. */
+async function otpSendCode(isResend) {
+  if (ui.otpSending) return false;
+  const email = ui.otpEmail;
+  const purpose = ui.otpPurpose || "login";
+  ui.otpSending = true;
+  ui.otpErr = "";
+  if (!isResend) render(); else { otpPaintErr(""); }
+  try {
+    const body = { email: email, purpose: purpose };
+    if (purpose === "login" && ui.otpForm && ui.otpForm.password) body.password = ui.otpForm.password;
+    const res = await svxSendOtp(body);
+    ui.otpSending = false;
+    ui.otpDelivery = (res && res.delivery) || "";
+    ui.otpExpiresIn = Number((res && res.expires_in) || 600);
+    ui.otpResendAt = Date.now() + Number((res && res.resend_after) || 60) * 1000;
+    if (isResend) {
+      ui.otpCode = ["", "", "", "", "", ""];
+      ui.otpErr = "";
+    }
+    render();
+    if (isResend) { otpFocus(0); toast(t("otp.resent")); }
+    else toast(t("auth.email_sent", { email: email }));
+    return true;
+  } catch (e) {
+    ui.otpSending = false;
+    if (e && (e.code === "email_not_configured" || e.status === 503)) {
+      /* provayder yo'q — karta kodi o'rniga parol bilan davom etishni taklif qiladi */
+      ui.otpState = "off";
+      ui.otpErr = "";
+      render();
+      return false;
+    }
+    if (isResend) {
+      ui.otpErr = otpErrorText(e);
+      render();
+      return false;
+    }
+    /* birinchi urinishda xato: kartani yopib, formada xabarni ko'rsatamiz */
+    const msg = otpErrorText(e);
+    const field = (e && (e.code === "invalid_credentials" || e.code === "account_not_found")) ? "auth-pass"
+      : (e && e.code === "email_taken") ? "auth-email" : "auth-email";
+    resetOtp();
+    render();
+    const err = document.getElementById("auth-err");
+    if (err) err.textContent = msg;
+    const el = document.getElementById(field);
+    if (el) { el.classList.add("bad"); try { el.focus(); } catch (_e) {} }
+    return false;
+  }
+}
+
+/* OTP kartasini ochish va kodni yuborish */
+function startOtp(target, name, channel, email, opts) {
+  opts = opts || {};
   ui.otpOpen = true;
   ui.otpState = "form";
   ui.otpCode = ["", "", "", "", "", ""];
@@ -20328,8 +20492,13 @@ function startOtp(target, name, channel, email) {
   ui.otpName = name || "";
   ui.otpChannel = channel === "sms" ? "sms" : "email";
   ui.otpEmail = email || (ui.otpChannel === "email" ? target || "" : "");
-  ui.otpResendAt = Date.now() + 30000;
-  render();
+  ui.otpPurpose = opts.purpose === "register" ? "register" : "login";
+  ui.otpForm = opts.form || null;
+  ui.otpSending = false;   /* otpSendCode o'zi "yuborilmoqda" holatiga o'tadi */
+  ui.otpResendAt = 0;
+  ui.otpDelivery = "";
+  ui.otpBusy = false;
+  otpSendCode(false);
 }
 
 function resetOtp() {
@@ -20342,6 +20511,12 @@ function resetOtp() {
   ui.otpChannel = "email";
   ui.otpEmail = "";
   ui.otpResendAt = 0;
+  ui.otpPurpose = "";
+  ui.otpForm = null;
+  ui.otpSending = false;
+  ui.otpBusy = false;
+  ui.otpDelivery = "";
+  ui.otpExpiresIn = 0;
   if (ui.otpTimer) { clearInterval(ui.otpTimer); ui.otpTimer = null; }
 }
 
@@ -20375,19 +20550,9 @@ function otpPop(el) {
   el.classList.add("pop");
 }
 
-function otpFillDemo() {
-  const code = OTP_DEMO;
-  ui.otpErr = "";
-  for (let i = 0; i < 6; i++) {
-    ui.otpCode[i] = code[i];
-    const el = document.querySelector('.otp-box[data-otp="' + i + '"]');
-    if (el) { el.value = code[i]; el.classList.add("filled"); otpPop(el); }
-  }
-  setTimeout(verifyOtp, 220);
-}
-
-function verifyOtp() {
-  if (!ui.otpOpen || ui.otpState === "ok") return;
+/* Kodni serverda tekshirish; muvaffaqiyatda hisobga kirish */
+async function verifyOtp() {
+  if (!ui.otpOpen || ui.otpState !== "form" || ui.otpBusy || ui.otpSending) return;
   if (otpCode().length !== 6) {
     otpPaintErr(t("otp.fill_all"));
     document.querySelectorAll(".otp-box").forEach((b) => {
@@ -20397,43 +20562,87 @@ function verifyOtp() {
     });
     return;
   }
-  /* demo kod bir xil (yuqorida ko'rsatilgan) — boshqa raqamlar qabul qilinmaydi */
-  if (otpCode() !== OTP_DEMO) {
+  const purpose = ui.otpPurpose || "login";
+  const btn = document.querySelector('[data-act="otp_verify"]');
+  ui.otpBusy = true;
+  ui.otpErr = "";
+  if (btn) {
+    btn.dataset.label = btn.dataset.label || btn.textContent;
+    btn.disabled = true;
+    btn.classList.add("is-busy");
+    btn.textContent = t("otp.checking");
+  }
+  let res = null;
+  try {
+    res = await svxVerifyOtp({ email: ui.otpEmail, code: otpCode(), purpose: purpose });
+  } catch (e) {
+    ui.otpBusy = false;
     ui.otpCode = ["", "", "", "", "", ""];
     otpSyncBoxes();
-    otpPaintErr(t("otp.wrong"));
+    otpPaintErr(otpErrorText(e));
     document.querySelectorAll(".otp-box").forEach((b) => {
       b.classList.remove("err");
       b.classList.remove("filled");
       void b.offsetWidth;
       b.classList.add("err");
     });
+    if (btn) {
+      btn.disabled = false;
+      btn.classList.remove("is-busy");
+      if (btn.dataset.label) btn.textContent = btn.dataset.label;
+    }
     otpFocus(0);
     return;
   }
+
+  ui.otpBusy = false;
   ui.otpErr = "";
   ui.otpState = "ok";
-  ui.otpErr = "";
-  const name = ui.otpName;
   render();
-  if (ui.otpDone) clearTimeout(ui.otpDone);
-  ui.otpDone = setTimeout(() => {
-    ui.otpDone = null;
-    const phone = ui.otpChannel === "sms" ? ui.otpTarget : (ui.user && ui.user.phone);
-    finishLogin(ui.otpEmail || ui.otpTarget || "demo@abcshop.uz", name || "Macho", phone, ui.role || "owner");
-    toast(t("auth.welcome", { name: ui.user.name }));
-  }, 800);
+  await new Promise((r) => setTimeout(r, 620));
+
+  if (purpose === "register") {
+    const form = ui.otpForm || {};
+    const email = form.email || ui.otpEmail;
+    const payload = {
+      full_name: form.name || ui.otpName || email.split("@")[0],
+      email: email,
+      password: form.password,
+      language: svxLang(),
+      verification_token: (res && res.verification_token) || ""
+    };
+    if (form.phone) payload.phone = form.phone;
+    if (form.storeName) payload.store_name = form.storeName;
+    try {
+      const auth = await svxRegister(payload);
+      await svxFinishLive(auth);
+      const code = (SVX.stores[0] && SVX.stores[0].store_code) || "";
+      toast(t("live.signup_ok", { code: code }), "", true);
+    } catch (e) {
+      resetOtp();
+      render();
+      const err = document.getElementById("auth-err");
+      if (err) err.textContent = otpErrorText(e);
+      toast(otpErrorText(e), "err");
+    }
+    return;
+  }
+
+  try {
+    await svxFinishLive(res);
+    toast(t("live.signin_ok", { name: ui.user.name }));
+  } catch (e) {
+    resetOtp();
+    render();
+    toast(otpErrorText(e), "err");
+  }
 }
 
-function otpResend() {
+async function otpResend() {
+  if (!ui.otpOpen || ui.otpState !== "form") return;
+  if (ui.otpSending) return;
   if (Date.now() < (ui.otpResendAt || 0)) return;
-  ui.otpResendAt = Date.now() + 30000;
-  ui.otpCode = ["", "", "", "", "", ""];
-  ui.otpErr = "";
-  otpSyncBoxes();
-  otpPaintErr("");
-  toast(t("otp.resent"));
-  otpFocus(0);
+  await otpSendCode(true);
 }
 
 function startOtpTimer() {
