@@ -8191,6 +8191,9 @@ async function apiFetchOnce(path, opts) {
   const slowTimer = setTimeout(() => { SVX.slow = true; svxWakeShow(); }, 3000);
   const headers = { "Content-Type": "application/json" };
   if (opts.auth !== false && SVX.token) headers["Authorization"] = "Bearer " + SVX.token;
+  /* do'kon doirasi: bir nechta do'koni bor hisobda ham to'g'ri do'kon tanlanadi */
+  const storeCode = opts.store === false ? null : (SVX.storeCode || svxLS(SVX_STORE_KEY));
+  if (storeCode) headers["X-Store-Code"] = storeCode;
   if (opts.body !== undefined && opts.method === undefined) opts.method = "POST";
   try {
     const res = await fetch(path.indexOf("http") === 0 ? path : API_BASE + path, {
