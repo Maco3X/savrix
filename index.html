@@ -8482,7 +8482,9 @@ function svxBuildState() {
   s.alerts = [];
   s.tickets = [];
   s.toolLog = [];
-  s.fraud = [];
+  /* anti-fraud bloki demo holat bilan bir xil shaklda bo'lishi kerak: {checks, sms, seq}.
+     Massiv bo'lsa To'lovlar sahifasi `f.checks.slice` da yiqilib, sahifa ochilmay qoladi. */
+  s.fraud = { checks: [], sms: [], seq: 1 };
   s.branches = [];
   s.accepted = {};
   s.seq = 1;
@@ -14952,8 +14954,17 @@ function fraudCheckCardHTML(c) {
     "</div></article>";
 }
 
+/* Bo'sh yoki eski (massiv) saqlangan holatda ham sahifa yiqilmasligi kerak:
+   har qanday holatda {checks, sms, seq} shakli olinadi. */
+function fraudState() {
+  if (!state.fraud || !Array.isArray(state.fraud.checks)) {
+    state.fraud = { checks: [], sms: [], seq: 1 };
+  }
+  if (!Array.isArray(state.fraud.sms)) state.fraud.sms = [];
+  return state.fraud;
+}
 function fraudBlockHTML() {
-  const f = state.fraud;
+  const f = fraudState();
   const checks = f.checks.slice(0, 3);
   const blocked = f.checks.filter((c) => c.status === "blocked").length;
   return '<div class="card fraud mt16" id="fraud">' +
@@ -14986,6 +14997,7 @@ function fraudBlockHTML() {
 /* demo: soxta chek keladi → SMS topilmaydi + dublikat → to'lov bloklanadi */
 function fraudDemoRun() {
   if (ui.fraudBusy) return;
+  fraudState();
   const id = "TX-" + (state.fraud.seq++);
   const check = {
     id: id, amount: 890000, at: nowHHMM(), customer: t("fraud.demo_customer"),
