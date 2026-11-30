@@ -9156,6 +9156,7 @@ async function svxFinishLive(auth) {
 }
 function svxLeaveLive(keepPage) {
   if (typeof markChromeStale === "function") markChromeStale();
+  if (typeof resetAdminState === "function") resetAdminState();
   SVX.live = false;
   SVX.token = null;
   SVX.storeCode = null;
@@ -12604,6 +12605,7 @@ function submitAuth() {
 
 function logout() {
   if (typeof SVX !== "undefined" && (SVX.live || SVX.token)) svxLogout();
+  resetAdminState();
   ui.authed = false;
   store.set(LS_AUTH, "0");
   ui.authMode = "signin";
@@ -12917,6 +12919,17 @@ function canonPage(p) { return PAGE_ALIAS[p] || p; }
    Super-Admin bandi faqat `is_superadmin` kelgandan keyin paydo bo'ladi va
    chiqishda yo'qoladi — yumshoq chizish faqat sahifa/topbar'ni yangilaydi. */
 function markChromeStale() { __forceFull = true; }
+
+/* Chiqishda platforma panelining keshi tozalanadi — umumiy qurilmada keyingi
+   hisob oldingi egasining do'kon ro'yxatini ko'rmasin. */
+function resetAdminState() {
+  if (!ui || !ui.admin) return;
+  ui.admin = {
+    tab: "stores", q: "", plan: "all", status: "all", jtype: "all",
+    loading: false, loaded: false, loadedAt: 0, err: "", denied: false,
+    overview: null, stores: [], total: 0, movements: [], busy: 0, confirm: null
+  };
+}
 
 function go(page) {
   page = canonPage(page);
