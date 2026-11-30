@@ -8166,8 +8166,23 @@ function svxWakeHide() {
 }
 
 /* ---------- API so'rovi: JWT, X-Store-Code, 60 s kutish ---------- */
-async function apiFetch(path, opts) {
+/* GET so'rovlari uchun qisqa qayta urinish: Render/Cloudflare bir lahzada
+   javob bermasa (5xx yoki tarmoq xatosi) — ma'lumot yo'qolib qolmaydi.
+   Yozuv (POST/PATCH) takrorlanmaydi: ikki marta yozib yubormaslik uchun. */
+async function apiFetch(path, opts, _try) {
   opts = opts || {};
+  const method = (opts.method || (opts.body === undefined ? "GET" : "POST")).toUpperCase();
+  const attempt = _try || 0;
+  try {
+    return await apiFetchOnce(path, opts);
+  } catch (e) {
+    const retryable = method === "GET" && (!e.status || e.status >= 500) && attempt < 2;
+    if (!retryable) throw e;
+    await new Promise((r) => setTimeout(r, 900 + attempt * 900));
+    return apiFetch(path, opts, attempt + 1);
+  }
+}
+async function apiFetchOnce(path, opts) {
   const ctrl = new AbortController();
   const timeout = opts.timeout || 60000;
   const timer = setTimeout(() => ctrl.abort(), timeout);
