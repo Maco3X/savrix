@@ -8603,7 +8603,8 @@ async function svxAuthSignin(p) {
   SVX.busy = true;
   svxAuthBusy(true, t("live.connecting"));
   try {
-    const res = await svxLogin({ identifier: p.email, password: p.password, language: svxLang() });
+    /* LoginRequest faqat identifier/email/phone/password/store_code qabul qiladi (extra=forbid) */
+    const res = await svxLogin({ identifier: p.email, password: p.password });
     await svxFinishLive(res);
     toast(t("live.signin_ok", { name: ui.user.name }));
   } catch (e) {
