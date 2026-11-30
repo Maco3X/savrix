@@ -5066,14 +5066,24 @@ html.no-anim .page.anim-in,html.no-anim .page.anim-in *{animation:none!important
    Sabab: .page-inbox balandligi qat'iy calc(100dvh - 166px) edi, ustidagi
    kanal chiplari qatori (inbox-top) esa hisobga olinmagan — sahifa ekrandan
    uzun bo'lib, pastga surilganda chiplar yopishqoq sarlavha ostiga kirib
-   yarim kesilardi. Endi .content ustun bo'lib, chiplar qatori o'z joyini
-   oladi, suhbat kartasi esa qolgan balandlikni egallaydi: sahifa aynan
-   ekranga sig'adi.
+   yarim kesilardi. Endi karta balandligi ekran balandligidan sarlavha,
+   bo'shliqlar va chiplar qatorini ayirib hisoblanadi: sahifa aynan ekranga
+   sig'adi, chiplar esa hech qachon kesilmaydi.
    ============================================================ */
 @media (max-width:767px){
-  body[data-page="inbox"] .content{height:calc(100dvh - 58px);display:flex;flex-direction:column;min-height:0}
-  body[data-page="inbox"] .page-inbox{flex:1 1 auto;height:auto;min-height:0}
-  .inbox-top{flex:0 0 auto}
+  body[data-page="inbox"] .content{display:block}
+  body[data-page="inbox"] .page-inbox{height:auto;min-height:0}
+  /* baland ekranlar uchun eski 560px pastki chegara bu yerda ortiqcha — karta ekranga sig'adi */
+  body[data-page="inbox"] .chatpane{min-height:0}
+  /* karta balandligi = ekran minus sarlavha, bo'shliqlar va kanal chiplari qatori
+     (chiplar balandligi --inbox-top-h da, sahifa chizilganda JS o'lchaydi).
+     Shunda telefon Chat sahifasi aynan ekranga sig'adi va sahifa aylanmaydi. */
+  body[data-page="inbox"] .inbox-card{
+    flex:0 0 auto;height:calc(100dvh - 194px - var(--inbox-top-h,72px));min-height:520px}
+  /* juda past ekranlarda (masalan 360×640) karta o'z minimal balandligini saqlaydi:
+     sahifa ozgina aylanadi, pastdagi 104px bo'shliq esa yozish maydonini pastki menyu ustida tutadi.
+     Agar baribir aylantirish kerak bo'lsa, chiplar sarlavha ostida yopishib turadi. */
+  .inbox-top{position:sticky;top:58px;z-index:18;background:var(--bg)}
 }
 
 </style>
@@ -10794,6 +10804,15 @@ function bindChartTips() {
   });
 }
 
+/* Telefon Chat sahifasi: suhbat kartasi balandligi kanal chiplari qatorining haqiqiy
+   balandligiga bog'liq (bir yoki ikki qator bo'lishi mumkin) — shu sabab JS o'lchab qo'yadi. */
+function syncInboxTopHeight() {
+  const root = document.documentElement;
+  const top = document.querySelector(".page-inbox > .inbox-top");
+  if (!top) { root.style.removeProperty("--inbox-top-h"); return; }
+  root.style.setProperty("--inbox-top-h", Math.round(top.getBoundingClientRect().height) + "px");
+}
+
 function afterRender() {
   /* AI Markazi: suhbat oynasi doim oxirgi buyruqda turadi va Enter bilan yuboriladi */
   const aicThread = document.getElementById("aimc-thread");
@@ -10820,6 +10839,7 @@ function afterRender() {
   syncSegPills(false);
   syncNavPill();
   fitChatInput();
+  syncInboxTopHeight();
   if (ui.enterAnim) animateCounts();
   bindSpark();
   bindBars();
