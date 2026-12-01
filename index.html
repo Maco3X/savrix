@@ -5964,6 +5964,7 @@ button.adm-rrow:hover{background:var(--surface-3)}
 
 /* ============ HumoCard / Card Xabar: karta avto-tasdiqlash ============ */
 .hc-card .card-h{align-items:flex-start;flex-wrap:wrap;gap:10px}
+.hc-card .card-h>.chip{margin-left:auto}
 .hc-card .hc-ic{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;
   background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);
   margin-right:7px;vertical-align:-5px}
@@ -6003,6 +6004,116 @@ button.adm-rrow:hover{background:var(--surface-3)}
 .bank-pay .bank-status{display:flex;gap:7px;align-items:center;margin-top:11px;padding:9px 11px;
   border-radius:11px;background:var(--surface-2);border:1px solid var(--line);font-size:12px;color:var(--ink-2)}
 .bank-pay .bank-wait{display:flex;gap:9px;align-items:center;padding:16px 4px;color:var(--ink-3);font-size:13px}
+
+/* ================= 2026-12-02: sinov, karta va ovozli suhbat ================= */
+/* --- karta sozlamalari: saqlangan xulosa + «O'zgartirish» --- */
+.cs-list{display:flex;flex-direction:column;margin:2px 0 4px}
+.cs-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:12px;color:var(--ink-3);min-width:0}
+.cs-row:last-child{border-bottom:0}
+.cs-row>span{flex:0 0 auto;min-width:104px}
+.cs-row>b{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:600;color:var(--ink);text-align:right;overflow-wrap:anywhere}
+.adm-card>.cs-list{margin:0}
+.adm-card>.cs-list .cs-row{padding:9px 13px}
+.card-copy{display:inline-grid;place-items:center;width:26px;height:26px;flex:0 0 26px;border-radius:8px;
+  border:1px solid var(--line);background:var(--glass-2);color:var(--ink-3)}
+.card-copy:hover,.card-copy:focus-visible{color:var(--accent);border-color:var(--accent-line)}
+.card-copy svg{width:13px;height:13px}
+.cs-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 13px 4px}
+.adm-card>.cs-acts{padding:10px 13px 4px}
+.hc-card .cs-acts{padding:10px 0 2px}
+.hc-card .cs-list{margin:0}
+.hc-card .cs-row>span{min-width:118px}
+.hc-in-wide{flex:1 1 190px;min-width:0;text-align:left;letter-spacing:.06em;font-size:13px}
+.hc-saved-note{margin-top:8px;line-height:1.5}
+.bank-full{letter-spacing:.04em}
+.bank-pay .bank-row .card-copy{width:24px;height:24px;flex:0 0 24px}
+
+/* --- sinov satri (Panel va Tarif va balans) --- */
+.trial-bar{display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:14px;
+  border:1px solid color-mix(in srgb,var(--accent) 34%,var(--line));
+  background:var(--accent-soft);color:var(--ink);margin:0 0 14px;font-size:12px}
+.trial-bar.warn{border-color:color-mix(in srgb,#d97706 48%,var(--line));background:color-mix(in srgb,#f59e0b 13%,var(--surface-2))}
+.trial-bar.bad{border-color:color-mix(in srgb,#dc2626 45%,var(--line));background:var(--danger-soft)}
+.trial-bar>.tb-tx{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.trial-bar .tb-tx b{font-size:12.5px;font-weight:650;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trial-bar .tb-tx span{font-size:11px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trial-bar .btn{flex:0 0 auto}
+
+/* --- to'siq: sinov muddati tugadi --- */
+.paywall{display:grid;place-items:center;min-height:52vh;padding:18px 0}
+.pw-card{width:100%;max-width:420px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:30px 22px 26px;border-radius:20px;border:1px solid var(--line);background:var(--glass-2)}
+.pw-ic{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;
+  background:var(--danger-soft);color:var(--danger);border:1px solid var(--danger-line)}
+.pw-card h2{font-size:17px;margin:4px 0 0;color:var(--ink)}
+.pw-card p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-3)}
+.pw-card .btn{margin-top:4px}
+.pw-note{font-size:11px;color:var(--ink-4)}
+@keyframes pwIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pw-card{animation:pwIn .35s ease both}
+
+/* --- 15 kun / Free tarif nishonlari --- */
+.chip.adm-plan-chip.trial{color:var(--ink-2);border-color:color-mix(in srgb,#d97706 45%,var(--line));background:color-mix(in srgb,#f59e0b 14%,transparent)}
+.chip.adm-plan-chip.free{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft)}
+.adm-trial-note{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--ink-4)}
+
+/* --- SAVRIX AI: ovozli suhbat (Voice Mode) --- */
+.voice-screen{position:fixed;inset:0;z-index:140;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;padding:22px;color:#eaf2ff;
+  background:radial-gradient(120% 90% at 50% 18%,#13263f 0%,#0a1220 52%,#04070c 100%)}
+.voice-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:16px 16px 0}
+.voice-ttl{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(210,228,255,.6)}
+.voice-x{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(160,195,255,.25);
+  background:rgba(255,255,255,.06);color:#dbe8ff}
+.voice-x:hover{background:rgba(255,255,255,.12)}
+.orb-wrap{position:relative;display:grid;place-items:center;width:min(60vw,250px);height:min(60vw,250px);margin-top:6px}
+.orb{width:100%;height:100%;border-radius:50%;border:0;padding:0;cursor:pointer;position:relative;z-index:1;
+  background:radial-gradient(circle at 34% 28%,#f4faff 0%,#a9c9ff 34%,#4f7fe4 70%,#1d3a8c 100%);
+  box-shadow:0 0 70px rgba(96,152,255,.45),inset 0 0 46px rgba(255,255,255,.32);
+  animation:orbBreath 5.2s ease-in-out infinite;transition:transform .22s ease, box-shadow .3s ease}
+.orb:focus-visible{outline:2px solid rgba(180,215,255,.8);outline-offset:6px}
+.orb.listening{animation:orbListen 1.7s ease-in-out infinite;box-shadow:0 0 92px rgba(120,180,255,.8),inset 0 0 46px rgba(255,255,255,.38)}
+.orb.thinking{animation:orbBreath 2.1s ease-in-out infinite;opacity:.88}
+.orb.speaking{animation:orbSpeak .95s ease-in-out infinite;box-shadow:0 0 100px rgba(140,190,255,.85),inset 0 0 52px rgba(255,255,255,.45)}
+.orb-ring{position:absolute;inset:-8%;border-radius:50%;border:1px solid rgba(150,195,255,.4);opacity:0;pointer-events:none}
+.orb.speaking ~ .orb-ring{animation:orbRipple 1.9s ease-out infinite;opacity:.7}
+.voice-state{font-size:13px;color:rgba(220,235,255,.82);letter-spacing:.02em;min-height:18px}
+.voice-line{max-width:min(86vw,520px);text-align:center;font-size:13.5px;line-height:1.6;color:rgba(238,246,255,.94);min-height:42px}
+.voice-hint{font-size:11.5px;color:rgba(198,218,255,.55);text-align:center;max-width:min(80vw,420px)}
+.voice-notice{font-size:11.5px;color:#ffd9a8;background:rgba(255,190,90,.1);border:1px solid rgba(255,190,90,.28);
+  border-radius:10px;padding:7px 11px;max-width:min(84vw,460px);text-align:center}
+@keyframes orbBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes orbListen{0%,100%{transform:scale(1.02)}50%{transform:scale(1.085)}}
+@keyframes orbSpeak{0%,100%{transform:scale(1.03)}50%{transform:scale(1.075)}}
+@keyframes orbRipple{0%{transform:scale(.9);opacity:.55}100%{transform:scale(1.42);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .orb,.orb.listening,.orb.thinking,.orb.speaking{animation:none}
+  .orb.speaking ~ .orb-ring{animation:none;opacity:0}
+}
+
+/* ================= 640px: yorliqlar ustma-ust ================= */
+@media (max-width:640px){
+  /* karta sozlamalari: yozuv siqilmaydi, ustida turadi (#43263) */
+  .adm-set-row{flex-direction:column;align-items:stretch;gap:6px;padding:10px 13px}
+  .adm-set-row>span{flex:none;min-width:0;line-height:1.35}
+  .adm-set-row>b{text-align:left;white-space:normal;overflow:visible;text-overflow:clip}
+  .adm-set-row .input,.adm-set-row .select{width:100%;min-width:0}
+  .adm-set-row .lang-seg{width:100%}
+  .hc-row{flex-direction:column;align-items:stretch;gap:6px;padding:10px 0}
+  .hc-k{width:auto;min-width:0;line-height:1.35}
+  .hc-in,.hc-in-wide{width:100%;text-align:left}
+  .hc-card .cs-row>span{min-width:0;flex:1 1 100%}
+  .hc-card .cs-row{flex-wrap:wrap;gap:4px}
+  .hc-card .cs-row>b{text-align:left}
+  .cs-acts .btn{flex:1 1 auto;justify-content:center}
+  .trial-bar{flex-wrap:wrap;gap:8px}
+  .trial-bar .tb-tx{flex:1 1 100%}
+  .trial-bar .btn{width:100%;justify-content:center}
+  .trial-bar .tb-tx b,.trial-bar .tb-tx span{white-space:normal}
+  .pw-card{padding:26px 18px 22px}
+  .voice-line{font-size:13px}
+  .orb-wrap{width:min(66vw,230px);height:min(66vw,230px)}
+}
 
 </style>
 </head>
@@ -6216,7 +6327,7 @@ const I18N = {
     "adm.card_last4": "Kartaning oxirgi 4 raqami",
     "adm.card_bot": "Bank boti",
     "adm.card_mode": "Xabarnoma usuli",
-    "adm.card_note": "Faqat oxirgi 4 raqam saqlanadi — to'liq karta raqami hech qachon so'ralmaydi.",
+    "adm.card_note": "To'liq karta raqami faqat to'lov oynasida ko'rinadi; boshqa joyda o'rtasi yopiladi.",
 
     "adm.set_prices": "Platforma tariflari",
     "adm.set_prices_d": "Do'konlarga taklif qilinadigan oylik narxlar (yillik — 20% chegirma bilan).",
@@ -7552,7 +7663,7 @@ const I18N = {
     "adm.card_last4": "Last 4 digits of the card",
     "adm.card_bot": "Bank bot",
     "adm.card_mode": "Notification route",
-    "adm.card_note": "Only the last 4 digits are stored — the full card number is never asked for.",
+    "adm.card_note": "The full card number appears only in the payment window; everywhere else it stays masked.",
 
     "adm.set_prices": "Platform prices",
     "adm.set_prices_d": "Monthly prices offered to stores (yearly — with a 20% discount).",
@@ -8887,7 +8998,7 @@ const I18N = {
     "adm.card_last4": "Последние 4 цифры карты",
     "adm.card_bot": "Банковский бот",
     "adm.card_mode": "Способ уведомления",
-    "adm.card_note": "Хранятся только последние 4 цифры — полный номер карты не запрашивается.",
+    "adm.card_note": "Полный номер карты виден только в окне оплаты, в остальных местах — скрыт.",
 
     "adm.set_prices": "Тарифы платформы",
     "adm.set_prices_d": "Месячные цены для магазинов (годовой — со скидкой 15%).",
@@ -10025,6 +10136,162 @@ const I18N = {
 };
 
 
+/* ============ 2026-12-02: sinov (15 kun), karta va ovozli suhbat ============ */
+Object.assign(I18N.uz, {
+  "trial.banner": "Bepul sinov: {{n}} kun qoldi",
+  "trial.banner_today": "Bepul sinov bugun tugaydi",
+  "trial.cta": "Tarifni tanlash",
+  "trial.ended": "Bepul sinov tugadi",
+
+  "paywall.title": "15 kunlik sinov muddati tugadi",
+  "paywall.text": "Davom etish uchun tarifni tanlang — to'lovni kartaga o'tkazasiz va do'kon darhol ochiladi.",
+  "paywall.cta": "Tarif va balans",
+  "paywall.note": "Kirish, to'lov va sozlamalar doim ochiq.",
+
+  "adm.plan_free_name": "Free (Tekin)",
+  "adm.free_note": "Tekin · muddatsiz",
+  "adm.trial_chip": "{{n}} kun",
+  "adm.card_saved": "Saqlangan",
+  "adm.card_saved_d": "Karta saqlandi. O'zgartirish uchun «O'zgartirish» tugmasini bosing.",
+  "adm.card_holder": "Karta egasi",
+  "adm.card_number": "Karta raqami (16 xona)",
+  "adm.plan_trial": "Sinov",
+  "adm.trial_price_note": "15 kunlik · bepul",
+  "adm.free_price_note": "Muddatsiz · bepul",
+
+  "c.edit": "O'zgartirish",
+  "c.saving": "Saqlanmoqda…",
+
+  "hc.saved": "Saqlangan",
+  "hc.card_number": "Karta raqami (16 xona)",
+  "hc.card_holder": "Karta egasi",
+  "hc.saved_d": "Karta saqlandi — pul tushganda buyurtma o'zi «To'landi» bo'ladi.",
+  "hc.copy": "Nusxalash",
+  "hc.copied": "Nusxalandi",
+  "hc.pay_holder": "Karta egasi",
+
+  "voice.title": "Ovozli suhbat",
+  "voice.open": "Jonli suhbat",
+  "voice.hint": "Gaplashish uchun doirani bosing",
+  "voice.listening": "Tinglayapman…",
+  "voice.thinking": "O'ylayapman…",
+  "voice.speaking": "Javob beryapti…",
+  "voice.unsupported": "Bu brauzerda ovozli suhbat ishlamaydi — matn rejimida davom eting.",
+  "voice.mic_denied": "Mikrofonga ruxsat berilmadi.",
+  "voice.tts_off": "Ovoz xizmati javob bermadi — javob ekranda ko'rinadi.",
+  "voice.tap_stop": "To'xtatish uchun bosing",
+  "voice.err": "Javob bera olmadim, yana bir marta ayting."
+});
+
+Object.assign(I18N.en, {
+  "trial.banner": "Free trial: {{n}} days left",
+  "trial.banner_today": "Your free trial ends today",
+  "trial.cta": "Choose a plan",
+  "trial.ended": "Free trial ended",
+
+  "paywall.title": "Your 15-day trial has ended",
+  "paywall.text": "Choose a plan to continue — transfer the payment to the card and the store opens right away.",
+  "paywall.cta": "Plan & balance",
+  "paywall.note": "Sign-in, payment and settings always stay open.",
+
+  "adm.plan_free_name": "Free (permanent)",
+  "adm.free_note": "Free · no expiry",
+  "adm.trial_chip": "{{n}} days",
+  "adm.card_saved": "Saved",
+  "adm.card_saved_d": "The card is saved. Press «Edit» to change it.",
+  "adm.card_holder": "Card holder",
+  "adm.card_number": "Card number (16 digits)",
+  "adm.plan_trial": "Trial",
+  "adm.trial_price_note": "15 days · free",
+  "adm.free_price_note": "No expiry · free",
+
+  "c.edit": "Edit",
+  "c.saving": "Saving…",
+
+  "hc.saved": "Saved",
+  "hc.card_number": "Card number (16 digits)",
+  "hc.card_holder": "Card holder",
+  "hc.saved_d": "Card saved — when the money arrives the order turns Paid by itself.",
+  "hc.copy": "Copy",
+  "hc.copied": "Copied",
+  "hc.pay_holder": "Card holder",
+
+  "voice.title": "Voice chat",
+  "voice.open": "Live chat",
+  "voice.hint": "Tap the circle to talk",
+  "voice.listening": "Listening…",
+  "voice.thinking": "Thinking…",
+  "voice.speaking": "Speaking…",
+  "voice.unsupported": "Voice chat is not available in this browser — continue in text mode.",
+  "voice.mic_denied": "Microphone permission was denied.",
+  "voice.tts_off": "The voice service did not answer — the reply is shown on screen.",
+  "voice.tap_stop": "Tap to stop",
+  "voice.err": "I could not answer, please say that again."
+});
+
+Object.assign(I18N.ru, {
+  "trial.banner": "Пробный период: осталось {{n}} дн.",
+  "trial.banner_today": "Пробный период заканчивается сегодня",
+  "trial.cta": "Выбрать тариф",
+  "trial.ended": "Пробный период закончился",
+
+  "paywall.title": "Пробный период на 15 дней закончился",
+  "paywall.text": "Выберите тариф, чтобы продолжить — переведите оплату на карту, и магазин откроется сразу.",
+  "paywall.cta": "Тариф и баланс",
+  "paywall.note": "Вход, оплата и настройки всегда открыты.",
+
+  "adm.plan_free_name": "Free (бесплатно)",
+  "adm.free_note": "Бесплатно · без срока",
+  "adm.trial_chip": "{{n}} дн.",
+  "adm.card_saved": "Сохранено",
+  "adm.card_saved_d": "Карта сохранена. Чтобы изменить, нажмите «Изменить».",
+  "adm.card_holder": "Владелец карты",
+  "adm.card_number": "Номер карты (16 цифр)",
+  "adm.plan_trial": "Пробный",
+  "adm.trial_price_note": "15 дней · бесплатно",
+  "adm.free_price_note": "Без срока · бесплатно",
+
+  "c.edit": "Изменить",
+  "c.saving": "Сохранение…",
+
+  "hc.saved": "Сохранено",
+  "hc.card_number": "Номер карты (16 цифр)",
+  "hc.card_holder": "Владелец карты",
+  "hc.saved_d": "Карта сохранена — при поступлении денег заказ сам станет «Оплачен».",
+  "hc.copy": "Копировать",
+  "hc.copied": "Скопировано",
+  "hc.pay_holder": "Владелец карты",
+
+  "voice.title": "Голосовой чат",
+  "voice.open": "Живой чат",
+  "voice.hint": "Нажмите на круг, чтобы говорить",
+  "voice.listening": "Слушаю…",
+  "voice.thinking": "Думаю…",
+  "voice.speaking": "Отвечаю…",
+  "voice.unsupported": "В этом браузере голосовой чат недоступен — продолжайте текстом.",
+  "voice.mic_denied": "Доступ к микрофону не разрешён.",
+  "voice.tts_off": "Голосовой сервис не ответил — ответ показан на экране.",
+  "voice.tap_stop": "Нажмите, чтобы остановить",
+  "voice.err": "Не смог ответить, скажите ещё раз."
+});
+
+/* Super-Admin: Free (Tekin · muddatsiz) va sinov nishoni */
+Object.assign(I18N.uz, {
+  "adm.sub_free": "Muddatsiz · Tekin",
+  "adm.free_hint": "Do'st do'koni uchun doimiy bepul — 15 kunlik sinov to'sig'i tegmaydi.",
+  "adm.trial_hint": "Yangi do'konlar 15 kunlik sinovda: 100 AI javob, 20 mahsulot."
+});
+Object.assign(I18N.en, {
+  "adm.sub_free": "No expiry · Free",
+  "adm.free_hint": "Permanent free access for a friend's store — the 15-day trial paywall never applies.",
+  "adm.trial_hint": "New stores start on a 15-day trial: 100 AI replies, 20 products."
+});
+Object.assign(I18N.ru, {
+  "adm.sub_free": "Без срока · Бесплатно",
+  "adm.free_hint": "Постоянный бесплатный доступ для магазина друга — пробный период на 15 дней не действует.",
+  "adm.trial_hint": "Новые магазины начинают с 15-дневного пробного периода: 100 ответов AI, 20 товаров."
+});
+
 /* ============ SAVRIX — jonli API bilan aloqa ============
    Demo rejim o'zgarishsiz qoladi: bu qatlam faqat haqiqiy hisob bilan ishlaganda
    yoqiladi (SVX.live). Auth (ro'yxatdan o'tish / kirish), mahsulotlar, ombor va
@@ -10155,11 +10422,13 @@ async function apiFetchOnce(path, opts) {
 function svxAiQuota() {
   return apiFetch(API_V1 + "/ai/quota", { timeout: 30000 });
 }
-function svxAiChat(turns, system, scope) {
+function svxAiChat(turns, system, scope, extra) {
   const body = { turns: turns, system: system };
   /* «owner» — egasining AI paneli: savdo raqamlari tizim promptiga serverda qo'shiladi */
   if (scope) body.scope = scope;
-  return apiFetch(API_V1 + "/ai/chat", { method: "POST", body: body, timeout: 45000 });
+  /* ovozli rejim: voice=true + ilovaning tili (javob ham shu tilda bo'ladi) */
+  if (extra && typeof extra === "object") Object.assign(body, extra);
+  return apiFetch(API_V1 + "/ai/chat", { method: "POST", body: body, timeout: 60000 });
 }
 /* Javob matnini ovozga aylantirish: server mp3 qaytaradi (Edge TTS, 0 so'm). */
 function svxAiTts(text, lang) {
@@ -10718,6 +10987,8 @@ async function svxLoadData(opts) {
       state.storeCard = { last4: secrets.payment_card_last4 || "", live: true };
       state.bankCard = {
         last4: secrets.payment_card_last4 || "",
+        masked: secrets.payment_card_number || (secrets.payment_card_last4 ? "•••• " + secrets.payment_card_last4 : ""),
+        holder: secrets.payment_card_holder || "",
         bank_bot: secrets.bank_bot || "humo",
         mode: secrets.bank_bot_mode || "forward",
         auto_status: secrets.bank_auto_status || "off",
@@ -14466,12 +14737,15 @@ function render(softForce) {
   document.title = "SAVRIX — " + (inAdminSpace() ? t("page.admin.title") : t("page." + ui.page + ".title"));
   const app = document.getElementById("app");
   const adminSpace = inAdminSpace();
+  /* Sinov/obuna tugagan bo'lsa operatsion sahifa o'rniga to'siq chiqadi.
+     Sozlamalar (Tarif va balans), Yordam va «Boshqa» doim ochiq qoladi. */
+  const pageFn = () => (paywallOn() && !adminSpace && PAYWALL_OPEN_PAGES.indexOf(ui.page) < 0 ? paywallHTML() : page());
   const paint = () => {
     document.body.setAttribute("data-page", ui.page);
     document.body.setAttribute("data-admin", adminSpace ? "1" : "0");
     app.innerHTML = '<div class="app' + (railActive() && !adminSpace ? " rail" : "") + (adminSpace ? " adm-app" : "") + '">' +
       (adminSpace ? adminSidebarHTML() : sidebarHTML()) +
-      '<div class="shell">' + (adminSpace ? adminTopbarHTML() : topbarHTML()) + '<main class="content"><div class="page page-' + ui.page + ' ' + (enter ? "anim-in" : "still") + '" id="page">' + page() + "</div></main></div>" +
+      '<div class="shell">' + (adminSpace ? adminTopbarHTML() : topbarHTML()) + '<main class="content"><div class="page page-' + ui.page + ' ' + (enter ? "anim-in" : "still") + '" id="page">' + pageFn() + "</div></main></div>" +
       (adminSpace ? adminMobileBarHTML() : mobileBarHTML()) + "</div>";
     afterRender();
   };
@@ -14485,7 +14759,7 @@ function render(softForce) {
     document.body.setAttribute("data-page", ui.page);
     document.body.setAttribute("data-admin", adminSpace ? "1" : "0");
     pageEl.className = "page page-" + ui.page + " still";
-    pageEl.innerHTML = page();
+    pageEl.innerHTML = pageFn();
     const tb = document.querySelector(".app .shell > .topbar");
     if (tb) {
       const wrap = document.createElement("div");
@@ -15863,11 +16137,69 @@ function staffReplyModal(o) {
     "</div>" +
     '<div class="modal-f"><button class="btn btn-primary" data-act="modal_close">' + esc(t("c.close")) + "</button></div></div>";
 }
+/* 16 xonali karta raqami: «8600123456786809» → «8600 1234 5678 6809» */
+function fmtCardNumber(value) {
+  const d = String(value || "").replace(/[^0-9]/g, "");
+  if (d.length !== 16) return String(value || "");
+  return d.slice(0, 4) + " " + d.slice(4, 8) + " " + d.slice(8, 12) + " " + d.slice(12);
+}
+
+/* ---------------- Sinov (15 kun) / obuna holati ---------------- *//* Serverdan `subscription_ends_at`, `subscription_active`, `trial`, `days_left`
+   keladi (/auth/me → stores[]). Demo rejimda hech qanday to'siq yo'q. */
+function currentStoreRow() {
+  const list = (typeof SVX !== "undefined" && SVX.stores) || [];
+  if (!list.length) return null;
+  return list.find((s) => s.store_code === SVX.storeCode) || list[0];
+}
+function subInfo() {
+  const row = currentStoreRow();
+  const live = !!(typeof SVX !== "undefined" && SVX.live && SVX.token);
+  if (!live || !row) return { live: false, active: true, trial: false, days: null, expired: false, endsAt: null, plan: "" };
+  return {
+    live: true,
+    active: row.subscription_active !== false,
+    trial: !!row.trial,
+    days: row.days_left == null ? null : Number(row.days_left),
+    expired: row.subscription_active === false,
+    endsAt: row.subscription_ends_at || null,
+    plan: row.plan || ""
+  };
+}
+/* Panel va «Tarif va balans» ustidagi yumshoq sinov satri */
+function trialBannerHTML() {
+  const s = subInfo();
+  if (!s.live || !s.trial) return "";
+  if (s.expired) {
+    return '<div class="trial-bar bad" role="status">' + icon("clock", 15) +
+      "<div class=\"tb-tx\"><b>" + esc(t("trial.ended")) + "</b><span>" + esc(t("paywall.text")) + "</span></div>" +
+      '<button type="button" class="btn btn-primary btn-sm" data-act="set_sec" data-sec="billing">' + esc(t("trial.cta")) + "</button></div>";
+  }
+  const label = s.days != null && s.days <= 0 ? t("trial.banner_today") : t("trial.banner", { n: s.days == null ? 15 : s.days });
+  return '<div class="trial-bar' + (s.days != null && s.days <= 3 ? " warn" : "") + '" role="status">' + icon("clock", 15) +
+    "<div class=\"tb-tx\"><b>" + esc(label) + "</b>" +
+    (s.endsAt ? "<span>" + esc(fmtDate(Date.parse(s.endsAt))) + "</span>" : "") + "</div>" +
+    '<button type="button" class="btn btn-soft btn-sm" data-act="set_sec" data-sec="billing">' + esc(t("trial.cta")) + "</button></div>";
+}
+/* Sinov tugaganda operatsion sahifalar o'rniga chiqadigan to'siq */
+const PAYWALL_OPEN_PAGES = ["settings", "support", "more"];
+function paywallOn() { return subInfo().expired; }
+function paywallHTML() {
+  return '<div class="paywall" role="region" aria-label="' + esc(t("paywall.title")) + '">' +
+    '<div class="pw-card">' +
+      '<div class="pw-ic">' + icon("lock", 26) + "</div>" +
+      "<h2>" + esc(t("paywall.title")) + "</h2>" +
+      "<p>" + esc(t("paywall.text")) + "</p>" +
+      '<button type="button" class="btn btn-primary" data-act="set_sec" data-sec="billing">' +
+        icon("card", 15) + esc(t("paywall.cta")) + "</button>" +
+      '<span class="pw-note">' + esc(t("paywall.note")) + "</span>" +
+    "</div></div>";
+}
+
 PAGES.dashboard = function () {
   if (!isOwner()) return staffHomeHTML();
   const k = computeKPIs();
   const delta = k.yest ? Math.round(((k.revenue - k.yest) / k.yest) * 100) : 0;
-  return greetBento() +
+  return trialBannerHTML() + greetBento() +
     '<div class="bento-top">' + heroBento(k, delta) + kpiBento(k, delta) + chartBento(k) + "</div>" +
     svxStoreCardHTML() +
     anaStripHTML() +
@@ -18043,37 +18375,69 @@ function rcptWire() {
    Do'kon egasi qabul qiluvchi kartaning oxirgi 4 raqamini saqlaydi; pul tushganda
    @HumoCardBot xabari @Savrixuzbot ga uzatilsa buyurtma o'zi «To'landi» bo'ladi. */
 function hcState() {
-  if (!state.bankCard) state.bankCard = { last4: "", bank_bot: "humo", mode: "forward", live: false };
-  return state.bankCard;
+  if (!state.bankCard) state.bankCard = { last4: "", masked: "", holder: "", bank_bot: "humo", mode: "forward", live: false };
+  const c = state.bankCard;
+  if (c.masked === undefined) c.masked = "";
+  if (c.holder === undefined) c.holder = "";
+  return c;
 }
 
 function humoCardHTML() {
   const c = hcState();
   const live = !!(typeof SVX !== "undefined" && SVX.live && SVX.token);
   const bot = c.bank_bot === "uzcard" ? "@CardXabarBot" : "@HumoCardBot";
-  const chip = c.mode === "auto"
-    ? '<span class="chip amber"><i></i>' + esc(t("hc.mode_auto_chip")) + "</span>"
-    : '<span class="chip green"><i></i>' + esc(t("hc.ready")) + "</span>";
-  return '<div class="card hc-card mt16" id="humo-card">' +
-    '<div class="card-h"><div><h2><span class="hc-ic">' + icon("card", 13) + "</span>" +
-      esc(t("hc.title")) + "</h2><p>" + esc(t("hc.sub")) + "</p></div>" +
-      '<div class="spacer"></div>' + chip + "</div>" +
-    '<div class="card-b">' +
-      '<div class="hc-row"><span class="hc-k">' + esc(t("hc.card")) + "</span>" +
-        '<span class="hc-mask mono">' + (c.last4 ? "•••• " + esc(c.last4) : esc(t("rcpt.card_none"))) + "</span>" +
-        '<span class="spacer"></span>' +
+  const mode = (c.mode || "forward") === "auto" ? t("hc.mode_auto") : t("hc.mode_forward");
+  const saved = !!c.last4;
+  const editing = ui.hcEdit === true;
+  const saving = ui.hcSaving === true;
+  const masked = c.masked || (c.last4 ? "•••• " + c.last4 : "");
+  const chip = saved && !editing
+    ? '<span class="chip green saved-badge"><i></i>' + esc(t("hc.saved")) + "</span>"
+    : c.mode === "auto"
+      ? '<span class="chip amber"><i></i>' + esc(t("hc.mode_auto_chip")) + "</span>"
+      : '<span class="chip green"><i></i>' + esc(t("hc.ready")) + "</span>";
+
+  const summary = saved && !editing
+    ? '<div class="cs-list">' +
+        '<div class="cs-row"><span>' + esc(t("hc.card")) + "</span><b class=\"mono\">" + esc(masked) + "</b>" +
+          "</div>" +
+        (c.holder ? '<div class="cs-row"><span>' + esc(t("hc.card_holder")) + "</span><b>" + esc(c.holder) + "</b></div>" : "") +
+        '<div class="cs-row"><span>' + esc(t("hc.bot")) + "</span><b>" + esc(bot) + "</b></div>" +
+        '<div class="cs-row"><span>' + esc(t("hc.mode")) + "</span><b>" + esc(mode) + "</b></div>" +
+      "</div>" +
+      '<div class="cs-acts"><button type="button" class="btn btn-soft btn-sm" data-act="hc_edit">' + icon("edit", 14) + esc(t("c.edit")) + "</button></div>" +
+      '<div class="tiny muted hc-saved-note">' + esc(t("hc.saved_d")) + "</div>"
+    : '<div class="hc-row"><span class="hc-k">' + esc(t("hc.card_number")) + "</span>" +
         (live
-          ? '<input class="input mono hc-in" id="hc-card" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="5555" value="' + esc(c.last4 || "") + '" aria-label="' + esc(t("hc.card")) + '">' +
-            '<button type="button" class="btn btn-ghost btn-sm" data-act="hc_save">' + icon("check", 13) + esc(t("c.save")) + "</button>"
+          ? '<input class="input mono hc-in-wide" id="hc-card-number" inputmode="numeric" autocomplete="off" maxlength="19" placeholder="8600 1234 5678 6809" value="" aria-label="' + esc(t("hc.card_number")) + '">'
           : '<span class="chip slate">' + esc(t("rcpt.need_live")) + "</span>") +
       "</div>" +
+      (live
+        ? '<div class="hc-row"><span class="hc-k">' + esc(t("hc.card_holder")) + "</span>" +
+            '<input class="input hc-in-wide" id="hc-card-holder" autocomplete="off" maxlength="60" placeholder="AZODOV MAHMUDJON" value="' + esc(c.holder || "") + '" aria-label="' + esc(t("hc.card_holder")) + '"></div>'
+        : "") +
       '<div class="hc-row"><span class="hc-k">' + esc(t("hc.bot")) + "</span>" +
         '<span class="pills hc-pills">' + [["humo", "HUMO"], ["uzcard", "UZCARD"]].map((b) =>
           '<button type="button" class="pill' + (c.bank_bot === b[0] ? " on" : "") + '" data-act="hc_bot" data-b="' + b[0] + '">' + b[1] + "</button>").join("") + "</span></div>" +
       '<div class="hc-row"><span class="hc-k">' + esc(t("hc.mode")) + "</span>" +
         '<span class="pills hc-pills">' + [["forward", t("hc.mode_forward")], ["auto", t("hc.mode_auto")]].map((m) =>
           '<button type="button" class="pill' + (c.mode === m[0] ? " on" : "") + '" data-act="hc_mode" data-m="' + m[0] + '">' + esc(m[1]) + "</button>").join("") + "</span></div>" +
-      (c.mode === "auto"
+      (live
+        ? '<div class="cs-acts">' +
+            '<button type="button" class="btn btn-primary btn-sm' + (saving ? " is-busy" : "") + '" data-act="hc_save"' +
+              (saving ? ' disabled aria-busy="true"' : "") + ">" + icon(saving ? "refresh" : "check", 13) + esc(saving ? t("c.saving") : t("c.save")) + "</button>" +
+            (saved ? '<button type="button" class="btn btn-ghost btn-sm" data-act="hc_cancel">' + esc(t("c.cancel")) + "</button>" : "") +
+          "</div>"
+        : "") +
+      (saved ? '<div class="tiny muted hc-saved-note">' + esc(t("hc.card")) + ": " + esc(masked) + "</div>" : "");
+
+  return '<div class="card hc-card mt16" id="humo-card">' +
+    '<div class="card-h"><div><h2><span class="hc-ic">' + icon("card", 13) + "</span>" +
+      esc(t("hc.title")) + "</h2><p>" + esc(t("hc.sub")) + "</p></div>" +
+      '<div class="spacer"></div>' + chip + "</div>" +
+    '<div class="card-b">' +
+      summary +
+      (c.mode === "auto" && (!saved || editing)
         ? '<div class="hc-soon">' + icon("clock", 12) + "<span>" + esc(t("hc.auto_soon")) + "</span></div>"
         : "") +
       '<div class="hc-steps">' +
@@ -19036,7 +19400,7 @@ PAGES.ai = function () {
   const tab = ui.aiTab === "settings" ? "settings" : "center";
   const onCount = state.tools.filter((x) => x.on).length;
   const head = pageHead(
-    aiQuotaChip() +
+    aiQuotaChip() + voiceLaunchHTML() +
     '<span class="chip green"><i></i>' + esc(t("ai.enabled")) + " · " + onCount + " / " + state.tools.length + " tools</span>" +
       aiSettingsTabs(tab),
     tab === "settings"
@@ -19048,6 +19412,11 @@ PAGES.ai = function () {
 };
 
 /* Yuqori panel: AI tarifga kiradi — oyning qolgan javoblari ko'rinadi (kalit yo'q) */
+/* 🎤 Jonli suhbat — ovozli rejimni ochadi (ChatGPT Voice uslubi) */
+function voiceLaunchHTML() {
+  return '<button type="button" class="chip voice-launch" data-act="voice_open" aria-label="' + esc(t("voice.title")) + '">' +
+    icon("mic", 12) + esc(t("voice.open")) + "</button>";
+}
 function aiQuotaChip() {
   const q = state.aiQuota || {};
   const left = q.limit != null ? Math.max(0, (q.limit || 0) - (q.used || 0)) : null;
@@ -19461,6 +19830,7 @@ function planBankModal() {
   const busy = !it || ui.payIntentLoading;
   const paid = it && it.status === "paid";
   const card = it ? it.card_masked : "•••• ••••";
+  const fullCard = it && it.card_number ? fmtCardNumber(it.card_number) : "";
   const amount = it ? fmtNum(it.amount) : "—";
   /* qolgan daqiqa: serverdagi 15 daqiqalik oyna (soat farqiga qaramay chegaralanadi) */
   const mins = it ? Math.min(15, Math.max(0, Math.ceil((Date.parse(it.expires_at) - Date.now()) / 60000))) : 0;
@@ -19474,6 +19844,12 @@ function planBankModal() {
             '<b class="bs-v mono">' + amount + " <i>" + esc(t("plan.money")) + "</i></b>" +
             '<span class="bs-hint">' + esc(t("hc.pay_exact")) + "</span></div>" +
           '<div class="bank-row"><span>' + esc(t("hc.pay_card")) + "</span><b class=\"mono\">" + esc(card) + "</b></div>" +
+          (fullCard
+            ? '<div class="bank-row"><span>' + esc(t("adm.card_number")) + "</span><b class=\"mono bank-full\">" + esc(fullCard) + "</b>" + cardCopyBtn(it.card_number) + "</div>"
+            : "") +
+          (it.card_holder
+            ? '<div class="bank-row"><span>' + esc(t("hc.pay_holder")) + "</span><b>" + esc(it.card_holder) + "</b></div>"
+            : "") +
           '<div class="bank-row"><span>' + esc(t("hc.pay_bot")) + "</span><b>" + esc(it.bank_bot === "uzcard" ? "@CardXabarBot" : "@HumoCardBot") + "</b></div>" +
           '<div class="bank-row"><span>' + esc(t("hc.pay_left")) + "</span><b>" + mins + " " + esc(t("hc.minutes")) + "</b></div>" +
           '<div class="bank-steps">' +
@@ -19559,6 +19935,7 @@ function settingsBilling() {
   return settingsSectionHead("billing", t("set.row.billing"), t("set.plans_sub"),
       (isOwner() ? '<div class="pills plan-period">' + periodPills + "</div>"
         : '<span class="chip green"><i></i>' + esc(t("plan.staff_active")) + "</span>")) +
+    trialBannerHTML() +
     (isOwner() ? "" : '<div class="staff-plan-note">' + icon("shield", 13) + "<span>" + esc(t("plan.staff_note")) + "</span></div>") +
     '<div class="card plans-card"><div class="card-b">' + limitCard +
       '<div class="grid g4 plan-grid" style="gap:14px">' + plans + "</div>" +
@@ -20574,12 +20951,12 @@ function submitTicket() {
    qobig'i (yon menyu, Panel/Chat/Buyurtma/Boshqa) bu hisobga umuman chizilmaydi.
    ============================================================ */
 /* Admin panelida beriladigan tariflar (Free = sinov, pullik: Start/Biznes/Pro) */
-const ADMIN_PLANS = ["trial", "start", "business", "pro"];
-const ADMIN_PLAN_FILTERS = ["all", "trial", "start", "business", "pro"];
+const ADMIN_PLANS = ["trial", "free", "start", "business", "pro"];
+const ADMIN_PLAN_FILTERS = ["all", "trial", "free", "start", "business", "pro"];
 const ADMIN_STATUS_FILTERS = ["all", "active", "blocked", "dormant"];
 /* Oylik narxlar — Sozlamalar bo'limidagi ma'lumot kartasi uchun (serverdagi bilan bir xil) */
-const ADMIN_PLAN_PRICES = { trial: 0, start: 49900, business: 149900, pro: 299900 };
-const ADMIN_PLAN_REPLIES = { trial: 100, start: 1500, business: 7000, pro: 20000 };
+const ADMIN_PLAN_PRICES = { trial: 0, free: 0, start: 49900, business: 149900, pro: 299900 };
+const ADMIN_PLAN_REPLIES = { trial: 100, free: 100, start: 1500, business: 7000, pro: 20000 };
 const ADMIN_FIN_CATS = ["subscription", "server", "api", "ai", "refund", "salary", "other"];
 
 function admNum(v) { return Number(v || 0); }
@@ -20594,7 +20971,11 @@ function admDateTime(value, empty) {
   if (!ms || isNaN(ms)) return empty || t("adm.never");
   return fmtDate(ms);
 }
-function admPlanName(plan) { return plan ? t("adm.plan_" + plan) : "—"; }
+function admPlanName(plan) {
+  if (!plan) return "—";
+  if (plan === "free") return t("adm.plan_free_name");
+  return t("adm.plan_" + plan);
+}
 function admStoreStatus(row) {
   if (row.status === "blocked") return { key: "blocked", label: t("adm.status_blocked") };
   if (row.dormant) return { key: "dormant", label: t("adm.status_dormant") };
@@ -20602,6 +20983,7 @@ function admStoreStatus(row) {
 }
 /* Obuna muddati: sana + qolgan kunlar (o'tgan bo'lsa — qizil) */
 function admSubInfo(row) {
+  if (row.plan === "free") return { text: t("adm.sub_free"), key: "ok" };
   if (!row.subscription_ends_at) return { text: t("adm.sub_none"), key: "none" };
   const ms = Date.parse(row.subscription_ends_at);
   if (!ms || isNaN(ms)) return { text: t("adm.sub_none"), key: "none" };
@@ -20731,7 +21113,8 @@ function adminStoreCard(row) {
       '<b class="adm-store-name">' + esc(row.name) + "</b>" +
       '<span class="spacer"></span>' +
       '<span class="adm-store-chips">' +
-        '<span class="chip adm-plan-chip' + (row.plan === "pro" ? " green" : row.plan === "trial" ? " amber" : "") + '">' + esc(admPlanName(row.plan)) + "</span>" +
+        '<span class="chip adm-plan-chip ' + (row.plan === "pro" ? "green" : row.plan === "trial" ? "trial" : row.plan === "free" ? "free" : "") + '">' + esc(admPlanName(row.plan)) +
+          (row.plan === "trial" && row.days_left != null ? ' · ' + esc(t("adm.trial_chip", { n: row.days_left })) : "") + "</span>" +
         '<span class="chip adm-st-chip ' + st.key + '"><i></i>' + esc(st.label) + "</span>" +
       "</span>" +
     "</div>" +
@@ -20822,7 +21205,9 @@ function adminStoreModalHTML() {
         stat(t("adm.last_active"), esc(admDate(row.last_active_at))) +
         stat(t("adm.last_login"), esc(admDate(row.last_login_at))) +
       "</div>" +
-      '<div class="adm-dsec"><span class="adm-dsec-lb">' + esc(t("adm.change_plan")) + '</span><div class="adm-plans">' + planBtns + "</div></div>" +
+      '<div class="adm-dsec"><span class="adm-dsec-lb">' + esc(t("adm.change_plan")) + '</span><div class="adm-plans">' + planBtns + "</div>" +
+        '<p class="adm-trial-note">' + icon("clock", 11) + " " + esc(t("adm.trial_hint")) + "</p>" +
+        '<p class="adm-trial-note">' + icon("check", 11) + " " + esc(t("adm.free_hint")) + "</p></div>" +
       '<div class="adm-dsec"><span class="adm-dsec-lb">' + esc(t("adm.sub_extend")) + "</span>" +
         '<div class="adm-ext"><button type="button" class="btn btn-soft btn-sm" data-act="adm_extend" data-id="' + row.id + '" data-days="30"' + (busy ? " disabled" : "") + ">" + esc(t("adm.extend_30")) + "</button>" +
         '<button type="button" class="btn btn-soft btn-sm" data-act="adm_extend" data-id="' + row.id + '" data-days="365"' + (busy ? " disabled" : "") + ">" + esc(t("adm.extend_365")) + "</button></div></div>" +
@@ -20898,6 +21283,61 @@ function adminFinanceHTML() {
 }
 
 /* ---------------- 4) Sozlamalar ---------------- */
+/* ---------------- 4) Sozlamalar ----------------
+   «Tarif to'lovlari uchun karta»: saqlangandan keyin yozuv emas, toza xulosa
+   ko'rinadi — ✓ Saqlangan nishoni va alohida «O'zgartirish» tugmasi (#43263). */
+function admCardHTML() { return ui.admin.card || {}; }
+function cardCopyBtn(value, label) {
+  if (!value) return "";
+  return '<button type="button" class="card-copy" data-act="card_copy" data-copy="' + esc(value) + '" title="' + esc(t("hc.copy")) + '" aria-label="' + esc(t("hc.copy")) + '">' + icon("copy", 13) + "</button>";
+}
+function adminCardSectionHTML() {
+  const c = admCardHTML();
+  const saved = !!c.card_last4;
+  const editing = ui.admin.cardEdit === true;
+  const masked = c.card_masked || (c.card_last4 ? "•••• " + c.card_last4 : "");
+  const bot = c.bank_bot === "uzcard" ? "@CardXabarBot" : "@HumoCardBot";
+  const mode = (c.mode || "forward") === "auto" ? t("hc.mode_auto") : t("hc.mode_forward");
+  const saving = ui.admin.cardSaving === true;
+
+  if (saved && !editing) {
+    return '<section class="adm-card card-saved" id="adm-card-saved"><header><b>' + esc(t("adm.card_title")) + "</b>" +
+        '<span class="spacer"></span><span class="chip green saved-badge"><i></i>' + esc(t("adm.card_saved")) + "</span></header>" +
+        '<p class="adm-card-note">' + esc(t("adm.card_saved_d")) + "</p>" +
+        '<div class="cs-list">' +
+          '<div class="cs-row"><span>' + esc(t("adm.card_number")) + "</span><b class=\"mono\">" + esc(masked) + "</b>" + "</div>" +
+          (c.card_holder ? '<div class="cs-row"><span>' + esc(t("adm.card_holder")) + "</span><b>" + esc(c.card_holder) + "</b></div>" : "") +
+          '<div class="cs-row"><span>' + esc(t("adm.card_bot")) + "</span><b>" + esc(bot) + "</b></div>" +
+          '<div class="cs-row"><span>' + esc(t("adm.card_mode")) + "</span><b>" + esc(mode) + "</b></div>" +
+        "</div>" +
+        '<div class="cs-acts"><button type="button" class="btn btn-soft btn-sm" data-act="adm_card_edit">' + icon("edit", 14) + esc(t("c.edit")) + "</button></div>" +
+        '<p class="adm-card-note">' + icon("lock", 11) + " " + esc(t("adm.card_note")) + "</p>" +
+      "</section>";
+  }
+  return '<section class="adm-card" id="adm-card-form"><header><b>' + esc(t("adm.card_title")) + "</b></header>" +
+      '<p class="adm-card-note">' + esc(t("adm.card_d")) + "</p>" +
+      '<div class="adm-set-row"><span>' + esc(t("adm.card_number")) + "</span>" +
+        '<input class="input mono" id="adm-card-number" inputmode="numeric" autocomplete="off" maxlength="19" placeholder="8600 1234 5678 6809" value="' + esc(c.card_number || "") + '"></div>' +
+      '<div class="adm-set-row"><span>' + esc(t("adm.card_holder")) + "</span>" +
+        '<input class="input" id="adm-card-holder" autocomplete="off" maxlength="60" placeholder="AZODOV MAHMUDJON" value="' + esc(c.card_holder || "") + '"></div>' +
+      '<div class="adm-set-row"><span>' + esc(t("adm.card_bot")) + "</span>" +
+        '<select class="select" id="adm-card-bot">' +
+          [["humo", "@HumoCardBot"], ["uzcard", "@CardXabarBot"]].map((b) =>
+            '<option value="' + b[0] + '"' + ((c.bank_bot || "humo") === b[0] ? " selected" : "") + ">" + b[1] + "</option>").join("") +
+        "</select></div>" +
+      '<div class="adm-set-row"><span>' + esc(t("adm.card_mode")) + "</span>" +
+        '<select class="select" id="adm-card-mode">' +
+          [["forward", t("hc.mode_forward")], ["auto", t("hc.mode_auto")]].map((m) =>
+            '<option value="' + m[0] + '"' + ((c.mode || "forward") === m[0] ? " selected" : "") + ">" + esc(m[1]) + "</option>").join("") +
+        "</select></div>" +
+      '<div class="cs-acts">' +
+        '<button type="button" class="btn btn-primary btn-sm' + (saving ? " is-busy" : "") + '" data-act="adm_card_save"' + (saving ? " disabled aria-busy=\"true\"" : "") + ">" +
+          icon(saving ? "refresh" : "check", 14) + esc(saving ? t("c.saving") : t("c.save")) + "</button>" +
+        (saved ? '<button type="button" class="btn btn-ghost btn-sm" data-act="adm_card_cancel">' + esc(t("c.cancel")) + "</button>" : "") +
+      "</div>" +
+      '<p class="adm-card-note">' + icon("lock", 11) + " " + esc(t("adm.card_note")) + "</p>" +
+    "</section>";
+}
 function adminSettingsHTML() {
   const rows = [["start", "adm.plan_start"], ["business", "adm.plan_business"], ["pro", "adm.plan_pro"]].map((p) =>
     '<div class="adm-price-row"><b>' + esc(t(p[1])) + "</b>" +
@@ -20916,25 +21356,10 @@ function adminSettingsHTML() {
     "</section>" +
     '<section class="adm-card"><header><b>' + esc(t("adm.set_prices")) + "</b></header>" +
       '<p class="adm-card-note">' + esc(t("adm.set_prices_d")) + "</p>" + rows +
-      '<div class="adm-price-row muted"><b>' + esc(t("adm.plan_trial")) + "</b><span>" + esc(t("adm.plan_free")) + "</span><em>" + esc(t("adm.fin_replies", { n: fmtNum(ADMIN_PLAN_REPLIES.trial) })) + "</em></div>" +
+      '<div class="adm-price-row muted"><b>' + esc(t("adm.plan_trial")) + "</b><span>" + esc(t("adm.trial_price_note")) + "</span><em>" + esc(t("adm.fin_replies", { n: fmtNum(ADMIN_PLAN_REPLIES.trial) })) + "</em></div>" +
+      '<div class="adm-price-row muted"><b>' + esc(t("adm.plan_free_name")) + "</b><span>" + esc(t("adm.free_price_note")) + "</span><em>" + esc(t("adm.fin_replies", { n: fmtNum(ADMIN_PLAN_REPLIES.free) })) + "</em></div>" +
     "</section>" +
-    '<section class="adm-card"><header><b>' + esc(t("adm.card_title")) + "</b></header>" +
-      '<p class="adm-card-note">' + esc(t("adm.card_d")) + "</p>" +
-      '<div class="adm-set-row"><span>' + esc(t("adm.card_last4")) + "</span>" +
-        '<input class="input mono adm-card-in" id="adm-card" inputmode="numeric" maxlength="4" placeholder="5555" value="' + esc((ui.admin.card || {}).card_last4 || "") + '"></div>' +
-      '<div class="adm-set-row"><span>' + esc(t("adm.card_bot")) + "</span>" +
-        '<select class="select" id="adm-card-bot">' +
-          [["humo", "@HumoCardBot"], ["uzcard", "@CardXabarBot"]].map((b) =>
-            '<option value="' + b[0] + '"' + (((ui.admin.card || {}).bank_bot || "humo") === b[0] ? " selected" : "") + ">" + b[1] + "</option>").join("") +
-        "</select></div>" +
-      '<div class="adm-set-row"><span>' + esc(t("adm.card_mode")) + "</span>" +
-        '<select class="select" id="adm-card-mode">' +
-          [["forward", t("hc.mode_forward")], ["auto", t("hc.mode_auto")]].map((m) =>
-            '<option value="' + m[0] + '"' + (((ui.admin.card || {}).mode || "forward") === m[0] ? " selected" : "") + ">" + esc(m[1]) + "</option>").join("") +
-        "</select></div>" +
-      '<button type="button" class="btn btn-primary btn-sm" data-act="adm_card_save">' + icon("check", 14) + esc(t("c.save")) + "</button>" +
-      '<p class="adm-card-note">' + icon("lock", 11) + " " + esc(t("adm.card_note")) + "</p>" +
-    "</section>" +
+    adminCardSectionHTML() +
     '<section class="adm-card adm-set-actions"><header><b>' + esc(t("adm.set_actions")) + "</b></header>" +
       '<button type="button" class="btn btn-soft" data-act="adm_store_view">' + icon("box", 15) + esc(t("adm.store_view")) + "</button>" +
       '<p class="adm-card-note">' + esc(t("adm.store_view_d")) + "</p>" +
@@ -22040,20 +22465,35 @@ function aiaStopSpeak() {
   const pill = document.querySelector(".aia-voice");
   if (pill) pill.classList.remove("talking");
 }
-function aiaTtsLang(text) {
-  const s = String(text || "");
-  if (/[\u3131-\uD79D]/.test(s)) return "ko";
-  if (/[\u0400-\u04FF]/.test(s)) return "ru";
-  if (/\b(the|and|you|with|order|price|stock|sales|today)\b/i.test(s) && !/[\u0400-\u04FF]/.test(s)) return "en";
-  return (state && state.lang) || "uz";
+/* Ovoz tili = ilovaning tili (mijoz «qaysi tilda turibdi» — shu tilda gapiradi).
+   Matndan aniqlash olib tashlandi: o'zbekcha javob ichida «order»/«price»
+   so'zi uchragani uchun inglizcha ovozga o'tib ketmaydi (#43336). */
+function aiaTtsLang() {
+  const code = (state && state.lang) || "uz";
+  return code === "ru" ? "ru" : code === "en" ? "en" : "uz";
+}
+
+/* Brauzerda faqat shu tilga mos ovoz bo'lsa o'qiymiz. iOS'da o'zbek ovozi
+   yo'q — aks holda `speechSynthesis` ingliz ovoziga tushib qoladi (Macho
+   shikoyati: «inglizcha aksent bilan gapiryapdi»), shuning uchun jimlik. */
+function aiaVoiceForLocale(locale) {
+  try {
+    const list = window.speechSynthesis ? (window.speechSynthesis.getVoices() || []) : [];
+    const prefix = String(locale || "").slice(0, 2).toLowerCase();
+    return list.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf(prefix) === 0; }) || null;
+  } catch (e) { return null; }
 }
 function aiaBrowserSpeak(text) {
   try {
     const synth = window.speechSynthesis;
     if (!synth) return false;
+    const locale = state.lang === "ru" ? "ru-RU" : state.lang === "en" ? "en-US" : "uz-UZ";
+    const voice = aiaVoiceForLocale(locale);
+    if (!voice) return false;      /* mos ovoz yo'q — inglizcha aksent bilan o'qimaymiz */
     synth.cancel();
     const u = new SpeechSynthesisUtterance(aiaCleanSpeech(text));
-    u.lang = state.lang === "ru" ? "ru-RU" : state.lang === "en" ? "en-US" : "uz-UZ";
+    u.voice = voice;
+    u.lang = voice.lang || locale;
     u.rate = 1.02;
     u.pitch = 1;
     u.onend = function () { aiaStopSpeak(); };
@@ -22076,7 +22516,7 @@ function aiaSpeak(text, idx) {
   if (pill) pill.classList.add("talking");
   const live = typeof SVX !== "undefined" && SVX.live && SVX.token && typeof svxAiTts === "function";
   if (!live) { if (!aiaBrowserSpeak(body)) aiaStopSpeak(); return; }
-  svxAiTts(body, aiaTtsLang(body)).then(function (res) {
+  svxAiTts(body, aiaTtsLang()).then(function (res) {
     const url = URL.createObjectURL(res);
     const audio = aiaAudioEl();
     audio.src = url;
@@ -23495,6 +23935,8 @@ function setLang(code, clicked) {
     keep.classList.add("on");
   }
   document.querySelectorAll('[data-act="lang"]').forEach((b) => b.classList.toggle("on", b.getAttribute("data-lang") === code));
+  /* ovozli suhbat ochiq bo'lsa — mikrofon va keyingi ovoz darhol yangi tilda */
+  if (typeof voiceOnLangChange === "function") voiceOnLangChange();
 }
 
 function simulatePayment(id) {
@@ -24047,6 +24489,7 @@ function admApplyRow(updated, fallback) {
   const hit = (ui.admin.stores || []).find((r) => r.id === id);
   if (!hit) return;
   ["plan", "status", "is_active", "subscription_ends_at", "plan_price_uzs",
+   "trial", "subscription_active", "days_left",
    "orders_count", "products_count", "customers_count", "revenue_uzs",
    "last_active_at", "last_login_at", "dormant"].forEach((k) => {
     if (updated[k] !== undefined) hit[k] = updated[k];
@@ -24152,6 +24595,10 @@ function onClick(e) {
       break;
     }
     case "lang": setLang(el.getAttribute("data-lang"), el); break;
+    /* ---------------- ovozli suhbat (Voice Mode) ---------------- */
+    case "voice_open": openVoice(); break;
+    case "voice_close": closeVoice(); break;
+    case "voice_tap": voiceTap(); break;
     case "auth_signin": submitAuth(); break;
     /* rol tanlash va demo xodim ma'lumotlarini to'ldirish */
     case "login_role": {
@@ -24917,6 +25364,8 @@ function onClick(e) {
       break;
     }
     case "hc_save": saveHumoCard(); break;
+    case "hc_edit": ui.hcEdit = true; ui.hcSaving = false; render(); break;
+    case "hc_cancel": ui.hcEdit = false; render(); break;
     case "hc_bot": setHumoCard({ bank_bot: el.getAttribute("data-b") }); break;
     case "hc_mode": setHumoCard({ mode: el.getAttribute("data-m") }); break;
     case "hc_test": testBankMessage(); break;
@@ -25096,6 +25545,15 @@ function onClick(e) {
         await svxAdminLoad({ keepData: true });
         refreshAdminViews();
       })();
+      break;
+    }
+    /* ---------------- tarif kartasi: saqlash / o'zgartirish / nusxalash ---------------- */
+    case "adm_card_save": admCardSave(); break;
+    case "adm_card_edit": ui.admin.cardEdit = true; ui.admin.cardSaving = false; render(); break;
+    case "adm_card_cancel": ui.admin.cardEdit = false; render(); break;
+    case "card_copy": {
+      copyText(el.getAttribute("data-copy") || "");
+      toast(t("hc.copied"));
       break;
     }
     /* ---------------- moliya (platforma kirim-chiqimi) ---------------- */
@@ -25375,21 +25833,40 @@ function onChange(e) {
 }
 
 /* ---------- HumoCard / Card Xabar: karta sozlamalari ---------- */
+/* Saqlangandan keyin toza xulosa + «O'zgartirish» — tasodifan ustiga bosib
+   kartani o'zgartirib yuborishning oldi olinadi (#43263). */
 async function saveHumoCard() {
-  const el = document.getElementById("hc-card");
+  if (ui.hcSaving) return;
   const card = hcState();
-  const digits = String(el ? el.value : card.last4 || "").replace(/[^0-9]/g, "");
-  if (digits && digits.length !== 4) { toast(t("rcpt.card_bad"), "err"); return; }
+  const numberEl = document.getElementById("hc-card-number");
+  const holderEl = document.getElementById("hc-card-holder");
+  const digits = String(numberEl ? numberEl.value : "").replace(/[^0-9]/g, "");
+  const holder = String(holderEl ? holderEl.value : card.holder || "").replace(/\s+/g, " ").trim();
+  if (digits && digits.length !== 16) { toast(t("rcpt.card_bad"), "err"); return; }
+  if (!digits && !card.last4) { toast(t("rcpt.card_bad"), "err"); return; }
   if (!isLiveAccount()) { toast(t("rcpt.demo_only"), "warn"); return; }
+  ui.hcSaving = true;
+  render();
+  const body = { bank_bot: card.bank_bot, bank_bot_mode: card.mode, card_holder: holder };
+  if (digits.length === 16) body.card_number = digits;
+  else body.card_last4 = card.last4;   // faqat bank/mode/egasi o'zgardi — karta joyida qoladi
   try {
-    const out = await svxSetPaymentCard({ card_last4: digits, bank_bot: card.bank_bot, bank_bot_mode: card.mode });
+    const out = await svxSetPaymentCard(body);
     state.bankCard = Object.assign({}, state.bankCard, {
-      last4: out.card_last4 || digits, bank_bot: out.bank_bot || card.bank_bot,
-      mode: out.bank_bot_mode || card.mode, live: true
+      last4: out.card_last4 || card.last4,
+      masked: out.card_masked || (out.card_last4 ? "•••• " + out.card_last4 : ""),
+      holder: out.card_holder || holder,
+      bank_bot: out.bank_bot || card.bank_bot,
+      mode: out.bank_bot_mode || card.mode,
+      live: true
     });
+    ui.hcEdit = false;
+    ui.hcSaving = false;
     save(); render();
-    toast(t("rcpt.card_saved"));
+    toast(t("set.saved"));
   } catch (e) {
+    ui.hcSaving = false;
+    render();
     toast(e && e.message ? e.message : t("rcpt.card_bad"), "err");
   }
 }
@@ -25398,16 +25875,24 @@ async function setHumoCard(patch) {
   const card = hcState();
   const next = Object.assign({}, card, patch);
   if (!isLiveAccount()) { state.bankCard = next; save(); render(); return; }
-  try {
-    const out = await svxSetPaymentCard({
-      card_last4: next.last4 || "", bank_bot: next.bank_bot, bank_bot_mode: next.mode
-    });
-    state.bankCard = Object.assign({}, next, {
-      last4: out.card_last4 || next.last4, bank_bot: out.bank_bot || next.bank_bot,
-      mode: out.bank_bot_mode || next.mode, live: true
-    });
-  } catch (e) {
-    toast(e && e.message ? e.message : String(e), "err");
+  const body = { bank_bot: next.bank_bot, bank_bot_mode: next.mode, card_holder: next.holder || "" };
+  if (next.last4) {
+    /* to'liq raqam qo'lda kiritilmagan — oxirgi 4 raqamni yuboramiz, raqam saqlanib qoladi */
+    body.card_last4 = next.last4;
+    try {
+      const out = await svxSetPaymentCard(body);
+      state.bankCard = Object.assign({}, next, {
+        last4: out.card_last4 || next.last4,
+        masked: out.card_masked || next.masked,
+        holder: out.card_holder != null ? out.card_holder : next.holder,
+        bank_bot: out.bank_bot || next.bank_bot,
+        mode: out.bank_bot_mode || next.mode, live: true
+      });
+    } catch (e) {
+      toast(e && e.message ? e.message : String(e), "err");
+    }
+  } else {
+    state.bankCard = next;
   }
   save(); render();
 }
@@ -25491,19 +25976,31 @@ async function startOrderBankPayment(orderCode) {
   }
 }
 
-/* Super-Admin: tarif to'lovlari qabul qiladigan shaxsiy karta */
+/* Super-Admin: tarif to'lovlari qabul qiladigan shaxsiy karta.
+   To'liq 16 xona berilsa oxirgi 4 raqam serverda o'zi olinadi (#43278). */
 async function admCardSave() {
-  const last4 = String((document.getElementById("adm-card") || {}).value || "").replace(/[^0-9]/g, "");
+  if (ui.admin.cardSaving) return;
+  const number = String((document.getElementById("adm-card-number") || {}).value || "").replace(/[^0-9]/g, "");
+  const holder = String((document.getElementById("adm-card-holder") || {}).value || "").replace(/\s+/g, " ").trim();
   const bot = (document.getElementById("adm-card-bot") || {}).value || "humo";
   const mode = (document.getElementById("adm-card-mode") || {}).value || "forward";
-  if (last4 && last4.length !== 4) { toast(t("rcpt.card_bad"), "err"); return; }
+  if (number && number.length !== 16) { toast(t("rcpt.card_bad"), "err"); return; }
+  if (!number && !((ui.admin.card || {}).card_last4)) { toast(t("rcpt.card_bad"), "err"); return; }
+  ui.admin.cardSaving = true;
+  render();
   try {
-    const out = await svxAdminSetPaymentCard({ card_last4: last4, bank_bot: bot, mode: mode });
+    const out = await svxAdminSetPaymentCard({
+      card_number: number, card_holder: holder, bank_bot: bot, mode: mode
+    });
     ui.admin.card = Object.assign({}, ui.admin.card || {}, out);
-    toast(t("rcpt.card_saved"));
+    ui.admin.cardEdit = false;
+    ui.admin.cardSaving = false;
+    toast(t("set.saved"));
     render();
   } catch (e) {
+    ui.admin.cardSaving = false;
     toast(e && e.message ? e.message : String(e), "err");
+    render();
   }
 }
 
@@ -25528,6 +26025,16 @@ function onInput(e) {
   if (el.id === "pf-name") {
     /* nom qo'lda yozildi — telefon kaskadi endi nomni o'zi almashtirmaydi */
     if (ui.prodDraft) ui.prodDraft.nameEdited = true;
+    return;
+  }
+  /* 16 xonali karta raqami yozilganda 4-4 guruhlanadi: 8600 1234 5678 6809 */
+  if (el.id === "adm-card-number" || el.id === "hc-card-number") {
+    const digits = String(el.value || "").replace(/[^0-9]/g, "").slice(0, 16);
+    const pretty = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+    if (el.value !== pretty) {
+      el.value = pretty;
+      try { el.setSelectionRange(pretty.length, pretty.length); } catch (err) {}
+    }
     return;
   }
   if (el.id === "goal-input") {
@@ -25640,6 +26147,7 @@ function onKey(e) {
     }
     if (ui.authed && !ui.modal) { e.preventDefault(); openModal(searchModal()); return; }
   }
+  if (e.key === "Escape" && ui.voiceOpen) { closeVoice(); return; }
   if (e.key === "Escape" && ui.modal) { closeModal(); return; }
   /* data-act qo'yilgan div (masalan, do'kon almashtirgich) klaviaturadan ham ochiladi */
   if ((e.key === "Enter" || e.key === " ") && e.target && e.target.getAttribute && e.target.getAttribute("data-act")
@@ -25764,6 +26272,361 @@ function boot() {
 
 document.addEventListener("DOMContentLoaded", boot);
 if (document.readyState === "complete" || document.readyState === "interactive") boot();
+
+/* ============================================================================
+   «Ovozli suhbat» (Voice Mode) — ChatGPT Voice uslubidagi jonli suhbat
+   ---------------------------------------------------------------------------
+   * bitta katta orban: jim turganda «nafas oladi», tinglaganda pulsatsiya,
+     gapirganda to'lqinlanadi;
+   * ovoz **ilova tilida**: uz → uz-UZ / Sardor, en → en-US / Andrew,
+     ru → ru-RU / Dmitry (server `/ai/tts`), tanib olish ham shu tilda;
+   * iOS Safari: birinchi bosishda `<audio>` ochiladi, keyin hamma javob
+     o'sha bitta audio elementi orqali mp3 sifatida ijro etiladi —
+     `speechSynthesis` faqat shu tilda haqiqiy ovoz topilsa ishlatiladi,
+     aks holda jim qoladi (inglizcha aksent hech qachon chiqmaydi);
+   * agent gapirib bo'lgach mikrofon o'zi qayta yoqiladi — qo'l tegmasdan
+     davom etadigan suhbat; orbanga bosib to'xtatish mumkin.
+   ========================================================================== */
+const VOICE_LOCALES = { uz: "uz-UZ", en: "en-US", ru: "ru-RU" };
+let VOICE_REC = null;
+let VOICE_AUDIO = null;
+let VOICE_URL = null;
+let VOICE_TURN = 0;      /* eski javob yangisini bosib ketmasin */
+
+function voiceState() {
+  if (!ui.voice) ui.voice = { turns: [], status: "idle", line: "", notice: "", busy: false };
+  return ui.voice;
+}
+function voiceLocale() { return VOICE_LOCALES[(state && state.lang) || "uz"] || VOICE_LOCALES.uz; }
+function voiceScreenOpen() { return !!ui.voiceOpen; }
+
+function voiceScreenHTML() {
+  const v = voiceState();
+  return '<div class="voice-screen" id="voice-screen" role="dialog" aria-modal="true" aria-label="' + esc(t("voice.title")) + '">' +
+    '<div class="voice-top"><span class="voice-ttl">' + esc(t("voice.title")) + '</span>' +
+      '<button type="button" class="voice-x" data-act="voice_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="orb-wrap">' +
+      '<button type="button" class="orb' + (v.status === "idle" ? "" : " " + v.status) + '" id="voice-orb" data-act="voice_tap" aria-label="' + esc(t("voice.hint")) + '"></button>' +
+      '<span class="orb-ring" aria-hidden="true"></span>' +
+      '<span class="orb-ring" aria-hidden="true" style="animation-delay:.6s"></span>' +
+    "</div>" +
+    '<div class="voice-state" id="voice-state">' + esc(voiceStateText(v)) + "</div>" +
+    '<div class="voice-line" id="voice-line"' + (v.line ? "" : " hidden") + ">" + esc(v.line) + "</div>" +
+    '<div class="voice-notice" id="voice-notice"' + (v.notice ? "" : " hidden") + ">" + esc(v.notice) + "</div>" +
+    '<div class="voice-hint" id="voice-hint">' + esc(t("voice.hint")) + "</div>" +
+  "</div>";
+}
+
+function voiceStateText(v) {
+  if (!v) v = voiceState();
+  if (v.status === "listening") return t("voice.listening");
+  if (v.status === "thinking") return t("voice.thinking");
+  if (v.status === "speaking") return t("voice.speaking");
+  return t("voice.hint");
+}
+
+/* DOM ni joyida yangilaymiz — ekran qayta qurilmaydi (lipillash yo'q) */
+function voicePaint() {
+  const v = voiceState();
+  const orb = document.getElementById("voice-orb");
+  if (orb) orb.className = "orb" + (v.status === "idle" ? "" : " " + v.status);
+  const st = document.getElementById("voice-state");
+  if (st) st.textContent = voiceStateText(v);
+  const line = document.getElementById("voice-line");
+  if (line) { line.textContent = v.line || ""; if (v.line) line.removeAttribute("hidden"); else line.setAttribute("hidden", ""); }
+  const notice = document.getElementById("voice-notice");
+  if (notice) { notice.textContent = v.notice || ""; if (v.notice) notice.removeAttribute("hidden"); else notice.setAttribute("hidden", ""); }
+  const hint = document.getElementById("voice-hint");
+  if (hint) {
+    /* jim holatda takroriy matn chiqmaydi: faqat «to'xtatish» paytida ko'rinadi */
+    const show = v.status === "listening" || v.status === "speaking";
+    hint.textContent = show ? t("voice.tap_stop") : "";
+    if (show) hint.removeAttribute("hidden"); else hint.setAttribute("hidden", "");
+  }
+}
+
+/* ---------- iOS: audio va mikrofonni birinchi bosishda ochish ---------- */
+function voiceAudioEl() {
+  if (!VOICE_AUDIO) {
+    VOICE_AUDIO = new Audio();
+    VOICE_AUDIO.preload = "auto";
+    VOICE_AUDIO.setAttribute("playsinline", "");
+    VOICE_AUDIO.volume = 1;
+  }
+  return VOICE_AUDIO;
+}
+function voiceUnlockAudio() {
+  try {
+    const a = voiceAudioEl();
+    a.muted = true;
+    const p = a.play();
+    if (p && p.then) {
+      p.then(function () { try { a.pause(); a.currentTime = 0; a.muted = false; } catch (e) {} })
+        .catch(function () { try { a.muted = false; } catch (e) {} });
+    }
+  } catch (e) { /* eski brauzer */ }
+}
+
+/* ---------- tanib olish (SpeechRecognition) ---------- */
+function voiceSpeechSupported() {
+  return !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+}
+
+function voiceStopListening() {
+  try { if (VOICE_REC) { VOICE_REC.onend = null; VOICE_REC.onresult = null; VOICE_REC.onerror = null; VOICE_REC.stop(); } } catch (e) {}
+  VOICE_REC = null;
+}
+
+function voiceListen() {
+  const v = voiceState();
+  if (!voiceScreenOpen() || v.busy) return;
+  voiceStopListening();
+  if (!voiceSpeechSupported()) {
+    v.status = "idle";
+    v.notice = t("voice.unsupported");
+    voicePaint();
+    return;
+  }
+  const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec;
+  try {
+    rec = new Rec();
+  } catch (e) {
+    v.status = "idle"; v.notice = t("voice.unsupported"); voicePaint(); return;
+  }
+  const turn = ++VOICE_TURN;
+  VOICE_REC = rec;
+  rec.lang = voiceLocale();
+  rec.interimResults = false;
+  rec.continuous = false;
+  rec.maxAlternatives = 1;
+  rec.onresult = function (ev) {
+    if (turn !== VOICE_TURN) return;
+    let text = "";
+    for (let i = 0; i < ev.results.length; i++) text += " " + ev.results[i][0].transcript;
+    text = String(text || "").replace(/\s+/g, " ").trim();
+    if (!text) return;
+    voiceAsk(text);
+  };
+  rec.onerror = function (ev) {
+    if (turn !== VOICE_TURN) return;
+    const code = (ev && ev.error) || "";
+    if (code === "not-allowed" || code === "service-not-allowed") {
+      v.status = "idle";
+      v.notice = t("voice.mic_denied");
+      voicePaint();
+      return;
+    }
+    /* «no-speech» — odam jim; yana tinglaymiz */
+    if (code === "no-speech" || code === "aborted") {
+      if (v.status === "listening") setTimeout(function () { if (v.status === "listening") voiceListen(); }, 600);
+      return;
+    }
+    v.status = "idle";
+    voicePaint();
+  };
+  rec.onend = function () {
+    if (turn !== VOICE_TURN) return;
+    /* natija kelmasa va hali tinglayotgan bo'lsak — qayta yoqamiz */
+    if (v.status === "listening") setTimeout(function () { if (v.status === "listening") voiceListen(); }, 350);
+  };
+  try {
+    rec.start();
+    v.status = "listening";
+    v.notice = "";
+    voicePaint();
+  } catch (e) {
+    v.status = "idle";
+    v.notice = t("voice.unsupported");
+    voicePaint();
+  }
+}
+
+/* ---------- javobni o'qish ---------- */
+function voiceCleanSpeech(text) {
+  let s = String(text || "");
+  s = s.replace(/```[\s\S]*?```/g, " ");
+  s = s.replace(/[*_#>`~|]+/g, " ");
+  s = s.replace(/https?:\/\/\S+/g, " ");
+  s = s.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, " ");
+  s = s.replace(/[•·–—]+/g, ", ");
+  s = s.replace(/\s+/g, " ").trim();
+  return s.slice(0, 800);
+}
+
+/* Brauzer ovozi faqat ilova tiliga mos ovoz bo'lsa; aks holda jimlik */
+function voiceBrowserSpeak(text) {
+  try {
+    const synth = window.speechSynthesis;
+    if (!synth) return false;
+    const locale = voiceLocale();
+    const prefix = locale.slice(0, 2).toLowerCase();
+    const voices = synth.getVoices() || [];
+    const match = voices.find(function (x) { return x.lang && x.lang.toLowerCase().indexOf(prefix) === 0; });
+    if (!match) return false;          /* mos ovoz yo'q — inglizcha aksent bilan o'qimaymiz */
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(voiceCleanSpeech(text));
+    u.voice = match;
+    u.lang = match.lang;
+    u.rate = 1.02;
+    synth.speak(u);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function voiceStopAudio() {
+  try {
+    if (VOICE_AUDIO) { VOICE_AUDIO.pause(); VOICE_AUDIO.onended = null; VOICE_AUDIO.removeAttribute("src"); VOICE_AUDIO.load(); }
+  } catch (e) {}
+  if (VOICE_URL) { try { URL.revokeObjectURL(VOICE_URL); } catch (e) {} VOICE_URL = null; }
+  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+}
+
+function voiceAfterSpeech() {
+  const v = voiceState();
+  if (!voiceScreenOpen()) return;
+  v.status = "idle";
+  voicePaint();
+  /* gapirib bo'lgach mikrofon o'zi qayta yoqiladi — jonli suhbat */
+  setTimeout(function () { if (voiceScreenOpen()) voiceListen(); }, 260);
+}
+
+function voiceSpeak(text) {
+  const v = voiceState();
+  const body = voiceCleanSpeech(text);
+  if (!body) { voiceAfterSpeech(); return; }
+  v.status = "speaking";
+  v.line = String(text || "").slice(0, 220);
+  v.notice = "";
+  voicePaint();
+
+  const live = typeof SVX !== "undefined" && SVX.live && SVX.token && typeof svxAiTts === "function";
+  if (!live) {
+    if (!voiceBrowserSpeak(body)) { v.notice = t("voice.tts_off"); voicePaint(); setTimeout(voiceAfterSpeech, 900); return; }
+    setTimeout(voiceAfterSpeech, Math.min(12000, 900 + body.length * 60));
+    return;
+  }
+  svxAiTts(body, (state && state.lang) || "uz").then(function (blob) {
+    if (!voiceScreenOpen()) return;
+    const url = URL.createObjectURL(blob);
+    VOICE_URL = url;
+    const audio = voiceAudioEl();
+    audio.muted = false;
+    audio.src = url;
+    audio.onended = function () {
+      if (VOICE_URL === url) { try { URL.revokeObjectURL(url); } catch (e) {} VOICE_URL = null; }
+      voiceAfterSpeech();
+    };
+    audio.onerror = function () {
+      try { URL.revokeObjectURL(url); } catch (e) {}
+      VOICE_URL = null;
+      if (!voiceBrowserSpeak(body)) { v.notice = t("voice.tts_off"); voicePaint(); setTimeout(voiceAfterSpeech, 900); }
+      else { v.status = "speaking"; voicePaint(); setTimeout(voiceAfterSpeech, Math.min(12000, 900 + body.length * 60)); }
+    };
+    const pr = audio.play();
+    if (pr && pr.catch) pr.catch(function () {
+      /* iOS ovozni blokladi — brauzer ovozi faqat mos tilda */
+      if (!voiceBrowserSpeak(body)) { v.notice = t("voice.tts_off"); voicePaint(); setTimeout(voiceAfterSpeech, 900); }
+    });
+  }).catch(function () {
+    if (!voiceScreenOpen()) return;
+    if (!voiceBrowserSpeak(body)) { v.notice = t("voice.tts_off"); voicePaint(); setTimeout(voiceAfterSpeech, 900); }
+    else { setTimeout(voiceAfterSpeech, Math.min(12000, 900 + body.length * 60)); }
+  });
+}
+
+/* ---------- savol → javob ---------- */
+function voiceAsk(text) {
+  const v = voiceState();
+  if (v.busy) return;
+  voiceStopListening();
+  v.busy = true;
+  v.status = "thinking";
+  v.notice = "";
+  voicePaint();
+  v.turns.push({ role: "user", text: String(text).slice(0, 600) });
+  if (v.turns.length > 12) v.turns = v.turns.slice(-12);
+  const lang = (state && state.lang) || "uz";
+  const send = function () {
+    return svxAiChat(v.turns.slice(), null, "owner", { voice: true, lang: lang });
+  };
+  const run = typeof send === "function" ? send() : Promise.reject(new Error("no chat"));
+  run.then(function (res) {
+    v.busy = false;
+    if (!voiceScreenOpen()) return;
+    const reply = (res && (res.reply || res.text)) || "";
+    v.turns.push({ role: "model", text: reply });
+    if (!reply) { v.notice = t("voice.err"); v.status = "idle"; voicePaint(); return; }
+    voiceSpeak(reply);
+  }).catch(function (e) {
+    v.busy = false;
+    if (!voiceScreenOpen()) return;
+    v.status = "idle";
+    v.notice = (e && e.message) || t("voice.err");
+    voicePaint();
+  });
+}
+
+/* ---------- ochish / yopish / bosish ---------- */
+function openVoice() {
+  const live = typeof SVX !== "undefined" && SVX.live && SVX.token;
+  if (!live) { toast(t("rcpt.demo_only"), "warn"); return; }
+  if (voiceScreenOpen()) return;
+  ui.voiceOpen = true;
+  ui.voice = { turns: [], status: "idle", line: "", notice: "", busy: false };
+  const host = document.createElement("div");
+  host.id = "voice-root";
+  host.innerHTML = voiceScreenHTML();
+  document.body.appendChild(host);
+  document.body.classList.add("voice-on");
+  voiceUnlockAudio();          /* bu bosish — iOS ruxsat beradigan yagona payt */
+  VOICE_TURN++;
+  voiceListen();
+}
+
+function closeVoice() {
+  VOICE_TURN++;
+  voiceStopListening();
+  voiceStopAudio();
+  ui.voiceOpen = false;
+  const host = document.getElementById("voice-root");
+  if (host) host.remove();
+  document.body.classList.remove("voice-on");
+}
+
+function voiceTap() {
+  const v = voiceState();
+  if (v.status === "speaking" || v.status === "thinking") {
+    /* to'xtatish — darhol tinglashga qaytamiz */
+    VOICE_TURN++;
+    voiceStopAudio();
+    v.busy = false;
+    v.status = "idle";
+    voicePaint();
+    voiceListen();
+    return;
+  }
+  if (v.status === "listening") {
+    VOICE_TURN++;
+    voiceStopListening();
+    v.status = "idle";
+    voicePaint();
+    return;
+  }
+  voiceUnlockAudio();
+  voiceListen();
+}
+
+/* Til o'zgardi — keyingi javob va mikrofon darhol shu tilga o'tadi */
+function voiceOnLangChange() {
+  if (!voiceScreenOpen()) return;
+  const v = voiceState();
+  v.line = "";
+  if (v.status === "listening") { VOICE_TURN++; voiceListen(); }
+  else voicePaint();
+}
 
 /* ============ Kirish sahifasi: nurli to'lqinlar, jonli o'sish grafigi va Glassy OTP ============ */
 
