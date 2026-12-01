@@ -19462,7 +19462,8 @@ function planBankModal() {
   const paid = it && it.status === "paid";
   const card = it ? it.card_masked : "•••• ••••";
   const amount = it ? fmtNum(it.amount) : "—";
-  const mins = it ? Math.max(0, Math.ceil((Date.parse(it.expires_at) - Date.now()) / 60000)) : 0;
+  /* qolgan daqiqa: serverdagi 15 daqiqalik oyna (soat farqiga qaramay chegaralanadi) */
+  const mins = it ? Math.min(15, Math.max(0, Math.ceil((Date.parse(it.expires_at) - Date.now()) / 60000))) : 0;
   return '<div class="modal pay-modal bank-pay" role="dialog" aria-modal="true" aria-label="' + esc(t("hc.pay_title")) + '">' +
     '<div class="modal-h"><div><h3>' + esc(t("hc.pay_title")) + "</h3><p>" + esc(t("hc.pay_sub")) + "</p></div>" +
       '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
