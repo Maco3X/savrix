@@ -5857,6 +5857,69 @@ button.adm-rrow:hover{background:var(--surface-3)}
   .land-brand .land-logo{height:26px}
 }
 
+
+/* ================= SAVRIX AI — bir ustunli suhbat oynasi (#42725) ================= */
+.modal.aia{width:min(600px,calc(100% - 32px));max-width:600px;max-height:min(88vh,780px);
+  display:flex;flex-direction:column;padding:0;overflow:hidden;border-radius:20px}
+.modal.aia .aia-head{display:flex;align-items:center;gap:10px;padding:13px 14px 12px 16px;
+  border-bottom:1px solid var(--line);background:var(--surface-2);flex:0 0 auto}
+.aia-headic{width:30px;height:30px;flex:0 0 30px;border-radius:10px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line)}
+.aia-headtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.aia-headtx b{font-size:14.5px;letter-spacing:.01em;color:var(--ink)}
+.aia-headtx span{font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modal.aia .aia-x{margin-left:auto;position:static;flex:0 0 auto}
+.modal.aia .aia-log{flex:1 1 auto;min-height:0;max-height:none;height:auto;overflow-y:auto;
+  padding:16px 16px 8px;display:flex;flex-direction:column;gap:9px;scrollbar-gutter:stable}
+.aia-msg{max-width:86%;padding:10px 13px;border-radius:14px;font-size:13px;line-height:1.5;
+  white-space:pre-wrap;overflow-wrap:anywhere}
+.aia-msg.ai{align-self:flex-start;background:var(--surface-3);color:var(--ink);border:1px solid var(--line)}
+.aia-msg.me{align-self:flex-end;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--ink)}
+.aia-msg.sys{align-self:center;background:transparent;color:var(--ink-4);font-size:11.5px;padding:2px}
+.aia-msg .aia-card{max-width:100%}
+.aia-card{max-width:none;width:100%;margin-top:9px;display:flex;flex-direction:column;gap:9px}
+.aia-card .aia-preview{max-width:none;width:100%;margin:0}
+.aia-card-acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.aia-card-acts .btn{flex:1 1 auto;min-width:120px;justify-content:center}
+.modal.aia .aia-photos{display:flex;gap:7px;flex-wrap:wrap;padding:8px 14px 0;flex:0 0 auto}
+.modal.aia .aia-photos:empty{display:none}
+.modal.aia .aia-inputrow{display:flex;align-items:flex-end;gap:7px;padding:10px 12px 12px;flex:0 0 auto}
+.aia-attach{width:42px;height:42px;flex:0 0 42px;border-radius:12px;display:grid;place-items:center;
+  border:1px solid var(--line);background:var(--surface-3);color:var(--ink-3);cursor:pointer}
+.aia-attach:hover{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft)}
+.modal.aia #aia-input{flex:1 1 auto;min-width:0;width:auto;margin:0;padding:11px 13px;border-radius:12px;
+  background:var(--surface-3);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:13px;
+  line-height:1.35;resize:none;max-height:120px;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.modal.aia #aia-input::placeholder{color:var(--ink-4)}
+.modal.aia #aia-input:focus{outline:none;border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
+.modal.aia .aia-mic{width:42px;height:42px;flex:0 0 42px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface-3);color:var(--ink-3);display:grid;place-items:center;padding:0}
+.modal.aia .aia-mic.on{background:var(--danger-soft);border-color:var(--danger-line);color:var(--danger)}
+.modal.aia .aia-send{width:42px;height:42px;flex:0 0 42px;border-radius:12px;padding:0;display:grid;place-items:center}
+.modal.aia .aia-chips{padding:6px 0 2px;display:flex;gap:6px;flex-wrap:wrap}
+.aia-open-chips{align-self:flex-start;max-width:100%}
+.modal.aia .aia-chip{font-size:11.5px;padding:6px 10px;border-radius:999px}
+.modal.aia .aia-go{font-size:11px}
+@media (max-width:520px){
+  /* telefon: chat butun ekranni egallaydi, kiritish qatori pastda qulay joyda */
+  .modal-back:has(.modal.aia){padding:0;align-items:stretch}
+  .modal.aia{width:100%!important;max-width:100%!important;height:100dvh!important;
+    max-height:100dvh!important;border-radius:0!important;margin:0!important;display:flex!important;flex-direction:column}
+  .modal.aia .aia-head{padding:12px 12px 11px 14px;padding-top:calc(12px + env(safe-area-inset-top))}
+  .modal.aia .aia-log{padding:14px 12px 6px}
+  .aia-msg{max-width:92%}
+  .modal.aia .aia-inputrow{padding:8px 10px calc(10px + env(safe-area-inset-bottom))}
+  .aia-attach,.modal.aia .aia-mic,.modal.aia .aia-send{width:40px;height:40px;flex-basis:40px}
+  .modal.aia #aia-input{font-size:14px}
+}
+
+/* oxirgi so'z: telefonda AI oynasi butun ekran, burchaklari tekis (#42725) */
+@media (max-width:520px){
+  body .modal-back:has(.modal.aia){padding:0!important;align-items:stretch!important}
+  body .modal-back .modal.aia{border-radius:0!important;margin:0!important;width:100%!important;
+    max-width:100%!important;height:100dvh!important;max-height:100dvh!important}
+}
+
 </style>
 </head>
 <body>
@@ -6465,7 +6528,6 @@ const I18N = {
     "aia.cta": "AI orqali qo'shish",
     "aia.agent": "SAVRIX AI agenti",
     "aia.title": "SAVRIX AI",
-    "aia.sub": "Rasm yuklang yoki oddiy tilda yozing — mahsulot qo'shaman, savdo raqamlarini ham aytib beraman.",
     "aia.hello": "Salom! Men SAVRIX ning AI agentiman. Savollaringiz bo'lsa bering — mahsulot qo'shamizmi yoki statistika haqida gaplashamizmi?",
     "aia.hello_store": "Salom, {{store}}! Men SAVRIX ning AI agentiman. Savollaringiz bo'lsa bering — mahsulot qo'shamizmi yoki statistika haqida gaplashamizmi?",
     "aia.snap_title": "Bugungi holat",
@@ -6477,6 +6539,11 @@ const I18N = {
     "aia.snap_out": "{{n}} ta tugagan",
     "aia.snap_top": "Ko'p ketayotgan",
     "aia.snap_hint": "«Bugun qancha sotdik?» deb so'rang — raqamlar bilan javob beraman.",
+    "aia.chip_stats": "Bugun qancha sotdik?", "aia.chip_product": "Mahsulot qo'shish",
+    "aia.chip_help": "Qanday ishlaydi?",
+    "aia.help_text": "Menga rasm yoki oddiy gap yozing — nomini, narxini, o'lcham va ranglarini o'zim ajrataman, keyin bir bosishda omborga saqlaymiz. Savdo haqida so'rasangiz (masalan «bugun qancha sotdik?»), faqat shu do'konning haqiqiy raqamlarini aytaman.",
+    "aia.sub": "Mahsulot qo'shaman, savdo raqamlarini aytaman",
+    "aia.input_ph": "Savol yozing yoki rasm…",
     "aia.snap_delta": "kechaga {{p}}",
     "aia.mic": "Ovoz bilan yozish",
     "aia.mic_on": "Tinglayapman… to'xtatish uchun bosing",
@@ -6492,7 +6559,6 @@ const I18N = {
     "aia.photo_added": "{{n}} ta rasm qo'shildi",
     "aia.photo_only": "{{n}} ta rasm yubordim",
     "aia.hello": "Assalomu alaykum! Rasm yuklang va mahsulotni oddiy qilib ayting — masalan: «M razmeridan 7ta qolgan, qorasidan 3ta oqidan 4ta, narxi 180 ming». Men o'zim joy-joyiga qo'yaman.",
-    "aia.input_ph": "M razmeridan 7ta qolgan, qorasidan 3ta oqidan 4ta, narxi 180 ming",
     "aia.send": "Yuborish",
     "aia.need_text": "Xabar yozing yoki rasm qo'shing",
     "aia.thinking": "AI tahlil qilmoqda…",
@@ -7746,7 +7812,6 @@ const I18N = {
     "aia.cta": "Add with AI",
     "aia.agent": "SAVRIX AI agent",
     "aia.title": "SAVRIX AI",
-    "aia.sub": "Upload photos or type in your own words — I add the product, and I can read out your sales numbers too.",
     "aia.hello": "Hello! I'm SAVRIX's AI agent. Ask me anything — shall we add a product, or talk about your stats?",
     "aia.hello_store": "Hello, {{store}}! I'm SAVRIX's AI agent. Ask me anything — shall we add a product, or talk about your stats?",
     "aia.snap_title": "Today at a glance",
@@ -7758,6 +7823,11 @@ const I18N = {
     "aia.snap_out": "{{n}} out of stock",
     "aia.snap_top": "Best sellers",
     "aia.snap_hint": "Ask “how much did we sell today?” — I answer with the real numbers.",
+    "aia.chip_stats": "How much did we sell today?", "aia.chip_product": "Add a product",
+    "aia.chip_help": "How does it work?",
+    "aia.help_text": "Send me a photo or a plain sentence — I pick out the name, price, sizes and colours, and we save it to the warehouse in one tap. Ask about sales (for example “how much did we sell today?”) and I answer with this store's real numbers only.",
+    "aia.sub": "I add products and read your real sales numbers",
+    "aia.input_ph": "Ask or attach a photo…",
     "aia.snap_delta": "{{p}} vs yesterday",
     "aia.mic": "Speak instead of typing",
     "aia.mic_on": "Listening… tap to stop",
@@ -7773,7 +7843,6 @@ const I18N = {
     "aia.photo_added": "{{n}} photo(s) added",
     "aia.photo_only": "I sent {{n}} photo(s)",
     "aia.hello": "Hello! Upload a photo and describe the product the way you talk — for example: “7 left in size M, 3 black and 4 white, price 180 thousand”. I will put everything in its place.",
-    "aia.input_ph": "7 left in size M, 3 black, 4 white, price 180 thousand",
     "aia.send": "Send",
     "aia.need_text": "Type a message or add a photo",
     "aia.thinking": "AI is reading…",
@@ -9026,7 +9095,6 @@ const I18N = {
     "aia.cta": "Добавить через AI",
     "aia.agent": "AI-агент SAVRIX",
     "aia.title": "SAVRIX AI",
-    "aia.sub": "Загрузите фото или напишите обычными словами — добавлю товар и подскажу цифры продаж.",
     "aia.hello": "Здравствуйте! Я AI-агент SAVRIX. Задавайте вопросы — добавим товар или поговорим о статистике?",
     "aia.hello_store": "Здравствуйте, {{store}}! Я AI-агент SAVRIX. Задавайте вопросы — добавим товар или поговорим о статистике?",
     "aia.snap_title": "Сегодня",
@@ -9038,6 +9106,11 @@ const I18N = {
     "aia.snap_out": "{{n}} закончилось",
     "aia.snap_top": "Лучше продаётся",
     "aia.snap_hint": "Спросите «сколько продали сегодня?» — отвечу настоящими цифрами.",
+    "aia.chip_stats": "Сколько продали сегодня?", "aia.chip_product": "Добавить товар",
+    "aia.chip_help": "Как это работает?",
+    "aia.help_text": "Пришлите фото или простое описание — я сам выделю название, цену, размеры и цвета, и мы в один клик сохраним товар на склад. Спросите о продажах (например «сколько продали сегодня?») — отвечу только реальными цифрами этого магазина.",
+    "aia.sub": "Добавлю товар и назову реальные цифры продаж",
+    "aia.input_ph": "Вопрос или фото…",
     "aia.snap_delta": "{{p}} ко вчера",
     "aia.mic": "Говорить вместо печати",
     "aia.mic_on": "Слушаю… нажмите, чтобы остановить",
@@ -9053,7 +9126,6 @@ const I18N = {
     "aia.photo_added": "Добавлено фото: {{n}}",
     "aia.photo_only": "Отправил(а) фото: {{n}}",
     "aia.hello": "Здравствуйте! Загрузите фото и опишите товар обычными словами — например: «Осталось 7 штук размера M, 3 чёрных и 4 белых, цена 180 тысяч». Я всё расставлю по местам.",
-    "aia.input_ph": "Осталось 7 шт. размера M, 3 чёрных, 4 белых, цена 180 тысяч",
     "aia.send": "Отправить",
     "aia.need_text": "Напишите сообщение или добавьте фото",
     "aia.thinking": "AI анализирует…",
@@ -20727,6 +20799,7 @@ function aiaIntent(text, hasPhotos) {
   const statsSignal = /\b(sotdik|sotuv|tushum|savdo|daromad|statistika|hisobot|qancha|nechta|qaysi|kam qol|tugay|ombor|sklad|склад|продал|выручк|статистик|сколько|какой|заканч|отчёт|отчет|sold|sell|sales?|revenue|stats?|report|report|how much|which|low|stock|best|top|매출|통계)\b/.test(low);
   /* «Bugun qancha sotdik?» — rasm biriktirilgan bo'lsa ham statistika savoli,
      mahsulot qoralamasi buzilmaydi (#42621 atrofidagi jonli sinov) */
+  if (/qanday ishlaydi|qanday ishlatiladi|как работа|как пользоваться|how (does|do) (it|you|this)|어떻게 사용|어떻게 작동/.test(low)) return "help";
   if (statsSignal && !productSignal) return "stats";
   if (hasPhotos) return "product";
   if (productSignal && !/\?/.test(low)) return "product";
@@ -20904,31 +20977,51 @@ function aiaBubbleHTML(m) {
   const acts = (m.actions || []).map((a) =>
     '<button type="button" class="aia-go" data-act="aia_go" data-route="' + esc(a.route) + '">' +
       icon("external", 11) + esc(a.label) + "</button>").join("");
-  return '<div class="aia-msg ' + cls + '">' + esc(m.text) +
-    (acts ? '<span class="aia-msg-acts">' + acts + "</span>" : "") + "</div>";
+  const draft = m.draft
+    ? '<div class="aia-card">' + aiaPreviewHTML(m.draft) +
+        '<div class="aia-card-acts">' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-act="aia_edit">' + icon("edit", 14) + esc(t("aia.edit")) + "</button>" +
+          '<button type="button" class="btn btn-primary btn-sm" data-act="aia_save">' + icon("check", 15) + esc(t("aia.save")) + "</button>" +
+        "</div></div>"
+    : "";
+  /* statistika kartasi faqat savol berilganda javob ichida chiqadi (#42725) */
+  const snap = m.snap ? '<div class="aia-card">' + aiaSnapshotHTML() + "</div>" : "";
+  return '<div class="aia-msg ' + cls + '">' + (m.text ? "<span>" + esc(m.text) + "</span>" : "") +
+    (acts ? '<span class="aia-msg-acts">' + acts + "</span>" : "") + draft + snap + "</div>";
 }
+
+/* ochilishdagi 3 ta qisqa chip — faqat salomlashuvdan keyin */
+function aiaChatChipsHTML() {
+  const chips = [["stats", "aia.chip_stats"], ["product", "aia.chip_product"], ["help", "aia.chip_help"]];
+  return '<div class="aia-chips aia-open-chips">' + chips.map((c) =>
+    '<button type="button" class="aia-chip" data-act="aia_ask" data-k="' + c[0] + '">' + esc(t(c[1])) + "</button>").join("") + "</div>";
+}
+
 function aiaMessagesHTML() {
   const s = aiaAddState();
   const typing = s.busy ? '<div class="aia-msg ai aia-typing" aria-label="' + esc(t("aia.thinking")) + '"><i></i><i></i><i></i></div>' : "";
-  return s.messages.map(aiaBubbleHTML).join("") + typing;
-}
-function aiaPhotosHTML() {
-  const s = aiaAddState();
-  const tiles = s.photos.map((src, i) =>
-    '<div class="aia-ph"><img src="' + esc(src) + '" alt="">' +
-      '<button type="button" class="x" data-act="aia_photo_del" data-i="' + i + '" aria-label="' + esc(t("aia.photo_del")) + '">×</button></div>').join("");
-  const left = AIA_MAX - s.photos.length;
-  const add = left > 0
-    ? '<button type="button" class="aia-add" data-act="aia_file" title="' + esc(t("aia.photo_add")) + '" aria-label="' + esc(t("aia.photo_add")) + '">' + icon("plus", 15) + "<span>" + esc(t("aia.photo_add_short")) + "</span></button>"
-    : "";
-  return '<div class="aia-photos">' + tiles + add +
-    '<input type="file" id="aia-file" accept="image/*" multiple style="display:none">' +
-    '<span class="aia-count">' + s.photos.length + " / " + AIA_MAX + "</span></div>";
+  const chips = (!s.busy && s.messages.length <= 1) ? aiaChatChipsHTML() : "";
+  return s.messages.map(aiaBubbleHTML).join("") + chips + typing;
 }
 
-function aiaPreviewHTML() {
+/* rasm chiplari — faqat rasm biriktirilganda, kiritish qatori ustida (#42725) */
+function aiaPhotosHTML() {
   const s = aiaAddState();
-  const d = s.draft;
+  if (!s.photos.length) return '<input type="file" id="aia-file" accept="image/*" multiple style="display:none">';
+  const tiles = s.photos.map((src, i) =>
+    '<span class="aia-ph"><img src="' + esc(src) + '" alt="">' +
+      '<button type="button" class="x" data-act="aia_photo_del" data-i="' + i + '" aria-label="' + esc(t("aia.photo_del")) + '">×</button></span>').join("");
+  const left = AIA_MAX - s.photos.length;
+  const add = left > 0
+    ? '<button type="button" class="aia-add" data-act="aia_file" title="' + esc(t("aia.photo_add")) + '" aria-label="' + esc(t("aia.photo_add")) + '">' + icon("plus", 15) + "</button>"
+    : "";
+  return '<div class="aia-photos">' + tiles + add + "</div>" +
+    '<input type="file" id="aia-file" accept="image/*" multiple style="display:none">';
+}
+
+function aiaPreviewHTML(draftArg) {
+  const s = aiaAddState();
+  const d = draftArg || s.draft;
   const photo = s.photos[0];
   const variants = (d.variants || []).filter((v) => String(v.size || v.color || "").trim() || parseInt(v.qty, 10) > 0);
   const varRows = variants.map((v) =>
@@ -21001,36 +21094,24 @@ function aiaSnapshotHTML() {
   "</aside>";
 }
 
+/* ChatGPT uslubidagi bir ustunli suhbat oynasi (#42725) */
 function aiAddModal() {
   const s = aiaAddState();
-  const chips = ["aia.sample1", "aia.sample4", "aia.sample3"];
-  return '<div class="modal wide aia" role="dialog" aria-modal="true" aria-label="' + esc(t("aia.agent")) + '">' +
-    '<div class="modal-h"><div><h3>' + aiLogoSVG(16) + " " + esc(t("aia.title")) + "</h3><p>" + esc(t("aia.sub")) + "</p></div>" +
-      '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
-    '<div class="modal-b"><div class="aia-grid">' +
-      '<section class="aia-chat">' +
-        '<div class="aia-sec"><span class="aia-lb">' + esc(t("aia.photos")) + "</span>" + aiaPhotosHTML() + "</div>" +
-        '<div class="aia-log" id="aia-log" role="log" aria-label="' + esc(t("aia.log_a11y")) + '">' + aiaMessagesHTML() + "</div>" +
-        '<div class="aia-inputrow">' +
-          '<textarea id="aia-input" rows="1" placeholder="' + esc(t("aia.input_ph")) + '" aria-label="' + esc(t("aia.input_ph")) + '">' + esc(s.input) + "</textarea>" +
-          (aiaSpeechSupported()
-            ? '<button type="button" class="icon-btn aia-mic' + (s.listening ? " on" : "") + '" data-act="aia_mic" aria-pressed="' + (s.listening ? "true" : "false") + '" title="' + esc(s.listening ? t("aia.mic_on") : t("aia.mic")) + '" aria-label="' + esc(t("aia.mic")) + '">' + icon("mic", 16) + "</button>"
-            : "") +
-          '<button type="button" class="btn btn-primary aia-send" data-act="aia_send" title="' + esc(t("aia.send")) + '" aria-label="' + esc(t("aia.send")) + '">' + icon("send", 15) + "</button>" +
-        "</div>" +
-        '<div class="aia-chips">' + chips.map((key) =>
-          '<button type="button" class="aia-chip" data-act="aia_sample" data-key="' + key + '" title="' + esc(t(key)) + '">' + esc(t(key)) + "</button>").join("") + "</div>" +
-        '<div class="aia-hint">' + esc(t("aia.follow_hint")) + "</div>" +
-      "</section>" +
-      (s.draft ? aiaPreviewHTML() : aiaSnapshotHTML()) +
-    "</div></div>" +
-    '<div class="modal-f">' +
-      '<button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.cancel")) + "</button>" +
-      '<span class="spacer"></span>' +
-      (s.draft
-        ? '<button class="btn btn-ghost" data-act="aia_edit">' + icon("edit", 15) + esc(t("aia.edit")) + "</button>" +
-          '<button class="btn btn-primary" data-act="aia_save">' + icon("check", 16) + esc(t("aia.save")) + "</button>"
-        : '<button class="btn btn-primary" data-act="aia_file">' + icon("upload", 15) + esc(t("aia.photo_add")) + "</button>") +
+  return '<div class="modal aia" role="dialog" aria-modal="true" aria-label="' + esc(t("aia.agent")) + '">' +
+    '<div class="aia-head">' +
+      '<span class="aia-headic">' + aiLogoSVG(17) + "</span>" +
+      '<div class="aia-headtx"><b>' + esc(t("aia.title")) + "</b><span>" + esc(t("aia.sub")) + "</span></div>" +
+      '<button type="button" class="modal-x aia-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button>" +
+    "</div>" +
+    '<div class="aia-log" id="aia-log" role="log" aria-label="' + esc(t("aia.log_a11y")) + '">' + aiaMessagesHTML() + "</div>" +
+    aiaPhotosHTML() +
+    '<div class="aia-inputrow">' +
+      '<button type="button" class="aia-attach" data-act="aia_file" title="' + esc(t("aia.photo_add")) + '" aria-label="' + esc(t("aia.photo_add")) + '">' + icon("image", 17) + "</button>" +
+      '<textarea id="aia-input" rows="1" placeholder="' + esc(t("aia.input_ph")) + '" aria-label="' + esc(t("aia.input_ph")) + '">' + esc(s.input) + "</textarea>" +
+      (aiaSpeechSupported()
+        ? '<button type="button" class="aia-mic' + (s.listening ? " on" : "") + '" data-act="aia_mic" aria-pressed="' + (s.listening ? "true" : "false") + '" title="' + esc(s.listening ? t("aia.mic_on") : t("aia.mic")) + '" aria-label="' + esc(t("aia.mic")) + '">' + icon("mic", 17) + "</button>"
+        : "") +
+      '<button type="button" class="btn btn-primary aia-send" data-act="aia_send" title="' + esc(t("aia.send")) + '" aria-label="' + esc(t("aia.send")) + '">' + icon("send", 15) + "</button>" +
     "</div></div>";
 }
 
@@ -21066,6 +21147,25 @@ function aiaBindDrop() {
 }
 
 /* ---------- yuborish: mahsulot yoki statistika ---------- */
+/* ochilish chiplari: statistika savoli, rasm tanlash, qisqa yo'riqnoma */
+function aiaAsk(k) {
+  const s = aiaAddState();
+  if (k === "product") {
+    const f = document.getElementById("aia-file");
+    if (f) f.click();
+    return;
+  }
+  if (k === "help") {
+    s.messages.push({ role: "user", text: t("aia.chip_help") });
+    s.messages.push({ role: "assistant", text: t("aia.help_text") });
+    aiaRepaint();
+    return;
+  }
+  const input = document.getElementById("aia-input");
+  if (input) input.value = t("aia.chip_stats");
+  aiaSend();
+}
+
 function aiaSend() {
   const s = aiaAddState();
   if (s.busy) return;
@@ -21080,10 +21180,14 @@ function aiaSend() {
   const intent = aiaIntent(text, s.photos.length > 0);
   aiaRepaint();
 
-  const done = function (draft, replyText, note, actions) {
+  const done = function (draft, replyText, note, actions, withSnap) {
     s.busy = false;
-    if (draft) s.draft = draft;
-    if (replyText) s.messages.push({ role: "assistant", text: replyText, actions: actions || null });
+    if (draft) {
+      s.draft = draft;
+      /* faqat bitta mahsulot kartasi ko'rinadi — eskisi yangilanadi */
+      s.messages.forEach(function (m) { m.draft = null; });
+    }
+    if (replyText) s.messages.push({ role: "assistant", text: replyText, actions: actions || null, draft: draft || null, snap: !!withSnap });
     if (note) s.messages.push({ role: "assistant", text: note });
     aiaRepaint();
   };
@@ -21094,6 +21198,12 @@ function aiaSend() {
     aiaRepaint();
   };
   const live = typeof SVX !== "undefined" && SVX.live && SVX.token;
+
+  /* --- «qanday ishlaydi?» --- */
+  if (intent === "help") {
+    setTimeout(function () { done(null, t("aia.help_text"), "", []); }, 320);
+    return;
+  }
 
   /* --- statistika savoli --- */
   if (intent === "stats") {
@@ -21106,7 +21216,7 @@ function aiaSend() {
           });
         }
         if (res && res.stats) s.serverStats = res.stats;
-        done(null, (res && res.reply) || t("aia.reply_none"), "", (res && res.actions) || []);
+        done(null, (res && res.reply) || t("aia.reply_none"), "", (res && res.actions) || [], true);
       }).catch(function (e) {
         fail(t("aia.err") + (e && e.message ? " (" + e.message + ")" : ""));
       });
@@ -21115,7 +21225,7 @@ function aiaSend() {
     setTimeout(function () {
       try {
         const ans = aiaStatsAnswer(text || t("aia.photo_only", { n: s.photos.length }));
-        done(null, ans.text, "", ans.actions);
+        done(null, ans.text, "", ans.actions, true);
       } catch (e) { fail(t("aia.err")); }
     }, 480);
     return;
@@ -23872,6 +23982,7 @@ function onClick(e) {
     case "aia_edit": aiaEdit(); break;
     case "aia_go": aiaGo(el.getAttribute("data-route")); break;
     case "aia_mic": aiaMicToggle(); break;
+    case "aia_ask": aiaAsk(el.getAttribute("data-k")); break;
     case "intake_sample": {
       const kind = el.getAttribute("data-kind");
       const s = PHOTO_SAMPLES.find((x) => x.kind === kind);
@@ -24498,8 +24609,9 @@ function onInput(e) {
   if (el.id === "aia-input") {
     /* yozilayotgan matn qoralamada saqlanadi — modal yangilanganda yo'qolmaydi */
     aiaAddState().input = el.value;
-    el.style.height = "auto";
-    el.style.height = Math.min(96, Math.max(44, el.scrollHeight)) + "px";
+    /* bo'sh bo'lsa bir qatorli balandlik — placeholder telefonda kesilmaydi */
+    el.style.height = el.value ? "auto" : "42px";
+    if (el.value) el.style.height = Math.min(96, Math.max(42, el.scrollHeight)) + "px";
     return;
   }
   if (el.id === "chat-input") { ui.draft[ui.activeConv] = el.value; fitChatInput(el); return; }
