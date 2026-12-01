@@ -5963,14 +5963,16 @@ button.adm-rrow:hover{background:var(--surface-3)}
 @keyframes aiaVoiceTalk{0%,100%{box-shadow:0 0 0 0 var(--accent-soft)}55%{box-shadow:0 0 0 5px transparent}}
 
 /* ============ HumoCard / Card Xabar: karta avto-tasdiqlash ============ */
-.hc-card .card-h{align-items:flex-start}
-.hc-card .hc-ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
-  background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);flex:0 0 34px;margin-right:10px}
+.hc-card .card-h{align-items:flex-start;flex-wrap:wrap;gap:10px}
+.hc-card .hc-ic{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;
+  background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);
+  margin-right:7px;vertical-align:-5px}
+.hc-card .hc-ic svg{width:12px;height:12px}
 .hc-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--line)}
 .hc-row:last-of-type{border-bottom:0}
 .hc-k{font-size:12px;color:var(--ink-3);min-width:132px}
 .hc-mask{font-size:13px;font-weight:600;color:var(--ink)}
-.hc-in{width:74px;text-align:center;letter-spacing:.08em}
+.hc-in{width:92px;text-align:center;letter-spacing:.10em;font-size:14px}
 .hc-pills{display:flex;gap:6px;flex-wrap:wrap}
 .hc-steps{display:flex;flex-direction:column;gap:7px;margin-top:10px}
 .hc-step{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--ink-2);line-height:1.45}
@@ -5984,7 +5986,7 @@ button.adm-rrow:hover{background:var(--surface-3)}
 @media (max-width:520px){
   .hc-k{min-width:0;width:100%}
   .hc-row{gap:8px}
-  .hc-in{width:64px}
+  .hc-in{width:86px}
 }
 
 /* Tarifni kartadan to'lash oynasi */
@@ -6651,7 +6653,7 @@ const I18N = {
     "hc.sub": "Pul kartangizga tushganda buyurtma o'zi «To'landi» bo'ladi",
     "hc.card": "Qabul qiluvchi karta",
     "hc.bot": "Bank boti",
-    "hc.mode": "Xabarabnoma usuli",
+    "hc.mode": "Xabarnoma usuli",
     "hc.mode_forward": "Forward (@Savrixuzbot)",
     "hc.mode_auto": "Avtomatik",
     "hc.mode_auto_chip": "Avtomatik · tez kunda",
@@ -18053,8 +18055,8 @@ function humoCardHTML() {
     ? '<span class="chip amber"><i></i>' + esc(t("hc.mode_auto_chip")) + "</span>"
     : '<span class="chip green"><i></i>' + esc(t("hc.ready")) + "</span>";
   return '<div class="card hc-card mt16" id="humo-card">' +
-    '<div class="card-h"><div class="hc-ic">' + icon("card", 18) + "</div>" +
-      "<div><h2>" + esc(t("hc.title")) + "</h2><p>" + esc(t("hc.sub")) + "</p></div>" +
+    '<div class="card-h"><div><h2><span class="hc-ic">' + icon("card", 13) + "</span>" +
+      esc(t("hc.title")) + "</h2><p>" + esc(t("hc.sub")) + "</p></div>" +
       '<div class="spacer"></div>' + chip + "</div>" +
     '<div class="card-b">' +
       '<div class="hc-row"><span class="hc-k">' + esc(t("hc.card")) + "</span>" +
