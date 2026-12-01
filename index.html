@@ -6,11 +6,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAVRIX: boshqaruv paneli</title>
 <meta name="description" content="SAVRIX: Instagram va Telegram chatlari, AI savdo agenti, ombor, buyurtma, to'lov va yetkazib berish bir platformada.">
-<meta name="theme-color" content="#0B1120">
+<meta name="theme-color" content="#07120e">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="SAVRIX — demo prototip">
 <meta property="og:description" content="AI savdo agenti, ombor, buyurtma, to'lov va kuryer tarmog'i — bitta veb-ilovada.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M22.1 11.1c0-2.7-2.7-4.4-6.1-4.4s-6.1 1.7-6.1 4.3c0 2.6 1.9 3.9 6.1 5s6.1 2.4 6.1 5c0 2.6-2.7 4.3-6.1 4.3s-6.1-1.6-6.1-4.3' fill='none' stroke='%2310B981' stroke-width='2.9' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.png" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/savrix-mark-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/savrix-mark-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://savrix.uz/">
+<meta property="og:site_name" content="SAVRIX">
+<meta property="og:image" content="https://savrix.uz/assets/savrix-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SAVRIX — Smart commerce, AI powered">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://savrix.uz/assets/savrix-og.jpg">
 <style>
 
 /* Hallmark v2.0.0 | app | modern-minimal | obsidian + emerald */
@@ -5693,6 +5705,158 @@ button.adm-rrow:hover{background:var(--surface-3)}
   .rcpt-act{grid-area:act;justify-content:flex-start;margin-top:4px}
 }
 
+/* ============================================================
+   ✨ AI orqali qo'shish — ombor uchun rasm + suhbat paneli
+   Chapda: rasmlar, AI bilan suhbat va xabar maydoni.
+   O'ngda: AI tushungan mahsulotning jonli ko'rish kartasi.
+   ============================================================ */
+.aia-cta{border-color:var(--accent-line);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.aia-cta svg{color:var(--accent)}
+.aia-cta:hover{background:var(--accent-soft-2);border-color:var(--accent);color:var(--accent)}
+.modal.aia{max-width:980px}
+.aia .modal-h h3{display:flex;align-items:center;gap:7px}
+.aia .modal-h h3 svg{color:var(--accent)}
+.aia .modal-b{padding-top:0}
+.aia-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:18px;align-items:start}
+.aia-chat{display:flex;flex-direction:column;gap:10px;min-width:0}
+.aia-lb{display:block;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.aia-sec{min-width:0}
+.aia-photos{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px dashed var(--line-strong);border-radius:14px;padding:9px;background:var(--glass-2,var(--surface-2));transition:border-color .24s var(--ease-soft),background .24s var(--ease-soft)}
+.aia-photos.over{border-color:var(--accent);background:var(--accent-soft)}
+.aia-ph{position:relative;width:58px;height:58px;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2);flex:0 0 58px}
+.aia-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.aia-ph .x{position:absolute;top:2px;right:2px;width:17px;height:17px;border-radius:6px;border:0;background:rgba(4,10,8,.7);color:#fff;font-size:11px;line-height:1;display:grid;place-items:center;padding:0}
+.aia-ph .x:hover{background:var(--danger-strong)}
+.aia-add{width:58px;height:58px;flex:0 0 58px;border-radius:11px;border:1px dashed var(--accent-line);background:var(--accent-soft);color:var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:8.5px;font-weight:650;padding:0;line-height:1.1;text-align:center}
+.aia-add:hover{background:var(--accent-soft-2);border-color:var(--accent)}
+.aia-add span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aia-count{margin-left:auto;font-size:10.5px;color:var(--ink-4);font-variant-numeric:tabular-nums}
+.aia-log{display:flex;flex-direction:column;gap:7px;height:212px;overflow:auto;overscroll-behavior:contain;padding:11px;border-radius:14px;background:var(--glass-2,var(--surface-2));border:1px solid var(--line-soft)}
+.aia-msg{max-width:88%;padding:8px 11px;border-radius:12px;font-size:12.5px;line-height:1.45;word-break:break-word;white-space:pre-wrap}
+.aia-msg.ai{align-self:flex-start;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--ink);border-bottom-left-radius:5px}
+.aia-msg.me{align-self:flex-end;background:var(--surface-3);border:1px solid var(--line);color:var(--ink);border-bottom-right-radius:5px}
+.aia-msg.sys{align-self:center;background:transparent;border:0;color:var(--ink-3);font-size:11px;padding:2px}
+.aia-typing{display:flex;gap:4px;align-items:center;padding:11px}
+.aia-typing i{width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.45;animation:aiaDot 1.05s infinite}
+.aia-typing i:nth-child(2){animation-delay:.16s}
+.aia-typing i:nth-child(3){animation-delay:.32s}
+@keyframes aiaDot{0%,60%,100%{opacity:.32;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.aia-inputrow{display:flex;gap:8px;align-items:flex-end}
+.aia-inputrow textarea{flex:1;min-width:0;height:44px;min-height:44px;max-height:96px;resize:none;border-radius:12px;border:1px solid var(--line);background:var(--surface-3);color:var(--ink);padding:12px;font:inherit;font-size:12.5px;line-height:1.35;outline:none}
+.aia-inputrow textarea:focus{border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
+.aia-send{width:44px;height:44px;flex:0 0 44px;padding:0;display:grid;place-items:center;border-radius:12px}
+.aia-chips{display:flex;flex-wrap:wrap;gap:6px}
+.aia-chip{border:1px solid var(--line);background:var(--surface-3);color:var(--ink-3);border-radius:999px;padding:5px 9px;font-size:10.5px;line-height:1.25;text-align:left;max-width:100%;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aia-chip:hover{border-color:var(--accent-line);color:var(--accent)}
+.aia-hint{font-size:11px;color:var(--ink-4);line-height:1.4}
+.aia-preview{border:1px solid var(--accent-line);border-radius:16px;background:linear-gradient(165deg,var(--accent-soft),var(--glass-2,var(--surface-2)));padding:13px;display:flex;flex-direction:column;gap:10px;min-width:0;position:sticky;top:0}
+.aia-preview.empty{background:var(--glass-2,var(--surface-2));border-color:var(--line)}
+.aia-pv-head{display:flex;gap:10px;align-items:center;min-width:0}
+.aia-pv-thumb{width:50px;height:50px;flex:0 0 50px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2);display:grid;place-items:center;color:var(--ink-3)}
+.aia-pv-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.aia-pv-head>div{min-width:0}
+.aia-pv-name{display:block;font-size:14px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aia-pv-sub{display:block;font-size:11.5px;color:var(--ink-3);margin-top:1px}
+.aia-conf{margin-left:auto;flex:0 0 auto;gap:4px;font-variant-numeric:tabular-nums}
+.aia-kv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.aia-kv>div{background:var(--glass-3,var(--surface-3));border:1px solid var(--line);border-radius:11px;padding:8px 10px;min-width:0}
+.aia-kv span{display:block;font-size:10.5px;color:var(--ink-3)}
+.aia-kv b{display:block;font-size:13.5px;letter-spacing:-.01em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aia-kv b.aia-miss{color:var(--warn);font-weight:600;font-size:12px}
+.aia-vars{display:flex;flex-direction:column;gap:5px}
+.aia-var{display:flex;align-items:center;gap:7px;font-size:12px;background:var(--glass-3,var(--surface-3));border:1px solid var(--line);border-radius:9px;padding:6px 9px;min-width:0}
+.aia-var>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aia-var .q{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}
+.aia-desc p{margin:0;font-size:11.5px;color:var(--ink-2);line-height:1.45}
+.aia-note{display:flex;gap:6px;align-items:flex-start;font-size:11.5px;color:var(--warn);background:var(--warn-soft);border:1px solid var(--warn-line);border-radius:9px;padding:6px 8px;line-height:1.35}
+.aia-note svg{flex:0 0 12px;margin-top:1px}
+.aia-src{display:flex;gap:5px;align-items:center;font-size:10px;color:var(--ink-4)}
+.aia-src svg{flex:0 0 11px}
+.aia-empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:22px 12px;border:1px dashed var(--line-strong);border-radius:12px;color:var(--ink-3);font-size:12px}
+.aia .modal-f{position:sticky;bottom:0;z-index:2;border-radius:0 0 18px 18px}
+.aia .modal-f .btn:disabled{opacity:.45;pointer-events:none}
+
+@media (max-width:760px){
+  .aia-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .aia-preview{position:static;order:2}
+  .aia-chat{order:1}
+  .aia-log{height:206px}
+  .aia .modal-f{flex-wrap:wrap}
+  .aia .modal-f .btn{flex:1 1 auto;justify-content:center;height:40px}
+  .aia .modal-f .spacer{display:none}
+  .aia-ph{width:52px;height:52px;flex-basis:52px}
+  .aia-add{width:52px;height:52px;flex-basis:52px}
+}
+@media (max-width:420px){
+  .aia-kv{gap:6px}
+  .aia-kv b{font-size:12.5px}
+  .aia .modal-f .btn{font-size:12px;padding:0 10px}
+}
+
+/* --- yuqori paneldagi SAVRIX AI tugmasi (qidiruv 🔍 chap tomonida) --- */
+.ai-agent-btn{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;gap:5px;width:auto;min-width:38px;padding:0 9px 0 8px}
+.ai-agent-btn:hover{background:var(--accent-soft-2);border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.ai-agent-btn .ai-logo{display:block;filter:drop-shadow(0 0 6px rgba(52,211,153,.30))}
+.ai-agent-tx{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--accent);line-height:1}
+@media (max-width:760px){
+  .ai-agent-btn{min-width:36px;height:36px;padding:0}
+  .ai-agent-tx{display:none}
+}
+.aia .modal-h h3 .ai-logo{filter:drop-shadow(0 0 6px rgba(52,211,153,.30))}
+/* --- AI panelidagi «bugungi holat» kartasi --- */
+.aia-snap{background:linear-gradient(165deg,var(--accent-soft),var(--glass-2,var(--surface-2)))}
+.aia-snap-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.aia-snap-k{background:var(--glass-3,var(--surface-3));border:1px solid var(--line);border-radius:11px;padding:8px 10px;min-width:0}
+.aia-snap-k span{display:block;font-size:10.5px;color:var(--ink-3)}
+.aia-snap-k b{display:block;font-size:14px;margin-top:2px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aia-snap-k i{display:block;font-style:normal;font-size:10px;color:var(--ink-4);margin-top:1px;line-height:1.35}
+.aia-snap .chip.amber svg{flex:0 0 10px}
+@media (max-width:420px){
+  .aia-snap-k b{font-size:12.5px}
+  .aia-snap-grid{gap:6px}
+}
+
+/* --- javob ostidagi tezkor o'tish tugmalari va ovoz tugmasi --- */
+.aia-msg-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.aia-go{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:650;line-height:1.1;max-width:100%}
+.aia-go:hover{background:var(--accent-soft-2);border-color:var(--accent)}
+.aia-go svg{flex:0 0 11px;opacity:.85}
+.aia-mic{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:var(--surface-3);border:1px solid var(--line);color:var(--ink-3);padding:0;display:grid;place-items:center}
+.aia-mic:hover{color:var(--ink);border-color:var(--accent-line)}
+.aia-mic.on{background:var(--danger-soft);border-color:var(--danger-line);color:var(--danger);animation:aiaMic 1.3s ease-out infinite}
+@keyframes aiaMic{0%{box-shadow:0 0 0 0 rgba(248,113,113,.34)}70%,100%{box-shadow:0 0 0 7px rgba(248,113,113,0)}}
+@media (max-width:760px){
+  .aia-mic{width:40px;height:40px;flex-basis:40px;border-radius:11px}
+  .aia-go{font-size:10.5px;padding:5px 9px}
+}
+
+/* tushum + kechaga nisbatan o'zgarish bir qatorda */
+.aia-delta{font-style:normal;font-size:10px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.aia-delta.up{color:var(--accent)}
+.aia-delta.down{color:var(--danger)}
+
+/* --- tarif kartalari: 7 kunlik bepul sinov belgisi ---
+   Landing kartasida kichik chip, Tarif va balans kartasida ro'yxat qatori. */
+.land-plan .lp-trial{font-size:9.5px;padding:2px 7px;gap:3px;flex:0 0 auto}
+.plan-trial-line{color:var(--accent)!important}
+.plan-trial-line svg{color:var(--accent)}
+
+
+/* --- rasmiy logotip (2026-12-01): PNG belgi va gorizontal lokap --- */
+.brand-mark{background:transparent!important;box-shadow:none!important;overflow:visible}
+.brand-mark .brand-img{width:34px;height:34px;object-fit:contain;display:block;filter:drop-shadow(0 2px 7px rgba(16,185,129,.28))}
+.brand-mark .brand-img + .brand-svg{display:none}
+.brand-mark .brand-svg{color:var(--accent);display:grid;place-items:center}
+.land-brand .land-logo{height:30px;width:auto;display:block}
+.land-brand .brand-img{width:26px;height:26px;object-fit:contain}
+.auth-mark .brand-img{width:20px;height:20px;object-fit:contain}
+.auth-mark .brand-img + .brand-svg{display:none}
+@media (max-width:760px){
+  .brand-mark .brand-img{width:30px;height:30px}
+  .brand-mark{width:32px!important;height:32px!important;flex-basis:32px!important}
+  .land-brand .land-logo{height:26px}
+}
+
 </style>
 </head>
 <body>
@@ -5901,7 +6065,7 @@ const I18N = {
     "adm.set_profile": "Admin profili", "adm.set_lang": "Til",
     "adm.set_source": "Ma'lumot manbai", "adm.set_session": "Oxirgi kirish",
     "adm.set_prices": "Platforma tariflari",
-    "adm.set_prices_d": "Do'konlarga taklif qilinadigan oylik narxlar (yillik — 15% chegirma bilan).",
+    "adm.set_prices_d": "Do'konlarga taklif qilinadigan oylik narxlar (yillik — 20% chegirma bilan).",
     "adm.set_actions": "Harakatlar",
     "adm.set_logout": "Chiqish",
 
@@ -6296,6 +6460,76 @@ const I18N = {
     "prod.intake.new_var": "Yangi variant yaratildi: {{variant}}",
     "prod.intake.exist_var": "Mavjud variantga qo'shildi: {{variant}}",
     "prod.intake.upload": "Rasm yuklash", "prod.intake.sample": "Namuna",
+
+    /* ✨ AI orqali qo'shish — rasm + suhbat */
+    "aia.cta": "AI orqali qo'shish",
+    "aia.agent": "SAVRIX AI agenti",
+    "aia.title": "SAVRIX AI",
+    "aia.sub": "Rasm yuklang yoki oddiy tilda yozing — mahsulot qo'shaman, savdo raqamlarini ham aytib beraman.",
+    "aia.hello": "Salom! Men SAVRIX ning AI agentiman. Savollaringiz bo'lsa bering — mahsulot qo'shamizmi yoki statistika haqida gaplashamizmi?",
+    "aia.hello_store": "Salom, {{store}}! Men SAVRIX ning AI agentiman. Savollaringiz bo'lsa bering — mahsulot qo'shamizmi yoki statistika haqida gaplashamizmi?",
+    "aia.snap_title": "Bugungi holat",
+    "aia.snap_today": "Bugungi tushum",
+    "aia.snap_week": "Oxirgi 7 kun",
+    "aia.snap_orders": "{{paid}} to'langan / {{n}} buyurtma",
+    "aia.snap_pending": "To'lanmagan",
+    "aia.snap_low": "Kam qoldiq",
+    "aia.snap_out": "{{n}} ta tugagan",
+    "aia.snap_top": "Ko'p ketayotgan",
+    "aia.snap_hint": "«Bugun qancha sotdik?» deb so'rang — raqamlar bilan javob beraman.",
+    "aia.snap_delta": "kechaga {{p}}",
+    "aia.mic": "Ovoz bilan yozish",
+    "aia.mic_on": "Tinglayapman… to'xtatish uchun bosing",
+    "aia.mic_done": "Ovoz matnga aylantirildi — yuboring",
+    "aia.mic_err": "Ovozni eshitmadim — yana urinib ko'ring yoki yozib yuboring",
+    "aia.mic_unsupported": "Bu brauzerda ovoz bilan yozish yo'q",
+    "aia.sample4": "Bugun qancha sotdik?",
+    "aia.photos": "Mahsulot rasmlari",
+    "aia.photo_add": "Rasm qo'shish",
+    "aia.photo_add_short": "Rasm",
+    "aia.photo_del": "Rasmni o'chirish",
+    "aia.photo_max": "6 ta rasm to'ldi",
+    "aia.photo_added": "{{n}} ta rasm qo'shildi",
+    "aia.photo_only": "{{n}} ta rasm yubordim",
+    "aia.hello": "Assalomu alaykum! Rasm yuklang va mahsulotni oddiy qilib ayting — masalan: «M razmeridan 7ta qolgan, qorasidan 3ta oqidan 4ta, narxi 180 ming». Men o'zim joy-joyiga qo'yaman.",
+    "aia.input_ph": "M razmeridan 7ta qolgan, qorasidan 3ta oqidan 4ta, narxi 180 ming",
+    "aia.send": "Yuborish",
+    "aia.need_text": "Xabar yozing yoki rasm qo'shing",
+    "aia.thinking": "AI tahlil qilmoqda…",
+    "aia.log_a11y": "AI bilan suhbat",
+    "aia.preview": "AI tushungan ma'lumot",
+    "aia.preview_sub": "Saqlashdan oldin tekshiring",
+    "aia.empty": "Hozircha ma'lumot yo'q — birinchi xabarni yozing.",
+    "aia.no_name": "Nomi aniqlanmadi",
+    "aia.price": "Narx",
+    "aia.price_missing": "Kiritilmagan",
+    "aia.total": "Jami qoldiq",
+    "aia.units": "dona",
+    "aia.variants": "Razmer · Rang · Soni",
+    "aia.no_variants": "Variantlar ajratilmadi — bitta standart variant bo'ladi.",
+    "aia.description": "Tavsif",
+    "aia.confidence": "Ishonch",
+    "aia.note_price": "Narx aytilmadi — o'zingiz kiriting.",
+    "aia.note_stock": "Soni aytilmadi — qoldiqni o'zingiz kiriting.",
+    "aia.note_name": "Mahsulot nomi aniqlanmadi — yozib qo'ying.",
+    "aia.save": "Omborga saqlash",
+    "aia.edit": "Tahrirlash",
+    "aia.saved": "{{name}} omborga saqlandi",
+    "aia.need_name": "Mahsulot nomi aniqlanmadi — «Tahrirlash» orqali yozing",
+    "aia.err": "AI javob bera olmadi. Qayta urinib ko'ring yoki «Tahrirlash» bilan qo'lda kiriting.",
+    "aia.offline": "Demo rejim: javob brauzerda tahlil qilindi",
+    "aia.std": "Standart",
+    "aia.reply_got": "Tushundim: {{name}}",
+    "aia.reply_total": "Jami {{n}} dona",
+    "aia.r_price": "Narxi {{p}}",
+    "aia.reply_price": "Narx {{p}} ga o'zgartirildi.",
+    "aia.reply_keep": "Qolgan ma'lumot o'z holicha qoldi.",
+    "aia.reply_none": "Ma'lumotni yozing — masalan: «M razmeridan 7ta, qorasidan 3ta, oqidan 4ta, narxi 180 ming».",
+    "aia.follow_hint": "Davomiyni ham yozishingiz mumkin: «narxini 195 ming qil», «oqidan 2 ta qo'sh».",
+    "aia.sample1": "M razmeridan 7ta qolgan, qorasidan 3ta oqidan 4ta, narxi 180 ming",
+    "aia.sample2": "Qora krossovka, 42 razmer, 12 dona, 450 ming",
+    "aia.sample3": "Shu kremdan 12 ta qoldi, narxi rasmda",
+
     "prod.pick_photo": "Rasm tanlang",
     "prod.variant_count": "{{n}} variant", "prod.stock_total": "{{n}} dona",
 
@@ -6577,7 +6811,7 @@ const I18N = {
     "aic.perm_saved": "{{name}} — {{mode}}",
     "aic.w.refund": "to'lovni qaytarish",
 
-    "con.title": "Ulanishlar", "con.sub": "Kanallar, AI modellari, to'lov va POS tizimlari",
+    "con.title": "Ulanishlar", "con.sub": "Messenjer kanallari — buyurtmalar shu yerdan keladi",
     "con.search": "Integratsiya qidirish...", "con.add": "Maxsus qo'shish",
     "con.f.all": "Hammasi", "con.f.connected": "Ulangan", "con.f.ai": "AI modellari",
     "con.f.channels": "Kanallar", "con.f.payment": "To'lov", "con.f.delivery": "Yetkazib berish",
@@ -6635,7 +6869,7 @@ const I18N = {
     "set.upgrade_btn": "Tarifni yangilash / Balans to'ldirish", "set.group.account": "Hisob va ilova",
     "set.group.system": "Jamoa va tizim", "set.row.profile": "Biznes profili", "set.row.profile_d": "Do'kon nomi, shahar, manzil, operator kontakti",
     "set.row.stores": "Do'konlar va filiallar", "set.row.stores_d": "Ro'yxat, almashtirish, yangi filial",
-    "set.row.billing": "Tarif va balans", "set.row.billing_d": "Limit, rollover, paketlar va tariflar",
+    "set.row.billing": "Tarif va balans", "set.row.billing_d": "Oylik limit, qo'shimcha paketlar va tariflar",
     "set.row.notif": "Bildirishnomalar", "set.row.notif_d": "Limit, soxta chek va yangi buyurtma signallari",
     "set.row.team": "Jamoa va rollar", "set.row.team_d": "Xodimlar va ruxsatlar jadvali",
     "set.row.appearance": "Interfeys tili", "set.row.appearance_d": "Ilova tili: o'zbek, ingliz yoki rus",
@@ -6661,34 +6895,37 @@ const I18N = {
     "set.invite": "Xodim qo'shish", "set.saved": "Saqlandi", "set.billing": "Hisob-kitob",
     "set.perm.dashboard": "Panel", "set.perm.chat": "Chat", "set.perm.products": "Mahsulot",
     "set.perm.orders": "Buyurtma", "set.perm.payments": "To'lov", "set.perm.settings": "Sozlama",
-    "planname.balance": "Balans", "planname.start": "Start", "planname.business": "Biznes", "planname.pro": "Pro",
+    "planname.free": "Free", "planname.balance": "Balans", "planname.start": "Start", "planname.business": "Biznes", "planname.pro": "Pro",
     "plan.money": "so'm", "plan.month": "oy", "plan.per_month": "/oy",
     "plan.p.week": "Haftalik", "plan.p.month": "Oylik", "plan.p.year": "Yillik",
     "plan.word.week": "hafta", "plan.word.month": "oy",
-    "plan.year_save": "-15%", "plan.year_total": "Yiliga {{sum}}", "plan.week_total": "Yiliga {{sum}} (haftalab)",
+    "plan.year_save": "-20%", "plan.year_total": "Yiliga {{sum}}", "plan.week_total": "Yiliga {{sum}} (haftalab)", "plan.trial_badge": "7 kun bepul",
     "plan.ai_per": "{{n}} ta AI javob / {{period}}", "plan.used_month": "Bu oy ishlatilgan",
     "plan.cur_limit": "Joriy limit", "plan.ai_used_short": "AI javob ishlatildi",
     "plan.rollover": "O'tgan oydan o'tgan: +{{n}} ta javob", "plan.f.rollover": "Ishlatilmagan javoblar keyingi oyga o'tadi",
-    "plan.buy_hint": "Limit yetmayaptimi? Qo'shimcha paket oling:", "plan.buy_1k": "+1 000 ta AI javob (35 000 so'm)",
-    "plan.buy_5k": "+5 000 ta AI javob (150 000 so'm)", "plan.buy_done": "{{n}} ta AI javob qo'shildi · {{sum}} (demo)",
+    "plan.buy_hint": "Limit yetmayaptimi? Qo'shimcha paket oling:", "plan.buy_500": "+500 ta AI javob (10 000 so'm)", "plan.buy_1k": "+1 000 ta AI javob (18 000 so'm)",
+    "plan.buy_5k": "+5 000 ta AI javob (75 000 so'm)", "plan.buy_10k": "+10 000 ta AI javob (130 000 so'm)", "plan.buy_done": "{{n}} ta AI javob qo'shildi · {{sum}} (demo)",
     "plan.payg_short": "To'lovsiz",
     "plan.payg_note": "Oylik to'lov yo'q · har AI javobi ≈{{price}}",
     "plan.start.note": "Kichik do'kon uchun",
     "plan.business.note": "Eng ko'p tanlanadi",
     "plan.pro.note": "Tarmoq va jamoa uchun",
-    "plan.ai_used": "Oylik AI javoblar", "plan.ai_left": "{{n}} javob qoldi · limit tugasa Balansdan davom etadi",
+    "plan.ai_used": "Oylik AI javoblar", "plan.ai_left": "{{n}} javob qoldi · har oy 1-sanada tiklanadi",
     "plan.wallet": "Balans hamyoni", "plan.wallet_left": "≈{{n}} javob qoldi · {{price}} / javob",
     "plan.topup": "Hisobni to'ldirish (+{{sum}} Demo)", "plan.topup_done": "Balans to'ldirildi: +{{sum}} (demo)",
-    "plan.start.f1": "Oyiga 3 000 ta AI javob", "plan.start.f2": "Instagram + Telegram",
-    "plan.start.f3": "Limit tugasa Balansdan davom etadi",
+    "plan.start.f1": "Oyiga 1 500 ta AI javob", "plan.start.f2": "Instagram + Telegram",
+    "plan.start.f3": "Qo'shimcha paket bilan davom etadi",
     "plan.common": "Barcha tariflarda: katalog, ombor, kuryer, chek nazorati, jamoa va hisobotlar",
-    "plan.biz.f1": "Oyiga 10 000 ta AI javob", "plan.biz.f2": "Barcha kanallar: IG, TG, TG Business, veb",
+    "plan.biz.f1": "Oyiga 7 000 ta AI javob", "plan.biz.f2": "Barcha kanallar: IG, TG, TG Business, veb",
     "plan.biz.f3": "Bir nechta xodim va rollar",
     "plan.biz.f4": "Bir nechta xodim va rollar",
-    "plan.pro.f1": "Oyiga 30 000 ta AI javob", "plan.pro.f2": "Bir nechta do'kon va ombor",
+    "plan.pro.f1": "Oyiga 20 000 ta AI javob", "plan.pro.f2": "Bir nechta do'kon va ombor",
     "plan.pro.f3": "Barcha kanallar + ustuvor navbat", "plan.pro.f4": "Barcha kanallar + ustuvor navbat",
     "plan.bal.f1": "Yangi do'konlar uchun — oylik to'lovsiz", "plan.bal.f2": "Hisobga pul tashlanadi, har javobdan yechiladi",
     "plan.bal.f3": "Balans tugasa bir bosishda to'ldirish",
+    "plan.free.note": "Sinab ko'rish uchun",
+    "plan.free.f1": "Oyiga 100 ta AI javob", "plan.free.f2": "1 do'kon · 1 kanal · 20 ta mahsulot",
+    "plan.free.f3": "Karta talab qilinmaydi",
     "side.balance": "Balans: {{sum}}", "side.ai_used": "{{used}} / {{limit}} AI javob",
 
     "limit.title": "Spam va limit himoyasi", "limit.sub": "Ko'p yozadigan mijoz do'kon AI limitini tugatib qo'ymasligi uchun",
@@ -6788,8 +7025,8 @@ const I18N = {
     "land.f5a": "Har mahsulot: ko'rish, yozishma, sotuv, konversiya", "land.f5b": "7 kunlik grafik va kanallar kesimi",
     "land.try_t": "Ko'rish bilan boshlang", "land.try_d": "Bir bosishda demo do'kon ochiladi — karta ham, ro'yxatdan o'tish ham shart emas.",
     "land.plans_kicker": "Tariflar", "land.plans_title": "O'zingizga mos tarifni tanlang",
-    "land.plans_sub": "7 kun bepul. Karta talab qilinmaydi. Istalgan vaqtda o'zgartirasiz.",
-    "land.per_month": "so'm / oy", "land.year_note": "Yillik to'lovda −15%",
+    "land.plans_sub": "Bepul reja — oyiga 100 javob. Pullik tariflarda 7 kun bepul, karta talab qilinmaydi.",
+    "land.per_month": "so'm / oy", "land.year_note": "Yillik to'lovda −20%",
     /* mahsulot statistikasi */
     "ps.title": "Mahsulot statistikasi", "ps.sub": "Har mahsulot: ko'rish, yozishma, sotuv va konversiya",
     "ps.views": "Ko'rishlar", "ps.chats": "Yozishmalar", "ps.orders": "Buyurtmalar",
@@ -6801,7 +7038,7 @@ const I18N = {
     "ps.f1": "Ko'rishdi", "ps.f2": "Yozishma boshladi", "ps.f3": "Buyurtma berdi",
     "ps.empty": "Bu mahsulot bo'yicha hali sotuv yo'q — ko'rishlar va so'rovlar yig'ilmoqda.",
     "ps.ch.ig": "Instagram", "ps.ch.tg": "Telegram", "ps.ch.pos": "Kassa",
-    "ps.foot": "Oxirgi {{n}} kun · demo ma'lumot", "ps.open": "To'liq tahlil",
+    "ps.foot": "Oxirgi {{n}} kun · demo ma'lumot", "ps.foot_live": "Oxirgi {{n}} kun · haqiqiy ma'lumot", "ps.open": "To'liq tahlil",
     "ps.today": "Bugun", "ps.avg": "Kuniga o'rtacha ko'rish",
     "ps.top": "Eng ko'p ko'rilgan", "ps.link": "Mahsulotni ochish",
     "niche.apparel": "Kiyim", "niche.tech": "Texnika", "niche.beauty": "Kosmetika", "niche.food": "Oziq-ovqat", "niche.other": "Boshqa",
@@ -7109,7 +7346,7 @@ const I18N = {
     "adm.set_profile": "Admin profile", "adm.set_lang": "Language",
     "adm.set_source": "Data source", "adm.set_session": "Last sign-in",
     "adm.set_prices": "Platform prices",
-    "adm.set_prices_d": "Monthly prices offered to stores (yearly — with a 15% discount).",
+    "adm.set_prices_d": "Monthly prices offered to stores (yearly — with a 20% discount).",
     "adm.set_actions": "Actions",
     "adm.set_logout": "Sign out",
 
@@ -7504,6 +7741,76 @@ const I18N = {
     "prod.intake.new_var": "New variant created: {{variant}}",
     "prod.intake.exist_var": "Added to existing variant: {{variant}}",
     "prod.intake.upload": "Upload photo", "prod.intake.sample": "Sample",
+
+    /* ✨ Add with AI — photos + chat */
+    "aia.cta": "Add with AI",
+    "aia.agent": "SAVRIX AI agent",
+    "aia.title": "SAVRIX AI",
+    "aia.sub": "Upload photos or type in your own words — I add the product, and I can read out your sales numbers too.",
+    "aia.hello": "Hello! I'm SAVRIX's AI agent. Ask me anything — shall we add a product, or talk about your stats?",
+    "aia.hello_store": "Hello, {{store}}! I'm SAVRIX's AI agent. Ask me anything — shall we add a product, or talk about your stats?",
+    "aia.snap_title": "Today at a glance",
+    "aia.snap_today": "Today's revenue",
+    "aia.snap_week": "Last 7 days",
+    "aia.snap_orders": "{{paid}} paid / {{n}} orders",
+    "aia.snap_pending": "Unpaid",
+    "aia.snap_low": "Running low",
+    "aia.snap_out": "{{n}} out of stock",
+    "aia.snap_top": "Best sellers",
+    "aia.snap_hint": "Ask “how much did we sell today?” — I answer with the real numbers.",
+    "aia.snap_delta": "{{p}} vs yesterday",
+    "aia.mic": "Speak instead of typing",
+    "aia.mic_on": "Listening… tap to stop",
+    "aia.mic_done": "Voice turned into text — press send",
+    "aia.mic_err": "I did not catch that — try again or type it",
+    "aia.mic_unsupported": "This browser has no voice input",
+    "aia.sample4": "How much did we sell today?",
+    "aia.photos": "Product photos",
+    "aia.photo_add": "Add photo",
+    "aia.photo_add_short": "Photo",
+    "aia.photo_del": "Remove photo",
+    "aia.photo_max": "All 6 photos are in",
+    "aia.photo_added": "{{n}} photo(s) added",
+    "aia.photo_only": "I sent {{n}} photo(s)",
+    "aia.hello": "Hello! Upload a photo and describe the product the way you talk — for example: “7 left in size M, 3 black and 4 white, price 180 thousand”. I will put everything in its place.",
+    "aia.input_ph": "7 left in size M, 3 black, 4 white, price 180 thousand",
+    "aia.send": "Send",
+    "aia.need_text": "Type a message or add a photo",
+    "aia.thinking": "AI is reading…",
+    "aia.log_a11y": "Chat with AI",
+    "aia.preview": "What AI understood",
+    "aia.preview_sub": "Check it before saving",
+    "aia.empty": "Nothing yet — send the first message.",
+    "aia.no_name": "Name not found",
+    "aia.price": "Price",
+    "aia.price_missing": "Not set",
+    "aia.total": "Total stock",
+    "aia.units": "pcs",
+    "aia.variants": "Size · Colour · Quantity",
+    "aia.no_variants": "No variants were split — one standard variant will be created.",
+    "aia.description": "Description",
+    "aia.confidence": "Confidence",
+    "aia.note_price": "No price was given — please type it.",
+    "aia.note_stock": "No quantity was given — please type the stock.",
+    "aia.note_name": "The product name was not found — please type it.",
+    "aia.save": "Save to inventory",
+    "aia.edit": "Edit",
+    "aia.saved": "{{name}} was saved to inventory",
+    "aia.need_name": "The product name was not found — type it in “Edit”",
+    "aia.err": "AI could not answer. Try again or enter it by hand with “Edit”.",
+    "aia.offline": "Demo mode: the answer was worked out in the browser",
+    "aia.std": "Standard",
+    "aia.reply_got": "Got it: {{name}}",
+    "aia.reply_total": "{{n}} pcs in total",
+    "aia.r_price": "Price {{p}}",
+    "aia.reply_price": "Price changed to {{p}}.",
+    "aia.reply_keep": "Everything else stays as it was.",
+    "aia.reply_none": "Describe it — for example: “7 in size M, 3 black, 4 white, price 180 thousand”.",
+    "aia.follow_hint": "You can keep going: “make the price 195 thousand”, “add 2 white”.",
+    "aia.sample1": "7 left in size M, 3 black, 4 white, price 180 thousand",
+    "aia.sample2": "Black sneakers, size 42, 12 pairs, 450 thousand",
+    "aia.sample3": "12 of this cream left, price is on the photo",
+
     "prod.pick_photo": "Pick a photo",
     "prod.variant_count": "{{n}} variants", "prod.stock_total": "{{n}} pcs",
 
@@ -7784,7 +8091,7 @@ const I18N = {
     "aic.perm_saved": "{{name}} — {{mode}}",
     "aic.w.refund": "a refund",
 
-    "con.title": "Connections", "con.sub": "Channels, AI models, payments and POS systems",
+    "con.title": "Connections", "con.sub": "Messaging channels — where your orders come from",
     "con.search": "Search integrations...", "con.add": "Add custom",
     "con.f.all": "All", "con.f.connected": "Connected", "con.f.ai": "AI models",
     "con.f.channels": "Channels", "con.f.payment": "Payments", "con.f.delivery": "Delivery",
@@ -7842,7 +8149,7 @@ const I18N = {
     "set.upgrade_btn": "Upgrade plan / Top up balance", "set.group.account": "Account and app",
     "set.group.system": "Team and system", "set.row.profile": "Business profile", "set.row.profile_d": "Store name, city, address, operator contact",
     "set.row.stores": "Stores and branches", "set.row.stores_d": "List, switch, add a branch",
-    "set.row.billing": "Plan and balance", "set.row.billing_d": "Limit, rollover, add-on packs and plans",
+    "set.row.billing": "Plan and balance", "set.row.billing_d": "Monthly limit, add-on packs and plans",
     "set.row.notif": "Notifications", "set.row.notif_d": "Limit, fake receipt and new order alerts",
     "set.row.team": "Team and roles", "set.row.team_d": "Members and the permission matrix",
     "set.row.appearance": "Interface language", "set.row.appearance_d": "App language: Uzbek, English or Russian",
@@ -7868,34 +8175,37 @@ const I18N = {
     "set.invite": "Add member", "set.saved": "Saved", "set.billing": "Billing",
     "set.perm.dashboard": "Panel", "set.perm.chat": "Chat", "set.perm.products": "Products",
     "set.perm.orders": "Orders", "set.perm.payments": "Payments", "set.perm.settings": "Settings",
-    "planname.balance": "Balance", "planname.start": "Start", "planname.business": "Business", "planname.pro": "Pro",
+    "planname.free": "Free", "planname.balance": "Balance", "planname.start": "Start", "planname.business": "Business", "planname.pro": "Pro",
     "plan.money": "UZS", "plan.month": "mo", "plan.per_month": "/mo",
     "plan.p.week": "Weekly", "plan.p.month": "Monthly", "plan.p.year": "Yearly",
     "plan.word.week": "week", "plan.word.month": "mo",
-    "plan.year_save": "-15%", "plan.year_total": "{{sum}} per year", "plan.week_total": "{{sum}} per year (weekly)",
+    "plan.year_save": "-20%", "plan.year_total": "{{sum}} per year", "plan.week_total": "{{sum}} per year (weekly)", "plan.trial_badge": "7-day free trial",
     "plan.ai_per": "{{n}} AI replies / {{period}}", "plan.used_month": "Used this month",
     "plan.cur_limit": "Current limit", "plan.ai_used_short": "AI replies used",
     "plan.rollover": "Rolled over from last month: +{{n}} replies", "plan.f.rollover": "Unused replies roll over to the next month",
-    "plan.buy_hint": "Running out? Buy an add-on pack:", "plan.buy_1k": "+1 000 AI replies (35 000 UZS)",
-    "plan.buy_5k": "+5 000 AI replies (150 000 UZS)", "plan.buy_done": "{{n}} AI replies added · {{sum}} (demo)",
+    "plan.buy_hint": "Running out? Buy an add-on pack:", "plan.buy_500": "+500 AI replies (10 000 UZS)", "plan.buy_1k": "+1 000 AI replies (18 000 UZS)",
+    "plan.buy_5k": "+5 000 AI replies (75 000 UZS)", "plan.buy_10k": "+10 000 AI replies (130 000 UZS)", "plan.buy_done": "{{n}} AI replies added · {{sum}} (demo)",
     "plan.payg_short": "No fee",
     "plan.payg_note": "No monthly fee · each AI reply ≈{{price}}",
     "plan.start.note": "For a small shop",
     "plan.business.note": "Most popular",
     "plan.pro.note": "For a chain and a team",
-    "plan.ai_used": "AI replies this month", "plan.ai_left": "{{n}} replies left · continues from Balance after the limit",
+    "plan.ai_used": "AI replies this month", "plan.ai_left": "{{n}} replies left · resets on the 1st of each month",
     "plan.wallet": "Balance wallet", "plan.wallet_left": "≈{{n}} replies left · {{price}} / reply",
     "plan.topup": "Top up (+{{sum}} Demo)", "plan.topup_done": "Balance topped up: +{{sum}} (demo)",
-    "plan.start.f1": "3 000 AI replies a month", "plan.start.f2": "Instagram + Telegram",
-    "plan.start.f3": "After the limit it continues from Balance",
+    "plan.start.f1": "1 500 AI replies a month", "plan.start.f2": "Instagram + Telegram",
+    "plan.start.f3": "Continues with add-on packs",
     "plan.common": "In every plan: catalogue, stock, couriers, receipt control, team and reports",
-    "plan.biz.f1": "10 000 AI replies a month", "plan.biz.f2": "All channels: IG, TG, TG Business, web",
+    "plan.biz.f1": "7 000 AI replies a month", "plan.biz.f2": "All channels: IG, TG, TG Business, web",
     "plan.biz.f3": "Several staff members and roles",
     "plan.biz.f4": "Several staff members and roles",
-    "plan.pro.f1": "30 000 AI replies a month", "plan.pro.f2": "Several stores and warehouses",
+    "plan.pro.f1": "20 000 AI replies a month", "plan.pro.f2": "Several stores and warehouses",
     "plan.pro.f3": "All channels + a priority queue", "plan.pro.f4": "All channels + a priority queue",
     "plan.bal.f1": "For new shops — no monthly fee", "plan.bal.f2": "Top up the account, charged per reply",
     "plan.bal.f3": "One-tap top up when the balance runs low",
+    "plan.free.note": "To try it out",
+    "plan.free.f1": "100 AI replies a month", "plan.free.f2": "1 store · 1 channel · 20 products",
+    "plan.free.f3": "No card required",
     "side.balance": "Balance: {{sum}}", "side.ai_used": "{{used}} / {{limit}} AI replies",
 
     "limit.title": "Spam & limit protection", "limit.sub": "So a chatty customer cannot use up the store's AI limit",
@@ -7995,8 +8305,8 @@ const I18N = {
     "land.f5a": "Per product: views, chats, sales, conversion", "land.f5b": "7-day chart and channel split",
     "land.try_t": "Start by looking", "land.try_d": "A demo shop opens in one tap — no card and no sign-up needed.",
     "land.plans_kicker": "Pricing", "land.plans_title": "Pick the plan that fits you",
-    "land.plans_sub": "7 days free. No card required. Change any time.",
-    "land.per_month": "UZS / mo", "land.year_note": "Yearly billing −15%",
+    "land.plans_sub": "Free plan — 100 replies a month. 7 days free on paid plans, no card required.",
+    "land.per_month": "UZS / mo", "land.year_note": "Yearly billing −20%",
     /* product statistics */
     "ps.title": "Product statistics", "ps.sub": "Per product: views, chats, sales and conversion",
     "ps.views": "Views", "ps.chats": "Chats", "ps.orders": "Orders",
@@ -8008,7 +8318,7 @@ const I18N = {
     "ps.f1": "Viewed", "ps.f2": "Chat started", "ps.f3": "Ordered",
     "ps.empty": "No sales for this product yet — views and enquiries are being collected.",
     "ps.ch.ig": "Instagram", "ps.ch.tg": "Telegram", "ps.ch.pos": "POS",
-    "ps.foot": "Last {{n}} days · demo data", "ps.open": "Full analysis",
+    "ps.foot": "Last {{n}} days · demo data", "ps.foot_live": "Last {{n}} days · real data", "ps.open": "Full analysis",
     "ps.today": "Today", "ps.avg": "Average views per day",
     "ps.top": "Top product", "ps.link": "Open product",
     "niche.apparel": "Apparel", "niche.tech": "Electronics", "niche.beauty": "Beauty", "niche.food": "Food", "niche.other": "Other",
@@ -8711,6 +9021,76 @@ const I18N = {
     "prod.intake.new_var": "Создан новый вариант: {{variant}}",
     "prod.intake.exist_var": "Добавлено к существующему варианту: {{variant}}",
     "prod.intake.upload": "Загрузить фото", "prod.intake.sample": "Образец",
+
+    /* ✨ Добавить через AI — фото + чат */
+    "aia.cta": "Добавить через AI",
+    "aia.agent": "AI-агент SAVRIX",
+    "aia.title": "SAVRIX AI",
+    "aia.sub": "Загрузите фото или напишите обычными словами — добавлю товар и подскажу цифры продаж.",
+    "aia.hello": "Здравствуйте! Я AI-агент SAVRIX. Задавайте вопросы — добавим товар или поговорим о статистике?",
+    "aia.hello_store": "Здравствуйте, {{store}}! Я AI-агент SAVRIX. Задавайте вопросы — добавим товар или поговорим о статистике?",
+    "aia.snap_title": "Сегодня",
+    "aia.snap_today": "Выручка сегодня",
+    "aia.snap_week": "Последние 7 дней",
+    "aia.snap_orders": "{{paid}} оплачено / {{n}} заказов",
+    "aia.snap_pending": "Не оплачено",
+    "aia.snap_low": "Заканчивается",
+    "aia.snap_out": "{{n}} закончилось",
+    "aia.snap_top": "Лучше продаётся",
+    "aia.snap_hint": "Спросите «сколько продали сегодня?» — отвечу настоящими цифрами.",
+    "aia.snap_delta": "{{p}} ко вчера",
+    "aia.mic": "Говорить вместо печати",
+    "aia.mic_on": "Слушаю… нажмите, чтобы остановить",
+    "aia.mic_done": "Голос переведён в текст — нажмите отправить",
+    "aia.mic_err": "Не расслышал — попробуйте ещё раз или напишите",
+    "aia.mic_unsupported": "В этом браузере нет голосового ввода",
+    "aia.sample4": "Сколько продали сегодня?",
+    "aia.photos": "Фотографии товара",
+    "aia.photo_add": "Добавить фото",
+    "aia.photo_add_short": "Фото",
+    "aia.photo_del": "Удалить фото",
+    "aia.photo_max": "Все 6 фото добавлены",
+    "aia.photo_added": "Добавлено фото: {{n}}",
+    "aia.photo_only": "Отправил(а) фото: {{n}}",
+    "aia.hello": "Здравствуйте! Загрузите фото и опишите товар обычными словами — например: «Осталось 7 штук размера M, 3 чёрных и 4 белых, цена 180 тысяч». Я всё расставлю по местам.",
+    "aia.input_ph": "Осталось 7 шт. размера M, 3 чёрных, 4 белых, цена 180 тысяч",
+    "aia.send": "Отправить",
+    "aia.need_text": "Напишите сообщение или добавьте фото",
+    "aia.thinking": "AI анализирует…",
+    "aia.log_a11y": "Диалог с AI",
+    "aia.preview": "Что понял AI",
+    "aia.preview_sub": "Проверьте перед сохранением",
+    "aia.empty": "Пока данных нет — напишите первое сообщение.",
+    "aia.no_name": "Название не найдено",
+    "aia.price": "Цена",
+    "aia.price_missing": "Не указана",
+    "aia.total": "Всего на складе",
+    "aia.units": "шт.",
+    "aia.variants": "Размер · Цвет · Количество",
+    "aia.no_variants": "Варианты не разделены — будет один стандартный вариант.",
+    "aia.description": "Описание",
+    "aia.confidence": "Уверенность",
+    "aia.note_price": "Цена не названа — впишите её сами.",
+    "aia.note_stock": "Количество не названо — впишите остаток сами.",
+    "aia.note_name": "Название товара не определено — впишите его.",
+    "aia.save": "Сохранить на склад",
+    "aia.edit": "Редактировать",
+    "aia.saved": "{{name}} сохранён на склад",
+    "aia.need_name": "Название товара не определено — впишите в «Редактировать»",
+    "aia.err": "AI не смог ответить. Попробуйте ещё раз или введите вручную через «Редактировать».",
+    "aia.offline": "Демо-режим: ответ рассчитан в браузере",
+    "aia.std": "Стандарт",
+    "aia.reply_got": "Понял: {{name}}",
+    "aia.reply_total": "Всего {{n}} шт.",
+    "aia.r_price": "Цена {{p}}",
+    "aia.reply_price": "Цена изменена на {{p}}.",
+    "aia.reply_keep": "Остальные данные остались как были.",
+    "aia.reply_none": "Опишите товар — например: «Осталось 7 размера M, 3 чёрных, 4 белых, цена 180 тысяч».",
+    "aia.follow_hint": "Можно продолжать: «сделай цену 195 тысяч», «добавь 2 белых».",
+    "aia.sample1": "Осталось 7 шт. размера M, 3 чёрных, 4 белых, цена 180 тысяч",
+    "aia.sample2": "Чёрные кроссовки, 42 размер, 12 пар, 450 тысяч",
+    "aia.sample3": "Осталось 12 таких кремов, цена на фото",
+
     "prod.pick_photo": "Выберите фото",
     "prod.variant_count": "{{n}} вариантов", "prod.stock_total": "{{n}} шт",
 
@@ -8991,7 +9371,7 @@ const I18N = {
     "aic.perm_saved": "{{name}} — {{mode}}",
     "aic.w.refund": "возврат платежа",
 
-    "con.title": "Подключения", "con.sub": "Каналы, AI-модели, оплата и POS-системы",
+    "con.title": "Подключения", "con.sub": "Каналы сообщений — откуда приходят заказы",
     "con.search": "Поиск интеграций...", "con.add": "Добавить своё",
     "con.f.all": "Все", "con.f.connected": "Подключено", "con.f.ai": "AI-модели",
     "con.f.channels": "Каналы", "con.f.payment": "Оплата", "con.f.delivery": "Доставка",
@@ -9049,7 +9429,7 @@ const I18N = {
     "set.upgrade_btn": "Сменить тариф / Пополнить баланс", "set.group.account": "Аккаунт и приложение",
     "set.group.system": "Команда и система", "set.row.profile": "Профиль бизнеса", "set.row.profile_d": "Название, город, адрес, контакт оператора",
     "set.row.stores": "Магазины и филиалы", "set.row.stores_d": "Список, переключение, новый филиал",
-    "set.row.billing": "Тариф и баланс", "set.row.billing_d": "Лимит, перенос, пакеты и тарифы",
+    "set.row.billing": "Тариф и баланс", "set.row.billing_d": "Месячный лимит, пакеты и тарифы",
     "set.row.notif": "Уведомления", "set.row.notif_d": "Сигналы о лимите, фейковом чеке и новом заказе",
     "set.row.team": "Команда и роли", "set.row.team_d": "Сотрудники и таблица прав",
     "set.row.appearance": "Язык интерфейса", "set.row.appearance_d": "Язык приложения: узбекский, английский или русский",
@@ -9075,33 +9455,36 @@ const I18N = {
     "set.invite": "Добавить сотрудника", "set.saved": "Сохранено", "set.billing": "Оплата",
     "set.perm.dashboard": "Панель", "set.perm.chat": "Чат", "set.perm.products": "Товары",
     "set.perm.orders": "Заказы", "set.perm.payments": "Платежи", "set.perm.settings": "Настройки",
-    "planname.balance": "Баланс", "planname.start": "Старт", "planname.business": "Бизнес", "planname.pro": "Про",
+    "planname.free": "Free", "planname.balance": "Баланс", "planname.start": "Старт", "planname.business": "Бизнес", "planname.pro": "Про",
     "plan.money": "сум", "plan.month": "мес", "plan.per_month": "/мес",
     "plan.p.week": "Недельный", "plan.p.month": "Месячный", "plan.p.year": "Годовой",
     "plan.word.week": "нед", "plan.word.month": "мес",
-    "plan.year_save": "-15%", "plan.year_total": "{{sum}} в год", "plan.week_total": "{{sum}} в год (по неделям)",
+    "plan.year_save": "-20%", "plan.year_total": "{{sum}} в год", "plan.week_total": "{{sum}} в год (по неделям)", "plan.trial_badge": "7 дней бесплатно",
     "plan.ai_per": "{{n}} AI-ответов / {{period}}", "plan.used_month": "Использовано за месяц",
     "plan.cur_limit": "Текущий лимит", "plan.ai_used_short": "AI-ответов использовано",
     "plan.rollover": "Перенос с прошлого месяца: +{{n}} ответов", "plan.f.rollover": "Неиспользованные ответы переносятся на следующий месяц",
-    "plan.buy_hint": "Не хватает лимита? Купите пакет:", "plan.buy_1k": "+1 000 AI-ответов (35 000 сум)",
-    "plan.buy_5k": "+5 000 AI-ответов (150 000 сум)", "plan.buy_done": "Добавлено {{n}} AI-ответов · {{sum}} (демо)",
+    "plan.buy_hint": "Не хватает лимита? Купите пакет:", "plan.buy_500": "+500 AI-ответов (10 000 сум)", "plan.buy_1k": "+1 000 AI-ответов (18 000 сум)",
+    "plan.buy_5k": "+5 000 AI-ответов (75 000 сум)", "plan.buy_10k": "+10 000 AI-ответов (130 000 сум)", "plan.buy_done": "Добавлено {{n}} AI-ответов · {{sum}} (демо)",
     "plan.payg_short": "Без оплаты",
     "plan.payg_note": "Без месячной платы · каждый ответ AI ≈{{price}}",
     "plan.start.note": "Для небольшого магазина",
     "plan.business.note": "Выбирают чаще всего",
     "plan.pro.note": "Для сети и команды",
-    "plan.ai_used": "AI-ответы за месяц", "plan.ai_left": "Осталось {{n}} ответов · после лимита — из Баланса",
+    "plan.ai_used": "AI-ответы за месяц", "plan.ai_left": "Осталось {{n}} ответов · сброс 1-го числа каждого месяца",
     "plan.wallet": "Баланс кошелька", "plan.wallet_left": "≈{{n}} ответов · {{price}} / ответ",
     "plan.topup": "Пополнить (+{{sum}} демо)", "plan.topup_done": "Баланс пополнен: +{{sum}} (демо)",
-    "plan.start.f1": "3 000 AI-ответов в месяц", "plan.start.f2": "Instagram + Telegram",
-    "plan.start.f3": "После лимита — продолжение из Баланса",
+    "plan.start.f1": "1 500 AI-ответов в месяц", "plan.start.f2": "Instagram + Telegram",
+    "plan.start.f3": "Продолжение с пакетами ответов",
     "plan.common": "Во всех тарифах: каталог, склад, курьеры, контроль чеков, команда и отчёты",
-    "plan.biz.f1": "10 000 AI-ответов в месяц", "plan.biz.f2": "Все каналы: IG, TG, TG Business, сайт",
+    "plan.biz.f1": "7 000 AI-ответов в месяц", "plan.biz.f2": "Все каналы: IG, TG, TG Business, сайт",
     "plan.biz.f3": "Несколько сотрудников и ролей",
     "plan.biz.f4": "Несколько сотрудников и ролей",
-    "plan.pro.f1": "30 000 AI-ответов в месяц", "plan.pro.f2": "Несколько магазинов и складов",
+    "plan.pro.f1": "20 000 AI-ответов в месяц", "plan.pro.f2": "Несколько магазинов и складов",
     "plan.pro.f3": "Все каналы + приоритетная очередь", "plan.pro.f4": "Все каналы + приоритетная очередь",
     "plan.bal.f1": "Для новых магазинов — без месячной платы", "plan.bal.f2": "Пополняете счёт, с каждого ответа списывается",
+    "plan.free.note": "Чтобы попробовать",
+    "plan.free.f1": "100 AI-ответов в месяц", "plan.free.f2": "1 магазин · 1 канал · 20 товаров",
+    "plan.free.f3": "Карта не нужна",
     "plan.bal.f3": "Пополнение в один клик, когда баланс кончается",
     "side.balance": "Баланс: {{sum}}", "side.ai_used": "{{used}} / {{limit}} AI-ответов",
 
@@ -9202,8 +9585,8 @@ const I18N = {
     "land.f5a": "По товару: просмотры, чаты, продажи, конверсия", "land.f5b": "График за 7 дней и разбивка по каналам",
     "land.try_t": "Начните с просмотра", "land.try_d": "Демо-магазин открывается одним нажатием — без карты и регистрации.",
     "land.plans_kicker": "Тарифы", "land.plans_title": "Выберите подходящий тариф",
-    "land.plans_sub": "7 дней бесплатно. Карта не нужна. Меняйте в любое время.",
-    "land.per_month": "сум / мес", "land.year_note": "При годовой оплате −15%",
+    "land.plans_sub": "Бесплатный план — 100 ответов в месяц. На платных тарифах 7 дней бесплатно, карта не нужна.",
+    "land.per_month": "сум / мес", "land.year_note": "При годовой оплате −20%",
     /* статистика товаров */
     "ps.title": "Статистика товаров", "ps.sub": "По каждому товару: просмотры, чаты, продажи и конверсия",
     "ps.views": "Просмотры", "ps.chats": "Чаты", "ps.orders": "Заказы",
@@ -9215,7 +9598,7 @@ const I18N = {
     "ps.f1": "Просмотрели", "ps.f2": "Начали чат", "ps.f3": "Оформили заказ",
     "ps.empty": "Продаж по этому товару пока нет — просмотры и запросы собираются.",
     "ps.ch.ig": "Instagram", "ps.ch.tg": "Telegram", "ps.ch.pos": "Касса",
-    "ps.foot": "Последние {{n}} дней · демо-данные", "ps.open": "Полный анализ",
+    "ps.foot": "Последние {{n}} дней · демо-данные", "ps.foot_live": "Последние {{n}} дней · реальные данные", "ps.open": "Полный анализ",
     "ps.today": "Сегодня", "ps.avg": "Просмотров в день в среднем",
     "ps.top": "Топ товар", "ps.link": "Открыть товар",
     "niche.apparel": "Одежда", "niche.tech": "Техника", "niche.beauty": "Косметика", "niche.food": "Продукты", "niche.other": "Другое",
@@ -9460,8 +9843,11 @@ async function apiFetchOnce(path, opts) {
 function svxAiQuota() {
   return apiFetch(API_V1 + "/ai/quota", { timeout: 30000 });
 }
-function svxAiChat(turns, system) {
-  return apiFetch(API_V1 + "/ai/chat", { method: "POST", body: { turns: turns, system: system }, timeout: 45000 });
+function svxAiChat(turns, system, scope) {
+  const body = { turns: turns, system: system };
+  /* «owner» — egasining AI paneli: savdo raqamlari tizim promptiga serverda qo'shiladi */
+  if (scope) body.scope = scope;
+  return apiFetch(API_V1 + "/ai/chat", { method: "POST", body: body, timeout: 45000 });
 }
 
 /* ---------- P2P chek tekshiruvi ---------- */
@@ -9695,7 +10081,7 @@ function svxVariantLabel(v) {
 }
 function svxMapProduct(p) {
   const cat = p.category || "other";
-  const images = (p.images || []).filter((x) => /^https?:/i.test(String(x)));
+  const images = (p.images || []).filter((x) => /^(https?:|data:image\/)/i.test(String(x)));
   const variants = (p.variants || []).map((v) => {
     const attrs = v.attributes || {};
     let size = attrs.size == null ? "" : String(attrs.size);
@@ -10968,16 +11354,18 @@ const SEED = {
     { tool: "get_delivery_quote", ms: 47, mins: 3 }
   ],
 
-  /* Tariflar (so'mda). price = oylik, weekly = haftalik, yearly = yillik rejimdagi oylik narx (-15%).
-     aiLimit = oylik AI javob; limit tugasa Balansdan davom etadi. rollover = o'tgan oydan o'tgan javoblar. */
+  /* Tariflar (so'mda) — Macho #42499: Free · Start · Biznes · Pro.
+     price = oylik, weekly = haftalik, yearly = yillik to'lovdagi oylik narx (−20%).
+     aiLimit = oylik AI javob; har oy 1-sanada tiklanadi, ishlatilmagan javob
+     keyingi oyga o'tmaydi (#42467). Qo'shimcha paket: 500 · 1 000 · 5 000 · 10 000. */
   plans: [
-    { id: "balance", name: "Balans", price: 0, payg: true, aiLimit: 0, used: 0, rollover: 0, extra: 0,
-      features: ["plan.bal.f1", "plan.bal.f2", "plan.bal.f3"], current: false },
-    { id: "start", name: "Start", price: 99900, weekly: 29900, yearly: 84900, aiLimit: 3000, weeklyLimit: 750, used: 1240, rollover: 120, extra: 0,
+    { id: "free", name: "Free", price: 0, weekly: 0, yearly: 0, aiLimit: 100, weeklyLimit: 25, used: 0, rollover: 0, extra: 0,
+      features: ["plan.free.f1", "plan.free.f2", "plan.free.f3"], current: false },
+    { id: "start", name: "Start", price: 49900, weekly: 14970, yearly: 39920, aiLimit: 1500, weeklyLimit: 375, used: 420, rollover: 0, extra: 0,
       features: ["plan.start.f1", "plan.start.f2", "plan.start.f3"], current: false },
-    { id: "business", name: "Biznes", price: 299000, weekly: 89900, yearly: 254150, aiLimit: 10000, weeklyLimit: 2500, used: 4800, rollover: 420, extra: 0,
+    { id: "business", name: "Biznes", price: 149900, weekly: 44970, yearly: 119920, aiLimit: 7000, weeklyLimit: 1750, used: 1200, rollover: 0, extra: 0,
       features: ["plan.biz.f1", "plan.biz.f2", "plan.biz.f3"], current: true },
-    { id: "pro", name: "Pro", price: 500000, weekly: 139900, yearly: 425000, aiLimit: 30000, weeklyLimit: 7500, used: 12480, rollover: 950, extra: 0,
+    { id: "pro", name: "Pro", price: 299900, weekly: 89970, yearly: 239920, aiLimit: 20000, weeklyLimit: 5000, used: 0, rollover: 0, extra: 0,
       features: ["plan.pro.f1", "plan.pro.f2", "plan.pro.f3"], current: false }
   ],
 
@@ -11631,6 +12019,8 @@ const ui = {
   visionScan: false,
   modal: null,
   intake: { photo: null, name: "", qty: "", size: "", color: "", price: "", cost: "", category: "accessories", sku: "", pid: null },
+  /* «✨ AI orqali qo'shish» paneli: rasmlar, suhbat va AI tayyorlagan qoralama */
+  aiAdd: null,
   notifOpen: false,
   ideas: 0,
   dashFilter: "all",
@@ -11829,7 +12219,8 @@ const P = {
   shield: '<path d="M12 3l7 3v6c0 4.3-2.9 7.7-7 9-4.1-1.3-7-4.7-7-9V6z"/><path d="m9 12 2 2 4-4"/>',
   grid: '<rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/>',
   logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
-  dots: '<circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/>'
+  dots: '<circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/>',
+  mic: '<rect x="9" y="2.6" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/>'
 };
 function icon(name, size, cls) {
   const d = P[name] || P.spark;
@@ -13018,7 +13409,7 @@ function sidebarHTML() {
      o'sha raqamni ko'rsatadi, aks holda demo qiymat qoladi */
   const liveQ = state.aiQuota && state.aiQuota.live ? state.aiQuota : null;
   const sidePrice = curPlan.payg ? t("plan.payg_short") : fmtMoney(curPlan.price) + t("plan.per_month");
-  const sideTotal = liveQ ? (liveQ.limit || 0) : (curPlan.aiLimit || 0) + (curPlan.extra || 0) + (curPlan.rollover || 0);
+  const sideTotal = liveQ ? (liveQ.limit || 0) : (curPlan.aiLimit || 0) + (curPlan.extra || 0);
   const sideUsed = liveQ ? (liveQ.used || 0) : curPlan.used;
   const sidePct = curPlan.payg ? walletPct() : Math.min(100, Math.round((sideUsed / Math.max(1, sideTotal)) * 100));
   const sideUsage = curPlan.payg
@@ -13037,7 +13428,7 @@ function sidebarHTML() {
   const rail = railActive();
   return '<aside class="sidebar' + (rail ? " rail" : "") + '" id="sidebar" data-rail="' + (rail ? "1" : "0") + '">' +
     '<div class="side-head">' +
-      '<div class="brand"><div class="brand-mark">' + brandS(22) + "</div>" +
+      '<div class="brand"><div class="brand-mark">' + brandImg(34) + "</div>" +
         '<div class="brand-txt"><div class="brand-name">SAVRIX</div><div class="brand-sub">' + esc(t("app.tagline")) + "</div></div></div>" +
       '<button type="button" class="side-rail-btn" data-act="rail" aria-label="' + esc(t(rail ? "rail.expand" : "rail.collapse")) + '">' +
         icon(rail ? "chevright" : "chevleft", 15) + "</button>" +
@@ -13092,7 +13483,7 @@ function adminSidebarHTML() {
   const initial = (who.name || "A").trim().charAt(0).toUpperCase();
   return '<aside class="sidebar adm-side" id="sidebar" data-rail="0">' +
     '<div class="side-head adm-side-head">' +
-      '<div class="brand"><div class="brand-mark">' + brandS(22) + "</div>" +
+      '<div class="brand"><div class="brand-mark">' + brandImg(34) + "</div>" +
         '<div class="brand-txt"><div class="brand-name">SAVRIX</div><div class="brand-sub">' + esc(t("adm.shell_badge")) + "</div></div></div>" +
     "</div>" +
     '<div class="adm-side-id">' +
@@ -13181,6 +13572,8 @@ function topbarHTML() {
       : "") +
     '<div class="crumb"><h1><span class="hide-mobile">' + esc(t("page." + ui.page + ".title")) + '</span><span class="only-mobile">' + esc(t("short." + ui.page)) + "</span></h1><p>" + esc(t("page." + ui.page + ".sub")) + "</p></div>" +
     '<div class="topbar-spacer"></div>' +
+    /* SAVRIX AI agenti — qidiruv (🔍) tugmasining chap tomonida (Macho #42142) */
+    (roleId() === "courier" ? "" : '<button class="icon-btn ai-agent-btn" data-act="aia_open" title="' + esc(t("aia.agent")) + '" aria-label="' + esc(t("aia.agent")) + '">' + aiLogoSVG(19) + '<span class="ai-agent-tx">AI</span></button>') +
     (roleId() === "courier" ? "" : '<div class="searchbox" id="gs-wrap">' + icon("search", 16) +
       '<input id="gsearch" placeholder="' + esc(t("c.search_ph")) + '" aria-label="' + esc(t("c.search")) + '" autocomplete="off"><kbd>⌘K</kbd>' +
       '<div class="gs-res search-res" id="gs-res" role="listbox" aria-label="' + esc(t("c.search")) + '" hidden></div></div>') +
@@ -13201,6 +13594,25 @@ function topbarHTML() {
 /* Brend belgisi — geometrik abstrakt «S» monogrami (yagona chiziqli, boshqa belgi yo'q).
    Bir xil shakl kirish sahifasidagi animatsiyali logotipda ham ishlatiladi. */
 const BRAND_S_D = "M35 14A10 10 0 1 0 24 25A10 10 0 1 1 13 36";
+/* SAVRIX AI belgisi — to'rt qirrali yulduz (sparkle). Yuqori paneldagi AI tugmasi,
+   AI paneli sarlavhasi va xabarlarda ishlatiladi. */
+function aiLogoSVG(size, cls) {
+  return '<svg class="' + (cls || "ai-logo") + '" width="' + (size || 18) + '" height="' + (size || 18) + '" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+    '<defs><linearGradient id="aig" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#6EE7B7"/><stop offset="1" stop-color="#10B981"/></linearGradient></defs>' +
+    '<path d="M10.6 2.6c.5 4.1 1.8 6.3 5.2 7.3-3.4 1-4.7 3.2-5.2 7.3-.5-4.1-1.8-6.3-5.2-7.3 3.4-1 4.7-3.2 5.2-7.3z" fill="url(#aig)"/>' +
+    '<path d="M17.6 13.4c.3 2.1 1 3.2 2.7 3.7-1.7.5-2.4 1.6-2.7 3.7-.3-2.1-1-3.2-2.7-3.7 1.7-.5 2.4-1.6 2.7-3.7z" fill="url(#aig)" opacity=".72"/>' +
+  "</svg>";
+}
+/* rasmiy logotip (Macho #42599): PIL bilan kesilgan PNG.  Rasm yuklanmasa,
+   eski SVG «S» zaxira sifatida qoladi (u faqat img yo'q bo'lganda ko'rinadi). */
+function brandImg(size, cls) {
+  const s = size || 34;
+  return '<img class="brand-img' + (cls ? " " + cls : "") + '" src="assets/savrix-mark-192.png" alt=""' +
+    ' width="' + s + '" height="' + s + '" decoding="async" onerror="this.remove()">' +
+    '<span class="brand-svg" aria-hidden="true">' + brandS(s, "brand-s") + "</span>";
+}
+
 function brandS(size, cls) {
   return '<svg class="' + (cls || "brand-s") + '" width="' + size + '" height="' + size + '" viewBox="0 0 48 48" fill="none" aria-hidden="true">' +
     '<g transform="translate(24 24) scale(0.96) translate(-24 -25)">' +
@@ -13329,11 +13741,12 @@ function landPreviewHTML() {
 }
 function landPlanCard(pid, hot) {
   const pl = (state.plans || []).find((x) => x.id === pid) || { price: 0 };
-  const year = pl.yearly || Math.round((pl.price || 0) * 0.85);
+  const year = pl.yearly || Math.round((pl.price || 0) * 0.8);
   const feats = pl.features || [];
   return '<article class="land-plan' + (hot ? " hot" : "") + '">' +
     '<div class="lp-name"><b>' + esc(t("planname." + pid)) + '</b>' +
       (hot ? '<span class="chip green">' + esc(t("plan.business.note")) + "</span>" : '<span class="chip slate">' + esc(t("plan." + (pid === "start" ? "start" : pid) + ".note")) + "</span>") +
+      '<span class="chip slate lp-trial">' + icon("clock", 10) + esc(t("plan.trial_badge")) + "</span>" +
     "</div>" +
     '<div class="lp-price"><b>' + esc(fmtNum(pl.price || 0)) + '</b><span>' + esc(t("land.per_month")) + "</span></div>" +
     /* yillik to'lovda oylik ekvivalent aniq ko'rinadi: «84 900 so'm / oy · Yillik to'lovda −15%» */
@@ -13344,7 +13757,9 @@ function landPlanCard(pid, hot) {
 }
 function landingHTML() {
   return '<header class="land-top"><div class="land-top-in">' +
-      '<div class="land-brand">' + brandS(26, "land-s") + "<b>SAVRIX</b></div>" +
+      '<div class="land-brand">' +
+        '<img class="land-logo" src="assets/savrix-logo.png" alt="SAVRIX — Smart commerce, AI powered" height="30" decoding="async" onerror="this.remove()">' +
+        "</div>" +
       '<nav class="land-nav" aria-label="SAVRIX">' +
         '<button type="button" data-act="land_go" data-sec="feats">' + esc(t("land.nav.features")) + "</button>" +
         '<button type="button" data-act="land_go" data-sec="plans">' + esc(t("land.nav.plans")) + "</button>" +
@@ -13393,7 +13808,7 @@ function landingHTML() {
 /* 1-qadam: soha tanlash (ro'yxatdan o'tishdan oldin) */
 function nicheStepHTML() {
   return '<div class="auth-card land-step">' +
-    '<div class="auth-top"><span class="auth-mark">' + brandS(18, "auth-mark-s") + '<b>SAVRIX</b></span>' +
+    '<div class="auth-top"><span class="auth-mark">' + brandImg(20) + '<b>SAVRIX</b></span>' +
       '<span class="chip slate">' + esc(t("land.step", { n: 1 })) + "</span>" + authLangSeg() + "</div>" +
     '<h1>' + esc(t("land.niche_title")) + "</h1>" +
     '<p class="auth-sub">' + esc(t("land.niche_sub")) + "</p>" +
@@ -13445,7 +13860,7 @@ function authCardHTML(signup) {
   /* Kirish: faqat email + parol (kod emailga keladi) — uzun forma yo'q.
      Ro'yxatdan o'tish: nomi, telefon, email, parol (soha oldingi qadamda tanlangan). */
   return '<div class="auth-card auth-card-sm">' +
-    '<div class="auth-top"><span class="auth-mark">' + brandS(18, "auth-mark-s") + '<b>SAVRIX</b></span>' +
+    '<div class="auth-top"><span class="auth-mark">' + brandImg(20) + '<b>SAVRIX</b></span>' +
       (signup ? '<span class="chip slate">' + esc(t("land.step", { n: 2 })) + "</span>" : "") + authLangSeg() + "</div>" +
     '<h1>' + esc(t(signup ? "auth.signup_title" : "auth.title")) + "</h1>" +
     '<p class="auth-sub">' + esc(t(signup ? "land.signup_sub" : "land.signin_sub")) + "</p>" +
@@ -16164,7 +16579,7 @@ function saveProductDraft() {
 
   /* ---------- jonli rejim: serverdagi haqiqiy katalog ---------- */
   if (typeof SVX !== "undefined" && SVX.live) {
-    const imgs = (d.photos || []).filter((x) => /^https?:/i.test(String(x)));
+    const imgs = (d.photos || []).filter((x) => /^(https?:|data:image\/)/i.test(String(x)));
     const liveVars = vars.map((v) => ({
       name: [v.color ? colorName(v.color) : "", v.size ? String(v.size) : ""].filter(Boolean).join(" · ") || t("live.std_variant"),
       sku: "",
@@ -16525,8 +16940,8 @@ PAGES.products = function () {
     "</div>",
     '<div class="pt-acts">' +
       viewSeg("prod", ui.prodView) +
-      '<button class="btn btn-ghost" data-act="intake_open" title="' + esc(t("prod.ai")) + '">' + icon("upload", 16) +
-        '<span class="pt-tx">' + esc(t("prod.ai_short")) + "</span></button>" +
+      '<button class="btn btn-soft aia-cta" data-act="aia_open" title="' + esc(t("aia.cta")) + '" aria-label="' + esc(t("aia.cta")) + '">' + icon("spark", 16) +
+        '<span class="pt-tx">' + esc(t("aia.cta")) + "</span></button>" +
       '<button class="btn btn-ghost" data-act="csv_export" title="' + esc(t("inv.export")) + '" aria-label="' + esc(t("inv.export")) + '">' +
         icon("download", 16) + '<span class="pt-tx">' + esc(t("inv.export")) + "</span></button>" +
       '<button class="btn btn-primary" data-act="prod_add">' + icon("plus", 16) + esc(t("prod.add")) + "</button>" +
@@ -17220,8 +17635,11 @@ function rcptWire() {
 }
 
 /* ---------------- payments ---------------- */
+/* To'lov sahifasi: yuqoridagi ogohlantirish, Payme/Click/Uzum kartalari va
+   P2P chek bloki olib tashlandi (#42334) — sahifa to'g'ridan-to'g'ri bugungi
+   raqamlardan boshlanadi. Provayder hisoboti Panel'dagi «To'lov» kartalaridan
+   ochiladi; chek tekshiruvi kodi va API joyida qoladi. */
 PAGES.payments = function () {
-  const providers = PAY_PROVIDERS;
   const todayTx = state.payments.filter((p) => sameDay(p.createdAt || ts(), ts()));
   const collected = todayTx.filter((p) => p.status === "paid").reduce((a, p) => a + p.amount, 0);
   const pending = state.payments.filter((p) => p.status === "pending").reduce((a, p) => a + p.amount, 0);
@@ -17236,24 +17654,7 @@ PAGES.payments = function () {
       '<td class="right">' + (p.status === "pending" ? '<button class="btn btn-soft btn-sm" data-act="pay_sim" data-id="' + p.id + '">' + icon("zap", 13) + esc(t("pay.simulate")) + "</button>" : "") + "</td></tr>";
   }).join("");
 
-  return pageHead('<span class="chip amber"><i></i>' + esc(t("pay.security")) + "</span>",
-    '<button class="btn btn-ghost" data-act="nav" data-page="connectors">' + icon("connectors", 16) + esc(t("nav.connectors")) + "</button>") +
-  '<div class="grid g3">' + providers.map((pr) => {
-    const on = providerConnected(pr.id);
-    return '<div class="provider' + (pr.soon ? " soon" : "") + '"><div class="logo pay-logo pay-logo-' + pr.id + '">' + payBrandSVG(pr.id) + "</div>" +
-      '<div style="flex:1;min-width:0"><div class="row"><b>' + esc(pr.name) + "</b>" +
-      '<span class="spacer"></span>' + (pr.soon
-        ? '<span class="chip amber soon-chip"><i></i>' + esc(t("pay.soon")) + "</span>"
-        : on ? '<span class="chip green"><i></i>' + esc(t("c.connected")) + "</span>" : '<span class="chip slate"><i></i>' + esc(t("c.not_connected")) + "</span>") + "</div>" +
-      '<p>' + esc(t("pay.merchant")) + ": " + pr.merchant + " · " + esc(t("pay.fee")) + " " + pr.feeLabel + "</p>" +
-      '<div class="foot"><span class="chip slate">' + esc(t("pay.mode")) + ": " + esc(t("pay.test")) + '</span>' +
-      '<span class="spacer"></span>' +
-      '<button class="btn btn-ghost btn-sm" data-act="provider_open" data-id="' + pr.id + '">' + esc(t("dash.pay.open")) + icon("chevright", 12) + "</button></div></div></div>";
-  }).join("") + "</div>" +
-
-  (((typeof SVX !== "undefined" && SVX.live && SVX.token) ? receiptCardHTML() : fraudBlockHTML())) +
-
-  '<div class="grid g3 mt16">' +
+  return '<div class="grid g3">' +
     kpiCard("cash", t("pay.total_in"), fmtMoney(collected), "#ECFDF5", "#047857") +
     kpiCard("clock", t("pay.total_pending"), fmtMoney(pending), "#FFFBEB", "#B45309") +
     kpiCard("refresh", t("pay.total_refund"), fmtMoney(refunded), "#FEF2F2", "#B91C1C") +
@@ -18376,15 +18777,18 @@ function connectorCard(c) {
           (on ? esc(t("c.disconnect")) : icon("link", 13) + esc(t("c.connect"))) + "</button>") + "</div></div>";
 }
 
+/* Integratsiyalar: faqat messenjer kanallari ko'rinadi (#42355, #42382).
+   Payme / Click / Uzum / POS-ERP kartalari, bo'sh filtr chiplari va pastdagi
+   texnik chiplar qatori olib tashlandi — sahifada bo'sh joy qolmaydi. */
 PAGES.connectors = function () {
   const q = norm(ui.conQuery || "");
   const list = state.connectors.filter((c) => {
+    if (c.cat !== "channels") return false;
     if (ui.conFilter === "connected" && !connectorOn(c)) return false;
-    if (["channels", "payment", "delivery", "pos"].includes(ui.conFilter) && c.cat !== ui.conFilter) return false;
     if (q && norm(c.name + " " + (t(c.custom ? c.desc : "con." + c.id))).indexOf(q) < 0) return false;
     return true;
   });
-  const pills = [["all", "con.f.all"], ["connected", "con.f.connected"], ["channels", "con.f.channels"], ["payment", "con.f.payment"], ["pos", "con.f.pos"]];
+  const pills = [["all", "con.f.all"], ["connected", "con.f.connected"]];
   return pageHead(
     '<div class="searchbox" style="width:250px">' + icon("search", 15) +
       '<input id="con-search" placeholder="' + esc(t("con.search")) + '" value="' + esc(ui.conQuery) + '"></div>',
@@ -18394,10 +18798,7 @@ PAGES.connectors = function () {
     '<div class="spacer"></div><span class="chip green"><i></i>' + state.connectors.filter(connectorOn).length + " " + esc(t("c.connected").toLowerCase()) + "</span></div>" +
     '<div class="card-b"><div class="pills mb12">' + pills.map((p) =>
       '<button class="pill' + (ui.conFilter === p[0] ? " on" : "") + '" data-act="con_filter" data-f="' + p[0] + '">' + esc(t(p[1])) + "</button>").join("") + "</div>" +
-      '<div class="connector-grid">' + (list.length ? list.map(connectorCard).join("") : '<div class="empty">' + esc(t("con.no_results")) + "</div>") + "</div></div></div>" +
-  '<div class="card mt16 con-note"><div class="card-b row wrap" style="gap:8px"><span class="chip slate">Meta Graph API</span><span class="chip slate">Bot API</span><span class="chip slate">Telegram Business API</span>' +
-    '<span class="chip slate">Payme Merchant API</span><span class="chip slate">Click Shop API</span>' +
-    '<span class="chip amber"><i></i>' + esc(t("ai.rule.noprice")) + "</span></div></div>";
+      '<div class="connector-grid">' + (list.length ? list.map(connectorCard).join("") : '<div class="empty">' + esc(t("con.no_results")) + "</div>") + "</div></div></div>";
 };
 
 /* ---------------- settings: Claude uslubidagi guruhlangan ro'yxat ---------------- */
@@ -18422,7 +18823,7 @@ function settingsIndex() {
         '<span class="chip ' + (cur.payg ? "slate" : "green") + '"><i></i>' + esc(planLine) + "</span>" +
       "</div>" +
       '<div class="set-promo"><div class="sp-head"><b>' + esc(t("set.upgrade_title")) + "</b><p>" + esc(t("set.upgrade_sub")) + "</p></div>" +
-        '<div class="sp-meta"><span>' + icon("ai", 12) + esc(t("plan.used_month")) + ": <b>" + esc(fmtNum(cur.used || 0)) + " / " + esc(fmtNum((cur.aiLimit || 0) + (cur.extra || 0) + (cur.rollover || 0))) + "</b></span>" +
+        '<div class="sp-meta"><span>' + icon("ai", 12) + esc(t("plan.used_month")) + ": <b>" + esc(fmtNum(cur.used || 0)) + " / " + esc(fmtNum((cur.aiLimit || 0) + (cur.extra || 0))) + "</b></span>" +
           (cur.payg ? '<span>' + icon("cash", 12) + esc(t("plan.wallet")) + ": <b>" + esc(fmtMoney(state.wallet.balance)) + "</b></span>" : "") + "</div>" +
         '<button class="btn btn-primary btn-sm" data-act="set_sec" data-sec="billing">' + icon("cash", 14) + esc(t("set.upgrade_btn")) + "</button></div>" +
     "</div>" +
@@ -18602,7 +19003,8 @@ function settingsBilling() {
   const cur = currentPlan();
   const period = ui.planPeriod || "monthly";
   const periodWord = period === "weekly" ? t("plan.word.week") : t("plan.word.month");
-  const usedTotal = (p) => (p.aiLimit || 0) + (p.extra || 0) + (p.rollover || 0);
+  /* oylik limit — ishlatilmagan javoblar keyingi oyga o'tmaydi (#42467) */
+  const usedTotal = (p) => (p.aiLimit || 0) + (p.extra || 0);
   const totalLeft = (p) => Math.max(0, usedTotal(p) - (p.used || 0));
   const periodPills = [["weekly", "plan.p.week"], ["monthly", "plan.p.month"], ["yearly", "plan.p.year"]].map((x) =>
     '<button class="pill' + (period === x[0] ? " on" : "") + '" data-act="plan_period" data-p="' + x[0] + '">' + esc(t(x[1])) +
@@ -18615,11 +19017,13 @@ function settingsBilling() {
     const usage = p.payg
       ? '<div class="plan-usage"><div class="pu-top"><span>' + esc(t("plan.wallet")) + "</span><b>" + esc(fmtMoney(state.wallet.balance)) + "</b></div>" +
         '<span class="prog-bar"><i style="--w:' + pct + '%"></i></span>' +
-        '<div class="pu-foot">' + esc(t("plan.wallet_left", { n: fmtNum(Math.floor(state.wallet.balance / state.wallet.perReply)), price: fmtMoney(state.wallet.perReply) })) + "</div></div>"
+        '<div class="pu-foot">' + esc(t("plan.wallet_left", {
+          n: fmtNum(state.wallet.perReply > 0 ? Math.floor(state.wallet.balance / state.wallet.perReply) : 0),
+          price: fmtMoney(state.wallet.perReply)
+        })) + "</div></div>"
       : '<div class="plan-usage"><div class="pu-top"><span>' + esc(t("plan.used_month")) + "</span><b>" + esc(fmtNum(p.used || 0)) + " / " + esc(fmtNum(total)) + "</b></div>" +
         '<span class="prog-bar' + (pct >= 80 ? " warm" : "") + '"><i style="--w:' + pct + '%"></i></span>' +
-        '<div class="pu-foot">' + esc(t("plan.ai_left", { n: fmtNum(totalLeft(p)) })) +
-          ((p.rollover || 0) > 0 ? '<span class="pu-roll">' + icon("trend", 10) + esc(t("plan.rollover", { n: fmtNum(p.rollover) })) + "</span>" : "") + "</div></div>";
+        '<div class="pu-foot">' + esc(t("plan.ai_left", { n: fmtNum(totalLeft(p)) })) + "</div></div>";
     let price, extraLine;
     if (p.payg) {
       price = '<div class="price sm">0<span> ' + esc(t("plan.money")) + "</span></div>" +
@@ -18640,15 +19044,16 @@ function settingsBilling() {
     }
     const limitLine = p.payg ? ""
       : '<li class="plan-ai-line">' + icon("ai", 15) + esc(t("plan.ai_per", { n: fmtNum(periodLimit), period: periodWord })) + "</li>";
-    const feats = p.features.map((f) => "<li>" + icon("check", 15) + esc(t(f)) + "</li>").join("") +
-      (p.payg ? "" : "<li>" + icon("refresh", 15) + esc(t("plan.f.rollover")) + "</li>");
+    const feats = p.features.map((f) => "<li>" + icon("check", 15) + esc(t(f)) + "</li>").join("");
     return '<div class="plan' + (p.current ? " current" : "") + " plan-" + p.id + '">' + (p.current ? '<div class="ribbon">' + esc(t("set.current")) + "</div>" : "") +
       "<h3>" + esc(t("planname." + p.id)) + "</h3>" +
       price + (extraLine || "") + usage +
-      "<ul>" + limitLine + feats + "</ul>" +
+      "<ul>" + limitLine + (p.id === "free" ? "" : '<li class="plan-trial-line">' + icon("clock", 15) + esc(t("plan.trial_badge")) + "</li>") + feats + "</ul>" +
       '<div class="plan-cta">' +
         (isOwner()
-          ? (p.payg ? '<button class="btn btn-soft" data-act="wallet_topup">' + icon("plus", 14) + esc(t("plan.topup", { sum: fmtMoney(30000) })) + "</button>" : "") +
+          ? (p.payg && !(typeof SVX !== "undefined" && SVX.live)
+              ? '<button class="btn btn-soft" data-act="wallet_topup">' + icon("plus", 14) + esc(t("plan.topup", { sum: fmtMoney(30000) })) + "</button>"
+              : "") +
             '<button class="btn ' + (p.current ? "btn-ghost" : "btn-primary") + '" data-act="plan" data-id="' + p.id + '">' + esc(p.current ? t("set.current") : t("set.choose")) + "</button>"
           : '<span class="chip green staff-plan"><i></i>' + esc(t("plan.staff_active")) + "</span>") +
       "</div></div>";
@@ -18660,12 +19065,13 @@ function settingsBilling() {
     '<div class="lt-main"><div class="lt-top"><span class="lt-k">' + icon("ai", 12) + esc(t("plan.cur_limit")) + "</span>" +
       '<span class="chip green"><i></i>' + esc(t("planname." + cur.id)) + (cur.payg ? "" : " · " + esc(fmtMoney(cur.price)) + esc(t("plan.per_month"))) + "</span></div>" +
       '<div class="lt-nums"><b>' + esc(fmtNum(cur.used || 0)) + " / " + esc(fmtNum(curTotal)) + '</b> <span>' + esc(t("plan.ai_used_short")) + "</span>" +
-        ((cur.rollover || 0) > 0 ? '<span class="chip lime">' + icon("trend", 10) + esc(t("plan.rollover", { n: fmtNum(cur.rollover) })) + "</span>" : "") +
         ((cur.extra || 0) > 0 ? '<span class="chip violet">' + icon("plus", 10) + "+" + esc(fmtNum(cur.extra)) + "</span>" : "") + "</div>" +
       '<span class="prog-bar"><i style="--w:' + curPct + '%"></i></span></div>' +
     (cur.payg ? "" : '<div class="lt-buy"><span class="tiny muted">' + esc(t("plan.buy_hint")) + "</span>" +
+      '<button class="btn btn-soft btn-sm" data-act="plan_buy" data-n="500">' + icon("plus", 13) + esc(t("plan.buy_500")) + "</button>" +
       '<button class="btn btn-soft btn-sm" data-act="plan_buy" data-n="1000">' + icon("plus", 13) + esc(t("plan.buy_1k")) + "</button>" +
-      '<button class="btn btn-soft btn-sm" data-act="plan_buy" data-n="5000">' + icon("plus", 13) + esc(t("plan.buy_5k")) + "</button></div>") +
+      '<button class="btn btn-soft btn-sm" data-act="plan_buy" data-n="5000">' + icon("plus", 13) + esc(t("plan.buy_5k")) + "</button>" +
+      '<button class="btn btn-soft btn-sm" data-act="plan_buy" data-n="10000">' + icon("plus", 13) + esc(t("plan.buy_10k")) + "</button></div>") +
     "</div>";
 
   return settingsSectionHead("billing", t("set.row.billing"), t("set.plans_sub"),
@@ -18829,7 +19235,7 @@ PAGES.more = function () {
   const openTickets = (state.tickets || []).filter((tk) => tk.status !== "done").length;
   const planName = t("planname." + plan.id);
   const planPrice = plan.payg ? t("plan.payg_short") : fmtMoney(plan.price) + t("plan.per_month");
-  const planTotal = (plan.aiLimit || 0) + (plan.extra || 0) + (plan.rollover || 0);
+  const planTotal = (plan.aiLimit || 0) + (plan.extra || 0);
   const planPct = plan.payg ? walletPct() : Math.min(100, Math.round(((plan.used || 0) / Math.max(1, planTotal)) * 100));
   const planUse = plan.payg ? t("side.balance", { sum: fmtMoney(state.wallet.balance) })
     : t("side.ai_used", { used: fmtNum(plan.used || 0), limit: fmtNum(planTotal) });
@@ -19301,7 +19707,8 @@ function confirmStoreDeleteModal(id) {
 }
 
 function connectorModal() {
-  const cats = [["ai", "con.f.ai"], ["channels", "con.f.channels"], ["payment", "con.f.payment"], ["pos", "con.f.pos"]];
+  /* faqat kanal qo'shiladi — boshqa turlar sahifada ko'rinmaydi */
+  const cats = [["channels", "con.f.channels"]];
   return '<div class="modal" role="dialog"><div class="modal-h"><div><h3>' + esc(t("con.add.title")) + "</h3><p>" + esc(t("con.add.sub")) + "</p></div>" +
     '<button class="modal-x" data-act="modal_close">' + icon("x", 18) + "</button></div>" +
     '<div class="modal-b">' +
@@ -19645,8 +20052,8 @@ const ADMIN_PLANS = ["trial", "start", "business", "pro"];
 const ADMIN_PLAN_FILTERS = ["all", "trial", "start", "business", "pro"];
 const ADMIN_STATUS_FILTERS = ["all", "active", "blocked", "dormant"];
 /* Oylik narxlar — Sozlamalar bo'limidagi ma'lumot kartasi uchun (serverdagi bilan bir xil) */
-const ADMIN_PLAN_PRICES = { trial: 0, start: 99900, business: 299000, pro: 500000 };
-const ADMIN_PLAN_REPLIES = { trial: 300, start: 3000, business: 10000, pro: 30000 };
+const ADMIN_PLAN_PRICES = { trial: 0, start: 49900, business: 149900, pro: 299900 };
+const ADMIN_PLAN_REPLIES = { trial: 100, start: 1500, business: 7000, pro: 20000 };
 const ADMIN_FIN_CATS = ["subscription", "server", "api", "ai", "refund", "salary", "other"];
 
 function admNum(v) { return Number(v || 0); }
@@ -20009,6 +20416,917 @@ PAGES.admin = function () {
   else body = adminStateHTML(adminOverviewHTML());
   return '<div class="adm">' + adminHeadHTML() + body + "</div>";
 };
+
+/* ============================================================
+   ✨ SAVRIX AI — bitta umumiy AI paneli (Macho #42142)
+   Panel sarlavhasidagi AI belgisi ham, Ombor'dagi «AI orqali qo'shish»
+   tugmasi ham shu oynani ochadi:
+     · rasm + oddiy tildagi yozuvdan mahsulot qoralamasi (variantlar,
+       narx, qoldiq) va «Omborga saqlash»;
+     · sotuv/statistika savollariga do'konning haqiqiy raqamlari bilan
+       javob («bugun qancha sotdik», «qaysi mahsulot ko'p ketyapti»).
+   Jonli hisobda AI platformaning kalitlari bilan javob beradi
+   (/ai/chat scope=owner · /products/ai-parse). Demo rejimda xuddi shu
+   ish brauzerdagi yengil tahlilchi va raqamlar bilan bajariladi.
+   ============================================================ */
+
+const AIA_MAX = 6;
+const AIA_SIZE_WORDS = ["4xl", "3xl", "2xl", "xxl", "xxs", "xl", "xs", "l", "m", "s"];
+const AIA_FILLER = [
+  "qolgan", "qoldi", "bor", "dona", "ta", "razmer", "razmerda", "razmeri", "razmeridan",
+  "razmerdagi", "o'lcham", "olcham", "sonda", "jami", "faqat", "yana", "ham", "va", "shu",
+  "mahsulot", "yangi", "narxi", "narx", "nomer", "sht", "pcs", "ming", "mln", "million",
+  "тыс", "млн", "сум", "so'm", "som", "sum", "rasmda", "rasm", "фото", "photo", "keyin",
+  "aytaman", "ayt", "kelishdik", "boladi", "bo'ladi", "shundan", "undan", "yana",
+  "narxini", "narxni", "narxlarini", "narxlar", "qil", "qilsin", "qiling", "qilib",
+  "bo'lsin", "bolsin", "qo'sh", "qosh", "qo'shamiz", "цену", "цена", "сделай", "поставь", "пусть"
+];
+
+/* Chatdagi javoblar — egasi qaysi tilda yozsa, shu tilda (UZ · RU · EN) */
+const AIA_TXT = {
+  uz: {
+    got: "Tushundim: {{name}}",
+    total: "Jami {{n}} dona",
+    price: "Narxi {{p}}",
+    priceChanged: "Narx {{p}} ga o'zgartirildi.",
+    keep: "Qolgan ma'lumot o'z holicha qoldi.",
+    noPrice: "Narx aytilmadi — o'zingiz kiriting.",
+    noStock: "Soni aytilmadi — qoldiqni o'zingiz kiriting.",
+    noName: "Mahsulot nomini ham ayting — masalan «qora krossovka».",
+    none: "Mahsulotni ayting: «M razmeridan 7ta, qorasidan 3ta, oqidan 4ta, narxi 180 ming» — yoki statistika haqida so'rang.",
+    std: "Standart",
+    revToday: "Bugun {{rev}} tushdi — {{paid}} ta to'langan buyurtma, jami {{n}} ta buyurtma.",
+    revWeek: "Oxirgi 7 kunda {{rev}} — {{paid}} ta to'langan buyurtma.",
+    yest: "Kecha {{rev}} tushgan edi.",
+    orders: "Bugun {{n}} ta buyurtma, shundan {{paid}} tasi to'langan.",
+    top: "Oxirgi 7 kunda eng ko'p ketgan: {{list}}.",
+    topItem: "{{name}} — {{qty}} dona ({{rev}})",
+    topNone: "Oxirgi 7 kunda hali sotuv bo'lmagan.",
+    low: "{{n}} ta mahsulot kam qoldi: {{names}}.",
+    lowNone: "Kam qolgan mahsulot yo'q — ombor yaxshi.",
+    out: "{{n}} ta mahsulot tugagan: {{names}}.",
+    pending: "To'lanmagan: {{n}} ta buyurtma, {{sum}}.",
+    pendingNone: "To'lanmagan buyurtma yo'q.",
+    fallback: "Bugun {{rev}} tushum, {{n}} ta buyurtma ({{paid}} tasi to'langan). Yana nima kerak — mahsulot qo'shamizmi?",
+    money: "{{v}}"
+  },
+  ru: {
+    got: "Понял: {{name}}",
+    total: "Всего {{n}} шт.",
+    price: "Цена {{p}}",
+    priceChanged: "Цена изменена на {{p}}.",
+    keep: "Остальные данные остались как были.",
+    noPrice: "Цена не названа — впишите её сами.",
+    noStock: "Количество не названо — впишите остаток сами.",
+    noName: "Назовите ещё и товар — например «чёрные кроссовки».",
+    none: "Опишите товар: «Осталось 7 размера M, 3 чёрных, 4 белых, цена 180 тысяч» — или спросите о статистике.",
+    std: "Стандарт",
+    revToday: "Сегодня пришло {{rev}} — {{paid}} оплаченных заказов, всего {{n}} заказов.",
+    revWeek: "За последние 7 дней — {{rev}}, {{paid}} оплаченных заказов.",
+    yest: "Вчера было {{rev}}.",
+    orders: "Сегодня {{n}} заказов, из них {{paid}} оплачены.",
+    top: "Лучше всего за 7 дней продаётся: {{list}}.",
+    topItem: "{{name}} — {{qty}} шт. ({{rev}})",
+    topNone: "За последние 7 дней продаж пока не было.",
+    low: "{{n}} товаров заканчивается: {{names}}.",
+    lowNone: "Заканчивающихся товаров нет — склад в порядке.",
+    out: "{{n}} товаров закончились: {{names}}.",
+    pending: "Не оплачено: {{n}} заказов на {{sum}}.",
+    pendingNone: "Неоплаченных заказов нет.",
+    fallback: "Сегодня {{rev}}, {{n}} заказов ({{paid}} оплачено). Что ещё показать — добавим товар?",
+    money: "{{v}}"
+  },
+  en: {
+    got: "Got it: {{name}}",
+    total: "{{n}} pcs in total",
+    price: "Price {{p}}",
+    priceChanged: "Price changed to {{p}}.",
+    keep: "Everything else stays as it was.",
+    noPrice: "No price was given — please type it.",
+    noStock: "No quantity was given — please type the stock.",
+    noName: "Name the product too — for example “black sneakers”.",
+    none: "Describe a product: “7 left in size M, 3 black, 4 white, price 180 thousand” — or ask about your stats.",
+    std: "Standard",
+    revToday: "Today: {{rev}} from {{paid}} paid orders, {{n}} orders in total.",
+    revWeek: "Last 7 days: {{rev}} from {{paid}} paid orders.",
+    yest: "Yesterday was {{rev}}.",
+    orders: "Today {{n}} orders, {{paid}} of them paid.",
+    top: "Best sellers in the last 7 days: {{list}}.",
+    topItem: "{{name}} — {{qty}} pcs ({{rev}})",
+    topNone: "No sales in the last 7 days yet.",
+    low: "{{n}} products are running low: {{names}}.",
+    lowNone: "Nothing is running low — the shelf looks fine.",
+    out: "{{n}} products are out of stock: {{names}}.",
+    pending: "Waiting for payment: {{n}} orders, {{sum}}.",
+    pendingNone: "No unpaid orders.",
+    fallback: "Today {{rev}} from {{n}} orders ({{paid}} paid). Anything else — shall we add a product?",
+    money: "{{v}} UZS"
+  },
+  ko: {
+    got: "알겠습니다: {{name}}",
+    total: "총 {{n}}개",
+    price: "가격 {{p}}",
+    priceChanged: "가격을 {{p}}(으)로 바꿨습니다.",
+    keep: "나머지 정보는 그대로입니다.",
+    noPrice: "가격이 없습니다 — 직접 입력해 주세요.",
+    noStock: "수량이 없습니다 — 재고를 직접 입력해 주세요.",
+    noName: "상품 이름도 알려주세요 — 예: «검은 운동화».",
+    none: "상품을 설명해 주세요: «M 사이즈 7개 남음, 검정 3개, 흰색 4개, 가격 180000» — 아니면 통계를 물어보세요.",
+    std: "기본",
+    revToday: "오늘 매출 {{rev}} — 결제 완료 {{paid}}건, 전체 {{n}}건.",
+    revWeek: "최근 7일 매출 {{rev}} — 결제 완료 {{paid}}건.",
+    yest: "어제 매출은 {{rev}}였습니다.",
+    orders: "오늘 주문 {{n}}건, 그중 {{paid}}건 결제 완료.",
+    top: "최근 7일 가장 많이 팔린 상품: {{list}}.",
+    topItem: "{{name}} — {{qty}}개 ({{rev}})",
+    topNone: "최근 7일 동안 판매가 없습니다.",
+    low: "{{n}}개 상품 재고가 얼마 남지 않았습니다: {{names}}.",
+    lowNone: "재고가 부족한 상품은 없습니다.",
+    out: "{{n}}개 상품이 품절입니다: {{names}}.",
+    pending: "미결제: {{n}}건, {{sum}}.",
+    pendingNone: "미결제 주문이 없습니다.",
+    fallback: "오늘 매출 {{rev}}, 주문 {{n}}건({{paid}}건 결제 완료). 또 무엇을 도와드릴까요?",
+    money: "{{v}}"
+  }
+};
+/* tezkor o'tish tugmalari — savol tilida (server ham xuddi shu yorliqlarni beradi) */
+const AIA_GO = {
+  uz: { analytics: "Analitika", products: "Omborga o'tish", orders: "Buyurtmalar", pos: "Kassa", payments: "To'lovlar", delivery: "Yetkazib berish", connectors: "Integratsiyalar", settings: "Sozlamalar", ai: "AI sozlamalari", dashboard: "Panel" },
+  ru: { analytics: "Аналитика", products: "Открыть Ombor", orders: "Заказы", pos: "Касса", payments: "Платежи", delivery: "Доставка", connectors: "Интеграции", settings: "Настройки", ai: "Настройки AI", dashboard: "Панель" },
+  en: { analytics: "Analytics", products: "Open inventory", orders: "Orders", pos: "POS", payments: "Payments", delivery: "Delivery", connectors: "Integrations", settings: "Settings", ai: "AI settings", dashboard: "Dashboard" },
+  ko: { analytics: "통계 보기", products: "재고 열기", orders: "주문 보기", pos: "POS 열기", payments: "결제 보기", delivery: "배송 보기", connectors: "연동 보기", settings: "설정 열기", ai: "AI 설정", dashboard: "대시보드" }
+};
+function aiaGoAction(page, lang) {
+  if (!page) return [];
+  const pack = AIA_GO[lang] || AIA_GO.uz;
+  return [{ label: pack[page] || AIA_GO.uz[page] || page, route: "#/" + page }];
+}
+
+function aiaTxt(key, params, lang) {
+  const pack = AIA_TXT[lang] || AIA_TXT.uz;
+  let s = pack[key] != null ? pack[key] : (AIA_TXT.uz[key] || "");
+  if (params) Object.keys(params).forEach((k) => { s = s.split("{{" + k + "}}").join(params[k]); });
+  return s;
+}
+/* egasi qaysi tilda yozgan? kirill → ru, ingliz so'zlari → en, aks holda uz */
+function aiaDetectLang(text) {
+  const s = String(text || "");
+  if (/[\uac00-\ud7a3]/.test(s)) return "ko";
+  if (/[а-яё]/i.test(s)) return "ru";
+  if (/\b(the|how|much|what|which|show|today|yesterday|week|sales?|sell|sold|orders?|stock|best|top|low|out|did|we|my|give|tell)\b/i.test(s)) return "en";
+  return "uz";
+}
+
+/* ---------- do'kon nomi bilan salomlashish (UI tilida) ---------- */
+function aiaGreeting() {
+  const store = String((state && state.business && state.business.name) || "").trim();
+  return store ? t("aia.hello_store", { store: store }) : t("aia.hello");
+}
+
+function aiaAddState() {
+  if (!ui.aiAdd) aiaResetState();
+  return ui.aiAdd;
+}
+function aiaResetState() {
+  ui.aiAdd = {
+    photos: [], messages: [{ role: "assistant", text: aiaGreeting() }],
+    draft: null, busy: false, error: "", input: "", serverStats: null
+  };
+}
+
+function aiaEscRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+function aiaLow(text) { return String(text || "").toLowerCase().replace(/[’‘`]/g, "'"); }
+
+/* ---------- raqam: «180 ming», «195k», «180 000» → 180000 ---------- */
+function aiaNum(raw, unit) {
+  let s = String(raw || "").trim().replace(/[.,]$/, "");
+  const u = String(unit || "").toLowerCase();
+  let mult = 1;
+  if (u === "ming" || u === "тыс" || u === "k") mult = 1000;
+  else if (u === "mln" || u === "million" || u === "млн") mult = 1000000;
+  if (/^\d{1,3}[.,]\d{3}$/.test(s)) s = s.replace(/[.,]/g, "");
+  else s = s.split(/[.,]/)[0];
+  s = s.replace(/[^0-9]/g, "");
+  const n = parseInt(s, 10);
+  return isNaN(n) ? null : n * mult;
+}
+function aiaPrice(text) {
+  const low = aiaLow(text);
+  let m = low.match(/(?:narx\w*|цена|price)[^\d]{0,14}(\d[\d\s.,]*)\s*(ming|mln|million|тыс|k)?/i);
+  if (m) return aiaNum(m[1], m[2]);
+  m = low.match(/(\d[\d\s.,]*)\s*(ming|mln|million|тыс|k)\b/i);
+  if (m) return aiaNum(m[1], m[2]);
+  if (/narx|цена|price/.test(low)) {
+    m = low.match(/(\d[\d\s.,]*)\s*(so'm|som|сум)?/);
+    if (m) return aiaNum(m[1], "");
+  }
+  return null;
+}
+
+/* ---------- ranglar: nom + shu nomdan keyingi soni ---------- */
+function aiaColors(text) {
+  const low = " " + aiaLow(text) + " ";
+  const aliases = Object.keys(COLOR_ALIASES).sort((a, b) => b.length - a.length);
+  const hits = [];
+  aliases.forEach((alias) => {
+    const key = COLOR_ALIASES[alias];
+    if (!key || hits.some((h) => h.color === key)) return;
+    const re = new RegExp("(^|[^0-9a-zа-яё'])" + aiaEscRe(alias) + "[^\\d,.;]{0,16}(\\d+)", "i");
+    const m = low.match(re);
+    if (!m) return;
+    hits.push({ color: key, qty: parseInt(m[2], 10) || 0 });
+  });
+  /* soni aytilmagan rang ham hisobga olinadi: «qora krossovka, 42 razmer, 10 dona» */
+  if (!hits.length) {
+    aliases.forEach((alias) => {
+      const key = COLOR_ALIASES[alias];
+      if (!key || hits.some((h) => h.color === key)) return;
+      if (new RegExp("(^|[^0-9a-zа-яё'])" + aiaEscRe(alias) + "(?![0-9a-zа-яё'])", "i").test(low)) {
+        hits.push({ color: key, qty: 0 });
+      }
+    });
+  }
+  return hits;
+}
+
+/* ---------- o'lchamlar: «M razmeridan 7ta», «42 razmer» ---------- */
+function aiaSizes(text) {
+  const low = " " + aiaLow(text) + " ";
+  const hits = [];
+  const letter = low.match(/(?:^|[^0-9a-zа-яё'])(4xl|3xl|2xl|xxl|xxs|xl|xs|l|m|s)\s*(?:razmer\w*|o'lcham|size|размер)\S*[^\d,.;]{0,8}(\d+)?/i);
+  if (letter) hits.push({ size: letter[1].toUpperCase(), qty: parseInt(letter[2], 10) || 0 });
+  if (!hits.length) {
+    const flat = low.match(/(?:^|[^0-9a-zа-яё'])(4xl|3xl|2xl|xxl|xxs|xl|xs|l|m|s)\s+(\d+)\s*(?:ta|dona|шт|pcs)\b/i);
+    if (flat) hits.push({ size: flat[1].toUpperCase(), qty: parseInt(flat[2], 10) || 0 });
+  }
+  if (/razmer|размер|size|o'lcham/.test(low)) {
+    const num = low.match(/(?:^|[^0-9])(3[5-9]|4[0-6])(?!\d)/);
+    if (num && !hits.length) {
+      const tail = low.slice(num.index + num[0].length).match(/^\s*(?:razmer\w*|o'lcham|size|размер)?[^\d,.;]{0,8}(\d+)?/i);
+      hits.push({ size: num[1], qty: tail ? parseInt(tail[1], 10) || 0 : 0 });
+    }
+  }
+  return hits;
+}
+
+/* ---------- alohida «12 ta» — rang/o'lchamga bog'lanmagan soni ---------- */
+function aiaTotal(text, colors, sizes) {
+  const known = colors.reduce((a, c) => a + (c.qty || 0), 0) + sizes.reduce((a, s) => a + (s.qty || 0), 0);
+  if (known > 0) return 0;
+  const m = aiaLow(text).match(/(\d+)\s*(?:ta|dona|шт|pcs|штук)\b/i);
+  return m ? parseInt(m[1], 10) || 0 : 0;
+}
+
+/* ---------- nom: ortiqcha so'zlarni olib tashlab qolganini olish ---------- */
+function aiaName(text) {
+  const colorTokens = Object.keys(COLOR_ALIASES).sort((a, b) => b.length - a.length);
+  const words = aiaLow(text).split(/[^0-9a-zа-яё'-]+/).filter(Boolean);
+  const keep = [];
+  words.forEach((raw) => {
+    let w = raw.replace(/^-+|-+$/g, "");
+    if (!w || /\d/.test(w)) return;
+    if (AIA_SIZE_WORDS.indexOf(w) >= 0) return;
+    if (AIA_FILLER.indexOf(w) >= 0) return;
+    for (let i = 0; i < colorTokens.length; i++) {
+      const alias = colorTokens[i];
+      if (w === alias || new RegExp("^" + aiaEscRe(alias) + "s?i?dan$").test(w)) return;
+    }
+    if (w.length >= 6 && /dan$/.test(w)) w = w.slice(0, -3);
+    if (w.length < 3) return;
+    keep.push(w);
+  });
+  return capitalize(keep.slice(0, 4).join(" "));
+}
+
+const AIA_CAT_HINTS = [
+  ["shoes", ["krossovka", "krossovki", "кроссовк", "shoe", "sneaker", "botinka", "tufli", "сапог", "ботин"]],
+  ["apparel", ["ko'ylak", "koylak", "футболк", "shirt", "futbolka", "dress", "jeans", "jinsi", "куртк", "платье", "sviter", "shim"]],
+  ["phones", ["telefon", "iphone", "samsung", "redmi", "смартфон", "телефон", "pixel"]],
+  ["audio", ["naushnik", "airpods", "наушник", "headphone", "kolonka", "колонк", "speaker"]],
+  ["beauty", ["krem", "крем", "pomada", "помад", "parfum", "парфюм", "serum", "сыворотк"]],
+  ["accessories", ["sumka", "сумка", "kamar", "ремень", "soat", "часы", "watch", "cap", "kepka"]]
+];
+function aiaCategory(name) {
+  const low = aiaLow(name);
+  if (low) {
+    for (let i = 0; i < AIA_CAT_HINTS.length; i++) {
+      if (AIA_CAT_HINTS[i][1].some((alias) => low.indexOf(alias) >= 0)) return AIA_CAT_HINTS[i][0];
+    }
+  }
+  const niche = businessNiche();
+  return ["apparel", "shoes", "accessories", "phones", "audio", "electronics", "beauty", "food"].indexOf(niche) >= 0 ? niche : "other";
+}
+
+/* ---------- bu xabar nima haqida: mahsulotmi yoki statistika? ---------- */
+function aiaIntent(text, hasPhotos) {
+  const low = aiaLow(text);
+  if (hasPhotos) return "product";
+  const productSignal = /\b(razmer|o'lcham|size|размер)\b/.test(low) ||
+    /\d+\s*(ta|dona|шт|pcs)\b/.test(low) ||
+    /(narx|цена|price)/.test(low) ||
+    Object.keys(COLOR_ALIASES).some((a) => low.indexOf(a) >= 0) ||
+    /qo'sh|qosh|добав|\badd\b/.test(low);
+  if (productSignal && !/\?/.test(low)) return "product";
+  if (/\b(sotdik|sotuv|tushum|statistika|hisobot|qancha|nechta|qaysi|kam qol|tugay|ombor|sklad|склад|продал|выручк|статистик|сколько|какой|заканч|сколько|отчёт|отчет|sold|sell|sales?|revenue|stats?|report|how much|which|low|stock|best|top)\b/.test(low)) return "stats";
+  if (productSignal) return "product";
+  return "stats";
+}
+
+/* ---------- demo: matn + oldingi qoralama → yangi qoralama ---------- */
+function aiaLocalParse(text, prev) {
+  const lang = aiaDetectLang(text);
+  const price = aiaPrice(text);
+  const colors = aiaColors(text);
+  const sizes = aiaSizes(text);
+  const total = aiaTotal(text, colors, sizes);
+  const name = aiaName(text);
+  const addIntent = /qo'sh|қўш|добав|\badd\b|yana/i.test(aiaLow(text));
+  const base = prev ? JSON.parse(JSON.stringify(prev)) : { name: "", category: "", price: null, variants: [], description: "", attributes: {} };
+  base.variants = base.variants || [];
+
+  const put = function (size, color, qty) {
+    const n = parseInt(qty, 10) || 0;
+    const same = base.variants.find((v) => String(v.size || "") === String(size || "") && String(v.color || "") === String(color || ""));
+    if (same) same.qty = addIntent ? (parseInt(same.qty, 10) || 0) + n : n;
+    else base.variants.push({ size: String(size || ""), color: String(color || ""), qty: n });
+  };
+
+  if (sizes.length && colors.length) {
+    sizes.forEach((sz) => {
+      const colorSum = colors.reduce((a, c) => a + (c.qty || 0), 0);
+      colors.forEach((c) => put(sz.size, c.color, c.qty || sz.qty || total || 0));
+      if (colorSum && sz.qty && colorSum < sz.qty) put(sz.size, "", sz.qty - colorSum);
+    });
+  } else if (sizes.length) {
+    sizes.forEach((sz) => put(sz.size, "", sz.qty || total || 0));
+  } else if (colors.length) {
+    colors.forEach((c) => put("", c.color, c.qty || total || 0));
+  } else if (total) {
+    put("", "", total);
+  }
+
+  if (name) base.name = name;
+  if (price != null) base.price = price;
+  base.category = aiaCategory(base.name) || base.category || "other";
+  base.stock_total = base.variants.reduce((a, v) => a + (parseInt(v.qty, 10) || 0), 0);
+  base.sizes = [];
+  base.colors = [];
+  base.variants.forEach((v) => {
+    if (v.size && base.sizes.indexOf(v.size) < 0) base.sizes.push(v.size);
+    if (v.color && base.colors.indexOf(v.color) < 0) base.colors.push(v.color);
+  });
+  base.description = base.description || "";
+  base.attributes = base.attributes || {};
+  base.confidence = base.name && base.price != null && base.stock_total ? 0.86 : base.name || base.stock_total ? 0.62 : 0.4;
+  base.ai_note = "";
+  if (base.price == null) base.ai_note = t("aia.note_price");
+  else if (!base.stock_total) base.ai_note = t("aia.note_stock");
+  if (!base.name) base.ai_note = t("aia.note_name");
+  base.reply = aiaReply(base, {
+    lang: lang,
+    onlyPrice: !!prev && /narx|цена|price/.test(aiaLow(text)) && !colors.length && !sizes.length && !total
+  });
+  base.provider = "demo";
+  base.model = "local";
+  return base;
+}
+
+function aiaReply(draft, opts) {
+  opts = opts || {};
+  const lang = opts.lang || "uz";
+  if (opts.onlyPrice && draft.price != null) {
+    return aiaTxt("priceChanged", { p: fmtMoney(draft.price) }, lang) +
+      (parseInt(draft.stock_total, 10) ? " " + aiaTxt("keep", {}, lang) : "");
+  }
+  const bits = [];
+  if (draft.name) bits.push(aiaTxt("got", { name: draft.name }, lang));
+  const list = (draft.variants || []).filter((v) => parseInt(v.qty, 10) > 0).slice(0, 8).map((v) => {
+    const label = [v.color ? colorName(v.color) : "", v.size ? String(v.size) : ""].filter(Boolean).join(" · ") || aiaTxt("std", {}, lang);
+    return label + ": " + v.qty;
+  });
+  if (list.length) bits.push(list.join(", "));
+  if (parseInt(draft.stock_total, 10)) bits.push(aiaTxt("total", { n: draft.stock_total }, lang));
+  if (draft.price != null) bits.push(aiaTxt("price", { p: fmtMoney(draft.price) }, lang));
+  if (!draft.price) bits.push(aiaTxt("noPrice", {}, lang));
+  else if (!parseInt(draft.stock_total, 10)) bits.push(aiaTxt("noStock", {}, lang));
+  return bits.length ? bits.join(". ") + "." : aiaTxt("none", {}, lang);
+}
+
+/* ---------- do'konning raqamlari (demo va jonli qobiq uchun bir xil shakl) ---------- */
+function aiaLocalSnapshot() {
+  const start = new Date();
+  start.setHours(0, 0, 0, 0);
+  const t0 = start.getTime();
+  const DAY = 86400000;
+  const alive = (state.orders || []).filter((o) => o.status !== "cancelled");
+  const paidBetween = (from, to) => alive.filter((o) => o.createdAt >= from && o.createdAt < to && o.payment && o.payment.status === "paid");
+  const allBetween = (from, to) => alive.filter((o) => o.createdAt >= from && o.createdAt < to);
+  const sum = (arr) => arr.reduce((a, o) => a + orderTotal(o), 0);
+  const pending = alive.filter((o) => !o.payment || o.payment.status !== "paid");
+  const low = [], out = [];
+  (state.products || []).forEach((p) => {
+    const a = productAvailable(p);
+    if (a <= 0) out.push({ name: p.name, available: 0 });
+    else if (a <= lowLimit(p.variants[0])) low.push({ name: p.name, available: a });
+  });
+  const by = {};
+  paidBetween(t0 - 6 * DAY, t0 + DAY).forEach((o) => (o.items || []).forEach((it) => {
+    const p = productById(it.pid);
+    const key = p ? p.name : "—";
+    const row = by[key] || (by[key] = { name: key, qty: 0, revenue: 0 });
+    row.qty += it.qty;
+    row.revenue += it.qty * (p ? p.price : 0);
+  }));
+  const top = Object.keys(by).map((k) => by[k]).sort((a, b) => b.qty - a.qty).slice(0, 3);
+  const todayRev = sum(paidBetween(t0, t0 + DAY));
+  const yRev = sum(paidBetween(t0 - DAY, t0));
+  return {
+    today: { revenue: todayRev, paid_orders: paidBetween(t0, t0 + DAY).length, orders: allBetween(t0, t0 + DAY).length },
+    yesterday: { revenue: yRev, paid_orders: paidBetween(t0 - DAY, t0).length },
+    delta_percent: yRev ? Math.round(((todayRev - yRev) / yRev) * 100) : null,
+    week: { revenue: sum(paidBetween(t0 - 6 * DAY, t0 + DAY)), paid_orders: paidBetween(t0 - 6 * DAY, t0 + DAY).length },
+    pending: { orders: pending.length, amount: sum(pending) },
+    top_products: top,
+    low_products: low.slice(0, 5),
+    out_products: out.slice(0, 5),
+    catalog: { products: (state.products || []).length, low: low.length, out: out.length }
+  };
+}
+function aiaSnapshot() {
+  const st = aiaAddState();
+  return st.serverStats || aiaLocalSnapshot();
+}
+
+/* ---------- demo: statistika savoliga javob (savol tilida) ---------- */
+function aiaStatsAnswer(text) {
+  const snap = aiaLocalSnapshot();
+  const lang = aiaDetectLang(text);
+  const low = aiaLow(text);
+  const money = (v) => fmtMoney(v);
+  const names = (arr) => (arr || []).slice(0, 3).map((p) => p.name + (p.available != null ? " (" + p.available + ")" : "")).join(", ");
+  const topList = (snap.top_products || []).map((p) => aiaTxt("topItem", { name: p.name, qty: p.qty, rev: money(p.revenue) }, lang)).join("; ");
+  const answer = function (page, body) { return { text: body, actions: aiaGoAction(page, lang) }; };
+
+  if (/kam qol|tugay|заканч|законч|low|running out|out of stock|재고|품절|남지/.test(low)) {
+    const parts = [];
+    parts.push(snap.low_products.length
+      ? aiaTxt("low", { n: snap.low_products.length, names: names(snap.low_products) }, lang)
+      : aiaTxt("lowNone", {}, lang));
+    if (snap.out_products.length) parts.push(aiaTxt("out", { n: snap.out_products.length, names: names(snap.out_products) }, lang));
+    return answer("products", parts.join(" "));
+  }
+  if (/ko'p ket|kop ket|eng ko'p|qaysi mahsulot|лучше|топ|какой товар|best|top sell|bestseller|most|많이 팔|베스트/.test(low)) {
+    return answer("analytics", topList ? aiaTxt("top", { list: topList }, lang) : aiaTxt("topNone", {}, lang));
+  }
+  if (/7 kun|yetti kun|hafta|недел|week|7 days|최근 7|일주일/.test(low)) {
+    return answer("analytics", aiaTxt("revWeek", { rev: money(snap.week.revenue), paid: snap.week.paid_orders }, lang));
+  }
+  if (/kecha|вчера|yesterday|어제/.test(low)) {
+    return answer("analytics", aiaTxt("yest", { rev: money(snap.yesterday.revenue) }, lang));
+  }
+  if (/to'lan|to‘lan|to'lov|оплат|долг|unpaid|payment|결제|미결제/.test(low)) {
+    return answer("payments", snap.pending.orders
+      ? aiaTxt("pending", { n: snap.pending.orders, sum: money(snap.pending.amount) }, lang)
+      : aiaTxt("pendingNone", {}, lang));
+  }
+  if (/buyurtma|заказ|order|주문/.test(low) && !/tushum|выручк|revenue|sotdik|sold|매출/.test(low)) {
+    return answer("orders", aiaTxt("orders", { n: snap.today.orders, paid: snap.today.paid_orders }, lang));
+  }
+  return answer("analytics", aiaTxt("revToday", { rev: money(snap.today.revenue), paid: snap.today.paid_orders, n: snap.today.orders }, lang));
+}
+
+/* ---------- suhbat oynasi ---------- */
+function aiaBubbleHTML(m) {
+  const cls = m.role === "user" ? "me" : m.role === "system" ? "sys" : "ai";
+  const acts = (m.actions || []).map((a) =>
+    '<button type="button" class="aia-go" data-act="aia_go" data-route="' + esc(a.route) + '">' +
+      icon("external", 11) + esc(a.label) + "</button>").join("");
+  return '<div class="aia-msg ' + cls + '">' + esc(m.text) +
+    (acts ? '<span class="aia-msg-acts">' + acts + "</span>" : "") + "</div>";
+}
+function aiaMessagesHTML() {
+  const s = aiaAddState();
+  const typing = s.busy ? '<div class="aia-msg ai aia-typing" aria-label="' + esc(t("aia.thinking")) + '"><i></i><i></i><i></i></div>' : "";
+  return s.messages.map(aiaBubbleHTML).join("") + typing;
+}
+function aiaPhotosHTML() {
+  const s = aiaAddState();
+  const tiles = s.photos.map((src, i) =>
+    '<div class="aia-ph"><img src="' + esc(src) + '" alt="">' +
+      '<button type="button" class="x" data-act="aia_photo_del" data-i="' + i + '" aria-label="' + esc(t("aia.photo_del")) + '">×</button></div>').join("");
+  const left = AIA_MAX - s.photos.length;
+  const add = left > 0
+    ? '<button type="button" class="aia-add" data-act="aia_file" title="' + esc(t("aia.photo_add")) + '" aria-label="' + esc(t("aia.photo_add")) + '">' + icon("plus", 15) + "<span>" + esc(t("aia.photo_add_short")) + "</span></button>"
+    : "";
+  return '<div class="aia-photos">' + tiles + add +
+    '<input type="file" id="aia-file" accept="image/*" multiple style="display:none">' +
+    '<span class="aia-count">' + s.photos.length + " / " + AIA_MAX + "</span></div>";
+}
+
+function aiaPreviewHTML() {
+  const s = aiaAddState();
+  const d = s.draft;
+  const photo = s.photos[0];
+  const variants = (d.variants || []).filter((v) => String(v.size || v.color || "").trim() || parseInt(v.qty, 10) > 0);
+  const varRows = variants.map((v) =>
+    '<div class="aia-var">' + (v.color ? colorDot(v.color, 10) : '<i class="cdot" style="width:10px;height:10px;background:#CBD5E1"></i>') +
+      "<span>" + esc([v.color ? colorName(v.color) : "", v.size ? String(v.size) : ""].filter(Boolean).join(" · ") || t("aia.std")) + "</span>" +
+      '<b class="q">' + (parseInt(v.qty, 10) || 0) + "</b></div>").join("");
+  const attrs = Object.keys(d.attributes || {}).slice(0, 6).map((k) =>
+    '<span class="chip slate">' + esc(k) + ": " + esc(d.attributes[k]) + "</span>").join("");
+  return '<aside class="aia-preview">' +
+    '<div class="aia-pv-head">' +
+      '<span class="aia-pv-thumb">' + (photo ? '<img src="' + esc(photo) + '" alt="">' : icon("image", 20)) + "</span>" +
+      "<div><b class=\"aia-pv-name\">" + esc(d.name || t("aia.no_name")) + "</b>" +
+        '<span class="aia-pv-sub">' + esc(t("cat." + (d.category || "other"))) + "</span></div>" +
+      '<span class="chip green aia-conf" title="' + esc(t("aia.confidence")) + '">' + icon("check", 11) + Math.round((d.confidence || 0) * 100) + "%</span>" +
+    "</div>" +
+    '<div class="aia-kv">' +
+      "<div><span>" + esc(t("aia.price")) + "</span><b" + (d.price == null ? ' class="aia-miss"' : "") + ">" +
+        (d.price == null ? esc(t("aia.price_missing")) : esc(fmtMoney(d.price))) + "</b></div>" +
+      "<div><span>" + esc(t("aia.total")) + "</span><b>" + (parseInt(d.stock_total, 10) || 0) + " " + esc(t("aia.units")) + "</b></div>" +
+    "</div>" +
+    (varRows ? '<div class="aia-vars"><span class="aia-lb">' + esc(t("aia.variants")) + "</span>" + varRows + "</div>"
+      : '<div class="aia-hint">' + esc(t("aia.no_variants")) + "</div>") +
+    (d.description ? '<div class="aia-desc"><span class="aia-lb">' + esc(t("aia.description")) + "</span><p>" + esc(d.description) + "</p></div>" : "") +
+    (attrs ? '<div class="aia-chips">' + attrs + "</div>" : "") +
+    (d.ai_note ? '<div class="aia-note">' + icon("alert", 12) + "<span>" + esc(d.ai_note) + "</span></div>" : "") +
+    '<div class="aia-src">' + icon(d.provider === "demo" ? "eye" : "spark", 11) + "<span>" +
+      esc(d.provider === "demo" ? t("aia.offline") : "AI · " + (d.model || d.provider || "")) + "</span></div>" +
+  "</aside>";
+}
+
+/* telefonda katta summalar «117.1 mln so'm» bo'lib sig'adi, to'liq raqam title'da */
+function aiaMoney(v) {
+  const n = Math.abs(parseInt(v, 10) || 0);
+  if (window.innerWidth < 470 && n >= 1000000) return fmtCompact(n) + " " + CUR[(state && state.lang) || "uz"];
+  return fmtMoney(n);
+}
+
+/* statistika kartasi — mahsulot qoralamasi bo'lmasa o'ng tomonda turadi */
+function aiaSnapshotHTML() {
+  const snap = aiaSnapshot();
+  const top = (snap.top_products || []).slice(0, 3);
+  const lowRows = (snap.low_products || []).slice(0, 3);
+  const money = (v) => aiaMoney(v || 0);
+  return '<aside class="aia-preview aia-snap">' +
+    '<div class="aia-pv-head">' +
+      '<span class="aia-pv-thumb">' + aiLogoSVG(22) + "</span>" +
+      "<div><b class=\"aia-pv-name\">" + esc(t("aia.snap_title")) + "</b>" +
+        '<span class="aia-pv-sub">' + esc((state.business && state.business.name) || "") + "</span></div>" +
+      '<span class="chip slate">' + esc(fmtDate(ts()).split(",")[0]) + "</span>" +
+    "</div>" +
+    '<div class="aia-snap-grid">' +
+      '<div class="aia-snap-k"><span>' + esc(t("aia.snap_today")) + "</span>" +
+        '<b title="' + esc(money(snap.today.revenue)) + '">' + esc(money(snap.today.revenue)) + "</b>" +
+        "<i>" + esc(t("aia.snap_orders", { n: snap.today.orders, paid: snap.today.paid_orders })) +
+        (snap.delta_percent != null
+          ? ' <em class="aia-delta ' + (snap.delta_percent >= 0 ? "up" : "down") + '">' + (snap.delta_percent >= 0 ? "▲" : "▼") + Math.abs(snap.delta_percent) + "%</em>"
+          : "") + "</i></div>" +
+      '<div class="aia-snap-k"><span>' + esc(t("aia.snap_week")) + "</span><b>" + esc(money(snap.week.revenue)) + "</b>" +
+        "<i>" + esc(t("aia.snap_orders", { n: snap.week.paid_orders, paid: snap.week.paid_orders })) + "</i></div>" +
+      '<div class="aia-snap-k"><span>' + esc(t("aia.snap_pending")) + "</span><b>" + (snap.pending.orders || 0) + "</b>" +
+        "<i>" + esc(money(snap.pending.amount)) + "</i></div>" +
+      '<div class="aia-snap-k"><span>' + esc(t("aia.snap_low")) + "</span><b>" + (snap.catalog ? snap.catalog.low : 0) + "</b>" +
+        "<i>" + esc(t("aia.snap_out", { n: (snap.catalog ? snap.catalog.out : 0) })) + "</i></div>" +
+    "</div>" +
+    (top.length ? '<div class="aia-vars"><span class="aia-lb">' + esc(t("aia.snap_top")) + "</span>" +
+      top.map((p) => '<div class="aia-var"><span>' + esc(p.name) + "</span><b class=\"q\">" + p.qty + "</b></div>").join("") + "</div>" : "") +
+    (lowRows.length ? '<div class="aia-chips">' + lowRows.map((p) =>
+      '<span class="chip amber">' + icon("alert", 10) + " " + esc(p.name) + " · " + p.available + "</span>").join("") + "</div>" : "") +
+    '<div class="aia-src">' + icon("spark", 11) + "<span>" + esc(t("aia.snap_hint")) + "</span></div>" +
+  "</aside>";
+}
+
+function aiAddModal() {
+  const s = aiaAddState();
+  const chips = ["aia.sample1", "aia.sample4", "aia.sample3"];
+  return '<div class="modal wide aia" role="dialog" aria-modal="true" aria-label="' + esc(t("aia.agent")) + '">' +
+    '<div class="modal-h"><div><h3>' + aiLogoSVG(16) + " " + esc(t("aia.title")) + "</h3><p>" + esc(t("aia.sub")) + "</p></div>" +
+      '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b"><div class="aia-grid">' +
+      '<section class="aia-chat">' +
+        '<div class="aia-sec"><span class="aia-lb">' + esc(t("aia.photos")) + "</span>" + aiaPhotosHTML() + "</div>" +
+        '<div class="aia-log" id="aia-log" role="log" aria-label="' + esc(t("aia.log_a11y")) + '">' + aiaMessagesHTML() + "</div>" +
+        '<div class="aia-inputrow">' +
+          '<textarea id="aia-input" rows="1" placeholder="' + esc(t("aia.input_ph")) + '" aria-label="' + esc(t("aia.input_ph")) + '">' + esc(s.input) + "</textarea>" +
+          (aiaSpeechSupported()
+            ? '<button type="button" class="icon-btn aia-mic' + (s.listening ? " on" : "") + '" data-act="aia_mic" aria-pressed="' + (s.listening ? "true" : "false") + '" title="' + esc(s.listening ? t("aia.mic_on") : t("aia.mic")) + '" aria-label="' + esc(t("aia.mic")) + '">' + icon("mic", 16) + "</button>"
+            : "") +
+          '<button type="button" class="btn btn-primary aia-send" data-act="aia_send" title="' + esc(t("aia.send")) + '" aria-label="' + esc(t("aia.send")) + '">' + icon("send", 15) + "</button>" +
+        "</div>" +
+        '<div class="aia-chips">' + chips.map((key) =>
+          '<button type="button" class="aia-chip" data-act="aia_sample" data-key="' + key + '" title="' + esc(t(key)) + '">' + esc(t(key)) + "</button>").join("") + "</div>" +
+        '<div class="aia-hint">' + esc(t("aia.follow_hint")) + "</div>" +
+      "</section>" +
+      (s.draft ? aiaPreviewHTML() : aiaSnapshotHTML()) +
+    "</div></div>" +
+    '<div class="modal-f">' +
+      '<button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.cancel")) + "</button>" +
+      '<span class="spacer"></span>' +
+      (s.draft
+        ? '<button class="btn btn-ghost" data-act="aia_edit">' + icon("edit", 15) + esc(t("aia.edit")) + "</button>" +
+          '<button class="btn btn-primary" data-act="aia_save">' + icon("check", 16) + esc(t("aia.save")) + "</button>"
+        : '<button class="btn btn-primary" data-act="aia_file">' + icon("upload", 15) + esc(t("aia.photo_add")) + "</button>") +
+    "</div></div>";
+}
+
+function aiaScrollLog() {
+  requestAnimationFrame(function () {
+    const log = document.getElementById("aia-log");
+    if (log) log.scrollTop = log.scrollHeight;
+  });
+}
+function aiaRepaint() {
+  if (ui.modal === null) return;
+  refreshModal(aiAddModal());
+  aiaBindDrop();
+  aiaScrollLog();
+}
+/* Rasmni panel ustiga tashlash (drag & drop) — telefonda esa «+ Rasm» tugmasi */
+function aiaBindDrop() {
+  const box = document.querySelector(".aia-photos");
+  if (!box || box.getAttribute("data-drop") === "1") return;
+  box.setAttribute("data-drop", "1");
+  ["dragenter", "dragover"].forEach(function (ev) {
+    box.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); box.classList.add("over"); });
+  });
+  ["dragleave", "dragend"].forEach(function (ev) {
+    box.addEventListener(ev, function () { box.classList.remove("over"); });
+  });
+  box.addEventListener("drop", function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    box.classList.remove("over");
+    if (e.dataTransfer && e.dataTransfer.files) aiaAddPhotos(e.dataTransfer.files);
+  });
+}
+
+/* ---------- yuborish: mahsulot yoki statistika ---------- */
+function aiaSend() {
+  const s = aiaAddState();
+  if (s.busy) return;
+  const input = document.getElementById("aia-input");
+  const text = String((input ? input.value : s.input) || "").trim();
+  if (!text && !s.photos.length) { toast(t("aia.need_text"), "warn"); return; }
+  const history = s.messages.map((m) => ({ role: m.role === "user" ? "user" : "assistant", text: m.text }));
+  s.messages.push({ role: "user", text: text || t("aia.photo_only", { n: s.photos.length }) });
+  s.input = "";
+  s.busy = true;
+  s.error = "";
+  const intent = aiaIntent(text, s.photos.length > 0);
+  aiaRepaint();
+
+  const done = function (draft, replyText, note, actions) {
+    s.busy = false;
+    if (draft) s.draft = draft;
+    if (replyText) s.messages.push({ role: "assistant", text: replyText, actions: actions || null });
+    if (note) s.messages.push({ role: "assistant", text: note });
+    aiaRepaint();
+  };
+  const fail = function (msg) {
+    s.busy = false;
+    s.error = msg;
+    s.messages.push({ role: "assistant", text: msg });
+    aiaRepaint();
+  };
+  const live = typeof SVX !== "undefined" && SVX.live && SVX.token;
+
+  /* --- statistika savoli --- */
+  if (intent === "stats") {
+    if (live) {
+      svxAiChat(history.slice(-12), null, "owner").then(function (res) {
+        if (res && res.quota) {
+          state.aiQuota = Object.assign({}, state.aiQuota, {
+            used: res.quota.used, limit: res.quota.limit, remaining: res.quota.remaining,
+            exhausted: res.quota.exhausted, plan: res.quota.plan, live: true
+          });
+        }
+        if (res && res.stats) s.serverStats = res.stats;
+        done(null, (res && res.reply) || t("aia.reply_none"), "", (res && res.actions) || []);
+      }).catch(function (e) {
+        fail(t("aia.err") + (e && e.message ? " (" + e.message + ")" : ""));
+      });
+      return;
+    }
+    setTimeout(function () {
+      try {
+        const ans = aiaStatsAnswer(text || t("aia.photo_only", { n: s.photos.length }));
+        done(null, ans.text, "", ans.actions);
+      } catch (e) { fail(t("aia.err")); }
+    }, 480);
+    return;
+  }
+
+  /* --- mahsulot qo'shish --- */
+  if (live) {
+    apiFetch(API_V1 + "/products/ai-parse", {
+      method: "POST",
+      body: {
+        text: text || t("aia.photo_only", { n: s.photos.length }),
+        images: s.photos.slice(0, AIA_MAX),
+        store_industry: businessNiche(),
+        history: history.slice(-12)
+      },
+      timeout: 90000
+    }).then(function (res) {
+      done(res, res.reply || t("aia.reply_none"), res.ai_note && res.ai_note !== res.reply ? res.ai_note : "");
+    }).catch(function (e) {
+      fail(t("aia.err") + (e && e.message ? " (" + e.message + ")" : ""));
+    });
+    return;
+  }
+  setTimeout(function () {
+    try {
+      const draft = aiaLocalParse(text || t("aia.photo_only", { n: s.photos.length }), s.draft);
+      done(draft, draft.reply, "");
+    } catch (e) {
+      fail(t("aia.err"));
+    }
+  }, 520);
+}
+
+/* ---------- rasm qo'shish ---------- */
+function aiaAddPhotos(files) {
+  const s = aiaAddState();
+  const list = Array.prototype.slice.call(files || []);
+  if (!list.length) return;
+  const room = AIA_MAX - s.photos.length;
+  if (room <= 0) { toast(t("aia.photo_max"), "warn"); return; }
+  const slice = list.slice(0, room);
+  let i = 0, added = 0;
+  const next = function () {
+    if (i >= slice.length) {
+      if (added) toast(t("aia.photo_added", { n: added }));
+      aiaRepaint();
+      return;
+    }
+    readImageResized(slice[i++], 720, function (src, err) {
+      if (!err && src && s.photos.length < AIA_MAX) { s.photos.push(src); added++; }
+      next();
+    });
+  };
+  next();
+}
+
+/* ---------- Tahrirlash: oddiy mahsulot oynasi tayyor ma'lumot bilan ---------- */
+function aiaEdit() {
+  const s = aiaAddState();
+  const d = s.draft;
+  if (!d) return;
+  const cat = ["apparel", "shoes", "accessories", "phones", "audio", "electronics", "beauty", "food", "other"].indexOf(d.category) >= 0 ? d.category : "other";
+  const draft = emptyDraft();
+  draft.cat = cat;
+  draft.niche = CAT_NICHE[cat] || businessNiche();
+  draft.name = d.name || "";
+  draft.price = d.price != null ? String(d.price) : "";
+  draft.desc = d.description || "";
+  draft.photos = s.photos.slice(0, MAX_PHOTOS);
+  draft.photo = draft.photos[0] || "";
+  draft.attrs = Object.assign({}, d.attributes || {});
+  const rows = (d.variants || []).filter((v) => parseInt(v.qty, 10) >= 0 && (v.size || v.color || parseInt(v.qty, 10) > 0));
+  const makeVar = (v) => ({ id: "", color: v.color || "black", size: String(v.size || ""), on_hand: parseInt(v.qty, 10) || 0, low: 3, dp: 0 });
+  if (draftKind(draft) === "matrix") {
+    draft.variants = rows.length ? rows.map(makeVar) : [{ id: "", color: "black", size: "", on_hand: parseInt(d.stock_total, 10) || 0, low: 3, dp: 0 }];
+    draft.vm = vmFromVariants(draft);
+  } else if (draftKind(draft) === "phone") {
+    draft.variants = rows.length ? rows.map(makeVar) : draft.variants;
+  } else {
+    draft.variants = rows.length ? rows.map(makeVar) : [{ id: "", color: "black", size: "", on_hand: parseInt(d.stock_total, 10) || 0, low: 3, dp: 0 }];
+  }
+  ui.prodDraft = draft;
+  aiaResetState();
+  closeModal();
+  openModal(productModal(null));
+}
+
+/* ---------- Omborga saqlash ---------- */
+function aiaSave() {
+  const s = aiaAddState();
+  const d = s.draft;
+  if (!d) { toast(t("aia.empty"), "warn"); return; }
+  const name = String(d.name || "").trim();
+  if (!name) { toast(t("aia.need_name"), "err"); return; }
+  const price = parseInt(d.price, 10) || 0;
+  const photos = s.photos.slice(0, MAX_PHOTOS);
+  const rows = (d.variants || []).filter((v) => parseInt(v.qty, 10) > 0);
+  const category = ["apparel", "shoes", "accessories", "phones", "audio", "electronics", "beauty", "food", "other"].indexOf(d.category) >= 0 ? d.category : "other";
+
+  if (typeof SVX !== "undefined" && SVX.live && SVX.token) {
+    const liveVars = rows.map((v) => ({
+      name: [v.color ? colorName(v.color) : "", v.size ? String(v.size) : ""].filter(Boolean).join(" · ") || t("live.std_variant"),
+      sku: "",
+      price: price,
+      stock_qty: parseInt(v.qty, 10) || 0,
+      attributes: { color: v.color || "", size: String(v.size || "") }
+    }));
+    const create = {
+      name: name, price: price, cost: 0,
+      description: String(d.description || "").trim(),
+      category: category, images: photos,
+      attributes: d.attributes || {}, status: "active",
+      variants: liveVars
+    };
+    if (!liveVars.length) create.stock_qty = parseInt(d.stock_total, 10) || 0;
+    aiaResetState();
+    closeModal();
+    svxSaveProduct({ create: create, name: name });
+    return;
+  }
+
+  /* demo: brauzerdagi katalog */
+  const id = "p" + (state.products.length + 1) + "_" + randHex(2);
+  const sku = name.replace(/[^a-zA-Z0-9]/g, "").slice(0, 3).toUpperCase() + "-" + String(state.products.length + 1).padStart(2, "0") + randHex(2).toUpperCase();
+  const vars = rows.length
+    ? rows.map((v, i) => ({ id: id + "v" + (i + 1), color: v.color || "black", size: String(v.size || ""), on_hand: parseInt(v.qty, 10) || 0, low: 3, dp: 0 }))
+    : [{ id: id + "v1", color: "black", size: "", on_hand: parseInt(d.stock_total, 10) || 0, low: 3, dp: 0 }];
+  const fallback = samplePhoto(category === "shoes" ? "shoe" : category === "phones" ? "phone" : "bag", "#E2E8F0", "#CBD5E1");
+  const prod = {
+    id: id, sku: sku, cat: category, name: name, price: price, cost: 0,
+    desc: String(d.description || "").trim(),
+    photo: photos[0] || fallback, photos: photos,
+    kw: norm(name).split(" ").filter((x) => x.length > 2),
+    niche: CAT_NICHE[category] || businessNiche(),
+    attrs: Object.assign({}, d.attributes || {}), free: [],
+    variants: vars
+  };
+  state.products.unshift(prod);
+  pushMove("create", vars[0].id, vars.reduce((a, v) => a + v.on_hand, 0), sku);
+  aiaResetState();
+  if (ui.prodFilter !== "all") ui.prodFilter = "all";
+  save();
+  closeModal();
+  if (ui.page !== "products") go("products"); else render();
+  toast(t("aia.saved", { name: name }));
+}
+
+
+/* ---------- javob ostidagi tugma: ilovaning haqiqiy sahifasiga o'tish ---------- */
+function aiaGo(route) {
+  const r = String(route || "");
+  if (!/^#\/[a-z]+$/.test(r)) return;
+  aiaResetState();
+  closeModal();
+  if (location.hash === r) render();
+  else location.hash = r;
+}
+
+/* ---------- ovoz bilan yozish (brauzer qo'llasa) ---------- */
+let AIA_SPEECH = null;
+function aiaSpeechSupported() {
+  return !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+}
+function aiaMicMark() {
+  const btn = document.querySelector(".aia-mic");
+  const on = !!aiaAddState().listening;
+  if (btn) {
+    btn.classList.toggle("on", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.setAttribute("title", on ? t("aia.mic_on") : t("aia.mic"));
+  }
+}
+function aiaMicToggle() {
+  const s = aiaAddState();
+  if (!aiaSpeechSupported()) { toast(t("aia.mic_unsupported"), "warn"); return; }
+  if (s.listening) {
+    try { if (AIA_SPEECH) AIA_SPEECH.stop(); } catch (e) {}
+    s.listening = false;
+    aiaMicMark();
+    return;
+  }
+  const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  try {
+    const rec = new Rec();
+    AIA_SPEECH = rec;
+    rec.lang = state.lang === "ru" ? "ru-RU" : state.lang === "en" ? "en-US" : "uz-UZ";
+    rec.interimResults = false;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+    rec.onresult = function (ev) {
+      let text = "";
+      for (let i = 0; i < ev.results.length; i++) text += ev.results[i][0].transcript;
+      text = String(text || "").trim();
+      s.input = text;
+      const input = document.getElementById("aia-input");
+      if (input) {
+        input.value = text;
+        input.style.height = "auto";
+        input.style.height = Math.min(96, Math.max(44, input.scrollHeight)) + "px";
+        try { input.focus({ preventScroll: true }); } catch (e) { try { input.focus(); } catch (e2) {} }
+      }
+      if (text) toast(t("aia.mic_done"));
+    };
+    rec.onerror = function () { s.listening = false; aiaMicMark(); toast(t("aia.mic_err"), "warn"); };
+    rec.onend = function () { s.listening = false; aiaMicMark(); };
+    rec.start();
+    s.listening = true;
+    aiaMicMark();
+  } catch (e) {
+    s.listening = false;
+    aiaMicMark();
+    toast(t("aia.mic_err"), "warn");
+  }
+}
 
 /* ============ SAVRIX — Kassa (POS), mijoz ballari, tezkor hisobot ============
    Bu qatlam asosiy oqimni (AI savdo + zakazlar) buzmagan holda qo'shiladi:
@@ -20940,9 +22258,10 @@ function psSpread(total, weights) {
 
 function productFunnel(p) {
   if (!p) return null;
+  /* haqiqiy hisobda hech qanday to'qima raqam yo'q (#42621): ko'rish/yozishma
+     faqat real ma'lumotdan (state.orders, state.conversations) olinadi — bo'lmasa 0. */
+  const live = !!(typeof SVX !== "undefined" && SVX.live && SVX.token);
   const seed = p.id + "|" + p.sku;
-  const views30 = psInt(seed + "|v", 620, 3400);
-  const chats30 = Math.max(8, Math.round(views30 * (0.06 + psHash(seed + "|c") * 0.07)));
   const rows = state.orders.filter((o) => o.items.some((it) => it.pid === p.id));
   const sold = rows.filter((o) => REVENUE_STATUSES.indexOf(o.status) >= 0);
   let units = 0, revenue = 0;
@@ -20952,13 +22271,58 @@ function productFunnel(p) {
     revenue += it.qty * p.price;
   }));
   const orders = sold.length;
+
+  /* shu mahsulot tilga olingan suhbatlar — real Inbox'dan */
+  const pname = String(p.name || "").toLowerCase();
+  const psku = String(p.sku || "").toLowerCase();
+  const convs = (state.conversations || []).filter((c) => (c.messages || []).some((m) => {
+    const tx = String(m.text || "").toLowerCase();
+    return tx && ((psku && tx.indexOf(psku) >= 0) || (pname.length >= 4 && tx.indexOf(pname) >= 0));
+  }));
+
+  const N = 30;
+  const ch = { ig: 0, tg: 0, pos: 0 };
+  let basis = "orders";
+
+  if (live) {
+    const chats30 = convs.length;
+    const views30 = 0;
+    const today0 = new Date();
+    today0.setHours(0, 0, 0, 0);
+    const dayIndex = (tms) => {
+      const d = new Date(tms || Date.now());
+      d.setHours(0, 0, 0, 0);
+      const k = Math.round((today0.getTime() - d.getTime()) / (24 * 60 * MIN));
+      return k >= 0 && k < N ? N - 1 - k : -1;
+    };
+    const series = [];
+    for (let i = 0; i < N; i++) {
+      const d = new Date(today0.getTime() - (N - 1 - i) * 24 * 60 * MIN);
+      series.push({ date: d, views: 0, chats: 0, orders: 0 });
+    }
+    convs.forEach((c) => { const i = dayIndex(c.ts); if (i >= 0) series[i].chats++; });
+    sold.forEach((o) => { const i = dayIndex(o.createdAt); if (i >= 0) series[i].orders++; });
+    if (orders) {
+      sold.forEach((o) => { if (o.channel === "pos") ch.pos++; else if (o.channel === "instagram") ch.ig++; else ch.tg++; });
+    } else if (chats30) {
+      basis = "chats";
+      convs.forEach((c) => { if (c.channel === "instagram") ch.ig++; else if (c.channel === "telegram") ch.tg++; else if (c.channel === "pos") ch.pos++; });
+    }
+    return {
+      views30: views30, chats30: chats30, orders: orders, units: units, revenue: revenue,
+      conv: chats30 ? (orders / chats30) * 100 : 0, ch: ch, basis: basis,
+      series: series, today: series[N - 1], avg: 0, live: true
+    };
+  }
+
+  const views30 = psInt(seed + "|v", 620, 3400);
+  const chats30 = Math.max(8, Math.round(views30 * (0.06 + psHash(seed + "|c") * 0.07)));
   const conv = chats30 ? (orders / chats30) * 100 : 0;
 
   /* kanal kesimi: sotuv bo'lsa — buyurtmalar, bo'lmasa — yozishmalar ulushi */
-  const ch = { ig: 0, tg: 0, pos: 0 };
-  sold.forEach((o) => { if (o.channel === "pos") ch.pos++; else if (o.channel === "instagram") ch.ig++; else ch.tg++; });
-  let basis = "orders";
-  if (!orders) {
+  if (orders) {
+    sold.forEach((o) => { if (o.channel === "pos") ch.pos++; else if (o.channel === "instagram") ch.ig++; else ch.tg++; });
+  } else {
     basis = "chats";
     const r = psHash(seed + "|mix");
     ch.ig = Math.round(chats30 * (0.40 + r * 0.14));
@@ -20966,7 +22330,6 @@ function productFunnel(p) {
     ch.pos = Math.max(0, chats30 - ch.ig - ch.tg);
   }
 
-  const N = 30;
   const w = [];
   const a0 = psHash(seed + "|a") * 6, b0 = psHash(seed + "|b") * 5;
   for (let i = 0; i < N; i++) {
@@ -20987,7 +22350,7 @@ function productFunnel(p) {
   return {
     views30: views30, chats30: chats30, orders: orders, units: units, revenue: revenue,
     conv: conv, ch: ch, basis: basis, series: series, today: series[N - 1],
-    avg: Math.round(views30 / N)
+    avg: Math.round(views30 / N), live: false
   };
 }
 
@@ -21005,6 +22368,12 @@ function psSparkSVG(vals, w, h, cls) {
   const area = line + " L" + pts[n - 1][0].toFixed(1) + " " + (H - pad) + " L" + pts[0][0].toFixed(1) + " " + (H - pad) + " Z";
   return '<svg class="' + (cls || "ps-spark") + '" viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
     '<path d="' + area + '" fill="var(--accent-soft)"/><path d="' + line + '" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+
+/* drawer pastidagi izoh: haqiqiy hisobda «demo ma'lumot» yozilmaydi (#42621) */
+function stFoot(days) {
+  const live = !!(typeof SVX !== "undefined" && SVX.live && SVX.token);
+  return t(live ? "ps.foot_live" : "ps.foot", { n: days });
 }
 
 /* mahsulot kartasidagi ixcham statistika bloki */
@@ -21138,7 +22507,7 @@ function productStatsModal(pid) {
     '<div class="modal-h"><div class="st-head"><img src="' + esc(p.photo) + '" alt=""><div><h3>' + esc(p.name) + '</h3><p>' + esc(p.sku) + " · " + esc(t("cat." + p.cat)) + "</p></div></div>" +
       '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
     '<div class="modal-b">' +
-      '<div class="st-bar"><span class="chip slate">' + icon("clock", 11) + esc(t("ps.foot", { n: days })) + "</span>" +
+      '<div class="st-bar"><span class="chip slate">' + icon("clock", 11) + esc(stFoot(days)) + "</span>" +
         '<span class="spacer"></span>' +
         '<div class="view-seg st-seg" role="group" aria-label="' + esc(t("ps.period")) + '">' +
           [[7, "ps.d7"], [30, "ps.d30"]].map((x) => '<button data-act="stats_period" data-d="' + x[0] + '" class="' + (days === x[0] ? "on" : "") + '" aria-pressed="' + (days === x[0] ? "true" : "false") + '">' + esc(t(x[1])) + "</button>").join("") +
@@ -21148,7 +22517,7 @@ function productStatsModal(pid) {
         tile(t("ps.chats"), fmtNum(cSum), fmtNum(Math.round((cSum / Math.max(1, vSum)) * 100)) + "% · " + esc(t("ps.f2").toLowerCase())) +
         tile(t("ps.orders"), fmtNum(oSum), fmtNum(f.units) + " " + esc(t("c.units"))) +
         tile(t("ps.conv"), (oSum ? conv.toFixed(1) : "0.0") + "%", esc(t("ps.f3").toLowerCase()), "accent") +
-        tile(t("ps.revenue"), f.revenue ? fmtCompact(f.revenue) : "—", esc(t("ps.foot", { n: days }))) +
+        tile(t("ps.revenue"), f.revenue ? fmtCompact(f.revenue) : "—", esc(stFoot(days))) +
       "</div>" +
       '<div class="st-block st-chart-block"><div class="st-block-h"><b>' + esc(t("ps.chart")) + '</b><span class="st-legend"><i class="ps-line"></i>' + esc(t("ps.views")) + '<i class="ps-dot"></i>' + esc(t("ps.orders")) + "</span></div>" +
         psChartSVG(ser) + "</div>" +
@@ -21157,7 +22526,7 @@ function productStatsModal(pid) {
           chRows.map((r) => '<div class="st-ch"><span class="st-ch-k"><i class="' + r.cls + '"></i>' + esc(t(r.k)) + "</span>" +
             '<span class="st-ch-bar"><i class="' + r.cls + '" style="width:' + Math.max(2, Math.round((r.n / chTotal) * 100)) + '%"></i></span>' +
             '<b>' + fmtNum(r.n) + "</b><em>" + Math.round((r.n / chTotal) * 100) + "%</em></div>").join("") + "</div>" +
-        '<div class="st-block"><div class="st-block-h"><b>' + esc(t("ps.funnel")) + "</b><span>" + esc(t("ps.foot", { n: days })) + "</span></div>" +
+        '<div class="st-block"><div class="st-block-h"><b>' + esc(t("ps.funnel")) + "</b><span>" + esc(stFoot(days)) + "</span></div>" +
           funnelSteps.map((s, i) => '<div class="st-fn"><span class="st-fn-k">' + (i + 1) + ". " + esc(t(s.k)) + "</span>" +
             '<span class="st-fn-bar"><i style="width:' + Math.max(3, i === 0 ? 100 : Math.max(4, Math.round((s.n / Math.max(1, funnelSteps[0].n)) * 100))) + '%"></i></span>' +
             '<b>' + fmtNum(s.n) + '</b><em>' + (i ? s.pct + "%" : "") + "</em></div>").join("") + "</div>" +
@@ -21576,9 +22945,11 @@ function buyPlanReplies(n) {
   const p = currentPlan();
   if (!p || p.payg) return;
   p.extra = (p.extra || 0) + n;
+  /* qo'shimcha paketlar narxi (#42499) */
+  const PACK_PRICE = { 500: 10000, 1000: 18000, 5000: 75000, 10000: 130000 };
   save();
   render();
-  toast(t("plan.buy_done", { n: fmtNum(n), sum: fmtMoney(n >= 5000 ? 150000 : 35000) }));
+  toast(t("plan.buy_done", { n: fmtNum(n), sum: fmtMoney(PACK_PRICE[n] || 0) }));
 }
 
 function saveNotifSettings() {
@@ -22466,6 +23837,38 @@ function onClick(e) {
       openModal(intakeModal());
       bindDrop();
       break;
+    /* ✨ AI orqali qo'shish — rasm + suhbat bilan mahsulot qoralasi */
+    case "aia_open":
+      aiaResetState();
+      openModal(aiAddModal());
+      aiaBindDrop();
+      aiaScrollLog();
+      break;
+    case "aia_file": {
+      const f = document.getElementById("aia-file");
+      if (f) f.click();
+      break;
+    }
+    case "aia_photo_del": {
+      const st = aiaAddState();
+      const i = parseInt(el.getAttribute("data-i"), 10);
+      if (i >= 0 && i < st.photos.length) st.photos.splice(i, 1);
+      aiaRepaint();
+      break;
+    }
+    case "aia_sample": {
+      const st = aiaAddState();
+      const key = el.getAttribute("data-key");
+      st.input = t(key);
+      const input = document.getElementById("aia-input");
+      if (input) { input.value = st.input; try { input.focus(); } catch (e) {} }
+      break;
+    }
+    case "aia_send": aiaSend(); break;
+    case "aia_save": aiaSave(); break;
+    case "aia_edit": aiaEdit(); break;
+    case "aia_go": aiaGo(el.getAttribute("data-route")); break;
+    case "aia_mic": aiaMicToggle(); break;
     case "intake_sample": {
       const kind = el.getAttribute("data-kind");
       const s = PHOTO_SAMPLES.find((x) => x.kind === kind);
@@ -22570,13 +23973,19 @@ function onClick(e) {
     }
     case "fraud_escalate": fraudEscalate(el.getAttribute("data-id")); break;
     case "fraud_open": {
-      const id = el.getAttribute("data-id");
-      ui.fraudFocus = id;
-      if (ui.page !== "payments") go("payments"); else render();
+      /* To'lov sahifasidan anti-fraud bloki olib tashlandi (#42334) — shuning uchun
+         chatdagi chek belgisi o'sha buyurtmaning P2P chek oynasini ochadi. */
+      const check = (typeof fraudById === "function") ? fraudById(el.getAttribute("data-id")) : null;
+      ui.fraudFocus = el.getAttribute("data-id");
+      if (ui.page !== "payments") go("payments");
       setTimeout(() => {
-        const card = document.querySelector('.rcheck[data-check="' + id + '"]') || document.getElementById("fraud");
-        if (card) card.scrollIntoView({ block: "center", behavior: "smooth" });
-      }, 260);
+        try {
+          const u = rcptUi();
+          if (check && check.order && check.order !== "—") u.order = check.order;
+          openModal(receiptCheckModal());
+          rcptWire();
+        } catch (e) { render(); }
+      }, 240);
       break;
     }
     case "dlv_book": bookDelivery(el.getAttribute("data-id"), el.getAttribute("data-kind")); break;
@@ -23048,6 +24457,12 @@ function onChange(e) {
     next();
     return;
   }
+  if (el.id === "aia-file" && el.files && el.files.length) {
+    /* «AI orqali qo'shish»: 6 tagacha rasm, 720px JPEG */
+    aiaAddPhotos(el.files);
+    try { el.value = ""; } catch (e2) {}
+    return;
+  }
   if (el.id === "ik-file" && el.files && el.files[0]) {
     const file = el.files[0];
     const reader = new FileReader();
@@ -23077,6 +24492,13 @@ function onChange(e) {
 
 function onInput(e) {
   const el = e.target;
+  if (el.id === "aia-input") {
+    /* yozilayotgan matn qoralamada saqlanadi — modal yangilanganda yo'qolmaydi */
+    aiaAddState().input = el.value;
+    el.style.height = "auto";
+    el.style.height = Math.min(96, Math.max(44, el.scrollHeight)) + "px";
+    return;
+  }
   if (el.id === "chat-input") { ui.draft[ui.activeConv] = el.value; fitChatInput(el); return; }
   /* Oylik sotuv maqsadi: yozayotganda 200 000 000 ko'rinishida guruhlanadi (#32743) */
   if (el.id === "pf-name") {
@@ -23206,6 +24628,13 @@ function onKey(e) {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       sendChat(e.target.value);
+    }
+  }
+  if (e.target && e.target.id === "aia-input") {
+    /* klaviaturadan yuborish: Enter · yangi qator: Shift+Enter */
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      aiaSend();
     }
   }
   if (e.target && e.target.id === "ik-text" && e.key === "Enter") {
