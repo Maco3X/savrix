@@ -2819,7 +2819,9 @@ html[data-theme="dark"] .rc-steps li.bad svg{color:var(--danger)}
 /* ---------- O'rtadagi ko'tarilgan Kassa tugmasi (Uzum uslubi) ----------
    5 ta band 390px ga bemalol sig'adi: kapsula 2px oraliq, har band 60-66px,
    o'rtadagi doira 50px. Doira ostida kapsula foni ko'rinmaydi. */
-.mpill-5{gap:0;padding:var(--space-2) 5px}
+/* 5 band: kapsula ekran kengligini oladi, har band teng bo'linadi —
+   yorliqlar bir-biriga tegib ketmaydi (390px da tekshirilgan) */
+.mpill-5{width:min(calc(100vw - 24px), 440px);gap:0;padding:var(--space-2) 4px;justify-content:space-between}
 .mpill-5 .mp-btn{min-width:0;flex:1 1 0;padding:0 2px}
 .mp-btn-pos{overflow:visible;background:transparent!important;box-shadow:none!important}
 .mp-pos{
@@ -2836,8 +2838,9 @@ html[data-theme="dark"] .rc-steps li.bad svg{color:var(--danger)}
 .mp-btn-pos.on .mp-pos{transform:translateY(-2px);box-shadow:0 14px 26px -6px rgba(4,120,87,.62), 0 0 0 5px var(--surface-2), inset 0 1px 0 rgba(255,255,255,.35)}
 .mp-btn-pos:active .mp-pos{transform:scale(.94)}
 html[data-theme="dark"] .mp-pos{box-shadow:0 12px 24px -6px rgba(16,185,129,.5), 0 0 0 5px var(--surface-2), inset 0 1px 0 rgba(255,255,255,.22)}
-@media (max-width:420px){
-  .mpill-5 .mp-btn .mp-lb{font-size:9px;letter-spacing:0}
+@media (max-width:430px){
+  .mpill-5 .mp-btn .mp-lb{font-size:8.6px;letter-spacing:0;font-weight:600}
+  .mpill-5 .mp-btn{padding:0 1px}
 }
 @media (max-width:360px){
   .mp-pos{width:46px;height:46px;margin-top:-21px}
