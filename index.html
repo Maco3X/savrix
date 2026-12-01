@@ -5555,9 +5555,15 @@ button.adm-rrow:hover{background:var(--surface-3)}
   .adm-fin-form{grid-template-columns:minmax(0,1fr)}
   .adm-fin-form-f{flex-direction:column;align-items:stretch}
   .adm-fin-form-f .btn{width:100%;justify-content:center}
-  .adm-frow{gap:7px;padding:9px 11px;flex-wrap:wrap}
-  .adm-ftx{flex:1 1 60%}
-  .adm-famount{font-size:12.5px}
+  /* moliya qatori telefonda ham bitta chiziqda: nishon · matn · summa · × */
+  .adm-frow{gap:6px;padding:9px 11px;flex-wrap:nowrap}
+  .adm-ftx{flex:1 1 auto;min-width:0}
+  .adm-famount{font-size:12.5px;flex:0 0 auto}
+  .adm-frow .adm-jbadge{flex:0 0 auto}
+  .adm-fdel{flex:0 0 auto}
+  .adm-fin-bar{gap:6px}
+  .adm-fin-bar .adm-chips{flex:1 1 100%}
+  .adm-fin-bar .btn{flex:1 1 0;justify-content:center}
   .adm-rrow{padding:8px 11px}
   .adm-rdate{display:none}
   .adm-top-chip{display:none}
