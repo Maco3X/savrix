@@ -277,36 +277,30 @@ bosqichida ulanadi). `state.alerts`da saqlanadi (bir variant uchun ko'rilmagan o
 
 ---
 
-## 3c. Platforma egasi paneli — `#/admin` (faqat `mahmudjonazodov@gmail.com`)
+## 3c. Super-Admin alohida ish maydoni — `#/admin` (v2)
 
-Yon menyuning oxirida **PLATFORMA → «Platforma paneli»** bandi faqat serverdan
-`is_superadmin: true` kelganda chiziladi. Demo do'kon, oddiy do'kon egasi, operator/kassir
-va mehmon uchun band umuman yo'q; telefon menyusida ham «Boshqa» sahifasidagi
-**PLATFORMA** guruhi faqat shu hisobga ko'rinadi. To'g'ridan-to'g'ri `#/admin`
-havolasi bilan kirilsa **«Kirish yopiq»** kartasi chiqadi (manzil `#/admin` da qoladi,
-hech qanday admin so'rovi yuborilmaydi).
+Platforma egasi (`mahmudjonazodov@gmail.com`, serverdan `is_superadmin: true`) **do'kon
+panelini umuman ko'rmaydi**. Kirganda yoki sessiya tiklanganda darhol o'z maydoniga tushadi;
+yon menyu va telefon pastidagi kapsula ham o'z bo'limlariga almashtiriladi:
 
-- **KPI (4 karta):** Jami do'konlar · Faol / Bloklangan · Foydalanuvchilar · Buyurtmalar
-  (ostida jami tushum, bugungi yangi do'kon/hisob, faolsiz do'konlar soni).
-- **«Do'konlar» tabi:** qidiruv (do'kon nomi, `SVX-XXXXX`, egasining email/telefoni/ismi) +
-  **Tarif** filtri (Barchasi · Trial · Start · Biznes · Pro — har birida son) va
-  **Holat** filtri (Barchasi · Faol · Bloklangan · Faolsiz). Har bir do'kon kartasida:
-  `SVX-XXXXX`, nom, tarif va holat nishonlari, egasi (ism · email · telefon),
-  ro'yxatdan o'tgan sana, **Oxirgi faollik**, buyurtma/mahsulot soni va tushum.
-  **Tarifni o'zgartirish** — Trial / Start / Biznes / Pro segmenti (bir bosishda PATCH +
-  audit yozuvi + yangilangan KPI), **Bloklash / Faollashtirish** — avval kartada tasdiq
-  qatori (`Haqiqatan ... bloklaysizmi?`), keyin serverga `status` yuboriladi.
-- **«Foydalanuvchilar kirim-chiqimi» tabi:** **Kirim** kartasi (yangi do'konlar va yangi
-  hisoblar — bugun / 7 kun / 30 kun, tarif oshirganlar) va **Chiqim** kartasi
-  (bloklangan do'konlar + 30 kunda bloklanganlar, faolsiz 7+ kun, tarifni pasaytirganlar,
-  bekor qilinganlar) + **Kirim-chiqim jurnali**: sana/vaqt, `SVX-XXXXX`, do'kon va egasi,
-  tur nishoni **`+ Kirim`** (yashil) / **`− Chiqim`** (qizil) / **`Tarif`** (ko'k) /
-  `Kirish` (kulrang), jurnal turi bo'yicha filtr.
-- **Yangilash** tugmasi KPI, do'konlar va jurnalni parallel qayta o'qiydi; xato bo'lsa
-  sabab va «Qayta urinish» ko'rsatiladi. UZ / EN / RU to'liq tarjima qilingan, 390 px va
-  1440 px da gorizontal scroll yo'q.
-- Ma'lumot manbai — `savrix-api` (`/api/v1/admin/overview`, `/admin/stores`,
-  `/admin/movements`, `PATCH /admin/stores/{id}`); sahifa faqat jonli hisobda ishlaydi.
+| Manzil | Bo'lim | Nima bor |
+|---|---|---|
+| `#/admin` | **Umumiy** | Jami do'konlar · Faol / Kutilmoqda / Bloklangan · Oylik obuna tushumi · Jami sof foyda · AI javoblar & xarajat; oxirgi ro'yxatdan o'tgan do'konlar va oxirgi kirim-chiqimlar |
+| `#/admin/stores` | **Do'konlar** | Qidiruv (nom, SVX-kod, email, telefon), Holat (Barchasi/Faol/Bloklangan/Faolsiz) va Tarif (Free/Start/Biznes/Pro) filtrlari; kartani bosganda batafsil oyna: egasi, email, telefon, tarif, obuna muddati, mahsulot/buyurtma/mijoz soni, tushum, tarifni almashtirish, obunani **+30 kun / +1 yil** uzaytirish, bloklash/faollashtirish |
+| `#/admin/finance` | **Moliya** | Platforma egasining o'z kirim-chiqimi: Kirim / Chiqim / Sof qoldiq / 30 kunlik qoldiq, yangi yozuv formasi (kategoriya: obuna, server, API, AI, qaytarish, ish haqi, boshqa), tur bo'yicha filtr, yozuvni bekor qilish va **CSV (Excel)** yuklab olish |
+| `#/admin/settings` | **Sozlamalar** | Admin profili (serverdan), til (UZ/EN/RU), platforma tariflari, ma'lumot manbai, «Do'kon ko'rinishiga o'tish» va chiqish |
+
+- **Kirish qoidasi:** `#/dashboard` kabi eski havola ham platforma egasini `#/admin` ga
+  qaytaradi. Do'kon ko'rinishi faqat Sozlamalardagi tugma bilan ochiladi va yuqori paneldagi
+  qalqon tugmasi bilan qaytadi.
+- **Ruxsat:** oddiy do'kon egasida admin bo'limlari umuman chizilmaydi; to'g'ridan-to'g'ri
+  `#/admin` — «Kirish yopiq», admin API chaqirilmaydi. Demo rejim ham yopiq.
+- **Ma'lumot manbai:** `/api/v1/admin/overview`, `/admin/stores`, `PATCH /admin/stores/{id}`
+  (`plan`, `status`, `extend_days`), `/admin/movements`, `/admin/finance` (GET/POST),
+  `DELETE /admin/finance/{id}` (bekor qilish), `POST /admin/ai-usage`.
+- **Integratsiyalar:** faqat **Telegram (@Savrixuzbot)** «Ulangan»; Click, Uzum Bank,
+  POS/ERP, AI va Instagram kartalari **«Tez kunda»** chipi bilan o'chiq turadi — soxta
+  «Ulangan»/«Uzish» yo'q.
 
 ## 4. Demo ssenariy (qo'lda sinash uchun 7 qadam)
 

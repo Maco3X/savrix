@@ -5226,10 +5226,12 @@ html.auth-soft .role-chip{
   border:1px solid var(--line);border-radius:12px;background:var(--surface-2);min-width:0}
 .adm-kpi-ic{position:absolute;top:11px;right:11px;display:grid;place-items:center;width:26px;height:26px;
   border-radius:8px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line)}
-.adm-kpi-lb{font-size:11px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:30px}
+.adm-kpi-lb{font-size:11px;line-height:1.25;color:var(--ink-3);padding-right:32px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .adm-kpi-v{font-size:21px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:var(--ink);
   font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.adm-kpi-s{font-size:10.5px;color:var(--ink-4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-kpi-s{font-size:10.5px;line-height:1.3;color:var(--ink-4);display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 /* --- tablar --- */
 .adm-tabs{display:flex;gap:6px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
@@ -5265,6 +5267,7 @@ html.auth-soft .role-chip{
   color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:2px 6px}
 .adm-store-name{font-size:14px;font-weight:650;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .adm-store-h .spacer{flex:1}
+.adm-store-chips{display:inline-flex;align-items:center;gap:5px;flex-wrap:nowrap}
 .adm-plan-chip{font-size:10px}
 .adm-st-chip{font-size:10px}
 .adm-st-chip.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
@@ -5381,6 +5384,191 @@ html.auth-soft .role-chip{
   .adm-jrow{gap:7px}
 }
 
+/* ============================================================
+   Super-Admin v2 — alohida ish maydoni (#/admin · /stores · /finance · /settings)
+   Do'kon qobig'idan butunlay ajratilgan: o'z yon menyusi, o'z yuqori paneli,
+   telefonda o'z pastki menyusi. SAVRIX qorong'i-zumrad uslubi saqlanadi.
+   ============================================================ */
+.adm-app .shell{margin-left:260px}
+.adm-side .brand{padding:18px 18px 14px}
+.adm-side-id{display:flex;align-items:center;gap:10px;margin:2px 14px 14px;padding:10px 12px;border-radius:12px;
+  background:var(--accent-soft);border:1px solid var(--accent-line)}
+.adm-side-shield{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:9px;
+  background:var(--surface-2);border:1px solid var(--accent-line);color:var(--accent)}
+.adm-side-tx{min-width:0;display:flex;flex-direction:column}
+.adm-side-tx b{font-size:12.5px;color:var(--ink);font-weight:650;line-height:1.2}
+.adm-side-tx span{font-size:10.5px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-nav{padding-top:4px}
+.adm-side-foot{display:flex;flex-direction:column;gap:8px}
+.adm-side-store{display:flex;align-items:center;gap:7px;width:100%;min-height:34px;padding:7px 10px;border-radius:9px;
+  border:1px solid var(--line);background:var(--surface-3);color:var(--ink-2);font-size:11.5px;font-weight:600;line-height:1.25;text-align:left}
+.adm-side-store span{flex:1;text-align:left}
+.adm-side-store:hover{border-color:var(--accent-line);color:var(--ink)}
+.adm-top{border-bottom:1px solid var(--line)}
+.adm-top-chip{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:999px;
+  font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line)}
+.adm-back-btn{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft)}
+.adm-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.adm-kpis-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.adm-kpi-trio{display:flex;align-items:baseline;gap:7px;font-variant-numeric:tabular-nums}
+.adm-kpi-trio b{font-size:19px;line-height:1.15;letter-spacing:-.02em;font-weight:700;color:var(--ink)}
+.adm-kpi-trio b.ok{color:var(--accent)}
+.adm-kpi-trio b.wait{color:var(--warn)}
+.adm-kpi-trio b.bad{color:var(--danger)}
+.adm-kpi-trio b:not(:last-child)::after{content:"/";margin-left:7px;color:var(--ink-4);font-weight:400}
+.adm-kpi-v.bad{color:var(--danger)}
+.adm-kpi-money.in{border-color:rgba(52,211,153,.28)}
+.adm-kpi-money.out{border-color:rgba(248,113,113,.24)}
+.adm-kpi-money.in .adm-kpi-v{color:var(--accent)}
+.adm-kpi-money.out .adm-kpi-v{color:var(--danger)}
+.adm-cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:start}
+.adm-card{border:1px solid var(--line);border-radius:13px;background:var(--surface-2);overflow:hidden}
+.adm-card>header{display:flex;align-items:center;gap:8px;padding:11px 13px;border-bottom:1px solid var(--line-soft)}
+.adm-card>header b{font-size:12.5px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.adm-card .spacer{flex:1}
+.adm-card-note{margin:0;padding:10px 13px 0;font-size:11px;line-height:1.55;color:var(--ink-4)}
+.adm-link{display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 6px;border-radius:6px;border:0;background:none;
+  color:var(--accent);font-size:11px;font-weight:600}
+.adm-link:hover{background:var(--accent-soft)}
+.adm-recent{display:flex;flex-direction:column}
+.adm-rrow{display:flex;align-items:center;gap:8px;width:100%;padding:9px 13px;border:0;border-top:1px solid var(--line-soft);
+  background:none;text-align:left;font-size:11.5px;color:var(--ink-3);min-width:0}
+.adm-rrow:first-child{border-top:0}
+button.adm-rrow:hover{background:var(--surface-3)}
+.adm-rrow.static{cursor:default}
+.adm-rname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2);font-weight:600;font-size:12px}
+.adm-rnote{font-style:normal;font-weight:400;color:var(--ink-4)}
+.adm-ramount{font-variant-numeric:tabular-nums;font-weight:650;font-size:12px}
+.adm-ramount.in{color:var(--accent)}
+.adm-ramount.out{color:var(--danger)}
+.adm-rdate{flex:0 0 auto;font-size:10.5px;color:var(--ink-4);font-variant-numeric:tabular-nums}
+.adm-sub{color:var(--ink-4)}
+.adm-sub b{color:var(--ink-2)}
+.adm-sub.warn b{color:var(--warn)}
+.adm-sub.bad b{color:var(--danger)}
+.adm-sub.ok b{color:var(--accent)}
+.adm-store{cursor:pointer;transition:border-color .22s var(--ease-out),background .22s var(--ease-out)}
+.adm-store:hover{border-color:var(--line-strong);background:var(--surface-3)}
+.adm-store:focus-visible{outline:2px solid var(--accent-line);outline-offset:2px}
+.adm-details{pointer-events:none}
+
+/* --- batafsil modal --- */
+.adm-modal{width:min(640px,100%)}
+.adm-modal-tx{min-width:0}
+.adm-modal-tx h3{margin:4px 0 2px;font-size:17px;letter-spacing:-.02em}
+.adm-modal-tx p{margin:0;font-size:11.5px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-modal-b{display:flex;flex-direction:column;gap:12px}
+.adm-dbadges{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.adm-dsub{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--ink-3)}
+.adm-dsub.warn{color:var(--warn)}
+.adm-dsub.bad{color:var(--danger)}
+.adm-dsub.ok{color:var(--accent)}
+.adm-dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line-soft);
+  border:1px solid var(--line-soft);border-radius:11px;overflow:hidden}
+.adm-dcell{display:flex;flex-direction:column;gap:2px;padding:8px 10px;background:var(--surface-2);min-width:0}
+.adm-dcell span{font-size:10px;color:var(--ink-4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-dcell b{font-size:12px;font-weight:600;color:var(--ink);line-height:1.3;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.adm-dsec{display:flex;flex-direction:column;gap:6px}
+.adm-dsec-lb{font-size:11px;color:var(--ink-4)}
+.adm-dsec .adm-plans{align-self:flex-start}
+.adm-ext{display:flex;gap:6px;flex-wrap:wrap}
+
+/* --- moliya --- */
+.adm-fin-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.adm-fin-bar .spacer{flex:1}
+.adm-fin-form{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:9px 10px;padding:12px;
+  border:1px solid var(--accent-line);border-radius:12px;background:var(--surface-2)}
+.adm-seg{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.adm-seg-btn{height:30px;padding:0 12px;border:1px solid transparent;border-radius:6px;background:none;
+  color:var(--ink-3);font-size:12px;font-weight:650}
+.adm-seg-btn.on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.adm-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.adm-field>span{font-size:10.5px;color:var(--ink-4)}
+.adm-field input,.adm-field select{height:36px;border:1px solid var(--line);border-radius:9px;background:var(--surface);
+  color:var(--ink);font-size:12.5px;padding:0 10px;min-width:0;outline:none}
+.adm-field input:focus,.adm-field select:focus{border-color:var(--accent-line);box-shadow:var(--ring-accent)}
+.adm-field-wide{grid-column:span 1}
+.adm-fin-form-f{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.adm-fin-form-f .spacer{flex:1}
+.adm-fin-hint{font-size:10.5px;color:var(--ink-4)}
+.adm-count{margin-left:auto;font-size:10.5px;color:var(--ink-4);font-variant-numeric:tabular-nums}
+.adm-flist{display:flex;flex-direction:column}
+.adm-frow{display:flex;align-items:center;gap:9px;padding:9px 13px;border-top:1px solid var(--line-soft);min-width:0}
+.adm-frow:first-child{border-top:0}
+.adm-frow.is-del{background:var(--danger-soft)}
+.adm-ftx{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.adm-ftx b{font-size:12px;font-weight:600;color:var(--ink)}
+.adm-ftx span{font-size:10.5px;color:var(--ink-4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-fcode{font-style:normal;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink-3)}
+.adm-fdate{font-style:normal;font-size:9.5px;color:var(--ink-4);font-variant-numeric:tabular-nums}
+.adm-famount{flex:0 0 auto;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.adm-famount.in{color:var(--accent)}
+.adm-famount.out{color:var(--danger)}
+.adm-fx{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;border:1px solid var(--line);
+  background:none;color:var(--ink-4)}
+.adm-fx:hover{border-color:var(--danger-line);color:var(--danger);background:var(--danger-soft)}
+.adm-fdel{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.adm-card-fin .adm-empty{border:0;border-radius:0;padding:26px 14px}
+
+/* --- sozlamalar --- */
+.adm-set-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+.adm-set-actions{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.adm-set-actions header{width:100%}
+.adm-set-actions .btn{width:100%;justify-content:flex-start}
+.adm-set-actions .adm-card-note{padding:0;margin:0}
+.adm-profile{display:flex;align-items:center;gap:11px;padding:13px}
+.adm-profile-av{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:12px;
+  background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent)}
+.adm-profile-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.adm-profile-tx b{font-size:13.5px;color:var(--ink)}
+.adm-profile-tx span{font-size:11px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-profile-tx em{align-self:flex-start;margin-top:3px;font-style:normal}
+.adm-set-row{display:flex;align-items:center;gap:10px;padding:9px 13px;border-top:1px solid var(--line-soft);font-size:11.5px;color:var(--ink-3)}
+.adm-set-row>span{flex:1;min-width:0}
+.adm-set-row b{font-size:11.5px;font-weight:600;color:var(--ink-2);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-lang{border:0;background:var(--surface-3)}
+.adm-price-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 13px;border-top:1px solid var(--line-soft)}
+.adm-price-row b{font-size:12px;color:var(--ink)}
+.adm-price-row span{font-size:12px;font-weight:650;color:var(--accent);font-variant-numeric:tabular-nums;text-align:right}
+.adm-price-row em{grid-column:1/-1;font-style:normal;font-size:10px;color:var(--ink-4)}
+.adm-price-row.muted b,.adm-price-row.muted span{color:var(--ink-3)}
+.adm-mpill .mp-btn{min-width:58px;padding:0 8px}
+.adm-mpill .mp-lb{font-size:9px}
+
+@media (max-width:1240px){
+  .adm-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .adm-kpis-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1024px){
+  .adm-app .shell{margin-left:0}
+  .adm-side{display:none}
+  .adm-nav{display:none}
+  .adm-side-id{display:none}
+  .adm-cols{grid-template-columns:minmax(0,1fr)}
+  .adm-set-cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .adm-kpis,.adm-kpis-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .adm-kpi-v{font-size:18px}
+  .adm-dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .adm-fin-form{grid-template-columns:minmax(0,1fr)}
+  .adm-fin-form-f{flex-direction:column;align-items:stretch}
+  .adm-fin-form-f .btn{width:100%;justify-content:center}
+  .adm-frow{gap:7px;padding:9px 11px;flex-wrap:wrap}
+  .adm-ftx{flex:1 1 60%}
+  .adm-famount{font-size:12.5px}
+  .adm-rrow{padding:8px 11px}
+  .adm-rdate{display:none}
+  .adm-top-chip{display:none}
+  .page-admin{padding-bottom:96px}
+}
+@media (max-width:420px){
+  .adm-kpi-lb{font-size:10px;padding-right:26px}
+  .adm-kpi-trio b{font-size:16px;gap:5px}
+  .adm-kpi-trio{gap:5px}
+}
+
 </style>
 </head>
 <body>
@@ -5391,6 +5579,7 @@ html.auth-soft .role-chip{
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <noscript><div style="padding:40px;font-family:system-ui">Bu demo uchun JavaScript yoqilgan bo‘lishi kerak.</div></noscript>
 <script>
+
 /* ============ i18n: O'zbek / English / Русский ============ */
 const I18N = {
   uz: {
@@ -5407,63 +5596,123 @@ const I18N = {
     "nav.inventory": "Ombor", "nav.orders": "Buyurtmalar", "nav.payments": "To'lovlar",
     "nav.delivery": "Yetkazib berish", "nav.ai": "AI sozlamalari", "nav.connectors": "Integratsiyalar",
     "nav.settings": "Sozlamalar",
-    "nav.platform": "Platforma", "nav.admin": "Platforma paneli", "short.admin": "Platforma",
-    "page.admin.title": "Platforma paneli", "page.admin.sub": "Barcha do'konlar, foydalanuvchilar va kirim-chiqim",
+    "nav.platform": "Platforma", "nav.admin": "Admin panel", "short.admin": "Admin",
+    "page.admin.title": "Platforma boshqaruvi", "page.admin.sub": "Do'konlar, obuna, moliya va sozlamalar",
     "planname.trial": "Trial",
     "more.group.platform": "Platforma",
-    "more.admin_d": "Barcha do'konlar, hisoblar va kirim-chiqim jurnali",
+    "more.admin_d": "Do'konlar, moliya va platforma sozlamalari",
 
     "adm.denied_title": "Kirish yopiq",
     "adm.denied_text": "Bu bo'lim faqat platforma egasi uchun. Hisobingizga kirgan bo'lsangiz ham, bu sahifa sizga ko'rinmaydi.",
     "adm.denied_back": "Boshqaruv paneliga qaytish",
     "adm.demo_only": "Bu bo'lim faqat haqiqiy (jonli) hisob bilan ishlaydi.",
-    "adm.kpi_stores": "Jami do'konlar", "adm.kpi_active": "Faol / Bloklangan",
-    "adm.kpi_users": "Foydalanuvchilar", "adm.kpi_orders": "Buyurtmalar",
-    "adm.kpi_revenue": "Jami tushum", "adm.kpi_dormant": "Faolsiz",
-    "adm.tab_stores": "Do'konlar", "adm.tab_flow": "Foydalanuvchilar kirim-chiqimi",
+
+    "adm.shell_badge": "SUPER ADMIN",
+    "adm.shell_owner": "Platforma egasi",
+    "adm.nav_group": "Platforma boshqaruvi",
+    "adm.back_to_admin": "Admin panelga qaytish",
+    "adm.store_view": "Do'kon ko'rinishiga o'tish",
+    "adm.store_view_d": "O'z do'koningizni oddiy egasi ko'radigan ko'rinishda ochib ko'ring. Qaytish uchun yuqoridagi qalqon tugmasini bosing.",
+    "adm.store_view_on": "Do'kon ko'rinishi ochildi · qaytish uchun qalqon tugmasi",
+
+    "adm.tab_overview": "Umumiy", "adm.tab_stores": "Do'konlar",
+    "adm.tab_finance": "Moliya", "adm.tab_settings": "Sozlamalar",
+    "adm.short_overview": "Umumiy", "adm.short_stores": "Do'konlar",
+    "adm.short_finance": "Moliya", "adm.short_settings": "Sozlama",
+    "adm.sub_overview": "Platforma ko'rsatkichlari, obuna va sof foyda",
+    "adm.sub_stores": "Barcha do'konlar: qidiruv, tarif, obuna muddati va blok",
+    "adm.sub_finance": "Obuna to'lovlari, server va API xarajatlari, sof qoldiq",
+    "adm.sub_settings": "Admin profili, til, platforma tariflari va chiqish",
+
+    "adm.updated": "Yangilangan: {{when}}",
     "adm.refresh": "Yangilash", "adm.loading": "Yuklanmoqda…",
-    "adm.empty": "Hozircha do'kon yo'q", "adm.empty_flow": "Hozircha kirim-chiqim yozuvi yo'q",
+    "adm.err": "Ma'lumotni yuklab bo'lmadi: {{msg}}", "adm.retry": "Qayta urinish",
+    "adm.never": "hech qachon",
+
+    "adm.kpi_stores": "Jami do'konlar", "adm.kpi_stores_sub": "30 kunda +{{n}}",
+    "adm.kpi_health": "Faol / Kutilmoqda / Bloklangan",
+    "adm.kpi_dormant": "Faolsiz: {{n}}",
+    "adm.kpi_mrr": "Oylik obuna tushumi",
+    "adm.kpi_mrr_sub": "{{n}} to'lovchi · 30 kun: {{sum}}",
+    "adm.kpi_profit": "Jami sof foyda",
+    "adm.kpi_profit_sub": "Kirim {{in}} · Chiqim {{out}}",
+    "adm.kpi_ai": "AI javoblar", "adm.kpi_ai_sub": "Xarajat: {{cost}}",
+    "adm.recent_stores": "Oxirgi ro'yxatdan o'tgan do'konlar",
+    "adm.recent_finance": "Oxirgi kirim-chiqimlar",
+    "adm.see_all": "Barchasi",
+
     "adm.search_ph": "Do'kon nomi, SVX-kod, email yoki telefon",
     "adm.filter_plan": "Tarif", "adm.filter_status": "Holat",
     "adm.plan_all": "Barchasi", "adm.status_all": "Barchasi",
+    "adm.plan_trial": "Free", "adm.plan_start": "Start", "adm.plan_business": "Biznes", "adm.plan_pro": "Pro",
+    "adm.plan_balance": "Balans", "adm.plan_free": "Bepul · sinov tarifi",
     "adm.status_active": "Faol", "adm.status_blocked": "Bloklangan", "adm.status_dormant": "Faolsiz",
-    "adm.owner": "Egasi", "adm.orders": "buyurtma", "adm.products": "mahsulot",
+    "adm.summary": "{{n}} do'kon · birinchi 200 ko'rsatiladi",
+    "adm.empty": "Hozircha do'kon yo'q",
+
+    "adm.products": "mahsulot", "adm.orders": "buyurtma", "adm.customers": "mijoz",
+    "adm.l_products": "Mahsulot", "adm.l_orders": "Buyurtma", "adm.l_customers": "Mijoz",
     "adm.revenue": "Tushum", "adm.created": "Ro'yxatdan o'tgan",
     "adm.last_active": "Oxirgi faollik", "adm.last_login": "Oxirgi kirish",
-    "adm.never": "hech qachon", "adm.change_plan": "Tarifni o'zgartirish",
+    "adm.details": "Batafsil",
+    "adm.sub_until": "Obuna muddati",
+    "adm.sub_none": "Belgilanmagan",
+    "adm.sub_expired": "muddati o'tgan",
+    "adm.sub_days": "{{n}} kun qoldi",
+    "adm.sub_extend": "Obuna muddatini uzaytirish",
+    "adm.extend_30": "+30 kun", "adm.extend_365": "+1 yil",
+    "adm.extended_done": "{{store}} obunasi {{date}} gacha uzaytirildi",
+    "adm.extend_fail": "Obunani uzaytirib bo'lmadi: {{msg}}",
+    "adm.change_plan": "Tarifni o'zgartirish",
+    "adm.plan_done": "{{store}} tarifi: {{plan}}",
+    "adm.plan_fail": "Tarifni o'zgartirib bo'lmadi: {{msg}}",
     "adm.block": "Bloklash", "adm.unblock": "Faollashtirish",
     "adm.confirm_block": "{{store}} do'konini bloklaysizmi? Egasi do'konga kira olmaydi.",
     "adm.confirm_yes": "Ha, bloklash",
     "adm.confirm_unblock": "{{store}} do'konini faollashtirasizmi?",
     "adm.confirm_unblock_yes": "Ha, faollashtirish",
     "adm.confirm_no": "Bekor qilish",
-    "adm.plan_done": "{{store}} tarifi: {{plan}}",
     "adm.blocked_done": "{{store}} bloklandi",
     "adm.unblocked_done": "{{store}} faollashtirildi",
-    "adm.plan_fail": "Tarifni o'zgartirib bo'lmadi: {{msg}}",
     "adm.status_fail": "Holatni o'zgartirib bo'lmadi: {{msg}}",
-    "adm.err": "Ma'lumotni yuklab bo'lmadi: {{msg}}", "adm.retry": "Qayta urinish",
-    "adm.flow_in": "Kirim", "adm.flow_out": "Chiqim",
-    "adm.flow_today": "Bugun", "adm.flow_7d": "7 kun", "adm.flow_30d": "30 kun",
-    "adm.flow_new_stores": "Yangi do'konlar", "adm.flow_new_users": "Yangi hisoblar",
-    "adm.flow_upgrades": "Tarif oshirganlar", "adm.flow_blocked": "Bloklangan do'konlar",
-    "adm.flow_blocked_30d": "30 kunda bloklangan", "adm.flow_dormant": "Faolsiz ({{days}}+ kun)",
-    "adm.flow_downgrades": "Tarifni pasaytirganlar", "adm.flow_cancelled": "Bekor qilinganlar",
-    "adm.flow_net": "Kirim − chiqim (30 kun)",
-    "adm.journal": "Kirim-chiqim jurnali",
-    "adm.jtype_all": "Barchasi", "adm.jtype_inflow": "Kirim", "adm.jtype_outflow": "Chiqim",
-    "adm.jtype_plan": "Tarif", "adm.jtype_login": "Kirish",
-    "adm.ev.STORE_CREATED": "Yangi do'kon ro'yxatdan o'tdi",
-    "adm.ev.USER_REGISTERED": "Yangi hisob ro'yxatdan o'tdi",
-    "adm.ev.USER_LOGIN": "Tizimga kirdi",
-    "adm.ev.PLAN_CHANGED": "Tarif: {{from}} → {{to}}",
-    "adm.ev.STORE_BLOCKED": "Do'kon bloklandi",
-    "adm.ev.STORE_ACTIVATED": "Do'kon faollashtirildi",
-    "adm.ev.STORE_CANCELLED": "Do'kon to'xtatildi",
-    "adm.badge_inflow": "+ Kirim", "adm.badge_outflow": "− Chiqim",
-    "adm.badge_plan": "Tarif", "adm.badge_login": "Kirish",
-    "adm.summary": "{{n}} do'kon · birinchi 200 ko'rsatiladi",
-    "adm.store_created_note": "Ro'yxatdan o'tgan do'kon",
+    "adm.d_owner": "Egasi", "adm.d_email": "Email", "adm.d_phone": "Telefon",
+    "adm.d_plan": "Hozirgi tarif", "adm.d_sub": "Obuna muddati",
+    "adm.per_month": " / oy",
+
+    "adm.fin_in": "Kirim", "adm.fin_out": "Chiqim",
+    "adm.fin_net": "Sof qoldiq", "adm.fin_net30": "30 kunlik qoldiq",
+    "adm.fin_journal": "Kirim-chiqim jurnali",
+    "adm.fin_count": "{{n}} yozuv",
+    "adm.fin_add": "Yozuv qo'shish",
+    "adm.fin_category": "Kategoriya", "adm.fin_amount": "Summa (so'm)", "adm.fin_note": "Izoh",
+    "adm.fin_note_ph": "Masalan: Start · dekabr to'lovi",
+    "adm.fin_hint": "Kirim — obuna to'lovi; chiqim — server, API, qaytarish.",
+    "adm.fin_cancel": "Bekor qilish", "adm.fin_save": "Saqlash",
+    "adm.fin_filter_all": "Barchasi",
+    "adm.fin_empty": "Hozircha yozuv yo'q",
+    "adm.fin_amount_need": "Summani kiriting (0 dan katta bo'lsin)",
+    "adm.fin_saved": "Yozuv qo'shildi: {{sum}}",
+    "adm.fin_fail": "Yozuvni saqlab bo'lmadi: {{msg}}",
+    "adm.fin_void": "Yozuvni bekor qilish",
+    "adm.fin_del_yes": "Ha, bekor qilish",
+    "adm.fin_voided": "Yozuv bekor qilindi · jami qayta hisoblandi",
+    "adm.fin_export": "CSV yuklab olish",
+    "adm.fin_csv_done": "{{n}} yozuv CSV faylga chiqarildi",
+    "adm.fin_replies": "{{n}} AI javob",
+    "adm.jbadge_in": "+ Kirim", "adm.jbadge_out": "− Chiqim",
+    "adm.fin_cat_subscription": "Obuna", "adm.fin_cat_server": "Server",
+    "adm.fin_cat_api": "API", "adm.fin_cat_ai": "AI xarajati",
+    "adm.fin_cat_refund": "Qaytarish", "adm.fin_cat_salary": "Ish haqi",
+    "adm.fin_cat_other": "Boshqa",
+    "adm.csv_date": "Sana", "adm.csv_kind": "Turi", "adm.csv_category": "Kategoriya",
+    "adm.csv_amount": "Summa (so'm)", "adm.csv_note": "Izoh", "adm.csv_store": "Do'kon kodi",
+
+    "adm.set_profile": "Admin profili", "adm.set_lang": "Til",
+    "adm.set_source": "Ma'lumot manbai", "adm.set_session": "Oxirgi kirish",
+    "adm.set_prices": "Platforma tariflari",
+    "adm.set_prices_d": "Do'konlarga taklif qilinadigan oylik narxlar (yillik — 15% chegirma bilan).",
+    "adm.set_actions": "Harakatlar",
+    "adm.set_logout": "Chiqish",
 
 
     "page.dashboard.title": "Boshqaruv paneli", "page.dashboard.sub": "Do'konning bugungi savdosi va AI faoliyati",
@@ -5720,7 +5969,7 @@ const I18N = {
     "live.open_bot": "Telegram botda ochish",
     "live.hint": "Mijoz @Savrixuzbot ni shu kod bilan ochsa — do'koningiz katalogi chiqadi, buyurtmalar shu yerga tushadi.",
     "live.demo_note": "Demo ma'lumot — serverga ulanmagan",
-    "live.demo_hint": "Haqiqiy do'kon kodi hisob yaratilgandan keyin beriladi (masalan SVX-00001).",
+    "live.demo_hint": "Haqiqiy do'kon kodi hisob yaratilgandan keyin beriladi (masalan SVX-48210).",
     "live.demo_cta": "Hisob yaratish — 1 daqiqa",
     "live.synced": "{{when}} yangilandi", "live.just_now": "hozir",
     "live.waking": "Server uyg'onmoqda — 20–40 soniya kutib turing…",
@@ -6147,6 +6396,9 @@ const I18N = {
     "con.add.key": "API kalit", "con.add.note": "Izoh (ixtiyoriy)",
     "con.add.done": "{{name}} ulandi", "con.connected_ok": "{{name}} ulandi",
     "con.disconnected": "{{name}} uzildi", "con.docs": "Hujjatlar", "con.keys": "Kalitlar",
+    "con.soon": "Tez kunda",
+    "con.soon_note": "Hali ulanmagan",
+    "con.soon_toast": "{{name}} hali ishga tushmagan — Tez kunda",
     "con.custom": "Maxsus", "con.no_results": "Mos integratsiya topilmadi",
     "con.models": "model", "con.last_sync": "Oxirgi sinxron: {{t}}", "con.required": "Nomi va API kalit kerak",
     "con.gemini": "Google Gemini — tez multimodal model",
@@ -6485,63 +6737,123 @@ const I18N = {
     "nav.inventory": "Inventory", "nav.orders": "Orders", "nav.payments": "Payments",
     "nav.delivery": "Delivery", "nav.ai": "AI Settings", "nav.connectors": "Integrations",
     "nav.settings": "Settings",
-    "nav.platform": "Platform", "nav.admin": "Platform panel", "short.admin": "Platform",
-    "page.admin.title": "Platform panel", "page.admin.sub": "Every store, every account and the inflow/outflow",
+    "nav.platform": "Platform", "nav.admin": "Admin panel", "short.admin": "Admin",
+    "page.admin.title": "Platform administration", "page.admin.sub": "Stores, subscriptions, finance and settings",
     "planname.trial": "Trial",
     "more.group.platform": "Platform",
-    "more.admin_d": "All stores, accounts and the inflow-outflow journal",
+    "more.admin_d": "Stores, finance and platform settings",
 
     "adm.denied_title": "Access denied",
     "adm.denied_text": "This section belongs to the platform owner only. Even while signed in, this page stays closed to your account.",
     "adm.denied_back": "Back to dashboard",
     "adm.demo_only": "This section works with a real (live) account only.",
-    "adm.kpi_stores": "Total stores", "adm.kpi_active": "Active / Blocked",
-    "adm.kpi_users": "Users", "adm.kpi_orders": "Orders",
-    "adm.kpi_revenue": "Total revenue", "adm.kpi_dormant": "Dormant",
-    "adm.tab_stores": "Stores", "adm.tab_flow": "User inflow & outflow",
+
+    "adm.shell_badge": "SUPER ADMIN",
+    "adm.shell_owner": "Platform owner",
+    "adm.nav_group": "Platform administration",
+    "adm.back_to_admin": "Back to admin",
+    "adm.store_view": "Open store view",
+    "adm.store_view_d": "Open your own store the way a normal owner sees it. Press the shield button at the top to come back.",
+    "adm.store_view_on": "Store view opened · use the shield button to return",
+
+    "adm.tab_overview": "Overview", "adm.tab_stores": "Stores",
+    "adm.tab_finance": "Finance", "adm.tab_settings": "Settings",
+    "adm.short_overview": "Overview", "adm.short_stores": "Stores",
+    "adm.short_finance": "Finance", "adm.short_settings": "Settings",
+    "adm.sub_overview": "Platform KPIs, subscriptions and net profit",
+    "adm.sub_stores": "Every store: search, plan, subscription end and blocking",
+    "adm.sub_finance": "Subscription payments, server and API costs, net balance",
+    "adm.sub_settings": "Admin profile, language, platform prices and sign-out",
+
+    "adm.updated": "Updated: {{when}}",
     "adm.refresh": "Refresh", "adm.loading": "Loading…",
-    "adm.empty": "No stores yet", "adm.empty_flow": "No inflow or outflow recorded yet",
+    "adm.err": "Could not load the data: {{msg}}", "adm.retry": "Try again",
+    "adm.never": "never",
+
+    "adm.kpi_stores": "Total stores", "adm.kpi_stores_sub": "+{{n}} in 30 days",
+    "adm.kpi_health": "Active / Pending / Blocked",
+    "adm.kpi_dormant": "Dormant: {{n}}",
+    "adm.kpi_mrr": "Monthly subscription revenue",
+    "adm.kpi_mrr_sub": "{{n}} paying · 30 days: {{sum}}",
+    "adm.kpi_profit": "Total net profit",
+    "adm.kpi_profit_sub": "In {{in}} · Out {{out}}",
+    "adm.kpi_ai": "AI replies", "adm.kpi_ai_sub": "Cost: {{cost}}",
+    "adm.recent_stores": "Latest registered stores",
+    "adm.recent_finance": "Latest inflow and outflow",
+    "adm.see_all": "See all",
+
     "adm.search_ph": "Store name, SVX code, email or phone",
     "adm.filter_plan": "Plan", "adm.filter_status": "Status",
     "adm.plan_all": "All", "adm.status_all": "All",
+    "adm.plan_trial": "Free", "adm.plan_start": "Start", "adm.plan_business": "Business", "adm.plan_pro": "Pro",
+    "adm.plan_balance": "Balance", "adm.plan_free": "Free · trial plan",
     "adm.status_active": "Active", "adm.status_blocked": "Blocked", "adm.status_dormant": "Dormant",
-    "adm.owner": "Owner", "adm.orders": "orders", "adm.products": "products",
+    "adm.summary": "{{n}} stores · the first 200 are shown",
+    "adm.empty": "No stores yet",
+
+    "adm.products": "products", "adm.orders": "orders", "adm.customers": "customers",
+    "adm.l_products": "Products", "adm.l_orders": "Orders", "adm.l_customers": "Customers",
     "adm.revenue": "Revenue", "adm.created": "Registered",
     "adm.last_active": "Last activity", "adm.last_login": "Last sign-in",
-    "adm.never": "never", "adm.change_plan": "Change plan",
+    "adm.details": "Details",
+    "adm.sub_until": "Subscription ends",
+    "adm.sub_none": "Not set",
+    "adm.sub_expired": "expired",
+    "adm.sub_days": "{{n}} days left",
+    "adm.sub_extend": "Extend the subscription",
+    "adm.extend_30": "+30 days", "adm.extend_365": "+1 year",
+    "adm.extended_done": "{{store}} is now paid through {{date}}",
+    "adm.extend_fail": "Could not extend the subscription: {{msg}}",
+    "adm.change_plan": "Change plan",
+    "adm.plan_done": "{{store}} is now on {{plan}}",
+    "adm.plan_fail": "Could not change the plan: {{msg}}",
     "adm.block": "Block", "adm.unblock": "Activate",
     "adm.confirm_block": "Block {{store}}? Its owner will lose access to the store.",
     "adm.confirm_yes": "Yes, block",
     "adm.confirm_unblock": "Activate {{store}} again?",
     "adm.confirm_unblock_yes": "Yes, activate",
     "adm.confirm_no": "Cancel",
-    "adm.plan_done": "{{store}} is now on {{plan}}",
     "adm.blocked_done": "{{store}} was blocked",
     "adm.unblocked_done": "{{store}} was activated",
-    "adm.plan_fail": "Could not change the plan: {{msg}}",
     "adm.status_fail": "Could not change the status: {{msg}}",
-    "adm.err": "Could not load the data: {{msg}}", "adm.retry": "Try again",
-    "adm.flow_in": "Inflow", "adm.flow_out": "Outflow",
-    "adm.flow_today": "Today", "adm.flow_7d": "7 days", "adm.flow_30d": "30 days",
-    "adm.flow_new_stores": "New stores", "adm.flow_new_users": "New accounts",
-    "adm.flow_upgrades": "Plan upgrades", "adm.flow_blocked": "Blocked stores",
-    "adm.flow_blocked_30d": "Blocked in 30 days", "adm.flow_dormant": "Dormant ({{days}}+ days)",
-    "adm.flow_downgrades": "Plan downgrades", "adm.flow_cancelled": "Cancelled",
-    "adm.flow_net": "Inflow − outflow (30 days)",
-    "adm.journal": "Inflow–outflow journal",
-    "adm.jtype_all": "All", "adm.jtype_inflow": "Inflow", "adm.jtype_outflow": "Outflow",
-    "adm.jtype_plan": "Plan", "adm.jtype_login": "Sign-in",
-    "adm.ev.STORE_CREATED": "New store registered",
-    "adm.ev.USER_REGISTERED": "New account registered",
-    "adm.ev.USER_LOGIN": "Signed in",
-    "adm.ev.PLAN_CHANGED": "Plan: {{from}} → {{to}}",
-    "adm.ev.STORE_BLOCKED": "Store blocked",
-    "adm.ev.STORE_ACTIVATED": "Store activated",
-    "adm.ev.STORE_CANCELLED": "Store cancelled",
-    "adm.badge_inflow": "+ Inflow", "adm.badge_outflow": "− Outflow",
-    "adm.badge_plan": "Plan", "adm.badge_login": "Sign-in",
-    "adm.summary": "{{n}} stores · first 200 shown",
-    "adm.store_created_note": "Registered store",
+    "adm.d_owner": "Owner", "adm.d_email": "Email", "adm.d_phone": "Phone",
+    "adm.d_plan": "Current plan", "adm.d_sub": "Subscription ends",
+    "adm.per_month": " / month",
+
+    "adm.fin_in": "Inflow", "adm.fin_out": "Outflow",
+    "adm.fin_net": "Net balance", "adm.fin_net30": "30-day balance",
+    "adm.fin_journal": "Inflow and outflow journal",
+    "adm.fin_count": "{{n}} entries",
+    "adm.fin_add": "Add entry",
+    "adm.fin_category": "Category", "adm.fin_amount": "Amount (so'm)", "adm.fin_note": "Note",
+    "adm.fin_note_ph": "For example: Start · December payment",
+    "adm.fin_hint": "Inflow — a subscription payment; outflow — server, API, refund.",
+    "adm.fin_cancel": "Cancel", "adm.fin_save": "Save",
+    "adm.fin_filter_all": "All",
+    "adm.fin_empty": "No entries yet",
+    "adm.fin_amount_need": "Enter an amount greater than zero",
+    "adm.fin_saved": "Entry added: {{sum}}",
+    "adm.fin_fail": "Could not save the entry: {{msg}}",
+    "adm.fin_void": "Void this entry",
+    "adm.fin_del_yes": "Yes, void",
+    "adm.fin_voided": "Entry voided · totals recalculated",
+    "adm.fin_export": "Download CSV",
+    "adm.fin_csv_done": "{{n}} entries exported to CSV",
+    "adm.fin_replies": "{{n}} AI replies",
+    "adm.jbadge_in": "+ Inflow", "adm.jbadge_out": "− Outflow",
+    "adm.fin_cat_subscription": "Subscription", "adm.fin_cat_server": "Server",
+    "adm.fin_cat_api": "API", "adm.fin_cat_ai": "AI cost",
+    "adm.fin_cat_refund": "Refund", "adm.fin_cat_salary": "Salary",
+    "adm.fin_cat_other": "Other",
+    "adm.csv_date": "Date", "adm.csv_kind": "Type", "adm.csv_category": "Category",
+    "adm.csv_amount": "Amount (so'm)", "adm.csv_note": "Note", "adm.csv_store": "Store code",
+
+    "adm.set_profile": "Admin profile", "adm.set_lang": "Language",
+    "adm.set_source": "Data source", "adm.set_session": "Last sign-in",
+    "adm.set_prices": "Platform prices",
+    "adm.set_prices_d": "Monthly prices offered to stores (yearly — with a 15% discount).",
+    "adm.set_actions": "Actions",
+    "adm.set_logout": "Sign out",
 
 
     "page.dashboard.title": "Dashboard", "page.dashboard.sub": "Today's sales and AI activity",
@@ -6798,7 +7110,7 @@ const I18N = {
     "live.open_bot": "Open in the Telegram bot",
     "live.hint": "A customer who opens @Savrixuzbot with this code sees your catalog, and their orders land here.",
     "live.demo_note": "Demo data — not connected to the server",
-    "live.demo_hint": "Your real store code is issued after sign-up (for example SVX-00001).",
+    "live.demo_hint": "Your real store code is issued after sign-up (for example SVX-48210).",
     "live.demo_cta": "Create an account — 1 minute",
     "live.synced": "updated {{when}}", "live.just_now": "just now",
     "live.waking": "Waking the server — this can take 20–40 seconds…",
@@ -7224,6 +7536,9 @@ const I18N = {
     "con.add.key": "API key", "con.add.note": "Note (optional)",
     "con.add.done": "{{name}} connected", "con.connected_ok": "{{name}} connected",
     "con.disconnected": "{{name}} disconnected", "con.docs": "Docs", "con.keys": "Keys",
+    "con.soon": "Coming soon",
+    "con.soon_note": "Not connected yet",
+    "con.soon_toast": "{{name}} is not live yet — coming soon",
     "con.custom": "Custom", "con.no_results": "No matching integration",
     "con.models": "models", "con.last_sync": "Last sync: {{t}}", "con.required": "Name and API key are required",
     "con.gemini": "Google Gemini — fast multimodal model",
@@ -7562,63 +7877,123 @@ const I18N = {
     "nav.inventory": "Склад", "nav.orders": "Заказы", "nav.payments": "Платежи",
     "nav.delivery": "Доставка", "nav.ai": "Настройки AI", "nav.connectors": "Интеграции",
     "nav.settings": "Настройки",
-    "nav.platform": "Платформа", "nav.admin": "Панель платформы", "short.admin": "Платформа",
-    "page.admin.title": "Панель платформы", "page.admin.sub": "Все магазины, пользователи и движение (приход-уход)",
+    "nav.platform": "Платформа", "nav.admin": "Админ-панель", "short.admin": "Админ",
+    "page.admin.title": "Управление платформой", "page.admin.sub": "Магазины, подписки, финансы и настройки",
     "planname.trial": "Trial",
     "more.group.platform": "Платформа",
-    "more.admin_d": "Все магазины, аккаунты и журнал прихода-ухода",
+    "more.admin_d": "Магазины, финансы и настройки платформы",
 
     "adm.denied_title": "Доступ закрыт",
     "adm.denied_text": "Этот раздел только для владельца платформы. Даже после входа страница остаётся закрытой для вашего аккаунта.",
     "adm.denied_back": "Вернуться на панель",
     "adm.demo_only": "Раздел работает только с реальным (живым) аккаунтом.",
-    "adm.kpi_stores": "Всего магазинов", "adm.kpi_active": "Активные / Заблокированные",
-    "adm.kpi_users": "Пользователи", "adm.kpi_orders": "Заказы",
-    "adm.kpi_revenue": "Общая выручка", "adm.kpi_dormant": "Неактивные",
-    "adm.tab_stores": "Магазины", "adm.tab_flow": "Приход-уход пользователей",
+
+    "adm.shell_badge": "SUPER ADMIN",
+    "adm.shell_owner": "Владелец платформы",
+    "adm.nav_group": "Управление платформой",
+    "adm.back_to_admin": "Вернуться в админку",
+    "adm.store_view": "Открыть вид магазина",
+    "adm.store_view_d": "Откройте свой магазин так, как его видит обычный владелец. Вернуться — кнопка со щитом сверху.",
+    "adm.store_view_on": "Вид магазина открыт · вернуться — кнопка со щитом",
+
+    "adm.tab_overview": "Обзор", "adm.tab_stores": "Магазины",
+    "adm.tab_finance": "Финансы", "adm.tab_settings": "Настройки",
+    "adm.short_overview": "Обзор", "adm.short_stores": "Магазины",
+    "adm.short_finance": "Финансы", "adm.short_settings": "Настройки",
+    "adm.sub_overview": "Показатели платформы, подписки и чистая прибыль",
+    "adm.sub_stores": "Все магазины: поиск, тариф, срок подписки и блокировка",
+    "adm.sub_finance": "Оплаты подписки, расходы на сервер и API, чистый остаток",
+    "adm.sub_settings": "Профиль админа, язык, тарифы платформы и выход",
+
+    "adm.updated": "Обновлено: {{when}}",
     "adm.refresh": "Обновить", "adm.loading": "Загрузка…",
-    "adm.empty": "Магазинов пока нет", "adm.empty_flow": "Записей о приходе-уходе пока нет",
+    "adm.err": "Не удалось загрузить данные: {{msg}}", "adm.retry": "Повторить",
+    "adm.never": "никогда",
+
+    "adm.kpi_stores": "Всего магазинов", "adm.kpi_stores_sub": "+{{n}} за 30 дней",
+    "adm.kpi_health": "Активные / Ожидают / Заблокированы",
+    "adm.kpi_dormant": "Неактивные: {{n}}",
+    "adm.kpi_mrr": "Доход от подписок за месяц",
+    "adm.kpi_mrr_sub": "{{n}} платящих · 30 дн.: {{sum}}",
+    "adm.kpi_profit": "Общая чистая прибыль",
+    "adm.kpi_profit_sub": "Приход {{in}} · Расход {{out}}",
+    "adm.kpi_ai": "AI-ответы", "adm.kpi_ai_sub": "Расход: {{cost}}",
+    "adm.recent_stores": "Последние зарегистрированные магазины",
+    "adm.recent_finance": "Последние приходы и расходы",
+    "adm.see_all": "Все",
+
     "adm.search_ph": "Название, код SVX, email или телефон",
     "adm.filter_plan": "Тариф", "adm.filter_status": "Статус",
     "adm.plan_all": "Все", "adm.status_all": "Все",
-    "adm.status_active": "Активен", "adm.status_blocked": "Заблокирован", "adm.status_dormant": "Неактивен",
-    "adm.owner": "Владелец", "adm.orders": "заказов", "adm.products": "товаров",
+    "adm.plan_trial": "Free", "adm.plan_start": "Старт", "adm.plan_business": "Бизнес", "adm.plan_pro": "Про",
+    "adm.plan_balance": "Баланс", "adm.plan_free": "Бесплатно · пробный тариф",
+    "adm.status_active": "Активный", "adm.status_blocked": "Заблокирован", "adm.status_dormant": "Неактивный",
+    "adm.summary": "{{n}} магазинов · показаны первые 200",
+    "adm.empty": "Пока нет магазинов",
+
+    "adm.products": "товаров", "adm.orders": "заказов", "adm.customers": "клиентов",
+    "adm.l_products": "Товары", "adm.l_orders": "Заказы", "adm.l_customers": "Клиенты",
     "adm.revenue": "Выручка", "adm.created": "Регистрация",
     "adm.last_active": "Последняя активность", "adm.last_login": "Последний вход",
-    "adm.never": "никогда", "adm.change_plan": "Сменить тариф",
+    "adm.details": "Подробнее",
+    "adm.sub_until": "Срок подписки",
+    "adm.sub_none": "Не задан",
+    "adm.sub_expired": "истёк",
+    "adm.sub_days": "осталось {{n}} дн.",
+    "adm.sub_extend": "Продлить подписку",
+    "adm.extend_30": "+30 дней", "adm.extend_365": "+1 год",
+    "adm.extended_done": "Подписка {{store}} продлена до {{date}}",
+    "adm.extend_fail": "Не удалось продлить подписку: {{msg}}",
+    "adm.change_plan": "Изменить тариф",
+    "adm.plan_done": "{{store}} переведён на {{plan}}",
+    "adm.plan_fail": "Не удалось изменить тариф: {{msg}}",
     "adm.block": "Заблокировать", "adm.unblock": "Активировать",
     "adm.confirm_block": "Заблокировать {{store}}? Владелец потеряет доступ к магазину.",
     "adm.confirm_yes": "Да, заблокировать",
-    "adm.confirm_unblock": "Снова активировать {{store}}?",
+    "adm.confirm_unblock": "Активировать {{store}} снова?",
     "adm.confirm_unblock_yes": "Да, активировать",
     "adm.confirm_no": "Отмена",
-    "adm.plan_done": "{{store}} — тариф {{plan}}",
     "adm.blocked_done": "{{store}} заблокирован",
     "adm.unblocked_done": "{{store}} активирован",
-    "adm.plan_fail": "Не удалось сменить тариф: {{msg}}",
-    "adm.status_fail": "Не удалось сменить статус: {{msg}}",
-    "adm.err": "Не удалось загрузить данные: {{msg}}", "adm.retry": "Повторить",
-    "adm.flow_in": "Приход", "adm.flow_out": "Уход",
-    "adm.flow_today": "Сегодня", "adm.flow_7d": "7 дней", "adm.flow_30d": "30 дней",
-    "adm.flow_new_stores": "Новые магазины", "adm.flow_new_users": "Новые аккаунты",
-    "adm.flow_upgrades": "Повышение тарифа", "adm.flow_blocked": "Заблокированные магазины",
-    "adm.flow_blocked_30d": "Заблокировано за 30 дней", "adm.flow_dormant": "Неактивные ({{days}}+ дней)",
-    "adm.flow_downgrades": "Понижение тарифа", "adm.flow_cancelled": "Отменённые",
-    "adm.flow_net": "Приход − уход (30 дней)",
-    "adm.journal": "Журнал прихода-ухода",
-    "adm.jtype_all": "Все", "adm.jtype_inflow": "Приход", "adm.jtype_outflow": "Уход",
-    "adm.jtype_plan": "Тариф", "adm.jtype_login": "Вход",
-    "adm.ev.STORE_CREATED": "Новый магазин зарегистрирован",
-    "adm.ev.USER_REGISTERED": "Новый аккаунт зарегистрирован",
-    "adm.ev.USER_LOGIN": "Вошёл в систему",
-    "adm.ev.PLAN_CHANGED": "Тариф: {{from}} → {{to}}",
-    "adm.ev.STORE_BLOCKED": "Магазин заблокирован",
-    "adm.ev.STORE_ACTIVATED": "Магазин активирован",
-    "adm.ev.STORE_CANCELLED": "Магазин остановлен",
-    "adm.badge_inflow": "+ Приход", "adm.badge_outflow": "− Уход",
-    "adm.badge_plan": "Тариф", "adm.badge_login": "Вход",
-    "adm.summary": "{{n}} магазинов · показаны первые 200",
-    "adm.store_created_note": "Зарегистрированный магазин",
+    "adm.status_fail": "Не удалось изменить статус: {{msg}}",
+    "adm.d_owner": "Владелец", "adm.d_email": "Email", "adm.d_phone": "Телефон",
+    "adm.d_plan": "Текущий тариф", "adm.d_sub": "Срок подписки",
+    "adm.per_month": " / мес",
+
+    "adm.fin_in": "Приход", "adm.fin_out": "Расход",
+    "adm.fin_net": "Чистый остаток", "adm.fin_net30": "Остаток за 30 дней",
+    "adm.fin_journal": "Журнал прихода и расхода",
+    "adm.fin_count": "{{n}} записей",
+    "adm.fin_add": "Добавить запись",
+    "adm.fin_category": "Категория", "adm.fin_amount": "Сумма (сум)", "adm.fin_note": "Заметка",
+    "adm.fin_note_ph": "Например: Старт · оплата за декабрь",
+    "adm.fin_hint": "Приход — оплата подписки; расход — сервер, API, возврат.",
+    "adm.fin_cancel": "Отмена", "adm.fin_save": "Сохранить",
+    "adm.fin_filter_all": "Все",
+    "adm.fin_empty": "Пока нет записей",
+    "adm.fin_amount_need": "Введите сумму больше нуля",
+    "adm.fin_saved": "Запись добавлена: {{sum}}",
+    "adm.fin_fail": "Не удалось сохранить запись: {{msg}}",
+    "adm.fin_void": "Отменить запись",
+    "adm.fin_del_yes": "Да, отменить",
+    "adm.fin_voided": "Запись отменена · итоги пересчитаны",
+    "adm.fin_export": "Скачать CSV",
+    "adm.fin_csv_done": "{{n}} записей выгружено в CSV",
+    "adm.fin_replies": "{{n}} AI-ответов",
+    "adm.jbadge_in": "+ Приход", "adm.jbadge_out": "− Расход",
+    "adm.fin_cat_subscription": "Подписка", "adm.fin_cat_server": "Сервер",
+    "adm.fin_cat_api": "API", "adm.fin_cat_ai": "Расход AI",
+    "adm.fin_cat_refund": "Возврат", "adm.fin_cat_salary": "Зарплата",
+    "adm.fin_cat_other": "Другое",
+    "adm.csv_date": "Дата", "adm.csv_kind": "Тип", "adm.csv_category": "Категория",
+    "adm.csv_amount": "Сумма (сум)", "adm.csv_note": "Заметка", "adm.csv_store": "Код магазина",
+
+    "adm.set_profile": "Профиль админа", "adm.set_lang": "Язык",
+    "adm.set_source": "Источник данных", "adm.set_session": "Последний вход",
+    "adm.set_prices": "Тарифы платформы",
+    "adm.set_prices_d": "Месячные цены для магазинов (годовой — со скидкой 15%).",
+    "adm.set_actions": "Действия",
+    "adm.set_logout": "Выйти",
 
 
     "page.dashboard.title": "Панель управления", "page.dashboard.sub": "Продажи за сегодня и работа AI",
@@ -7875,7 +8250,7 @@ const I18N = {
     "live.open_bot": "Открыть в Telegram-боте",
     "live.hint": "Клиент, открывший @Savrixuzbot с этим кодом, увидит ваш каталог, а заказы попадут сюда.",
     "live.demo_note": "Демо-данные — нет подключения к серверу",
-    "live.demo_hint": "Настоящий код магазина выдаётся после регистрации (например SVX-00001).",
+    "live.demo_hint": "Настоящий код магазина выдаётся после регистрации (например SVX-48210).",
     "live.demo_cta": "Создать аккаунт — 1 минута",
     "live.synced": "обновлено {{when}}", "live.just_now": "только что",
     "live.waking": "Сервер просыпается — подождите 20–40 секунд…",
@@ -8301,6 +8676,9 @@ const I18N = {
     "con.add.key": "API-ключ", "con.add.note": "Заметка (необязательно)",
     "con.add.done": "{{name}} подключено", "con.connected_ok": "{{name}} подключено",
     "con.disconnected": "{{name}} отключено", "con.docs": "Документация", "con.keys": "Ключи",
+    "con.soon": "Скоро",
+    "con.soon_note": "Пока не подключено",
+    "con.soon_toast": "{{name}} пока не работает — скоро",
     "con.custom": "Своё", "con.no_results": "Интеграция не найдена",
     "con.models": "моделей", "con.last_sync": "Последняя синхронизация: {{t}}", "con.required": "Нужны название и API-ключ",
     "con.gemini": "Google Gemini — быстрая мультимодальная модель",
@@ -8626,6 +9004,7 @@ const I18N = {
   }
 };
 
+
 /* ============ SAVRIX — jonli API bilan aloqa ============
    Demo rejim o'zgarishsiz qoladi: bu qatlam faqat haqiqiy hisob bilan ishlaganda
    yoqiladi (SVX.live). Auth (ro'yxatdan o'tish / kirish), mahsulotlar, ombor va
@@ -8786,7 +9165,12 @@ function svxMe() {
 /* Faqat haqiqiy hisob va serverdan kelgan is_superadmin: true bo'lsa ochiladi.
    Demo rejim, oddiy do'kon egasi va mehmon uchun bu bo'lim umuman ko'rinmaydi. */
 function svxIsSuperadmin() {
-  return !!(SVX.live && SVX.token && SVX.user && SVX.user.is_superadmin === true);
+  /* serverdan tasdiqlangan hisob ustun; sessiya tiklanishida `me` kelguncha
+     oxirgi tasdiq (localStorage) ishlatiladi — panel bir zumga ham do'kon
+     qobig'ida ko'rinmaydi. Ma'lumotni API baribir token bilan beradi. */
+  if (!SVX.live || !SVX.token) return false;
+  if (SVX.user) return SVX.user.is_superadmin === true;
+  return svxLS("asa.svx.super") === "1";
 }
 function svxAdminOverview() {
   return apiFetch(API_V1 + "/admin/overview", { store: false, timeout: 90000 });
@@ -8804,7 +9188,19 @@ function svxAdminMovements(params) {
 function svxAdminPatchStore(id, body) {
   return apiFetch(API_V1 + "/admin/stores/" + encodeURIComponent(id), { method: "PATCH", body: body, store: false });
 }
-/* Sahifa ma'lumotini bir marta yuklaydi: KPI, do'konlar va jurnal parallel. */
+/* Moliya — platforma egasining o'z kirim-chiqimi (obuna to'lovlari, server, API) */
+function svxAdminFinanceList(params) {
+  const qs = Object.keys(params || {}).filter((k) => params[k] != null && params[k] !== "")
+    .map((k) => encodeURIComponent(k) + "=" + encodeURIComponent(params[k])).join("&");
+  return apiFetch(API_V1 + "/admin/finance" + (qs ? "?" + qs : ""), { store: false, timeout: 90000 });
+}
+function svxAdminFinanceAdd(body) {
+  return apiFetch(API_V1 + "/admin/finance", { method: "POST", body: body, store: false });
+}
+function svxAdminFinanceVoid(id) {
+  return apiFetch(API_V1 + "/admin/finance/" + encodeURIComponent(id), { method: "DELETE", store: false });
+}
+/* Sahifa ma'lumotini bir marta yuklaydi: KPI, do'konlar, jurnal va moliya parallel. */
 async function svxAdminLoad(opts) {
   opts = opts || {};
   const adm = (ui && ui.admin) || null;
@@ -8814,15 +9210,22 @@ async function svxAdminLoad(opts) {
   adm.err = "";
   if (!opts.keepData) { adm.stores = adm.stores || []; }
   try {
-    const [overview, storeList, journal] = await Promise.all([
+    const [overview, storeList, journal, finance] = await Promise.all([
       svxAdminOverview(),
       svxAdminStores({ limit: 200 }),
-      svxAdminMovements({ limit: 40 })
+      svxAdminMovements({ limit: 20 }),
+      svxAdminFinanceList({ limit: 100, kind: (adm.finance && adm.finance.kind) || "all" })
     ]);
     adm.overview = overview || null;
     adm.stores = (storeList && storeList.items) || [];
     adm.total = (storeList && storeList.total) || adm.stores.length;
     adm.movements = (journal && journal.items) || [];
+    adm.finance = Object.assign({}, adm.finance, {
+      items: (finance && finance.items) || [],
+      total: (finance && finance.total) || 0,
+      totals: (finance && finance.totals) || null,
+      loaded: true, err: ""
+    });
     adm.loaded = true;
     adm.loadedAt = ts();
   } catch (e) {
@@ -8836,6 +9239,44 @@ async function svxAdminLoad(opts) {
   return !adm.err;
 }
 
+/* Faqat moliya jurnalini qayta o'qiydi (filtr o'zgarganda yoki yozuvdan keyin) */
+async function svxAdminFinanceReload() {
+  const adm = ui && ui.admin;
+  if (!adm || !svxIsSuperadmin()) return false;
+  const fin = adm.finance = adm.finance || {};
+  if (fin.loading) return false;
+  fin.loading = true;
+  fin.err = "";
+  try {
+    const res = await svxAdminFinanceList({ limit: 100, kind: fin.kind || "all" });
+    fin.items = (res && res.items) || [];
+    fin.total = (res && res.total) || 0;
+    fin.totals = (res && res.totals) || null;
+    fin.loaded = true;
+    if (adm.overview && fin.totals) adm.overview.finance = fin.totals;
+  } catch (e) {
+    fin.err = e.message || String(e);
+  } finally {
+    fin.loading = false;
+  }
+  if (ui.page === "admin") render();
+  return !fin.err;
+}
+
+/* Platforma egasini to'g'ridan-to'g'ri o'z ish maydoniga olib kiradi.
+   Do'kon egasining paneli unga umuman ochilmaydi: kirish, sessiya tiklanishi va
+   #/dashboard kabi eski havola — hammasi #/admin ga tushadi. «Do'kon ko'rinishi»ga
+   o'tish faqat Sozlamalardagi tugma orqali, alohida belgi bilan bo'ladi. */
+function svxAdminLand() {
+  if (!svxIsSuperadmin()) return false;
+  if (ui.page === "admin") return false;
+  if (svxLS("asa.admin.storeview") === "1") return false;
+  ui.page = "admin";
+  if (ui.admin) ui.admin.tab = "overview";
+  try { history.replaceState(null, "", adminHash("overview")); } catch (e) { location.hash = adminHash("overview"); }
+  return true;
+}
+
 function svxStoreAuth(res) {
   SVX.token = res.access_token;
   SVX.user = res.user || null;
@@ -8845,6 +9286,7 @@ function svxStoreAuth(res) {
   svxLS(SVX_TOKEN_KEY, SVX.token);
   svxLS(SVX_STORE_KEY, SVX.storeCode || "");
   svxLS(SVX_LIVE_KEY, "1");
+  svxLS("asa.svx.super", SVX.user && SVX.user.is_superadmin ? "1" : null);
 }
 function svxRemembered() {
   SVX.token = svxLS(SVX_TOKEN_KEY);
@@ -9101,7 +9543,20 @@ async function svxLoadData(opts) {
     SVX.user = me.user || SVX.user;
     /* platforma egasi bayrog'i birinchi marta kelganda yon menyu qayta chiziladi */
     if (wasSuper !== !!(SVX.user && SVX.user.is_superadmin) && typeof markChromeStale === "function") markChromeStale();
+    /* haqiqiy superadmin sessiyasi tiklandi — darhol o'z maydoniga */
+    const wasCachedSuper = svxLS("asa.svx.super") === "1";
+    svxLS("asa.svx.super", SVX.user && SVX.user.is_superadmin ? "1" : null);
+    if (svxAdminLand() && typeof markChromeStale === "function") markChromeStale();
+    /* kesh eskirgan bo'lsa (hisob endi superadmin emas) — admin maydonidan chiqadi */
+    if (wasCachedSuper && !(SVX.user && SVX.user.is_superadmin) && ui.page === "admin") {
+      ui.page = "dashboard";
+      if (typeof markChromeStale === "function") markChromeStale();
+      try { history.replaceState(null, "", "#/dashboard"); } catch (e) { location.hash = "#/dashboard"; }
+    }
     SVX.stores = me.stores || SVX.stores;
+    /* haqiqiy hisob: faqat telegram bot ulangan, qolgan integratsiyalar hali yo'q —
+       eski qurilmada saqlanib qolgan «Ulangan» belgilari tozalanadi */
+    if (typeof svxNormalizeConnectors === "function") svxNormalizeConnectors();
     if (!SVX.storeCode) SVX.storeCode = me.active_store || (SVX.stores[0] && SVX.stores[0].store_code) || null;
     const [prods, ords, moves] = await Promise.all([
       apiFetch(API_V1 + "/products?limit=200"),
@@ -9147,6 +9602,13 @@ async function svxFinishLive(auth) {
     phone: (auth.user && auth.user.phone) || ""
   };
   ui.authView = "land";
+  /* Super-Admin hech qachon do'kon paneliga tushmaydi — #/admin dan boshlaydi */
+  svxLS("asa.admin.storeview", null);
+  if (SVX.user && SVX.user.is_superadmin) {
+    ui.page = "admin";
+    if (ui.admin) ui.admin.tab = "overview";
+    try { history.replaceState(null, "", adminHash("overview")); } catch (e) { location.hash = adminHash("overview"); }
+  }
   store.set(LS_AUTH, "1");
   store.set(LS_USER, JSON.stringify(ui.user));
   resetOtp();
@@ -9165,10 +9627,12 @@ function svxLeaveLive(keepPage) {
   svxLS(SVX_TOKEN_KEY, null);
   svxLS(SVX_STORE_KEY, null);
   svxLS(SVX_LIVE_KEY, null);
+  svxLS("asa.svx.super", null);
   svxWakeHide();
 }
 function svxLogout() {
   const prevAI = (state && state.aiSettings) || null;
+  svxLS("asa.admin.storeview", null);
   svxLeaveLive();
   state = createInitialState();
   if (prevAI) {
@@ -9188,6 +9652,12 @@ function svxBoot() {
   if (!state || !state.live) state = svxBuildState();
   ui.authed = true;
   ui.user = { name: (SVX.user && SVX.user.full_name) || ui.user.name, email: (SVX.user && SVX.user.email) || ui.user.email };
+  /* sessiya tiklanishi: tasdiqlangan platforma egasi do'kon paneliga tushmaydi */
+  if (svxLS("asa.svx.super") === "1" && svxLS("asa.admin.storeview") !== "1") {
+    ui.page = "admin";
+    ui.admin.tab = "overview";
+    try { history.replaceState(null, "", adminHash("overview")); } catch (e) { location.hash = adminHash("overview"); }
+  }
   setTimeout(() => svxLoadData({ silent: true }), 60);
   return true;
 }
@@ -10036,7 +10506,7 @@ const SEED = {
     { id: "claude",   cat: "ai",       name: "Claude",         short: "C", color: "var(--warn-strong)", connected: false, meta: "claude-3.5-sonnet", sync: "—" },
     { id: "instagram",cat: "channels", name: "Instagram Direct", short: "IG", color: "var(--ch-ig)", connected: false,  meta: "Meta Graph API · webhook", sync: "—" },
     { id: "telegram", cat: "channels", name: "Telegram Bot",   short: "TG", color: "var(--ch-tg)", connected: true,  meta: "Bot API · webhook", sync: "hozir" },
-    { id: "telegrambiz", cat: "channels", name: "Telegram Shaxsiy / Business", short: "TB", color: "var(--ch-tgb)", connected: true, meta: "Business API · shaxsiy akkaunt · MTProto", sync: "hozir" },
+    { id: "telegrambiz", cat: "channels", name: "Telegram Shaxsiy / Business", short: "TB", color: "var(--ch-tgb)", connected: false, meta: "Business API · shaxsiy akkaunt · MTProto", sync: "—" },
     { id: "payme",    cat: "payment",  name: "Payme",          short: "P", color: "var(--info)", connected: false,  meta: "Merchant API · test", sync: "—" },
     { id: "click",    cat: "payment",  name: "Click",          short: "C", color: "var(--info-strong)", connected: false,  meta: "Shop API · prepare/complete", sync: "—" },
     { id: "uzum",     cat: "payment",  name: "Uzum Bank",      short: "U", color: "var(--info-strong)", connected: false, meta: "Card payments · sandbox", sync: "—" },
@@ -10790,11 +11260,18 @@ const ui = {
   authStep: "form",
   /* rol: owner · operator · cashier · courier — login oynasida tanlanadi */
   role: "owner", loginRole: "owner",
-  /* Platforma egasi (Super-Admin) paneli holati — faqat jonli hisobda to'ladi */
+  /* Platforma egasi (Super-Admin) ish maydoni — faqat jonli hisobda to'ladi.
+     tab: overview · stores · finance · settings (manzil: #/admin, #/admin/stores …) */
   admin: {
-    tab: "stores", q: "", plan: "all", status: "all", jtype: "all",
+    tab: "overview", q: "", plan: "all", status: "all",
     loading: false, loaded: false, loadedAt: 0, err: "", denied: false,
-    overview: null, stores: [], total: 0, movements: [], busy: 0, confirm: null
+    overview: null, stores: [], total: 0, movements: [], busy: 0, confirm: null,
+    open: null,
+    finance: {
+      items: [], total: 0, totals: null, kind: "all", loading: false, loaded: false,
+      err: "", formOpen: false, busy: false, del: null,
+      form: { kind: "inflow", category: "subscription", amount: "", note: "" }
+    }
   },
   user: (() => { try { return JSON.parse(store.get(LS_USER) || "null") || { name: "Macho", email: "maco@abcshop.uz" }; } catch (e) { return { name: "Macho", email: "maco@abcshop.uz" }; } })()
 };
@@ -12053,6 +12530,8 @@ function setSectionAllowed(sec) {
   return isOwner() || sec === "billing" || sec === "support";
 }
 function homePage() {
+  /* platforma egasi uchun bosh sahifa — o'z admin maydoni */
+  if (isSuperadmin()) return "admin";
   const list = ROLE_PAGES[roleId()] || ROLE_PAGES.owner;
   return list.indexOf("dashboard") >= 0 ? "dashboard" : list[0];
 }
@@ -12161,6 +12640,81 @@ function sidebarHTML() {
     "</div></div></aside>";
 }
 
+/* ---------------- Super-Admin ish maydoni (alohida qobiq) ----------------
+   Platforma egasi do'kon qobig'ini umuman ko'rmaydi: o'z yon menyusi, o'z yuqori
+   paneli va telefonda o'z pastki menyusi bor. Faqat 4 bo'lim: Umumiy ·
+   Do'konlar · Moliya · Sozlamalar. */
+const ADMIN_NAV = [
+  { tab: "overview", icon: "dashboard", label: "adm.tab_overview" },
+  { tab: "stores", icon: "box", label: "adm.tab_stores" },
+  { tab: "finance", icon: "cash", label: "adm.tab_finance" },
+  { tab: "settings", icon: "settings", label: "adm.tab_settings" }
+];
+/* Admin qobig'idagi ism/pochta: serverdan kelgan hisob ustun, u hali kelmagan bo'lsa — qurilmadagi nusxa */
+function adminWho() {
+  const u = (typeof SVX !== "undefined" && SVX.user) || null;
+  return {
+    name: (u && u.full_name) || ui.user.name || t("adm.shell_owner"),
+    email: (u && (u.email || u.phone)) || ui.user.email || ""
+  };
+}
+function admTabOf() { return ADMIN_TABS.indexOf(ui.admin && ui.admin.tab) >= 0 ? ui.admin.tab : "overview"; }
+
+function adminSidebarHTML() {
+  const a = ui.admin;
+  const tab = admTabOf();
+  const items = ADMIN_NAV.map((it) =>
+    '<a class="nav-item' + (tab === it.tab ? " active" : "") + '" href="' + adminHash(it.tab) + '" data-act="adm_nav" data-tab="' + it.tab + '"' +
+      ' data-tip="' + esc(t(it.label)) + '" aria-label="' + esc(t(it.label)) + '">' +
+      icon(it.icon, 18) + "<span>" + esc(t(it.label)) + "</span>" +
+      (it.tab === "stores" && (a.stores || []).length ? '<span class="nav-badge muted">' + a.stores.length + "</span>" : "") + "</a>").join("");
+  const who = adminWho();
+  const initial = (who.name || "A").trim().charAt(0).toUpperCase();
+  return '<aside class="sidebar adm-side" id="sidebar" data-rail="0">' +
+    '<div class="side-head adm-side-head">' +
+      '<div class="brand"><div class="brand-mark">' + brandS(22) + "</div>" +
+        '<div class="brand-txt"><div class="brand-name">SAVRIX</div><div class="brand-sub">' + esc(t("adm.shell_badge")) + "</div></div></div>" +
+    "</div>" +
+    '<div class="adm-side-id">' +
+      '<div class="adm-side-shield">' + icon("shield", 16) + "</div>" +
+      '<div class="adm-side-tx"><b>' + esc(t("adm.shell_owner")) + "</b><span>" + esc(who.email || "") + "</span></div>" +
+    "</div>" +
+    '<nav class="nav adm-nav">' + items + "</nav>" +
+    '<div class="sidebar-foot adm-side-foot">' +
+      '<div class="user-row"><div class="user-av" data-tip="' + esc(who.name) + '">' + esc(initial) + "</div>" +
+        '<div class="user-meta"><b>' + esc(who.name) + "</b><span>" + esc(t("adm.shell_owner")) + "</span></div>" +
+        '<button class="user-out" data-act="logout" title="' + esc(t("auth.logout")) + '" aria-label="' + esc(t("auth.logout")) + '">' + icon("logout", 15) + "</button></div>" +
+      '<button type="button" class="adm-side-store" data-act="adm_store_view">' + icon("box", 14) + "<span>" + esc(t("adm.store_view")) + "</span>" + icon("chevright", 14) + "</button>" +
+    "</div></aside>";
+}
+
+function adminTopbarHTML() {
+  const tab = admTabOf();
+  const langs = [["uz", "O'zb"], ["en", "EN"], ["ru", "РУС"]];
+  const who = adminWho();
+  const initial = (who.name || "A").trim().charAt(0).toUpperCase();
+  return '<header class="topbar adm-top">' +
+    '<div class="crumb"><h1><span class="hide-mobile">' + esc(t("adm.tab_" + tab)) + '</span><span class="only-mobile">' + esc(t("adm.short_" + tab)) + "</span></h1><p>" + esc(t("adm.sub_" + tab)) + "</p></div>" +
+    '<div class="topbar-spacer"></div>' +
+    '<span class="adm-top-chip hide-xs">' + icon("shield", 13) + esc(t("adm.shell_badge")) + "</span>" +
+    '<div class="lang-seg" role="group" aria-label="language">' +
+      langs.map((l) => '<button data-act="lang" data-lang="' + l[0] + '" class="' + (state.lang === l[0] ? "on" : "") + '">' + l[1] + "</button>").join("") +
+    "</div>" +
+    '<button class="avatar" data-act="adm_nav" data-tab="settings" title="' + esc(who.name + " · " + t("adm.shell_owner")) + '">' + esc(initial) + "</button>" +
+    "</header>";
+}
+
+function adminMobileBarHTML() {
+  const tab = admTabOf();
+  return '<nav class="mpill adm-mpill" id="mpill" role="navigation" aria-label="' + esc(t("adm.nav_group")) + '">' +
+    ADMIN_NAV.map((it) =>
+      '<button type="button" class="mp-btn' + (tab === it.tab ? " on" : "") + '" data-act="adm_nav" data-tab="' + it.tab + '"' +
+        (tab === it.tab ? ' aria-current="page"' : "") + ' title="' + esc(t(it.label)) + '">' +
+        '<span class="mp-ic">' + icon(it.icon, 19) + "</span>" +
+        '<span class="mp-lb">' + esc(t(it.label)) + "</span></button>").join("") +
+    "</nav>";
+}
+
 /* ---------------- mobil pastki suzuvchi shisha kapsula ---------------- */
 /* Telefon va planshet (<= 1024px): 4 tugma — Panel · Chat · Buyurtma · Boshqa.
    Kompyuterda (> 1024px) kapsula ko'rinmaydi, chap yon menyu ishlaydi. */
@@ -12209,6 +12763,8 @@ function topbarHTML() {
     '<div class="lang-seg" role="group" aria-label="language">' +
       langs.map((l) => '<button data-act="lang" data-lang="' + l[0] + '" class="' + (lang === l[0] ? "on" : "") + '">' + l[1] + "</button>").join("") +
     "</div>" +
+    /* do'kon ko'rinishidagi superadmin uchun: bir bosishda o'z paneliga qaytish */
+    (isSuperadmin() ? '<button class="icon-btn adm-back-btn" data-act="adm_back" title="' + esc(t("adm.back_to_admin")) + '" aria-label="' + esc(t("adm.back_to_admin")) + '">' + icon("shield", 17) + "</button>" : "") +
     '<button class="icon-btn notif-btn" data-act="notif" aria-label="' + esc(t("note.notif")) + '">' + icon("bell", 18) + notifBadgeHTML() + "</button>" +
     '<button class="avatar" data-act="profile" title="' + esc(ui.user.name + " · " + roleName()) + '">' + esc((ui.user.name || "M").split(" ").map((x) => x[0]).slice(0, 2).join("")) + "</button>" +
     "</header>";
@@ -12660,13 +13216,16 @@ function render(softForce) {
   __lastSec = secKey;
   ui.enterAnim = enter;
   document.documentElement.lang = state.lang;
-  document.title = "SAVRIX — " + t("page." + ui.page + ".title");
+  document.title = "SAVRIX — " + (inAdminSpace() ? t("page.admin.title") : t("page." + ui.page + ".title"));
   const app = document.getElementById("app");
+  const adminSpace = inAdminSpace();
   const paint = () => {
     document.body.setAttribute("data-page", ui.page);
-    app.innerHTML = '<div class="app' + (railActive() ? " rail" : "") + '">' + sidebarHTML() +
-      '<div class="shell">' + topbarHTML() + '<main class="content"><div class="page page-' + ui.page + ' ' + (enter ? "anim-in" : "still") + '" id="page">' + page() + "</div></main></div>" +
-      mobileBarHTML() + "</div>";
+    document.body.setAttribute("data-admin", adminSpace ? "1" : "0");
+    app.innerHTML = '<div class="app' + (railActive() && !adminSpace ? " rail" : "") + (adminSpace ? " adm-app" : "") + '">' +
+      (adminSpace ? adminSidebarHTML() : sidebarHTML()) +
+      '<div class="shell">' + (adminSpace ? adminTopbarHTML() : topbarHTML()) + '<main class="content"><div class="page page-' + ui.page + ' ' + (enter ? "anim-in" : "still") + '" id="page">' + page() + "</div></main></div>" +
+      (adminSpace ? adminMobileBarHTML() : mobileBarHTML()) + "</div>";
     afterRender();
   };
   /* Sahifa/bo'lim almashganda to'liq chizish (kirish animatsiyasi bilan).
@@ -12677,12 +13236,13 @@ function render(softForce) {
   if (!pageEl) { paint(); return; }
   softPaint(() => {
     document.body.setAttribute("data-page", ui.page);
+    document.body.setAttribute("data-admin", adminSpace ? "1" : "0");
     pageEl.className = "page page-" + ui.page + " still";
     pageEl.innerHTML = page();
     const tb = document.querySelector(".app .shell > .topbar");
     if (tb) {
       const wrap = document.createElement("div");
-      wrap.innerHTML = topbarHTML();
+      wrap.innerHTML = adminSpace ? adminTopbarHTML() : topbarHTML();
       const fresh = wrap.firstElementChild;
       if (fresh) tb.replaceWith(fresh);
     }
@@ -12690,7 +13250,7 @@ function render(softForce) {
     const pill = document.getElementById("mpill");
     if (pill) {
       const wrap2 = document.createElement("div");
-      wrap2.innerHTML = mobileBarHTML();
+      wrap2.innerHTML = adminSpace ? adminMobileBarHTML() : mobileBarHTML();
       const fresh2 = wrap2.firstElementChild;
       if (fresh2) pill.replaceWith(fresh2);
     }
@@ -12915,6 +13475,36 @@ function onResizeRail() {
 const PAGE_ALIAS = { inventory: "products" };
 function canonPage(p) { return PAGE_ALIAS[p] || p; }
 
+/* ---------------- Super-Admin manzillari ----------------
+   #/admin · #/admin/stores · #/admin/finance · #/admin/settings
+   Sahifa bitta ("admin"), ichidagi bo'lim `ui.admin.tab` da turadi. */
+const ADMIN_TABS = ["overview", "stores", "finance", "settings"];
+function adminHash(tab) {
+  const t = ADMIN_TABS.indexOf(tab) >= 0 ? tab : "overview";
+  return "#/admin" + (t === "overview" ? "" : "/" + t);
+}
+/* "admin/stores" → "stores";  "admin" → "overview";  boshqa manzil → null */
+function adminTabFromHash(raw) {
+  const m = /^admin(?:\/([a-z]+))?\/?$/.exec(String(raw || ""));
+  if (!m) return null;
+  const tab = m[1] || "overview";
+  return ADMIN_TABS.indexOf(tab) >= 0 ? tab : "overview";
+}
+function goAdmin(tab) {
+  const t = ADMIN_TABS.indexOf(tab) >= 0 ? tab : "overview";
+  /* bo'lim almashsa yon menyudagi faol band ham yangilanadi (yumshoq chizish uni chetlab o'tadi) */
+  if (ui.admin.tab !== t) markChromeStale();
+  ui.admin.tab = t;
+  ui.page = "admin";
+  ui.menuOpen = false;
+  if (ui.admin.loaded || ui.admin.loading) { /* ma'lumot bor — qayta so'ralmaydi */ }
+  const h = adminHash(t);
+  if (location.hash !== h) location.hash = h;
+  render();
+}
+/* Super-Admin o'z ish maydonida (admin qobig'i) ko'rinadimi */
+function inAdminSpace() { return ui.page === "admin" && isSuperadmin(); }
+
 /* Butun qobiqni (yon menyu ham) qayta chizishga majbur qiladi.
    Super-Admin bandi faqat `is_superadmin` kelgandan keyin paydo bo'ladi va
    chiqishda yo'qoladi — yumshoq chizish faqat sahifa/topbar'ni yangilaydi. */
@@ -12925,9 +13515,15 @@ function markChromeStale() { __forceFull = true; }
 function resetAdminState() {
   if (!ui || !ui.admin) return;
   ui.admin = {
-    tab: "stores", q: "", plan: "all", status: "all", jtype: "all",
+    tab: "overview", q: "", plan: "all", status: "all",
     loading: false, loaded: false, loadedAt: 0, err: "", denied: false,
-    overview: null, stores: [], total: 0, movements: [], busy: 0, confirm: null
+    overview: null, stores: [], total: 0, movements: [], busy: 0, confirm: null,
+    open: null,
+    finance: {
+      items: [], total: 0, totals: null, kind: "all", loading: false, loaded: false,
+      err: "", formOpen: false, busy: false, del: null,
+      form: { kind: "inflow", category: "subscription", amount: "", note: "" }
+    }
   };
 }
 
@@ -12937,7 +13533,9 @@ function go(page) {
   if (!roleCan(page)) { toast(t("role.no_access", { role: roleName() }), "warn"); page = homePage(); }
   ui.page = page;
   ui.menuOpen = false;
-  if (location.hash !== "#/" + page) location.hash = "#/" + page;
+  /* admin maydoni o'z manzillarida yuradi: #/admin, #/admin/stores, … */
+  const h = page === "admin" ? adminHash(admTabOf()) : "#/" + page;
+  if (location.hash !== h) location.hash = h;
   render();
 }
 
@@ -17033,21 +17631,55 @@ function aiSettingsBody() {
 }
 
 /* ---------------- connectors ---------------- */
+/* Integratsiyalar: faqat haqiqatan ishlaydigan kanal «Ulangan» turadi.
+   Hali yozilmagan provayderlar (Click, Uzum Bank, POS/ERP, AI, Instagram, Telegram
+   Business) «Tez kunda» chiplari bilan o'chiq ko'rinadi — «Ulash»/«Uzish» tugmasi
+   umuman chiqmaydi, shunda soxta ulanish taassuroti qolmaydi. */
+const CONNECTOR_SOON = ["gemini", "groq", "openai", "claude", "instagram", "telegrambiz",
+  "payme", "click", "uzum", "pos"];
+function connectorSoon(c) {
+  if (!c || c.custom) return false;
+  return CONNECTOR_SOON.indexOf(c.id) >= 0;
+}
+function connectorOn(c) {
+  if (!c || connectorSoon(c)) return false;
+  return !!c.connected;
+}
+/* eski saqlangan holatni tozalaydi: telegramdan boshqa hech narsa «ulangan» emas */
+function svxNormalizeConnectors() {
+  if (!state || !state.connectors) return;
+  let changed = false;
+  state.connectors.forEach((c) => {
+    if (connectorSoon(c) && c.connected) { c.connected = false; changed = true; }
+    if (c.id === "telegram" && /^Bot API · webhook$/.test(String(c.meta || ""))) {
+      c.meta = "Bot API · @Savrixuzbot";
+      changed = true;
+    }
+  });
+  if (changed && typeof save === "function") save();
+}
 function connectorCard(c) {
-  return '<div class="provider" style="flex-direction:column;align-items:stretch;gap:12px">' +
+  const soon = connectorSoon(c);
+  const on = connectorOn(c);
+  return '<div class="provider' + (soon ? " soon-card" : "") + '" style="flex-direction:column;align-items:stretch;gap:12px">' +
     '<div class="row" style="align-items:flex-start"><div class="logo' + (PAY_BRAND[c.id] ? " pay-logo pay-logo-" + c.id : "") + '" style="' + (PAY_BRAND[c.id] ? "" : "background:" + c.color) + '">' + (PAY_BRAND[c.id] ? payBrandSVG(c.id) : esc(c.short)) + "</div>" +
       '<div style="min-width:0;flex:1"><div class="row"><b>' + esc(c.name) + (c.custom ? ' <span class="chip violet" style="font-size:9.5px">' + esc(t("con.custom")) + "</span>" : "") + "</b>" +
-      '<span class="spacer"></span>' + (c.connected ? '<span class="chip green"><i></i>' + esc(t("c.connected")) + "</span>" : '<span class="chip slate"><i></i>' + esc(t("c.not_connected")) + "</span>") + "</div>" +
+      '<span class="spacer"></span>' + (soon
+        ? '<span class="chip amber soon-chip"><i></i>' + esc(t("con.soon")) + "</span>"
+        : on ? '<span class="chip green"><i></i>' + esc(t("c.connected")) + "</span>"
+        : '<span class="chip slate"><i></i>' + esc(t("c.not_connected")) + "</span>") + "</div>" +
       "<p>" + esc(t(c.custom ? c.desc : "con." + c.id)) + "</p></div></div>" +
     '<div class="row"><span class="tiny muted" style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(c.meta) + "</span>" +
-      '<button class="btn ' + (c.connected ? "btn-ghost" : "btn-soft") + ' btn-sm" data-act="con_toggle" data-id="' + c.id + '">' +
-      (c.connected ? esc(t("c.disconnect")) : icon("link", 13) + esc(t("c.connect"))) + "</button></div></div>";
+      (soon
+        ? '<span class="soon-note">' + esc(t("con.soon_note")) + "</span>"
+        : '<button class="btn ' + (on ? "btn-ghost" : "btn-soft") + ' btn-sm" data-act="con_toggle" data-id="' + c.id + '">' +
+          (on ? esc(t("c.disconnect")) : icon("link", 13) + esc(t("c.connect"))) + "</button>") + "</div></div>";
 }
 
 PAGES.connectors = function () {
   const q = norm(ui.conQuery || "");
   const list = state.connectors.filter((c) => {
-    if (ui.conFilter === "connected" && !c.connected) return false;
+    if (ui.conFilter === "connected" && !connectorOn(c)) return false;
     if (["ai", "channels", "payment", "delivery", "pos"].includes(ui.conFilter) && c.cat !== ui.conFilter) return false;
     if (q && norm(c.name + " " + (t(c.custom ? c.desc : "con." + c.id))).indexOf(q) < 0) return false;
     return true;
@@ -17059,7 +17691,7 @@ PAGES.connectors = function () {
     '<button class="btn btn-primary" data-act="con_add_open">' + icon("plus", 16) + esc(t("con.add")) + "</button>"
   ) +
   '<div class="card"><div class="card-h"><div><h2>' + esc(t("con.title")) + "</h2><p>" + esc(t("con.sub")) + "</p></div>" +
-    '<div class="spacer"></div><span class="chip green"><i></i>' + state.connectors.filter((c) => c.connected).length + " " + esc(t("c.connected").toLowerCase()) + "</span></div>" +
+    '<div class="spacer"></div><span class="chip green"><i></i>' + state.connectors.filter(connectorOn).length + " " + esc(t("c.connected").toLowerCase()) + "</span></div>" +
     '<div class="card-b"><div class="pills mb12">' + pills.map((p) =>
       '<button class="pill' + (ui.conFilter === p[0] ? " on" : "") + '" data-act="con_filter" data-f="' + p[0] + '">' + esc(t(p[1])) + "</button>").join("") + "</div>" +
       '<div class="connector-grid">' + (list.length ? list.map(connectorCard).join("") : '<div class="empty">' + esc(t("con.no_results")) + "</div>") + "</div></div></div>" +
@@ -18302,32 +18934,50 @@ function submitTicket() {
 }
 
 /* ============================================================
-   Platforma egasi (Super-Admin) sahifasi — #/admin
-   Faqat serverdan `is_superadmin: true` kelganda ochiladi. Demo rejim,
-   oddiy do'kon egasi va mehmon uchun sahifa «Kirish yopiq» kartasini
-   ko'rsatadi; yon menyu va telefon menyusida band umuman chiqmaydi.
+   Platforma egasi (Super-Admin) ish maydoni — #/admin
+   #/admin (Umumiy) · #/admin/stores · #/admin/finance · #/admin/settings
+   Faqat serverdan `is_superadmin: true` kelganda ochiladi. Do'kon egasining
+   qobig'i (yon menyu, Panel/Chat/Buyurtma/Boshqa) bu hisobga umuman chizilmaydi.
    ============================================================ */
-/* Tariflar tartibi: Trial → Start → Biznes → Pro (Balans — ishlatgancha to'lov) */
+/* Admin panelida beriladigan tariflar (Free = sinov, pullik: Start/Biznes/Pro) */
 const ADMIN_PLANS = ["trial", "start", "business", "pro"];
 const ADMIN_PLAN_FILTERS = ["all", "trial", "start", "business", "pro"];
 const ADMIN_STATUS_FILTERS = ["all", "active", "blocked", "dormant"];
-const ADMIN_JTYPES = ["all", "inflow", "outflow", "plan", "login"];
+/* Oylik narxlar — Sozlamalar bo'limidagi ma'lumot kartasi uchun (serverdagi bilan bir xil) */
+const ADMIN_PLAN_PRICES = { trial: 0, start: 99900, business: 299000, pro: 500000 };
+const ADMIN_PLAN_REPLIES = { trial: 300, start: 3000, business: 10000, pro: 30000 };
+const ADMIN_FIN_CATS = ["subscription", "server", "api", "ai", "refund", "salary", "other"];
 
 function admNum(v) { return Number(v || 0); }
-function admWhen(value, empty) {
+function admDate(value, empty) {
+  const ms = value ? Date.parse(value) : NaN;
+  if (!ms || isNaN(ms)) return empty || t("adm.never");
+  const d = new Date(ms);
+  return d.getDate() + " " + MONTHS[(state && state.lang) || "uz"][d.getMonth()] + " " + d.getFullYear();
+}
+function admDateTime(value, empty) {
   const ms = value ? Date.parse(value) : NaN;
   if (!ms || isNaN(ms)) return empty || t("adm.never");
   return fmtDate(ms);
 }
-function admPlanName(plan) {
-  return plan ? t("planname." + plan) : "—";
-}
+function admPlanName(plan) { return plan ? t("adm.plan_" + plan) : "—"; }
 function admStoreStatus(row) {
   if (row.status === "blocked") return { key: "blocked", label: t("adm.status_blocked") };
   if (row.dormant) return { key: "dormant", label: t("adm.status_dormant") };
   return { key: "active", label: t("adm.status_active") };
 }
-
+/* Obuna muddati: sana + qolgan kunlar (o'tgan bo'lsa — qizil) */
+function admSubInfo(row) {
+  if (!row.subscription_ends_at) return { text: t("adm.sub_none"), key: "none" };
+  const ms = Date.parse(row.subscription_ends_at);
+  if (!ms || isNaN(ms)) return { text: t("adm.sub_none"), key: "none" };
+  const days = Math.ceil((ms - Date.now()) / 86400000);
+  if (days < 0) return { text: admDate(row.subscription_ends_at) + " · " + t("adm.sub_expired"), key: "bad" };
+  return { text: admDate(row.subscription_ends_at) + " · " + t("adm.sub_days", { n: days }), key: days <= 7 ? "warn" : "ok" };
+}
+function admEmpty(iconName, text) {
+  return '<div class="adm-empty">' + icon(iconName || "box", 22) + "<p>" + esc(text) + "</p></div>";
+}
 function adminClosedHTML() {
   const live = typeof SVX !== "undefined" && SVX.live;
   return '<div class="adm adm-closed" role="region" aria-label="' + esc(t("adm.denied_title")) + '">' +
@@ -18338,43 +18988,89 @@ function adminClosedHTML() {
     '<button type="button" class="btn btn-soft" data-act="nav" data-page="dashboard">' +
       icon("chevleft", 15) + esc(t("adm.denied_back")) + "</button></div>";
 }
-
 function adminHeadHTML() {
   const a = ui.admin;
   return '<div class="adm-head">' +
-    '<div class="adm-head-tx"><span class="chip green adm-super-chip"><i></i>' + esc(t("nav.admin")) + "</span>" +
-      '<span class="adm-updated">' + (a.loadedAt ? esc(admWhen(new Date(a.loadedAt).toISOString())) : "") + "</span></div>" +
+    '<div class="adm-head-tx"><span class="chip green adm-super-chip"><i></i>' + esc(t("adm.shell_owner")) + "</span>" +
+      '<span class="adm-updated">' + (a.loadedAt ? esc(t("adm.updated", { when: fmtTime(a.loadedAt) })) : "") + "</span></div>" +
     '<div class="spacer"></div>' +
     '<button type="button" class="btn btn-ghost btn-sm' + (a.loading ? " is-busy" : "") + '" data-act="adm_reload"' +
       (a.loading ? " disabled" : "") + ">" + icon("refresh", 14) + esc(t("adm.refresh")) + "</button></div>";
 }
+function adminStateHTML(body) {
+  const a = ui.admin;
+  if (a.loading && !a.overview) {
+    return '<div class="adm-load" role="status">' + icon("refresh", 16) + "<span>" + esc(t("adm.loading")) + "</span></div>";
+  }
+  if (a.err && !a.overview) {
+    return '<div class="adm-err" role="alert">' + icon("alert", 16) + "<span>" + esc(t("adm.err", { msg: a.err })) + "</span>" +
+      '<button type="button" class="btn btn-soft btn-sm" data-act="adm_reload">' + esc(t("adm.retry")) + "</button></div>";
+  }
+  return body;
+}
 
+/* ---------------- 1) Umumiy ---------------- */
 function adminKPIHTML(o) {
   const inf = o.inflow || {}; const out = o.outflow || {};
-  const users = inf.users || { today: 0, days_7: 0, days_30: 0 };
+  const sub = o.subscription || {}; const fin = o.finance || {}; const ai = o.ai || {};
   const cards = [
-    { ic: "box", k: "adm.kpi_stores", v: fmtNum(o.stores_total), s: "+" + fmtNum((inf.stores || {}).today || 0) + " " + t("adm.flow_today").toLowerCase() },
-    { ic: "shield", k: "adm.kpi_active", v: fmtNum(o.stores_active) + " / " + fmtNum(o.stores_blocked), s: t("adm.kpi_dormant") + ": " + fmtNum(out.dormant || 0) },
-    { ic: "users", k: "adm.kpi_users", v: fmtNum(o.users_total), s: "+" + fmtNum(users.today || 0) + " " + t("adm.flow_today").toLowerCase() },
-    { ic: "orders", k: "adm.kpi_orders", v: fmtNum(o.orders_total), s: fmtMoney(admNum(o.revenue_uzs)) }
+    '<div class="adm-kpi"><span class="adm-kpi-ic">' + icon("box", 16) + "</span>" +
+      '<span class="adm-kpi-lb">' + esc(t("adm.kpi_stores")) + "</span>" +
+      '<b class="adm-kpi-v">' + esc(fmtNum(o.stores_total || 0)) + "</b>" +
+      '<span class="adm-kpi-s">' + esc(t("adm.kpi_stores_sub", { n: fmtNum(((inf.stores || {}).days_30) || 0) })) + "</span></div>",
+    '<div class="adm-kpi"><span class="adm-kpi-ic">' + icon("shield", 16) + "</span>" +
+      '<span class="adm-kpi-lb">' + esc(t("adm.kpi_health")) + "</span>" +
+      '<div class="adm-kpi-trio"><b class="ok">' + esc(fmtNum(o.stores_active || 0)) + '</b><b class="wait">' + esc(fmtNum(o.stores_pending || 0)) + '</b><b class="bad">' + esc(fmtNum(o.stores_blocked || 0)) + "</b></div>" +
+      '<span class="adm-kpi-s">' + esc(t("adm.kpi_dormant", { n: fmtNum(out.dormant || 0) })) + "</span></div>",
+    '<div class="adm-kpi"><span class="adm-kpi-ic">' + icon("cash", 16) + "</span>" +
+      '<span class="adm-kpi-lb">' + esc(t("adm.kpi_mrr")) + "</span>" +
+      '<b class="adm-kpi-v">' + esc(fmtCompact(admNum(sub.mrr_uzs))) + "</b>" +
+      '<span class="adm-kpi-s">' + esc(t("adm.kpi_mrr_sub", { n: fmtNum(sub.paid_stores || 0), sum: fmtCompact(admNum(fin.collected_30d_uzs)) })) + "</span></div>",
+    '<div class="adm-kpi"><span class="adm-kpi-ic">' + icon("chart", 16) + "</span>" +
+      '<span class="adm-kpi-lb">' + esc(t("adm.kpi_profit")) + "</span>" +
+      '<b class="adm-kpi-v ' + (admNum(fin.net_total_uzs) < 0 ? "bad" : "") + '">' + esc(fmtCompact(admNum(fin.net_total_uzs))) + "</b>" +
+      '<span class="adm-kpi-s">' + esc(t("adm.kpi_profit_sub", { in: fmtCompact(admNum(fin.inflow_total_uzs)), out: fmtCompact(admNum(fin.outflow_total_uzs)) })) + "</span></div>",
+    '<div class="adm-kpi"><span class="adm-kpi-ic">' + icon("ai", 16) + "</span>" +
+      '<span class="adm-kpi-lb">' + esc(t("adm.kpi_ai")) + "</span>" +
+      '<b class="adm-kpi-v">' + esc(fmtNum(ai.replies_total || 0)) + "</b>" +
+      '<span class="adm-kpi-s">' + esc(t("adm.kpi_ai_sub", { cost: fmtCompact(admNum(ai.cost_total_uzs)) })) + "</span></div>"
   ];
-  return '<div class="adm-kpis">' + cards.map((c) =>
-    '<div class="adm-kpi"><span class="adm-kpi-ic">' + icon(c.ic, 16) + "</span>" +
-      '<span class="adm-kpi-lb">' + esc(t(c.k)) + "</span>" +
-      '<b class="adm-kpi-v">' + esc(c.v) + "</b>" +
-      '<span class="adm-kpi-s">' + esc(c.s) + "</span></div>").join("") + "</div>";
+  return '<div class="adm-kpis">' + cards.join("") + "</div>";
+}
+function adminRecentStoresHTML() {
+  const rows = (ui.admin.stores || []).slice(0, 5);
+  const body = rows.length ? '<div class="adm-recent">' + rows.map((row) => {
+    const st = admStoreStatus(row);
+    return '<button type="button" class="adm-rrow" data-act="adm_open" data-id="' + row.id + '">' +
+      '<span class="adm-code">' + esc(row.code) + "</span>" +
+      '<span class="adm-rname">' + esc(row.name) + "</span>" +
+      '<span class="chip adm-plan-chip">' + esc(admPlanName(row.plan)) + "</span>" +
+      '<span class="chip adm-st-chip ' + st.key + '"><i></i>' + esc(st.label) + "</span>" +
+      '<span class="adm-rdate">' + esc(admDate(row.created_at)) + "</span></button>";
+  }).join("") + "</div>" : admEmpty("box", t("adm.empty"));
+  return '<section class="adm-card"><header><b>' + esc(t("adm.recent_stores")) + "</b><div class=\"spacer\"></div>" +
+    '<button type="button" class="adm-link" data-act="adm_nav" data-tab="stores">' + esc(t("adm.see_all")) + icon("chevright", 13) + "</button></header>" + body + "</section>";
+}
+function adminRecentFinanceHTML() {
+  const fin = ui.admin.finance || {};
+  const rows = (fin.items || []).slice(0, 5);
+  const body = rows.length ? '<div class="adm-recent">' + rows.map((row) => {
+    const inFlow = row.kind === "inflow";
+    return '<div class="adm-rrow static">' +
+      '<span class="adm-jbadge ' + (inFlow ? "in" : "out") + '">' + esc(t(inFlow ? "adm.jbadge_in" : "adm.jbadge_out")) + "</span>" +
+      '<span class="adm-rname">' + esc(t("adm.fin_cat_" + row.category)) + (row.note ? ' <em class="adm-rnote">' + esc(row.note) + "</em>" : "") + "</span>" +
+      '<span class="adm-ramount ' + (inFlow ? "in" : "out") + '">' + (inFlow ? "+" : "−") + esc(fmtNum(admNum(row.amount_uzs))) + "</span>" +
+      '<span class="adm-rdate">' + esc(admDate(row.occurred_at)) + "</span></div>";
+  }).join("") + "</div>" : admEmpty("list", t("adm.fin_empty"));
+  return '<section class="adm-card"><header><b>' + esc(t("adm.recent_finance")) + "</b><div class=\"spacer\"></div>" +
+    '<button type="button" class="adm-link" data-act="adm_nav" data-tab="finance">' + esc(t("adm.see_all")) + icon("chevright", 13) + "</button></header>" + body + "</section>";
+}
+function adminOverviewHTML() {
+  const o = ui.admin.overview || {};
+  return adminKPIHTML(o) + '<div class="adm-cols">' + adminRecentStoresHTML() + adminRecentFinanceHTML() + "</div>";
 }
 
-function adminTabsHTML() {
-  const a = ui.admin;
-  const tabs = [["stores", "adm.tab_stores", "products"], ["flow", "adm.tab_flow", "trend"]];
-  return '<div class="adm-tabs" role="tablist">' + tabs.map((tb) =>
-    '<button type="button" role="tab" aria-selected="' + (a.tab === tb[0] ? "true" : "false") + '"' +
-      ' class="adm-tab' + (a.tab === tb[0] ? " on" : "") + '" data-act="adm_tab" data-tab="' + tb[0] + '">' +
-      icon(tb[2], 15) + "<span>" + esc(t(tb[1])) + "</span></button>").join("") + "</div>";
-}
-
-/* ---------------- do'konlar ---------------- */
+/* ---------------- 2) Do'konlar ---------------- */
 function adminFilteredStores() {
   const a = ui.admin;
   const needle = norm(a.q || "");
@@ -18387,23 +19083,77 @@ function adminFilteredStores() {
     return hay.indexOf(needle) >= 0;
   });
 }
-
 function adminCountBy(kind, value) {
   const rows = ui.admin.stores || [];
   if (kind === "plan") return rows.filter((r) => r.plan === value).length;
   return rows.filter((r) => admStoreStatus(r).key === value).length;
 }
-
 function adminStoreCard(row) {
-  const a = ui.admin;
   const st = admStoreStatus(row);
-  const pending = a.confirm && a.confirm.id === row.id ? a.confirm.next : null;
+  const sub = admSubInfo(row);
+  return '<article class="adm-store" data-code="' + esc(row.code) + '" data-act="adm_open" data-id="' + row.id + '" role="button" tabindex="0">' +
+    '<div class="adm-store-h">' +
+      '<span class="adm-code">' + esc(row.code) + "</span>" +
+      '<b class="adm-store-name">' + esc(row.name) + "</b>" +
+      '<span class="spacer"></span>' +
+      '<span class="adm-store-chips">' +
+        '<span class="chip adm-plan-chip' + (row.plan === "pro" ? " green" : row.plan === "trial" ? " amber" : "") + '">' + esc(admPlanName(row.plan)) + "</span>" +
+        '<span class="chip adm-st-chip ' + st.key + '"><i></i>' + esc(st.label) + "</span>" +
+      "</span>" +
+    "</div>" +
+    '<div class="adm-owner">' + icon("user", 13) +
+      "<b>" + esc(row.owner_name || "—") + "</b>" +
+      '<span class="adm-dot">·</span><span class="adm-owner-em">' + esc(row.owner_email || "—") + "</span>" +
+      (row.owner_phone ? '<span class="adm-dot">·</span><span>' + esc(row.owner_phone) + "</span>" : "") +
+    "</div>" +
+    '<div class="adm-meta">' +
+      "<span>" + esc(fmtNum(row.products_count) + " " + t("adm.products")) + "</span>" +
+      "<span>" + esc(fmtNum(row.orders_count) + " " + t("adm.orders")) + "</span>" +
+      "<span>" + esc(fmtNum(row.customers_count) + " " + t("adm.customers")) + "</span>" +
+      '<span class="adm-sub ' + sub.key + '">' + icon("clock", 12) + esc(t("adm.sub_until")) + ": <b>" + esc(sub.text) + "</b></span>" +
+      "<span>" + esc(t("adm.revenue")) + ": <b>" + esc(fmtMoney(admNum(row.revenue_uzs))) + "</b></span>" +
+    "</div>" +
+    '<div class="adm-acts"><span class="adm-acts-lb">' + esc(t("adm.last_active")) + ": <b>" + esc(admDate(row.last_active_at)) + "</b></span>" +
+      '<span class="spacer"></span>' +
+      '<span class="btn btn-soft btn-sm adm-details">' + esc(t("adm.details")) + icon("chevright", 13) + "</span>" +
+    "</div></article>";
+}
+function adminStoresHTML() {
+  const a = ui.admin;
+  const rows = adminFilteredStores();
+  const planChips = ADMIN_PLAN_FILTERS.map((p) =>
+    '<button type="button" class="adm-chip' + (a.plan === p ? " on" : "") + '" data-act="adm_plan_filter" data-plan="' + p + '">' +
+      esc(p === "all" ? t("adm.plan_all") : admPlanName(p)) +
+      (p === "all" ? "" : "<em>" + adminCountBy("plan", p) + "</em>") + "</button>").join("");
+  const statusChips = ADMIN_STATUS_FILTERS.map((s) =>
+    '<button type="button" class="adm-chip' + (a.status === s ? " on" : "") + '" data-act="adm_status_filter" data-status="' + s + '">' +
+      esc(s === "all" ? t("adm.status_all") : s === "active" ? t("adm.status_active") : s === "blocked" ? t("adm.status_blocked") : t("adm.status_dormant")) +
+      (s === "all" ? "" : "<em>" + adminCountBy("status", s) + "</em>") + "</button>").join("");
+  return '<div class="adm-toolbar">' +
+      '<label class="adm-search" for="adm-q">' + icon("search", 15) +
+        '<input id="adm-q" type="search" autocomplete="off" placeholder="' + esc(t("adm.search_ph")) + '" value="' + esc(a.q) + '">' +
+      "</label>" +
+      '<div class="adm-filters"><span class="adm-f-lb">' + esc(t("adm.filter_status")) + "</span>" + statusChips + "</div>" +
+      '<div class="adm-filters"><span class="adm-f-lb">' + esc(t("adm.filter_plan")) + "</span>" + planChips + "</div>" +
+    "</div>" +
+    (a.total > (a.stores || []).length ? '<p class="adm-summary">' + esc(t("adm.summary", { n: fmtNum(a.total) })) + "</p>" : "") +
+    (rows.length ? '<div class="adm-stores">' + rows.map(adminStoreCard).join("") + "</div>"
+      : admEmpty("box", t("adm.empty")));
+}
+/* Batafsil karta — modal: egasi, aloqa, tarif, muddat, sonlar, tarif/muddat/blok */
+function adminStoreModalHTML() {
+  const a = ui.admin;
+  const row = (a.stores || []).find((r) => r.id === a.open);
+  if (!row) return "";
+  const st = admStoreStatus(row);
+  const sub = admSubInfo(row);
   const busy = a.busy === row.id;
   const planBtns = ADMIN_PLANS.map((p) =>
     '<button type="button" class="adm-plan-btn' + (row.plan === p ? " on" : "") + '"' +
       ' data-act="adm_plan" data-id="' + row.id + '" data-plan="' + p + '"' +
       ' aria-pressed="' + (row.plan === p ? "true" : "false") + '"' + (busy || a.loading ? " disabled" : "") + ">" +
       esc(admPlanName(p)) + "</button>").join("");
+  const pending = a.confirm && a.confirm.id === row.id ? a.confirm.next : null;
   const statusBtn = row.status === "blocked"
     ? '<button type="button" class="btn btn-soft btn-sm" data-act="adm_status" data-id="' + row.id + '" data-status="active"' + (busy ? " disabled" : "") + ">" + icon("check", 13) + esc(t("adm.unblock")) + "</button>"
     : '<button type="button" class="btn btn-sm adm-danger-btn" data-act="adm_status" data-id="' + row.id + '" data-status="blocked"' + (busy ? " disabled" : "") + ">" + icon("lock", 13) + esc(t("adm.block")) + "</button>";
@@ -18412,127 +19162,149 @@ function adminStoreCard(row) {
         "<span>" + esc(t(pending === "blocked" ? "adm.confirm_block" : "adm.confirm_unblock", { store: row.name })) + "</span>" +
         '<button type="button" class="btn btn-sm ' + (pending === "blocked" ? "btn-danger" : "btn-primary") + '" data-act="adm_status_yes" data-id="' + row.id + '" data-status="' + pending + '">' +
           esc(t(pending === "blocked" ? "adm.confirm_yes" : "adm.confirm_unblock_yes")) + "</button>" +
-        '<button type="button" class="btn btn-ghost btn-sm" data-act="adm_confirm_no">' + esc(t("adm.confirm_no")) + "</button>" +
-      "</div>"
+        '<button type="button" class="btn btn-ghost btn-sm" data-act="adm_confirm_no">' + esc(t("adm.confirm_no")) + "</button></div>"
     : "";
-  return '<article class="adm-store" data-code="' + esc(row.code) + '">' +
-    '<div class="adm-store-h">' +
+  const stat = (label, value) => '<div class="adm-dcell"><span>' + esc(label) + "</span><b>" + value + "</b></div>";
+  return '<div class="modal adm-modal" role="dialog" aria-modal="true" aria-label="' + esc(row.name) + '">' +
+    '<div class="modal-h"><div class="adm-modal-tx">' +
       '<span class="adm-code">' + esc(row.code) + "</span>" +
-      '<b class="adm-store-name">' + esc(row.name) + "</b>" +
-      '<span class="spacer"></span>' +
-      '<span class="chip adm-plan-chip' + (row.plan === "pro" ? " green" : row.plan === "trial" ? " amber" : "") + '">' + esc(admPlanName(row.plan)) + "</span>" +
-      '<span class="chip adm-st-chip ' + st.key + '"><i></i>' + esc(st.label) + "</span>" +
+      "<h3>" + esc(row.name) + "</h3>" +
+      "<p>" + esc(row.owner_name || "—") + " · " + esc(row.owner_email || "—") + (row.owner_phone ? " · " + esc(row.owner_phone) : "") + "</p></div>" +
+      '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b adm-modal-b">' +
+      '<div class="adm-dbadges"><span class="chip adm-plan-chip">' + esc(admPlanName(row.plan)) + "</span>" +
+        '<span class="chip adm-st-chip ' + st.key + '"><i></i>' + esc(st.label) + "</span></div>" +
+      '<div class="adm-dgrid">' +
+        stat(t("adm.d_owner"), esc(row.owner_name || "—")) +
+        stat(t("adm.d_email"), esc(row.owner_email || "—")) +
+        stat(t("adm.d_phone"), esc(row.owner_phone || "—")) +
+        stat(t("adm.d_plan"), esc(admPlanName(row.plan)) + (admNum(row.plan_price_uzs) ? " · " + esc(fmtMoney(admNum(row.plan_price_uzs))) + t("adm.per_month") : "")) +
+        stat(t("adm.d_sub"), esc(sub.text)) +
+        stat(t("adm.l_products"), esc(fmtNum(row.products_count))) +
+        stat(t("adm.l_orders"), esc(fmtNum(row.orders_count))) +
+        stat(t("adm.l_customers"), esc(fmtNum(row.customers_count))) +
+        stat(t("adm.revenue"), esc(fmtMoney(admNum(row.revenue_uzs)))) +
+        stat(t("adm.created"), esc(admDate(row.created_at))) +
+        stat(t("adm.last_active"), esc(admDate(row.last_active_at))) +
+        stat(t("adm.last_login"), esc(admDate(row.last_login_at))) +
+      "</div>" +
+      '<div class="adm-dsec"><span class="adm-dsec-lb">' + esc(t("adm.change_plan")) + '</span><div class="adm-plans">' + planBtns + "</div></div>" +
+      '<div class="adm-dsec"><span class="adm-dsec-lb">' + esc(t("adm.sub_extend")) + "</span>" +
+        '<div class="adm-ext"><button type="button" class="btn btn-soft btn-sm" data-act="adm_extend" data-id="' + row.id + '" data-days="30"' + (busy ? " disabled" : "") + ">" + esc(t("adm.extend_30")) + "</button>" +
+        '<button type="button" class="btn btn-soft btn-sm" data-act="adm_extend" data-id="' + row.id + '" data-days="365"' + (busy ? " disabled" : "") + ">" + esc(t("adm.extend_365")) + "</button></div></div>" +
+      confirmHTML +
     "</div>" +
-    '<div class="adm-owner">' + icon("user", 13) +
-      "<b>" + esc(row.owner_name || "—") + "</b>" +
-      '<span class="adm-dot">·</span><span class="adm-owner-em">' + esc(row.owner_email || row.owner_phone || "—") + "</span>" +
-      (row.owner_phone && row.owner_email ? '<span class="adm-dot">·</span><span>' + esc(row.owner_phone) + "</span>" : "") +
-    "</div>" +
-    '<div class="adm-meta">' +
-      '<span>' + icon("clock", 12) + esc(t("adm.created")) + ": <b>" + esc(admWhen(row.created_at)) + "</b></span>" +
-      '<span>' + icon("zap", 12) + esc(t("adm.last_active")) + ": <b>" + esc(admWhen(row.last_active_at)) + "</b></span>" +
-      "<span>" + esc(fmtNum(row.orders_count) + " " + t("adm.orders")) + "</span>" +
-      "<span>" + esc(fmtNum(row.products_count) + " " + t("adm.products")) + "</span>" +
-      "<span>" + esc(t("adm.revenue")) + ": <b>" + esc(fmtMoney(admNum(row.revenue_uzs))) + "</b></span>" +
-    "</div>" +
-    '<div class="adm-acts"><span class="adm-acts-lb">' + esc(t("adm.change_plan")) + "</span>" +
-      '<div class="adm-plans">' + planBtns + "</div>" +
-      '<span class="spacer"></span>' + statusBtn + "</div>" +
-    confirmHTML + "</article>";
+    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.close")) + "</button>" + statusBtn + "</div></div>";
 }
 
-function adminStoresHTML() {
+/* ---------------- 3) Moliya (kirim-chiqim) ---------------- */
+function adminFinanceTotalsHTML() {
+  const t0 = (ui.admin.finance || {}).totals || (ui.admin.overview || {}).finance || {};
+  const cards = [
+    { k: "adm.fin_in", v: admNum(t0.inflow_total_uzs), cls: "in" },
+    { k: "adm.fin_out", v: admNum(t0.outflow_total_uzs), cls: "out" },
+    { k: "adm.fin_net", v: admNum(t0.net_total_uzs), cls: admNum(t0.net_total_uzs) < 0 ? "out" : "in" },
+    { k: "adm.fin_net30", v: admNum(t0.net_30d_uzs), cls: admNum(t0.net_30d_uzs) < 0 ? "out" : "in" }
+  ];
+  return '<div class="adm-kpis adm-kpis-4">' + cards.map((c) =>
+    '<div class="adm-kpi adm-kpi-money ' + c.cls + '"><span class="adm-kpi-lb">' + esc(t(c.k)) + "</span>" +
+      '<b class="adm-kpi-v">' + esc(fmtCompact(c.v)) + "</b>" +
+      '<span class="adm-kpi-s">' + esc(fmtMoney(c.v)) + "</span></div>").join("") + "</div>";
+}
+function adminFinanceFormHTML() {
+  const fin = ui.admin.finance;
+  const f = fin.form;
+  const kinds = [["inflow", "adm.fin_in"], ["outflow", "adm.fin_out"]].map((k) =>
+    '<button type="button" class="adm-seg-btn' + (f.kind === k[0] ? " on" : "") + '" data-act="adm_fin_kind" data-kind="' + k[0] + '">' + esc(t(k[1])) + "</button>").join("");
+  const opts = ADMIN_FIN_CATS.map((c) => '<option value="' + c + '"' + (f.category === c ? " selected" : "") + ">" + esc(t("adm.fin_cat_" + c)) + "</option>").join("");
+  return '<div class="adm-fin-form">' +
+    '<div class="adm-seg">' + kinds + "</div>" +
+    '<label class="adm-field"><span>' + esc(t("adm.fin_category")) + '</span><select id="adm-fin-cat" data-act="adm_fin_cat">' + opts + "</select></label>" +
+    '<label class="adm-field"><span>' + esc(t("adm.fin_amount")) + '</span><input id="adm-fin-amount" inputmode="numeric" autocomplete="off" placeholder="0" value="' + esc(f.amount) + '"></label>' +
+    '<label class="adm-field adm-field-wide"><span>' + esc(t("adm.fin_note")) + '</span><input id="adm-fin-note" autocomplete="off" placeholder="' + esc(t("adm.fin_note_ph")) + '" value="' + esc(f.note) + '"></label>' +
+    '<div class="adm-fin-form-f">' +
+      '<span class="adm-fin-hint">' + esc(t("adm.fin_hint")) + "</span><div class=\"spacer\"></div>" +
+      '<button type="button" class="btn btn-ghost btn-sm" data-act="adm_fin_form">' + esc(t("adm.fin_cancel")) + "</button>" +
+      '<button type="button" class="btn btn-primary btn-sm' + (fin.busy ? " is-busy" : "") + '" data-act="adm_fin_save"' + (fin.busy ? " disabled" : "") + ">" + icon("check", 14) + esc(t("adm.fin_save")) + "</button>" +
+    "</div></div>";
+}
+function adminFinanceHTML() {
   const a = ui.admin;
-  const rows = adminFilteredStores();
-  const planChips = ADMIN_PLAN_FILTERS.map((p) =>
-    '<button type="button" class="adm-chip' + (a.plan === p ? " on" : "") + '" data-act="adm_plan_filter" data-plan="' + p + '">' +
-      esc(p === "all" ? t("adm.plan_all") : admPlanName(p)) +
-      (p === "all" ? "" : '<em>' + adminCountBy("plan", p) + "</em>") + "</button>").join("");
-  const statusChips = ADMIN_STATUS_FILTERS.map((s) =>
-    '<button type="button" class="adm-chip' + (a.status === s ? " on" : "") + '" data-act="adm_status_filter" data-status="' + s + '">' +
-      esc(s === "all" ? t("adm.status_all") : s === "active" ? t("adm.status_active") : s === "blocked" ? t("adm.status_blocked") : t("adm.status_dormant")) +
-      (s === "all" ? "" : '<em>' + adminCountBy("status", s) + "</em>") + "</button>").join("");
-  return '<div class="adm-toolbar">' +
-      '<label class="adm-search" for="adm-q">' + icon("search", 15) +
-        '<input id="adm-q" type="search" autocomplete="off" placeholder="' + esc(t("adm.search_ph")) + '" value="' + esc(a.q) + '">' +
-      "</label>" +
-      '<div class="adm-filters"><span class="adm-f-lb">' + esc(t("adm.filter_plan")) + "</span>" + planChips + "</div>" +
-      '<div class="adm-filters"><span class="adm-f-lb">' + esc(t("adm.filter_status")) + "</span>" + statusChips + "</div>" +
-    "</div>" +
-    (a.total > (a.stores || []).length ? '<p class="adm-summary">' + esc(t("adm.summary", { n: fmtNum(a.total) })) + "</p>" : "") +
-    (rows.length ? '<div class="adm-stores">' + rows.map(adminStoreCard).join("") + "</div>"
-      : '<div class="adm-empty">' + icon("box", 22) + "<p>" + esc(t("adm.empty")) + "</p></div>");
+  const fin = a.finance || {};
+  const items = fin.items || [];
+  if (!fin.loaded && !fin.loading) setTimeout(() => { if (ui.page === "admin" && svxIsSuperadmin()) svxAdminFinanceReload(); }, 30);
+  const chips = [["all", "adm.fin_filter_all"], ["inflow", "adm.fin_in"], ["outflow", "adm.fin_out"]].map((k) =>
+    '<button type="button" class="adm-chip' + ((fin.kind || "all") === k[0] ? " on" : "") + '" data-act="adm_fin_filter" data-kind="' + k[0] + '">' + esc(t(k[1])) + "</button>").join("");
+  const rows = items.map((row) => {
+    const inFlow = row.kind === "inflow";
+    const del = fin.del === row.id;
+    return '<div class="adm-frow' + (del ? " is-del" : "") + '">' +
+      '<span class="adm-jbadge ' + (inFlow ? "in" : "out") + '">' + esc(t(inFlow ? "adm.jbadge_in" : "adm.jbadge_out")) + "</span>" +
+      '<div class="adm-ftx"><b>' + esc(t("adm.fin_cat_" + row.category)) + "</b>" +
+        "<span>" + esc(row.note || "—") + (row.store_code ? ' <em class="adm-fcode">' + esc(row.store_code) + "</em>" : "") + "</span>" +
+        '<em class="adm-fdate">' + esc(admDate(row.occurred_at)) + "</em></div>" +
+      '<span class="adm-famount ' + (inFlow ? "in" : "out") + '">' + (inFlow ? "+" : "−") + esc(fmtNum(admNum(row.amount_uzs))) + "</span>" +
+      (del
+        ? '<span class="adm-fdel"><button type="button" class="btn btn-sm btn-danger" data-act="adm_fin_del_yes" data-id="' + row.id + '">' + esc(t("adm.fin_del_yes")) + "</button>" +
+          '<button type="button" class="btn btn-ghost btn-sm" data-act="adm_fin_del_no">' + esc(t("adm.fin_cancel")) + "</button></span>"
+        : '<button type="button" class="adm-fx" data-act="adm_fin_del" data-id="' + row.id + '" title="' + esc(t("adm.fin_void")) + '" aria-label="' + esc(t("adm.fin_void")) + '">' + icon("x", 14) + "</button>") +
+      "</div>";
+  }).join("");
+  return adminFinanceTotalsHTML() +
+    '<div class="adm-fin-bar"><div class="adm-chips">' + chips + "</div><div class=\"spacer\"></div>" +
+      '<button type="button" class="btn btn-ghost btn-sm" data-act="adm_fin_csv">' + icon("download", 14) + esc(t("adm.fin_export")) + "</button>" +
+      '<button type="button" class="btn btn-primary btn-sm" data-act="adm_fin_form">' + icon("plus", 14) + esc(t("adm.fin_add")) + "</button></div>" +
+    (fin.formOpen ? adminFinanceFormHTML() : "") +
+    (fin.err ? '<div class="adm-err" role="alert">' + icon("alert", 16) + "<span>" + esc(t("adm.err", { msg: fin.err })) + "</span></div>" : "") +
+    '<section class="adm-card adm-card-fin"><header><b>' + esc(t("adm.fin_journal")) + "</b>" +
+      '<span class="adm-count">' + esc(t("adm.fin_count", { n: fmtNum(fin.total || 0) })) + "</span></header>" +
+      (fin.loading && !items.length ? '<div class="adm-load">' + icon("refresh", 16) + "<span>" + esc(t("adm.loading")) + "</span></div>"
+        : items.length ? '<div class="adm-flist">' + rows + "</div>" : admEmpty("list", t("adm.fin_empty"))) +
+    "</section>";
 }
 
-/* ---------------- kirim-chiqim ---------------- */
-function adminFlowHTML() {
-  const a = ui.admin;
-  const o = a.overview || {};
-  const inf = o.inflow || {}; const out = o.outflow || {};
-  const stores = inf.stores || { today: 0, days_7: 0, days_30: 0 };
-  const users = inf.users || { today: 0, days_7: 0, days_30: 0 };
-  const trio = (row) => '<span class="adm-trio"><b>' + fmtNum(row.today || 0) + "</b><b>" + fmtNum(row.days_7 || 0) + "</b><b>" + fmtNum(row.days_30 || 0) + "</b></span>";
-  const head = '<div class="adm-trio-head"><span></span><span>' + esc(t("adm.flow_today")) + "</span><span>" + esc(t("adm.flow_7d")) + "</span><span>" + esc(t("adm.flow_30d")) + "</span></div>";
-  const inflow = '<section class="adm-flow-card in">' +
-      '<header>' + icon("arrowup", 16) + "<b>" + esc(t("adm.flow_in")) + "</b>" +
-        '<span class="adm-net">+' + fmtNum((stores.days_30 || 0) + (users.days_30 || 0) + (inf.upgrades_30d || 0)) + "</span></header>" +
-      head +
-      '<div class="adm-trio-row"><span>' + esc(t("adm.flow_new_stores")) + "</span>" + trio(stores) + "</div>" +
-      '<div class="adm-trio-row"><span>' + esc(t("adm.flow_new_users")) + "</span>" + trio(users) + "</div>" +
-      '<div class="adm-trio-row"><span>' + esc(t("adm.flow_upgrades")) + "</span><span class=\"adm-trio\"><b></b><b>+" + fmtNum(inf.upgrades_7d || 0) + "</b><b>+" + fmtNum(inf.upgrades_30d || 0) + "</b></span></div>" +
-    "</section>";
-  const outflow = '<section class="adm-flow-card out">' +
-      '<header>' + icon("arrowdown", 16) + "<b>" + esc(t("adm.flow_out")) + "</b>" +
-        '<span class="adm-net neg">−' + fmtNum((out.blocked || 0) + (out.dormant || 0) + (out.downgrades_30d || 0) + (out.cancelled_30d || 0)) + "</span></header>" +
-      '<div class="adm-out-row"><span>' + esc(t("adm.flow_blocked")) + '</span><b>' + fmtNum(out.blocked || 0) + '</b><em>' + esc(t("adm.flow_blocked_30d")) + ": " + fmtNum(out.blocked_30d || 0) + "</em></div>" +
-      '<div class="adm-out-row"><span>' + esc(t("adm.flow_dormant", { days: 7 })) + "</span><b>" + fmtNum(out.dormant || 0) + "</b></div>" +
-      '<div class="adm-out-row"><span>' + esc(t("adm.flow_downgrades")) + "</span><b>" + fmtNum(out.downgrades_30d || 0) + "</b></div>" +
-      '<div class="adm-out-row"><span>' + esc(t("adm.flow_cancelled")) + "</span><b>" + fmtNum(out.cancelled_30d || 0) + "</b></div>" +
-    "</section>";
-  const jtabs = ADMIN_JTYPES.map((k) =>
-    '<button type="button" class="adm-chip' + (a.jtype === k ? " on" : "") + '" data-act="adm_jtype" data-type="' + k + '">' +
-      esc(t("adm.jtype_" + k)) + "</button>").join("");
-  const items = (a.movements || []).filter((m) => a.jtype === "all" || m.type === a.jtype);
-  const badges = {
-    inflow: ["adm.badge_inflow", "in"], outflow: ["adm.badge_outflow", "out"],
-    plan: ["adm.badge_plan", "plan"], login: ["adm.badge_login", "login"]
-  };
-  const journal = '<section class="adm-journal"><div class="adm-journal-h"><b>' + esc(t("adm.journal")) + "</b>" +
-      '<div class="spacer"></div><div class="adm-chips">' + jtabs + "</div></div>" +
-    (items.length ? '<div class="adm-jlist">' + items.map((m) => {
-      const badge = badges[m.type] || ["adm.badge_login", "login"];
-      let title = t("adm.ev." + m.action);
-      if (title === "adm.ev." + m.action) title = m.title || m.action;
-      if (m.action === "PLAN_CHANGED") title = t("adm.ev.PLAN_CHANGED", { from: admPlanName(m.plan_from), to: admPlanName(m.plan_to) });
-      const who = m.store_code
-        ? '<span class="adm-j-code">' + esc(m.store_code) + "</span>" + (m.store_name ? '<span class="adm-dot">·</span><span>' + esc(m.store_name) + "</span>" : "") +
-          (m.owner_email ? '<span class="adm-dot">·</span><span>' + esc(m.owner_email) + "</span>" : "")
-        : (m.owner_email ? "<span>" + esc(m.owner_email) + "</span>" : "");
-      return '<div class="adm-jrow"><span class="adm-jbadge ' + badge[1] + '">' + esc(t(badge[0])) + "</span>" +
-        '<div class="adm-jtx"><b>' + esc(title) + "</b><span>" + who + "</span></div>" +
-        '<span class="adm-jtime">' + esc(admWhen(m.at, "")) + "</span></div>";
-    }).join("") + "</div>"
-      : '<div class="adm-empty">' + icon("list", 22) + "<p>" + esc(t("adm.empty_flow")) + "</p></div>") +
-    "</section>";
-  return '<div class="adm-flow">' + inflow + outflow + "</div>" + journal;
+/* ---------------- 4) Sozlamalar ---------------- */
+function adminSettingsHTML() {
+  const rows = [["start", "adm.plan_start"], ["business", "adm.plan_business"], ["pro", "adm.plan_pro"]].map((p) =>
+    '<div class="adm-price-row"><b>' + esc(t(p[1])) + "</b>" +
+      "<span>" + esc(fmtMoney(ADMIN_PLAN_PRICES[p[0]])) + t("adm.per_month") + "</span>" +
+      '<em>' + esc(t("adm.fin_replies", { n: fmtNum(ADMIN_PLAN_REPLIES[p[0]]) })) + "</em></div>").join("");
+  const langs = [["uz", "O'zb"], ["en", "EN"], ["ru", "РУС"]].map((l) =>
+    '<button type="button" data-act="lang" data-lang="' + l[0] + '" class="' + (state.lang === l[0] ? "on" : "") + '">' + l[1] + "</button>").join("");
+  return '<div class="adm-cols adm-set-cols">' +
+    '<section class="adm-card"><header><b>' + esc(t("adm.set_profile")) + "</b></header>" +
+      '<div class="adm-profile"><div class="adm-profile-av">' + icon("shield", 20) + "</div>" +
+        '<div class="adm-profile-tx"><b>' + esc(adminWho().name) + "</b><span>" + esc(adminWho().email) + "</span>" +
+          '<em class="chip green">' + esc(t("adm.shell_owner")) + "</em></div></div>" +
+      '<div class="adm-set-row"><span>' + esc(t("adm.set_lang")) + '</span><div class="lang-seg adm-lang">' + langs + "</div></div>" +
+      '<div class="adm-set-row"><span>' + esc(t("adm.set_source")) + "</span><b>savrix-api.onrender.com</b></div>" +
+      '<div class="adm-set-row"><span>' + esc(t("adm.set_session")) + "</span><b>" + esc(SVX.user && SVX.user.last_login_at ? admDateTime(SVX.user.last_login_at) : t("adm.never")) + "</b></div>" +
+    "</section>" +
+    '<section class="adm-card"><header><b>' + esc(t("adm.set_prices")) + "</b></header>" +
+      '<p class="adm-card-note">' + esc(t("adm.set_prices_d")) + "</p>" + rows +
+      '<div class="adm-price-row muted"><b>' + esc(t("adm.plan_trial")) + "</b><span>" + esc(t("adm.plan_free")) + "</span><em>" + esc(t("adm.fin_replies", { n: fmtNum(ADMIN_PLAN_REPLIES.trial) })) + "</em></div>" +
+    "</section>" +
+    '<section class="adm-card adm-set-actions"><header><b>' + esc(t("adm.set_actions")) + "</b></header>" +
+      '<button type="button" class="btn btn-soft" data-act="adm_store_view">' + icon("box", 15) + esc(t("adm.store_view")) + "</button>" +
+      '<p class="adm-card-note">' + esc(t("adm.store_view_d")) + "</p>" +
+      '<button type="button" class="btn btn-danger" data-act="logout">' + icon("logout", 15) + esc(t("adm.set_logout")) + "</button>" +
+    "</section></div>";
 }
 
+/* ---------------- sahifa ---------------- */
 PAGES.admin = function () {
   if (!isSuperadmin()) return adminClosedHTML();
   const a = ui.admin;
   if (!a.loaded && !a.loading && !a.err && typeof svxAdminLoad === "function") {
     setTimeout(() => { if (ui.page === "admin" && svxIsSuperadmin()) svxAdminLoad({}); }, 30);
   }
+  const tab = admTabOf();
   let body;
-  if (a.loading && !a.overview) {
-    body = '<div class="adm-load" role="status">' + icon("refresh", 16) + "<span>" + esc(t("adm.loading")) + "</span></div>";
-  } else if (a.err) {
-    body = '<div class="adm-err" role="alert">' + icon("alert", 16) + "<span>" + esc(t("adm.err", { msg: a.err })) + "</span>" +
-      '<button type="button" class="btn btn-soft btn-sm" data-act="adm_reload">' + esc(t("adm.retry")) + "</button></div>";
-  } else {
-    body = a.tab === "flow" ? adminFlowHTML() : adminStoresHTML();
-  }
-  return '<div class="adm">' + adminHeadHTML() + (a.overview ? adminKPIHTML(a.overview) : "") + adminTabsHTML() + body + "</div>";
+  if (tab === "stores") body = adminStateHTML(adminStoresHTML());
+  else if (tab === "finance") body = adminStateHTML(adminFinanceHTML());
+  else if (tab === "settings") body = adminStateHTML(adminSettingsHTML());
+  else body = adminStateHTML(adminOverviewHTML());
+  return '<div class="adm">' + adminHeadHTML() + body + "</div>";
 };
 
 /* ============ SAVRIX — Kassa (POS), mijoz ballari, tezkor hisobot ============
@@ -19893,6 +20665,8 @@ function deliveredJob(id) {
 function toggleConnector(id) {
   const c = state.connectors.find((x) => x.id === id);
   if (!c) return;
+  /* hali yozilmagan integratsiya «ulab» qo'yilmaydi — soxta holat chiqmasin */
+  if (typeof connectorSoon === "function" && connectorSoon(c)) { toast(t("con.soon_toast", { name: c.name }), "warn"); return; }
   c.connected = !c.connected;
   c.sync = c.connected ? "hozir" : "—";
   save();
@@ -20379,6 +21153,59 @@ function copyText(v) {
   } catch (e) { /* nusxalash imkoni yo'q — toast baribir tasdiq beradi */ }
 }
 
+/* ---------------- Super-Admin yordamchilari ---------------- */
+/* Serverdan qaytgan do'kon qatorini ro'yxatdagi nusxaga qo'llaydi (oyna joyida yangilanadi) */
+function admApplyRow(updated, fallback) {
+  if (!updated || typeof updated !== "object") return;
+  const id = updated.id != null ? updated.id : (ui.admin.open || (fallback && fallback.id));
+  const hit = (ui.admin.stores || []).find((r) => r.id === id);
+  if (!hit) return;
+  ["plan", "status", "is_active", "subscription_ends_at", "plan_price_uzs",
+   "orders_count", "products_count", "customers_count", "revenue_uzs",
+   "last_active_at", "last_login_at", "dormant"].forEach((k) => {
+    if (updated[k] !== undefined) hit[k] = updated[k];
+  });
+  if (fallback && fallback.plan) hit.plan = fallback.plan;
+  if (fallback && fallback.status) {
+    hit.status = fallback.status;
+    hit.is_active = fallback.status === "active";
+  }
+}
+/* Sahifa va (ochiq bo'lsa) batafsil oynani joyida yangilaydi — lipillashsiz */
+function refreshAdminViews() {
+  if (ui.page === "admin") render();
+  if (ui.admin.open && document.querySelector(".modal-back .adm-modal")) {
+    refreshModal(adminStoreModalHTML());
+  }
+}
+/* Moliya jurnalini CSV (Excel) faylga chiqaradi — BOM bilan, kirill/o'zbek harflari buzilmaydi */
+function adminFinanceCSV() {
+  const items = (ui.admin.finance && ui.admin.finance.items) || [];
+  if (!items.length) { toast(t("adm.fin_empty"), "warn"); return; }
+  const head = [t("adm.csv_date"), t("adm.csv_kind"), t("adm.csv_category"), t("adm.csv_amount"), t("adm.csv_note"), t("adm.csv_store")];
+  const esc2 = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  const lines = [head.map(esc2).join(";")].concat(items.map((row) =>
+    [admDate(row.occurred_at), t(row.kind === "inflow" ? "adm.fin_in" : "adm.fin_out"),
+     t("adm.fin_cat_" + row.category), String(Math.round(Number(row.amount_uzs) || 0)),
+     row.note || "", row.store_code || ""].map(esc2).join(";")));
+  const csv = "\ufeff" + lines.join("\r\n");
+  try {
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const d = new Date();
+    a.href = url;
+    a.download = "savrix-moliya-" + d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    toast(t("adm.fin_csv_done", { n: items.length }));
+  } catch (e) {
+    toast(t("adm.fin_fail", { msg: (e && e.message) || "" }), "err");
+  }
+}
+
 function onClick(e) {
   const el = e.target.closest("[data-act]");
   if (!el) return;
@@ -20387,7 +21214,17 @@ function onClick(e) {
   if (el.tagName === "A") e.preventDefault();
 
   switch (act) {
-    case "nav": if (document.querySelector(".modal-back")) closeModal(); go(el.getAttribute("data-page")); break;
+    case "nav": {
+      if (document.querySelector(".modal-back")) closeModal();
+      const target = el.getAttribute("data-page");
+      /* do'kon ko'rinishidan «Admin panel» bosilsa — belgi tozalanadi va Umumiy ochiladi */
+      if (target === "admin" && store.get("asa.admin.storeview") === "1") {
+        store.del("asa.admin.storeview");
+        ui.admin.tab = "overview";
+      }
+      go(target);
+      break;
+    }
     case "mbar": if (document.querySelector(".modal-back")) closeModal(); go(el.getAttribute("data-page")); break;
     case "rail": toggleRail(); break;
     case "tb_search": ui.qsQuery = ""; openModal(searchModal()); break;
@@ -21182,7 +22019,27 @@ function onClick(e) {
       break;
     }
     /* ---------------- platforma egasi (Super-Admin) ---------------- */
-    case "adm_tab": ui.admin.tab = el.getAttribute("data-tab") === "flow" ? "flow" : "stores"; render(); break;
+    case "adm_nav": {
+      const tab = el.getAttribute("data-tab") || "overview";
+      goAdmin(tab);
+      break;
+    }
+    /* do'kon ko'rinishidan o'z maydoniga qaytish */
+    case "adm_back": {
+      store.del("asa.admin.storeview");
+      ui.admin.open = null;
+      goAdmin("overview");
+      break;
+    }
+    /* ixtiyoriy: admin o'z test do'konini oddiy egasi kabi ochib ko'radi */
+    case "adm_store_view": {
+      store.set("asa.admin.storeview", "1");
+      ui.admin.open = null;
+      closeModal();
+      go("dashboard");
+      toast(t("adm.store_view_on"));
+      break;
+    }
     case "adm_reload": {
       if (ui.admin.loading) break;
       ui.admin.err = "";
@@ -21193,8 +22050,16 @@ function onClick(e) {
     }
     case "adm_plan_filter": ui.admin.plan = el.getAttribute("data-plan") || "all"; ui.admin.confirm = null; render(); break;
     case "adm_status_filter": ui.admin.status = el.getAttribute("data-status") || "all"; ui.admin.confirm = null; render(); break;
-    case "adm_jtype": ui.admin.jtype = el.getAttribute("data-type") || "all"; render(); break;
-    case "adm_confirm_no": ui.admin.confirm = null; render(); break;
+    case "adm_confirm_no": ui.admin.confirm = null; refreshAdminViews(); break;
+    /* batafsil karta — modal */
+    case "adm_open": {
+      const id = parseInt(el.getAttribute("data-id"), 10);
+      if (!(ui.admin.stores || []).some((r) => r.id === id)) break;
+      ui.admin.open = id;
+      ui.admin.confirm = null;
+      openModal(adminStoreModalHTML());
+      break;
+    }
     /* Tarifni o'zgartirish: server PATCH + audit; keyin KPI va jurnal yangilanadi */
     case "adm_plan": {
       const id = parseInt(el.getAttribute("data-id"), 10);
@@ -21203,22 +22068,40 @@ function onClick(e) {
       if (!row || !plan || row.plan === plan || ui.admin.busy) break;
       ui.admin.busy = id;
       ui.admin.confirm = null;
-      el.classList.add("is-busy");
+      refreshAdminViews();
       (async () => {
         try {
           const updated = await svxAdminPatchStore(id, { plan: plan });
-          if (updated && typeof updated === "object") {
-            const hit = (ui.admin.stores || []).find((r) => r.id === id);
-            if (hit) { hit.plan = updated.plan || plan; hit.status = updated.status || hit.status; }
-          }
+          admApplyRow(updated, { plan: plan });
           toast(t("adm.plan_done", { store: row.name, plan: admPlanName(plan) }));
-          ui.admin.busy = 0;
-          await svxAdminLoad({ keepData: true });
         } catch (e) {
-          ui.admin.busy = 0;
           toast(t("adm.plan_fail", { msg: e.message || "" }), "err");
-          render();
         }
+        ui.admin.busy = 0;
+        await svxAdminLoad({ keepData: true });
+        refreshAdminViews();
+      })();
+      break;
+    }
+    /* Obuna muddatini uzaytirish: +30 kun / +1 yil */
+    case "adm_extend": {
+      const id = parseInt(el.getAttribute("data-id"), 10);
+      const days = parseInt(el.getAttribute("data-days"), 10) || 30;
+      const row = (ui.admin.stores || []).find((r) => r.id === id);
+      if (!row || ui.admin.busy) break;
+      ui.admin.busy = id;
+      refreshAdminViews();
+      (async () => {
+        try {
+          const updated = await svxAdminPatchStore(id, { extend_days: days });
+          admApplyRow(updated, {});
+          toast(t("adm.extended_done", { store: row.name, date: admDate(updated && updated.subscription_ends_at) }));
+        } catch (e) {
+          toast(t("adm.extend_fail", { msg: e.message || "" }), "err");
+        }
+        ui.admin.busy = 0;
+        await svxAdminLoad({ keepData: true });
+        refreshAdminViews();
       })();
       break;
     }
@@ -21227,8 +22110,8 @@ function onClick(e) {
       const id = parseInt(el.getAttribute("data-id"), 10);
       const next = el.getAttribute("data-status") === "blocked" ? "blocked" : "active";
       ui.admin.confirm = { id: id, next: next };
-      render();
-      const box = document.querySelector('.adm-store [data-act="adm_status_yes"]');
+      refreshAdminViews();
+      const box = document.querySelector('[data-act="adm_status_yes"]');
       if (box) box.focus();
       break;
     }
@@ -21239,20 +22122,117 @@ function onClick(e) {
       if (!row || ui.admin.busy) break;
       ui.admin.busy = id;
       ui.admin.confirm = null;
+      refreshAdminViews();
       (async () => {
         try {
           const updated = await svxAdminPatchStore(id, { status: next });
-          const hit = (ui.admin.stores || []).find((r) => r.id === id);
-          if (hit && updated) { hit.status = updated.status || next; hit.is_active = !!updated.is_active; }
+          admApplyRow(updated, { status: next });
           toast(t(next === "blocked" ? "adm.blocked_done" : "adm.unblocked_done", { store: row.name }), next === "blocked" ? "warn" : undefined);
-          ui.admin.busy = 0;
-          await svxAdminLoad({ keepData: true });
         } catch (e) {
-          ui.admin.busy = 0;
           toast(t("adm.status_fail", { msg: e.message || "" }), "err");
-          render();
         }
+        ui.admin.busy = 0;
+        await svxAdminLoad({ keepData: true });
+        refreshAdminViews();
       })();
+      break;
+    }
+    /* ---------------- moliya (platforma kirim-chiqimi) ---------------- */
+    case "adm_fin_form": {
+      const fin = ui.admin.finance;
+      fin.formOpen = !fin.formOpen;
+      fin.err = "";
+      render();
+      if (fin.formOpen) {
+        const amt = document.getElementById("adm-fin-amount");
+        if (amt) { try { amt.focus(); } catch (e) {} }
+      }
+      break;
+    }
+    case "adm_fin_kind": {
+      const fin = ui.admin.finance;
+      fin.form.kind = el.getAttribute("data-kind") === "outflow" ? "outflow" : "inflow";
+      fin.form.category = fin.form.kind === "inflow" ? "subscription" : "server";
+      render();
+      break;
+    }
+    case "adm_fin_filter": {
+      const fin = ui.admin.finance;
+      fin.kind = el.getAttribute("data-kind") || "all";
+      fin.loaded = false;
+      render();
+      if (typeof svxAdminFinanceReload === "function") svxAdminFinanceReload();
+      break;
+    }
+    case "adm_fin_save": {
+      const fin = ui.admin.finance;
+      if (fin.busy) break;
+      const f = fin.form;
+      const amount = Math.round(Number(String(f.amount || "").replace(/[^0-9.]/g, "")) || 0);
+      if (!amount) {
+        fin.err = "";
+        toast(t("adm.fin_amount_need"), "warn");
+        const amt = document.getElementById("adm-fin-amount");
+        if (amt) { try { amt.focus(); } catch (e) {} }
+        break;
+      }
+      fin.busy = true;
+      render();
+      (async () => {
+        try {
+          const res = await svxAdminFinanceAdd({
+            kind: f.kind, category: f.category, amount_uzs: amount, note: f.note || null
+          });
+          if (res && res.totals) {
+            fin.items = res.items || [];
+            fin.total = res.total || 0;
+            fin.totals = res.totals;
+            ui.admin.overview = Object.assign({}, ui.admin.overview, { finance: res.totals });
+          }
+          fin.form = { kind: f.kind, category: f.category, amount: "", note: "" };
+          fin.formOpen = false;
+          toast(t("adm.fin_saved", { sum: fmtMoney(amount) }));
+        } catch (e) {
+          fin.err = e.message || String(e);
+          toast(t("adm.fin_fail", { msg: fin.err }), "err");
+        }
+        fin.busy = false;
+        render();
+      })();
+      break;
+    }
+    case "adm_fin_del": {
+      const fin = ui.admin.finance;
+      fin.del = parseInt(el.getAttribute("data-id"), 10) || null;
+      render();
+      break;
+    }
+    case "adm_fin_del_no": {
+      ui.admin.finance.del = null;
+      render();
+      break;
+    }
+    case "adm_fin_del_yes": {
+      const fin = ui.admin.finance;
+      const id = parseInt(el.getAttribute("data-id"), 10);
+      if (!id || fin.busy) break;
+      fin.busy = true;
+      (async () => {
+        try {
+          await svxAdminFinanceVoid(id);
+          fin.del = null;
+          toast(t("adm.fin_voided"));
+          await svxAdminFinanceReload();
+        } catch (e) {
+          toast(t("adm.fin_fail", { msg: e.message || "" }), "err");
+        }
+        fin.busy = false;
+        render();
+      })();
+      break;
+    }
+    case "adm_fin_csv": {
+      adminFinanceCSV();
       break;
     }
     default: break;
@@ -21268,6 +22248,11 @@ function onChange(e) {
       state.aiSettings.model = el.value;
       save();
     }
+    return;
+  }
+  /* Super-Admin moliyasi: kategoriya tanlovi (sahifa qayta chizilmaydi) */
+  if (el.id === "adm-fin-cat") {
+    ui.admin.finance.form.category = el.value;
     return;
   }
   /* «Mahsulotlar va Ombor»: kategoriya filtri */
@@ -21470,6 +22455,15 @@ function onInput(e) {
     if (box) box.innerHTML = qsResults(el.value);
     return;
   }
+  /* Super-Admin moliyasi: summa va izoh yozilayotganda holatda saqlanadi */
+  if (el.id === "adm-fin-amount") {
+    ui.admin.finance.form.amount = el.value;
+    return;
+  }
+  if (el.id === "adm-fin-note") {
+    ui.admin.finance.form.note = el.value;
+    return;
+  }
   /* Super-Admin: do'kon qidiruvi — yuklangan ro'yxat ichida joyida filtrlanadi */
   if (el.id === "adm-q") {
     ui.admin.q = el.value;
@@ -21582,10 +22576,16 @@ function boot() {
   if (__booted) return;
   __booted = true;
   state = load();
+  /* eski saqlangan «ulangan» integratsiyalar tozalanadi (faqat telegram bot haqiqiy) */
+  if (typeof svxNormalizeConnectors === "function") { try { svxNormalizeConnectors(); } catch (e) {} }
   /* eslab qolingan jonli sessiya (JWT) bo'lsa — serverdan ma'lumot fonda yangilanadi */
   if (typeof svxBoot === "function") { try { svxBoot(); } catch (e) {} }
-  const h = canonPage((location.hash || "").replace(/^#\/?/, ""));
-  ui.page = PAGES[h] ? h : "dashboard";
+  const rawHash = (location.hash || "").replace(/^#\/?/, "");
+  const adminTab = adminTabFromHash(rawHash);
+  const h = canonPage(adminTab ? "admin" : rawHash);
+  const superBoot = svxLS("asa.svx.super") === "1" && svxLS("asa.admin.storeview") !== "1";
+  ui.page = PAGES[h] ? h : (superBoot ? "admin" : "dashboard");
+  if (adminTab) ui.admin.tab = adminTab;
   /* ochilishda ham rol chegarasi: yopiq bo'limga havola bilan kirilgan bo'lsa — bosh sahifa */
   if (ui.authed && !roleCan(ui.page)) {
     ui.page = homePage();
@@ -21607,20 +22607,36 @@ function boot() {
   /* Tungi rejim qat'iy: qurilma mavzusi o'zgarsa ham ilova qorong'i qoladi */
   window.addEventListener("hashchange", () => {
     const raw = (location.hash || "").replace(/^#\/?/, "");
-    const p = canonPage(raw);
+    const adminTab = adminTabFromHash(raw);
+    const p = canonPage(adminTab ? "admin" : raw);
+    /* admin bo'limi manzil orqali o'zgardi: #/admin/stores → do'konlar */
+    if (adminTab) {
+      if (ui.admin.tab !== adminTab) markChromeStale();
+      ui.admin.tab = adminTab;
+    }
     /* birlashgan sahifa: eski #/inventory manzili #/products ga tuzatiladi */
-    if (p !== raw) location.hash = "#/" + p;
+    if (p !== raw && !adminTab) location.hash = "#/" + p;
     /* rolga yopiq sahifa to'g'ridan-to'g'ri havola bilan ochilsa: tushunarli xabar +
        ruxsatli sahifaga qaytarish (manzil ham tuzatiladi, «hech narsa bo'lmadi» holati yo'q) */
     if (PAGES[p] && !roleCan(p)) {
       toast(t("role.no_access", { role: roleName() }), "warn");
       const home = homePage();
       ui.page = home;
-      try { history.replaceState(null, "", "#/" + home); } catch (err) { location.hash = "#/" + home; }
+      const hh = home === "admin" ? adminHash(admTabOf()) : "#/" + home;
+      try { history.replaceState(null, "", hh); } catch (err) { location.hash = hh; }
       render();
       return;
     }
-    if (PAGES[p] && p !== ui.page) { ui.page = p; render(); }
+    /* platforma egasi do'kon sahifasiga havola bilan tushsa — o'z maydoniga qaytariladi */
+    if (p !== "admin" && isSuperadmin() && store.get("asa.admin.storeview") !== "1") {
+      const tab = admTabOf();
+      ui.page = "admin";
+      const back = adminHash(tab);
+      try { history.replaceState(null, "", back); } catch (err) { location.hash = back; }
+      render();
+      return;
+    }
+    if (PAGES[p] && (p !== ui.page || adminTab)) { ui.page = p; render(); }
   });
   render();
 }
