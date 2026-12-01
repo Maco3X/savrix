@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SAVRIX: boshqaruv paneli</title>
+<title>SAVRIX — Do'konlar uchun 24/7 AI savdo platformasi</title>
 <meta name="description" content="SAVRIX: Instagram va Telegram chatlari, AI savdo agenti, ombor, buyurtma, to'lov va yetkazib berish bir platformada.">
 <meta name="theme-color" content="#07120e">
 <meta name="color-scheme" content="dark">
-<meta property="og:title" content="SAVRIX — demo prototip">
-<meta property="og:description" content="AI savdo agenti, ombor, buyurtma, to'lov va kuryer tarmog'i — bitta veb-ilovada.">
+<meta property="og:title" content="SAVRIX — Do'konlar uchun 24/7 AI savdo platformasi">
+<meta property="og:description" content="AI sotuvchi, ombor, buyurtma, HumoCard to'lovi va Yandex yetkazish — bitta veb-ilovada. O'zbek, rus va ingliz tilida.">
 <link rel="icon" href="favicon.png" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/savrix-mark-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/savrix-mark-192.png">
@@ -5920,6 +5920,88 @@ button.adm-rrow:hover{background:var(--surface-3)}
     max-width:100%!important;height:100dvh!important;max-height:100dvh!important}
 }
 
+/* ============ SAVRIX AI: rasm pufakchada, ovozli javob (#42893, #42879) ============ */
+/* yuborilgan rasm(lar) o'z xabarimiz ichida ko'rinadi */
+.aia-msg .aia-msg-photos{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 7px}
+.aia-msg .aia-msg-photos img{width:76px;height:76px;object-fit:cover;border-radius:10px;
+  border:1px solid var(--line);background:var(--surface-2);display:block}
+.aia-msg.me .aia-msg-photos img{border-color:var(--accent-line)}
+@media (max-width:520px){
+  .aia-msg .aia-msg-photos img{width:64px;height:64px;border-radius:9px}
+}
+/* javobni qayta o'qish tugmasi — pufakcha burchagida, sokin */
+.aia-msg.ai{padding-right:30px;position:relative}
+.aia-speak{position:absolute;right:6px;bottom:6px;width:22px;height:22px;border-radius:7px;
+  display:grid;place-items:center;padding:0;border:0;background:transparent;color:var(--ink-4);
+  cursor:pointer;transition:color .2s var(--ease-soft),background .2s var(--ease-soft)}
+.aia-speak:hover{color:var(--accent);background:var(--accent-soft)}
+.aia-speak.on{color:var(--accent);background:var(--accent-soft);animation:aiaSpeak 1.1s ease-in-out infinite}
+@keyframes aiaSpeak{0%,100%{opacity:1}50%{opacity:.45}}
+/* «🔊 Ovoz» tugmasi — sarlavhada, yoniq-o'chiq holati aniq ko'rinadi */
+.modal.aia .aia-voice{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;
+  margin-right:6px;border-radius:999px;border:1px solid var(--line);background:var(--surface-3);
+  color:var(--ink-3);font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;flex:0 0 auto;
+  transition:color .2s var(--ease-soft),background .2s var(--ease-soft),border-color .2s var(--ease-soft)}
+.modal.aia .aia-voice:hover{color:var(--ink);border-color:var(--accent-line)}
+.modal.aia .aia-voice.on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.modal.aia .aia-voice svg{width:14px;height:14px}
+@media (max-width:520px){
+  /* telefonda faqat ikonka — sarlavha matni kesilmasin */
+  .modal.aia .aia-voice span{display:none}
+  .modal.aia .aia-voice{width:32px;padding:0;justify-content:center}
+}
+/* yuborish tugmasi: matn yoki rasm tayyor bo'lishi bilan faol ko'rinadi */
+.modal.aia .aia-send{opacity:.55;transition:opacity .2s var(--ease-soft),transform .2s var(--ease-soft)}
+.modal.aia .aia-send.on{opacity:1;transform:translateY(0)}
+.modal.aia .aia-send.on:hover{transform:translateY(-1px)}
+/* mikrofon: tinglayotganda yumshoq puls */
+.modal.aia .aia-mic.on{animation:aiaMicPulse 1.4s ease-out infinite}
+@keyframes aiaMicPulse{0%{box-shadow:0 0 0 0 var(--danger-soft)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+/* ovoz o'qiyotganda «🔊 Ovoz» tugmasi jonlanadi — to'xtatish uchun bosing */
+.modal.aia .aia-voice.talking{color:var(--accent);border-color:var(--accent-line);
+  background:var(--accent-soft);animation:aiaVoiceTalk 1s ease-in-out infinite}
+@keyframes aiaVoiceTalk{0%,100%{box-shadow:0 0 0 0 var(--accent-soft)}55%{box-shadow:0 0 0 5px transparent}}
+
+/* ============ HumoCard / Card Xabar: karta avto-tasdiqlash ============ */
+.hc-card .card-h{align-items:flex-start}
+.hc-card .hc-ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);flex:0 0 34px;margin-right:10px}
+.hc-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--line)}
+.hc-row:last-of-type{border-bottom:0}
+.hc-k{font-size:12px;color:var(--ink-3);min-width:132px}
+.hc-mask{font-size:13px;font-weight:600;color:var(--ink)}
+.hc-in{width:74px;text-align:center;letter-spacing:.08em}
+.hc-pills{display:flex;gap:6px;flex-wrap:wrap}
+.hc-steps{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.hc-step{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--ink-2);line-height:1.45}
+.hc-step b{width:19px;height:19px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+  display:grid;place-items:center;font-size:10.5px;flex:0 0 19px;margin-top:1px}
+.hc-soon{display:flex;gap:7px;align-items:flex-start;font-size:11.5px;color:var(--ink-3);
+  background:var(--surface-2);border:1px dashed var(--line);border-radius:10px;padding:8px 10px;margin-top:8px}
+.hc-test{display:flex;gap:7px;margin-top:12px}
+.hc-test .input{flex:1;min-width:0;font-size:12px}
+#hc-test-out{margin-top:7px;min-height:16px}
+@media (max-width:520px){
+  .hc-k{min-width:0;width:100%}
+  .hc-row{gap:8px}
+  .hc-in{width:64px}
+}
+
+/* Tarifni kartadan to'lash oynasi */
+.bank-pay .bank-sum{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:14px;
+  padding:13px 14px;display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.bank-pay .bs-k{font-size:11.5px;color:var(--ink-3)}
+.bank-pay .bs-v{font-size:25px;letter-spacing:.01em;color:var(--ink);line-height:1.15}
+.bank-pay .bs-v i{font-size:13px;font-weight:600;font-style:normal;color:var(--ink-3)}
+.bank-pay .bs-hint{font-size:11px;color:var(--ink-3);margin-top:3px;line-height:1.4}
+.bank-pay .bank-row{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:7px 0;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-3)}
+.bank-pay .bank-row b{color:var(--ink);font-size:13px}
+.bank-pay .bank-steps{margin-top:10px}
+.bank-pay .bank-status{display:flex;gap:7px;align-items:center;margin-top:11px;padding:9px 11px;
+  border-radius:11px;background:var(--surface-2);border:1px solid var(--line);font-size:12px;color:var(--ink-2)}
+.bank-pay .bank-wait{display:flex;gap:9px;align-items:center;padding:16px 4px;color:var(--ink-3);font-size:13px}
+
 </style>
 </head>
 <body>
@@ -6004,7 +6086,7 @@ const I18N = {
     "app.tagline": "Savdo operatsion tizimi",
     "app.slogan": "Savdo bir joyda. Boshqaruv sizning qo'lingizda.",
     "app.plan": "Business tarif",
-    "app.plan_left": "oyiga 3 kanal · 4 800 / 5 000 xabar",
+    "app.plan_left": "oyiga 3 kanal · {{n}} / {{limit}} xabar",
     "app.plan_btn": "Tarifni ko'rish",
     "nav.main": "Asosiy", "nav.catalog": "Katalog", "nav.system": "Tizim",
     "short.dashboard": "Panel", "short.inbox": "Chat", "short.products": "Mahsulotlar",
@@ -6127,6 +6209,13 @@ const I18N = {
 
     "adm.set_profile": "Admin profili", "adm.set_lang": "Til",
     "adm.set_source": "Ma'lumot manbai", "adm.set_session": "Oxirgi kirish",
+    "adm.card_title": "Tarif to'lovlari uchun karta",
+    "adm.card_d": "Do'konlar tarifni shu kartaga o'tkazadi — pul tushishi bilan tarif o'zi yonadi.",
+    "adm.card_last4": "Kartaning oxirgi 4 raqami",
+    "adm.card_bot": "Bank boti",
+    "adm.card_mode": "Xabarnoma usuli",
+    "adm.card_note": "Faqat oxirgi 4 raqam saqlanadi — to'liq karta raqami hech qachon so'ralmaydi.",
+
     "adm.set_prices": "Platforma tariflari",
     "adm.set_prices_d": "Do'konlarga taklif qilinadigan oylik narxlar (yillik — 20% chegirma bilan).",
     "adm.set_actions": "Harakatlar",
@@ -6168,7 +6257,7 @@ const I18N = {
     "staff.count": "{{n}} xodim", "staff.none": "Hali xodim qo'shilmagan",
     "staff.note": "Xodim do'kon egasining tarifi ostida ishlaydi — alohida tarif sotib olmaydi.",
     "staff.access_sub": "Har rol qaysi bo'limlarni ko'radi",
-    "staff.add": "Xodim qo'shish", "staff.add_sub": "Ism, rol, email va parol — shu bilan xodim kiradi",
+    "staff.add": "Xodim qo'shish", "staff.invite": "Xodim qo'shish", "staff.add_sub": "Ism, rol, email va parol — shu bilan xodim kiradi",
     "staff.pass": "Parol", "staff.pass_note": "Parolni xodimga o'zingiz bering — u keyin o'zgartira oladi.",
     "staff.dup": "Bu email allaqachon band", "staff.added": "{{name}} qo'shildi", "staff.deleted": "{{name}} o'chirildi",
     "staff.del_title": "Xodimni o'chirish", "staff.del_confirm": "{{name}} o'chirilsinmi? Uning kirishi ham bekor qilinadi — bu amalni qaytarib bo'lmaydi.",
@@ -6550,6 +6639,51 @@ const I18N = {
     "aia.mic_done": "Ovoz matnga aylantirildi — yuboring",
     "aia.mic_err": "Ovozni eshitmadim — yana urinib ko'ring yoki yozib yuboring",
     "aia.mic_unsupported": "Bu brauzerda ovoz bilan yozish yo'q",
+    "aia.voice": "Ovoz",
+    "aia.voice_on": "Ovoz yoniq — javoblar o'qiladi. O'chirish uchun bosing",
+    "aia.voice_off": "Ovoz o'chiq — javobni eshitish uchun bosing",
+    "aia.voice_enabled": "Ovoz yoniq — javoblar o'qib beriladi",
+    "aia.speak": "Javobni ovoz bilan eshitish",
+    "aia.photo_unreadable": "Bu rasmni brauzer o'qiy olmadi — JPG yoki PNG qilib yuboring",
+    "aia.photo_some_unreadable": "Ba'zi rasmlarni o'qib bo'lmadi — JPG qilib yuboring",
+    /* --- HumoCard / Card Xabar: karta avto-tasdiqlash --- */
+    "hc.title": "Karta avto-tasdiqlash (HumoCard / Card Xabar)",
+    "hc.sub": "Pul kartangizga tushganda buyurtma o'zi «To'landi» bo'ladi",
+    "hc.card": "Qabul qiluvchi karta",
+    "hc.bot": "Bank boti",
+    "hc.mode": "Xabarabnoma usuli",
+    "hc.mode_forward": "Forward (@Savrixuzbot)",
+    "hc.mode_auto": "Avtomatik",
+    "hc.mode_auto_chip": "Avtomatik · tez kunda",
+    "hc.ready": "Forward tayyor",
+    "hc.auto_soon": "100% avtomatik rejim (qo'shimcha Telegram raqamini ulash) keyingi yangilanishda yonadi. Hozir Forward ishlaydi.",
+    "hc.step1": "Kartangizga pul tushganda {bot} dan kelgan xabarni bitta bosib @Savrixuzbot ga uzating.",
+    "hc.step2": "SAVRIX summani va karta oxirgi 4 raqamini solishtirib buyurtmani darhol «To'landi» qiladi.",
+    "hc.test": "Xabarni sinash",
+    "hc.test_ph": "Bank xabarini shu yerga qo'ying (masalan: ➕ 180 007 UZS HUMO *5555)",
+    "hc.test_need": "Avval bank xabarini qo'ying",
+    "hc.test_ok": "O'qildi: {amount} so'm · karta {card} · {bank}",
+    "hc.test_bad": "Bu matn bank xabariga o'xshamadi",
+    "hc.pay_title": "Tarifni kartadan to'lash",
+    "hc.pay_sub": "Aynan quyidagi summani o'tkazing — pul tushishi bilan tarif o'zi yonadi",
+    "hc.pay_amount": "O'tkaziladigan summa",
+    "hc.pay_exact": "Summani yaxlitlamang: oxiridagi qo'shimcha so'm to'lovni adashtirmasdan tanib olish uchun.",
+    "hc.pay_card": "Karta",
+    "hc.pay_bot": "Xabarnoma",
+    "hc.pay_left": "Amal qiladi",
+    "hc.minutes": "daqiqa",
+    "hc.pay_step1": "Kartadan aynan shu summani o'tkazing.",
+    "hc.pay_step2": "Bank botidan kelgan xabarni @Savrixuzbot ga uzating.",
+    "hc.pay_step3": "Tasdiqlanishi bilan tarif avtomatik yonadi.",
+    "hc.pay_waiting": "To'lov kutilmoqda — pul tushgach o'zi tasdiqlanadi",
+    "hc.pay_done": "To'lov tasdiqlandi — tarif yoqildi ✅",
+    "hc.pay_check": "Tekshirish",
+    "hc.pay_note": "Pul to'g'ridan-to'g'ri kartaga tushadi; SAVRIX faqat xabarnomani o'qiydi.",
+    "hc.pay_loading": "To'lov ko'rsatmasi tayyorlanmoqda…",
+    "hc.pay_err": "To'lov ko'rsatmasini ochib bo'lmadi — To'lov sahifasida kartani saqlang",
+    "hc.pay_done_toast": "To'lov qabul qilindi — tarif yangilandi",
+    "hc.pay_order": "Karta orqali to'lash",
+
     "aia.sample4": "Bugun qancha sotdik?",
     "aia.photos": "Mahsulot rasmlari",
     "aia.photo_add": "Rasm qo'shish",
@@ -6681,7 +6815,7 @@ const I18N = {
 
     "dlv.type.taxi": "Taksi", "dlv.type.courier": "Kuryer", "dlv.type.pickup": "O'zi olib ketadi",
     "dlv.type.yandex": "Yandex Delivery",
-    "dlv.svc_yandex": "Kuryer yetkazmasi — buyurtma omborga borib olib ketiladi", "dlv.svc_taxi": "Taksi chaqirish — haydovchi pochtani olib ketadi",
+    "dlv.svc_yandex": "Yandex kuryeri buyurtmani omborga borib olib ketadi", "dlv.svc_taxi": "Taksi chaqirish — haydovchi pochtani olib ketadi",
     "dlv.eta_yandex": "60–90 daqiqa", "dlv.eta_taxi": "15–25 daqiqa", "dlv.connected": "Yandex ulangan",
     "dlv.active_n": "{{n}} yo'lda", "dlv.taxi_call": "Taksi chaqirish", "dlv.delivered_btn": "Yetkazildi",
     "dlv.services": "Yetkazib berish xizmati", "dlv.quote": "Taxminiy narx",
@@ -6808,7 +6942,7 @@ const I18N = {
     "aic.p.stockin_d": "Qoldiqni ko'paytirish va kirim jurnaliga yozish",
     "aic.p.price": "Chegirma va narx o'zgartirish",
     "aic.p.price_d": "Tovar narxini yoki chegirmani yangilash",
-    "aic.p.order": "Buyurtmani tasdiqlash / kuryer",
+    "aic.p.order": "Buyurtmani tasdiqlash / yetkazish",
     "aic.p.order_d": "Buyurtmani tasdiqlash va yetkazishni chaqirish",
     "aic.p.danger": "To'lov qaytarish / tovarni o'chirish",
     "aic.p.danger_d": "Pul qaytarish va tovarni o'chirish — eng xavfli amallar",
@@ -6945,13 +7079,13 @@ const I18N = {
     "set.theme.dark": "Tungi rejim", "set.theme.dark_d": "Ko'zni charchatmaydigan quyuq fon",
     "set.theme.night": "Ko'z himoyasi", "set.theme.night_d": "Iliq sarg'ish filtr, kechki ish uchun",
     "set.lang_title": "Til", "set.lang_sub": "Interfeys tili butun ilovaga qo'llanadi", "set.lang_on": "Tanlangan",
-    "set.note": "Demo prototip: o'zgarishlar brauzerda saqlanadi",
+    "set.note": "Ma'lumotlaringiz serverda saqlanadi — telefon va kompyuterda bir xil ko'rinadi",
     "set.back": "Sozlamalar", "set.notif_title": "Bildirishnomalar", "set.notif_sub": "Qaysi hodisada operatorga signal boradi",
     "set.notif_limit": "Mijoz limiti tugaganda", "set.notif_limit_d": "Mijoz kunlik AI limitini tugatganda operatorga signal",
     "set.notif_receipt": "Soxta chek topilganda", "set.notif_receipt_d": "P2P chek bank SMS'iga mos kelmasa yoki dublikat bo'lsa",
     "set.notif_order": "Yangi buyurtmada", "set.notif_order_d": "Har yangi buyurtma uchun operator telefonga xabar oladi",
-    "set.security_sub": "Kirish himoyasi va faol qurilmalar", "set.otp": "OTP bilan kirish", "set.otp_d": "Har kirishda 6 xonali kod tasdiqlanadi",
-    "set.biometric": "Face ID / barmoq izi", "set.biometric_d": "Telefonda biometrik kirish (demo)",
+    "set.security": "Kirish himoyasi", "set.security_sub": "Kirish himoyasi va faol qurilmalar", "set.otp": "OTP bilan kirish", "set.otp_d": "Har kirishda 6 xonali kod tasdiqlanadi",
+    "set.biometric": "Face ID / barmoq izi", "set.biometric_d": "Telefon ilovasida biometrik kirish — ilova chiqqach yonadi",
     "set.sessions": "Faol sessiyalar", "set.sess_now": "Hozirgi qurilma", "set.sess_now_d": "Chrome · Toshkent, O'zbekiston",
     "set.sess_active": "Faol", "set.sess_yest": "kecha 21:40", "set.sess_end": "Tugatish",
     "set.plans": "Tariflar va Balans", "set.plans_sub": "Oylik tarif yoki ishlatganingizcha to'lang — istalgan vaqtda almashtirish mumkin",
@@ -6981,7 +7115,7 @@ const I18N = {
     "plan.topup": "Hisobni to'ldirish (+{{sum}} Demo)", "plan.topup_done": "Balans to'ldirildi: +{{sum}} (demo)",
     "plan.start.f1": "Oyiga 1 500 ta AI javob", "plan.start.f2": "Instagram + Telegram",
     "plan.start.f3": "Qo'shimcha paket bilan davom etadi",
-    "plan.common": "Barcha tariflarda: katalog, ombor, kuryer, chek nazorati, jamoa va hisobotlar",
+    "plan.common": "Barcha tariflarda: katalog, ombor, Yandex yetkazish, chek nazorati, jamoa va hisobotlar",
     "plan.biz.f1": "Oyiga 7 000 ta AI javob", "plan.biz.f2": "Barcha kanallar: IG, TG, TG Business, veb",
     "plan.biz.f3": "Bir nechta xodim va rollar",
     "plan.biz.f4": "Bir nechta xodim va rollar",
@@ -7043,10 +7177,10 @@ const I18N = {
     "sup.faq.title": "Ko'p so'raladigan savollar", "sup.faq.sub": "Operatorni kutmasdan tez javob oling",
     "sup.faq.q1": "Telegram botni qanday ulayman?",
     "sup.faq.a1": "Integratsiyalar → Telegram Bot → «Ulash». BotFather bergan tokenni qo'ying — webhook o'zi o'rnatiladi. Shaxsiy akkaunt uchun «Telegram Shaxsiy / Business» kartasidan foydalaning.",
-    "sup.faq.q2": "Payme yoki Click to'lovi nega kutilmoqda?",
-    "sup.faq.a2": "Provayder webhook'i kechikkan bo'lishi mumkin. To'lovlar bo'limida tranzaksiyani ochib «To'lovni tasdiqlash (webhook)» ni bosing — buyurtma To'langan holatiga o'tadi va ombor yangilanadi.",
+    "sup.faq.q2": "HumoCard / Card Xabar to'lovi qanday tasdiqlanadi?",
+    "sup.faq.a2": "Do'kon kartangizga pul tushganda @HumoCardBot yoki @CardXabarBot xabarini @Savrixuzbot ga uzating — SAVRIX summani va karta oxirgi 4 raqamini solishtirib buyurtmani darhol «To'landi» qiladi. Mijoz yuborgan chek rasmi esa faqat «Kutilmoqda» bo'lib turadi va siz tasdiqlagach yopiladi.",
     "sup.faq.q3": "AI zaxira kalitlari qanday ishlaydi?",
-    "sup.faq.a3": "Asosiy model javob bermasa, tizim navbatdagi kalitga o'tadi: Gemini → Groq → Claude. Kalitlar Integratsiyalar bo'limida almashinadi, kvota tugashi javoblarni to'xtatmaydi.",
+    "sup.faq.a3": "SAVRIX AI platforma kalitlari bilan ishlaydi — sizga API kalit kerak emas. Model band yoki yangilangan bo'lsa, tizim avtomatik navbatdagi modelga o'tadi (masalan Gemini 3.8 → 3.5 → 3.1 Flash), shuning uchun javob to'xtab qolmaydi.",
     "sup.faq.q4": "Ombor «band» qoldig'i nimani bildiradi?",
     "sup.faq.a4": "Band — hali to'lanmagan yoki yetkazilmagan buyurtmalar ushlab turgan dona. Mavjud = Ombordagi − Band. Buyurtma bekor qilinsa band avtomatik bo'shaydi.",
     "sup.faq.q5": "Ish vaqtidan tashqari kim javob beradi?",
@@ -7201,10 +7335,10 @@ const I18N = {
     "courier.toast_closed": "Do'kon yopiq — kuryer chaqirilmadi, ertalabga bildirishnoma qo'yildi",
     "courier.toast_ready": "{{num}} tayyor · kuryer chaqirildi",
     "set.hours": "Ish vaqti",
-    "set.hours_d": "Kuryer chaqirish va AI javoblari shu oraliqda ishlaydi",
+    "set.hours_d": "AI javoblari va yetkazish chaqiruvlari shu oraliqda ishlaydi",
     "set.hours_open": "Ochilish", "set.hours_close": "Yopilish",
-    "set.night": "Tungi rejim / Ish vaqtidan tashqari (Demo)",
-    "set.night_d": "Yoqilganda do'kon yopiq hisoblanadi — kuryer chaqirilmaydi, ertabga bildirishnoma qo'yiladi",
+    "set.night": "Tungi rejim / Ish vaqtidan tashqari",
+    "set.night_d": "Yoqilganda do'kon yopiq hisoblanadi — yetkazish chaqirilmaydi, ertabga bildirishnoma qo'yiladi",
     "set.hours_now_open": "Hozir: do'kon ochiq", "set.hours_now_closed": "Hozir: do'kon yopiq",
 
     /* --- Chat: 2 bosqichli buyurtma holati va ombor maxfiyligi --- */
@@ -7288,7 +7422,7 @@ const I18N = {
     "app.tagline": "Sales operations platform",
     "app.slogan": "Sales in one place. Control in your hands.",
     "app.plan": "Business plan",
-    "app.plan_left": "3 channels · 4,800 / 5,000 messages this month",
+    "app.plan_left": "3 channels · {{n}} / {{limit}} messages this month",
     "app.plan_btn": "View plans",
     "nav.main": "Main", "nav.catalog": "Catalog", "nav.system": "System",
     "short.dashboard": "Panel", "short.inbox": "Chat", "short.products": "Products",
@@ -7411,6 +7545,13 @@ const I18N = {
 
     "adm.set_profile": "Admin profile", "adm.set_lang": "Language",
     "adm.set_source": "Data source", "adm.set_session": "Last sign-in",
+    "adm.card_title": "Card for plan payments",
+    "adm.card_d": "Stores send plan money to this card — the plan switches on when it lands.",
+    "adm.card_last4": "Last 4 digits of the card",
+    "adm.card_bot": "Bank bot",
+    "adm.card_mode": "Notification route",
+    "adm.card_note": "Only the last 4 digits are stored — the full card number is never asked for.",
+
     "adm.set_prices": "Platform prices",
     "adm.set_prices_d": "Monthly prices offered to stores (yearly — with a 20% discount).",
     "adm.set_actions": "Actions",
@@ -7452,7 +7593,7 @@ const I18N = {
     "staff.count": "{{n}} staff", "staff.none": "No staff added yet",
     "staff.note": "Staff work under your store plan — they never buy a separate tariff.",
     "staff.access_sub": "Which sections each role can see",
-    "staff.add": "Add staff", "staff.add_sub": "Name, role, email and password — that is how staff sign in",
+    "staff.add": "Add staff", "staff.invite": "Add staff", "staff.add_sub": "Name, role, email and password — that is how staff sign in",
     "staff.pass": "Password", "staff.pass_note": "Give the password to your staff member — they can change it later.",
     "staff.dup": "This email is already taken", "staff.added": "{{name}} added", "staff.deleted": "{{name}} deleted",
     "staff.del_title": "Delete staff member", "staff.del_confirm": "Remove {{name}}? Their sign-in will be revoked — this cannot be undone.",
@@ -7834,6 +7975,51 @@ const I18N = {
     "aia.mic_done": "Voice turned into text — press send",
     "aia.mic_err": "I did not catch that — try again or type it",
     "aia.mic_unsupported": "This browser has no voice input",
+    "aia.voice": "Voice",
+    "aia.voice_on": "Voice is on — replies are read aloud. Tap to turn off",
+    "aia.voice_off": "Voice is off — tap to hear replies",
+    "aia.voice_enabled": "Voice on — replies are read aloud",
+    "aia.speak": "Play this reply aloud",
+    "aia.photo_unreadable": "The browser could not read this photo — send it as JPG or PNG",
+    "aia.photo_some_unreadable": "Some photos could not be read — send them as JPG",
+    /* --- HumoCard / Card Xabar: card auto-confirmation --- */
+    "hc.title": "Card auto-confirmation (HumoCard / Card Xabar)",
+    "hc.sub": "The order turns Paid by itself the moment the money lands on your card",
+    "hc.card": "Receiving card",
+    "hc.bot": "Bank bot",
+    "hc.mode": "Notification route",
+    "hc.mode_forward": "Forward (@Savrixuzbot)",
+    "hc.mode_auto": "Automatic",
+    "hc.mode_auto_chip": "Automatic · coming soon",
+    "hc.ready": "Forward is ready",
+    "hc.auto_soon": "The fully automatic route (linking an extra Telegram number) arrives in the next update. Forward works today.",
+    "hc.step1": "When money arrives, open the message from {bot} and forward it to @Savrixuzbot.",
+    "hc.step2": "SAVRIX matches the amount and the last 4 digits of the card and marks the order Paid instantly.",
+    "hc.test": "Test a message",
+    "hc.test_ph": "Paste a bank message here (e.g. ➕ 180 007 UZS HUMO *5555)",
+    "hc.test_need": "Paste a bank message first",
+    "hc.test_ok": "Read: {amount} so'm · card {card} · {bank}",
+    "hc.test_bad": "This does not look like a bank message",
+    "hc.pay_title": "Pay the plan by card",
+    "hc.pay_sub": "Send exactly this amount — the plan activates as soon as it lands",
+    "hc.pay_amount": "Amount to send",
+    "hc.pay_exact": "Do not round it: the extra so'm at the end is what identifies your payment.",
+    "hc.pay_card": "Card",
+    "hc.pay_bot": "Notification",
+    "hc.pay_left": "Valid for",
+    "hc.minutes": "min",
+    "hc.pay_step1": "Send exactly this amount from your card.",
+    "hc.pay_step2": "Forward the bank bot message to @Savrixuzbot.",
+    "hc.pay_step3": "The plan switches on automatically once confirmed.",
+    "hc.pay_waiting": "Waiting for the payment — it confirms itself when the money arrives",
+    "hc.pay_done": "Payment confirmed — plan activated ✅",
+    "hc.pay_check": "Check",
+    "hc.pay_note": "Money goes straight to the card; SAVRIX only reads the notification.",
+    "hc.pay_loading": "Preparing the payment instruction…",
+    "hc.pay_err": "Could not open the payment instruction — save your card on the Payments page first",
+    "hc.pay_done_toast": "Payment received — plan updated",
+    "hc.pay_order": "Pay by card",
+
     "aia.sample4": "How much did we sell today?",
     "aia.photos": "Product photos",
     "aia.photo_add": "Add photo",
@@ -7965,7 +8151,7 @@ const I18N = {
 
     "dlv.type.taxi": "Taxi", "dlv.type.courier": "Courier", "dlv.type.pickup": "Self pickup",
     "dlv.type.yandex": "Yandex Delivery",
-    "dlv.svc_yandex": "Courier delivery — the courier picks the parcel up at the warehouse", "dlv.svc_taxi": "Call a taxi — the driver takes the parcel",
+    "dlv.svc_yandex": "Yandex courier picks the parcel up at your warehouse", "dlv.svc_taxi": "Call a taxi — the driver takes the parcel",
     "dlv.eta_yandex": "60–90 min", "dlv.eta_taxi": "15–25 min", "dlv.connected": "Yandex connected",
     "dlv.active_n": "{{n}} on the way", "dlv.taxi_call": "Call a taxi", "dlv.delivered_btn": "Delivered",
     "dlv.services": "Delivery service", "dlv.quote": "Estimated price",
@@ -8091,7 +8277,7 @@ const I18N = {
     "aic.p.stockin_d": "Increase the quantity and write it to the stock journal",
     "aic.p.price": "Discount and price change",
     "aic.p.price_d": "Update a product price or discount",
-    "aic.p.order": "Confirm orders / courier",
+    "aic.p.order": "Confirm orders / delivery",
     "aic.p.order_d": "Confirm an order and call delivery",
     "aic.p.danger": "Refunds / deleting products",
     "aic.p.danger_d": "Returning money and deleting a product — the riskiest actions",
@@ -8228,13 +8414,13 @@ const I18N = {
     "set.theme.dark": "Dark mode", "set.theme.dark_d": "Deep background that is easy on the eyes",
     "set.theme.night": "Night shift", "set.theme.night_d": "Warm amber filter for late work",
     "set.lang_title": "Language", "set.lang_sub": "The interface language applies to the whole app", "set.lang_on": "Selected",
-    "set.note": "Demo prototype: changes are saved in the browser",
+    "set.note": "Your data is stored on the server — the same on phone and computer",
     "set.back": "Settings", "set.notif_title": "Notifications", "set.notif_sub": "Which events alert the operator",
     "set.notif_limit": "When a customer hits the limit", "set.notif_limit_d": "Alert the operator when a customer uses up the daily AI limit",
     "set.notif_receipt": "When a fake receipt appears", "set.notif_receipt_d": "P2P receipt does not match the bank SMS or is a duplicate",
     "set.notif_order": "On a new order", "set.notif_order_d": "The operator gets a message for every new order",
-    "set.security_sub": "Sign-in protection and active devices", "set.otp": "Sign in with OTP", "set.otp_d": "A 6-digit code is verified on every sign-in",
-    "set.biometric": "Face ID / fingerprint", "set.biometric_d": "Biometric sign-in on the phone (demo)",
+    "set.security": "Sign-in protection", "set.security_sub": "Sign-in protection and active devices", "set.otp": "Sign in with OTP", "set.otp_d": "A 6-digit code is verified on every sign-in",
+    "set.biometric": "Face ID / fingerprint", "set.biometric_d": "Biometric sign-in inside the phone app — switches on when the app ships",
     "set.sessions": "Active sessions", "set.sess_now": "This device", "set.sess_now_d": "Chrome · Tashkent, Uzbekistan",
     "set.sess_active": "Active", "set.sess_yest": "yesterday 21:40", "set.sess_end": "End",
     "set.plans": "Plans & Balance", "set.plans_sub": "A monthly plan or pay as you go — switch anytime",
@@ -8264,7 +8450,7 @@ const I18N = {
     "plan.topup": "Top up (+{{sum}} Demo)", "plan.topup_done": "Balance topped up: +{{sum}} (demo)",
     "plan.start.f1": "1 500 AI replies a month", "plan.start.f2": "Instagram + Telegram",
     "plan.start.f3": "Continues with add-on packs",
-    "plan.common": "In every plan: catalogue, stock, couriers, receipt control, team and reports",
+    "plan.common": "In every plan: catalogue, stock, Yandex delivery, receipt control, team and reports",
     "plan.biz.f1": "7 000 AI replies a month", "plan.biz.f2": "All channels: IG, TG, TG Business, web",
     "plan.biz.f3": "Several staff members and roles",
     "plan.biz.f4": "Several staff members and roles",
@@ -8326,10 +8512,10 @@ const I18N = {
     "sup.faq.title": "Frequently asked questions", "sup.faq.sub": "Quick answers without waiting for an operator",
     "sup.faq.q1": "How do I connect the Telegram bot?",
     "sup.faq.a1": "Integrations → Telegram Bot → Connect. Paste the token from BotFather — the webhook is set automatically. For a personal account use the Telegram Personal / Business card.",
-    "sup.faq.q2": "Why is a Payme or Click payment still pending?",
-    "sup.faq.a2": "The provider webhook may be delayed. In Payments open the transaction and press Confirm payment (webhook) — the order moves to Paid and stock updates.",
-    "sup.faq.q3": "How do the AI backup keys work?",
-    "sup.faq.a3": "If the primary model fails, the app switches to the next key: Gemini → Groq → Claude. Keys are swapped in Integrations, so a used-up quota never stops replies.",
+    "sup.faq.q2": "How is a HumoCard / Card Xabar payment confirmed?",
+    "sup.faq.a2": "When money arrives on your card, forward the message from @HumoCardBot or @CardXabarBot to @Savrixuzbot — SAVRIX matches the amount and the last 4 digits of the card and marks the order Paid right away. A customer's receipt photo only sets «Waiting» until you approve it.",
+    "sup.faq.q3": "How do the AI models keep answering?",
+    "sup.faq.a3": "SAVRIX AI runs on the platform's own keys — you never enter an API key. If a model is busy or retired, the app moves to the next one automatically (for example Gemini 3.8 → 3.5 → 3.1 Flash), so a reply never hangs.",
     "sup.faq.q4": "What does the reserved stock mean?",
     "sup.faq.a4": "Reserved is held by orders that are not paid or not delivered yet. Available = On hand − Reserved. Cancelling an order releases the reservation automatically.",
     "sup.faq.q5": "Who answers outside working hours?",
@@ -8484,10 +8670,10 @@ const I18N = {
     "courier.toast_closed": "Store closed — no courier called, a morning notification was queued",
     "courier.toast_ready": "{{num}} is ready · courier called",
     "set.hours": "Working hours",
-    "set.hours_d": "Courier calls and AI replies run inside this window",
+    "set.hours_d": "AI replies and delivery calls run inside this window",
     "set.hours_open": "Opens", "set.hours_close": "Closes",
-    "set.night": "Night mode / outside working hours (Demo)",
-    "set.night_d": "When on, the store counts as closed — no courier is called and a morning notification is queued",
+    "set.night": "Night mode / outside working hours",
+    "set.night_d": "When on, the store counts as closed — no delivery is called and a morning notification is queued",
     "set.hours_now_open": "Now: store open", "set.hours_now_closed": "Now: store closed",
 
     /* --- Chat: two-step order status and stock privacy --- */
@@ -8571,7 +8757,7 @@ const I18N = {
     "app.tagline": "Операционная платформа продаж",
     "app.slogan": "Продажи в одном месте. Управление в ваших руках.",
     "app.plan": "Тариф Business",
-    "app.plan_left": "3 канала · 4 800 / 5 000 сообщений за месяц",
+    "app.plan_left": "3 канала · {{n}} / {{limit}} сообщений за месяц",
     "app.plan_btn": "Посмотреть тарифы",
     "nav.main": "Основное", "nav.catalog": "Каталог", "nav.system": "Система",
     "short.dashboard": "Панель", "short.inbox": "Чат", "short.products": "Товары",
@@ -8694,6 +8880,13 @@ const I18N = {
 
     "adm.set_profile": "Профиль админа", "adm.set_lang": "Язык",
     "adm.set_source": "Источник данных", "adm.set_session": "Последний вход",
+    "adm.card_title": "Карта для оплаты тарифов",
+    "adm.card_d": "Магазины переводят оплату тарифа на эту карту — тариф включается при поступлении.",
+    "adm.card_last4": "Последние 4 цифры карты",
+    "adm.card_bot": "Банковский бот",
+    "adm.card_mode": "Способ уведомления",
+    "adm.card_note": "Хранятся только последние 4 цифры — полный номер карты не запрашивается.",
+
     "adm.set_prices": "Тарифы платформы",
     "adm.set_prices_d": "Месячные цены для магазинов (годовой — со скидкой 15%).",
     "adm.set_actions": "Действия",
@@ -8735,7 +8928,7 @@ const I18N = {
     "staff.count": "{{n}} сотрудников", "staff.none": "Сотрудники ещё не добавлены",
     "staff.note": "Сотрудник работает под тарифом владельца — отдельный тариф не покупает.",
     "staff.access_sub": "Какие разделы видит каждая роль",
-    "staff.add": "Добавить сотрудника", "staff.add_sub": "Имя, роль, email и пароль — так сотрудник входит",
+    "staff.add": "Добавить сотрудника", "staff.invite": "Добавить сотрудника", "staff.add_sub": "Имя, роль, email и пароль — так сотрудник входит",
     "staff.pass": "Пароль", "staff.pass_note": "Передайте пароль сотруднику — позже он сможет его изменить.",
     "staff.dup": "Этот email уже занят", "staff.added": "{{name}} добавлен", "staff.deleted": "{{name}} удалён",
     "staff.del_title": "Удалить сотрудника", "staff.del_confirm": "Удалить {{name}}? Вход будет отозван — действие нельзя отменить.",
@@ -9117,6 +9310,51 @@ const I18N = {
     "aia.mic_done": "Голос переведён в текст — нажмите отправить",
     "aia.mic_err": "Не расслышал — попробуйте ещё раз или напишите",
     "aia.mic_unsupported": "В этом браузере нет голосового ввода",
+    "aia.voice": "Голос",
+    "aia.voice_on": "Голос включён — ответы читаются. Нажмите, чтобы выключить",
+    "aia.voice_off": "Голос выключен — нажмите, чтобы услышать ответы",
+    "aia.voice_enabled": "Голос включён — ответы читаются вслух",
+    "aia.speak": "Прослушать ответ",
+    "aia.photo_unreadable": "Браузер не смог открыть это фото — отправьте JPG или PNG",
+    "aia.photo_some_unreadable": "Часть фото не открылась — отправьте их в JPG",
+    /* --- HumoCard / Card Xabar: автоподтверждение карты --- */
+    "hc.title": "Автоподтверждение карты (HumoCard / Card Xabar)",
+    "hc.sub": "Заказ сам становится «Оплачен», как только деньги пришли на карту",
+    "hc.card": "Карта получателя",
+    "hc.bot": "Банковский бот",
+    "hc.mode": "Способ уведомления",
+    "hc.mode_forward": "Пересылка (@Savrixuzbot)",
+    "hc.mode_auto": "Автоматически",
+    "hc.mode_auto_chip": "Автоматически · скоро",
+    "hc.ready": "Пересылка готова",
+    "hc.auto_soon": "Полностью автоматический режим (привязка второго номера Telegram) появится в следующем обновлении. Пересылка работает уже сейчас.",
+    "hc.step1": "Когда приходят деньги, перешлите сообщение от {bot} в @Savrixuzbot.",
+    "hc.step2": "SAVRIX сверит сумму и последние 4 цифры карты и сразу поставит заказу «Оплачен».",
+    "hc.test": "Проверить сообщение",
+    "hc.test_ph": "Вставьте банковское сообщение (например: ➕ 180 007 UZS HUMO *5555)",
+    "hc.test_need": "Сначала вставьте банковское сообщение",
+    "hc.test_ok": "Прочитано: {amount} сум · карта {card} · {bank}",
+    "hc.test_bad": "Это не похоже на банковское сообщение",
+    "hc.pay_title": "Оплата тарифа картой",
+    "hc.pay_sub": "Отправьте ровно эту сумму — тариф включится сразу после поступления",
+    "hc.pay_amount": "Сумма к отправке",
+    "hc.pay_exact": "Не округляйте: добавленные в конце сумы нужны, чтобы платёж опознавался без ошибок.",
+    "hc.pay_card": "Карта",
+    "hc.pay_bot": "Уведомление",
+    "hc.pay_left": "Действует",
+    "hc.minutes": "мин",
+    "hc.pay_step1": "Отправьте ровно эту сумму со своей карты.",
+    "hc.pay_step2": "Перешлите сообщение банковского бота в @Savrixuzbot.",
+    "hc.pay_step3": "После подтверждения тариф включится автоматически.",
+    "hc.pay_waiting": "Ожидаем платёж — он подтвердится сам при поступлении денег",
+    "hc.pay_done": "Платёж подтверждён — тариф включён ✅",
+    "hc.pay_check": "Проверить",
+    "hc.pay_note": "Деньги идут прямо на карту; SAVRIX читает только уведомление.",
+    "hc.pay_loading": "Готовим инструкцию по оплате…",
+    "hc.pay_err": "Не удалось открыть инструкцию — сначала сохраните карту в разделе «Платежи»",
+    "hc.pay_done_toast": "Платёж получен — тариф обновлён",
+    "hc.pay_order": "Оплатить картой",
+
     "aia.sample4": "Сколько продали сегодня?",
     "aia.photos": "Фотографии товара",
     "aia.photo_add": "Добавить фото",
@@ -9248,7 +9486,7 @@ const I18N = {
 
     "dlv.type.taxi": "Такси", "dlv.type.courier": "Курьер", "dlv.type.pickup": "Самовывоз",
     "dlv.type.yandex": "Yandex Delivery",
-    "dlv.svc_yandex": "Курьерская доставка — курьер забирает заказ со склада", "dlv.svc_taxi": "Вызвать такси — водитель забирает посылку",
+    "dlv.svc_yandex": "Курьер Yandex забирает заказ с вашего склада", "dlv.svc_taxi": "Вызвать такси — водитель забирает посылку",
     "dlv.eta_yandex": "60–90 минут", "dlv.eta_taxi": "15–25 минут", "dlv.connected": "Yandex подключён",
     "dlv.active_n": "{{n}} в пути", "dlv.taxi_call": "Вызвать такси", "dlv.delivered_btn": "Доставлено",
     "dlv.services": "Служба доставки", "dlv.quote": "Ориентировочная цена",
@@ -9374,7 +9612,7 @@ const I18N = {
     "aic.p.stockin_d": "Увеличить количество и записать в журнал прихода",
     "aic.p.price": "Скидка и смена цены",
     "aic.p.price_d": "Обновить цену товара или скидку",
-    "aic.p.order": "Подтвердить заказ / курьер",
+    "aic.p.order": "Подтвердить заказ / доставка",
     "aic.p.order_d": "Подтвердить заказ и вызвать доставку",
     "aic.p.danger": "Возврат денег / удаление товара",
     "aic.p.danger_d": "Возврат денег и удаление товара — самые рискованные действия",
@@ -9511,13 +9749,13 @@ const I18N = {
     "set.theme.dark": "Тёмная тема", "set.theme.dark_d": "Глубокий фон, не устают глаза",
     "set.theme.night": "Ночной режим", "set.theme.night_d": "Тёплый янтарный фильтр для вечерней работы",
     "set.lang_title": "Язык", "set.lang_sub": "Язык интерфейса применяется ко всему приложению", "set.lang_on": "Выбран",
-    "set.note": "Демо-прототип: изменения сохраняются в браузере",
+    "set.note": "Данные хранятся на сервере — одинаково на телефоне и компьютере",
     "set.back": "Настройки", "set.notif_title": "Уведомления", "set.notif_sub": "На какие события сигналить оператору",
     "set.notif_limit": "Когда клиент исчерпал лимит", "set.notif_limit_d": "Сигнал оператору, когда клиент исчерпал дневной лимит",
     "set.notif_receipt": "Когда найден фейковый чек", "set.notif_receipt_d": "P2P-чек не совпал с SMS банка или дубликат",
     "set.notif_order": "При новом заказе", "set.notif_order_d": "Оператор получает сообщение о каждом новом заказе",
-    "set.security_sub": "Защита входа и активные устройства", "set.otp": "Вход по OTP", "set.otp_d": "6-значный код подтверждается при каждом входе",
-    "set.biometric": "Face ID / отпечаток", "set.biometric_d": "Биометрический вход на телефоне (демо)",
+    "set.security": "Защита входа", "set.security_sub": "Защита входа и активные устройства", "set.otp": "Вход по OTP", "set.otp_d": "6-значный код подтверждается при каждом входе",
+    "set.biometric": "Face ID / отпечаток", "set.biometric_d": "Биометрический вход в мобильном приложении — включится после его выхода",
     "set.sessions": "Активные сессии", "set.sess_now": "Это устройство", "set.sess_now_d": "Chrome · Ташкент, Узбекистан",
     "set.sess_active": "Активна", "set.sess_yest": "вчера 21:40", "set.sess_end": "Завершить",
     "set.plans": "Тарифы и Баланс", "set.plans_sub": "Месячный тариф или оплата по факту — можно менять в любое время",
@@ -9547,7 +9785,7 @@ const I18N = {
     "plan.topup": "Пополнить (+{{sum}} демо)", "plan.topup_done": "Баланс пополнен: +{{sum}} (демо)",
     "plan.start.f1": "1 500 AI-ответов в месяц", "plan.start.f2": "Instagram + Telegram",
     "plan.start.f3": "Продолжение с пакетами ответов",
-    "plan.common": "Во всех тарифах: каталог, склад, курьеры, контроль чеков, команда и отчёты",
+    "plan.common": "Во всех тарифах: каталог, склад, доставка Yandex, контроль чеков, команда и отчёты",
     "plan.biz.f1": "7 000 AI-ответов в месяц", "plan.biz.f2": "Все каналы: IG, TG, TG Business, сайт",
     "plan.biz.f3": "Несколько сотрудников и ролей",
     "plan.biz.f4": "Несколько сотрудников и ролей",
@@ -9609,10 +9847,10 @@ const I18N = {
     "sup.faq.title": "Частые вопросы", "sup.faq.sub": "Быстрые ответы без ожидания оператора",
     "sup.faq.q1": "Как подключить Telegram-бота?",
     "sup.faq.a1": "Интеграции → Telegram Bot → «Подключить». Вставьте токен из BotFather — webhook установится автоматически. Для личного аккаунта используйте карточку «Telegram Shaxsiy / Business».",
-    "sup.faq.q2": "Почему оплата Payme или Click висит в ожидании?",
-    "sup.faq.a2": "Возможно, задерживается webhook провайдера. В разделе «Платежи» откройте транзакцию и нажмите «Подтвердить оплату (webhook)» — заказ перейдёт в «Оплачен», склад обновится.",
-    "sup.faq.q3": "Как работают резервные ключи AI?",
-    "sup.faq.a3": "Если основная модель не отвечает, приложение переходит к следующему ключу: Gemini → Groq → Claude. Ключи меняются в «Интеграциях», поэтому исчерпанная квота не останавливает ответы.",
+    "sup.faq.q2": "Как подтверждается оплата HumoCard / Card Xabar?",
+    "sup.faq.a2": "Когда деньги приходят на вашу карту, перешлите сообщение от @HumoCardBot или @CardXabarBot в @Savrixuzbot — SAVRIX сверит сумму и последние 4 цифры карты и сразу переведёт заказ в «Оплачен». Фото чека от клиента лишь ставит «Ожидает» и закрывается после вашего подтверждения.",
+    "sup.faq.q3": "Как AI продолжает отвечать?",
+    "sup.faq.a3": "SAVRIX AI работает на ключах платформы — API-ключ вводить не нужно. Если модель занята или закрыта, приложение само переходит к следующей (например Gemini 3.8 → 3.5 → 3.1 Flash), поэтому ответ не зависает.",
     "sup.faq.q4": "Что означает «в резерве» на складе?",
     "sup.faq.a4": "Резерв держат заказы, которые ещё не оплачены или не доставлены. Доступно = На складе − Резерв. При отмене заказа резерв освобождается автоматически.",
     "sup.faq.q5": "Кто отвечает вне рабочих часов?",
@@ -9767,10 +10005,10 @@ const I18N = {
     "courier.toast_closed": "Магазин закрыт — курьер не вызван, уведомление на утро поставлено",
     "courier.toast_ready": "{{num}} готов · курьер вызван",
     "set.hours": "Рабочие часы",
-    "set.hours_d": "Вызов курьера и ответы AI работают в этом интервале",
+    "set.hours_d": "Ответы AI и вызов доставки работают в этом интервале",
     "set.hours_open": "Открытие", "set.hours_close": "Закрытие",
-    "set.night": "Ночной режим / вне рабочих часов (Демо)",
-    "set.night_d": "Если включено, магазин считается закрытым — курьер не вызывается, уведомление ставится на утро",
+    "set.night": "Ночной режим / вне рабочих часов",
+    "set.night_d": "Если включено, магазин считается закрытым — доставка не вызывается, уведомление ставится на утро",
     "set.hours_now_open": "Сейчас: магазин открыт", "set.hours_now_closed": "Сейчас: магазин закрыт",
 
     /* --- Чат: двухшаговый статус заказа и скрытие остатка --- */
@@ -9921,6 +10159,51 @@ function svxAiChat(turns, system, scope) {
   if (scope) body.scope = scope;
   return apiFetch(API_V1 + "/ai/chat", { method: "POST", body: body, timeout: 45000 });
 }
+/* Javob matnini ovozga aylantirish: server mp3 qaytaradi (Edge TTS, 0 so'm). */
+function svxAiTts(text, lang) {
+  const headers = { "Content-Type": "application/json" };
+  if (SVX.token) headers["Authorization"] = "Bearer " + SVX.token;
+  if (SVX.storeCode) headers["X-Store-Code"] = SVX.storeCode;
+  return fetch(API_V1 + "/ai/tts", {
+    method: "POST",
+    headers: headers,
+    body: JSON.stringify({ text: String(text || "").slice(0, 800), lang: lang || null }),
+    mode: "cors",
+    cache: "no-store"
+  }).then(function (res) {
+    if (!res.ok) {
+      const err = new Error("tts_http_" + res.status);
+      err.status = res.status;
+      throw err;
+    }
+    return res.blob();
+  });
+}
+
+/* ---------- Karta orqali avto-to'lov (HumoCard / Card Xabar) ---------- */
+function svxPaymentCard() {
+  return apiFetch(API_V1 + "/payments/card", { timeout: 30000 });
+}
+function svxSetPaymentCard(body) {
+  return apiFetch(API_V1 + "/payments/card", { method: "PUT", body: body, timeout: 30000 });
+}
+function svxBankTest(text) {
+  return apiFetch(API_V1 + "/payments/bank-notification", {
+    method: "POST", body: { text: text, test: true }, timeout: 30000
+  });
+}
+function svxCreateIntent(body) {
+  return apiFetch(API_V1 + "/payments/intents", { method: "POST", body: body, timeout: 45000 });
+}
+function svxReadIntent(id) {
+  return apiFetch(API_V1 + "/payments/intents/" + encodeURIComponent(id), { timeout: 30000 });
+}
+function svxAdminPaymentCard() {
+  return apiFetch(API_V1 + "/admin/payment-card", { store: false, timeout: 30000 });
+}
+function svxAdminSetPaymentCard(body) {
+  return apiFetch(API_V1 + "/admin/payment-card", { method: "PUT", body: body, store: false, timeout: 30000 });
+}
 
 /* ---------- P2P chek tekshiruvi ---------- */
 /* orderCode berilsa — o'sha buyurtma bilan solishtiriladi, berilmasa oddiy sinov */
@@ -10054,12 +10337,14 @@ async function svxAdminLoad(opts) {
   adm.err = "";
   if (!opts.keepData) { adm.stores = adm.stores || []; }
   try {
-    const [overview, storeList, journal, finance] = await Promise.all([
+    const [overview, storeList, journal, finance, card] = await Promise.all([
       svxAdminOverview(),
       svxAdminStores({ limit: 200 }),
       svxAdminMovements({ limit: 20 }),
-      svxAdminFinanceList({ limit: 100, kind: (adm.finance && adm.finance.kind) || "all" })
+      svxAdminFinanceList({ limit: 100, kind: (adm.finance && adm.finance.kind) || "all" }),
+      svxAdminPaymentCard().catch(() => null)
     ]);
+    if (card) adm.card = card;
     adm.overview = overview || null;
     adm.stores = (storeList && storeList.items) || [];
     adm.total = (storeList && storeList.total) || adm.stores.length;
@@ -10314,6 +10599,8 @@ function svxBuildState() {
   }];
   s.currentStore = "live";
   s.members = SVX.user ? [{ name: SVX.user.full_name, email: SVX.user.email || SVX.user.phone || "", role: "owner", me: true }] : [];
+  /* haqiqiy jamoa serverdan keladi — demo xodim ismlari hech qachon ko'rinmaydi */
+  s.team = [];
   s.wallet = { balance: 0, spent: 0, perReply: 0 };
   s.planUsage = { used: 0, limit: 0, extra: 0 };
   /* integratsiyalar: serverda faqat bot ishlaydi, qolgani hali ulanmagan */
@@ -10326,12 +10613,9 @@ function svxBuildState() {
     prevAI ? { provider: prevAI.provider, model: prevAI.model, apiKey: prevAI.apiKey,
       keyVerified: prevAI.keyVerified, promptCustom: prevAI.promptCustom } : {},
     { storeName: s.business.name });
-  /* tariflar — mahsulot narxlari; joriy tarifda bu oy ishlatilgan AI javoblar 0 */
-  s.plans = (s.plans || []).map((p) => Object.assign({}, p, {
-    current: p.id === "start",
-    used: p.id === "start" ? 0 : p.used,
-    extra: p.id === "start" ? 0 : p.extra
-  }));
+  /* tariflar — yagona ro'yxat: joriy tarif serverdagi plan, ishlatilgan javob 0 */
+  s.plans = canonicalPlans((store && store.plan) || "free");
+  s.plansVersion = PLANS_VERSION;
   ensurePosState(s);
   ensureProductAttrs(s);
   return s;
@@ -10402,22 +10686,43 @@ async function svxLoadData(opts) {
        eski qurilmada saqlanib qolgan «Ulangan» belgilari tozalanadi */
     if (typeof svxNormalizeConnectors === "function") svxNormalizeConnectors();
     if (!SVX.storeCode) SVX.storeCode = me.active_store || (SVX.stores[0] && SVX.stores[0].store_code) || null;
-    const [prods, ords, moves, receiptPage, quota, secrets] = await Promise.all([
+    const [prods, ords, moves, receiptPage, quota, secrets, teamPage] = await Promise.all([
       apiFetch(API_V1 + "/products?limit=200"),
       apiFetch(API_V1 + "/orders?limit=200"),
       apiFetch(API_V1 + "/inventory/movements?limit=100").catch(() => []),
-      /* P2P cheklar, AI limiti va do'kon kartasi — yiqilsa sahifa ochilishiga xalal bermaydi */
+      /* P2P cheklar, AI limiti, do'kon kartasi va jamoa — yiqilsa sahifa ochilishiga xalal bermaydi */
       apiFetch(API_V1 + "/payments/receipts?limit=20").catch(() => null),
       apiFetch(API_V1 + "/ai/quota").catch(() => null),
-      apiFetch(API_V1 + "/stores/" + encodeURIComponent(SVX.storeCode || "") + "/secrets", { store: false }).catch(() => null)
+      apiFetch(API_V1 + "/stores/" + encodeURIComponent(SVX.storeCode || "") + "/secrets", { store: false }).catch(() => null),
+      apiFetch(API_V1 + "/stores/" + encodeURIComponent(SVX.storeCode || "") + "/team", { store: false }).catch(() => null)
     ]);
     svxPatchState(prods.items || [], ords.items || [], moves || []);
     if (receiptPage) state.receipts = receiptPage.items || [];
-    if (quota) state.aiQuota = Object.assign({}, state.aiQuota, {
-      used: quota.used, limit: quota.limit, remaining: quota.remaining,
-      exhausted: quota.exhausted, plan: quota.plan, live: true
-    });
-    if (secrets) state.storeCard = { last4: secrets.payment_card_last4 || "", live: true };
+    if (quota) {
+      state.aiQuota = Object.assign({}, state.aiQuota, {
+        used: quota.used, limit: quota.limit, remaining: quota.remaining,
+        exhausted: quota.exhausted, plan: quota.plan, live: true
+      });
+      /* haqiqiy ishlatilgan javob faqat joriy tarif kartasida ko'rinadi */
+      (state.plans || []).forEach((p) => {
+        const isCur = p.id === quota.plan || p.current;
+        p.current = isCur;
+        p.used = isCur ? (quota.used || 0) : 0;
+        p.extra = isCur ? (p.extra || 0) : 0;
+        if (isCur && quota.limit) p.aiLimit = quota.limit;
+      });
+    }
+    if (secrets) {
+      state.storeCard = { last4: secrets.payment_card_last4 || "", live: true };
+      state.bankCard = {
+        last4: secrets.payment_card_last4 || "",
+        bank_bot: secrets.bank_bot || "humo",
+        mode: secrets.bank_bot_mode || "forward",
+        auto_status: secrets.bank_auto_status || "off",
+        live: true
+      };
+    }
+    if (teamPage && Array.isArray(teamPage.items)) state.team = teamPage.items;
     SVX.lastSync = ts();
     SVX.lastError = "";
     svxLS(SVX_STORE_KEY, SVX.storeCode || "");
@@ -10439,6 +10744,18 @@ async function svxLoadData(opts) {
   } finally {
     SVX.syncing = false;
     if (SVX.pending) { SVX.pending = false; setTimeout(() => svxLoadData({}), 30); }
+  }
+}
+
+/* Jamoa ro'yxati (Jamoa va rollar sahifasi) — faqat serverdagi haqiqiy a'zolar */
+async function svxLoadTeam() {
+  if (!SVX.live || !SVX.token || !SVX.storeCode) return false;
+  try {
+    const page = await apiFetch(API_V1 + "/stores/" + encodeURIComponent(SVX.storeCode) + "/team", { store: false, timeout: 30000 });
+    if (page && Array.isArray(page.items)) { state.team = page.items; save(); }
+    return true;
+  } catch (e) {
+    return false;
   }
 }
 
@@ -11377,8 +11694,7 @@ const SEED = {
     { key: "manager", desc: "set.role.manager_d", perms: { dashboard: 1, chat: 1, products: 1, orders: 1, payments: 1, settings: 0 } },
     { key: "operator", desc: "set.role.operator_d", perms: { dashboard: 1, chat: 1, products: 1, orders: 1, payments: 0, settings: 0 } },
     { key: "cashier", desc: "set.role.cashier_d", perms: { dashboard: 1, chat: 0, products: 0, orders: 1, payments: 0, settings: 0 } },
-    { key: "warehouse", desc: "set.role.warehouse_d", perms: { dashboard: 0, chat: 0, products: 1, orders: 1, payments: 0, settings: 0 } },
-    { key: "courier", desc: "set.role.courier_d", perms: { dashboard: 0, chat: 0, products: 0, orders: 1, payments: 0, settings: 0 } }
+    { key: "warehouse", desc: "set.role.warehouse_d", perms: { dashboard: 0, chat: 0, products: 1, orders: 1, payments: 0, settings: 0 } }
   ],
 
   /* Xodimlar: o'z roli, emaili va paroli bilan kiradi — do'kon tarifi ostida ishlaydi */
@@ -11433,9 +11749,9 @@ const SEED = {
   plans: [
     { id: "free", name: "Free", price: 0, weekly: 0, yearly: 0, aiLimit: 100, weeklyLimit: 25, used: 0, rollover: 0, extra: 0,
       features: ["plan.free.f1", "plan.free.f2", "plan.free.f3"], current: false },
-    { id: "start", name: "Start", price: 49900, weekly: 14970, yearly: 39920, aiLimit: 1500, weeklyLimit: 375, used: 420, rollover: 0, extra: 0,
+    { id: "start", name: "Start", price: 49900, weekly: 14970, yearly: 39920, aiLimit: 1500, weeklyLimit: 375, used: 0, rollover: 0, extra: 0,
       features: ["plan.start.f1", "plan.start.f2", "plan.start.f3"], current: false },
-    { id: "business", name: "Biznes", price: 149900, weekly: 44970, yearly: 119920, aiLimit: 7000, weeklyLimit: 1750, used: 1200, rollover: 0, extra: 0,
+    { id: "business", name: "Biznes", price: 149900, weekly: 44970, yearly: 119920, aiLimit: 7000, weeklyLimit: 1750, used: 0, rollover: 0, extra: 0,
       features: ["plan.biz.f1", "plan.biz.f2", "plan.biz.f3"], current: true },
     { id: "pro", name: "Pro", price: 299900, weekly: 89970, yearly: 239920, aiLimit: 20000, weeklyLimit: 5000, used: 0, rollover: 0, extra: 0,
       features: ["plan.pro.f1", "plan.pro.f2", "plan.pro.f3"], current: false }
@@ -11443,9 +11759,9 @@ const SEED = {
 
   /* Yordam sahifasi: aloqa kanallari + seed qilingan murojaatlar */
   support: {
-    telegram: "@aisavdo_support",
-    phone: "+998 71 200 11 22",
-    email: "support@aisavdo.uz",
+    telegram: "@Savrixuzbot",
+    phone: "",
+    email: "support@savrix.uz",
     hours: "09:00 – 22:00"
   },
 
@@ -12292,7 +12608,9 @@ const P = {
   grid: '<rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/>',
   logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
   dots: '<circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/>',
-  mic: '<rect x="9" y="2.6" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/>'
+  mic: '<rect x="9" y="2.6" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/>',
+  sound: '<path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
+  stop: '<rect x="6" y="6" width="12" height="12" rx="2"/>'
 };
 function icon(name, size, cls) {
   const d = P[name] || P.spark;
@@ -12515,16 +12833,29 @@ function migrateCouriers(s) {
 }
 
 /* avvalgi localStorage holatiga yangi tariflarni, balans hamyonini va limit sozlamalarini qo'shadi */
+/* Tariflar bir marta yangilanadi: 2026-12-01 dagi yagona ro'yxat
+   (Free 0 / Start 49 900 / Biznes 149 900 / Pro 299 000).  Eski brauzerda
+   saqlanib qolgan eski narxlar yoki «Balans» qatori shu yerda yo'qoladi. */
+const PLANS_VERSION = 20261201;
+function canonicalPlans(keepId) {
+  const list = clone(SEED.plans).map((p) => Object.assign({}, p, { used: 0, extra: 0, rollover: 0 }));
+  const keep = list.find((p) => p.id === keepId) || list.find((p) => p.id === "free") || list[0];
+  list.forEach((p) => { p.current = p.id === keep.id; });
+  return list;
+}
 function migratePlans(s) {
-  const old = !Array.isArray(s.plans) || s.plans.length !== 4 || !s.plans.some((p) => p.id === "balance") ||
+  const badPrice = !Array.isArray(s.plans) || s.plans.length !== 4 || !s.plans.some((p) => p.id === "balance") ||
     s.plans.some((p) => typeof p.price === "number" && p.price > 0 && p.price < 1000);
-  if (old) {
-    const keep = s.business && s.business.plan;
-    s.plans = clone(SEED.plans);
-    const match = s.plans.find((p) => p.id === keep);
-    s.plans.forEach((p) => { p.current = !!(match ? match.id === p.id : p.id === "business"); });
-    if (!s.plans.some((p) => p.current)) s.plans.forEach((p) => { p.current = p.id === "business"; });
+  const stale = s.plansVersion !== PLANS_VERSION || badPrice ||
+    !Array.isArray(s.plans) || s.plans.some((p) => [0, 49900, 149900, 299900].indexOf(p.price) < 0);
+  if (stale) {
+    const keep = (s.business && s.business.plan) ||
+      ((s.plans || []).find((p) => p && p.current) || {}).id || "free";
+    s.plans = canonicalPlans(keep);
+    s.plansVersion = PLANS_VERSION;
   }
+  /* ishlatilmagan javob faqat joriy tarifda ko'rinadi — begona kartada soxta foiz yo'q */
+  (s.plans || []).forEach((p) => { if (!p.current) { p.used = 0; p.extra = 0; p.rollover = 0; } });
   if (!s.wallet || typeof s.wallet.balance !== "number") s.wallet = clone(SEED.wallet);
   if (s.aiSettings) {
     if (!s.aiSettings.operatorUsername) s.aiSettings.operatorUsername = SEED.aiSettings.operatorUsername;
@@ -17706,6 +18037,55 @@ function rcptWire() {
   if (sel) sel.onchange = () => { u.order = sel.value || null; };
 }
 
+/* ---------------- Karta avto-tasdiqlash (HumoCard / Card Xabar) ----------------
+   Do'kon egasi qabul qiluvchi kartaning oxirgi 4 raqamini saqlaydi; pul tushganda
+   @HumoCardBot xabari @Savrixuzbot ga uzatilsa buyurtma o'zi «To'landi» bo'ladi. */
+function hcState() {
+  if (!state.bankCard) state.bankCard = { last4: "", bank_bot: "humo", mode: "forward", live: false };
+  return state.bankCard;
+}
+
+function humoCardHTML() {
+  const c = hcState();
+  const live = !!(typeof SVX !== "undefined" && SVX.live && SVX.token);
+  const bot = c.bank_bot === "uzcard" ? "@CardXabarBot" : "@HumoCardBot";
+  const chip = c.mode === "auto"
+    ? '<span class="chip amber"><i></i>' + esc(t("hc.mode_auto_chip")) + "</span>"
+    : '<span class="chip green"><i></i>' + esc(t("hc.ready")) + "</span>";
+  return '<div class="card hc-card mt16" id="humo-card">' +
+    '<div class="card-h"><div class="hc-ic">' + icon("card", 18) + "</div>" +
+      "<div><h2>" + esc(t("hc.title")) + "</h2><p>" + esc(t("hc.sub")) + "</p></div>" +
+      '<div class="spacer"></div>' + chip + "</div>" +
+    '<div class="card-b">' +
+      '<div class="hc-row"><span class="hc-k">' + esc(t("hc.card")) + "</span>" +
+        '<span class="hc-mask mono">' + (c.last4 ? "•••• " + esc(c.last4) : esc(t("rcpt.card_none"))) + "</span>" +
+        '<span class="spacer"></span>' +
+        (live
+          ? '<input class="input mono hc-in" id="hc-card" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="5555" value="' + esc(c.last4 || "") + '" aria-label="' + esc(t("hc.card")) + '">' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-act="hc_save">' + icon("check", 13) + esc(t("c.save")) + "</button>"
+          : '<span class="chip slate">' + esc(t("rcpt.need_live")) + "</span>") +
+      "</div>" +
+      '<div class="hc-row"><span class="hc-k">' + esc(t("hc.bot")) + "</span>" +
+        '<span class="pills hc-pills">' + [["humo", "HUMO"], ["uzcard", "UZCARD"]].map((b) =>
+          '<button type="button" class="pill' + (c.bank_bot === b[0] ? " on" : "") + '" data-act="hc_bot" data-b="' + b[0] + '">' + b[1] + "</button>").join("") + "</span></div>" +
+      '<div class="hc-row"><span class="hc-k">' + esc(t("hc.mode")) + "</span>" +
+        '<span class="pills hc-pills">' + [["forward", t("hc.mode_forward")], ["auto", t("hc.mode_auto")]].map((m) =>
+          '<button type="button" class="pill' + (c.mode === m[0] ? " on" : "") + '" data-act="hc_mode" data-m="' + m[0] + '">' + esc(m[1]) + "</button>").join("") + "</span></div>" +
+      (c.mode === "auto"
+        ? '<div class="hc-soon">' + icon("clock", 12) + "<span>" + esc(t("hc.auto_soon")) + "</span></div>"
+        : "") +
+      '<div class="hc-steps">' +
+        '<div class="hc-step"><b>1</b><span>' + esc(t("hc.step1", { bot: bot })) + "</span></div>" +
+        '<div class="hc-step"><b>2</b><span>' + esc(t("hc.step2")) + "</span></div>" +
+      "</div>" +
+      '<div class="hc-test">' +
+        '<input class="input" id="hc-test" placeholder="' + esc(t("hc.test_ph")) + '" aria-label="' + esc(t("hc.test")) + '">' +
+        '<button type="button" class="btn btn-soft btn-sm" data-act="hc_test">' + icon("search", 13) + esc(t("hc.test")) + "</button>" +
+      "</div>" +
+      '<div class="tiny muted" id="hc-test-out">' + (c.testOut || "") + "</div>" +
+    "</div></div>";
+}
+
 /* ---------------- payments ---------------- */
 /* To'lov sahifasi: yuqoridagi ogohlantirish, Payme/Click/Uzum kartalari va
    P2P chek bloki olib tashlandi (#42334) — sahifa to'g'ridan-to'g'ri bugungi
@@ -17731,6 +18111,7 @@ PAGES.payments = function () {
     kpiCard("clock", t("pay.total_pending"), fmtMoney(pending), "#FFFBEB", "#B45309") +
     kpiCard("refresh", t("pay.total_refund"), fmtMoney(refunded), "#FEF2F2", "#B91C1C") +
   "</div>" +
+  humoCardHTML() +
 
   '<div class="card mt16"><div class="card-h"><div><h2>' + esc(t("pay.tx")) + "</h2><p>" + esc(t("pay.tx_sub")) + "</p></div>" +
     '<div class="spacer"></div><span class="chip slate mono">webhook · idempotent</span></div>' +
@@ -19071,6 +19452,41 @@ function planPayModal(planId) {
         esc(t("plan.pay_btn", { method: method.name })) + "</button></div></div>";
 }
 
+/* Tarif to'lovi (haqiqiy hisob): karta + aynan shu summa, 15 daqiqa amal qiladi.
+   Pul tushishi bilan server tarifni o'zi yoqadi — modal keyin o'zi yangilanadi. */
+function planBankModal() {
+  const it = ui.payIntent;
+  const busy = !it || ui.payIntentLoading;
+  const paid = it && it.status === "paid";
+  const card = it ? it.card_masked : "•••• ••••";
+  const amount = it ? fmtNum(it.amount) : "—";
+  const mins = it ? Math.max(0, Math.ceil((Date.parse(it.expires_at) - Date.now()) / 60000)) : 0;
+  return '<div class="modal pay-modal bank-pay" role="dialog" aria-modal="true" aria-label="' + esc(t("hc.pay_title")) + '">' +
+    '<div class="modal-h"><div><h3>' + esc(t("hc.pay_title")) + "</h3><p>" + esc(t("hc.pay_sub")) + "</p></div>" +
+      '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b">' +
+      (busy
+        ? '<div class="bank-wait">' + icon("clock", 16) + "<span>" + esc(t("hc.pay_loading")) + "</span></div>"
+        : '<div class="bank-sum"><span class="bs-k">' + esc(t("hc.pay_amount")) + "</span>" +
+            '<b class="bs-v mono">' + amount + " <i>" + esc(t("plan.money")) + "</i></b>" +
+            '<span class="bs-hint">' + esc(t("hc.pay_exact")) + "</span></div>" +
+          '<div class="bank-row"><span>' + esc(t("hc.pay_card")) + "</span><b class=\"mono\">" + esc(card) + "</b></div>" +
+          '<div class="bank-row"><span>' + esc(t("hc.pay_bot")) + "</span><b>" + esc(it.bank_bot === "uzcard" ? "@CardXabarBot" : "@HumoCardBot") + "</b></div>" +
+          '<div class="bank-row"><span>' + esc(t("hc.pay_left")) + "</span><b>" + mins + " " + esc(t("hc.minutes")) + "</b></div>" +
+          '<div class="bank-steps">' +
+            '<div class="hc-step"><b>1</b><span>' + esc(t("hc.pay_step1")) + "</span></div>" +
+            '<div class="hc-step"><b>2</b><span>' + esc(t("hc.pay_step2")) + "</span></div>" +
+            '<div class="hc-step"><b>3</b><span>' + esc(t("hc.pay_step3")) + "</span></div>" +
+          "</div>" +
+          '<div class="bank-status">' + icon(paid ? "check" : "clock", 13) +
+            "<span>" + esc(paid ? t("hc.pay_done") : t("hc.pay_waiting")) + "</span></div>" +
+          '<div class="tiny muted">' + esc(t("hc.pay_note")) + "</div>") +
+    "</div>" +
+    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(paid ? t("c.close") : t("c.cancel")) + "</button>" +
+      (paid ? "" : '<button class="btn btn-soft" data-act="hc_pay_check">' + icon("refresh", 14) + esc(t("hc.pay_check")) + "</button>") +
+    "</div></div>";
+}
+
 function settingsBilling() {
   const cur = currentPlan();
   const period = ui.planPeriod || "monthly";
@@ -19078,33 +19494,24 @@ function settingsBilling() {
   /* oylik limit — ishlatilmagan javoblar keyingi oyga o'tmaydi (#42467) */
   const usedTotal = (p) => (p.aiLimit || 0) + (p.extra || 0);
   const totalLeft = (p) => Math.max(0, usedTotal(p) - (p.used || 0));
-  const periodPills = [["weekly", "plan.p.week"], ["monthly", "plan.p.month"], ["yearly", "plan.p.year"]].map((x) =>
+  /* haftalik to'lov yo'q — faqat oylik va yillik (−20%) (#42981) */
+  const periodPills = [["monthly", "plan.p.month"], ["yearly", "plan.p.year"]].map((x) =>
     '<button class="pill' + (period === x[0] ? " on" : "") + '" data-act="plan_period" data-p="' + x[0] + '">' + esc(t(x[1])) +
       (x[0] === "yearly" ? '<span class="pill-tag">' + esc(t("plan.year_save")) + "</span>" : "") + "</button>").join("");
 
-  const plans = state.plans.map((p) => {
-    const periodLimit = period === "weekly" ? (p.weeklyLimit || 0) : (p.aiLimit || 0);
+  /* Faqat joriy tarifda ishlatilgan javob ko'rinadi; boshqa kartalarda soxta
+     begona tarifda ishlatilgan javob qatori umuman chiqmaydi (#42981). */
+  const plans = state.plans.filter((p) => p.id !== "balance" && !p.payg).map((p) => {
+    const periodLimit = p.aiLimit || 0;
     const total = usedTotal(p);
-    const pct = p.payg ? walletPct() : Math.min(100, Math.round(((p.used || 0) / Math.max(1, total)) * 100));
-    const usage = p.payg
-      ? '<div class="plan-usage"><div class="pu-top"><span>' + esc(t("plan.wallet")) + "</span><b>" + esc(fmtMoney(state.wallet.balance)) + "</b></div>" +
-        '<span class="prog-bar"><i style="--w:' + pct + '%"></i></span>' +
-        '<div class="pu-foot">' + esc(t("plan.wallet_left", {
-          n: fmtNum(state.wallet.perReply > 0 ? Math.floor(state.wallet.balance / state.wallet.perReply) : 0),
-          price: fmtMoney(state.wallet.perReply)
-        })) + "</div></div>"
-      : '<div class="plan-usage"><div class="pu-top"><span>' + esc(t("plan.used_month")) + "</span><b>" + esc(fmtNum(p.used || 0)) + " / " + esc(fmtNum(total)) + "</b></div>" +
+    const pct = Math.min(100, Math.round(((p.used || 0) / Math.max(1, total)) * 100));
+    const usage = p.current
+      ? '<div class="plan-usage"><div class="pu-top"><span>' + esc(t("plan.used_month")) + "</span><b>" + esc(fmtNum(p.used || 0)) + " / " + esc(fmtNum(total)) + "</b></div>" +
         '<span class="prog-bar' + (pct >= 80 ? " warm" : "") + '"><i style="--w:' + pct + '%"></i></span>' +
-        '<div class="pu-foot">' + esc(t("plan.ai_left", { n: fmtNum(totalLeft(p)) })) + "</div></div>";
+        '<div class="pu-foot">' + esc(t("plan.ai_left", { n: fmtNum(totalLeft(p)) })) + "</div></div>"
+      : "";
     let price, extraLine;
-    if (p.payg) {
-      price = '<div class="price sm">0<span> ' + esc(t("plan.money")) + "</span></div>" +
-        '<div class="plan-note">' + icon("zap", 12) + esc(t("plan.payg_note", { price: fmtMoney(state.wallet.perReply) })) + "</div>";
-      extraLine = "";
-    } else if (period === "weekly") {
-      price = '<div class="price">' + esc(fmtNum(p.weekly)) + '<span> ' + esc(t("plan.money")) + " / " + esc(t("plan.word.week")) + "</span></div>";
-      extraLine = '<div class="plan-note">' + icon("trend", 12) + esc(t("plan.week_total", { sum: fmtMoney(p.weekly * 52) })) + "</div>";
-    } else if (period === "yearly") {
+    if (period === "yearly") {
       price = '<div class="price yearly"><span class="p-old">' + esc(fmtNum(p.price)) + " " + esc(t("plan.money")) + "</span>" +
         '<b class="p-new">' + esc(fmtNum(p.yearly)) + " " + esc(t("plan.money")) + '</b><span class="p-unit"> / ' + esc(t("plan.word.month")) + "</span>" +
         '<span class="p-tag">' + esc(t("plan.year_save")) + "</span></div>";
@@ -19182,33 +19589,56 @@ function settingsNotif() {
       "</div></div>";
 }
 
+/* Jonli (haqiqiy) hisob: faqat serverdagi jamoa — hech qanday demo ism emas. */
+function isLiveAccount() {
+  return !!(typeof SVX !== "undefined" && SVX.live && SVX.token);
+}
+
 function settingsTeam() {
-  const staff = state.staff || [];
-  const roleRows = state.roles.map((r) =>
+  const live = isLiveAccount();
+  /* Haqiqiy hisobda xodimlar serverdan (`state.team`), demo rejimda — qurilmadagi ro'yxat */
+  const team = live ? (state.team || []) : [];
+  const staff = live ? [] : (state.staff || []);
+  const roleRows = state.roles.filter((r) => r.key !== "courier").map((r) =>
     "<tr><td><div class=\"cell-main\">" + esc(t("set.role." + r.key)) + '</div><div class="cell-sub">' + esc(t(r.desc)) + "</div></td>" +
       ["dashboard", "chat", "products", "orders", "payments", "settings"].map((p) =>
         '<td class="role-' + (r.perms[p] ? "check" : "no") + '">' + (r.perms[p] ? icon("check", 15) : icon("x", 14)) + "</td>").join("") + "</tr>").join("");
-  const members = state.members.map((m) =>
-    '<div class="courier"><div class="cv" style="background:var(--surface-4)">' + esc(m.name.split(" ").map((x) => x[0]).slice(0, 2).join("")) + "</div>" +
-      '<div class="c-meta"><b>' + esc(m.name) + (m.me ? ' <span class="chip slate" style="font-size:9.5px">' + esc(t("set.role.owner")) + "</span>" : "") + "</b><span>" + esc(m.email) + "</span></div>" +
-      '<span class="chip ' + (m.role === "owner" ? "navy" : m.role === "manager" ? "blue" : "slate") + '">' + esc(t("set.role." + m.role)) + "</span></div>").join("");
-  /* xodimlar loginlari: ism, rol, email, parol — do'kon egasi boshqaradi */
+
+  const memberRow = (m) =>
+    '<div class="courier"><div class="cv" style="background:var(--surface-4)">' + esc(String(m.name || "?").split(" ").map((x) => x[0]).slice(0, 2).join("")) + "</div>" +
+      '<div class="c-meta"><b>' + esc(m.name) + (m.me ? ' <span class="chip slate" style="font-size:9.5px">' + esc(t("set.role.owner")) + "</span>" : "") + "</b><span>" + esc(m.email || "") + "</span></div>" +
+      '<span class="chip ' + (m.role === "owner" ? "navy" : m.role === "operator" ? "blue" : "slate") + '">' + esc(t("set.role." + m.role)) + "</span>" +
+      (!m.me && m.role !== "owner" && isOwner()
+        ? '<button class="icon-btn sm danger" data-act="team_del" data-id="' + esc(m.id) + '" aria-label="' + esc(t("c.delete")) + '" title="' + esc(t("c.delete")) + '">' + icon("trash", 13) + "</button>"
+        : "") + "</div>";
+
+  const membersHTML = live
+    ? team.map(memberRow).join("")
+    : (state.members || []).map((m) => memberRow(Object.assign({ id: "m_" + m.email, role: m.role }, m))).join("");
+
+  /* Mening ishim kartasi (xodim login/paroli) — faqat demo rejimda ko'rinadi */
   const staffRows = staff.map((st) =>
-    '<div class="staff-row"><span class="sr-av">' + esc(st.name.split(" ").map((x) => x[0]).slice(0, 2).join("")) + "</span>" +
+    '<div class="staff-row"><span class="sr-av">' + esc(st.name.split(" ").map((x) => x[0]).slice(0, 3).join("").slice(0, 2)) + "</span>" +
       '<span class="sr-tx"><b>' + esc(st.name) + "</b><span>" + esc(st.email) + "</span></span>" +
       '<span class="chip ' + (st.role === "operator" ? "blue" : st.role === "cashier" ? "violet" : "slate") + '">' + esc(t("set.role." + st.role)) + "</span>" +
       '<span class="sr-pass mono" title="' + esc(t("staff.pass")) + '">' + esc(st.password) + "</span>" +
       (isOwner() ? '<button class="icon-btn sm danger" data-act="staff_del" data-id="' + esc(st.id) + '" aria-label="' + esc(t("c.delete")) + '" title="' + esc(t("c.delete")) + '">' + icon("trash", 13) + "</button>" : "") +
     "</div>").join("");
+  const staffCard = live
+    ? ""
+    : '<div class="card"><div class="card-h"><div><h2>' + esc(t("staff.title")) + "</h2><p>" + esc(t("staff.sub")) + "</p></div>" +
+        '<div class="spacer"></div><span class="chip green"><i></i>' + esc(t("staff.count", { n: staff.length })) + "</span></div>" +
+        '<div class="card-b"><div class="grid" style="gap:8px">' + (staffRows || '<div class="empty">' + esc(t("staff.none")) + "</div>") + "</div>" +
+          '<div class="tiny muted mt12" style="display:flex;gap:6px;align-items:flex-start">' + icon("shield", 12) + "<span>" + esc(t("staff.note")) + "</span></div></div></div>";
+
   return settingsSectionHead("team", t("set.team"), t("set.team_sub"),
-      (isOwner() ? '<button class="btn btn-soft btn-sm" data-act="staff_add_open">' + icon("plus", 14) + esc(t("staff.add")) + "</button>" : "")) +
-    '<div class="card"><div class="card-h"><div><h2>' + esc(t("staff.title")) + "</h2><p>" + esc(t("staff.sub")) + "</p></div>" +
-      '<div class="spacer"></div><span class="chip green"><i></i>' + esc(t("staff.count", { n: staff.length })) + "</span></div>" +
-      '<div class="card-b"><div class="grid" style="gap:8px">' + (staffRows || '<div class="empty">' + esc(t("staff.none")) + "</div>") + "</div>" +
-        '<div class="tiny muted mt12" style="display:flex;gap:6px;align-items:flex-start">' + icon("shield", 12) + "<span>" + esc(t("staff.note")) + "</span></div></div></div>" +
-    '<div class="card mt16"><div class="card-h"><div><h2>' + esc(t("staff.members")) + "</h2><p>" + esc(t("set.team_sub")) + "</p></div>" +
-      '<div class="spacer"></div><span class="chip slate">' + state.members.length + "</span></div>" +
-      '<div class="card-b"><div class="grid" style="gap:10px">' + members + "</div></div></div>" +
+      (isOwner() ? '<button class="btn btn-soft btn-sm" data-act="staff_add_open">' + icon("plus", 14) + esc(live ? t("staff.invite") : t("staff.add")) + "</button>" : "")) +
+    staffCard +
+    '<div class="card' + (live ? "" : " mt16") + '"><div class="card-h"><div><h2>' + esc(live ? t("staff.members") : t("staff.members")) + "</h2><p>" + esc(t("set.team_sub")) + "</p></div>" +
+      '<div class="spacer"></div><span class="chip slate">' + (live ? team.length : (state.members || []).length) + "</span></div>" +
+      '<div class="card-b"><div class="grid" style="gap:10px">' + (membersHTML || '<div class="empty">' + esc(t("staff.none")) + "</div>") + "</div>" +
+        (live ? '<div class="tiny muted mt12" style="display:flex;gap:6px;align-items:flex-start">' + icon("shield", 12) + "<span>" + esc(t("staff.access_sub")) + "</span></div>" : "") +
+      "</div></div>" +
     '<div class="card mt16"><div class="card-h"><div><h2>' + esc(t("set.team")) + " · " + esc(t("set.col.access")) + "</h2><p>" + esc(t("staff.access_sub")) + "</p></div></div>" +
       '<div class="card-b" style="padding:0"><div class="table-wrap"><table><thead><tr><th>' + esc(t("set.col.role")) + "</th>" +
         ["dashboard", "chat", "products", "orders", "payments", "settings"].map((p) => "<th class='right'>" + esc(t("set.perm." + p)) + "</th>").join("") +
@@ -19247,8 +19677,19 @@ function staffAddModal() {
       '<button class="btn btn-primary" data-act="staff_add_submit">' + icon("check", 15) + esc(t("staff.add")) + "</button></div></div>";
 }
 
+/* Joriy qurilma nomi — «Hozirgi qurilma» qatorida yoziladi (soxta iPhone emas) */
+function currentDeviceLabel() {
+  const ua = String((typeof navigator !== "undefined" && navigator.userAgent) || "");
+  const os = /iPhone|iPad|iPod/.test(ua) ? "iPhone · Safari"
+    : /Android/.test(ua) ? "Android · Chrome"
+    : /Macintosh/.test(ua) ? "Mac · Safari"
+    : /Windows/.test(ua) ? "Windows · Chrome"
+    : "Brauzer";
+  return os;
+}
+
 function settingsSecurity() {
-  const a = state.aiSettings;
+  const live = isLiveAccount();
   return settingsSectionHead("security", t("set.row.security"), t("set.security_sub"), "") +
     '<div class="card"><div class="card-h"><div><h2>' + esc(t("set.security")) + "</h2><p>" + esc(t("set.security_sub")) + "</p></div></div>" +
       '<div class="card-b">' +
@@ -19258,13 +19699,17 @@ function settingsSecurity() {
           '<label class="switch"><input type="checkbox" id="sec-bio"><span></span></label></div>' +
         '<div class="divider"></div>' +
         '<div class="sess-h">' + esc(t("set.sessions")) + "</div>" +
-        '<div class="sess"><div class="sess-ic">' + icon("globe", 15) + '</div><div class="sess-txt"><b>' + esc(t("set.sess_now")) + "</b><span>" + esc(t("set.sess_now_d")) + "</span></div>" +
+        '<div class="sess"><div class="sess-ic">' + icon("globe", 15) + '</div><div class="sess-txt"><b>' + esc(t("set.sess_now")) + "</b><span>" + esc(currentDeviceLabel()) + "</span></div>" +
           '<span class="chip green"><i></i>' + esc(t("set.sess_active")) + "</span></div>" +
-        '<div class="sess"><div class="sess-ic">' + icon("phone", 15) + '</div><div class="sess-txt"><b>iPhone 15 · Safari</b><span>Toshkent · ' + esc(t("set.sess_yest")) + "</span></div>" +
-          '<span class="chip slate">' + esc(t("set.sess_end")) + "</span></div>" +
+        /* soxta iPhone sessiyasi faqat demo ko'rsatuvida qoladi */
+        (live ? "" :
+          '<div class="sess"><div class="sess-ic">' + icon("phone", 15) + '</div><div class="sess-txt"><b>iPhone 15 · Safari</b><span>Toshkent · ' + esc(t("set.sess_yest")) + "</span></div>" +
+          '<span class="chip slate">' + esc(t("set.sess_end")) + "</span></div>") +
       "</div></div>" +
-    '<div class="card mt16" style="border-color:var(--red-line)"><div class="card-h"><div><h2>' + esc(t("set.danger")) + "</h2><p>" + esc(t("set.danger_sub")) + "</p></div>" +
-      '<div class="spacer"></div><button class="btn btn-danger" data-act="reset_demo">' + icon("refresh", 16) + esc(t("set.reset")) + "</button></div></div>";
+    /* «Demo ma'lumotlari» qutisi haqiqiy hisobda umuman chizilmaydi (#42826) */
+    (live ? "" :
+      '<div class="card mt16" style="border-color:var(--red-line)"><div class="card-h"><div><h2>' + esc(t("set.danger")) + "</h2><p>" + esc(t("set.danger_sub")) + "</p></div>" +
+      '<div class="spacer"></div><button class="btn btn-danger" data-act="reset_demo">' + icon("refresh", 16) + esc(t("set.reset")) + "</button></div></div>");
 }
 
 PAGES.settings = function () {
@@ -19673,7 +20118,9 @@ function orderModal(id) {
         '<div><div class="stat-line"><span class="muted">' + esc(t("c.payment")) + "</span>" +
         '<div class="row" style="gap:6px">' + payStatusChip(o.payment.status) +
         (o.payment.status !== "paid" && o.status !== "cancelled"
-          ? '<button type="button" class="btn btn-soft btn-sm" data-act="order_pay_demo" data-id="' + o.id + '">' + icon("zap", 12) + esc(t("ord.pay_demo")) + "</button>"
+          ? (isLiveAccount() && o.api_code
+              ? '<button type="button" class="btn btn-soft btn-sm" data-act="hc_fast_pay" data-order="' + esc(o.api_code) + '">' + icon("card", 12) + esc(t("hc.pay_order")) + "</button>"
+              : '<button type="button" class="btn btn-soft btn-sm" data-act="order_pay_demo" data-id="' + o.id + '">' + icon("zap", 12) + esc(t("ord.pay_demo")) + "</button>")
           : "") + "</div></div>" +
         '<div class="stat-line"><span class="muted">' + esc(t("c.provider")) + "</span><b>" + esc(o.channel === "pos" ? t((o.posPay || "cash") === "card" ? "pos.pay.card" : "pos.pay.cash") : (o.payment.provider ? capitalize(o.payment.provider) : "—")) + "</b></div>" +
         (payRec ? '<div class="stat-line"><span class="muted">' + esc(t("pay.col.id")) + "</span><span class=\"mono tiny\">" + esc(payRec.txn) + "</span></div>" : "") +
@@ -20044,9 +20491,13 @@ function supTicketHTML(tk) {
     "</div>";
 }
 
+/* Haqiqiy hisob: haqiqiy aloqa kanallari — eski `aisavdo` manzillari hech qachon chiqmaydi */
+const SUPPORT_LIVE = { telegram: "@Savrixuzbot", phone: "", email: "support@savrix.uz", hours: "09:00 – 22:00" };
 PAGES.support = function () {
-  const s = state.support || SEED.support;
-  const openCount = state.tickets.filter((tk) => tk.status !== "done").length;
+  const live = isLiveAccount();
+  const s = live ? SUPPORT_LIVE : (state.support || SEED.support);
+  const tickets = live ? [] : state.tickets;
+  const openCount = tickets.filter((tk) => tk.status !== "done").length;
   const catOpts = SUP_CATS.map((c) => '<option value="' + c[0] + '">' + esc(t(c[1])) + "</option>").join("");
   const prios = SUP_PRIOS.map((p) =>
     '<button type="button" class="pill' + ((ui.supPriority || "normal") === p[0] ? " on" : "") + '" data-act="sup_priority" data-p="' + p[0] + '" aria-pressed="' +
@@ -20065,7 +20516,7 @@ PAGES.support = function () {
   ) +
   '<div class="sup-contacts">' +
     supContact("send", t("sup.tg"), s.telegram) +
-    supContact("phone", t("sup.phone"), s.phone) +
+    (s.phone ? supContact("phone", t("sup.phone"), s.phone) : "") +
     supContact("mail", t("sup.email"), s.email) +
     supContact("clock", t("sup.hours"), s.hours, false) +
   "</div>" +
@@ -20082,7 +20533,7 @@ PAGES.support = function () {
       "</div></div>" +
     '<div class="card"><div class="card-h"><div><h2>' + esc(t("sup.list.title")) + "</h2><p>" + esc(t("sup.list.sub")) + "</p></div>" +
       '<div class="spacer"></div><span class="chip slate">' + esc(t("sup.list.open", { n: openCount })) + "</span></div>" +
-      '<div class="card-b sup-list">' + (state.tickets.length ? state.tickets.map(supTicketHTML).join("") : '<div class="empty">' + esc(t("sup.empty")) + "</div>") + "</div></div>" +
+      '<div class="card-b sup-list">' + (tickets.length ? tickets.map(supTicketHTML).join("") : '<div class="empty">' + esc(t("sup.empty")) + "</div>") + "</div></div>" +
   "</div>" +
   '<div class="card mt16 sup-faq"><div class="card-h"><div><h2>' + esc(t("sup.faq.title")) + "</h2><p>" + esc(t("sup.faq.sub")) + "</p></div></div>" +
     '<div class="card-b">' + faq + "</div></div>" +
@@ -20464,6 +20915,23 @@ function adminSettingsHTML() {
       '<p class="adm-card-note">' + esc(t("adm.set_prices_d")) + "</p>" + rows +
       '<div class="adm-price-row muted"><b>' + esc(t("adm.plan_trial")) + "</b><span>" + esc(t("adm.plan_free")) + "</span><em>" + esc(t("adm.fin_replies", { n: fmtNum(ADMIN_PLAN_REPLIES.trial) })) + "</em></div>" +
     "</section>" +
+    '<section class="adm-card"><header><b>' + esc(t("adm.card_title")) + "</b></header>" +
+      '<p class="adm-card-note">' + esc(t("adm.card_d")) + "</p>" +
+      '<div class="adm-set-row"><span>' + esc(t("adm.card_last4")) + "</span>" +
+        '<input class="input mono adm-card-in" id="adm-card" inputmode="numeric" maxlength="4" placeholder="5555" value="' + esc((ui.admin.card || {}).card_last4 || "") + '"></div>' +
+      '<div class="adm-set-row"><span>' + esc(t("adm.card_bot")) + "</span>" +
+        '<select class="select" id="adm-card-bot">' +
+          [["humo", "@HumoCardBot"], ["uzcard", "@CardXabarBot"]].map((b) =>
+            '<option value="' + b[0] + '"' + (((ui.admin.card || {}).bank_bot || "humo") === b[0] ? " selected" : "") + ">" + b[1] + "</option>").join("") +
+        "</select></div>" +
+      '<div class="adm-set-row"><span>' + esc(t("adm.card_mode")) + "</span>" +
+        '<select class="select" id="adm-card-mode">' +
+          [["forward", t("hc.mode_forward")], ["auto", t("hc.mode_auto")]].map((m) =>
+            '<option value="' + m[0] + '"' + (((ui.admin.card || {}).mode || "forward") === m[0] ? " selected" : "") + ">" + esc(m[1]) + "</option>").join("") +
+        "</select></div>" +
+      '<button type="button" class="btn btn-primary btn-sm" data-act="adm_card_save">' + icon("check", 14) + esc(t("c.save")) + "</button>" +
+      '<p class="adm-card-note">' + icon("lock", 11) + " " + esc(t("adm.card_note")) + "</p>" +
+    "</section>" +
     '<section class="adm-card adm-set-actions"><header><b>' + esc(t("adm.set_actions")) + "</b></header>" +
       '<button type="button" class="btn btn-soft" data-act="adm_store_view">' + icon("box", 15) + esc(t("adm.store_view")) + "</button>" +
       '<p class="adm-card-note">' + esc(t("adm.store_view_d")) + "</p>" +
@@ -20659,10 +21127,20 @@ function aiaAddState() {
   if (!ui.aiAdd) aiaResetState();
   return ui.aiAdd;
 }
+/* «🔊 Ovoz» — javoblarni ovoz bilan o'qish; standart holat — YONIQ (#42947).
+   Tanlov qurilmada eslab qolinadi; o'chirilganini faqat o'zi o'chiradi. */
+function aiaVoiceOn() {
+  return store.get("asa.aia.voice") !== "0";
+}
+function aiaSetVoice(on) {
+  store.set("asa.aia.voice", on ? "1" : "0");
+  if (!on) aiaStopSpeak();
+}
 function aiaResetState() {
   ui.aiAdd = {
     photos: [], messages: [{ role: "assistant", text: aiaGreeting() }],
-    draft: null, busy: false, error: "", input: "", serverStats: null
+    draft: null, busy: false, error: "", input: "", serverStats: null,
+    listening: false, working: false, voiceNext: false, speaking: -1
   };
 }
 
@@ -20977,6 +21455,10 @@ function aiaBubbleHTML(m) {
   const acts = (m.actions || []).map((a) =>
     '<button type="button" class="aia-go" data-act="aia_go" data-route="' + esc(a.route) + '">' +
       icon("external", 11) + esc(a.label) + "</button>").join("");
+  /* yuborilgan rasm(lar) o'z pufakchasi ichida ko'rinadi */
+  const photos = (m.photos || []).length
+    ? '<span class="aia-msg-photos">' + m.photos.map((src) => '<img src="' + esc(src) + '" alt="">').join("") + "</span>"
+    : "";
   const draft = m.draft
     ? '<div class="aia-card">' + aiaPreviewHTML(m.draft) +
         '<div class="aia-card-acts">' +
@@ -20986,7 +21468,10 @@ function aiaBubbleHTML(m) {
     : "";
   /* statistika kartasi faqat savol berilganda javob ichida chiqadi (#42725) */
   const snap = m.snap ? '<div class="aia-card">' + aiaSnapshotHTML() + "</div>" : "";
-  return '<div class="aia-msg ' + cls + '">' + (m.text ? "<span>" + esc(m.text) + "</span>" : "") +
+  const speak = (cls === "ai" && m.text)
+    ? '<button type="button" class="aia-speak" data-act="aia_speak" data-i="' + (m.idx || 0) + '" title="' + esc(t("aia.speak")) + '" aria-label="' + esc(t("aia.speak")) + '">' + icon("sound", 12) + "</button>"
+    : "";
+  return '<div class="aia-msg ' + cls + '">' + photos + (m.text ? "<span>" + esc(m.text) + "</span>" : "") + speak +
     (acts ? '<span class="aia-msg-acts">' + acts + "</span>" : "") + draft + snap + "</div>";
 }
 
@@ -20999,9 +21484,11 @@ function aiaChatChipsHTML() {
 
 function aiaMessagesHTML() {
   const s = aiaAddState();
-  const typing = s.busy ? '<div class="aia-msg ai aia-typing" aria-label="' + esc(t("aia.thinking")) + '"><i></i><i></i><i></i></div>' : "";
-  const chips = (!s.busy && s.messages.length <= 1) ? aiaChatChipsHTML() : "";
-  return s.messages.map(aiaBubbleHTML).join("") + chips + typing;
+  const typing = (s.busy || s.working)
+    ? '<div class="aia-msg ai aia-typing" aria-label="' + esc(t("aia.thinking")) + '"><i></i><i></i><i></i></div>'
+    : "";
+  const chips = (!s.busy && !s.working && s.messages.length <= 1) ? aiaChatChipsHTML() : "";
+  return s.messages.map((m, i) => aiaBubbleHTML(Object.assign({ idx: i }, m))).join("") + chips + typing;
 }
 
 /* rasm chiplari — faqat rasm biriktirilganda, kiritish qatori ustida (#42725) */
@@ -21095,12 +21582,18 @@ function aiaSnapshotHTML() {
 }
 
 /* ChatGPT uslubidagi bir ustunli suhbat oynasi (#42725) */
+function aiaSendReady(s) {
+  return !s.busy && !s.working && (s.photos.length > 0 || String(s.input || "").trim().length > 0);
+}
 function aiAddModal() {
   const s = aiaAddState();
+  const voice = aiaVoiceOn();
+  const ready = aiaSendReady(s);
   return '<div class="modal aia" role="dialog" aria-modal="true" aria-label="' + esc(t("aia.agent")) + '">' +
     '<div class="aia-head">' +
       '<span class="aia-headic">' + aiLogoSVG(17) + "</span>" +
       '<div class="aia-headtx"><b>' + esc(t("aia.title")) + "</b><span>" + esc(t("aia.sub")) + "</span></div>" +
+      '<button type="button" class="aia-voice' + (voice ? " on" : "") + '" data-act="aia_voice" aria-pressed="' + (voice ? "true" : "false") + '" title="' + esc(t(voice ? "aia.voice_on" : "aia.voice_off")) + '">' + icon("sound", 14) + "<span>" + esc(t("aia.voice")) + "</span></button>" +
       '<button type="button" class="modal-x aia-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button>" +
     "</div>" +
     '<div class="aia-log" id="aia-log" role="log" aria-label="' + esc(t("aia.log_a11y")) + '">' + aiaMessagesHTML() + "</div>" +
@@ -21111,7 +21604,7 @@ function aiAddModal() {
       (aiaSpeechSupported()
         ? '<button type="button" class="aia-mic' + (s.listening ? " on" : "") + '" data-act="aia_mic" aria-pressed="' + (s.listening ? "true" : "false") + '" title="' + esc(s.listening ? t("aia.mic_on") : t("aia.mic")) + '" aria-label="' + esc(t("aia.mic")) + '">' + icon("mic", 17) + "</button>"
         : "") +
-      '<button type="button" class="btn btn-primary aia-send" data-act="aia_send" title="' + esc(t("aia.send")) + '" aria-label="' + esc(t("aia.send")) + '">' + icon("send", 15) + "</button>" +
+      '<button type="button" class="btn btn-primary aia-send' + (ready ? " on" : "") + '" data-act="aia_send" title="' + esc(t("aia.send")) + '" aria-label="' + esc(t("aia.send")) + '">' + icon("send", 15) + "</button>" +
     "</div></div>";
 }
 
@@ -21168,16 +21661,25 @@ function aiaAsk(k) {
 
 function aiaSend() {
   const s = aiaAddState();
-  if (s.busy) return;
+  if (s.busy || s.working) return;
+  /* iOS Safari: ovoz shu bosish (foydalanuvchi harakati) ichida ochiladi */
+  aiaUnlockAudio();
   const input = document.getElementById("aia-input");
   const text = String((input ? input.value : s.input) || "").trim();
   if (!text && !s.photos.length) { toast(t("aia.need_text"), "warn"); return; }
+  /* yuborilgan rasmlar darhol pufakchaga o'tadi: pastdagi lenta bo'shaydi,
+     maydon ham tozalanadi — rasm «kiritish qatorida qolib ketmaydi» (#42893) */
+  const photos = s.photos.slice(0, AIA_MAX);
   const history = s.messages.map((m) => ({ role: m.role === "user" ? "user" : "assistant", text: m.text }));
-  s.messages.push({ role: "user", text: text || t("aia.photo_only", { n: s.photos.length }) });
+  s.messages.push({ role: "user", text: text || (photos.length ? t("aia.photo_only", { n: photos.length }) : ""), photos: photos });
+  s.photos = [];
   s.input = "";
+  if (input) { input.value = ""; input.style.height = "42px"; }
   s.busy = true;
   s.error = "";
-  const intent = aiaIntent(text, s.photos.length > 0);
+  const voiceReply = aiaVoiceOn() || !!s.voiceNext;
+  s.voiceNext = false;
+  const intent = aiaIntent(text, photos.length > 0);
   aiaRepaint();
 
   const done = function (draft, replyText, note, actions, withSnap) {
@@ -21190,6 +21692,11 @@ function aiaSend() {
     if (replyText) s.messages.push({ role: "assistant", text: replyText, actions: actions || null, draft: draft || null, snap: !!withSnap });
     if (note) s.messages.push({ role: "assistant", text: note });
     aiaRepaint();
+    /* ovoz yoniq bo'lsa yoki savol mikrofon bilan aytilgan bo'lsa — javob o'qiladi */
+    if (voiceReply && replyText) {
+      const say = draft && draft.reply ? draft.reply : replyText;
+      aiaSpeak(say, s.messages.length - 1);
+    }
   };
   const fail = function (msg) {
     s.busy = false;
@@ -21224,7 +21731,7 @@ function aiaSend() {
     }
     setTimeout(function () {
       try {
-        const ans = aiaStatsAnswer(text || t("aia.photo_only", { n: s.photos.length }));
+        const ans = aiaStatsAnswer(text || t("aia.photo_only", { n: photos.length }));
         done(null, ans.text, "", ans.actions, true);
       } catch (e) { fail(t("aia.err")); }
     }, 480);
@@ -21236,12 +21743,12 @@ function aiaSend() {
     apiFetch(API_V1 + "/products/ai-parse", {
       method: "POST",
       body: {
-        text: text || t("aia.photo_only", { n: s.photos.length }),
-        images: s.photos.slice(0, AIA_MAX),
+        text: text || t("aia.photo_only", { n: photos.length }),
+        images: photos,
         store_industry: businessNiche(),
         history: history.slice(-12)
       },
-      timeout: 90000
+      timeout: 120000
     }).then(function (res) {
       done(res, res.reply || t("aia.reply_none"), res.ai_note && res.ai_note !== res.reply ? res.ai_note : "");
     }).catch(function (e) {
@@ -21251,7 +21758,7 @@ function aiaSend() {
   }
   setTimeout(function () {
     try {
-      const draft = aiaLocalParse(text || t("aia.photo_only", { n: s.photos.length }), s.draft);
+      const draft = aiaLocalParse(text || t("aia.photo_only", { n: photos.length }), s.draft);
       done(draft, draft.reply, "");
     } catch (e) {
       fail(t("aia.err"));
@@ -21260,6 +21767,82 @@ function aiaSend() {
 }
 
 /* ---------- rasm qo'shish ---------- */
+/* Telefon rasmi (iPhone 12 MP ≈ 4–8 MB) serverga shundayligicha ketmaydi:
+   har bir rasm <canvas> ichida 1024px va JPEG 0.80 ga siqiladi (~100–250 KB).
+   iOS Safari HEIC'ni o'zi ochadi; ochilmasa foydalanuvchiga aniq aytamiz, katta
+   asl faylni jimgina yubormaymiz. */
+const AIA_PHOTO_SIDE = 1024;
+const AIA_PHOTO_QUALITY = 0.8;
+const AIA_PHOTO_MAX_BYTES = 900 * 1024;
+
+function aiaDataUrlBytes(src) {
+  const s = String(src || "");
+  const i = s.indexOf(",");
+  if (i < 0) return 0;
+  const body = s.slice(i + 1);
+  return Math.floor((body.length * 3) / 4);
+}
+
+function aiaCanvasJpeg(img) {
+  const w = img.width || img.naturalWidth || 0;
+  const h = img.height || img.naturalHeight || 0;
+  if (!w || !h) return null;
+  const scale = Math.min(1, AIA_PHOTO_SIDE / Math.max(w, h));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(w * scale));
+  canvas.height = Math.max(1, Math.round(h * scale));
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+  /* oq fon: shaffof PNG oqartirilganda ham to'g'ri ko'rinadi */
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  try {
+    return canvas.toDataURL("image/jpeg", AIA_PHOTO_QUALITY);
+  } catch (e) {
+    return null;
+  }
+}
+
+/* file -> {src, bytes} yoki null (o'qib bo'lmadi) */
+function aiaCompressPhoto(file, cb) {
+  let done = false;
+  const finish = function (src) {
+    if (done) return;
+    done = true;
+    cb(src || null);
+  };
+  /* 1) createImageBitmap — iOS Safari'da eng tez va HEIC bilan ham ishlaydi */
+  if (typeof createImageBitmap === "function") {
+    try {
+      createImageBitmap(file).then(function (bmp) {
+        const src = aiaCanvasJpeg(bmp);
+        try { if (bmp.close) bmp.close(); } catch (e) {}
+        if (src) return finish(src);
+        legacy();
+      }).catch(function () { legacy(); });
+      return;
+    } catch (e) { /* pastga tushamiz */ }
+  }
+  legacy();
+  function legacy() {
+    if (done) return;
+    /* 2) FileReader + <img> — barcha brauzerlar, HEIC'ni Safari o'zi ochadi */
+    const reader = new FileReader();
+    reader.onload = function () {
+      const img = new Image();
+      img.onload = function () {
+        const src = aiaCanvasJpeg(img);
+        finish(src);
+      };
+      img.onerror = function () { finish(null); };
+      img.src = String(reader.result || "");
+    };
+    reader.onerror = function () { finish(null); };
+    try { reader.readAsDataURL(file); } catch (e) { finish(null); }
+  }
+}
+
 function aiaAddPhotos(files) {
   const s = aiaAddState();
   const list = Array.prototype.slice.call(files || []);
@@ -21267,15 +21850,24 @@ function aiaAddPhotos(files) {
   const room = AIA_MAX - s.photos.length;
   if (room <= 0) { toast(t("aia.photo_max"), "warn"); return; }
   const slice = list.slice(0, room);
-  let i = 0, added = 0;
+  s.working = true;
+  aiaRepaint();
+  let i = 0, added = 0, failed = 0;
   const next = function () {
     if (i >= slice.length) {
+      s.working = false;
       if (added) toast(t("aia.photo_added", { n: added }));
+      if (failed) toast(t(failed === slice.length ? "aia.photo_unreadable" : "aia.photo_some_unreadable"), "warn");
       aiaRepaint();
       return;
     }
-    readImageResized(slice[i++], 720, function (src, err) {
-      if (!err && src && s.photos.length < AIA_MAX) { s.photos.push(src); added++; }
+    aiaCompressPhoto(slice[i++], function (src) {
+      if (src && s.photos.length < AIA_MAX) {
+        s.photos.push(src);
+        added++;
+      } else {
+        failed++;
+      }
       next();
     });
   };
@@ -21389,6 +21981,121 @@ let AIA_SPEECH = null;
 function aiaSpeechSupported() {
   return !!(window.SpeechRecognition || window.webkitSpeechRecognition);
 }
+
+/* ---------- javobni ovoz bilan o'qish (TTS) ----------
+   Haqiqiy hisobda server o'qiydi (POST /ai/tts → mp3); demo rejimda yoki
+   server javob bermasa — brauzerning o'z ovozi ishlatiladi. */
+let AIA_AUDIO = null;
+let AIA_AUDIO_UNLOCKED = false;
+
+/* iOS Safari faqat foydalanuvchi bosishida ovozga ruxsat beradi: «Yuborish»
+   yoki mikrofon bosilganda audio elementi bir marta «ochib» qo'yiladi. */
+function aiaUnlockAudio() {
+  if (AIA_AUDIO_UNLOCKED) return;
+  try {
+    const a = aiaAudioEl();
+    a.muted = true;
+    const p = a.play();
+    if (p && p.then) p.then(function () { try { a.pause(); a.currentTime = 0; a.muted = false; } catch (e) {} })
+      .catch(function () { try { a.muted = false; } catch (e) {} });
+    AIA_AUDIO_UNLOCKED = true;
+  } catch (e) { /* eski brauzer — speechSynthesis zaxirasi bor */ }
+}
+function aiaAudioEl() {
+  if (!AIA_AUDIO) {
+    AIA_AUDIO = new Audio();
+    AIA_AUDIO.preload = "auto";
+    AIA_AUDIO.setAttribute("playsinline", "");
+  }
+  return AIA_AUDIO;
+}
+
+/* ovozga ketadigan matn: markdown, emoji va belgilar tozalanadi */
+function aiaCleanSpeech(text) {
+  let s = String(text || "");
+  s = s.replace(/```[\s\S]*?```/g, " ");
+  s = s.replace(/[*_#>`~|]+/g, " ");
+  s = s.replace(/https?:\/\/\S+/g, " ");
+  s = s.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, " ");
+  s = s.replace(/[•·–—]+/g, ", ");
+  s = s.replace(/\s+/g, " ").trim();
+  return s.slice(0, 800);
+}
+
+function aiaStopSpeak() {
+  if (AIA_AUDIO) {
+    try { AIA_AUDIO.pause(); AIA_AUDIO.removeAttribute("src"); AIA_AUDIO.load(); } catch (e) {}
+  }
+  try {
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+  } catch (e) {}
+  const s = ui.aiAdd;
+  if (s) s.speaking = -1;
+  document.querySelectorAll(".aia-speak.on").forEach((b) => b.classList.remove("on"));
+  const pill = document.querySelector(".aia-voice");
+  if (pill) pill.classList.remove("talking");
+}
+function aiaTtsLang(text) {
+  const s = String(text || "");
+  if (/[\u3131-\uD79D]/.test(s)) return "ko";
+  if (/[\u0400-\u04FF]/.test(s)) return "ru";
+  if (/\b(the|and|you|with|order|price|stock|sales|today)\b/i.test(s) && !/[\u0400-\u04FF]/.test(s)) return "en";
+  return (state && state.lang) || "uz";
+}
+function aiaBrowserSpeak(text) {
+  try {
+    const synth = window.speechSynthesis;
+    if (!synth) return false;
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(aiaCleanSpeech(text));
+    u.lang = state.lang === "ru" ? "ru-RU" : state.lang === "en" ? "en-US" : "uz-UZ";
+    u.rate = 1.02;
+    u.pitch = 1;
+    u.onend = function () { aiaStopSpeak(); };
+    synth.speak(u);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+function aiaSpeak(text, idx) {
+  const body = aiaCleanSpeech(text);
+  if (!body) return;
+  const s = aiaAddState();
+  /* bir xil javobning tugmasi yana bosilsa — ovoz to'xtaydi */
+  if (s.speaking >= 0 && s.speaking === idx) { aiaStopSpeak(); return; }
+  aiaStopSpeak();
+  s.speaking = typeof idx === "number" ? idx : -1;
+  document.querySelectorAll('.aia-speak[data-i="' + s.speaking + '"]').forEach((b) => b.classList.add("on"));
+  const pill = document.querySelector(".aia-voice");
+  if (pill) pill.classList.add("talking");
+  const live = typeof SVX !== "undefined" && SVX.live && SVX.token && typeof svxAiTts === "function";
+  if (!live) { if (!aiaBrowserSpeak(body)) aiaStopSpeak(); return; }
+  svxAiTts(body, aiaTtsLang(body)).then(function (res) {
+    const url = URL.createObjectURL(res);
+    const audio = aiaAudioEl();
+    audio.src = url;
+    audio.muted = false;
+    audio.onended = function () { aiaStopSpeak(); URL.revokeObjectURL(url); };
+    audio.onerror = function () { URL.revokeObjectURL(url); aiaStopSpeak(); aiaBrowserSpeak(body); };
+    audio.play().catch(function () { URL.revokeObjectURL(url); aiaStopSpeak(); aiaBrowserSpeak(body); });
+  }).catch(function () {
+    aiaStopSpeak();
+    aiaBrowserSpeak(body);
+  });
+}
+function aiaVoiceToggle() {
+  const on = !aiaVoiceOn();
+  aiaSetVoice(on);
+  if (on) toast(t("aia.voice_enabled"));
+  aiaRepaint();
+  if (on) {
+    const s = aiaAddState();
+    const last = s.messages.slice().reverse().find((m) => m.role === "assistant" && m.text);
+    if (last) aiaSpeak(last.text, s.messages.indexOf(last));
+  }
+}
+
 function aiaMicMark() {
   const btn = document.querySelector(".aia-mic");
   const on = !!aiaAddState().listening;
@@ -21401,6 +22108,7 @@ function aiaMicMark() {
 function aiaMicToggle() {
   const s = aiaAddState();
   if (!aiaSpeechSupported()) { toast(t("aia.mic_unsupported"), "warn"); return; }
+  aiaUnlockAudio();
   if (s.listening) {
     try { if (AIA_SPEECH) AIA_SPEECH.stop(); } catch (e) {}
     s.listening = false;
@@ -21420,6 +22128,8 @@ function aiaMicToggle() {
       for (let i = 0; i < ev.results.length; i++) text += ev.results[i][0].transcript;
       text = String(text || "").trim();
       s.input = text;
+      /* mikrofon bilan aytilgan savolga ovozli javob qaytadi */
+      s.voiceNext = !!text;
       const input = document.getElementById("aia-input");
       if (input) {
         input.value = text;
@@ -23032,7 +23742,9 @@ function payPlan(id) {
   }, 900);
 }
 
-function addStaff() {
+/* Yangi xodim: haqiqiy hisobda serverga yoziladi (u o'zi shu email bilan kiradi),
+   demo rejimda qurilmadagi ro'yxatga qo'shiladi. */
+async function addStaff() {
   if (!isOwner()) { toast(t("plan.staff_locked"), "warn"); return; }
   const val = (id) => String((document.getElementById(id) || {}).value || "").trim();
   const name = val("stf-name"), email = val("stf-email"), pass = val("stf-pass"), role = val("stf-role") || "operator";
@@ -23040,10 +23752,43 @@ function addStaff() {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { toast(t("auth.need_email"), "err"); return; }
   if (pass.length < 6) { toast(t("auth.need_pass"), "err"); return; }
   if ((state.staff || []).some((x) => String(x.email).toLowerCase() === email.toLowerCase())) { toast(t("staff.dup"), "err"); return; }
+
+  if (isLiveAccount()) {
+    try {
+      await apiFetch(API_V1 + "/stores/" + encodeURIComponent(SVX.storeCode) + "/team", {
+        method: "POST", store: false,
+        body: { full_name: name, email: email, role: role === "cashier" ? "cashier" : "operator", password: pass }
+      });
+      await svxLoadTeam();
+      closeModal(); render();
+      toast(t("staff.added", { name: name }));
+    } catch (e) {
+      toast(e && e.message ? e.message : t("staff.dup"), "err");
+    }
+    return;
+  }
   state.staff = state.staff || [];
   state.staff.push({ id: "st" + (state.staff.length + 1) + "_" + randHex(2), name: name, role: role, email: email, password: pass, active: true });
   save(); closeModal(); render();
   toast(t("staff.added", { name: name }));
+}
+
+/* Jamoadan chiqarish: haqiqiy hisobda serverdan, demo rejimda qurilmadan */
+async function removeTeamMember(id) {
+  if (isLiveAccount()) {
+    try {
+      await apiFetch(API_V1 + "/stores/" + encodeURIComponent(SVX.storeCode) + "/team/" + encodeURIComponent(id), {
+        method: "DELETE", store: false, timeout: 30000
+      });
+      await svxLoadTeam();
+      render();
+      toast(t("staff.deleted", { name: "" }));
+    } catch (e) {
+      toast(e && e.message ? e.message : t("staff.dup"), "err");
+    }
+    return;
+  }
+  deleteStaff(id);
 }
 
 function deleteStaff(id) {
@@ -23978,6 +24723,13 @@ function onClick(e) {
       break;
     }
     case "aia_send": aiaSend(); break;
+    case "aia_voice": aiaVoiceToggle(); break;
+    case "aia_speak": {
+      const s = aiaAddState();
+      const m = s.messages[parseInt(el.getAttribute("data-i"), 10)];
+      if (m && m.text) aiaSpeak(m.text, parseInt(el.getAttribute("data-i"), 10));
+      break;
+    }
     case "aia_save": aiaSave(); break;
     case "aia_edit": aiaEdit(); break;
     case "aia_go": aiaGo(el.getAttribute("data-route")); break;
@@ -24154,7 +24906,19 @@ function onClick(e) {
       const id = el.getAttribute("data-id");
       if (!isOwner()) { toast(t("plan.staff_locked"), "warn"); break; }
       ui.payPlanId = id; ui.payMethod = ui.payMethod || "card";
+      /* haqiqiy hisob: karta + noyob summa ko'rsatmasi (HumoCard / Card Xabar) */
+      if (isLiveAccount()) { startPlanBankPayment(id); break; }
       openModal(planPayModal(id));
+      break;
+    }
+    case "hc_save": saveHumoCard(); break;
+    case "hc_bot": setHumoCard({ bank_bot: el.getAttribute("data-b") }); break;
+    case "hc_mode": setHumoCard({ mode: el.getAttribute("data-m") }); break;
+    case "hc_test": testBankMessage(); break;
+    case "hc_pay_check": checkPlanBankPayment(true); break;
+    case "hc_fast_pay": {
+      const code = el.getAttribute("data-order");
+      if (code) startOrderBankPayment(code);
       break;
     }
     case "plan_period": ui.planPeriod = el.getAttribute("data-p") || "monthly"; render(); break;
@@ -24181,6 +24945,7 @@ function onClick(e) {
     case "staff_add_open": openModal(staffAddModal()); break;
     case "staff_add_submit": addStaff(); break;
     case "staff_del": openModal(confirmStaffDeleteModal(el.getAttribute("data-id"))); break;
+    case "team_del": removeTeamMember(el.getAttribute("data-id")); break;
     case "staff_del_do": deleteStaff(el.getAttribute("data-id")); break;
     /* tarif to'lovi: karta, Payme, Click, Uzum Bank, Apple Pay, Google Pay */
     case "plan_pay": payPlan(el.getAttribute("data-id")); break;
@@ -24604,11 +25369,150 @@ function onChange(e) {
   }
 }
 
+/* ---------- HumoCard / Card Xabar: karta sozlamalari ---------- */
+async function saveHumoCard() {
+  const el = document.getElementById("hc-card");
+  const card = hcState();
+  const digits = String(el ? el.value : card.last4 || "").replace(/[^0-9]/g, "");
+  if (digits && digits.length !== 4) { toast(t("rcpt.card_bad"), "err"); return; }
+  if (!isLiveAccount()) { toast(t("rcpt.demo_only"), "warn"); return; }
+  try {
+    const out = await svxSetPaymentCard({ card_last4: digits, bank_bot: card.bank_bot, bank_bot_mode: card.mode });
+    state.bankCard = Object.assign({}, state.bankCard, {
+      last4: out.card_last4 || digits, bank_bot: out.bank_bot || card.bank_bot,
+      mode: out.bank_bot_mode || card.mode, live: true
+    });
+    save(); render();
+    toast(t("rcpt.card_saved"));
+  } catch (e) {
+    toast(e && e.message ? e.message : t("rcpt.card_bad"), "err");
+  }
+}
+
+async function setHumoCard(patch) {
+  const card = hcState();
+  const next = Object.assign({}, card, patch);
+  if (!isLiveAccount()) { state.bankCard = next; save(); render(); return; }
+  try {
+    const out = await svxSetPaymentCard({
+      card_last4: next.last4 || "", bank_bot: next.bank_bot, bank_bot_mode: next.mode
+    });
+    state.bankCard = Object.assign({}, next, {
+      last4: out.card_last4 || next.last4, bank_bot: out.bank_bot || next.bank_bot,
+      mode: out.bank_bot_mode || next.mode, live: true
+    });
+  } catch (e) {
+    toast(e && e.message ? e.message : String(e), "err");
+  }
+  save(); render();
+}
+
+/* Bank xabarini sinash: summa va karta to'g'ri o'qilishini ko'rsatadi (tasdiqlamaydi) */
+async function testBankMessage() {
+  const el = document.getElementById("hc-test");
+  const text = String(el ? el.value : "").trim();
+  const out = document.getElementById("hc-test-out");
+  if (!text) { toast(t("hc.test_need"), "warn"); return; }
+  const show = (html) => { if (out) out.innerHTML = html; };
+  if (!isLiveAccount()) {
+    show(t("rcpt.need_live"));
+    return;
+  }
+  try {
+    const res = await svxBankTest(text);
+    const p = res.parsed || {};
+    show(icon("check", 12) + " " + esc(t("hc.test_ok", {
+      amount: fmtNum(Number(p.amount_uzs || 0)), card: p.card_last4 || "—",
+      bank: p.provider === "uzcard" ? "UZCARD" : "HUMO"
+    })));
+  } catch (e) {
+    show(icon("alert", 12) + " " + esc(e && e.message ? e.message : t("hc.test_bad")));
+  }
+}
+
+/* ---------- Tarifni karta orqali to'lash ---------- */
+let HC_POLL = null;
+function stopPlanPoll() {
+  if (HC_POLL) { clearInterval(HC_POLL); HC_POLL = null; }
+}
+async function startPlanBankPayment(planId) {
+  ui.payIntent = null; ui.payIntentLoading = true; ui.payPlanId = planId;
+  openModal(planBankModal());
+  try {
+    const intent = await svxCreateIntent({
+      purpose: "subscription", plan: planId, period: ui.planPeriod === "yearly" ? "yearly" : "monthly"
+    });
+    ui.payIntent = intent;
+    ui.payIntentLoading = false;
+    refreshModal(planBankModal());
+    stopPlanPoll();
+    HC_POLL = setInterval(() => checkPlanBankPayment(false), 5000);
+  } catch (e) {
+    ui.payIntentLoading = false;
+    closeModal();
+    toast(e && e.message ? e.message : t("hc.pay_err"), "err");
+  }
+}
+async function checkPlanBankPayment(manual) {
+  const it = ui.payIntent;
+  if (!it) return;
+  try {
+    const fresh = await svxReadIntent(it.id);
+    ui.payIntent = fresh;
+    if (document.querySelector(".bank-pay")) refreshModal(planBankModal());
+    if (fresh.status === "paid") {
+      stopPlanPoll();
+      toast(t("hc.pay_done_toast"));
+      if (typeof svxLoadData === "function") await svxLoadData({ render: true });
+    } else if (manual) {
+      toast(t("hc.pay_waiting"), "warn");
+    }
+  } catch (e) {
+    if (manual) toast(e && e.message ? e.message : String(e), "err");
+  }
+}
+
+/* Buyurtma uchun karta to'lovi: karta + noyob summa (buyurtma kartasidan ochiladi) */
+async function startOrderBankPayment(orderCode) {
+  try {
+    const intent = await svxCreateIntent({ purpose: "order", order_code: orderCode });
+    ui.payIntent = intent;
+    ui.payIntentLoading = false;
+    openModal(planBankModal());
+    stopPlanPoll();
+    HC_POLL = setInterval(() => checkPlanBankPayment(false), 5000);
+  } catch (e) {
+    toast(e && e.message ? e.message : t("hc.pay_err"), "err");
+  }
+}
+
+/* Super-Admin: tarif to'lovlari qabul qiladigan shaxsiy karta */
+async function admCardSave() {
+  const last4 = String((document.getElementById("adm-card") || {}).value || "").replace(/[^0-9]/g, "");
+  const bot = (document.getElementById("adm-card-bot") || {}).value || "humo";
+  const mode = (document.getElementById("adm-card-mode") || {}).value || "forward";
+  if (last4 && last4.length !== 4) { toast(t("rcpt.card_bad"), "err"); return; }
+  try {
+    const out = await svxAdminSetPaymentCard({ card_last4: last4, bank_bot: bot, mode: mode });
+    ui.admin.card = Object.assign({}, ui.admin.card || {}, out);
+    toast(t("rcpt.card_saved"));
+    render();
+  } catch (e) {
+    toast(e && e.message ? e.message : String(e), "err");
+  }
+}
+
 function onInput(e) {
   const el = e.target;
   if (el.id === "aia-input") {
     /* yozilayotgan matn qoralamada saqlanadi — modal yangilanganda yo'qolmaydi */
     aiaAddState().input = el.value;
+    /* yuborish tugmasi matn yoki rasm bo'lsa faol ko'rinadi (#42904) */
+    const send = document.querySelector(".aia-send");
+    if (send) {
+      const s = aiaAddState();
+      send.classList.toggle("on", !s.busy && !s.working && (!!String(el.value || "").trim() || s.photos.length > 0));
+    }
     /* bo'sh bo'lsa bir qatorli balandlik — placeholder telefonda kesilmaydi */
     el.style.height = el.value ? "auto" : "42px";
     if (el.value) el.style.height = Math.min(96, Math.max(42, el.scrollHeight)) + "px";
