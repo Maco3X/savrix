@@ -25989,9 +25989,12 @@ async function admCardSave() {
   ui.admin.cardSaving = true;
   render();
   try {
-    const out = await svxAdminSetPaymentCard({
-      card_number: number, card_holder: holder, bank_bot: bot, mode: mode
-    });
+    /* raqam bo'sh qoldirilgan bo'lsa mavjud karta saqlanib qoladi (o'chirilmaydi) */
+    const existing = ((ui.admin.card || {}).card_last4) || "";
+    const body = { card_holder: holder, bank_bot: bot, mode: mode };
+    if (number.length === 16) body.card_number = number;
+    else if (existing) body.card_last4 = existing;
+    const out = await svxAdminSetPaymentCard(body);
     ui.admin.card = Object.assign({}, ui.admin.card || {}, out);
     ui.admin.cardEdit = false;
     ui.admin.cardSaving = false;
