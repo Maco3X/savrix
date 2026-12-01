@@ -2816,6 +2816,43 @@ html[data-theme="dark"] .rc-steps li.bad svg{color:var(--danger)}
   .mp-btn{min-width:64px;padding:0 var(--space-3)}
 }
 
+/* ---------- O'rtadagi ko'tarilgan Kassa tugmasi (Uzum uslubi) ----------
+   5 ta band 390px ga bemalol sig'adi: kapsula 2px oraliq, har band 60-66px,
+   o'rtadagi doira 50px. Doira ostida kapsula foni ko'rinmaydi. */
+.mpill-5{gap:0;padding:var(--space-2) 5px}
+.mpill-5 .mp-btn{min-width:0;flex:1 1 0;padding:0 2px}
+.mp-btn-pos{overflow:visible;background:transparent!important;box-shadow:none!important}
+.mp-pos{
+  width:50px;height:50px;border-radius:50%;display:grid;place-items:center;
+  margin-top:-24px;margin-bottom:2px;
+  background:linear-gradient(158deg,#12B981 0%,#059669 52%,#047857 100%);
+  color:#fff;
+  box-shadow:0 10px 22px -6px rgba(4,120,87,.55), 0 0 0 5px var(--surface-2), inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .28s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+.mp-pos-ic{display:flex;line-height:0}
+.mp-btn-pos .mp-lb{color:var(--ink-3);margin-top:1px}
+.mp-btn-pos.on .mp-lb{color:var(--accent);font-weight:750}
+.mp-btn-pos.on .mp-pos{transform:translateY(-2px);box-shadow:0 14px 26px -6px rgba(4,120,87,.62), 0 0 0 5px var(--surface-2), inset 0 1px 0 rgba(255,255,255,.35)}
+.mp-btn-pos:active .mp-pos{transform:scale(.94)}
+html[data-theme="dark"] .mp-pos{box-shadow:0 12px 24px -6px rgba(16,185,129,.5), 0 0 0 5px var(--surface-2), inset 0 1px 0 rgba(255,255,255,.22)}
+@media (max-width:420px){
+  .mpill-5 .mp-btn .mp-lb{font-size:9px;letter-spacing:0}
+}
+@media (max-width:360px){
+  .mp-pos{width:46px;height:46px;margin-top:-21px}
+  .mpill-5 .mp-btn .mp-lb{font-size:8.5px}
+}
+
+/* Telefonda chek kartasi sarlavhasi: ikonka joy egallamaydi — nom va izoh birinchi qatorda */
+@media (max-width:560px){
+  .rcpt-card .card-h .fraud-ic{display:none}
+  .rcpt-card .card-h > div:nth-child(2){flex:1 1 100%}
+  .rcpt-card .card-h .btn{width:100%;justify-content:center}
+  .rcpt-card-row{gap:8px}
+  .rcpt-card-in{width:64px}
+}
+
 /* ---------- Buyurtma: AI kuryer tavsiyasi kartasi ---------- */
 .ai-courier{
   margin:var(--space-3) 0 var(--space-1);border:1px solid var(--emerald-line);border-radius:13px;padding:var(--space-3) var(--space-3);
@@ -5575,6 +5612,84 @@ button.adm-rrow:hover{background:var(--surface-3)}
   .adm-kpi-trio{gap:5px}
 }
 
+/* -------------------- P2P chek tekshiruvi (AI) -------------------- */
+.rcpt-card .card-b{padding-top:var(--space-3)}
+.rcpt-card-row{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-md,14px);
+  background:var(--glass-2);margin-bottom:12px
+}
+.rcpt-card-ic{
+  width:30px;height:30px;flex:0 0 30px;border-radius:9px;display:grid;place-items:center;
+  color:var(--accent);background:var(--accent-soft)
+}
+.rcpt-card-tx{display:flex;flex-direction:column;min-width:0}
+.rcpt-card-tx b{font-size:12.5px}
+.rcpt-card-tx span{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.rcpt-card-in{width:74px;text-align:center;letter-spacing:2px;font-variant-numeric:tabular-nums}
+.rcpt-stats{display:flex;gap:18px;flex-wrap:wrap;margin:2px 0 12px}
+.rcpt-stat{display:flex;flex-direction:column;font-size:11px;color:var(--ink-3)}
+.rcpt-stat b{font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+.rcpt-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r-md,14px);overflow:hidden}
+.rcpt-head,.rcpt-row{
+  display:grid;grid-template-columns:132px minmax(74px,1fr) minmax(84px,.9fr) 62px 92px 104px minmax(0,1.2fr);
+  gap:8px;align-items:center;padding:9px 12px
+}
+.rcpt-head{background:var(--glass-2);font-size:10.5px;text-transform:uppercase;letter-spacing:.4px}
+.rcpt-row{border-top:1px solid var(--line);font-size:12.5px}
+.rcpt-row:hover{background:var(--glass-2)}
+.rcpt-act{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.rcpt-result{
+  border:1px solid var(--line);border-radius:var(--r-md,14px);padding:12px;
+  background:var(--glass-2);display:flex;flex-direction:column;gap:10px
+}
+.rcpt-result.green{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.rcpt-result.red{border-color:color-mix(in srgb,#dc2626 45%,var(--line))}
+.rcpt-result.amber{border-color:color-mix(in srgb,#d97706 45%,var(--line))}
+.rr-top{display:flex;align-items:center;gap:8px}
+.rr-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rr-grid div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rr-grid span{font-size:10.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.3px}
+.rr-grid b{font-size:12.5px;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+.rr-reason{margin:0;font-size:12px;color:var(--ink-2);display:flex;gap:6px;align-items:flex-start}
+.rr-actions{display:flex;gap:8px;flex-wrap:wrap}
+.rcpt-sep{margin:14px 0 8px;font-size:12px;color:var(--ink-2)}
+.rcpt-note{
+  display:flex;align-items:center;gap:8px;font-size:12px;padding:9px 11px;border-radius:11px;
+  border:1px solid var(--line);background:var(--glass-2);margin-bottom:10px;color:var(--ink-2)
+}
+.rcpt-note.amber{border-color:color-mix(in srgb,#d97706 40%,var(--line))}
+.rcpt-note.red{border-color:color-mix(in srgb,#dc2626 40%,var(--line));color:#b91c1c}
+.rcpt-pick{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.rcpt-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.rcpt-prev{
+  border:1px dashed var(--line);border-radius:var(--r-md,14px);min-height:132px;
+  display:grid;place-items:center;overflow:hidden;background:var(--glass-2)
+}
+.rcpt-prev img{max-width:100%;max-height:240px;display:block;border-radius:10px}
+.rcpt-prev-ph{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink-3);font-size:12px}
+.ord-rcpt{
+  border:1px solid var(--line);border-radius:var(--r-md,14px);padding:10px 12px;background:var(--glass-2)
+}
+.orc-head{display:flex;align-items:center;gap:8px;font-size:12.5px;flex-wrap:wrap}
+.orc-reason{margin:6px 0 0}
+.orc-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.ai-quota-chip{gap:6px}
+.ai-quota-card .ai-quota-row{display:flex;align-items:baseline;gap:8px}
+.ai-quota-row b{font-size:26px;font-variant-numeric:tabular-nums}
+.ai-quota-row span{font-size:12px;color:var(--ink-3)}
+.ai-quota-bar{height:8px;border-radius:99px;background:var(--glass-3,var(--glass-2));overflow:hidden;margin-top:8px}
+.ai-quota-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-strong));transition:width .4s ease}
+@media (max-width:900px){
+  .rr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rcpt-head{display:none}
+  .rcpt-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"v st" "oid amt" "card when" "act act";row-gap:5px}
+  .rcpt-v{grid-area:v}.rcpt-st{grid-area:st;justify-self:end}
+  .rcpt-oid{grid-area:oid}.rcpt-amt{grid-area:amt;justify-self:end}
+  .rcpt-card4{grid-area:card}.rcpt-when{grid-area:when;justify-self:end}
+  .rcpt-act{grid-area:act;justify-content:flex-start;margin-top:4px}
+}
+
 </style>
 </head>
 <body>
@@ -5589,6 +5704,73 @@ button.adm-rrow:hover{background:var(--surface-3)}
 /* ============ i18n: O'zbek / English / Русский ============ */
 const I18N = {
   uz: {
+    "rcpt.title": "P2P chek tekshiruvi (AI)",
+    "rcpt.sub": "Mijoz yuborgan chek rasmini yuklang — summa, karta va takrorlanish tekshiriladi",
+    "rcpt.chip_ai": "AI tarifga kiradi",
+    "rcpt.btn_check": "Chekni tekshirish",
+    "rcpt.card_label": "P2P qabul qilinadigan karta",
+    "rcpt.card_none": "Kiritilmagan",
+    "rcpt.card_save": "Saqlash",
+    "rcpt.card_saved": "Karta raqami saqlandi",
+    "rcpt.card_bad": "Kartaning oxirgi 4 raqamini kiriting",
+    "rcpt.empty": "Hozircha chek yuklanmagan — birinchi chekni tekshiring",
+    "rcpt.col.verdict": "Xulosa",
+    "rcpt.col.order": "Buyurtma",
+    "rcpt.col.amount": "Summa",
+    "rcpt.col.card": "Karta",
+    "rcpt.col.time": "Vaqt",
+    "rcpt.col.status": "Holat",
+    "rcpt.v_ok": "Tasdiqlandi",
+    "rcpt.v_mismatch": "Summa mos emas",
+    "rcpt.v_dup": "Takroriy chek",
+    "rcpt.v_unreadable": "O'qilmadi",
+    "rcpt.v_pending": "Tekshirilmagan",
+    "rcpt.approve": "Tasdiqlash",
+    "rcpt.reject": "Rad etish",
+    "rcpt.mark_paid": "Pul tushdi",
+    "rcpt.paid": "To'landi",
+    "rcpt.rejected": "Rad etilgan",
+    "rcpt.waiting": "Kutilmoqda",
+    "rcpt.approved_toast": "To'lov tasdiqlandi — buyurtma To'landi holatiga o'tdi",
+    "rcpt.rejected_toast": "Chek rad etildi — buyurtma to'lanmagan holicha qoldi",
+    "rcpt.modal_title": "Chekni tekshirish",
+    "rcpt.modal_sub": "Rasm yuklang: AI summa va kartani o'qiydi, bir chek ikkinchi marta o'tmaydi",
+    "rcpt.order_label": "Buyurtma (ixtiyoriy)",
+    "rcpt.order_none": "Buyurtmasiz sinov",
+    "rcpt.pick": "Rasm tanlash",
+    "rcpt.pick_hint": "Chek skrinshoti",
+    "rcpt.preview": "Yuklangan chek",
+    "rcpt.pick_first": "Avval chek rasmini tanlang",
+    "rcpt.demo_only": "Chek tekshiruvi haqiqiy hisob bilan ishlaydi",
+    "rcpt.testing": "Tekshirilmoqda…",
+    "rcpt.test_btn": "Tekshirish",
+    "rcpt.ai_read": "AI o'qigan ma'lumot",
+    "rcpt.ai_amount": "Summa",
+    "rcpt.ai_card": "Karta",
+    "rcpt.ai_time": "Vaqt",
+    "rcpt.ai_bank": "Bank / jo'natuvchi",
+    "rcpt.stat_ok": "tasdiqlangan",
+    "rcpt.stat_wait": "kutilmoqda",
+    "rcpt.stat_dup": "takroriy bloklangan",
+    "rcpt.need_live": "Haqiqiy hisobda",
+    "rcpt.ord_block": "P2P chek",
+    "rcpt.ord_none": "Chek yuklanmagan",
+    "rcpt.ord_check": "Chekni tekshirish",
+    "rcpt.hint": "Rasm serverda saqlanmaydi — faqat uning xeshi qoladi (takroriy chekni bloklash uchun).",
+    "ai.quota_chip": "AI: {{left}} / {{limit}} javob qoldi",
+    "ai.quota_over": "AI javoblar tugadi",
+    "ai.quota_title": "AI javoblar limiti",
+    "ai.quota_sub": "AI har bir tarifga kiradi — kalit yoki sozlash kerak emas",
+    "ai.quota_left": "{{limit}} javobdan qolgani",
+    "ai.quota_used": "Bu oy: {{used}} / {{limit}} javob",
+    "ai.quota_plan": "{{plan}} tarif",
+    "ai.quota_upgrade": "Tarifni yangilash",
+    "ai.quota_live": "Serverdagi hisob bilan yangilanadi",
+    "ai.quota_demo": "Demo: haqiqiy hisobda serverdan olinadi",
+    "adm.backup": "Zaxira nusxa (JSON)",
+    "adm.backup_d": "Do'konlar, buyurtmalar va moliya — parol va kalitlar ichida yo'q",
+    "adm.backup_ok": "Zaxira nusxa yuklab olindi",
+    "adm.backup_err": "Zaxira nusxani olib bo'lmadi ({{n}})",
     "app.tagline": "Savdo operatsion tizimi",
     "app.slogan": "Savdo bir joyda. Boshqaruv sizning qo'lingizda.",
     "app.plan": "Business tarif",
@@ -6730,6 +6912,73 @@ const I18N = {
   },
 
   en: {
+    "rcpt.title": "P2P receipt check (AI)",
+    "rcpt.sub": "Upload the receipt the customer sent — amount, card and reuse are checked",
+    "rcpt.chip_ai": "AI included in the plan",
+    "rcpt.btn_check": "Check a receipt",
+    "rcpt.card_label": "Card that receives P2P transfers",
+    "rcpt.card_none": "Not set",
+    "rcpt.card_save": "Save",
+    "rcpt.card_saved": "Card number saved",
+    "rcpt.card_bad": "Enter the last 4 digits of the card",
+    "rcpt.empty": "No receipt yet — check the first one",
+    "rcpt.col.verdict": "Verdict",
+    "rcpt.col.order": "Order",
+    "rcpt.col.amount": "Amount",
+    "rcpt.col.card": "Card",
+    "rcpt.col.time": "Time",
+    "rcpt.col.status": "Status",
+    "rcpt.v_ok": "Verified",
+    "rcpt.v_mismatch": "Amount differs",
+    "rcpt.v_dup": "Receipt reused",
+    "rcpt.v_unreadable": "Unreadable",
+    "rcpt.v_pending": "Not checked",
+    "rcpt.approve": "Approve",
+    "rcpt.reject": "Reject",
+    "rcpt.mark_paid": "Money arrived",
+    "rcpt.paid": "Paid",
+    "rcpt.rejected": "Rejected",
+    "rcpt.waiting": "Waiting",
+    "rcpt.approved_toast": "Payment approved — the order is now Paid",
+    "rcpt.rejected_toast": "Receipt rejected — the order stays unpaid",
+    "rcpt.modal_title": "Check a receipt",
+    "rcpt.modal_sub": "Upload the image: AI reads the amount and card, and one receipt never pays twice",
+    "rcpt.order_label": "Order (optional)",
+    "rcpt.order_none": "Test without an order",
+    "rcpt.pick": "Choose image",
+    "rcpt.pick_hint": "Receipt screenshot",
+    "rcpt.preview": "Uploaded receipt",
+    "rcpt.pick_first": "Choose the receipt image first",
+    "rcpt.demo_only": "Receipt checking works with a live account",
+    "rcpt.testing": "Checking…",
+    "rcpt.test_btn": "Check",
+    "rcpt.ai_read": "What the AI read",
+    "rcpt.ai_amount": "Amount",
+    "rcpt.ai_card": "Card",
+    "rcpt.ai_time": "Time",
+    "rcpt.ai_bank": "Bank / sender",
+    "rcpt.stat_ok": "approved",
+    "rcpt.stat_wait": "waiting",
+    "rcpt.stat_dup": "reused blocked",
+    "rcpt.need_live": "With a live account",
+    "rcpt.ord_block": "P2P receipt",
+    "rcpt.ord_none": "No receipt uploaded",
+    "rcpt.ord_check": "Check a receipt",
+    "rcpt.hint": "The image is not stored on the server — only its hash, to block a reused receipt.",
+    "ai.quota_chip": "AI: {{left}} / {{limit}} replies left",
+    "ai.quota_over": "AI replies used up",
+    "ai.quota_title": "AI reply allowance",
+    "ai.quota_sub": "AI is included in every plan — no key, nothing to set up",
+    "ai.quota_left": "left of {{limit}} replies",
+    "ai.quota_used": "This month: {{used}} / {{limit}} replies",
+    "ai.quota_plan": "{{plan}} plan",
+    "ai.quota_upgrade": "Change plan",
+    "ai.quota_live": "Updates with the live account",
+    "ai.quota_demo": "Demo: comes from the server on a live account",
+    "adm.backup": "Download backup (JSON)",
+    "adm.backup_d": "Stores, orders and finance — no passwords or keys inside",
+    "adm.backup_ok": "Backup downloaded",
+    "adm.backup_err": "Could not download the backup ({{n}})",
     "app.tagline": "Sales operations platform",
     "app.slogan": "Sales in one place. Control in your hands.",
     "app.plan": "Business plan",
@@ -7870,6 +8119,73 @@ const I18N = {
   },
 
   ru: {
+    "rcpt.title": "Проверка P2P-чека (AI)",
+    "rcpt.sub": "Загрузите чек от клиента — проверяются сумма, карта и повторное использование",
+    "rcpt.chip_ai": "AI входит в тариф",
+    "rcpt.btn_check": "Проверить чек",
+    "rcpt.card_label": "Карта для P2P-переводов",
+    "rcpt.card_none": "Не указана",
+    "rcpt.card_save": "Сохранить",
+    "rcpt.card_saved": "Номер карты сохранён",
+    "rcpt.card_bad": "Введите последние 4 цифры карты",
+    "rcpt.empty": "Чеков пока нет — проверьте первый",
+    "rcpt.col.verdict": "Итог",
+    "rcpt.col.order": "Заказ",
+    "rcpt.col.amount": "Сумма",
+    "rcpt.col.card": "Карта",
+    "rcpt.col.time": "Время",
+    "rcpt.col.status": "Статус",
+    "rcpt.v_ok": "Подтверждён",
+    "rcpt.v_mismatch": "Сумма не совпадает",
+    "rcpt.v_dup": "Чек уже использован",
+    "rcpt.v_unreadable": "Не распознан",
+    "rcpt.v_pending": "Не проверен",
+    "rcpt.approve": "Подтвердить",
+    "rcpt.reject": "Отклонить",
+    "rcpt.mark_paid": "Деньги поступили",
+    "rcpt.paid": "Оплачено",
+    "rcpt.rejected": "Отклонён",
+    "rcpt.waiting": "Ожидает",
+    "rcpt.approved_toast": "Оплата подтверждена — заказ перешёл в статус «Оплачено»",
+    "rcpt.rejected_toast": "Чек отклонён — заказ остаётся неоплаченным",
+    "rcpt.modal_title": "Проверка чека",
+    "rcpt.modal_sub": "Загрузите изображение: AI прочитает сумму и карту, один чек не оплатит два заказа",
+    "rcpt.order_label": "Заказ (необязательно)",
+    "rcpt.order_none": "Проверка без заказа",
+    "rcpt.pick": "Выбрать изображение",
+    "rcpt.pick_hint": "Скриншот чека",
+    "rcpt.preview": "Загруженный чек",
+    "rcpt.pick_first": "Сначала выберите изображение чека",
+    "rcpt.demo_only": "Проверка чеков работает с реальным аккаунтом",
+    "rcpt.testing": "Проверяем…",
+    "rcpt.test_btn": "Проверить",
+    "rcpt.ai_read": "Что прочитал AI",
+    "rcpt.ai_amount": "Сумма",
+    "rcpt.ai_card": "Карта",
+    "rcpt.ai_time": "Время",
+    "rcpt.ai_bank": "Банк / отправитель",
+    "rcpt.stat_ok": "подтверждено",
+    "rcpt.stat_wait": "ожидает",
+    "rcpt.stat_dup": "повторов заблокировано",
+    "rcpt.need_live": "С реальным аккаунтом",
+    "rcpt.ord_block": "P2P-чек",
+    "rcpt.ord_none": "Чек не загружен",
+    "rcpt.ord_check": "Проверить чек",
+    "rcpt.hint": "Изображение не хранится на сервере — только его хеш, чтобы блокировать повторный чек.",
+    "ai.quota_chip": "AI: осталось {{left}} / {{limit}} ответов",
+    "ai.quota_over": "Ответы AI закончились",
+    "ai.quota_title": "Лимит ответов AI",
+    "ai.quota_sub": "AI входит в каждый тариф — ключ и настройка не нужны",
+    "ai.quota_left": "осталось из {{limit}} ответов",
+    "ai.quota_used": "В этом месяце: {{used}} / {{limit}} ответов",
+    "ai.quota_plan": "Тариф {{plan}}",
+    "ai.quota_upgrade": "Сменить тариф",
+    "ai.quota_live": "Обновляется по данным аккаунта",
+    "ai.quota_demo": "Демо: на реальном аккаунте данные с сервера",
+    "adm.backup": "Скачать резервную копию (JSON)",
+    "adm.backup_d": "Магазины, заказы и финансы — без паролей и ключей",
+    "adm.backup_ok": "Резервная копия скачана",
+    "adm.backup_err": "Не удалось скачать копию ({{n}})",
     "app.tagline": "Операционная платформа продаж",
     "app.slogan": "Продажи в одном месте. Управление в ваших руках.",
     "app.plan": "Тариф Business",
@@ -9137,6 +9453,67 @@ async function apiFetchOnce(path, opts) {
   }
 }
 
+/* ---------- Platforma AI: tarif limiti va javob (kalit serverda) ---------- */
+function svxAiQuota() {
+  return apiFetch(API_V1 + "/ai/quota", { timeout: 30000 });
+}
+function svxAiChat(turns, system) {
+  return apiFetch(API_V1 + "/ai/chat", { method: "POST", body: { turns: turns, system: system }, timeout: 45000 });
+}
+
+/* ---------- P2P chek tekshiruvi ---------- */
+/* orderCode berilsa — o'sha buyurtma bilan solishtiriladi, berilmasa oddiy sinov */
+function svxVerifyReceipt(imageBase64, orderCode, mime) {
+  const body = { image_base64: imageBase64 };
+  if (mime) body.mime = mime;
+  if (orderCode) body.order_code = orderCode;
+  return apiFetch(API_V1 + "/payments/verify-receipt", { method: "POST", body: body, timeout: 60000 });
+}
+function svxReceipts(limit) {
+  return apiFetch(API_V1 + "/payments/receipts?limit=" + (limit || 20), { timeout: 30000 });
+}
+function svxReceiptDecision(orderCode, action, note) {
+  const path = action === "approve" ? "/confirm-payment" : "/reject-payment";
+  return apiFetch(API_V1 + "/orders/" + encodeURIComponent(orderCode) + path, {
+    method: "POST", body: { note: note || null }, timeout: 30000
+  });
+}
+function svxSaveStoreCard(last4) {
+  return apiFetch(API_V1 + "/stores/" + encodeURIComponent(SVX.storeCode) + "/secrets", {
+    method: "PUT", body: { payment_card_last4: last4 }, store: false, timeout: 30000
+  });
+}
+function svxStoreSecrets() {
+  return apiFetch(API_V1 + "/stores/" + encodeURIComponent(SVX.storeCode) + "/secrets", {
+    store: false, timeout: 30000
+  });
+}
+
+/* ---------- Super-Admin zaxira nusxa (JSON yuklab olish) ---------- */
+async function svxAdminBackup() {
+  const headers = {};
+  if (SVX.token) headers["Authorization"] = "Bearer " + SVX.token;
+  const res = await fetch(API_V1 + "/admin/backup", { headers: headers, cache: "no-store" });
+  if (!res.ok) {
+    let msg = t("adm.backup_err", { n: res.status });
+    try { const j = await res.json(); if (j && j.error && j.error.message) msg = j.error.message; } catch (e) {}
+    const err = new Error(msg);
+    err.status = res.status;
+    throw err;
+  }
+  const blob = await res.blob();
+  const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "savrix-backup-" + stamp + ".json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  return true;
+}
+
 /* ---------- Health + CORS tekshiruvi ---------- */
 async function svxHealth() {
   try {
@@ -9564,12 +9941,22 @@ async function svxLoadData(opts) {
        eski qurilmada saqlanib qolgan «Ulangan» belgilari tozalanadi */
     if (typeof svxNormalizeConnectors === "function") svxNormalizeConnectors();
     if (!SVX.storeCode) SVX.storeCode = me.active_store || (SVX.stores[0] && SVX.stores[0].store_code) || null;
-    const [prods, ords, moves] = await Promise.all([
+    const [prods, ords, moves, receiptPage, quota, secrets] = await Promise.all([
       apiFetch(API_V1 + "/products?limit=200"),
       apiFetch(API_V1 + "/orders?limit=200"),
-      apiFetch(API_V1 + "/inventory/movements?limit=100").catch(() => [])
+      apiFetch(API_V1 + "/inventory/movements?limit=100").catch(() => []),
+      /* P2P cheklar, AI limiti va do'kon kartasi — yiqilsa sahifa ochilishiga xalal bermaydi */
+      apiFetch(API_V1 + "/payments/receipts?limit=20").catch(() => null),
+      apiFetch(API_V1 + "/ai/quota").catch(() => null),
+      apiFetch(API_V1 + "/stores/" + encodeURIComponent(SVX.storeCode || "") + "/secrets", { store: false }).catch(() => null)
     ]);
     svxPatchState(prods.items || [], ords.items || [], moves || []);
+    if (receiptPage) state.receipts = receiptPage.items || [];
+    if (quota) state.aiQuota = Object.assign({}, state.aiQuota, {
+      used: quota.used, limit: quota.limit, remaining: quota.remaining,
+      exhausted: quota.exhausted, plan: quota.plan, live: true
+    });
+    if (secrets) state.storeCard = { last4: secrets.payment_card_last4 || "", live: true };
     SVX.lastSync = ts();
     SVX.lastError = "";
     svxLS(SVX_STORE_KEY, SVX.storeCode || "");
@@ -10504,12 +10891,9 @@ const SEED = {
   },
 
   connectors: [
-    /* Faqat haqiqatan ulangan kanal «Ulangan» turadi. AI va to'lov provayderlari hali
-       ulanmagan: «Ulangan»/«Uzish» o'rniga «Ulanmagan» va faqat «Ulash» tugmasi ko'rinadi. */
-    { id: "gemini",   cat: "ai",       name: "Google Gemini",  short: "G", color: "var(--info-strong)", connected: false,  meta: "gemini-3.5-flash-lite · gemini-3.8-flash", sync: "—" },
-    { id: "groq",     cat: "ai",       name: "Groq",           short: "Gq", color: "var(--danger-strong)", connected: false, meta: "openai/gpt-oss-120b · gpt-oss-20b", sync: "—" },
-    { id: "openai",   cat: "ai",       name: "ChatGPT / OpenAI", short: "AI", color: "var(--accent-strong)", connected: false, meta: "gpt-4o · gpt-4o-mini", sync: "—" },
-    { id: "claude",   cat: "ai",       name: "Claude",         short: "C", color: "var(--warn-strong)", connected: false, meta: "claude-3.5-sonnet", sync: "—" },
+    /* AI model provayderlari (Gemini, Groq, ChatGPT, Claude) do'kon egasiga
+       ko'rinmaydi: AI har bir tarifga kiradi va platforma kaliti bilan serverda
+       ishlaydi. Bu yerda faqat biznes kanallari va to'lovlar turadi. */
     { id: "instagram",cat: "channels", name: "Instagram Direct", short: "IG", color: "var(--ch-ig)", connected: false,  meta: "Meta Graph API · webhook", sync: "—" },
     { id: "telegram", cat: "channels", name: "Telegram Bot",   short: "TG", color: "var(--ch-tg)", connected: true,  meta: "Bot API · webhook", sync: "hozir" },
     { id: "telegrambiz", cat: "channels", name: "Telegram Shaxsiy / Business", short: "TB", color: "var(--ch-tgb)", connected: false, meta: "Business API · shaxsiy akkaunt · MTProto", sync: "—" },
@@ -11009,6 +11393,9 @@ function aiStoreName() {
   return a.storeName || (state.business && state.business.name) || "SAVRIX";
 }
 function aiHasKey() {
+  /* AI tarifga kiradi: haqiqiy hisobda javobni server beradi (kalit serverda).
+     Demo prototipda kalit bo'lmasa — skriptli demo javob ishlaydi. */
+  if (typeof SVX !== "undefined" && SVX.live && SVX.token) return true;
   const a = state.aiSettings || {};
   return !!String(a.apiKey || "").trim();
 }
@@ -11077,11 +11464,27 @@ function aiHttpError(status) {
 /* turns: [{role:"user"|"model", text}] — system: aiSystemPrompt() */
 async function aiGenerate(turns, system) {
   const a = state.aiSettings || {};
+  const historyTurns = (turns || []).filter((x) => x && x.text).slice(-12);
+  /* Haqiqiy hisob: kalit serverda — javob savrix-api orqali keladi va shu
+     javob tarif limitidan bittasini sarflaydi. */
+  if (typeof SVX !== "undefined" && SVX.live && SVX.token && typeof svxAiChat === "function") {
+    const out = await svxAiChat(
+      historyTurns.map((x) => ({ role: x.role === "model" ? "model" : "user", text: String(x.text) })),
+      system
+    );
+    if (out && out.quota && typeof state !== "undefined") {
+      state.aiQuota = Object.assign({}, state.aiQuota, {
+        used: out.quota.used, limit: out.quota.limit, remaining: out.quota.remaining,
+        exhausted: out.quota.exhausted, live: true
+      });
+    }
+    return { text: String(out.reply || "").trim(), provider: out.provider || "platform", model: out.model || "" };
+  }
   const key = String(a.apiKey || "").trim();
   if (!key) { const e = new Error(t("ai.key_missing")); e.code = "no_key"; throw e; }
   const provider = aiProvider();
   const model = aiModel();
-  const history = (turns || []).filter((x) => x && x.text).slice(-12);
+  const history = historyTurns.slice();
   while (history.length && history[0].role === "model") history.shift();
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 30000);
@@ -11675,6 +12078,10 @@ function migratePlans(s) {
     if (typeof aiModelList === "function" && (!s.aiSettings.model || aiModelList(s.aiSettings.provider).indexOf(s.aiSettings.model) < 0))
       s.aiSettings.model = aiModelList(s.aiSettings.provider)[0];
   }
+  /* Tarifning AI javobi va P2P chek tekshiruvlari (haqiqiy hisobda serverdan) */
+  if (!s.aiQuota) s.aiQuota = { used: 0, limit: 0, remaining: 0, exhausted: false, live: false, plan: "start" };
+  if (!Array.isArray(s.receipts)) s.receipts = [];
+  if (!s.storeCard) s.storeCard = { last4: "", live: false };
 }
 
 /* avvalgi localStorage holatiga Reels demosini qo'shadi: yangi mahsulot va ikkita suhbat */
@@ -12604,12 +13011,16 @@ function railActive() {
 
 function sidebarHTML() {
   const curPlan = currentPlan();
+  /* Haqiqiy hisobda javoblar soni serverdan keladi (state.aiQuota) — tarif kartasi
+     o'sha raqamni ko'rsatadi, aks holda demo qiymat qoladi */
+  const liveQ = state.aiQuota && state.aiQuota.live ? state.aiQuota : null;
   const sidePrice = curPlan.payg ? t("plan.payg_short") : fmtMoney(curPlan.price) + t("plan.per_month");
-  const sideTotal = (curPlan.aiLimit || 0) + (curPlan.extra || 0) + (curPlan.rollover || 0);
-  const sidePct = curPlan.payg ? walletPct() : Math.min(100, Math.round((curPlan.used / Math.max(1, sideTotal)) * 100));
+  const sideTotal = liveQ ? (liveQ.limit || 0) : (curPlan.aiLimit || 0) + (curPlan.extra || 0) + (curPlan.rollover || 0);
+  const sideUsed = liveQ ? (liveQ.used || 0) : curPlan.used;
+  const sidePct = curPlan.payg ? walletPct() : Math.min(100, Math.round((sideUsed / Math.max(1, sideTotal)) * 100));
   const sideUsage = curPlan.payg
     ? t("side.balance", { sum: fmtMoney(state.wallet.balance) })
-    : t("side.ai_used", { used: fmtNum(curPlan.used), limit: fmtNum(sideTotal) });
+    : t("side.ai_used", { used: fmtNum(sideUsed), limit: fmtNum(sideTotal) });
   const items = NAV.map((group) => {
     const allowed = group.items.filter((it) => navAllowed(it.id));
     if (!allowed.length) return "";
@@ -12722,28 +13133,35 @@ function adminMobileBarHTML() {
 }
 
 /* ---------------- mobil pastki suzuvchi shisha kapsula ---------------- */
-/* Telefon va planshet (<= 1024px): 4 tugma — Panel · Chat · Buyurtma · Boshqa.
-   Kompyuterda (> 1024px) kapsula ko'rinmaydi, chap yon menyu ishlaydi. */
+/* Telefon va planshet (<= 1024px): 5 tugma — Panel · Chat · (Kassa) · Buyurtma · Boshqa.
+   Kassa o'rtada, doira shaklida ko'tarilgan yashil tugma (Uzum Bank uslubi):
+   egasi bir bosishda kassaga o'tadi. Kompyuterda (> 1024px) kapsula ko'rinmaydi. */
 function mobileBarHTML() {
   const onMore = ui.page !== "dashboard" && ui.page !== "inbox" && ui.page !== "orders" && ui.page !== "pos";
-  /* operator/kassir uchun Chat o'rniga o'z asosiy ish vositasi turadi:
-     kassir telefonda bir bosishda Kassa (POS) ga o'tadi */
-  const mid = roleCan("inbox")
-    ? { page: "inbox", ic: "inbox", lb: "mbar.chat", on: ui.page === "inbox", badge: unreadTotal(), tone: "" }
-    : { page: "pos", ic: "cash", lb: "mbar.pos", on: ui.page === "pos" };
-  const items = [
-    { page: "dashboard", ic: "dashboard", lb: "mbar.panel", on: ui.page === "dashboard" },
-    mid,
+  const left = [{ page: "dashboard", ic: "dashboard", lb: "mbar.panel", on: ui.page === "dashboard" }];
+  if (roleCan("inbox")) {
+    left.push({ page: "inbox", ic: "inbox", lb: "mbar.chat", on: ui.page === "inbox", badge: unreadTotal(), tone: "" });
+  }
+  const mid = { page: "pos", ic: "cash", lb: "mbar.pos", on: ui.page === "pos", raised: true };
+  const right = [
     { page: "orders", ic: "orders", lb: "mbar.order", on: ui.page === "orders", badge: pendingOrders(), tone: "warn" },
     { page: "more", ic: "dots", lb: "mbar.more", on: onMore }
-  ].filter((it) => roleCan(it.page));
-  return '<nav class="mpill" id="mpill" role="navigation" aria-label="' + esc(t("mbar.aria")) + '">' +
-    items.map((it) =>
-      '<button type="button" class="mp-btn' + (it.on ? " on" : "") + '" data-act="mbar" data-page="' + it.page + '"' +
+  ];
+  const items = left.concat([mid], right).filter((it) => roleCan(it.page));
+  return '<nav class="mpill mpill-5" id="mpill" role="navigation" aria-label="' + esc(t("mbar.aria")) + '">' +
+    items.map((it) => {
+      if (it.raised) {
+        return '<button type="button" class="mp-btn mp-btn-pos' + (it.on ? " on" : "") + '" data-act="mbar" data-page="' + it.page + '"' +
+          (it.on ? ' aria-current="page"' : "" ) + ' title="' + esc(t(it.lb)) + '" aria-label="' + esc(t(it.lb)) + '">' +
+          '<span class="mp-pos"><span class="mp-pos-ic">' + icon(it.ic, 22) + "</span></span>" +
+          '<span class="mp-lb">' + esc(t(it.lb)) + "</span></button>";
+      }
+      return '<button type="button" class="mp-btn' + (it.on ? " on" : "") + '" data-act="mbar" data-page="' + it.page + '"' +
         (it.on ? ' aria-current="page"' : "") + ' title="' + esc(it.badge && it.page === "inbox" ? t("mbar.chat_tip", { n: it.badge }) : t(it.lb)) + '">' +
         '<span class="mp-ic">' + icon(it.ic, 19) + "</span>" +
         (it.badge ? '<span class="mp-badge' + (it.tone ? " " + it.tone : "") + '">' + it.badge + "</span>" : "") +
-        '<span class="mp-lb">' + esc(t(it.lb)) + "</span></button>").join("") +
+        '<span class="mp-lb">' + esc(t(it.lb)) + "</span></button>";
+    }).join("") +
     "</nav>";
 }
 
@@ -14333,7 +14751,8 @@ function heroBento(k, delta) {
     sparkSVG() +
     '<div class="hero-actions">' +
       '<button class="pill-btn dark" data-act="nav" data-page="inbox">' + icon("inbox", 15) + esc(t("dash.hero.chat")) + "</button>" +
-      '<button class="pill-btn line" data-act="intake_open">' + icon("plus", 15) + esc(t("dash.hero.quick")) + "</button>" +
+      /* «AI bilan tezkor qo'shish» olib tashlandi: Kassa endi mobil pastki panelning
+         o'rtasida turadi (Macho #42015) */
     "</div>" +
     '<div class="ch-panel"><div class="ch-panel-h"><span>' + esc(t("dash.hero.channels")) + '</span><span class="spacer"></span><span>' + esc(t("dash.hero.active", { n: activeN })) + "</span></div>" +
       '<div class="ch-mini-row">' + minis + "</div></div></section>";
@@ -16523,6 +16942,280 @@ function fraudEscalate(id) {
   toast(t("fraud.escalated_toast", { id: id }), "warn", true);
 }
 
+/* ---------------- P2P chek: haqiqiy AI tekshiruvi (server) ---------------- */
+const RCPT_VERDICT = {
+  verified: { k: "rcpt.v_ok", cls: "green", ic: "check" },
+  mismatch: { k: "rcpt.v_mismatch", cls: "red", ic: "alert" },
+  duplicate: { k: "rcpt.v_dup", cls: "red", ic: "shield" },
+  unreadable: { k: "rcpt.v_unreadable", cls: "amber", ic: "alert" },
+  pending: { k: "rcpt.v_pending", cls: "slate", ic: "clock" }
+};
+
+function rcptUi() {
+  if (!ui.rcpt) ui.rcpt = { order: null, image: null, name: "", busy: false, result: null, err: "" };
+  return ui.rcpt;
+}
+function rcptVerdict(v) { return RCPT_VERDICT[v] || RCPT_VERDICT.pending; }
+function rcptChip(r) {
+  const v = rcptVerdict(r && r.verdict);
+  return '<span class="chip ' + v.cls + '"><i></i>' + esc(t(v.k)) + "</span>";
+}
+function rcptStatusChip(r) {
+  if (!r) return '<span class="chip slate">' + esc(t("rcpt.v_pending")) + "</span>";
+  if (r.status === "approved") return '<span class="chip green">' + icon("check", 11) + esc(t("rcpt.paid")) + "</span>";
+  if (r.status === "rejected") return '<span class="chip red">' + icon("x", 11) + esc(t("rcpt.rejected")) + "</span>";
+  return '<span class="chip amber"><i></i>' + esc(t("rcpt.waiting")) + "</span>";
+}
+function receiptForOrder(code) {
+  if (!code) return null;
+  return (state.receipts || []).find((r) => r.order_code === code) || null;
+}
+
+/* Do'kon kartasi: P2P pul tushadigan kartaning oxirgi 4 raqami */
+function rcptCardRowHTML() {
+  const c = state.storeCard || {};
+  const live = !!(SVX && SVX.live && SVX.token);
+  return '<div class="rcpt-card-row">' +
+    '<span class="rcpt-card-ic">' + icon("card", 15) + "</span>" +
+    '<span class="rcpt-card-tx"><b>' + esc(t("rcpt.card_label")) + "</b>" +
+      "<span>" + (c.last4 ? "•••• " + esc(c.last4) : esc(t("rcpt.card_none"))) + "</span></span>" +
+    '<span class="spacer"></span>' +
+    (live
+      ? '<input class="input rcpt-card-in" id="rcpt-card" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4821" value="' + esc(c.last4 || "") + '" aria-label="' + esc(t("rcpt.card_label")) + '">' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-act="rcpt_card_save">' + icon("check", 13) + esc(t("rcpt.card_save")) + "</button>"
+      : '<span class="chip slate">' + esc(t("rcpt.need_live")) + "</span>") +
+    "</div>";
+}
+
+function receiptRowHTML(r) {
+  const code = r.order_code || "";
+  const pending = r.status === "pending";
+  return '<div class="rcpt-row" data-rcpt="' + esc(r.id) + '">' +
+    '<span class="rcpt-v">' + rcptChip(r) + "</span>" +
+    '<span class="rcpt-oid mono">' + esc(code || "—") + "</span>" +
+    '<span class="rcpt-amt b">' + (r.amount_uzs != null ? fmtMoney(Number(r.amount_uzs)) : "—") + "</span>" +
+    '<span class="rcpt-card4 tiny muted">' + (r.card_last4 ? "••••" + esc(r.card_last4) : "—") + "</span>" +
+    '<span class="rcpt-when tiny muted nowrap">' + esc(fmtDate(Date.parse(r.created_at) || ts())) + "</span>" +
+    '<span class="rcpt-st">' + rcptStatusChip(r) + "</span>" +
+    '<span class="rcpt-act">' + (pending && code
+      ? '<button type="button" class="btn btn-soft btn-sm" data-act="rcpt_approve" data-order="' + esc(code) + '">' + icon("check", 12) + esc(t("rcpt.approve")) + "</button>" +
+        '<button type="button" class="btn btn-ghost btn-sm" data-act="rcpt_reject" data-order="' + esc(code) + '">' + icon("x", 12) + esc(t("rcpt.reject")) + "</button>"
+      : "") + "</span></div>";
+}
+
+function receiptCardHTML() {
+  const list = (state.receipts || []).slice(0, 8);
+  const pending = (state.receipts || []).filter((r) => r.status === "pending").length;
+  const approved = (state.receipts || []).filter((r) => r.status === "approved").length;
+  const dups = (state.receipts || []).filter((r) => r.verdict === "duplicate").length;
+  return '<div class="card rcpt-card mt16" id="receipts">' +
+    '<div class="card-h fraud-h">' +
+      '<div class="fraud-ic">' + icon("shield", 18) + "</div>" +
+      "<div><h2>" + esc(t("rcpt.title")) + "</h2><p>" + esc(t("rcpt.sub")) + "</p></div>" +
+      '<div class="spacer"></div>' +
+      '<span class="chip green"><i></i>' + esc(t("rcpt.chip_ai")) + "</span>" +
+      (pending ? '<span class="chip amber"><i></i>' + pending + " " + esc(t("rcpt.stat_wait")) + "</span>" : "") +
+      '<button type="button" class="btn btn-soft btn-sm" data-act="rcpt_open">' + icon("image", 13) + esc(t("rcpt.btn_check")) + "</button>" +
+    "</div>" +
+    '<div class="card-b">' +
+      rcptCardRowHTML() +
+      '<div class="rcpt-stats">' +
+        '<span class="rcpt-stat"><b>' + fmtNum(approved) + "</b>" + esc(t("rcpt.stat_ok")) + "</span>" +
+        '<span class="rcpt-stat"><b>' + fmtNum(pending) + "</b>" + esc(t("rcpt.stat_wait")) + "</span>" +
+        '<span class="rcpt-stat"><b>' + fmtNum(dups) + "</b>" + esc(t("rcpt.stat_dup")) + "</span>" +
+      "</div>" +
+      (list.length
+        ? '<div class="rcpt-list"><div class="rcpt-head tiny muted"><span>' + esc(t("rcpt.col.verdict")) + "</span><span>" + esc(t("rcpt.col.order")) + "</span><span>" + esc(t("rcpt.col.amount")) + "</span><span>" + esc(t("rcpt.col.card")) + "</span><span>" + esc(t("rcpt.col.time")) + "</span><span>" + esc(t("rcpt.col.status")) + "</span><span></span></div>" +
+          list.map(receiptRowHTML).join("") + "</div>"
+        : '<div class="empty">' + esc(t("rcpt.empty")) + "</div>") +
+    "</div></div>";
+}
+
+/* Natija bloki: AI nima o'qidi va hukm */
+function rcptResultHTML(r) {
+  if (!r) return "";
+  const v = rcptVerdict(r.verdict);
+  return '<div class="rcpt-result ' + v.cls + '">' +
+    '<div class="rr-top">' + rcptChip(r) + '<span class="spacer"></span>' + rcptStatusChip(r) + "</div>" +
+    '<div class="rr-grid">' +
+      '<div><span>' + esc(t("rcpt.ai_amount")) + "</span><b>" + (r.amount_uzs != null ? fmtMoney(Number(r.amount_uzs)) : "—") + "</b></div>" +
+      '<div><span>' + esc(t("rcpt.ai_card")) + "</span><b>" + (r.card_last4 ? "••••" + esc(r.card_last4) : "—") + "</b></div>" +
+      '<div><span>' + esc(t("rcpt.ai_time")) + "</span><b>" + esc(r.receipt_time || "—") + "</b></div>" +
+      '<div><span>' + esc(t("rcpt.ai_bank")) + "</span><b>" + esc(r.sender_or_bank || "—") + "</b></div>" +
+    "</div>" +
+    (r.reason ? '<p class="rr-reason">' + icon("alert", 12) + " " + esc(r.reason) + "</p>" : "") +
+    (r.order_code && r.status === "pending"
+      ? '<div class="rr-actions">' +
+        '<button type="button" class="btn btn-primary btn-sm" data-act="rcpt_approve" data-order="' + esc(r.order_code) + '">' + icon("check", 13) + esc(t("rcpt.approve")) + "</button>" +
+        '<button type="button" class="btn btn-ghost btn-sm" data-act="rcpt_reject" data-order="' + esc(r.order_code) + '">' + icon("x", 13) + esc(t("rcpt.reject")) + "</button>" +
+        "</div>"
+      : "") +
+    "</div>";
+}
+
+function receiptCheckModal() {
+  const u = rcptUi();
+  const live = !!(SVX && SVX.live && SVX.token);
+  const options = '<option value="">' + esc(t("rcpt.order_none")) + "</option>" +
+    (state.orders || []).filter((o) => o.api_code && o.status !== "cancelled")
+      .slice(0, 30)
+      .map((o) => '<option value="' + esc(o.api_code) + '"' + (u.order === o.api_code ? " selected" : "") + ">" + esc(o.num) + " · " + esc(fmtMoney(orderTotal(o))) + "</option>").join("");
+  return '<div class="modal rcpt-modal" role="dialog" aria-modal="true">' +
+    '<div class="modal-h"><div><h3>' + esc(t("rcpt.modal_title")) + "</h3><p>" + esc(t("rcpt.modal_sub")) + "</p></div>" +
+      '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b">' +
+      (live ? "" : '<div class="rcpt-note amber">' + icon("lock", 13) + " " + esc(t("rcpt.demo_only")) + "</div>") +
+      '<label class="field"><span>' + esc(t("rcpt.order_label")) + '</span><select class="select" id="rcpt-order"' + (live ? "" : " disabled") + ">" + options + "</select></label>" +
+      '<div class="rcpt-pick">' +
+        '<button type="button" class="btn btn-soft btn-block" data-act="rcpt_pick"' + (live ? "" : " disabled") + ">" + icon("image", 15) + esc(t("rcpt.pick")) + "</button>" +
+        '<input type="file" id="rcpt-file" class="rcpt-file" accept="image/png,image/jpeg,image/webp" aria-hidden="true" tabindex="-1">' +
+        '<div class="rcpt-prev" id="rcpt-prev">' + (u.image
+          ? '<img src="' + esc(u.image) + '" alt="' + esc(t("rcpt.preview")) + '">'
+          : '<span class="rcpt-prev-ph">' + icon("image", 22) + "<b>" + esc(t("rcpt.pick_hint")) + "</b></span>") + "</div>" +
+      "</div>" +
+      (u.err ? '<div class="rcpt-note red">' + icon("alert", 13) + " " + esc(u.err) + "</div>" : "") +
+      (u.busy ? '<div class="rcpt-note">' + icon("refresh", 13) + " " + esc(t("rcpt.testing")) + "</div>" : "") +
+      (u.result ? '<div class="rcpt-sep"><b>' + esc(t("rcpt.ai_read")) + "</b></div>" + rcptResultHTML(u.result) : "") +
+      '<p class="hint" style="margin-top:10px">' + icon("shield", 11) + " " + esc(t("rcpt.hint")) + "</p>" +
+    "</div>" +
+    '<div class="modal-f">' +
+      '<button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.close")) + "</button>" +
+      '<button class="btn btn-primary' + (u.busy ? " is-busy" : "") + '" data-act="rcpt_verify"' + (u.busy || !live ? " disabled" : "") + ">" + icon("image", 15) + esc(t("rcpt.test_btn")) + "</button>" +
+    "</div></div>";
+}
+
+/* Order kartasi ichidagi chek qatori */
+function orderReceiptBlock(o) {
+  const code = o && o.api_code;
+  const r = receiptForOrder(code);
+  const live = !!(SVX && SVX.live && SVX.token);
+  return '<div class="ord-rcpt mt12">' +
+    '<div class="orc-head">' + icon("shield", 13) + "<b>" + esc(t("rcpt.ord_block")) + "</b>" +
+      '<span class="spacer"></span>' + (r ? rcptChip(r) + " " + rcptStatusChip(r) : '<span class="chip slate">' + esc(t("rcpt.ord_none")) + "</span>") + "</div>" +
+    (r && r.reason ? '<p class="orc-reason tiny muted">' + esc(r.reason) + "</p>" : "") +
+    (code
+      ? '<div class="orc-actions">' +
+        '<button type="button" class="btn btn-soft btn-sm" data-act="rcpt_open" data-order="' + esc(code) + '">' + icon("image", 12) + esc(t("rcpt.ord_check")) + "</button>" +
+        (r && r.status === "pending"
+          ? '<button type="button" class="btn btn-primary btn-sm" data-act="rcpt_approve" data-order="' + esc(code) + '">' + icon("check", 12) + esc(t("rcpt.approve")) + "</button>" +
+            '<button type="button" class="btn btn-ghost btn-sm" data-act="rcpt_reject" data-order="' + esc(code) + '">' + icon("x", 12) + esc(t("rcpt.reject")) + "</button>"
+          : o.payment.status !== "paid" && live
+            ? '<button type="button" class="btn btn-ghost btn-sm" data-act="rcpt_approve" data-order="' + esc(code) + '">' + icon("check", 12) + esc(t("rcpt.mark_paid")) + "</button>"
+            : "") +
+        "</div>"
+      : "") +
+    "</div>";
+}
+
+/* Rasm: telefon suratini ham serverga sig'adigan o'lchamga keltiradi (1400px, JPEG) */
+function rcptReadImage(file, done) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    const raw = String(reader.result || "");
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const MAX = 1400;
+        const scale = Math.min(1, MAX / Math.max(img.width || 1, img.height || 1));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        done(canvas.toDataURL("image/jpeg", 0.82));
+      } catch (e) { done(raw); }
+    };
+    img.onerror = () => done(raw);
+    img.src = raw;
+  };
+  reader.onerror = () => done("");
+  reader.readAsDataURL(file);
+}
+
+async function rcptVerify() {
+  const u = rcptUi();
+  if (u.busy) return;
+  if (!u.image) { toast(t("rcpt.pick_first"), "err"); return; }
+  if (!(SVX && SVX.live && SVX.token)) { toast(t("rcpt.demo_only"), "warn"); return; }
+  u.busy = true; u.err = "";
+  refreshModal(receiptCheckModal());
+  try {
+    const out = await svxVerifyReceipt(u.image, u.order || null);
+    u.result = out.receipt;
+    const list = (state.receipts || []).filter((r) => r.id !== out.receipt.id);
+    list.unshift(out.receipt);
+    state.receipts = list;
+    if (out.order_code) {
+      const ord = (state.orders || []).find((o) => o.api_code === out.order_code);
+      if (ord && out.payment_status) ord.payment = Object.assign({}, ord.payment, { status: out.payment_status === "paid" ? "paid" : "none" });
+    }
+    save();
+  } catch (e) {
+    u.err = e && e.message ? e.message : String(e);
+  }
+  u.busy = false;
+  refreshModal(receiptCheckModal());
+  render();
+}
+
+async function rcptDecision(orderCode, action) {
+  if (!orderCode) return;
+  if (!(SVX && SVX.live && SVX.token)) { toast(t("rcpt.demo_only"), "warn"); return; }
+  try {
+    const row = await svxReceiptDecision(orderCode, action);
+    const list = (state.receipts || []).filter((r) => r.id !== row.id);
+    list.unshift(row);
+    state.receipts = list;
+    const ord = (state.orders || []).find((o) => o.api_code === orderCode);
+    if (ord) ord.payment = Object.assign({}, ord.payment, { status: action === "approve" ? "paid" : "none" });
+    const u = rcptUi();
+    if (u.result && u.result.order_code === orderCode) u.result = row;
+    save();
+    toast(t(action === "approve" ? "rcpt.approved_toast" : "rcpt.rejected_toast"), action === "approve" ? "ok" : "warn");
+  } catch (e) {
+    toast(e && e.message ? e.message : String(e), "err");
+  }
+  if (document.querySelector(".rcpt-modal")) refreshModal(receiptCheckModal());
+  render();
+}
+
+async function rcptSaveCard() {
+  const el = document.getElementById("rcpt-card");
+  const digits = String(el ? el.value : "").replace(/[^0-9]/g, "");
+  if (digits.length !== 4) { toast(t("rcpt.card_bad"), "err"); if (el) el.focus(); return; }
+  if (!(SVX && SVX.live && SVX.token)) { toast(t("rcpt.demo_only"), "warn"); return; }
+  try {
+    const out = await svxSaveStoreCard(digits);
+    state.storeCard = { last4: out.payment_card_last4 || digits, live: true };
+    save(); render();
+    toast(t("rcpt.card_saved"));
+  } catch (e) {
+    toast(e && e.message ? e.message : String(e), "err");
+  }
+}
+
+/* Modal ichidagi fayl tanlash va buyurtma tanlovi (refreshModal DOMni yangilaydi) */
+function rcptWire() {
+  const u = rcptUi();
+  const f = document.getElementById("rcpt-file");
+  if (f) {
+    f.onchange = () => {
+      const file = f.files && f.files[0];
+      if (!file) return;
+      rcptReadImage(file, (data) => {
+        if (!data) { toast(t("rcpt.pick_first"), "err"); return; }
+        u.image = data;
+        u.name = file.name || "chek.jpg";
+        u.result = null;
+        u.err = "";
+        refreshModal(receiptCheckModal());
+        rcptWire();
+      });
+    };
+  }
+  const sel = document.getElementById("rcpt-order");
+  if (sel) sel.onchange = () => { u.order = sel.value || null; };
+}
+
 /* ---------------- payments ---------------- */
 PAGES.payments = function () {
   const providers = PAY_PROVIDERS;
@@ -16555,7 +17248,7 @@ PAGES.payments = function () {
       '<button class="btn btn-ghost btn-sm" data-act="provider_open" data-id="' + pr.id + '">' + esc(t("dash.pay.open")) + icon("chevright", 12) + "</button></div></div></div>";
   }).join("") + "</div>" +
 
-  fraudBlockHTML() +
+  (((typeof SVX !== "undefined" && SVX.live && SVX.token) ? receiptCardHTML() : fraudBlockHTML())) +
 
   '<div class="grid g3 mt16">' +
     kpiCard("cash", t("pay.total_in"), fmtMoney(collected), "#ECFDF5", "#047857") +
@@ -17484,7 +18177,7 @@ PAGES.ai = function () {
   const tab = ui.aiTab === "settings" ? "settings" : "center";
   const onCount = state.tools.filter((x) => x.on).length;
   const head = pageHead(
-    aiKeyChip() +
+    aiQuotaChip() +
     '<span class="chip green"><i></i>' + esc(t("ai.enabled")) + " · " + onCount + " / " + state.tools.length + " tools</span>" +
       aiSettingsTabs(tab),
     tab === "settings"
@@ -17495,41 +18188,39 @@ PAGES.ai = function () {
   return head + aiSettingsBody();
 };
 
-/* Yuqori panel holati: kalit kiritilganmi — har ikkala tabda ko'rinadi */
-function aiKeyChip() {
-  if (aiHasKey()) return '<span class="chip green"><i></i>' + esc(t("ai.key_ok")) + " · " + esc(aiModel()) + "</span>";
-  return '<button type="button" class="chip amber ai-key-chip" data-act="ai_tab" data-tab="settings">' +
-    icon("lock", 11) + esc(t("ai.key_missing")) + "</button>";
+/* Yuqori panel: AI tarifga kiradi — oyning qolgan javoblari ko'rinadi (kalit yo'q) */
+function aiQuotaChip() {
+  const q = state.aiQuota || {};
+  const left = q.limit != null ? Math.max(0, (q.limit || 0) - (q.used || 0)) : null;
+  if (q.exhausted) {
+    return '<button type="button" class="chip amber ai-key-chip" data-act="nav" data-page="settings">' +
+      icon("alert", 11) + esc(t("ai.quota_over")) + "</button>";
+  }
+  return '<span class="chip green ai-quota-chip">' + icon("ai", 11) + esc(t("ai.quota_chip", {
+    left: left == null ? "—" : fmtNum(left), limit: q.limit == null ? "—" : fmtNum(q.limit)
+  })) + "</span>";
 }
 
-/* Model va API kalit kartasi: provayder → model → kalit. Kalit kodda yo'q — egasi kiritadi. */
-function aiModelCard() {
-  const a = state.aiSettings || {};
-  const prov = aiProvider();
-  const key = String(a.apiKey || "").trim();
-  const ok = !!key;
-  return '<div class="card ai-model-card">' +
-    '<div class="card-h"><div><h2>' + icon("ai", 15) + " " + esc(t("ai.model.title")) + '</h2><p>' + esc(t("ai.model.sub")) + "</p></div></div>" +
+/* Tarifning AI javob limiti — egasi faqat shu kartani ko'radi */
+function aiQuotaCard() {
+  const q = state.aiQuota || {};
+  const limit = q.limit || 0;
+  const used = q.used || 0;
+  const pct = limit > 0 ? Math.min(100, Math.round((used / limit) * 100)) : 0;
+  const left = Math.max(0, limit - used);
+  return '<div class="card ai-quota-card">' +
+    '<div class="card-h"><div><h2>' + icon("ai", 15) + " " + esc(t("ai.quota_title")) + '</h2><p>' + esc(t("ai.quota_sub")) + "</p></div>" +
+      '<div class="spacer"></div><span class="chip ' + (q.exhausted ? "amber" : "green") + '"><i></i>' +
+      esc(t("ai.quota_plan", { plan: (q.plan || state.plan || "start").toUpperCase() })) + "</span></div>" +
     '<div class="card-b">' +
-      '<div class="ai-state ' + (ok ? "ok" : "warn") + '" id="ai-key-state">' +
-        '<span class="ai-state-ic">' + icon(ok ? "check" : "alert", 15) + "</span>" +
-        '<div><b>' + esc(ok ? t("ai.key_ok") : t("ai.key_missing")) + "</b><span>" +
-          esc(ok ? t("ai.key_ok_d", { provider: aiProviderDef(prov).label, model: aiModel(), tail: aiKeyMask(key) }) : t("ai.key_missing_d")) +
-        "</span></div></div>" +
-      '<div class="form-grid">' +
-        '<div class="field"><label>' + esc(t("ai.provider")) + '</label><div class="pills ai-prov">' +
-          Object.keys(AI_PROVIDERS).map((p) =>
-            '<button type="button" class="pill' + (prov === p ? " on" : "") + '" data-act="ai_provider" data-p="' + p + '" aria-pressed="' + (prov === p) + '">' +
-              esc(AI_PROVIDERS[p].label) + (AI_PROVIDERS[p].free ? '<span class="ai-free">' + esc(t("ai.free_tier")) + "</span>" : "") + "</button>").join("") +
-        "</div></div>" +
-        '<label class="field"><span>' + esc(t("ai.model_label")) + '</span><select class="select" id="ai-model">' +
-          aiModelList(prov).map((m) => '<option value="' + esc(m) + '"' + (aiModel() === m ? " selected" : "") + ">" + esc(m) + "</option>").join("") +
-        "</select></label>" +
-      "</div>" +
-      '<label class="field"><span>' + esc(t("ai.api_key")) + "</span>" +
-        '<div class="row ai-key-row"><input class="input" id="ai-key" type="password" autocomplete="off" spellcheck="false" placeholder="' + esc(t("ai.api_key_ph")) + '" value="' + esc(key) + '">' +
-          '<button type="button" class="btn btn-soft" data-act="ai_key_test">' + icon("check", 14) + esc(t("ai.key_test")) + "</button></div>" +
-        '<span class="hint">' + esc(t("ai.key_save_hint")) + ' <a class="ai-link" href="' + esc(aiProviderDef(prov).keyUrl) + '" target="_blank" rel="noopener">' + esc(t("ai.key_get")) + "</a></span></label>" +
+      '<div class="ai-quota-row"><b>' + esc(fmtNum(left)) + "</b><span>" + esc(t("ai.quota_left", { limit: fmtNum(limit) })) + "</span></div>" +
+      '<div class="ai-quota-bar" role="img" aria-label="' + esc(t("ai.quota_used", { used: fmtNum(used), limit: fmtNum(limit) })) + '">' +
+        '<i style="width:' + pct + '%"></i></div>' +
+      '<div class="row wrap" style="gap:8px;margin-top:10px">' +
+        '<span class="tiny muted">' + esc(t("ai.quota_used", { used: fmtNum(used), limit: fmtNum(limit) })) + "</span>" +
+        '<span class="spacer"></span>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-act="nav" data-page="settings">' + icon("card", 13) + esc(t("ai.quota_upgrade")) + "</button></div>" +
+      '<p class="hint" style="margin-top:8px">' + icon(q.live ? "check" : "lock", 11) + " " + esc(t(q.live ? "ai.quota_live" : "ai.quota_demo")) + "</p>" +
     "</div></div>";
 }
 
@@ -17554,7 +18245,7 @@ function aiSettingsBody() {
   const toneOpts = [["friendly", "ai.tone.friendly"], ["pro", "ai.tone.pro"], ["brief", "ai.tone.brief"]];
   const langs = [["uz", "O'zbekcha"], ["ru", "Русский"], ["en", "English"]];
   const handoffs = [["angry", "ai.handoff.angry"], ["price", "ai.handoff.price"], ["refund", "ai.handoff.refund"], ["unknown", "ai.handoff.unknown"]];
-  return aiModelCard() + aiPromptCard() +
+  return aiQuotaCard() + aiPromptCard() +
     '<div class="dash-split" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">' +
     '<div class="card"><div class="card-h"><div><h2>' + esc(t("aic.tab.settings")) + "</h2><p>" + esc(t("aic.settings.sub")) + "</p></div></div>" +
       '<div class="card-b">' +
@@ -17686,11 +18377,11 @@ PAGES.connectors = function () {
   const q = norm(ui.conQuery || "");
   const list = state.connectors.filter((c) => {
     if (ui.conFilter === "connected" && !connectorOn(c)) return false;
-    if (["ai", "channels", "payment", "delivery", "pos"].includes(ui.conFilter) && c.cat !== ui.conFilter) return false;
+    if (["channels", "payment", "delivery", "pos"].includes(ui.conFilter) && c.cat !== ui.conFilter) return false;
     if (q && norm(c.name + " " + (t(c.custom ? c.desc : "con." + c.id))).indexOf(q) < 0) return false;
     return true;
   });
-  const pills = [["all", "con.f.all"], ["connected", "con.f.connected"], ["ai", "con.f.ai"], ["channels", "con.f.channels"], ["payment", "con.f.payment"], ["pos", "con.f.pos"]];
+  const pills = [["all", "con.f.all"], ["connected", "con.f.connected"], ["channels", "con.f.channels"], ["payment", "con.f.payment"], ["pos", "con.f.pos"]];
   return pageHead(
     '<div class="searchbox" style="width:250px">' + icon("search", 15) +
       '<input id="con-search" placeholder="' + esc(t("con.search")) + '" value="' + esc(ui.conQuery) + '"></div>',
@@ -18506,6 +19197,7 @@ function orderModal(id) {
         '<div class="stat-line"><span class="muted">' + esc(t("c.provider")) + "</span><b>" + esc(o.channel === "pos" ? t((o.posPay || "cash") === "card" ? "pos.pay.card" : "pos.pay.cash") : (o.payment.provider ? capitalize(o.payment.provider) : "—")) + "</b></div>" +
         (payRec ? '<div class="stat-line"><span class="muted">' + esc(t("pay.col.id")) + "</span><span class=\"mono tiny\">" + esc(payRec.txn) + "</span></div>" : "") +
         "</div></div>" +
+      orderReceiptBlock(o) +
       (o.channel === "pos" ? "" : orderDeliveryBlock(o)) +
       posOrderInfoHTML(o) +
       (o.customerMsg ? '<div class="cust-msg mt12"><div class="cm-head">' + icon("send", 12) + "<b>" + esc(t("dlv.customer_msg_title")) + '</b><span class="spacer"></span><span class="tiny muted">' + esc(t("dlv.sent_at", { channel: chanName(o.channel), time: fmtTime(o.customerMsg.ts) })) + '</span></div><div class="cm-body">' + esc(custMsgText(o.customerMsg)) + "</div></div>" : "") +
@@ -19293,6 +19985,8 @@ function adminSettingsHTML() {
     '<section class="adm-card adm-set-actions"><header><b>' + esc(t("adm.set_actions")) + "</b></header>" +
       '<button type="button" class="btn btn-soft" data-act="adm_store_view">' + icon("box", 15) + esc(t("adm.store_view")) + "</button>" +
       '<p class="adm-card-note">' + esc(t("adm.store_view_d")) + "</p>" +
+      '<button type="button" class="btn btn-soft" data-act="adm_backup">' + icon("download", 15) + esc(t("adm.backup")) + "</button>" +
+      '<p class="adm-card-note">' + esc(t("adm.backup_d")) + "</p>" +
       '<button type="button" class="btn btn-danger" data-act="logout">' + icon("logout", 15) + esc(t("adm.set_logout")) + "</button>" +
     "</section></div>";
 }
@@ -20745,13 +21439,6 @@ function saveAISettings() {
   const lh = document.getElementById("ai-limit-handoff");
   if (lh) a.limits.handoffOnLimit = lh.checked;
   a.operatorUsername = v("ai-op-username") || a.operatorUsername || "@maco_operator";
-  /* Model va API kalit: kalit faqat egasi kiritganda saqlanadi (kodda kalit yo'q) */
-  const keyEl = document.getElementById("ai-key");
-  if (keyEl) {
-    const nextKey = String(keyEl.value || "").trim();
-    if (nextKey !== String(a.apiKey || "").trim()) a.keyVerified = false;
-    a.apiKey = nextKey;
-  }
   const modelEl = document.getElementById("ai-model");
   if (modelEl && aiModelList(a.provider).indexOf(modelEl.value) >= 0) a.model = modelEl.value;
   save();
@@ -20767,61 +21454,17 @@ function saveAISettings() {
   toast(t("ai.saved"));
 }
 
-/* Kartadagi hali saqlanmagan matn/kalit — qayta chizishdan oldin holatga olinadi
-   (provayder almashganda yozilgan ko'rsatma yo'qolmasin) */
-function captureAiCardDraft() {
-  const a = state.aiSettings;
-  const keyEl = document.getElementById("ai-key");
-  if (keyEl) a.apiKey = String(keyEl.value || "").trim();
-  const modelEl = document.getElementById("ai-model");
-  if (modelEl && aiModelList(a.provider).indexOf(modelEl.value) >= 0) a.model = modelEl.value;
-  const prEl = document.getElementById("ai-prompt");
-  if (prEl) {
-    const val = aiPromptCanon(prEl.value);
-    a.promptCustom = (!val || val === aiPromptCanon(aiDefaultPrompt(state.lang))) ? null : prEl.value;
-  }
-}
-
-/* «Standartga qaytarish»: tahrir olib tashlanadi va standart matn qaytadi */
+/* «Standartga qaytarish»: tahrir olib tashlanadi va standart matn qaytadi.
+   API kaliti va model endi egasiga ko'rinmaydi — bu yerda faqat ko'rsatma bor. */
 function resetAiPrompt() {
   state.aiSettings.promptCustom = null;
   save();
   render();
-  /* softPaint maydon qiymatlarini tiklaydi — matnni standart holatga aniq qo'yamiz */
   const el = document.getElementById("ai-prompt");
   if (el) el.value = aiEffectivePrompt(state.lang);
   const cnt = document.getElementById("ai-prompt-count");
   if (cnt) cnt.textContent = t("ai.prompt_chars", { n: fmtNum(el ? el.value.length : 0) });
   toast(t("ai.prompt_reset_done"));
-}
-
-/* «Tekshirish»: kiritilgan kalit bilan modelga bitta qisqa so'rov yuboriladi.
-   Muvaffaqiyatda kalit saqlanadi, xatoda — avvalgi kalit qaytariladi. */
-async function aiKeyTest() {
-  const el = document.getElementById("ai-key");
-  const typed = el ? String(el.value || "").trim() : "";
-  if (!typed) {
-    toast(t("ai.key_missing"), "err");
-    const st = document.getElementById("ai-key-state");
-    if (st) { st.classList.add("bad"); setTimeout(() => st.classList.remove("bad"), 900); }
-    return;
-  }
-  const prev = String(state.aiSettings.apiKey || "").trim();
-  const btn = document.querySelector('[data-act="ai_key_test"]');
-  if (btn) { btn.classList.add("busy"); btn.setAttribute("aria-busy", "true"); }
-  state.aiSettings.apiKey = typed;
-  try {
-    const out = await aiGenerate([{ role: "user", text: t("ai.key_test_msg") }], t("ai.key_test_system"));
-    state.aiSettings.keyVerified = true;
-    save();
-    render();
-    toast(t("ai.key_test_ok", { model: out.model }));
-  } catch (e) {
-    state.aiSettings.apiKey = prev;
-    state.aiSettings.keyVerified = false;
-    if (btn) { btn.classList.remove("busy"); btn.removeAttribute("aria-busy"); }
-    toast(t("ai.key_test_bad", { reason: aiErrText(e) }), "err");
-  }
 }
 
 function saveBusiness() {
@@ -21894,6 +22537,34 @@ function onClick(e) {
     }
     case "pay_sim": simulatePayment(el.getAttribute("data-id")); break;
     case "fraud_demo": fraudDemoRun(); break;
+    /* P2P chek: rasm yuklab tekshirish, tasdiqlash/rad etish, karta raqami */
+    case "rcpt_open": {
+      ui.rcpt = { order: el.getAttribute("data-order") || null, image: null, name: "", busy: false, result: null, err: "" };
+      openModal(receiptCheckModal());
+      rcptWire();
+      break;
+    }
+    case "rcpt_pick": {
+      const f = document.getElementById("rcpt-file");
+      if (f) f.click();
+      break;
+    }
+    case "rcpt_verify": rcptVerify(); break;
+    case "rcpt_approve": rcptDecision(el.getAttribute("data-order"), "approve"); break;
+    case "rcpt_reject": rcptDecision(el.getAttribute("data-order"), "reject"); break;
+    case "rcpt_card_save": rcptSaveCard(); break;
+    case "adm_backup": {
+      const btn = el;
+      if (btn) { btn.classList.add("is-busy"); btn.setAttribute("aria-busy", "true"); }
+      svxAdminBackup().then(() => {
+        toast(t("adm.backup_ok"));
+      }).catch((e) => {
+        toast(t("adm.backup_err", { n: (e && e.status) || "?" }), "err");
+      }).finally(() => {
+        if (btn) { btn.classList.remove("is-busy"); btn.removeAttribute("aria-busy"); }
+      });
+      break;
+    }
     case "fraud_escalate": fraudEscalate(el.getAttribute("data-id")); break;
     case "fraud_open": {
       const id = el.getAttribute("data-id");
@@ -21913,19 +22584,7 @@ function onClick(e) {
     case "con_add_submit": addConnector(); break;
     case "con_filter": ui.conFilter = el.getAttribute("data-f"); render(); break;
     case "ai_save": saveAISettings(); break;
-    /* Model va API kalit: provayder, kalit tekshiruvi, tizim ko'rsatmasini tiklash */
-    case "ai_provider": {
-      const p = el.getAttribute("data-p");
-      if (AI_PROVIDERS[p]) {
-        captureAiCardDraft();
-        state.aiSettings.provider = p;
-        state.aiSettings.model = AI_PROVIDERS[p].models[0];
-        save();
-        render();
-      }
-      break;
-    }
-    case "ai_key_test": aiKeyTest(); break;
+    /* Tizim ko'rsatmasini tiklash (kalit va model endi egasiga ko'rinmaydi) */
     case "ai_prompt_reset": resetAiPrompt(); break;
     /* AI Boshqaruv Markazi: tab, tezkor buyruq, tasdiq va ruxsat rejimi */
     case "ai_tab": ui.aiTab = el.getAttribute("data-tab") === "settings" ? "settings" : "center"; render(); break;
