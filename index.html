@@ -20720,14 +20720,17 @@ function aiaCategory(name) {
 /* ---------- bu xabar nima haqida: mahsulotmi yoki statistika? ---------- */
 function aiaIntent(text, hasPhotos) {
   const low = aiaLow(text);
-  if (hasPhotos) return "product";
   const productSignal = /\b(razmer|o'lcham|size|размер)\b/.test(low) ||
     /\d+\s*(ta|dona|шт|pcs)\b/.test(low) ||
-    /(narx|цена|price)/.test(low) ||
-    Object.keys(COLOR_ALIASES).some((a) => low.indexOf(a) >= 0) ||
-    /qo'sh|qosh|добав|\badd\b/.test(low);
+    /(narx|цена|price|qil|qo'sh|qosh|добав|\badd\b)/.test(low) ||
+    Object.keys(COLOR_ALIASES).some((a) => low.indexOf(a) >= 0);
+  const statsSignal = /\b(sotdik|sotuv|tushum|savdo|daromad|statistika|hisobot|qancha|nechta|qaysi|kam qol|tugay|ombor|sklad|склад|продал|выручк|статистик|сколько|какой|заканч|отчёт|отчет|sold|sell|sales?|revenue|stats?|report|report|how much|which|low|stock|best|top|매출|통계)\b/.test(low);
+  /* «Bugun qancha sotdik?» — rasm biriktirilgan bo'lsa ham statistika savoli,
+     mahsulot qoralamasi buzilmaydi (#42621 atrofidagi jonli sinov) */
+  if (statsSignal && !productSignal) return "stats";
+  if (hasPhotos) return "product";
   if (productSignal && !/\?/.test(low)) return "product";
-  if (/\b(sotdik|sotuv|tushum|statistika|hisobot|qancha|nechta|qaysi|kam qol|tugay|ombor|sklad|склад|продал|выручк|статистик|сколько|какой|заканч|сколько|отчёт|отчет|sold|sell|sales?|revenue|stats?|report|how much|which|low|stock|best|top)\b/.test(low)) return "stats";
+  if (statsSignal) return "stats";
   if (productSignal) return "product";
   return "stats";
 }
