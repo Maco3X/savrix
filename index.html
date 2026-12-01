@@ -4513,6 +4513,37 @@ html.no-anim .page,html.no-anim .auth-card{opacity:1!important;transform:none!im
   .inbox-top .conv-pills{flex:0 1 auto}}
 @media(max-width:520px){.inbox-top{gap:8px}.inbox-top .chan-live{font-size:10px;letter-spacing:-.1px}}
 
+/* --- Chat sahifasi: «🎤 Jonli suhbat» bir bosishda (Macho 08:31 — AI ichiga ko'milmasin) ---
+   Chatga kirgan zahoti eng yuqorida, filtr chiplari sarlavhasidan oldin turadi;
+   telefon kengligida matn qisqaradi, tugma esa hech qachon siqilmaydi. */
+.inbox-voicebar{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;min-width:0;margin:0 0 12px}
+.inbox-voicebar .chip.voice-launch{flex:0 0 auto;height:34px;padding:0 14px;font-size:12.5px;font-weight:650;gap:7px;
+  color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft);
+  transition:background .2s var(--ease-out),border-color .2s var(--ease-out),transform .2s var(--ease-out)}
+.inbox-voicebar .chip.voice-launch:hover{background:var(--accent-soft-2);border-color:var(--accent);transform:translateY(-1px)}
+.inbox-voicebar .chip.voice-launch svg{flex:0 0 13px}
+.inbox-voicebar .voicebar-tx{flex:1 1 auto;min-width:0;font-size:11.5px;line-height:1.35;color:var(--ink-4);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* --- AI → Sozlamalar: forma oxiridagi «Saqlash» (Macho 08:45) ---
+   Uzun formani pastgacha to'ldirgan egasi tepaga qaytmasdan saqlaydi. */
+.ai-save-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding:12px 14px;
+  border:1px solid var(--line-strong);border-radius:16px;background:var(--surface-2);box-shadow:var(--sh-1)}
+.ai-save-bar .asb-tx{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0;
+  font-size:11.5px;line-height:1.4;color:var(--ink-4)}
+.ai-save-bar .asb-tx svg{flex:0 0 13px;color:var(--accent)}
+.ai-save-bar .btn{flex:0 0 auto;margin-left:auto}
+@media(max-width:520px){
+  .ai-save-bar{padding:11px 12px;gap:8px;border-radius:14px}
+  .ai-save-bar .asb-tx{flex:1 1 100%;font-size:11px}
+  .ai-save-bar .btn{width:100%;justify-content:center;margin-left:0;height:40px}
+}
+@media(max-width:520px){
+  .inbox-voicebar{margin-bottom:10px;gap:8px}
+  .inbox-voicebar .chip.voice-launch{height:32px;padding:0 12px;font-size:12px}
+  .inbox-voicebar .voicebar-tx{font-size:11px}
+}
+
 /* --- modal: joyida yangilashda kirish animatsiyasi qayta o'ynamaydi --- */
 html[data-theme] .modal-back.still{animation:none!important}
 html[data-theme] .modal-back.still > .modal{animation:none!important}
@@ -6976,7 +7007,7 @@ const I18N = {
     "ai.rule.noprice": "AI narx, chegirma yoki qoldiqni o'zi o'ylab topmaydi",
     "ai.rule.stock": "Ombor qoldig'ini to'g'ridan-to'g'ri o'zgartirmaydi",
     "ai.rule.audit": "Har bir muhim amal audit logga yoziladi",
-    "ai.saved": "AI sozlamalari saqlandi", "ai.summary": "Agent xulosasi",
+    "ai.saved": "AI sozlamalari saqlandi", "ai.save_hint": "O'zgarishlarni shu yerda saqlang — tepaga qaytish shart emas", "ai.summary": "Agent xulosasi",
     /* Model va API kalit + tizim ko'rsatmasi */
     "ai.model.title": "Model va API kalit", "ai.model.sub": "Agent shu model orqali javob beradi — bepul tarif yetarli",
     "ai.provider": "Provayder", "ai.free_tier": "bepul",
@@ -8312,7 +8343,7 @@ const I18N = {
     "ai.rule.noprice": "AI never invents price, discount or stock",
     "ai.rule.stock": "AI never writes inventory directly",
     "ai.rule.audit": "Every important action is written to the audit log",
-    "ai.saved": "AI settings saved", "ai.summary": "Agent summary",
+    "ai.saved": "AI settings saved", "ai.save_hint": "Save your changes right here — no need to scroll back up", "ai.summary": "Agent summary",
     /* Model & API key + system instruction */
     "ai.model.title": "Model and API key", "ai.model.sub": "The agent replies through this model — the free tier is enough",
     "ai.provider": "Provider", "ai.free_tier": "free",
@@ -9647,7 +9678,7 @@ const I18N = {
     "ai.rule.noprice": "AI не выдумывает цену, скидку или остаток",
     "ai.rule.stock": "AI не меняет склад напрямую",
     "ai.rule.audit": "Каждое важное действие попадает в audit log",
-    "ai.saved": "Настройки AI сохранены", "ai.summary": "Сводка агента",
+    "ai.saved": "Настройки AI сохранены", "ai.save_hint": "Сохраните изменения здесь — возвращаться наверх не нужно", "ai.summary": "Сводка агента",
     /* Модель и API-ключ + системная инструкция */
     "ai.model.title": "Модель и API-ключ", "ai.model.sub": "Агент отвечает через эту модель — бесплатного тарифа достаточно",
     "ai.provider": "Провайдер", "ai.free_tier": "бесплатно",
@@ -10180,7 +10211,12 @@ Object.assign(I18N.uz, {
   "voice.mic_denied": "Mikrofonga ruxsat berilmadi.",
   "voice.tts_off": "Ovoz xizmati javob bermadi — javob ekranda ko'rinadi.",
   "voice.tap_stop": "To'xtatish uchun bosing",
-  "voice.err": "Javob bera olmadim, yana bir marta ayting."
+  "voice.err": "Javob bera olmadim, yana bir marta ayting.",
+  "voice.bar_hint": "Bir bosishda ovoz bilan gaplashish",
+  "voice.transcribing": "Yozuvni matnga aylantiryapman…",
+  "voice.empty": "Ovoz eshitilmadi — yana bir marta gapiring.",
+  "voice.no_mic": "Mikrofon topilmadi — ovoz rejimi ishlamaydi.",
+  "voice.stt_err": "Ovozni matnga aylantira olmadim — yana bir marta urinib ko'ring."
 });
 
 Object.assign(I18N.en, {
@@ -10226,7 +10262,12 @@ Object.assign(I18N.en, {
   "voice.mic_denied": "Microphone permission was denied.",
   "voice.tts_off": "The voice service did not answer — the reply is shown on screen.",
   "voice.tap_stop": "Tap to stop",
-  "voice.err": "I could not answer, please say that again."
+  "voice.err": "I could not answer, please say that again.",
+  "voice.bar_hint": "Talk by voice in one tap",
+  "voice.transcribing": "Turning your voice into text…",
+  "voice.empty": "I did not hear anything — please say it again.",
+  "voice.no_mic": "No microphone found — voice mode cannot work.",
+  "voice.stt_err": "I could not turn your voice into text — please try again."
 });
 
 Object.assign(I18N.ru, {
@@ -10272,7 +10313,12 @@ Object.assign(I18N.ru, {
   "voice.mic_denied": "Доступ к микрофону не разрешён.",
   "voice.tts_off": "Голосовой сервис не ответил — ответ показан на экране.",
   "voice.tap_stop": "Нажмите, чтобы остановить",
-  "voice.err": "Не смог ответить, скажите ещё раз."
+  "voice.err": "Не смог ответить, скажите ещё раз.",
+  "voice.bar_hint": "Говорите голосом — одно нажатие",
+  "voice.transcribing": "Преобразую запись в текст…",
+  "voice.empty": "Ничего не расслышал — скажите ещё раз.",
+  "voice.no_mic": "Микрофон не найден — голосовой режим не работает.",
+  "voice.stt_err": "Не удалось распознать речь — попробуйте ещё раз."
 });
 
 /* Super-Admin: Free (Tekin · muddatsiz) va sinov nishoni */
@@ -10448,6 +10494,61 @@ function svxAiTts(text, lang) {
       throw err;
     }
     return res.blob();
+  });
+}
+
+/* «Jonli suhbat»: mikrofon klipini matnga aylantirish (server: Gemini / Groq Whisper).
+   iOS Safari `audio/mp4`, Chrome/Android `audio/webm` yuboradi — server ikkalasini ham
+   qabul qiladi. FormData bilan yuboriladi, shuning uchun Content-Type qo'lda qo'yilmaydi
+   (brauzer boundary ni o'zi qo'shadi). */
+function svxAiTranscribe(blob, lang) {
+  const headers = {};
+  if (SVX.token) headers["Authorization"] = "Bearer " + SVX.token;
+  const storeCode = SVX.storeCode || svxLS(SVX_STORE_KEY);
+  if (storeCode) headers["X-Store-Code"] = storeCode;
+  const type = String((blob && blob.type) || "").split(";")[0];
+  const name = type === "audio/mp4" ? "clip.m4a" : type === "audio/ogg" ? "clip.ogg" :
+    type === "audio/wav" ? "clip.wav" : "clip.webm";
+  const fd = new FormData();
+  fd.append("lang", lang || "uz");
+  try { fd.append("file", blob, name); } catch (e) { fd.append("file", blob); }
+  const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 60000) : null;
+  return fetch(API_V1 + "/ai/transcribe", {
+    method: "POST",
+    headers: headers,
+    body: fd,
+    mode: "cors",
+    cache: "no-store",
+    signal: ctrl ? ctrl.signal : undefined
+  }).then(function (res) {
+    if (timer) clearTimeout(timer);
+    return res.text().then(function (raw) {
+      let data = null;
+      if (raw) { try { data = JSON.parse(raw); } catch (e) { data = null; } }
+      if (!res.ok) {
+        const body = (data && data.error) || {};
+        const err = new Error(body.message || t("live.err_http", { n: res.status }));
+        err.status = res.status;
+        err.code = body.code || "http_" + res.status;
+        err.details = body.details;
+        throw err;
+      }
+      return data || {};
+    });
+  }).catch(function (e) {
+    if (timer) clearTimeout(timer);
+    if (e && e.name === "AbortError") {
+      const err = new Error(t("live.err_timeout"));
+      err.code = "timeout";
+      throw err;
+    }
+    if (e instanceof TypeError) {
+      const err = new Error(t("live.err_network"));
+      err.code = "network";
+      throw err;
+    }
+    throw e;
   });
 }
 
@@ -14835,7 +14936,17 @@ function syncInboxTopHeight() {
   const root = document.documentElement;
   const top = document.querySelector(".page-inbox > .inbox-top");
   if (!top) { root.style.removeProperty("--inbox-top-h"); return; }
-  root.style.setProperty("--inbox-top-h", Math.round(top.getBoundingClientRect().height) + "px");
+  /* ustidagi «🎤 Jonli suhbat» qatori ham ekranga sig'ishi kerak — balandlikka qo'shiladi
+     (aks holda telefon Chat sahifasida karta bir qatorga cho'zilib ketardi) */
+  const bar = document.querySelector(".page-inbox > .inbox-voicebar");
+  let extra = 0;
+  if (bar && bar.offsetParent !== null) {
+    const cs = window.getComputedStyle(bar);
+    const mb = parseFloat(cs.marginBottom) || 0;
+    const mt = parseFloat(cs.marginTop) || 0;
+    extra = bar.getBoundingClientRect().height + mb + mt;
+  }
+  root.style.setProperty("--inbox-top-h", Math.round(top.getBoundingClientRect().height + extra) + "px");
 }
 
 function afterRender() {
@@ -16418,7 +16529,7 @@ function chatPane() {
 PAGES.inbox = function () {
   /* jonli rejimda chat hali ulanmagan: bo'sh holat ko'rsatiladi (soxta suhbat yo'q) */
   if (!(state.conversations || []).length) {
-    return '<section class="card svx-empty-card"><div class="svx-empty-ic">' + icon("inbox", 22) + "</div>" +
+    return inboxVoiceBar() + '<section class="card svx-empty-card"><div class="svx-empty-ic">' + icon("inbox", 22) + "</div>" +
       '<h3>' + esc(t("page.inbox.title")) + "</h3><p>" + esc(t("live.empty_inbox")) + "</p>" +
       '<a class="btn btn-primary btn-sm" href="' + esc(svxBotLink(SVX.storeCode || "")) + '" target="_blank" rel="noopener">' + icon("send", 14) + esc(t("live.open_bot")) + "</a></section>";
   }
@@ -16426,7 +16537,7 @@ PAGES.inbox = function () {
   const filters = [["all", "inbox.filter.all", null], ["ig", "inbox.filter.ig", "instagram"],
     ["tg", "inbox.filter.tg", "telegram"], ["tgb", "inbox.filter.tgb", "telegrambiz"],
     ["mine", "inbox.filter.mine", null]];
-  return '<div class="inbox-top">' +
+  return inboxVoiceBar() + '<div class="inbox-top">' +
     '<div class="pills conv-pills" role="group" aria-label="' + esc(t("inbox.filter.all")) + '">' +
       filters.map((x) =>
         '<button class="pill pill-chan' + (ui.convFilter === x[0] ? " on" : "") + '" data-act="conv_filter" data-f="' + x[0] + '"' +
@@ -19417,6 +19528,13 @@ function voiceLaunchHTML() {
   return '<button type="button" class="chip voice-launch" data-act="voice_open" aria-label="' + esc(t("voice.title")) + '">' +
     icon("mic", 12) + esc(t("voice.open")) + "</button>";
 }
+/* Chat sahifasining eng yuqori qatori: ovozli rejim bir bosishda ochiladi (Macho 08:31).
+   «Boshqa → AI» ichida ko'milib qolmasin — chatga kirgan zahoti ko'zga tashlanadi.
+   AI sahifasida ham o'sha tugma qoladi (data-act="voice_open" ikki joyda). */
+function inboxVoiceBar() {
+  return '<div class="inbox-voicebar">' + voiceLaunchHTML() +
+    '<span class="voicebar-tx">' + esc(t("voice.bar_hint")) + "</span></div>";
+}
 function aiQuotaChip() {
   const q = state.aiQuota || {};
   const left = q.limit != null ? Math.max(0, (q.limit || 0) - (q.used || 0)) : null;
@@ -19465,6 +19583,14 @@ function aiPromptCard() {
         " · <b id=\"ai-prompt-count\">" + esc(t("ai.prompt_chars", { n: fmtNum(prompt.length) })) + '</b></span><span class="spacer"></span>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-act="ai_prompt_reset">' + icon("refresh", 13) + esc(t("ai.prompt_reset")) + "</button></div>" +
     "</div></div>";
+}
+
+/* Pastdagi «Saqlash»: uzun formani to'ldirib, tepaga qaytish shart emas (Macho 08:45).
+   Yuqoridagi pageHead'dagi tugma bilan bir xil `data-act="ai_save"` — handler bitta. */
+function aiSaveBar() {
+  return '<div class="ai-save-bar">' +
+    '<div class="asb-tx">' + icon("check", 13) + "<span>" + esc(t("ai.save_hint")) + "</span></div>" +
+    '<button type="button" class="btn btn-primary" data-act="ai_save">' + icon("check", 16) + "<span>" + esc(t("c.save")) + "</span></button></div>";
 }
 
 function aiSettingsBody() {
@@ -19542,6 +19668,8 @@ function aiSettingsBody() {
         '<div class="lp-alert">' + icon("bell", 12) + "<span>" + esc(t("limit.preview_alert")) + "</span></div>" +
       "</div>" +
     "</div></div></div>" +
+  /* Operator raqami / limit o'zgartirilgan joyning o'zida saqlash (Macho 08:45, IMG_2882) */
+  aiSaveBar() +
   '<div class="card mt16"><div class="card-h"><div><h2>' + esc(t("ai.summary")) + "</h2><p>" + esc(t("ai.summary_sub")) + "</p></div></div>" +
     '<div class="card-b"><div class="grid g4" style="gap:14px">' +
       '<div><div class="kpi-label">' + esc(t("ai.store_name")) + '</div><div style="font-size:16px;font-weight:650;margin-top:3px">' + esc(a.storeName) + "</div></div>" +
@@ -26283,18 +26411,26 @@ if (document.readyState === "complete" || document.readyState === "interactive")
      gapirganda to'lqinlanadi;
    * ovoz **ilova tilida**: uz → uz-UZ / Sardor, en → en-US / Andrew,
      ru → ru-RU / Dmitry (server `/ai/tts`), tanib olish ham shu tilda;
-   * iOS Safari: birinchi bosishda `<audio>` ochiladi, keyin hamma javob
-     o'sha bitta audio elementi orqali mp3 sifatida ijro etiladi —
-     `speechSynthesis` faqat shu tilda haqiqiy ovoz topilsa ishlatiladi,
-     aks holda jim qoladi (inglizcha aksent hech qachon chiqmaydi);
-   * agent gapirib bo'lgach mikrofon o'zi qayta yoqiladi — qo'l tegmasdan
-     davom etadigan suhbat; orbanga bosib to'xtatish mumkin.
+   * iPhone Safari: `webkitSpeechRecognition` o'zbekchani (`uz-UZ`) tanimaydi
+     va darhol `service-not-allowed` beradi (eski xato: «Mikrofonga ruxsat
+     berilmadi»).  Shuning uchun endi **mikrofon yozib olinadi**
+     (`getUserMedia` + `MediaRecorder`, Safari'da `audio/mp4`, Chrome'da
+     `audio/webm`) va klip serverga — `/ai/transcribe` ga yuboriladi, matn
+     o'sha yerda qaytadi, keyin `/ai/chat` va `/ai/tts` ishlaydi;
+   * orbanga bosib gapirishni boshlash/to'xtatish mumkin; 30 soniyada o'zi
+     to'xtaydi; agent gapirib bo'lgach mikrofon o'zi qayta yoqiladi.
    ========================================================================== */
 const VOICE_LOCALES = { uz: "uz-UZ", en: "en-US", ru: "ru-RU" };
-let VOICE_REC = null;
+/*: bitta yozuvning eng uzun davomiyligi — undan keyin o'zi to'xtab yuboradi */
+const VOICE_MAX_MS = 30000;
+
+let VOICE_REC = null;        /* MediaRecorder */
+let VOICE_STREAM = null;     /* getUserMedia oqimi */
+let VOICE_CHUNKS = [];
+let VOICE_STOP_TIMER = null;
 let VOICE_AUDIO = null;
 let VOICE_URL = null;
-let VOICE_TURN = 0;      /* eski javob yangisini bosib ketmasin */
+let VOICE_TURN = 0;          /* eski javob yangisini bosib ketmasin */
 
 function voiceState() {
   if (!ui.voice) ui.voice = { turns: [], status: "idle", line: "", notice: "", busy: false };
@@ -26370,79 +26506,201 @@ function voiceUnlockAudio() {
   } catch (e) { /* eski brauzer */ }
 }
 
-/* ---------- tanib olish (SpeechRecognition) ---------- */
-function voiceSpeechSupported() {
-  return !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+/* ---------- yozib olish (getUserMedia + MediaRecorder) ---------- */
+function voiceIsIOS() {
+  try {
+    const ua = navigator.userAgent || "";
+    if (/iPad|iPhone|iPod/.test(ua)) return true;
+    /* iPadOS 13+ o'zini Mac deb tanishtiradi */
+    return navigator.platform === "MacIntel" && (navigator.maxTouchPoints || 0) > 1;
+  } catch (e) { return false; }
 }
 
-function voiceStopListening() {
-  try { if (VOICE_REC) { VOICE_REC.onend = null; VOICE_REC.onresult = null; VOICE_REC.onerror = null; VOICE_REC.stop(); } } catch (e) {}
+function voiceCaptureSupported() {
+  try {
+    return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  } catch (e) { return false; }
+}
+
+/* Safari `audio/mp4` beradi, Chrome/Android — `audio/webm`; boshqasi zaxira */
+function voicePickMime() {
+  const R = window.MediaRecorder;
+  if (!R || !R.isTypeSupported) return "";
+  const types = voiceIsIOS()
+    ? ["audio/mp4", "audio/mp4;codecs=mp4a.40.2", "audio/webm;codecs=opus", "audio/webm"]
+    : ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+  for (let i = 0; i < types.length; i++) {
+    try { if (R.isTypeSupported(types[i])) return types[i]; } catch (e) {}
+  }
+  return "";
+}
+
+function voiceReleaseStream() {
+  if (VOICE_STREAM) {
+    try { VOICE_STREAM.getTracks().forEach(function (tr) { tr.stop(); }); } catch (e) {}
+    VOICE_STREAM = null;
+  }
+}
+
+/* Yozuvni to'xtatadi; `onstop` klipni yuboradi (turn o'zgargan bo'lsa — tashlab yuboradi) */
+function voiceStopCapture() {
+  if (VOICE_STOP_TIMER) { clearTimeout(VOICE_STOP_TIMER); VOICE_STOP_TIMER = null; }
+  const rec = VOICE_REC;
   VOICE_REC = null;
+  if (rec && rec.state !== "inactive") { try { rec.stop(); } catch (e) { voiceReleaseStream(); } }
+  else voiceReleaseStream();
 }
 
-function voiceListen() {
+/* Eski nom — boshqa joydan chaqiriladi (voiceAsk, closeVoice) */
+function voiceStopListening() { voiceStopCapture(); }
+
+function voiceListen(opts) {
   const v = voiceState();
-  if (!voiceScreenOpen() || v.busy) return;
-  voiceStopListening();
-  if (!voiceSpeechSupported()) {
+  const auto = !!(opts && opts.auto);
+  if (!voiceScreenOpen() || v.busy || v.status === "listening" || VOICE_REC) return;
+  if (!voiceCaptureSupported()) {
     v.status = "idle";
     v.notice = t("voice.unsupported");
     voicePaint();
     return;
   }
-  const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let rec;
-  try {
-    rec = new Rec();
-  } catch (e) {
-    v.status = "idle"; v.notice = t("voice.unsupported"); voicePaint(); return;
-  }
   const turn = ++VOICE_TURN;
-  VOICE_REC = rec;
-  rec.lang = voiceLocale();
-  rec.interimResults = false;
-  rec.continuous = false;
-  rec.maxAlternatives = 1;
-  rec.onresult = function (ev) {
-    if (turn !== VOICE_TURN) return;
-    let text = "";
-    for (let i = 0; i < ev.results.length; i++) text += " " + ev.results[i][0].transcript;
-    text = String(text || "").replace(/\s+/g, " ").trim();
-    if (!text) return;
-    voiceAsk(text);
-  };
-  rec.onerror = function (ev) {
-    if (turn !== VOICE_TURN) return;
-    const code = (ev && ev.error) || "";
-    if (code === "not-allowed" || code === "service-not-allowed") {
+  v.status = "listening";
+  v.notice = "";
+  voicePaint();
+
+  let streamP;
+  try {
+    streamP = navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+    });
+  } catch (e) {
+    v.status = "idle";
+    v.notice = t("voice.unsupported");
+    voicePaint();
+    return;
+  }
+  if (!streamP || !streamP.then) {
+    v.status = "idle";
+    v.notice = t("voice.unsupported");
+    voicePaint();
+    return;
+  }
+
+  streamP.then(function (stream) {
+    if (turn !== VOICE_TURN || !voiceScreenOpen()) {
+      try { stream.getTracks().forEach(function (tr) { tr.stop(); }); } catch (e) {}
+      return;
+    }
+    VOICE_STREAM = stream;
+    const mime = voicePickMime();
+    let rec = null;
+    try {
+      rec = mime ? new window.MediaRecorder(stream, { mimeType: mime, audioBitsPerSecond: 128000 })
+                 : new window.MediaRecorder(stream);
+    } catch (e) {
+      try { rec = new window.MediaRecorder(stream); } catch (e2) { rec = null; }
+    }
+    if (!rec) {
+      voiceReleaseStream();
+      v.status = "idle";
+      v.notice = t("voice.unsupported");
+      voicePaint();
+      return;
+    }
+    VOICE_REC = rec;
+    VOICE_CHUNKS = [];
+    rec.ondataavailable = function (ev) {
+      if (ev && ev.data && ev.data.size) VOICE_CHUNKS.push(ev.data);
+    };
+    rec.onstop = function () {
+      const type = String(rec.mimeType || mime || "audio/webm").split(";")[0];
+      const blob = new Blob(VOICE_CHUNKS, { type: type });
+      VOICE_CHUNKS = [];
+      voiceReleaseStream();
+      if (turn !== VOICE_TURN || !voiceScreenOpen()) return;
+      voiceSendClip(blob, turn);
+    };
+    try {
+      rec.start();
+    } catch (e) {
+      VOICE_REC = null;
+      voiceReleaseStream();
       v.status = "idle";
       v.notice = t("voice.mic_denied");
       voicePaint();
       return;
     }
-    /* «no-speech» — odam jim; yana tinglaymiz */
-    if (code === "no-speech" || code === "aborted") {
-      if (v.status === "listening") setTimeout(function () { if (v.status === "listening") voiceListen(); }, 600);
-      return;
-    }
-    v.status = "idle";
-    voicePaint();
-  };
-  rec.onend = function () {
-    if (turn !== VOICE_TURN) return;
-    /* natija kelmasa va hali tinglayotgan bo'lsak — qayta yoqamiz */
-    if (v.status === "listening") setTimeout(function () { if (v.status === "listening") voiceListen(); }, 350);
-  };
-  try {
-    rec.start();
     v.status = "listening";
     v.notice = "";
     voicePaint();
-  } catch (e) {
+    VOICE_STOP_TIMER = setTimeout(function () {
+      if (turn === VOICE_TURN && VOICE_REC) voiceStopCapture();
+    }, VOICE_MAX_MS);
+  }).catch(function (err) {
+    if (turn !== VOICE_TURN) return;
+    const name = (err && (err.name || err.code)) || "";
     v.status = "idle";
-    v.notice = t("voice.unsupported");
+    if (name === "NotAllowedError" || name === "PermissionDeniedError" || name === "SecurityError") {
+      /* faqat haqiqiy rad etish — «Mikrofonga ruxsat berilmadi» */
+      v.notice = t("voice.mic_denied");
+    } else if (name === "NotFoundError" || name === "DevicesNotFoundError" || name === "OverconstrainedError") {
+      v.notice = t("voice.no_mic");
+    } else if (!auto) {
+      v.notice = t("voice.unsupported");
+    }
+    /* avtomatik qayta tinglashda jim qolamiz: orbanga bosish kerak */
     voicePaint();
+  });
+}
+
+/* Klipni serverga yuborib matnini olamiz, keyin oddiy `voiceAsk` */
+function voiceTranscribe(blob, lang) {
+  if (typeof svxAiTranscribe === "function") return svxAiTranscribe(blob, lang);
+  return Promise.reject(new Error("no transcribe"));
+}
+
+function voiceSendClip(blob, turn) {
+  const v = voiceState();
+  if (!blob || !blob.size) {
+    v.status = "idle";
+    v.notice = t("voice.empty");
+    voicePaint();
+    return;
   }
+  const lang = (state && state.lang) || "uz";
+  v.busy = true;
+  v.status = "thinking";
+  v.notice = "";
+  v.line = t("voice.transcribing");
+  voicePaint();
+
+  voiceTranscribe(blob, lang).then(function (res) {
+    if (turn !== VOICE_TURN || !voiceScreenOpen()) { v.busy = false; return; }
+    const text = String((res && res.text) || "").replace(/\s+/g, " ").trim();
+    v.busy = false;
+    if (!text) {
+      v.status = "idle";
+      v.line = "";
+      v.notice = t("voice.empty");
+      voicePaint();
+      return;
+    }
+    /* tanilgan gap ekranda qoladi — javob kutilayotganda foydalanuvchi ko'radi */
+    v.line = "«" + text + "»";
+    voiceAsk(text);
+  }).catch(function (e) {
+    v.busy = false;
+    if (turn !== VOICE_TURN || !voiceScreenOpen()) return;
+    v.status = "idle";
+    v.line = "";
+    const code = (e && e.code) || "";
+    if (code === "stt_empty") v.notice = t("voice.empty");
+    else if (code === "ai_limit_reached" || code === "subscription_expired") v.notice = (e && e.message) || t("voice.stt_err");
+    else if (code === "ai_not_configured") v.notice = (e && e.message) || t("voice.unsupported");
+    else v.notice = (e && e.message) || t("voice.stt_err");
+    voicePaint();
+  });
 }
 
 /* ---------- javobni o'qish ---------- */
@@ -26493,7 +26751,7 @@ function voiceAfterSpeech() {
   v.status = "idle";
   voicePaint();
   /* gapirib bo'lgach mikrofon o'zi qayta yoqiladi — jonli suhbat */
-  setTimeout(function () { if (voiceScreenOpen()) voiceListen(); }, 260);
+  setTimeout(function () { if (voiceScreenOpen() && v.status === "idle" && !v.busy) voiceListen({ auto: true }); }, 260);
 }
 
 function voiceSpeak(text) {
@@ -26592,6 +26850,8 @@ function openVoice() {
 function closeVoice() {
   VOICE_TURN++;
   voiceStopListening();
+  voiceReleaseStream();
+  VOICE_CHUNKS = [];
   voiceStopAudio();
   ui.voiceOpen = false;
   const host = document.getElementById("voice-root");
@@ -26601,7 +26861,8 @@ function closeVoice() {
 
 function voiceTap() {
   const v = voiceState();
-  if (v.status === "speaking" || v.status === "thinking") {
+  if (v.status === "thinking") return;            /* yozuv yuborilmoqda — kutamiz */
+  if (v.status === "speaking") {
     /* to'xtatish — darhol tinglashga qaytamiz */
     VOICE_TURN++;
     voiceStopAudio();
@@ -26612,10 +26873,8 @@ function voiceTap() {
     return;
   }
   if (v.status === "listening") {
-    VOICE_TURN++;
-    voiceStopListening();
-    v.status = "idle";
-    voicePaint();
+    /* to'xtatish: `onstop` klipni serverga yuboradi */
+    voiceStopCapture();
     return;
   }
   voiceUnlockAudio();
@@ -26627,8 +26886,13 @@ function voiceOnLangChange() {
   if (!voiceScreenOpen()) return;
   const v = voiceState();
   v.line = "";
-  if (v.status === "listening") { VOICE_TURN++; voiceListen(); }
-  else voicePaint();
+  if (v.status === "listening") {
+    VOICE_TURN++;
+    voiceStopCapture();
+    voiceReleaseStream();
+    v.status = "idle";
+    voiceListen();
+  } else voicePaint();
 }
 
 /* ============ Kirish sahifasi: nurli to'lqinlar, jonli o'sish grafigi va Glassy OTP ============ */
