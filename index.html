@@ -21141,7 +21141,7 @@ function aiaSetVoice(on) {
 function aiaResetState() {
   ui.aiAdd = {
     photos: [], messages: [{ role: "assistant", text: aiaGreeting() }],
-    draft: null, busy: false, error: "", input: "", serverStats: null,
+    draft: null, draftPhotos: [], busy: false, error: "", input: "", serverStats: null,
     listening: false, working: false, voiceNext: false, speaking: -1
   };
 }
@@ -21511,7 +21511,7 @@ function aiaPhotosHTML() {
 function aiaPreviewHTML(draftArg) {
   const s = aiaAddState();
   const d = draftArg || s.draft;
-  const photo = s.photos[0];
+  const photo = s.photos[0] || (s.draftPhotos && s.draftPhotos[0]) || null;
   const variants = (d.variants || []).filter((v) => String(v.size || v.color || "").trim() || parseInt(v.qty, 10) > 0);
   const varRows = variants.map((v) =>
     '<div class="aia-var">' + (v.color ? colorDot(v.color, 10) : '<i class="cdot" style="width:10px;height:10px;background:#CBD5E1"></i>') +
@@ -21672,6 +21672,7 @@ function aiaSend() {
   /* yuborilgan rasmlar darhol pufakchaga o'tadi: pastdagi lenta bo'shaydi,
      maydon ham tozalanadi — rasm «kiritish qatorida qolib ketmaydi» (#42893) */
   const photos = s.photos.slice(0, AIA_MAX);
+  s.draftPhotos = photos;
   const history = s.messages.map((m) => ({ role: m.role === "user" ? "user" : "assistant", text: m.text }));
   s.messages.push({ role: "user", text: text || (photos.length ? t("aia.photo_only", { n: photos.length }) : ""), photos: photos });
   s.photos = [];
@@ -21915,7 +21916,8 @@ function aiaSave() {
   const name = String(d.name || "").trim();
   if (!name) { toast(t("aia.need_name"), "err"); return; }
   const price = parseInt(d.price, 10) || 0;
-  const photos = s.photos.slice(0, MAX_PHOTOS);
+  /* saqlashda ham yuborilgan rasm ishlatiladi (lenta bo'shatilgan bo'lsa ham) */
+  const photos = (s.photos.length ? s.photos : (s.draftPhotos || [])).slice(0, MAX_PHOTOS);
   const rows = (d.variants || []).filter((v) => parseInt(v.qty, 10) > 0);
   const category = ["apparel", "shoes", "accessories", "phones", "audio", "electronics", "beauty", "food", "other"].indexOf(d.category) >= 0 ? d.category : "other";
 
