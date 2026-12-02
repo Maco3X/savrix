@@ -6412,7 +6412,8 @@ html[data-theme] .modal.store-sheet,
   font-size:15px;font-weight:700;color:#08110E;background:var(--ss-tint,#34D399)}
 .ss-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .ss-row .ss-tx b{font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ss-meta{display:flex;align-items:center;gap:6px;min-width:0;font-size:11.5px;color:var(--ink-3);flex-wrap:nowrap}
+.ss-meta{display:flex;align-items:center;gap:6px;min-width:0;font-size:11.5px;color:var(--ink-3);flex-wrap:nowrap;overflow:hidden}
+.ss-meta > *{flex:0 0 auto}
 .ss-code{font-style:normal;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   font-size:11px;letter-spacing:.01em;color:var(--ink-2)}
 .ss-city{color:var(--ink-3);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -21802,7 +21803,9 @@ function storeModal() {
   const others = rows.filter((s) => !cur || s.id !== cur.id);
   const user = (typeof SVX !== "undefined" && SVX.user) || null;
   const name = (user && user.full_name) || (ui.user && ui.user.name) || "";
-  const contact = (user && (user.email || user.phone)) || (ui.user && ui.user.email) || "";
+  /* aloqa: pochta bo'lsa pochta, aks holda telefon — «+998 90 246 24 46» ko'rinishida */
+  const rawContact = (user && (user.email || user.phone)) || (ui.user && ui.user.email) || "";
+  const contact = (user && !user.email && user.phone) ? (fmtUzPhone(user.phone) || rawContact) : rawContact;
   const initials = String(name || "S").trim().split(/\s+/).map((x) => x.charAt(0)).slice(0, 2).join("").toUpperCase();
   return '<div class="modal store-sheet" role="dialog" aria-modal="true" aria-label="' + esc(t("ss.title")) + '">' +
     '<div class="modal-h ss-h"><div><h3>' + esc(t("ss.title")) + "</h3><p>" + esc(t("ss.sub")) + "</p></div>" +
