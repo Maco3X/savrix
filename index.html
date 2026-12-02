@@ -6619,6 +6619,18 @@ html[data-theme] .modal.store-sheet,
   .bank-pay .modal-f{flex-wrap:wrap}
   .bank-pay .modal-f .pay-upload,.bank-pay .modal-f .btn{flex:1 1 auto;justify-content:center}
 }
+/* Super-Admin: kutilayotgan to'lovlar qatori */
+.adm-paycard>.adm-card-note{display:flex;gap:6px;align-items:center;margin:0;padding:12px 13px}
+.adm-prow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 13px;
+  border-bottom:1px solid var(--line-soft);font-size:12px}
+.adm-prow:last-child{border-bottom:0}
+.adm-prow .adm-ftx{min-width:0}
+.adm-payacts{display:flex;gap:6px;align-items:center;margin-left:auto}
+.adm-payacts .btn{height:32px}
+@media (max-width:520px){
+  .adm-prow .adm-famount{margin-left:0}
+  .adm-payacts{width:100%;margin-left:0;justify-content:flex-end}
+}
 
 
 /* ============================================================
@@ -11236,6 +11248,14 @@ Object.assign(I18N.uz, {
   "adm.card_saved_d": "Karta saqlandi. O'zgartirish uchun «O'zgartirish» tugmasini bosing.",
   "adm.card_holder": "Karta egasi",
   "adm.card_payme": "Payme havolasi",
+  "adm.pay_pending": "Kutilayotgan to'lovlar",
+  "adm.pay_none": "Tasdiq kutayotgan to'lov yo'q",
+  "adm.pay_plan": "Tarif",
+  "adm.pay_pack": "Paket",
+  "adm.pay_confirm": "Tasdiqlash",
+  "adm.pay_cancel": "Bekor qilish",
+  "adm.pay_confirmed": "To'lov tasdiqlandi — tarif yoqildi",
+  "adm.pay_cancelled": "To'lov bekor qilindi",
   "adm.card_number": "Karta raqami (16 xona)",
   "adm.plan_trial": "Sinov",
   "adm.trial_price_note": "15 kunlik · bepul",
@@ -11309,6 +11329,14 @@ Object.assign(I18N.en, {
   "adm.card_saved_d": "The card is saved. Press «Edit» to change it.",
   "adm.card_holder": "Card holder",
   "adm.card_payme": "Payme link",
+  "adm.pay_pending": "Pending payments",
+  "adm.pay_none": "No payment is waiting for approval",
+  "adm.pay_plan": "Plan",
+  "adm.pay_pack": "Pack",
+  "adm.pay_confirm": "Approve",
+  "adm.pay_cancel": "Cancel",
+  "adm.pay_confirmed": "Payment approved — the plan is on",
+  "adm.pay_cancelled": "Payment cancelled",
   "adm.card_number": "Card number (16 digits)",
   "adm.plan_trial": "Trial",
   "adm.trial_price_note": "15 days · free",
@@ -11381,6 +11409,14 @@ Object.assign(I18N.ru, {
   "adm.card_saved_d": "Карта сохранена. Чтобы изменить, нажмите «Изменить».",
   "adm.card_holder": "Владелец карты",
   "adm.card_payme": "Ссылка Payme",
+  "adm.pay_pending": "Ожидают подтверждения",
+  "adm.pay_none": "Нет платежей, ожидающих подтверждения",
+  "adm.pay_plan": "Тариф",
+  "adm.pay_pack": "Пакет",
+  "adm.pay_confirm": "Подтвердить",
+  "adm.pay_cancel": "Отменить",
+  "adm.pay_confirmed": "Платёж подтверждён — тариф включён",
+  "adm.pay_cancelled": "Платёж отменён",
   "adm.card_number": "Номер карты (16 цифр)",
   "adm.plan_trial": "Пробный",
   "adm.trial_price_note": "15 дней · бесплатно",
@@ -11999,6 +12035,19 @@ function svxStartPlanTrial(code, plan) {
   return apiFetch(API_V1 + "/stores/" + encodeURIComponent(target) + "/plan-trial", {
     method: "POST", body: { plan: plan }, store: false, timeout: 30000
   });
+}
+/* Kutilayotgan to'lovlar («To'ladim» / chek bilan kelgan tarif-paket to'lovi) */
+function svxAdminPendingPayments(status) {
+  return apiFetch(API_V1 + "/admin/payment-intents" + (status ? "?status=" + encodeURIComponent(status) : ""),
+    { store: false, timeout: 30000 });
+}
+function svxAdminConfirmPayment(id) {
+  return apiFetch(API_V1 + "/admin/payment-intents/" + encodeURIComponent(id) + "/confirm",
+    { method: "POST", store: false, timeout: 30000 });
+}
+function svxAdminCancelPayment(id) {
+  return apiFetch(API_V1 + "/admin/payment-intents/" + encodeURIComponent(id) + "/cancel",
+    { method: "POST", store: false, timeout: 30000 });
 }
 function svxAdminPaymentCard() {
   return apiFetch(API_V1 + "/admin/payment-card", { store: false, timeout: 30000 });
@@ -23941,6 +23990,38 @@ function adminFinanceFormHTML() {
       '<button type="button" class="btn btn-primary btn-sm' + (fin.busy ? " is-busy" : "") + '" data-act="adm_fin_save"' + (fin.busy ? " disabled" : "") + ">" + icon("check", 14) + esc(t("adm.fin_save")) + "</button>" +
     "</div></div>";
 }
+/* Kutilayotgan to'lovlar: «To'ladim» bosilgan yoki chek kelgan to'lov.
+   Super-Admin chekni Ko'rib bir bosishda tasdiqlaydi — tarif/paket yonadi. */
+function adminPendingHTML() {
+  const p = ui.admin.pending || {};
+  if (!p.loaded && !p.loading) setTimeout(() => { if (ui.page === "admin" && svxIsSuperadmin() && isLiveAccount()) svxAdminPendingLoad(); }, 30);
+  const items = p.items || [];
+  const rows = items.map((row) => {
+    const busy = String(p.busy || "") === String(row.id);
+    const what = row.purpose === "replies"
+      ? "+" + fmtNum(row.replies || 0) + " " + t("hc.pay_pack_unit")
+      : t("planname." + (row.plan || "start"));
+    return '<div class="adm-prow">' +
+      '<span class="adm-jbadge in">' + esc(t(row.purpose === "replies" ? "adm.pay_pack" : "adm.pay_plan")) + "</span>" +
+      '<div class="adm-ftx"><b>' + esc(what) + ' · <em class="adm-fcode">' + esc(row.store_code || "") + "</em></b>" +
+        "<span>" + esc(row.store_name || "") + (row.receipt_note ? " · " + esc(row.receipt_note) : "") + "</span>" +
+        '<em class="adm-fdate">' + esc(admDateTime(row.claim_at || row.created_at)) + "</em></div>" +
+      '<span class="adm-famount in">' + esc(fmtNum(admNum(row.amount))) + "</span>" +
+      '<span class="adm-payacts">' +
+        '<button type="button" class="btn btn-primary btn-sm' + (busy ? " is-busy" : "") + '" data-act="adm_pay_confirm" data-id="' + esc(row.id) + '"' + (busy ? ' disabled aria-busy="true"' : "") + ">" +
+          icon(busy ? "refresh" : "check", 13) + esc(t("adm.pay_confirm")) + "</button>" +
+        '<button type="button" class="btn btn-ghost btn-sm" data-act="adm_pay_cancel" data-id="' + esc(row.id) + '" title="' + esc(t("adm.pay_cancel")) + '" aria-label="' + esc(t("adm.pay_cancel")) + '">' + icon("x", 13) + "</button>" +
+      "</span></div>";
+  }).join("");
+  return '<section class="adm-card adm-paycard"><header><b>' + esc(t("adm.pay_pending")) + "</b>" +
+    (items.length ? '<span class="adm-count">' + esc(fmtNum(items.length)) + "</span>" : "") + "</header>" +
+    (p.err ? '<div class="adm-err" role="alert">' + icon("alert", 16) + "<span>" + esc(t("adm.err", { msg: p.err })) + "</span></div>"
+      : p.loading && !items.length ? '<div class="adm-load">' + icon("refresh", 16) + "<span>" + esc(t("adm.loading")) + "</span></div>"
+      : items.length ? '<div class="adm-flist">' + rows + "</div>"
+      : '<p class="adm-card-note">' + icon("check", 11) + " " + esc(t("adm.pay_none")) + "</p>") +
+    "</section>";
+}
+
 function adminFinanceHTML() {
   const a = ui.admin;
   const fin = a.finance || {};
@@ -23963,7 +24044,7 @@ function adminFinanceHTML() {
         : '<button type="button" class="adm-fx" data-act="adm_fin_del" data-id="' + row.id + '" title="' + esc(t("adm.fin_void")) + '" aria-label="' + esc(t("adm.fin_void")) + '">' + icon("x", 14) + "</button>") +
       "</div>";
   }).join("");
-  return adminFinanceTotalsHTML() +
+  return adminPendingHTML() + adminFinanceTotalsHTML() +
     '<div class="adm-fin-bar"><div class="adm-chips">' + chips + "</div><div class=\"spacer\"></div>" +
       '<button type="button" class="btn btn-ghost btn-sm" data-act="adm_fin_csv">' + icon("download", 14) + esc(t("adm.fin_export")) + "</button>" +
       '<button type="button" class="btn btn-primary btn-sm" data-act="adm_fin_form">' + icon("plus", 14) + esc(t("adm.fin_add")) + "</button></div>" +
@@ -28685,6 +28766,8 @@ function onClick(e) {
       break;
     }
     /* ---------------- tarif kartasi: saqlash / o'zgartirish / nusxalash ---------------- */
+    case "adm_pay_confirm": admConfirmPayment(el.getAttribute("data-id")); break;
+    case "adm_pay_cancel": admCancelPayment(el.getAttribute("data-id")); break;
     case "adm_card_save": admCardSave(); break;
     case "adm_card_edit": ui.admin.cardEdit = true; ui.admin.cardSaving = false; render(); break;
     case "adm_card_cancel": ui.admin.cardEdit = false; render(); break;
@@ -29413,6 +29496,59 @@ async function startOrderBankPayment(orderCode) {
   } catch (e) {
     toast(e && e.message ? e.message : t("hc.pay_err"), "err");
   }
+}
+
+/* Kutilayotgan to'lovlar: «To'ladim» bosilgan yoki chek kelgan tarif/paket */
+function admPendingState() {
+  if (!ui.admin.pending) ui.admin.pending = { items: [], loaded: false, loading: false, err: "", busy: "" };
+  return ui.admin.pending;
+}
+async function svxAdminPendingLoad() {
+  const p = admPendingState();
+  if (p.loading) return;
+  p.loading = true;
+  p.err = "";
+  if (ui.page === "admin") render();
+  try {
+    const out = await svxAdminPendingPayments("review");
+    p.items = (out && out.items) || [];
+  } catch (e) {
+    p.err = (e && e.message) || String(e);
+  }
+  p.loading = false;
+  p.loaded = true;
+  if (ui.page === "admin") render();
+}
+async function admConfirmPayment(id) {
+  const p = admPendingState();
+  if (p.busy) return;
+  p.busy = id;
+  render();
+  try {
+    await svxAdminConfirmPayment(id);
+    p.items = p.items.filter((r) => String(r.id) !== String(id));
+    toast(t("adm.pay_confirmed"));
+    if (typeof svxAdminLoad === "function") svxAdminLoad({ silent: true });
+  } catch (e) {
+    toast(e && e.message ? e.message : String(e), "err");
+  }
+  p.busy = "";
+  render();
+}
+async function admCancelPayment(id) {
+  const p = admPendingState();
+  if (p.busy) return;
+  p.busy = id;
+  render();
+  try {
+    await svxAdminCancelPayment(id);
+    p.items = p.items.filter((r) => String(r.id) !== String(id));
+    toast(t("adm.pay_cancelled"));
+  } catch (e) {
+    toast(e && e.message ? e.message : String(e), "err");
+  }
+  p.busy = "";
+  render();
 }
 
 /* Super-Admin: tarif to'lovlari qabul qiladigan shaxsiy karta.
