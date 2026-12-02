@@ -30319,6 +30319,7 @@ async function obStartPayment() {
 }
 async function obPollPayment() {
   if (OB.step !== "payment" || OB.pay.done || document.hidden) return;
+  if (!document.querySelector(".ob")) { obStopTimer(); return; }
   const it = OB.pay.intent;
   OB.pay.tick = (OB.pay.tick || 0) + 1;
   try {
@@ -30399,6 +30400,8 @@ async function obLoadTgLink() {
 }
 async function obPollTg() {
   if (OB.step !== "store_tg" || OB.tg.linked || OB.tg.polling || document.hidden) return;
+  /* ekrandan chiqib ketilgan (chiqish, do'kon almashish) — tekshiruv to'xtaydi */
+  if (!document.querySelector(".ob")) { obStopTimer(); return; }
   OB.tg.polling = true;
   try {
     const st = await svxTelegramStatus();
