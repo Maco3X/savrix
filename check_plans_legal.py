@@ -86,9 +86,22 @@ with sync_playwright() as pw:
     check("modal: Free opens with the plain-language title", "Free tarifi — sodda tilda" in modal_txt, modal_txt[:60])
     check("modal: shows stores, products, channels, AI and staff lines",
           page.locator(".plan-info-modal .pinfo-row").count() >= 6, page.locator(".plan-info-modal .pinfo-row").count())
-    check("modal: Free says 1 store / 20 products", "1 ta do'kon" in modal_txt and "20 tagacha mahsulot" in modal_txt)
+    check("modal: Free says one store / 20 products", "Bitta do'konni boshqarasiz" in modal_txt and "20 tagacha mahsulot" in modal_txt)
     check("modal: Free says voice is closed here", "Ovozli suhbat bu tarifda yopiq" in modal_txt)
+    check("modal: no raw 'Kanallar:' list or old voice-agent wording left",
+          "Kanallar:" not in modal_txt and "Ovozli AI agent ham bor" not in modal_txt, modal_txt[:120])
+    check("modal: Free channel line names the Telegram bot", "@Savrixuzbot" in modal_txt)
     shot(page, "61-plan-info-free-1440.png")
+    page.click(".plan-info-modal .modal-x")
+    page.wait_for_timeout(250)
+
+    # ℹ️ Start modal — 2 stores, honest Instagram note
+    page.click(".land-plans .land-plan .plan-info >> nth=1")
+    page.wait_for_timeout(420)
+    start_txt = page.inner_text(".plan-info-modal")
+    check("modal: Start says up to 2 stores / 200 products",
+          "2 tagacha filial" in start_txt and "200 tagacha mahsulot" in start_txt, start_txt[:120])
+    check("modal: Start keeps the Instagram approval note", "Meta ruxsatidan keyin" in start_txt)
     page.click(".plan-info-modal .modal-x")
     page.wait_for_timeout(250)
 
@@ -96,10 +109,11 @@ with sync_playwright() as pw:
     page.click(".land-plans .land-plan .plan-info >> nth=3")
     page.wait_for_timeout(420)
     pro_txt = page.inner_text(".plan-info-modal")
-    check("modal: Pro shows 5 stores and unlimited products",
-          "5 ta do'kon" in pro_txt and "cheksiz" in pro_txt.lower())
-    check("modal: Pro lists IG Target 4x and website (coming soon)",
-          "IG Target" in pro_txt and "Veb-sayt" in pro_txt and "Tez kunda" in pro_txt)
+    check("modal: Pro shows up to 5 stores and unlimited products",
+          "5 tagacha filial" in pro_txt and "cheksiz" in pro_txt.lower())
+    check("modal: Pro lists IG ads 4x and the online store (coming soon)",
+          "Target" in pro_txt and "4 martagacha" in pro_txt and "internet-do'kon" in pro_txt.lower()
+          and "Tez kunda" in pro_txt)
     shot(page, "62-plan-info-pro-1440.png")
     page.click(".plan-info-modal .modal-x")
     page.wait_for_timeout(200)
@@ -126,7 +140,7 @@ with sync_playwright() as pw:
     page.wait_for_timeout(400)
     check("billing: ℹ️ Biznes modal opens with voice included",
           page.locator(".plan-info-modal").count() == 1
-          and "Ovozli AI agent ham bor" in page.inner_text(".plan-info-modal"))
+          and "Ovozli AI yordamchi" in page.inner_text(".plan-info-modal"))
     shot(page, "64-billing-plan-info-biznes-1440.png")
     page.click(".plan-info-modal .modal-x")
     page.wait_for_timeout(200)

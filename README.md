@@ -195,7 +195,8 @@ https://raw.githack.com/Maco3X/ai-savdo-agent/main/index.html
     TG/IG/TG Business, matn + ovozli AI; **Pro — 299 900:** 20 000 javob, 5 do'kon, cheksiz mahsulot,
     barcha kanallar + vebsayt va IG Target 4 marta/oy (ikkisi «Tez kunda»). Xodim va rollar **barcha
     tariflarda** ochiq. Har bir kartada joriy reja belgisi, ✨ AI javob qatori va **ℹ️ «Batafsil»** oynasi
-    (3 tilda sodda tushuntirish); tepada **Oylik / Yillik (−20%)** pillalari va qo'shimcha AI javob paketlari.
+    (3 tilda sodda tushuntirish: do'konlar soni, ombor hajmi, kanallar, AI va xodimlar qatori har bir tarifga
+    alohida, ravon jumlalarda yozilgan — «2 tagacha filial yoki do'konni bitta hisobdan boshqarasiz»); tepada **Oylik / Yillik (−20%)** pillalari va qo'shimcha AI javob paketlari.
     Cheklovlar serverda: `savrix-api/app/services/plan_features.py` (402 `plan_feature_locked` /
     `product_limit_reached`, `upgrade_to` bilan).
     **Ko'rinish va til:** Kunduzgi / Tungi / **Tizim (avto)** — `System` qurilma mavzusiga (`prefers-color-scheme`)
