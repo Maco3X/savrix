@@ -6772,6 +6772,27 @@ html[data-theme] .modal.store-sheet,
 .ob-tg-ok > div{display:flex;flex-direction:column;gap:2px;min-width:0}
 .ob-tg-ok b{font-size:12.75px;font-weight:680;color:var(--ink);line-height:1.35}
 .ob-tg-who{font-size:11px;color:var(--ink-3)}
+/* zaxira yo'l: Telegram ochilmasa — qo'lda /start buyrug'i va qayta urinish */
+.ob-tg-err{margin:9px 0 0;font-size:11.5px;line-height:1.45;color:var(--danger)}
+.ob-tg-fb{margin:11px 0 0;padding:11px 11px 10px;border-radius:12px;background:var(--surface-3);border:1px dashed var(--line-strong)}
+.ob-tg-fb-t{display:flex;align-items:flex-start;gap:6px;margin:0 0 8px;font-size:11.25px;line-height:1.45;color:var(--ink-3)}
+.ob-tg-fb-t svg{flex:0 0 12px;margin-top:1px;color:var(--ink-4)}
+.ob-tg-cmd{display:flex;align-items:center;gap:6px;margin:0 0 8px;padding:7px 8px 7px 10px;border-radius:10px;
+  background:var(--surface);border:1px solid var(--line);min-width:0}
+.ob-tg-cmd code{flex:1;min-width:0;font-size:11.5px;font-weight:600;color:var(--ink-2);letter-spacing:.01em;
+  line-height:1.35;word-break:break-all}
+.ob-tg-copy{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;height:26px;padding:0 8px;border-radius:8px;
+  background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);
+  font:inherit;font-size:11px;font-weight:650;cursor:pointer}
+.ob-tg-copy:hover{background:var(--accent);color:var(--on-accent)}
+.ob-tg-copy svg{width:12px;height:12px}
+.ob-tg-fb-row{display:flex;flex-wrap:wrap;gap:6px}
+.ob-tg-aux{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 10px;border-radius:9px;
+  background:var(--surface);border:1px solid var(--line);color:var(--ink-2);text-decoration:none;
+  font:inherit;font-size:11.5px;font-weight:600;cursor:pointer}
+.ob-tg-aux:hover{color:var(--accent);border-color:var(--accent-line)}
+.ob-tg-aux svg{width:13px;height:13px;flex:0 0 13px}
+.ob-tg-aux:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* --- 3-qadam: to'lov bloki --- */
 .ob-pay{display:flex;flex-direction:column}
@@ -27504,6 +27525,9 @@ function onClick(e) {
   const el = e.target.closest("[data-act]");
   if (!el) return;
   const act = el.getAttribute("data-act");
+  /* Onboarding ekranining o'z ishlovchisi bor (onboarding.js). Bu yerda
+     to'xtatilsa `<a href="t.me/…">` havolasi ochilmay qoladi (#47786). */
+  if (act && act.indexOf("ob_") === 0) return;
   if (act === "modal_close" && el.classList.contains("modal-back") && e.target.closest(".modal")) return;
   if (el.tagName === "A") e.preventDefault();
 
@@ -29438,7 +29462,10 @@ function tgStopPoll() {
   if (TG_POLL) { clearInterval(TG_POLL); TG_POLL = null; }
 }
 /* Saytdan bir martalik havola olinadi -> Telegram ochiladi -> botda «Start».
-   Holat 3 soniyada bir marta so'raladi: qaytganda karta o'zi «Bog'langan» bo'ladi. */
+   Holat 3 soniyada bir marta so'raladi: qaytganda karta o'zi «Bog'langan» bo'ladi.
+   `window.open()` ni asinxron chaqirish Safari'da popup deb bloklanadi (#47786),
+   shuning uchun yuqori darajadagi o'tish (location.href) ishlatiladi — u hech
+   qachon bloklanmaydi va iPhone'da t.me havolasi Telegram ilovasini ochadi. */
 async function tgStartLink() {
   if (!isLiveAccount()) { toast(t("tg.need_live"), "warn"); return; }
   try {
@@ -29446,8 +29473,6 @@ async function tgStartLink() {
     ui.tgWaiting = true;
     ui.tgLink = res.link;
     render();
-    const w = window.open(res.link, "_blank");
-    if (!w) location.href = res.link;
     toast(t("tg.opened"));
     tgStopPoll();
     let tries = 0;
@@ -29465,6 +29490,7 @@ async function tgStartLink() {
         if (done) toast(t("tg.ok_toast"));
       }
     }, 3000);
+    try { window.location.href = res.link; } catch (e) { /* havola kartada qoladi */ }
   } catch (e) {
     ui.tgWaiting = false;
     ui.tgLink = null;
@@ -29609,8 +29635,9 @@ const OB = {
   err: "",
   name: "",
   niche: "other",
-  /* Telegram: state = idle | loading | waiting | linked */
-  tg: { linked: false, username: "", link: "", bot: "Savrixuzbot", state: "idle", err: "" },
+  /* Telegram: state = idle | loading | waiting | linked
+     link — t.me havolasi, tok — `lu_...` qismi, at — havola olingan vaqt (15 daqiqa yashaydi) */
+  tg: { linked: false, username: "", link: "", tok: "", at: 0, help: false, bot: "Savrixuzbot", state: "idle", err: "" },
   /* To'lov: intent serverdan, `missing` — platforma kartasi hali yo'q */
   pay: { intent: null, loading: false, err: "", missing: false, done: false, tick: 0 }
 };
@@ -29669,6 +29696,15 @@ Object.assign(I18N.uz, {
   "ob.tg_wait": "Telegram'da «Start» tugmasini bosing — holat avtomatik tekshiriladi.",
   "ob.tg_linked": "Telegram muvaffaqiyatli bog'landi",
   "ob.tg_relink": "Qayta ulash",
+  "ob.tg_prep": "Havola tayyorlanmoqda…",
+  "ob.tg_fail": "Havolani olib bo'lmadi — qayta urinib ko'ring.",
+  "ob.tg_manual": "Telegram ochilmadimi? {{bot}} ni qo'lda ochib, shu buyruqni yuboring:",
+  "ob.tg_manual_nolink": "Telegram ochilmadimi? {{bot}} ni qo'lda ochib, «Start» tugmasini bosing.",
+  "ob.tg_copy_cmd": "Nusxalash",
+  "ob.tg_cmd_copied": "Buyruq nusxalandi",
+  "ob.tg_open_app": "Telegram'da ochish",
+  "ob.tg_retry": "Qayta urinish",
+  "ob.tg_again": "Qayta ochish",
   "ob.err_name": "Do'kon nomini kiriting (kamida 2 ta belgi).",
   "ob.err_tg": "Iltimos, davom etish uchun avval Telegram botni ulang",
   /* 3-qadam */
@@ -29741,6 +29777,15 @@ Object.assign(I18N.en, {
   "ob.tg_wait": "Press “Start” in Telegram — the status refreshes automatically.",
   "ob.tg_linked": "Telegram connected successfully",
   "ob.tg_relink": "Connect again",
+  "ob.tg_prep": "Preparing the link…",
+  "ob.tg_fail": "Could not get the link — please try again.",
+  "ob.tg_manual": "Telegram did not open? Open {{bot}} yourself and send this command:",
+  "ob.tg_manual_nolink": "Telegram did not open? Open {{bot}} yourself and press “Start”.",
+  "ob.tg_copy_cmd": "Copy",
+  "ob.tg_cmd_copied": "Command copied",
+  "ob.tg_open_app": "Open in Telegram",
+  "ob.tg_retry": "Try again",
+  "ob.tg_again": "Open again",
   "ob.err_name": "Enter the store name (at least 2 characters).",
   "ob.err_tg": "Please connect the Telegram bot first to continue",
   "ob.pay_title": "Complete the payment",
@@ -29811,6 +29856,15 @@ Object.assign(I18N.ru, {
   "ob.tg_wait": "Нажмите «Start» в Telegram — статус обновится автоматически.",
   "ob.tg_linked": "Telegram успешно подключён",
   "ob.tg_relink": "Подключить снова",
+  "ob.tg_prep": "Готовим ссылку…",
+  "ob.tg_fail": "Не удалось получить ссылку — попробуйте ещё раз.",
+  "ob.tg_manual": "Telegram не открылся? Откройте {{bot}} вручную и отправьте команду:",
+  "ob.tg_manual_nolink": "Telegram не открылся? Откройте {{bot}} вручную и нажмите «Start».",
+  "ob.tg_copy_cmd": "Копировать",
+  "ob.tg_cmd_copied": "Команда скопирована",
+  "ob.tg_open_app": "Открыть в Telegram",
+  "ob.tg_retry": "Ещё раз",
+  "ob.tg_again": "Открыть снова",
   "ob.err_name": "Введите название магазина (не менее 2 символов).",
   "ob.err_tg": "Чтобы продолжить, сначала подключите Telegram-бота",
   "ob.pay_title": "Завершите оплату",
@@ -29892,6 +29946,7 @@ function obInit() {
   OB.busy = false;
   OB.tg.err = "";
   OB.tg.username = "";
+  OB.tg.help = false;
   OB.tg.state = "idle";
   OB.pay = { intent: null, loading: false, err: "", missing: false, done: false, tick: 0 };
 
@@ -29957,27 +30012,75 @@ function obNicheChips() {
     '<button type="button" class="ob-chip-btn' + (OB.niche === id ? " on" : "") + '" data-act="ob_niche" data-id="' + id + '" aria-pressed="' + (OB.niche === id ? "true" : "false") + '">' +
       esc(t("niche." + id)) + "</button>").join("");
 }
+function obTgBotName() {
+  return "@" + (OB.tg.bot || "Savrixuzbot");
+}
+/* `lu_...` qismi: javobdagi `token` yoki havolaning `?start=` qismidan */
+function obTgToken() {
+  if (OB.tg.tok) return OB.tg.tok;
+  const m = /[?&]start=([^&\s]+)/.exec(OB.tg.link || "");
+  return m ? m[1] : "";
+}
+/* tg:// — Telegram ilovasi o'rnatilgan bo'lsa saytni tark etmasdan ochadi */
+function obTgDeep() {
+  const tok = obTgToken();
+  if (!tok) return "";
+  return "tg://resolve?domain=" + (OB.tg.bot || "Savrixuzbot") + "&start=" + tok;
+}
+/* Server havolasi 15 daqiqa yashaydi — 10 daqiqadan keyin yangilaymiz */
+function obTgStale() {
+  return !!(OB.tg.link && (!OB.tg.at || Date.now() - OB.tg.at > 10 * 60 * 1000));
+}
+/* «Telegram ochilmadi» zaxira yo'li (Macho #47786): havola yoki /start buyrug'i
+   qo'lda ham bajariladi — foydalanuvchi hech qachon qotib qolmaydi. */
+function obTgHelpHTML() {
+  const bot = obTgBotName();
+  const tok = obTgToken();
+  const deep = obTgDeep();
+  return '<div class="ob-tg-fb">' +
+    '<p class="ob-tg-fb-t">' + icon("alert", 12) + "<span>" +
+      esc(t(tok ? "ob.tg_manual" : "ob.tg_manual_nolink", { bot: bot })) + "</span></p>" +
+    (tok
+      ? '<div class="ob-tg-cmd"><code>/start ' + esc(tok) + "</code>" +
+          '<button type="button" class="ob-tg-copy" data-act="ob_copy" data-copy="/start ' + esc(tok) + '" data-toast="' + esc(t("ob.tg_cmd_copied")) + '" aria-label="' + esc(t("ob.tg_copy_cmd")) + '">' +
+          icon("copy", 12) + "<span>" + esc(t("ob.tg_copy_cmd")) + "</span></button></div>"
+      : "") +
+    '<div class="ob-tg-fb-row">' +
+      (deep ? '<a class="ob-tg-aux" href="' + esc(deep) + '" data-act="ob_tg_link">' + icon("send", 13) + "<span>" + esc(t("ob.tg_open_app")) + "</span></a>" : "") +
+      (OB.tg.link && !obTgStale()
+        ? '<a class="ob-tg-aux" href="' + esc(OB.tg.link) + '" rel="noopener" data-act="ob_tg_link">' + icon("refresh", 13) + "<span>" + esc(t("ob.tg_again")) + "</span></a>"
+        : '<button type="button" class="ob-tg-aux" data-act="ob_tg_retry">' + icon("refresh", 13) + "<span>" + esc(t("ob.tg_retry")) + "</span></button>") +
+    "</div></div>";
+}
 function obTgHTML() {
-  const bot = "@" + (OB.tg.bot || "Savrixuzbot");
+  const bot = obTgBotName();
   const linked = OB.tg.linked;
   const busy = OB.tg.state === "loading";
-  const link = OB.tg.link || "";
+  /* Eskirgan havola bilan ochmaymiz: bot «muddati tugagan» deb javob beradi */
+  const link = obTgStale() ? "" : (OB.tg.link || "");
   const head = '<div class="ob-tg-head">' +
     '<span class="ob-tg-mark">' + icon("send", 18) + "</span>" +
     '<div class="ob-tg-tx"><b>' + esc(t("ob.tg_title")) + "</b><span>" + esc(bot) + "</span></div>" +
     (linked ? "" : '<span class="ob-chip ob-chip-req">' + esc(t("ob.required")) + "</span>") +
   "</div>";
-  const body = linked
-    ? '<div class="ob-tg-ok">' + icon("check", 16) +
+  let body;
+  if (linked) {
+    body = '<div class="ob-tg-ok">' + icon("check", 16) +
         "<div><b>" + esc(t("ob.tg_linked")) + (OB.tg.username ? " (@" + esc(OB.tg.username) + ")" : "") + "</b></div>" +
-      "</div>" + storeLinkHTML("ob-tg-link")
-    : '<p class="ob-tg-why">' + esc(t("ob.tg_why")) + "</p>" +
+      "</div>" + storeLinkHTML("ob-tg-link");
+  } else {
+    /* Havola tayyor bo'lsa — oddiy <a href>: bosish Safari popup blokeriga
+       tushmaydi va iPhone'da to'g'ridan-to'g'ri Telegram ilovasini ochadi. */
+    body = '<p class="ob-tg-why">' + esc(t("ob.tg_why")) + "</p>" +
       (link
-        ? '<a class="btn btn-primary btn-block ob-tg-btn" href="' + esc(link) + '" target="_blank" rel="noopener" data-act="ob_tg_link">' +
+        ? '<a class="btn btn-primary btn-block ob-tg-btn" href="' + esc(link) + '" rel="noopener" data-act="ob_tg_link">' +
             icon("send", 16) + "<span>" + esc(t("ob.tg_btn")) + "</span></a>"
-        : '<button type="button" class="btn btn-primary btn-block ob-tg-btn" data-act="ob_tg_link"' + (busy ? ' disabled aria-busy="true"' : "") + ">" +
-            icon("send", 16) + "<span>" + esc(busy ? t("ob.busy") : t("ob.tg_btn")) + "</span></button>") +
-      (OB.tg.state === "waiting" ? '<p class="ob-tg-hint">' + icon("clock", 13) + "<span>" + esc(t("ob.tg_wait")) + "</span></p>" : "");
+        : '<button type="button" class="btn btn-primary btn-block ob-tg-btn" data-act="ob_tg_link"' + (busy ? ' aria-busy="true"' : "") + ">" +
+            icon("send", 16) + "<span>" + esc(busy ? t("ob.tg_prep") : t("ob.tg_btn")) + "</span></button>") +
+      (OB.tg.state === "waiting" ? '<p class="ob-tg-hint">' + icon("clock", 13) + "<span>" + esc(t("ob.tg_wait")) + "</span></p>" : "") +
+      (OB.tg.err ? '<p class="ob-tg-err" role="alert">' + esc(OB.tg.err) + "</p>" : "") +
+      ((OB.tg.help || OB.tg.state === "waiting" || OB.tg.err) ? obTgHelpHTML() : "");
+  }
   return '<div class="ob-tg' + (linked ? " is-on" : "") + '" id="ob-tg">' + head + body + "</div>";
 }
 function obStoreHTML() {
@@ -30217,10 +30320,17 @@ async function obSaveStore() {
     return;
   }
   if (!OB.tg.linked) {
-    obSetErr(t("ob.err_tg"));
-    const tg = document.getElementById("ob-tg");
-    if (tg) { try { tg.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { tg.scrollIntoView(); } }
-    return;
+    /* Telegram'da «Start» bosilgan bo'lishi mumkin, lekin 3 s tekshiruvi hali
+       yetib kelmagan: avval serverdan bir marta so'rab olamiz (#47786). */
+    const st = await obTgServerStatus();
+    if (!st) {
+      obSetErr(t("ob.err_tg"));
+      OB.tg.help = true;
+      obPaintTg();
+      const tg = document.getElementById("ob-tg");
+      if (tg) { try { tg.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { tg.scrollIntoView(); } }
+      return;
+    }
   }
   OB.name = name;
   OB.busy = true;
@@ -30377,50 +30487,92 @@ async function obRefreshIntent() {
 }
 
 /* ---------------- Telegram bog'lash ---------------- */
-/* Havola bir marta olinadi; tugma bosilganda hali kelmagan bo'lsa — kelishini kutadi */
-function obEnsureTgLink() {
-  if (OB.tg.link || OB.tg.linked) return Promise.resolve(OB.tg.link || "");
-  if (!OB.tg.load) OB.tg.load = obLoadTgLink().then(() => { OB.tg.load = null; return OB.tg.link || ""; });
+/* Havola bir marta olinadi; tugma bosilganda hali kelmagan bo'lsa — kelishini kutadi.
+   `force` — havolani qaytadan oladi (muddati o'tgan yoki olinmagan bo'lsa).
+   Bir vaqtda faqat bitta so'rov: server yangi token berganda eskisini o'chirib qo'yadi. */
+function obEnsureTgLink(force) {
+  if (OB.tg.linked) return Promise.resolve("");
+  if (OB.tg.load) return OB.tg.load;
+  if (!force && OB.tg.link && !obTgStale()) return Promise.resolve(OB.tg.link);
+  /* xato ketma-ket takrorlanmasin: 8 soniyada bir marta */
+  if (!force && OB.tg.lastTry && Date.now() - OB.tg.lastTry < 8000) return Promise.resolve("");
+  OB.tg.lastTry = Date.now();
+  OB.tg.load = obLoadTgLink(force).then(() => {
+    OB.tg.load = null;
+    return (OB.tg.link && !obTgStale()) ? OB.tg.link : "";
+  });
   return OB.tg.load;
 }
-async function obLoadTgLink() {
-  if (OB.tg.link || OB.tg.state === "loading" || OB.tg.linked) return;
-  OB.tg.state = "loading";
-  obPaintTg();
+async function obLoadTgLink(force) {
+  if (OB.tg.linked) return;
+  if (!force && OB.tg.link && !obTgStale()) return;
+  /* kutish holatida «Havola tayyorlanmoqda…» yozuvi chiqmaydi — hint joyida qoladi */
+  if (OB.tg.state !== "waiting") { OB.tg.state = "loading"; obPaintTg(); }
+  OB.tg.err = "";
   try {
     const res = await svxTelegramLinkToken();
-    OB.tg.link = res.link;
+    OB.tg.link = res.link || "";
+    OB.tg.tok = res.token || "";
+    OB.tg.at = Date.now();
     OB.tg.bot = res.bot_username || OB.tg.bot;
     OB.tg.state = "idle";
   } catch (e) {
     OB.tg.state = "idle";
-    OB.tg.err = (e && e.message) || "";
+    OB.tg.err = (e && e.message) || t("ob.tg_fail");
+    OB.tg.help = true;
   }
   obPaintTg();
+}
+/* Tugma bosildi, lekin havola hali kelmagan: `window.open()` ni asinxron
+   chaqirish Safari'da popup deb jim bloklanadi (#47786). Yuqori darajadagi
+   o'tish (location.href) esa hech qachon bloklanmaydi — shu yo'ldan boramiz. */
+function obTgOpen() {
+  OB.tg.help = true;
+  obTgOpened();
+  obEnsureTgLink(true).then((link) => {
+    if (!link) { OB.tg.state = "idle"; obPaintTg(); return; }
+    obTgOpened();
+    try { window.location.href = link; } catch (e) { obPaintTg(); }
+  });
+}
+/* Havolani qaytadan olib, darhol ochadi */
+function obTgRetry() {
+  OB.tg.err = "";
+  OB.tg.link = "";
+  OB.tg.tok = "";
+  OB.tg.at = 0;
+  obTgOpen();
+}
+/* Serverdagi haqiqiy holat: bog'langan bo'lsa `true` (karta darhol yangilanadi) */
+async function obTgServerStatus() {
+  let st = null;
+  try { st = await svxTelegramStatus(); } catch (e) { st = null; }
+  if (!st || !st.linked) return false;
+  OB.tg.linked = true;
+  OB.tg.username = st.telegram_username || "";
+  OB.tg.bot = st.bot_username || OB.tg.bot;
+  OB.tg.state = "linked";
+  OB.tg.err = "";
+  OB.tg.help = false;
+  obStopTimer();
+  obPaintTg();
+  obSetErr("");
+  return true;
 }
 async function obPollTg() {
   if (OB.step !== "store_tg" || OB.tg.linked || OB.tg.polling || document.hidden) return;
   /* ekrandan chiqib ketilgan (chiqish, do'kon almashish) — tekshiruv to'xtaydi */
   if (!document.querySelector(".ob")) { obStopTimer(); return; }
   OB.tg.polling = true;
-  try {
-    const st = await svxTelegramStatus();
-    if (st && st.linked) {
-      OB.tg.linked = true;
-      OB.tg.username = st.telegram_username || "";
-      OB.tg.bot = st.bot_username || OB.tg.bot;
-      OB.tg.state = "linked";
-      obStopTimer();
-      obPaintTg();
-      obSetErr("");
-      return;
-    }
-  } catch (e) { /* keyingi urinishda qayta */ }
+  await obTgServerStatus();
   OB.tg.polling = false;
 }
 function obTgOpened() {
   OB.tg.state = "waiting";
-  obPaintTg();
+  /* DOM shu zahoti almashtirilmaydi: havola (<a>) bosilganda tugun hujjatdan
+     olib tashlansa brauzer o'tishni bekor qiladi va Telegram ochilmay qoladi
+     (#47786). Chizish keyingi vazifaga suriladi — havola o'z yo'liga ketadi. */
+  setTimeout(() => { if (!OB.tg.linked && document.getElementById("ob-tg")) obPaintTg(); }, 0);
   obPollTg();
   obStartTimer("store_tg");
 }
@@ -30468,6 +30620,14 @@ function obPaintPay() {
 }
 
 /* ---------------- bosishlar ---------------- */
+/* Telegram ilovasidan qaytganda holat darhol tekshiriladi (3 soniya kutmasdan) */
+function obResumeCheck() {
+  if (document.hidden || !document.querySelector(".ob")) return;
+  if (OB.step === "store_tg" && !OB.tg.linked) obPollTg();
+  else if (OB.step === "payment" && !OB.pay.done) obPollPayment();
+}
+document.addEventListener("visibilitychange", obResumeCheck);
+window.addEventListener("pageshow", (e) => { if (e.persisted) obResumeCheck(); });
 document.addEventListener("input", (e) => {
   if (!e.target || e.target.id !== "ob-name") return;
   OB.name = String(e.target.value || "");
@@ -30486,21 +30646,17 @@ document.addEventListener("click", (e) => {
   if (!act || act.indexOf("ob_") !== 0) return;
   if (!document.querySelector(".ob")) return;
   if (act === "ob_tg_link") {
-    /* havola tayyor bo'lsa — yangi oynada ochiladi (standart xatti-harakat) */
+    /* havola tayyor bo'lsa — havolaning o'zi ochadi (sinxron, popup blokeri yo'q) */
     if (el.tagName === "A" && el.getAttribute("href")) {
+      OB.tg.help = true;
       obTgOpened();
       return;
     }
     e.preventDefault();
-    if (OB.tg.state !== "waiting") { OB.tg.state = "waiting"; obPaintTg(); }
-    obEnsureTgLink().then((link) => {
-      if (!link) { OB.tg.state = "idle"; obPaintTg(); return; }
-      const win = window.open(link, "_blank");
-      if (!win) location.href = link;
-      obTgOpened();
-    });
+    obTgOpen();
     return;
   }
+  if (act === "ob_tg_retry") { obTgRetry(); return; }
   e.preventDefault();
   if (act === "ob_niche") {
     const id = el.getAttribute("data-id") || "other";
@@ -30523,7 +30679,7 @@ document.addEventListener("click", (e) => {
   if (act === "ob_copy") {
     const v = el.getAttribute("data-copy") || "";
     if (typeof copyText === "function") copyText(v);
-    toast(t("hc.copied"));
+    toast(el.getAttribute("data-toast") || t("hc.copied"));
     return;
   }
 });
