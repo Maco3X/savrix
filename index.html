@@ -30376,6 +30376,12 @@ async function obRefreshIntent() {
 }
 
 /* ---------------- Telegram bog'lash ---------------- */
+/* Havola bir marta olinadi; tugma bosilganda hali kelmagan bo'lsa — kelishini kutadi */
+function obEnsureTgLink() {
+  if (OB.tg.link || OB.tg.linked) return Promise.resolve(OB.tg.link || "");
+  if (!OB.tg.load) OB.tg.load = obLoadTgLink().then(() => { OB.tg.load = null; return OB.tg.link || ""; });
+  return OB.tg.load;
+}
 async function obLoadTgLink() {
   if (OB.tg.link || OB.tg.state === "loading" || OB.tg.linked) return;
   OB.tg.state = "loading";
@@ -30483,12 +30489,12 @@ document.addEventListener("click", (e) => {
       return;
     }
     e.preventDefault();
-    obLoadTgLink().then(() => {
-      if (OB.tg.link) {
-        const win = window.open(OB.tg.link, "_blank");
-        if (!win) location.href = OB.tg.link;
-        obTgOpened();
-      }
+    if (OB.tg.state !== "waiting") { OB.tg.state = "waiting"; obPaintTg(); }
+    obEnsureTgLink().then((link) => {
+      if (!link) { OB.tg.state = "idle"; obPaintTg(); return; }
+      const win = window.open(link, "_blank");
+      if (!win) location.href = link;
+      obTgOpened();
     });
     return;
   }
@@ -30523,7 +30529,7 @@ document.addEventListener("click", (e) => {
 function afterOnboard() {
   obInit();
   if (OB.step === "store_tg") {
-    obLoadTgLink();
+    obEnsureTgLink();
     if (!OB.tg.linked) obStartTimer("store_tg");
     const first = document.querySelector('.ob [data-act="ob_store_next"]');
     if (first && !OB.name) { try { first.focus({ preventScroll: true }); } catch (e) {} }
