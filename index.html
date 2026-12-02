@@ -7260,6 +7260,7 @@ const I18N = {
     "hc.pay_step1": "Kartadan aynan shu summani o'tkazing.",
     "hc.pay_step2": "Bank botidan kelgan xabarni @Savrixuzbot ga uzating.",
     "hc.pay_step3": "Tasdiqlanishi bilan tarif avtomatik yonadi.",
+    "hc.pay_step3_pack": "Tasdiqlanishi bilan javoblar limiti oshadi.",
     "hc.pay_waiting": "To'lov kutilmoqda — pul tushgach o'zi tasdiqlanadi",
     "hc.pay_done": "To'lov tasdiqlandi — tarif yoqildi ✅",
     "hc.pay_check": "Tekshirish",
@@ -8630,6 +8631,7 @@ const I18N = {
     "hc.pay_step1": "Send exactly this amount from your card.",
     "hc.pay_step2": "Forward the bank bot message to @Savrixuzbot.",
     "hc.pay_step3": "The plan switches on automatically once confirmed.",
+    "hc.pay_step3_pack": "The reply limit grows as soon as it is confirmed.",
     "hc.pay_waiting": "Waiting for the payment — it confirms itself when the money arrives",
     "hc.pay_done": "Payment confirmed — plan activated ✅",
     "hc.pay_check": "Check",
@@ -9998,6 +10000,7 @@ const I18N = {
     "hc.pay_step1": "Отправьте ровно эту сумму со своей карты.",
     "hc.pay_step2": "Перешлите сообщение банковского бота в @Savrixuzbot.",
     "hc.pay_step3": "После подтверждения тариф включится автоматически.",
+    "hc.pay_step3_pack": "После подтверждения лимит ответов увеличится.",
     "hc.pay_waiting": "Ожидаем платёж — он подтвердится сам при поступлении денег",
     "hc.pay_done": "Платёж подтверждён — тариф включён ✅",
     "hc.pay_check": "Проверить",
@@ -21053,7 +21056,7 @@ function planBankModal() {
           '<div class="bank-steps">' +
             '<div class="hc-step"><b>1</b><span>' + esc(t("hc.pay_step1")) + "</span></div>" +
             '<div class="hc-step"><b>2</b><span>' + esc(t("hc.pay_step2")) + "</span></div>" +
-            '<div class="hc-step"><b>3</b><span>' + esc(t("hc.pay_step3")) + "</span></div>" +
+            '<div class="hc-step"><b>3</b><span>' + esc(t(isPack ? "hc.pay_step3_pack" : "hc.pay_step3")) + "</span></div>" +
           "</div>" +
           '<div class="bank-status">' + icon(paid ? "check" : "clock", 13) +
             "<span>" + esc(paid ? (it && it.demo ? t("hc.pay_done_demo") : t("hc.pay_done")) : (it && it.demo ? t("hc.pay_waiting_demo") : t("hc.pay_waiting"))) + "</span></div>" +
@@ -21381,6 +21384,9 @@ PAGES.more = function () {
   const h = storeHours();
   const plan = currentPlan();
   const st = curStore() || {};
+  /* jonli hisobda kartada deco «ish vaqti / shahar» yo'q — faqat haqiqiy do'kon kodi */
+  const stLive = !!(typeof SVX !== "undefined" && SVX.live && SVX.token);
+  const stCur = curStore() || {};
   const initial = (state.business.name || "M").trim().charAt(0).toUpperCase();
   const initials = (ui.user.name || "M").split(" ").map((x) => x.charAt(0)).slice(0, 2).join("");
   const variants = state.products.reduce((n, p) => n + p.variants.length, 0);
@@ -21411,10 +21417,15 @@ PAGES.more = function () {
       /* 1) do'kon tanlash: joriy do'kon + almashtirish / yangi do'kon */
       '<div class="mcard" id="more-store">' +
         '<div class="mcard-h">' +
-          '<span class="mcard-logo">' + esc(initial) + "</span>" +
+          '<span class="mcard-logo"' + (stLive ? ' style="background:' + esc(stCur.color || "var(--accent)") + '"' : "") + '>' + esc(initial) + "</span>" +
           '<span class="mcard-tx"><b>' + esc(state.business.name) + "</b>" +
-            '<span><i></i>' + esc(t(storeOpenNow() ? "courier.open_chip" : "courier.closed_chip")) + " · " +
-            esc(st.city || "Toshkent") + " · " + esc(h.open + "–" + h.close) + "</span></span>" +
+            '<span>' + (stLive ? '<i style="background:' + esc(stCur.color || "var(--accent)") + '"></i>' : "<i></i>") +
+            (stLive
+              /* jonli do'kon: o'ylab topilgan ish vaqti/shahar o'rniga haqiqiy kod va tarif holati */
+              ? '<em style="font-style:normal" class="mono">' + esc(stCur.store_code || "") + "</em> · " + esc(planStateName())
+              : esc(t(storeOpenNow() ? "courier.open_chip" : "courier.closed_chip")) + " · " +
+                esc(st.city || "Toshkent") + " · " + esc(h.open + "–" + h.close)) +
+            "</span></span>" +
           '<span class="chip slate" style="font-size:9.5px">' + esc(t("more.store_current")) + "</span>" +
         "</div>" +
         '<div class="mcard-acts">' +
