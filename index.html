@@ -2107,6 +2107,51 @@ h1,h2,.auth-headline,.bento-greet,.crumb h1,.card-h h2{text-wrap:balance}
   .ai-prompt-area{min-height:200px}
 }
 
+/* ---------------- Telegram bog'lash kartasi (Sozlamalar → Telegram) ----------------
+   Savora uslubi: bitta karta, bot qatori, uchta foyda, katta tugma. Rang Telegram
+   ko'kiga yaqin (--ch-tg), qolgani mavjud sirt/rang tokenlari. */
+.tg-card .card-b{padding:16px}
+.tg-hero{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);
+  background:linear-gradient(180deg,var(--ch-tg-soft),transparent);border-radius:14px}
+.tg-plane{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto;
+  color:#fff;background:linear-gradient(160deg,var(--ch-tg),#2F8FC7);box-shadow:0 6px 16px -8px rgba(88,184,238,.8)}
+.tg-hero-tx{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.tg-hero-tx b{font-size:14.5px;color:var(--ink);letter-spacing:.1px}
+.tg-hero-tx span{font-size:12px;color:var(--ink-3)}
+.tg-list{list-style:none;margin:14px 0 4px;padding:0;display:flex;flex-direction:column;gap:9px}
+.tg-list li{display:flex;gap:9px;align-items:flex-start;font-size:12.8px;line-height:1.45;color:var(--ink-2)}
+.tg-tick{width:19px;height:19px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  margin-top:1px;color:var(--emerald);background:var(--emerald-soft)}
+.tg-detail{margin:12px 0 0;border:1px solid var(--line);border-radius:12px;padding:4px 12px;background:var(--surface-2)}
+.tg-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;
+  border-bottom:1px solid var(--line-soft);font-size:12.8px}
+.tg-row:last-child{border-bottom:0}
+.tg-row span{color:var(--ink-3)}
+.tg-row b{color:var(--ink);font-weight:600}
+.tg-wait{display:flex;gap:8px;align-items:center;margin:12px 0 0;padding:10px 12px;border-radius:12px;
+  border:1px dashed var(--ch-tg-line);background:var(--ch-tg-soft);color:var(--ink-2);font-size:12px;line-height:1.4}
+.tg-card .btn-block{min-height:46px;font-size:14px;margin-top:14px}
+html[data-theme] .tg-card .btn-primary[disabled]{opacity:1;cursor:not-allowed;box-shadow:none;
+  background:var(--surface-3);background-image:none;color:var(--ink-4);border:1px dashed var(--line-strong)}
+.tg-unlink{margin:8px auto 0;display:block;color:var(--ink-3)}
+.tg-hint{display:flex;gap:6px;align-items:flex-start;margin:10px 2px 0}
+.tg-note{margin:12px 2px 0;line-height:1.5}
+/* Tarif to'lovi oynasidagi «Telegram'da to'lash» qatori */
+.tg-pay-link{display:flex;align-items:center;gap:9px;margin-top:12px;padding:11px 13px;border-radius:12px;
+  border:1px solid var(--ch-tg-line);background:var(--ch-tg-soft);color:var(--ink);font-size:13px;
+  font-weight:600;text-decoration:none}
+.tg-pay-link:hover{border-color:var(--ch-tg)}
+.tg-pay-link > svg:first-child{color:var(--ch-tg)}
+.tg-pay-link .tg-pay-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.25}
+.tg-pay-tx b{font-weight:600}
+.tg-pay-tx i{font-style:normal;font-size:11.5px;color:var(--ink-3)}
+.tg-pay-link > svg:last-child{color:var(--ink-3)}
+@media (max-width:400px){
+  .tg-hero{flex-wrap:wrap}
+  .tg-hero .chip{order:3}
+  .tg-card .card-b{padding:13px}
+}
+
 
 /* ============================================================
    ✨ FROSTED GLASSMORPHISM + AMBIENT ORBS  (yangi qatlam)
@@ -7739,6 +7784,24 @@ const I18N = {
     "set.row.stores": "Do'konlar va filiallar", "set.row.stores_d": "Ro'yxat, almashtirish, yangi filial",
     "set.row.billing": "Tarif va balans", "set.row.billing_d": "Oylik limit, qo'shimcha paketlar va tariflar",
     "set.row.notif": "Bildirishnomalar", "set.row.notif_d": "Limit, soxta chek va yangi buyurtma signallari",
+    "set.row.telegram": "Telegram", "set.row.telegram_d": "Mini App, bildirishnomalar va botda to'lov",
+    "tg.sub": "Telegram ilova (Mini App) va bildirishnomalar",
+    "tg.bot": "@Savrixuzbot", "tg.bot_sub": "Rasmiy bot",
+    "tg.linked": "Bog'langan", "tg.unlinked": "Bog'lanmagan",
+    "tg.link_btn": "Telegram'ni bog'lash", "tg.relink_btn": "Qayta bog'lash", "tg.unlink": "Uzish",
+    "tg.account": "Hisob", "tg.since": "Bog'langan sana",
+    "tg.b1": "Botdagi «SAVRIX'ni ochish» tugmasi bilan login va parolsiz kirasiz",
+    "tg.b2": "Yangi buyurtma va to'lov xabarlari shu Telegram'ga keladi",
+    "tg.b3": "Tarifni botda to'lab, bank xabarini uzatasiz — to'lov o'zi tasdiqlanadi",
+    "tg.note": "Hisobingiz bog'lansa, botdagi «SAVRIX'ni ochish» tugmasi bilan login/parolsiz kirasiz hamda parolni tiklash va hisobotlar Telegram'ga keladi.",
+    "tg.need_live": "Bu bo'lim haqiqiy hisob bilan ishlaydi — avval hisobingizga kiring.",
+    "tg.waiting": "Telegram'da botni ochib «Start» bosing — bu oyna o'zi yangilanadi.",
+    "tg.opened": "Telegram ochildi — botda «Start» ni bosing",
+    "tg.ok_toast": "Telegram hisobingizga bog'landi ✓",
+    "tg.unlink_done": "Telegram uzildi",
+    "tg.err": "Telegram bilan bog'lanishda xatolik. Keyinroq urinib ko'ring.",
+    "tg.auto_ok": "Telegram orqali kirdingiz",
+    "tg.pay_btn": "Telegram'da to'lash", "tg.pay_sub": "avtomatik tasdiq",
     "set.row.team": "Jamoa va rollar", "set.row.team_d": "Xodimlar va ruxsatlar jadvali",
     "set.row.appearance": "Interfeys tili", "set.row.appearance_d": "Ilova tili: o'zbek, ingliz yoki rus",
     "set.row.security": "Xavfsizlik", "set.row.security_d": "OTP kirish va faol sessiyalar",
@@ -9124,6 +9187,24 @@ const I18N = {
     "set.row.stores": "Stores and branches", "set.row.stores_d": "List, switch, add a branch",
     "set.row.billing": "Plan and balance", "set.row.billing_d": "Monthly limit, add-on packs and plans",
     "set.row.notif": "Notifications", "set.row.notif_d": "Limit, fake receipt and new order alerts",
+    "set.row.telegram": "Telegram", "set.row.telegram_d": "Mini App, notifications and payment in the bot",
+    "tg.sub": "Telegram app (Mini App) and notifications",
+    "tg.bot": "@Savrixuzbot", "tg.bot_sub": "Official bot",
+    "tg.linked": "Linked", "tg.unlinked": "Not linked",
+    "tg.link_btn": "Link Telegram", "tg.relink_btn": "Link again", "tg.unlink": "Unlink",
+    "tg.account": "Account", "tg.since": "Linked on",
+    "tg.b1": "Open SAVRIX from the bot with no login or password",
+    "tg.b2": "New order and payment alerts arrive in this Telegram chat",
+    "tg.b3": "Pay the plan in the bot and forward the bank message — it confirms itself",
+    "tg.note": "Once linked, the bot's «Open SAVRIX» button signs you in without a password, and password resets and reports arrive on Telegram.",
+    "tg.need_live": "This section works with a real account — sign in first.",
+    "tg.waiting": "Open the bot in Telegram and press Start — this screen refreshes itself.",
+    "tg.opened": "Telegram opened — press Start in the bot",
+    "tg.ok_toast": "Telegram is linked to your account ✓",
+    "tg.unlink_done": "Telegram unlinked",
+    "tg.err": "Could not reach Telegram. Try again later.",
+    "tg.auto_ok": "Signed in through Telegram",
+    "tg.pay_btn": "Pay on Telegram", "tg.pay_sub": "confirmed automatically",
     "set.row.team": "Team and roles", "set.row.team_d": "Members and the permission matrix",
     "set.row.appearance": "Interface language", "set.row.appearance_d": "App language: Uzbek, English or Russian",
     "set.row.security": "Security", "set.row.security_d": "OTP sign-in and active sessions",
@@ -10509,6 +10590,24 @@ const I18N = {
     "set.row.stores": "Магазины и филиалы", "set.row.stores_d": "Список, переключение, новый филиал",
     "set.row.billing": "Тариф и баланс", "set.row.billing_d": "Месячный лимит, пакеты и тарифы",
     "set.row.notif": "Уведомления", "set.row.notif_d": "Сигналы о лимите, фейковом чеке и новом заказе",
+    "set.row.telegram": "Telegram", "set.row.telegram_d": "Mini App, уведомления и оплата в боте",
+    "tg.sub": "Telegram-приложение (Mini App) и уведомления",
+    "tg.bot": "@Savrixuzbot", "tg.bot_sub": "Официальный бот",
+    "tg.linked": "Подключён", "tg.unlinked": "Не подключён",
+    "tg.link_btn": "Подключить Telegram", "tg.relink_btn": "Подключить заново", "tg.unlink": "Отключить",
+    "tg.account": "Аккаунт", "tg.since": "Дата подключения",
+    "tg.b1": "Вход в SAVRIX из бота без логина и пароля",
+    "tg.b2": "Уведомления о новых заказах и оплатах приходят в этот чат",
+    "tg.b3": "Оплатите тариф в боте и перешлите сообщение банка — оплата подтвердится сама",
+    "tg.note": "После подключения кнопка «Открыть SAVRIX» в боте входит без пароля, а коды восстановления и отчёты приходят в Telegram.",
+    "tg.need_live": "Этот раздел работает с реальным аккаунтом — сначала войдите.",
+    "tg.waiting": "Откройте бота в Telegram и нажмите Start — экран обновится сам.",
+    "tg.opened": "Telegram открыт — нажмите Start в боте",
+    "tg.ok_toast": "Telegram подключён к аккаунту ✓",
+    "tg.unlink_done": "Telegram отключён",
+    "tg.err": "Не удалось связаться с Telegram. Попробуйте позже.",
+    "tg.auto_ok": "Вы вошли через Telegram",
+    "tg.pay_btn": "Оплатить в Telegram", "tg.pay_sub": "авто-подтверждение",
     "set.row.team": "Команда и роли", "set.row.team_d": "Сотрудники и таблица прав",
     "set.row.appearance": "Язык интерфейса", "set.row.appearance_d": "Язык приложения: узбекский, английский или русский",
     "set.row.security": "Безопасность", "set.row.security_d": "Вход по OTP и активные сессии",
@@ -11269,7 +11368,9 @@ const SVX = {
   lastSync: 0,
   lastError: "",
   health: null,
-  busy: false
+  busy: false,
+  /* Telegram: { linked, telegram_username, linked_at, bot_username } */
+  telegram: null
 };
 
 /* localStorage yordamchisi (xato bo'lsa jim o'tadi) */
@@ -11659,6 +11760,57 @@ function svxVerifyOtp(payload) {
 }
 function svxMe() {
   return apiFetch(API_V1 + "/auth/me");
+}
+
+/* ---------- Telegram: bog'lash va Mini App ---------- */
+/* Bir martalik havola: https://t.me/Savrixuzbot?start=lu_... (15 daqiqa) */
+function svxTelegramLinkToken() {
+  return apiFetch(API_V1 + "/auth/telegram/link-token", { method: "POST", body: {} });
+}
+function svxTelegramStatus() {
+  return apiFetch(API_V1 + "/auth/telegram/status").catch(() => null);
+}
+function svxTelegramUnlink() {
+  return apiFetch(API_V1 + "/auth/telegram/unlink", { method: "POST", body: {} });
+}
+/* Mini App initData -> JWT (imzo serverda bot token bilan tekshiriladi) */
+function svxTelegramWebappLogin(initData) {
+  return apiFetch(API_V1 + "/auth/telegram/webapp-login", {
+    method: "POST", body: { init_data: initData }, auth: false, store: false
+  });
+}
+function svxTelegramInitData() {
+  try {
+    const tg = window.Telegram && window.Telegram.WebApp;
+    return (tg && tg.initData) || "";
+  } catch (e) { return ""; }
+}
+function svxInTelegram() {
+  return !!svxTelegramInitData();
+}
+/* Botdagi «SAVRIX'ni ochish» tugmasi bilan ochilganda: parolsiz kirish.
+   Bog'lanmagan Telegram akkaunt 403 oladi — oddiy kirish ekrani qoladi. */
+function svxTelegramAutoLogin() {
+  const initData = svxTelegramInitData();
+  if (!initData) return false;
+  try {
+    const tg = window.Telegram.WebApp;
+    if (tg.ready) tg.ready();
+    if (tg.expand) tg.expand();
+    if (tg.setHeaderColor) tg.setHeaderColor("#0B1220");
+  } catch (e) { /* eski Telegram */ }
+  if (SVX.live && SVX.token && ui.authed) return false;
+  svxTelegramWebappLogin(initData)
+    .then(function (res) {
+      return svxFinishLive(res).then(function () {
+        if (typeof toast === "function") toast(t("tg.auto_ok"));
+      });
+    })
+    .catch(function (e) {
+      /* 403 telegram_not_linked — jim: foydalanuvchi oddiy kirishdan foydalanadi */
+      if (e && e.status !== 403) console.warn("Telegram login:", e && e.message);
+    });
+  return true;
 }
 
 /* ---------- Platforma egasi (Super-Admin) ---------- */
@@ -12332,7 +12484,7 @@ async function svxLoadData(opts) {
        eski qurilmada saqlanib qolgan «Ulangan» belgilari tozalanadi */
     if (typeof svxNormalizeConnectors === "function") svxNormalizeConnectors();
     if (!SVX.storeCode) SVX.storeCode = me.active_store || (SVX.stores[0] && SVX.stores[0].store_code) || null;
-    const [prods, ords, moves, receiptPage, quota, secrets, teamPage] = await Promise.all([
+    const [prods, ords, moves, receiptPage, quota, secrets, teamPage, tgStatus] = await Promise.all([
       apiFetch(API_V1 + "/products?limit=200"),
       apiFetch(API_V1 + "/orders?limit=200"),
       apiFetch(API_V1 + "/inventory/movements?limit=100").catch(() => []),
@@ -12340,8 +12492,10 @@ async function svxLoadData(opts) {
       apiFetch(API_V1 + "/payments/receipts?limit=20").catch(() => null),
       apiFetch(API_V1 + "/ai/quota").catch(() => null),
       apiFetch(API_V1 + "/stores/" + encodeURIComponent(SVX.storeCode || "") + "/secrets", { store: false }).catch(() => null),
-      apiFetch(API_V1 + "/stores/" + encodeURIComponent(SVX.storeCode || "") + "/team", { store: false }).catch(() => null)
+      apiFetch(API_V1 + "/stores/" + encodeURIComponent(SVX.storeCode || "") + "/team", { store: false }).catch(() => null),
+      svxTelegramStatus()
     ]);
+    SVX.telegram = tgStatus || SVX.telegram;
     svxPatchState(prods.items || [], ords.items || [], moves || []);
     if (receiptPage) state.receipts = receiptPage.items || [];
     if (quota) {
@@ -21306,6 +21460,8 @@ function settingsIndex() {
       (isStoreOwner() ? setRow("stores", "set.row.stores", "set.row.stores_d", "pin", '<span class="srow-val">' + (state.stores || []).length + "</span>") : "") +
       setRow("billing", "set.row.billing", "set.row.billing_d", "cash") +
       (isStoreOwner() ? setRow("notif", "set.row.notif", "set.row.notif_d", "bell") : "") +
+      (isStoreOwner() ? setRow("telegram", "set.row.telegram", "set.row.telegram_d", "send",
+        '<span class="srow-val">' + esc(tgShortState()) + "</span>") : "") +
     "</div>" +
     '<div class="set-group"><div class="set-group-h">' + esc(t("set.group.system")) + "</div>" +
       (isStoreOwner() ? setRow("team", "set.row.team", "set.row.team_d", "users", '<span class="srow-val">' + state.members.length + "</span>") : "") +
@@ -21318,6 +21474,75 @@ function settingsSectionHead(sec, title, sub, right) {
   return '<div class="set-back"><button class="btn btn-ghost btn-sm" data-act="set_sec" data-sec="">' + icon("chevleft", 14) + esc(t("set.back")) + "</button>" +
     '<span class="spacer"></span>' + (right || "") + "</div>" +
     '<div class="set-sec-h"><h2>' + esc(title) + '</h2><p>' + esc(sub) + "</p></div>";
+}
+
+/* ---------------- Telegram: bog'lash va Mini App ----------------
+   Savora uslubi: saytdan bir martalik havola -> botda «Start» -> hisob bog'lanadi,
+   keyin botdagi «SAVRIX'ni ochish» tugmasi login/parolsiz kiradi (Macho #46607). */
+function tgInfo() {
+  return (typeof SVX !== "undefined" && SVX.telegram) || null;
+}
+function tgLinked() {
+  const s = tgInfo();
+  return !!(s && s.linked);
+}
+function tgShortState() {
+  const s = tgInfo();
+  if (tgLinked()) return "✓ " + (s.telegram_username ? "@" + s.telegram_username : t("tg.linked"));
+  return t("tg.unlinked");
+}
+function tgLinkedDate() {
+  const s = tgInfo();
+  if (!s || !s.linked_at) return "";
+  try {
+    const d = new Date(s.linked_at);
+    const p = (n) => (n < 10 ? "0" + n : String(n));
+    return p(d.getDate()) + "." + p(d.getMonth() + 1) + "." + d.getFullYear();
+  } catch (e) { return ""; }
+}
+function tgPayLink(plan, period) {
+  const code = (typeof SVX !== "undefined" && SVX.storeCode) || "";
+  if (!plan || !code) return "https://t.me/Savrixuzbot";
+  return "https://t.me/Savrixuzbot?start=pay_" + encodeURIComponent(plan) + "_" +
+    encodeURIComponent(code) + (period === "yearly" ? "_yearly" : "");
+}
+function settingsTelegram() {
+  const s = tgInfo();
+  const linked = tgLinked();
+  const live = isLiveAccount();
+  const user = linked && s && s.telegram_username ? "@" + s.telegram_username : "";
+  const chip = linked
+    ? '<span class="chip green"><i></i>' + esc(t("tg.linked")) + "</span>"
+    : '<span class="chip slate"><i></i>' + esc(t("tg.unlinked")) + "</span>";
+  const benefits = ["tg.b1", "tg.b2", "tg.b3"].map((k) =>
+    '<li><span class="tg-tick">' + icon("check", 13) + "</span><span>" + esc(t(k)) + "</span></li>").join("");
+  const btn = !live
+    ? '<button class="btn btn-primary btn-block" disabled>' + esc(t("tg.link_btn")) + "</button>" +
+      '<p class="tiny muted tg-hint">' + icon("lock", 11) + "<span>" + esc(t("tg.need_live")) + "</span></p>"
+    : linked
+      ? '<button class="btn btn-soft btn-block" data-act="tg_link">' + icon("refresh", 15) + esc(t("tg.relink_btn")) + "</button>" +
+        '<button class="btn btn-ghost btn-sm tg-unlink" data-act="tg_unlink">' + esc(t("tg.unlink")) + "</button>"
+      : '<button class="btn btn-primary btn-block" data-act="tg_link">' + icon("send", 15) + esc(t("tg.link_btn")) + "</button>";
+  const rows = linked
+    ? '<div class="tg-detail">' +
+        '<div class="tg-row"><span>' + esc(t("tg.account")) + "</span><b>" + esc(user || "—") + "</b></div>" +
+        '<div class="tg-row"><span>' + esc(t("tg.since")) + "</span><b>" + esc(tgLinkedDate()) + "</b></div>" +
+      "</div>"
+    : "";
+  const waiting = ui.tgWaiting
+    ? '<div class="tg-wait">' + icon("clock", 13) + "<span>" + esc(t("tg.waiting")) + "</span></div>"
+    : "";
+  return settingsSectionHead("telegram", t("set.row.telegram"), t("tg.sub"), "") +
+    '<div class="card tg-card"><div class="card-b">' +
+      '<div class="tg-hero">' +
+        '<span class="tg-plane">' + icon("send", 20) + "</span>" +
+        '<div class="tg-hero-tx"><b>' + esc(t("tg.bot")) + "</b><span>" + esc(t("tg.bot_sub")) + "</span></div>" +
+        chip +
+      "</div>" +
+      '<ul class="tg-list">' + benefits + "</ul>" +
+      rows + waiting + btn +
+      '<p class="tiny muted tg-note">' + esc(t("tg.note")) + "</p>" +
+    "</div></div>";
 }
 
 /* Oylik maqsad uchun tez tanlovlar: 1 mln · 10 mln · 50 mln · 200 mln · 1 mlrd */
@@ -21502,7 +21727,12 @@ function planBankModal() {
           "</div>" +
           '<div class="bank-status">' + icon(paid ? "check" : "clock", 13) +
             "<span>" + esc(paid ? (it && it.demo ? t("hc.pay_done_demo") : t("hc.pay_done")) : (it && it.demo ? t("hc.pay_waiting_demo") : t("hc.pay_waiting"))) + "</span></div>" +
-          '<div class="tiny muted">' + esc(t("hc.pay_note")) + "</div>") +
+          '<div class="tiny muted">' + esc(t("hc.pay_note")) + "</div>" +
+          /* botda to'lash: bank forwardi bilan avtomatik tasdiqlanadi (Macho #46607) */
+          (!isPack && !paid && it.plan
+            ? '<a class="tg-pay-link" href="' + esc(tgPayLink(it.plan, it.period)) + '" target="_blank" rel="noopener">' +
+              icon("send", 15) + '<span class="tg-pay-tx"><b>' + esc(t("tg.pay_btn")) + "</b><i>" + esc(t("tg.pay_sub")) + "</i></span>" + icon("chevright", 14) + "</a>"
+            : "")) +
     "</div>" +
     '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(paid ? t("c.close") : t("c.cancel")) + "</button>" +
       (paid ? "" : '<button class="btn btn-soft" data-act="hc_pay_check">' + icon("refresh", 14) + esc(t("hc.pay_check")) + "</button>") +
@@ -21542,6 +21772,8 @@ function manualPayModal(kind, ref) {
     : t("planname." + plan.id) + " · " + t(period === "yearly" ? "plan.p.year" : "plan.p.month");
   const title = isPack ? t("manual.title_pack") : t("manual.title_plan");
   const tgText = encodeURIComponent(t("manual.tg_text", { what: what, sum: fmtMoney(sum), code: code }));
+  /* «Tarifni to'lash» — botda karta, noyob summa va bank forwardi bilan tasdiq */
+  const botHref = isPack ? "https://t.me/Savrixuzbot" : tgPayLink(plan.id, period);
   return '<div class="modal pay-modal manual-pay" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' +
     '<div class="modal-h"><div><h3>' + esc(title) + "</h3><p>" + esc(t("manual.note")) + "</p></div>" +
       '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
@@ -21550,7 +21782,7 @@ function manualPayModal(kind, ref) {
       '<div class="bank-row"><span>' + esc(t("manual.sum")) + "</span><b class=\"mono\">" + fmtMoney(sum) + "</b></div>" +
       '<div class="bank-row"><span>' + esc(t("manual.code")) + "</span><b class=\"mono\">" + esc(code) + "</b></div>" +
       '<div class="manual-cta">' +
-        '<a class="btn btn-primary btn-block" href="https://t.me/Savrixuzbot" target="_blank" rel="noopener">' +
+        '<a class="btn btn-primary btn-block" href="' + esc(botHref) + '" target="_blank" rel="noopener">' +
           icon("send", 15) + esc(t("manual.bot")) + "</a>" +
         '<a class="btn btn-soft btn-block" href="https://t.me/uzmaco?text=' + tgText + '" target="_blank" rel="noopener">' +
           icon("user", 15) + esc(t("manual.manager")) + "</a>" +
@@ -21918,6 +22150,7 @@ PAGES.settings = function () {
   if (sec === "billing") return settingsBilling();
   if (!setSectionAllowed(sec)) { ui.setSection = isStoreOwner() ? sec : "billing"; sec = ui.setSection; }
   if (sec === "notif") return settingsNotif();
+  if (sec === "telegram") return settingsTelegram();
   if (sec === "team") return settingsTeam();
   if (sec === "security") return settingsSecurity();
   return settingsIndex();
@@ -27732,6 +27965,8 @@ function onClick(e) {
       break;
     }
     case "notif_save": saveNotifSettings(); break;
+    case "tg_link": tgStartLink(); break;
+    case "tg_unlink": tgUnlink(); break;
     case "store_open": openModal(storeModal()); break;
     case "store_pick": applyStore(el.getAttribute("data-id")); break;
     case "store_del": ui.storeDelFrom = el.getAttribute("data-from") || "page"; openModal(confirmStoreDeleteModal(el.getAttribute("data-id"))); break;
@@ -28664,6 +28899,55 @@ function bindDrop() {
   });
 }
 
+/* ---------------- Telegram bog'lash (Savora uslubi) ---------------- */
+let TG_POLL = null;
+function tgStopPoll() {
+  if (TG_POLL) { clearInterval(TG_POLL); TG_POLL = null; }
+}
+/* Saytdan bir martalik havola olinadi -> Telegram ochiladi -> botda «Start».
+   Holat 3 soniyada bir marta so'raladi: qaytganda karta o'zi «Bog'langan» bo'ladi. */
+async function tgStartLink() {
+  if (!isLiveAccount()) { toast(t("tg.need_live"), "warn"); return; }
+  try {
+    const res = await svxTelegramLinkToken();
+    ui.tgWaiting = true;
+    render();
+    const w = window.open(res.link, "_blank");
+    if (!w) location.href = res.link;
+    toast(t("tg.opened"));
+    tgStopPoll();
+    let tries = 0;
+    TG_POLL = setInterval(async () => {
+      tries++;
+      if (ui.page !== "settings" || ui.setSection !== "telegram") { tgStopPoll(); ui.tgWaiting = false; return; }
+      const st = await svxTelegramStatus();
+      if (st) SVX.telegram = st;
+      const done = !!(st && st.linked);
+      if (done || tries >= 20) {
+        tgStopPoll();
+        ui.tgWaiting = false;
+        render();
+        if (done) toast(t("tg.ok_toast"));
+      }
+    }, 3000);
+  } catch (e) {
+    ui.tgWaiting = false;
+    render();
+    toast(e && e.message ? e.message : t("tg.err"), "err");
+  }
+}
+async function tgUnlink() {
+  try {
+    const st = await svxTelegramUnlink();
+    SVX.telegram = st;
+    ui.tgWaiting = false;
+    render();
+    toast(t("tg.unlink_done"));
+  } catch (e) {
+    toast(e && e.message ? e.message : t("tg.err"), "err");
+  }
+}
+
 /* ---------------- boot ---------------- */
 var __booted = false;
 function boot() {
@@ -28685,6 +28969,8 @@ function boot() {
   if (typeof svxNormalizeConnectors === "function") { try { svxNormalizeConnectors(); } catch (e) {} }
   /* eslab qolingan jonli sessiya (JWT) bo'lsa — serverdan ma'lumot fonda yangilanadi */
   if (typeof svxBoot === "function") { try { svxBoot(); } catch (e) {} }
+  /* Telegram Mini App: initData bo'lsa — botdagi «SAVRIX'ni ochish» parolsiz kiradi */
+  if (typeof svxTelegramAutoLogin === "function") { try { svxTelegramAutoLogin(); } catch (e) {} }
   /* Render bepul rejasi uxlab qolmasin: mikrofonni bosganda emas, ilova
      ochilishidanoq server uyg'otiladi (#44373). Bloklamaydi. */
   if (typeof svxPrewarmStart === "function") { try { svxPrewarmStart(); } catch (e) {} }
