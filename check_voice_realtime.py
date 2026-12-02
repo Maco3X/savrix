@@ -160,6 +160,20 @@ def setup(page, *, session_status=200, session_delay=0, session_stall=False):
             return
         route.fulfill(status=200, content_type="application/json", body="{}")
 
+    page.route("**/api/v1/ai/tts", lambda route: route.fulfill(status=200, content_type="audio/mpeg", body=""))
+    page.route("**/api/v1/ai/chat", lambda route: route.fulfill(
+        status=200, content_type="application/json",
+        body=json.dumps({"reply": "Bugun 450 ming so'm sotildi.", "provider": "gemini", "model": "test",
+                         "quota": {"used": 1, "limit": 100, "remaining": 99},
+                         "stats": {"generated_at": "2026-12-02T01:00:00+00:00", "date": "2026-12-02",
+                                   "store": {"name": "Demo", "currency": "UZS", "plan": "trial"},
+                                   "today": {"revenue": 450000, "paid_orders": 3, "orders": 3},
+                                   "yesterday": {"revenue": 0, "paid_orders": 0, "orders": 0},
+                                   "month": {"revenue": 450000, "paid_orders": 3, "orders": 3},
+                                   "week": {"revenue": 900000, "paid_orders": 6, "orders": 6},
+                                   "pending": {"orders": 0, "amount": 0},
+                                   "delta_percent": 100, "products": [], "slow_products": [],
+                                   "top_products": [], "low_products": []}})))
     page.route("**/api/v1/ai/realtime/**", api)
     page.route("**/health", lambda route: route.fulfill(status=200, content_type="application/json", body='{"status":"ok"}'))
     page.route("**/v1/realtime/calls", lambda route: route.fulfill(
@@ -424,6 +438,28 @@ def main():
         check("«Qayta urinish» yangi sessiya ochadi", page4.locator(".modal.aia #voice-orb").count() == 1
               and page4.evaluate("() => !!VOICE_RT"))
         page4.screenshot(path=os.path.join(OUT, "voice-timeout-390.png"))
+
+        # ===================== 5b) matn rejimida ham kichraytirish suhbatni saqlaydi =====================
+        ctx5 = browser.new_context(viewport={"width": 390, "height": 844}, locale="uz-UZ")
+        page5 = ctx5.new_page()
+        setup(page5)
+        enter_demo(page5)
+        page5.click('.topbar [data-act="aia_open"]')
+        page5.wait_for_timeout(400)
+        page5.fill("#aia-input", "Bugun qancha sotdik?")
+        page5.click('[data-act="aia_send"]')
+        page5.wait_for_timeout(900)
+        msgs_before = page5.evaluate("() => ui.aiAdd.messages.length")
+        page5.click(".aia-min")
+        page5.wait_for_timeout(400)
+        check("matn: kichraytirilganda karta «Matn rejimi»ni ko'rsatadi",
+              page5.locator("#ai-mini").count() == 1 and "Matn rejimi" in page5.inner_text("#ai-mini"),
+              page5.inner_text("#ai-mini") if page5.locator("#ai-mini").count() else "")
+        page5.click("#ai-mini .am-tx")
+        page5.wait_for_timeout(500)
+        check("matn: qaytganda suhbat yo'qolmaydi",
+              page5.evaluate("() => ui.aiAdd.messages.length") == msgs_before and msgs_before >= 3,
+              (msgs_before, page5.evaluate("() => ui.aiAdd.messages.length")))
 
         # ===================== 6) desktop =====================
         ctx3 = browser.new_context(viewport={"width": 1440, "height": 900}, locale="uz-UZ")
