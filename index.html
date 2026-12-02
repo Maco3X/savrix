@@ -6486,6 +6486,12 @@ html[data-theme] .modal.store-sheet,
 .ob-opt:hover{border-color:var(--line-strong);background:var(--surface-3)}
 .ob-opt:active{transform:scale(.995)}
 .ob-opt-trial{border-color:var(--accent-line);background:linear-gradient(180deg,var(--accent-soft),transparent 70%),var(--surface-2)}
+/* 15 kunlik sinov allaqachon ishlatilgan — karta o'chiq va tushunarli ko'rinadi */
+.ob-opt.is-off{cursor:default;opacity:.72;background:var(--surface-2);border-style:dashed}
+.ob-opt.is-off:hover{border-color:var(--line);background:var(--surface-2)}
+.ob-opt.is-off .ob-opt-note{margin-bottom:0}
+.ob-opt-note.ob-used{color:var(--ink-3);font-weight:600}
+.ob-opt-note.ob-used svg{color:var(--ink-4)}
 .ob-opt-top{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:10px}
 .ob-opt-top b{font-size:15.5px;font-weight:680;letter-spacing:-.01em}
 .ob-chip{flex:0 0 auto;font-size:10.5px;font-weight:650;letter-spacing:.01em;padding:3px 8px;border-radius:999px;
@@ -7243,7 +7249,7 @@ const I18N = {
     "hc.test_need": "Avval bank xabarini qo'ying",
     "hc.test_ok": "O'qildi: {amount} so'm · karta {card} · {bank}",
     "hc.test_bad": "Bu matn bank xabariga o'xshamadi",
-    "hc.pay_title": "Tarifni kartadan to'lash",
+    "hc.pay_title": "Tarifni kartadan to'lash", "hc.pay_title_pack": "AI javob paketini to'lash", "hc.pay_sub_pack": "Aynan quyidagi summani o'tkazing — pul tushishi bilan javoblar limiti oshadi", "hc.pay_pack": "Paket", "hc.pay_pack_unit": "ta AI javob", "hc.pay_demo": "Demo rejim — haqiqiy pul yechilmaydi. Oqim jonli hisobdagidek: karta, summa, 15 daqiqa.", "hc.pay_waiting_demo": "To'lov kutilmoqda (demo) — «Tekshirish»ni bosing", "hc.pay_done_demo": "Pul tushdi (demo) — limit oshirildi ✅",
     "hc.pay_sub": "Aynan quyidagi summani o'tkazing — pul tushishi bilan tarif o'zi yonadi",
     "hc.pay_amount": "O'tkaziladigan summa",
     "hc.pay_exact": "Summani yaxlitlamang: oxiridagi qo'shimcha so'm to'lovni adashtirmasdan tanib olish uchun.",
@@ -7646,7 +7652,7 @@ const I18N = {
     "ss.other": "Boshqa do'konlar", "ss.new": "Yangi do'kon",
     "ss.new_sub": "Shu hisobda yana bitta do'kon ochish",
     "ss.new_trial": "Yangi do'kon 15 kunlik bepul sinovdan boshlanadi",
-    "ss.trial": "Sinov · {{n}} kun", "ss.ended": "Sinov tugadi", "ss.blocked_short": "Bloklangan",
+    "ss.trial": "Sinov · {{n}} kun", "ss.ended": "Sinov tugadi", "ss.blocked_short": "Bloklangan", "ss.trial_short": "{{n}} kun",
     "ss.switched": "{{name}} ga o'tildi", "ss.switch_err": "Do'kon almashmadi — aloqani tekshirib qayta urinib ko'ring",
     "ss.creating": "Yaratilmoqda…", "ss.create_err": "Do'kon yaratilmadi — {{msg}}",
     "ss.create_err_generic": "Server do'kon kodini qaytarmadi",
@@ -7691,7 +7697,7 @@ const I18N = {
     "plan.money": "so'm", "plan.month": "oy", "plan.per_month": "/oy",
     "plan.p.week": "Haftalik", "plan.p.month": "Oylik", "plan.p.year": "Yillik",
     "plan.word.week": "hafta", "plan.word.month": "oy",
-    "plan.year_save": "-20%", "plan.year_total": "Yiliga {{sum}}", "plan.week_total": "Yiliga {{sum}} (haftalab)", "plan.trial_badge": "7 kun bepul",
+    "plan.year_save": "-20%", "plan.year_total": "Yiliga {{sum}}", "plan.week_total": "Yiliga {{sum}} (haftalab)", "plan.trial_badge": "7 kun bepul", "plan.try3": "3 kun bepul sinab ko'rish", "plan.try3_note": "Tarifni 3 kun bepul sinab ko'rish — butun hisobingizda bir marta. Sinov tugagach faqat to'lov bilan davom etadi.", "plan.try3_title": "{{plan}} tarifini sinab ko'rish", "plan.try3_text": "{{plan}} tarifi 3 kunga ochiladi. Bu imkoniyat butun hisobingizda faqat bir marta beriladi — 3 kundan keyin davom etish uchun tarifni to'laysiz.", "plan.try3_go": "3 kun bepul boshlash", "plan.try3_started": "{{plan}} tarifi 3 kunga ochildi", "plan.trial3_name": "3 kunlik tarif sinovi", "ob.trial_used": "Sinov allaqachon ishlatilgan — pullik tarifni tanlang",
     "plan.ai_per": "{{n}} ta AI javob / {{period}}", "plan.used_month": "Bu oy ishlatilgan",
     "plan.cur_limit": "Joriy limit", "plan.ai_used_short": "AI javob ishlatildi",
     "plan.rollover": "O'tgan oydan o'tgan: +{{n}} ta javob", "plan.f.rollover": "Ishlatilmagan javoblar keyingi oyga o'tadi",
@@ -8613,7 +8619,7 @@ const I18N = {
     "hc.test_need": "Paste a bank message first",
     "hc.test_ok": "Read: {amount} so'm · card {card} · {bank}",
     "hc.test_bad": "This does not look like a bank message",
-    "hc.pay_title": "Pay the plan by card",
+    "hc.pay_title": "Pay the plan by card", "hc.pay_title_pack": "Pay for the AI reply pack", "hc.pay_sub_pack": "Send exactly this amount — the reply limit grows as soon as it lands", "hc.pay_pack": "Pack", "hc.pay_pack_unit": "AI replies", "hc.pay_demo": "Demo mode — no real money is charged. The flow matches a live account: card, amount, 15 minutes.", "hc.pay_waiting_demo": "Waiting for payment (demo) — press \"Check\"", "hc.pay_done_demo": "Payment received (demo) — the limit has grown ✅",
     "hc.pay_sub": "Send exactly this amount — the plan activates as soon as it lands",
     "hc.pay_amount": "Amount to send",
     "hc.pay_exact": "Do not round it: the extra so'm at the end is what identifies your payment.",
@@ -9014,7 +9020,7 @@ const I18N = {
     "ss.other": "Other stores", "ss.new": "New store",
     "ss.new_sub": "Open another store under this account",
     "ss.new_trial": "A new store starts with a 15-day free trial",
-    "ss.trial": "Trial · {{n}} days", "ss.ended": "Trial ended", "ss.blocked_short": "Blocked",
+    "ss.trial": "Trial · {{n}} days", "ss.ended": "Trial ended", "ss.blocked_short": "Blocked", "ss.trial_short": "{{n}} days",
     "ss.switched": "Switched to {{name}}", "ss.switch_err": "The store didn't switch — check the connection and try again",
     "ss.creating": "Creating…", "ss.create_err": "The store wasn't created — {{msg}}",
     "ss.create_err_generic": "The server didn't return a store code",
@@ -9059,7 +9065,7 @@ const I18N = {
     "plan.money": "UZS", "plan.month": "mo", "plan.per_month": "/mo",
     "plan.p.week": "Weekly", "plan.p.month": "Monthly", "plan.p.year": "Yearly",
     "plan.word.week": "week", "plan.word.month": "mo",
-    "plan.year_save": "-20%", "plan.year_total": "{{sum}} per year", "plan.week_total": "{{sum}} per year (weekly)", "plan.trial_badge": "7-day free trial",
+    "plan.year_save": "-20%", "plan.year_total": "{{sum}} per year", "plan.week_total": "{{sum}} per year (weekly)", "plan.trial_badge": "7-day free trial", "plan.try3": "Try free for 3 days", "plan.try3_note": "Try a plan free for 3 days — once per account. After it ends, only a paid plan continues.", "plan.try3_title": "Try the {{plan}} plan", "plan.try3_text": "The {{plan}} plan opens for 3 days. This chance is given once per account — after 3 days you pay to continue.", "plan.try3_go": "Start 3 free days", "plan.try3_started": "{{plan}} is open for 3 days", "plan.trial3_name": "3-day plan trial", "ob.trial_used": "The trial has already been used — choose a paid plan",
     "plan.ai_per": "{{n}} AI replies / {{period}}", "plan.used_month": "Used this month",
     "plan.cur_limit": "Current limit", "plan.ai_used_short": "AI replies used",
     "plan.rollover": "Rolled over from last month: +{{n}} replies", "plan.f.rollover": "Unused replies roll over to the next month",
@@ -9981,7 +9987,7 @@ const I18N = {
     "hc.test_need": "Сначала вставьте банковское сообщение",
     "hc.test_ok": "Прочитано: {amount} сум · карта {card} · {bank}",
     "hc.test_bad": "Это не похоже на банковское сообщение",
-    "hc.pay_title": "Оплата тарифа картой",
+    "hc.pay_title": "Оплата тарифа картой", "hc.pay_title_pack": "Оплата пакета AI-ответов", "hc.pay_sub_pack": "Отправьте ровно эту сумму — лимит ответов увеличится сразу после зачисления", "hc.pay_pack": "Пакет", "hc.pay_pack_unit": "AI-ответов", "hc.pay_demo": "Демо-режим — реальные деньги не списываются. Всё как в живом аккаунте: карта, сумма, 15 минут.", "hc.pay_waiting_demo": "Ожидаем оплату (демо) — нажмите «Проверить»", "hc.pay_done_demo": "Деньги поступили (демо) — лимит увеличен ✅",
     "hc.pay_sub": "Отправьте ровно эту сумму — тариф включится сразу после поступления",
     "hc.pay_amount": "Сумма к отправке",
     "hc.pay_exact": "Не округляйте: добавленные в конце сумы нужны, чтобы платёж опознавался без ошибок.",
@@ -10382,7 +10388,7 @@ const I18N = {
     "ss.other": "Другие магазины", "ss.new": "Новый магазин",
     "ss.new_sub": "Открыть ещё один магазин в этом аккаунте",
     "ss.new_trial": "Новый магазин начинается с 15 дней бесплатно",
-    "ss.trial": "Пробный · {{n}} дн.", "ss.ended": "Пробный период закончился", "ss.blocked_short": "Заблокирован",
+    "ss.trial": "Пробный · {{n}} дн.", "ss.ended": "Пробный период закончился", "ss.blocked_short": "Заблокирован", "ss.trial_short": "{{n}} дн.",
     "ss.switched": "Переключено на {{name}}", "ss.switch_err": "Магазин не переключился — проверьте связь и повторите",
     "ss.creating": "Создаётся…", "ss.create_err": "Магазин не создан — {{msg}}",
     "ss.create_err_generic": "Сервер не вернул код магазина",
@@ -10427,7 +10433,7 @@ const I18N = {
     "plan.money": "сум", "plan.month": "мес", "plan.per_month": "/мес",
     "plan.p.week": "Недельный", "plan.p.month": "Месячный", "plan.p.year": "Годовой",
     "plan.word.week": "нед", "plan.word.month": "мес",
-    "plan.year_save": "-20%", "plan.year_total": "{{sum}} в год", "plan.week_total": "{{sum}} в год (по неделям)", "plan.trial_badge": "7 дней бесплатно",
+    "plan.year_save": "-20%", "plan.year_total": "{{sum}} в год", "plan.week_total": "{{sum}} в год (по неделям)", "plan.trial_badge": "7 дней бесплатно", "plan.try3": "3 дня бесплатно", "plan.try3_note": "Попробуйте тариф 3 дня бесплатно — один раз на аккаунт. После окончания — только оплата.", "plan.try3_title": "Попробовать тариф {{plan}}", "plan.try3_text": "Тариф {{plan}} открывается на 3 дня. Эта возможность даётся один раз на аккаунт — через 3 дня для продолжения нужна оплата.", "plan.try3_go": "Начать 3 дня бесплатно", "plan.try3_started": "Тариф {{plan}} открыт на 3 дня", "plan.trial3_name": "3-дневный триал тарифа", "ob.trial_used": "Пробный период уже использован — выберите платный тариф",
     "plan.ai_per": "{{n}} AI-ответов / {{period}}", "plan.used_month": "Использовано за месяц",
     "plan.cur_limit": "Текущий лимит", "plan.ai_used_short": "AI-ответов использовано",
     "plan.rollover": "Перенос с прошлого месяца: +{{n}} ответов", "plan.f.rollover": "Неиспользованные ответы переносятся на следующий месяц",
@@ -11226,6 +11232,13 @@ function svxCreateIntent(body) {
 function svxReadIntent(id) {
   return apiFetch(API_V1 + "/payments/intents/" + encodeURIComponent(id), { timeout: 30000 });
 }
+/* 3 kunlik tarif sinovi — butun akkauntda bir marta (Macho #45146) */
+function svxStartPlanTrial(code, plan) {
+  const target = code || (typeof SVX !== "undefined" ? SVX.storeCode : "") || "";
+  return apiFetch(API_V1 + "/stores/" + encodeURIComponent(target) + "/plan-trial", {
+    method: "POST", body: { plan: plan }, store: false, timeout: 30000
+  });
+}
 function svxAdminPaymentCard() {
   return apiFetch(API_V1 + "/admin/payment-card", { store: false, timeout: 30000 });
 }
@@ -11461,6 +11474,9 @@ function svxRequireSignin() {
 function svxRemembered() {
   SVX.token = svxLS(SVX_TOKEN_KEY);
   SVX.storeCode = svxLS(SVX_STORE_KEY);
+  /* eski sessiyada «null» matni qolgan bo'lsa — u do'kon kodi emas: tozalanadi,
+     aks holda hamma so'rov X-Store-Code: null bilan 404 qaytaradi */
+  if (SVX.storeCode === "null" || SVX.storeCode === "undefined" || SVX.storeCode === "") SVX.storeCode = null;
   SVX.live = svxLS(SVX_LIVE_KEY) === "1" && !!SVX.token;
   return SVX.live;
 }
@@ -11623,6 +11639,12 @@ function svxStoreRow(st) {
     address: (st && st.address) || "", phone: (st && st.phone) || "",
     role: (st && st.role) || "owner", plan: (st && st.plan) || "",
     trial: !!(st && st.trial), trial_days: (st && st.trial_days) || 0,
+    /* sinov huquqi: 15 kun bir marta, tarifni 3 kun sinash ham bir marta */
+    trial_kind: (st && st.trial_kind) || "",
+    trial_available: !st || st.trial_available !== false,
+    plan_trial_available: !!(st && st.plan_trial_available),
+    plan_trial_used: !!(st && st.plan_trial_used),
+    plan_trial: (st && st.plan_trial) || null,
     days_left: st && st.days_left != null ? st.days_left : null,
     subscription_active: !st || st.subscription_active !== false,
     subscription_ends_at: (st && st.subscription_ends_at) || null,
@@ -20976,8 +20998,7 @@ function planPayModal(planId) {
       '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
     '<div class="modal-b">' +
       '<div class="pay-sum"><span class="ps-ic">' + icon("star", 16) + "</span>" +
-        '<span class="ps-tx"><b>' + esc(t("planname." + plan.id)) + "</b><em>" + esc(t("plan.pay_period", { n: fmtNum(sum), period: periodWord })) + "</em></span>" +
-        '<span class="chip green"><i></i>' + esc(t("auth.trial")) + "</span></div>" +
+        '<span class="ps-tx"><b>' + esc(t("planname." + plan.id)) + "</b><em>" + esc(t("plan.pay_period", { n: fmtNum(sum), period: periodWord })) + "</em></span></div>" +
       '<div class="pay-methods-h">' + esc(t("plan.pay_with")) + "</div>" +
       '<div class="pay-methods">' + PAY_METHODS.map((m) =>
         '<button type="button" class="pay-m' + (ui.payMethod === m.id ? " on" : "") + '" data-act="pay_method" data-m="' + m.id + '" aria-pressed="' + (ui.payMethod === m.id ? "true" : "false") + '">' +
@@ -21003,18 +21024,21 @@ function planBankModal() {
   const it = ui.payIntent;
   const busy = !it || ui.payIntentLoading;
   const paid = it && it.status === "paid";
+  const isPack = !!(it && it.purpose === "replies");
   const card = it ? it.card_masked : "•••• ••••";
   const fullCard = it && it.card_number ? fmtCardNumber(it.card_number) : "";
   const amount = it ? fmtNum(it.amount) : "—";
   /* qolgan daqiqa: serverdagi 15 daqiqalik oyna (soat farqiga qaramay chegaralanadi) */
   const mins = it ? Math.min(15, Math.max(0, Math.ceil((Date.parse(it.expires_at) - Date.now()) / 60000))) : 0;
-  return '<div class="modal pay-modal bank-pay" role="dialog" aria-modal="true" aria-label="' + esc(t("hc.pay_title")) + '">' +
-    '<div class="modal-h"><div><h3>' + esc(t("hc.pay_title")) + "</h3><p>" + esc(t("hc.pay_sub")) + "</p></div>" +
+  return '<div class="modal pay-modal bank-pay" role="dialog" aria-modal="true" aria-label="' + esc(t(isPack ? "hc.pay_title_pack" : "hc.pay_title")) + '">' +
+    '<div class="modal-h"><div><h3>' + esc(t(isPack ? "hc.pay_title_pack" : "hc.pay_title")) + "</h3><p>" + esc(t(isPack ? "hc.pay_sub_pack" : "hc.pay_sub")) + "</p></div>" +
       '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
     '<div class="modal-b">' +
       (busy
         ? '<div class="bank-wait">' + icon("clock", 16) + "<span>" + esc(t("hc.pay_loading")) + "</span></div>"
-        : '<div class="bank-sum"><span class="bs-k">' + esc(t("hc.pay_amount")) + "</span>" +
+        : (it && it.demo ? '<div class="pay-note" style="margin-bottom:10px">' + icon("spark", 12) + "<span>" + esc(t("hc.pay_demo")) + "</span></div>" : "") +
+          (isPack ? '<div class="bank-row"><span>' + esc(t("hc.pay_pack")) + "</span><b>+" + esc(fmtNum(it.replies || 0)) + " " + esc(t("hc.pay_pack_unit")) + "</b></div>" : "") +
+          '<div class="bank-sum"><span class="bs-k">' + esc(t("hc.pay_amount")) + "</span>" +
             '<b class="bs-v mono">' + amount + " <i>" + esc(t("plan.money")) + "</i></b>" +
             '<span class="bs-hint">' + esc(t("hc.pay_exact")) + "</span></div>" +
           '<div class="bank-row"><span>' + esc(t("hc.pay_card")) + "</span><b class=\"mono\">" + esc(card) + "</b></div>" +
@@ -21032,7 +21056,7 @@ function planBankModal() {
             '<div class="hc-step"><b>3</b><span>' + esc(t("hc.pay_step3")) + "</span></div>" +
           "</div>" +
           '<div class="bank-status">' + icon(paid ? "check" : "clock", 13) +
-            "<span>" + esc(paid ? t("hc.pay_done") : t("hc.pay_waiting")) + "</span></div>" +
+            "<span>" + esc(paid ? (it && it.demo ? t("hc.pay_done_demo") : t("hc.pay_done")) : (it && it.demo ? t("hc.pay_waiting_demo") : t("hc.pay_waiting"))) + "</span></div>" +
           '<div class="tiny muted">' + esc(t("hc.pay_note")) + "</div>") +
     "</div>" +
     '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(paid ? t("c.close") : t("c.cancel")) + "</button>" +
@@ -21040,10 +21064,50 @@ function planBankModal() {
     "</div></div>";
 }
 
+/* 3 kunlik tarif sinovi — butun hisobda bir marta, shuning uchun tasdiq oynasi */
+function planTry3Modal(planId) {
+  const plan = state.plans.find((p) => p.id === planId);
+  if (!plan) return "";
+  const name = t("planname." + plan.id);
+  return '<div class="modal" role="dialog" aria-modal="true" aria-label="' + esc(t("plan.try3_title", { plan: name })) + '">' +
+    '<div class="modal-h"><div><h3>' + esc(t("plan.try3_title", { plan: name })) + "</h3><p>" + esc(t("plan.try3_note")) + "</p></div>" +
+      '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b"><div class="pay-note">' + icon("clock", 13) + "<span>" + esc(t("plan.try3_text", { plan: name })) + "</span></div></div>" +
+    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.cancel")) + "</button>" +
+      '<button class="btn btn-primary" data-act="plan_trial_go" data-id="' + esc(plan.id) + '">' + icon("clock", 15) + esc(t("plan.try3_go")) + "</button></div></div>";
+}
+
+/* Demo to'lov ko'rsatmasi: server yo'q, lekin oqim bir xil — karta, summa,
+   15 daqiqa va «to'lov kutilmoqda» holati (Macho #45186). */
+function demoPayIntent(opts) {
+  const o = opts || {};</n  const card = state.bankCard || {};
+  const last4 = card.last4 || "4444";
+  return {
+    id: "demo", demo: true,
+    purpose: o.purpose || "replies",
+    replies: o.replies || null,
+    plan: o.plan || null,
+    base_amount: o.amount || 0,
+    amount: o.amount || 0,
+    card_masked: card.masked || ("•••• " + last4),
+    card_number: card.number || "",
+    card_holder: card.holder || "SAVRIX DEMO",
+    bank_bot: card.bank_bot || "humo",
+    status: "pending",
+    expires_at: new Date(Date.now() + 15 * 60000).toISOString(),
+    paid_at: null,
+    confirmed_by: null
+  };
+}
+
 function settingsBilling() {
   const cur = currentPlan();
   /* Sinov paytida joriy holat — «15 kunlik bepul sinov» (Free emas) */
   const onTrial = isOnTrial();
+  /* serverdagi joriy do'kon qatori: sinov huquqi maydonlari shu yerda */
+  const liveRow = (typeof svxActiveStore === "function") ? svxActiveStore() : null;
+  const onPlanTrial = !!(liveRow && liveRow.trial_kind === "plan" && liveRow.subscription_active);
+  const canTryPlan = liveRow ? !!liveRow.plan_trial_available : state.demoPlanTrialUsed !== true;
   const liveQ = state.aiQuota && state.aiQuota.live ? state.aiQuota : null;
   const period = ui.planPeriod || "monthly";
   const periodWord = period === "weekly" ? t("plan.word.week") : t("plan.word.month");
@@ -21057,7 +21121,7 @@ function settingsBilling() {
 
   /* Faqat joriy tarifda ishlatilgan javob ko'rinadi; boshqa kartalarda soxta
      begona tarifda ishlatilgan javob qatori umuman chiqmaydi (#42981). */
-  const plans = state.plans.filter((p) => p.id !== "balance" && !p.payg).map((p) => {
+  const plans = state.plans.filter((p) => p.id !== "balance" && p.id !== "free" && !p.payg).map((p) => {
     const periodLimit = p.aiLimit || 0;
     const total = usedTotal(p);
     const pct = Math.min(100, Math.round(((p.used || 0) / Math.max(1, total)) * 100));
@@ -21085,11 +21149,14 @@ function settingsBilling() {
     return '<div class="plan' + (isCur ? " current" : "") + " plan-" + p.id + '">' + (isCur ? '<div class="ribbon">' + esc(t("set.current")) + "</div>" : "") +
       "<h3>" + esc(t("planname." + p.id)) + "</h3>" +
       price + (extraLine || "") + usage +
-      "<ul>" + limitLine + (p.id === "free" ? "" : '<li class="plan-trial-line">' + icon("clock", 15) + esc(t("plan.trial_badge")) + "</li>") + feats + "</ul>" +
+      "<ul>" + limitLine + feats + "</ul>" +
       '<div class="plan-cta">' +
         (isStoreOwner()
           ? (p.payg && !(typeof SVX !== "undefined" && SVX.live)
               ? '<button class="btn btn-soft" data-act="wallet_topup">' + icon("plus", 14) + esc(t("plan.topup", { sum: fmtMoney(30000) })) + "</button>"
+              : "") +
+            (canTryPlan && !isCur
+              ? '<button class="btn btn-soft btn-sm plan-try3" data-act="plan_trial" data-id="' + p.id + '">' + icon("clock", 14) + esc(t("plan.try3")) + "</button>"
               : "") +
             '<button class="btn ' + (isCur ? "btn-ghost" : "btn-primary") + '" data-act="plan" data-id="' + p.id + '">' + esc(isCur ? t("set.current") : t("set.choose")) + "</button>"
           : '<span class="chip green staff-plan"><i></i>' + esc(t("plan.staff_active")) + "</span>") +
@@ -21103,7 +21170,7 @@ function settingsBilling() {
   const curPct = Math.min(100, Math.round((shownUsed / Math.max(1, shownTotal)) * 100));
   const limitCard = '<div class="limit-top">' +
     '<div class="lt-main"><div class="lt-top"><span class="lt-k">' + icon("ai", 12) + esc(t("plan.cur_limit")) + "</span>" +
-      '<span class="chip green"><i></i>' + (onTrial ? esc(t("plan.trial_name")) : esc(t("planname." + cur.id)) + (cur.payg ? "" : " · " + esc(fmtMoney(cur.price)) + esc(t("plan.per_month")))) + "</span></div>" +
+      '<span class="chip green"><i></i>' + (onTrial ? esc(t("plan.trial_name")) : onPlanTrial ? esc(t("plan.trial3_name")) + " · " + esc(t("ss.trial_short", { n: liveRow.days_left == null ? 3 : liveRow.days_left }) : esc(t("planname." + cur.id)) + (cur.payg ? "" : " · " + esc(fmtMoney(cur.price)) + esc(t("plan.per_month")))) + "</span></div>" +
       '<div class="lt-nums"><b>' + esc(fmtNum(shownUsed)) + " / " + esc(fmtNum(shownTotal)) + '</b> <span>' + esc(t("plan.ai_used_short")) + "</span>" +
         ((cur.extra || 0) > 0 ? '<span class="chip violet">' + icon("plus", 10) + "+" + esc(fmtNum(cur.extra)) + "</span>" : "") + "</div>" +
       '<span class="prog-bar"><i style="--w:' + curPct + '%"></i></span></div>' +
@@ -21121,7 +21188,8 @@ function settingsBilling() {
     (isStoreOwner() ? "" : '<div class="staff-plan-note">' + icon("shield", 13) + "<span>" + esc(t("plan.staff_note")) + "</span></div>") +
     '<div class="card plans-card"><div class="card-b">' + limitCard +
       '<div class="grid g4 plan-grid" style="gap:14px">' + plans + "</div>" +
-      '<p class="land-plans-common" style="margin-top:14px">' + icon("check", 12) + "<span>" + esc(t("plan.common")) + "</span></p></div></div>";
+      '<p class="land-plans-common" style="margin-top:14px">' + icon("check", 12) + "<span>" + esc(t("plan.common")) + "</span></p></div></div>" +
+    (canTryPlan ? '<p class="tiny muted plan-try3-note" style="display:flex;gap:6px;align-items:flex-start;margin:8px 2px 0">' + icon("clock", 12) + "<span>" + esc(t("plan.try3_note")) + "</span></p>" : "");
 }
 
 function settingsNotif() {
@@ -25782,15 +25850,31 @@ function deleteStaff(id) {
   toast(t("staff.deleted", { name: st.name }));
 }
 
+/* Qo'shimcha AI javob paketlari narxi (#42499) */
+const PACK_PRICE = { 500: 10000, 1000: 18000, 5000: 75000, 10000: 130000 };
+/* Qo'shimcha AI javoblar ham to'lov oqimi bilan: limit faqat to'lov
+   tasdiqlangach oshadi. Demo rejimda ham to'lov oynasi ochiladi —
+   «1 bosishda tekin limit oshib ketarkan» degan taassurot qolmasin
+   (Macho #45186). */
 function buyPlanReplies(n) {
   const p = currentPlan();
   if (!p || p.payg) return;
-  p.extra = (p.extra || 0) + n;
-  /* qo'shimcha paketlar narxi (#42499) */
-  const PACK_PRICE = { 500: 10000, 1000: 18000, 5000: 75000, 10000: 130000 };
+  if (!isStoreOwner()) { toast(t("plan.staff_locked"), "warn"); return; }
+  const price = PACK_PRICE[n] || 0;
+  if (!price) return;
+  if (isLiveAccount()) { startRepliesBankPayment(n); return; }
+  /* demo: server yo'q — oqim bir xil, tasdiq «Tekshirish» bilan */
+  ui.payIntent = demoPayIntent({ purpose: "replies", replies: n, amount: price });
+  ui.payIntentLoading = false;
+  openModal(planBankModal());
+}
+
+/* Demo rejimda to'lov tasdiqlanganda limit shu qurilmada oshadi */
+function applyDemoReplies(n) {
+  const p = currentPlan();
+  if (!p) return;
+  p.extra = (p.extra || 0) + (parseInt(n, 10) || 0);
   save();
-  render();
-  toast(t("plan.buy_done", { n: fmtNum(n), sum: fmtMoney(PACK_PRICE[n] || 0) }));
 }
 
 function saveNotifSettings() {
@@ -26961,6 +27045,13 @@ function onClick(e) {
       openModal(planPayModal(id));
       break;
     }
+    case "plan_trial": {
+      const id = el.getAttribute("data-id");
+      if (!isStoreOwner()) { toast(t("plan.staff_locked"), "warn"); break; }
+      openModal(planTry3Modal(id));
+      break;
+    }
+    case "plan_trial_go": startPlanTrial(el.getAttribute("data-id")); break;
     case "hc_save": saveHumoCard(); break;
     case "hc_edit": ui.hcEdit = true; ui.hcSaving = false; render(); break;
     case "hc_cancel": ui.hcEdit = false; render(); break;
@@ -27530,6 +27621,54 @@ async function testBankMessage() {
   }
 }
 
+/* AI javob paketi: platforma kartasiga P2P to'lov → tasdiqlangach limit oshadi */
+async function startRepliesBankPayment(n) {
+  ui.payIntent = null; ui.payIntentLoading = true; ui.payPlanId = null;
+  openModal(planBankModal());
+  try {
+    const intent = await svxCreateIntent({ purpose: "replies", replies: n });
+    ui.payIntent = intent;
+    ui.payIntentLoading = false;
+    refreshModal(planBankModal());
+    stopPlanPoll();
+    HC_POLL = setInterval(() => checkPlanBankPayment(false), 5000);
+  } catch (e) {
+    ui.payIntentLoading = false;
+    closeModal();
+    toast(e && e.message ? e.message : t("hc.pay_err"), "err");
+  }
+}
+
+/* 3 kunlik tarif sinovi — serverda bir marta (demo rejimda tarif shu qurilmada). */
+async function startPlanTrial(planId) {
+  if (!planId) return;
+  const btn = document.querySelector('[data-act="plan_trial_go"]');
+  if (btn) { btn.classList.add("busy"); btn.setAttribute("aria-busy", "true"); }
+  try {
+    if (isLiveAccount()) {
+      const row = await svxStartPlanTrial(SVX.storeCode, planId);
+      const list = SVX.stores || [];
+      const i = list.findIndex((s) => s.store_code === (row && row.store_code));
+      if (i >= 0) list[i] = Object.assign({}, list[i], row);
+      else if (row) list.push(row);
+      SVX.stores = list;
+      await svxLoadData({ render: true, silent: true });
+    } else {
+      choosePlan(planId);
+      /* demo: imkoniyat bir marta — keyingi safar tugma ko'rinmaydi */
+      state.demoPlanTrialUsed = true;
+      save();
+    }
+    closeModal();
+    render();
+    toast(t("plan.try3_started", { plan: t("planname." + planId) }));
+  } catch (e) {
+    closeModal();
+    render();
+    toast(e && e.message ? e.message : t("ob.err_net"), "err");
+  }
+}
+
 /* ---------- Tarifni karta orqali to'lash ---------- */
 let HC_POLL = null;
 function stopPlanPoll() {
@@ -27556,6 +27695,17 @@ async function startPlanBankPayment(planId) {
 async function checkPlanBankPayment(manual) {
   const it = ui.payIntent;
   if (!it) return;
+  /* demo: server yo'q — «Tekshirish» to'lovni demo tarzda tasdiqlaydi */
+  if (it.demo) {
+    if (it.status === "paid") return;
+    it.status = "paid";
+    it.paid_at = new Date().toISOString();
+    if (it.purpose === "replies") applyDemoReplies(it.replies);
+    if (document.querySelector(".bank-pay")) refreshModal(planBankModal());
+    render();
+    toast(t("hc.pay_done_demo"));
+    return;
+  }
   try {
     const fresh = await svxReadIntent(it.id);
     ui.payIntent = fresh;
@@ -28072,6 +28222,22 @@ function obStoreSwitchHTML() {
 function obChooseHTML() {
   const start = obPlan("start");
   const fromPrice = start ? fmtNum(start.price) : "49 900";
+  /* 15 kunlik bepul sinov butun akkauntda bir marta (Macho #45146):
+     allaqachon ishlatilgan bo'lsa, tanlov faqat pullik tarif bilan qoladi. */
+  const row = obRow();
+  const trialOk = !row || row.trial_available !== false;
+  const trialBtn = trialOk
+    ? '<button type="button" class="ob-opt ob-opt-trial" data-act="ob_trial"' + (OB.busy ? ' aria-busy="true" disabled' : "") + ">" +
+        '<span class="ob-opt-top"><b>' + esc(t("ob.trial")) + '</b><span class="ob-chip">' + esc(t("ob.rec")) + "</span></span>" +
+        '<span class="ob-price"><b>0</b><span>' + esc(CUR[state.lang] || "so'm") + "</span></span>" +
+        '<span class="ob-opt-note">' + icon("check", 13) + esc(t("ob.trial_note")) + "</span>" +
+        '<span class="ob-opt-cta">' + esc(OB.busy ? t("ob.busy") : t("ob.trial_cta")) + icon("chevright", 15) + "</span>" +
+      "</button>"
+    : '<div class="ob-opt ob-opt-trial is-off" aria-disabled="true">' +
+        '<span class="ob-opt-top"><b>' + esc(t("ob.trial")) + "</b></span>" +
+        '<span class="ob-opt-note ob-used">' + icon("clock", 13) + esc(t("ob.trial_used")) + "</span>" +
+      "</div>";
+  const paidChip = trialOk ? "" : '<span class="ob-chip">' + esc(t("ob.rec")) + "</span>";
   return '<div class="ob-wrap">' +
     '<header class="ob-head"><img class="ob-logo" src="assets/savrix-logo.png" alt="SAVRIX" height="26" decoding="async" onerror="this.remove()">' +
       obStoreSwitchHTML() +
@@ -28079,14 +28245,9 @@ function obChooseHTML() {
     '<h1 class="ob-h1">' + esc(t("ob.head")) + "</h1>" +
     '<p class="ob-sub">' + esc(t("ob.sub")) + "</p>" +
     '<div class="ob-opts">' +
-      '<button type="button" class="ob-opt ob-opt-trial" data-act="ob_trial"' + (OB.busy ? ' aria-busy="true" disabled' : "") + ">" +
-        '<span class="ob-opt-top"><b>' + esc(t("ob.trial")) + '</b><span class="ob-chip">' + esc(t("ob.rec")) + "</span></span>" +
-        '<span class="ob-price"><b>0</b><span>' + esc(CUR[state.lang] || "so'm") + "</span></span>" +
-        '<span class="ob-opt-note">' + icon("check", 13) + esc(t("ob.trial_note")) + "</span>" +
-        '<span class="ob-opt-cta">' + esc(OB.busy ? t("ob.busy") : t("ob.trial_cta")) + icon("chevright", 15) + "</span>" +
-      "</button>" +
+      trialBtn +
       '<button type="button" class="ob-opt" data-act="ob_plans"' + (OB.busy ? ' aria-busy="true" disabled' : "") + ">" +
-        '<span class="ob-opt-top"><b>' + esc(t("ob.paid")) + "</b></span>" +
+        '<span class="ob-opt-top"><b>' + esc(t("ob.paid")) + "</b>" + paidChip + "</span>" +
         '<span class="ob-price"><b>' + esc(fromPrice) + "</b><span>" + esc(CUR[state.lang] || "so'm") + " / " + esc(t("plan.word.month")) + "</span></span>" +
         '<span class="ob-opt-note">' + icon("check", 13) + esc(t("ob.paid_note")) + "</span>" +
         '<span class="ob-opt-cta ghost">' + esc(t("ob.paid_cta")) + icon("chevright", 15) + "</span>" +
