@@ -27501,13 +27501,13 @@ function obChooseHTML() {
     '<h1 class="ob-h1">' + esc(t("ob.head")) + "</h1>" +
     '<p class="ob-sub">' + esc(t("ob.sub")) + "</p>" +
     '<div class="ob-opts">' +
-      '<button type="button" class="ob-opt ob-opt-trial" data-act="ob_trial">' +
+      '<button type="button" class="ob-opt ob-opt-trial" data-act="ob_trial"' + (OB.busy ? ' aria-busy="true" disabled' : "") + ">" +
         '<span class="ob-opt-top"><b>' + esc(t("ob.trial")) + '</b><span class="ob-chip">' + esc(t("ob.rec")) + "</span></span>" +
         '<span class="ob-price"><b>0</b><span>' + esc(CUR[state.lang] || "so'm") + "</span></span>" +
         '<span class="ob-opt-note">' + icon("check", 13) + esc(t("ob.trial_note")) + "</span>" +
-        '<span class="ob-opt-cta">' + esc(t("ob.trial_cta")) + icon("chevright", 15) + "</span>" +
+        '<span class="ob-opt-cta">' + esc(OB.busy ? t("ob.busy") : t("ob.trial_cta")) + icon("chevright", 15) + "</span>" +
       "</button>" +
-      '<button type="button" class="ob-opt" data-act="ob_plans">' +
+      '<button type="button" class="ob-opt" data-act="ob_plans"' + (OB.busy ? ' aria-busy="true" disabled' : "") + ">" +
         '<span class="ob-opt-top"><b>' + esc(t("ob.paid")) + "</b></span>" +
         '<span class="ob-price"><b>' + esc(fromPrice) + "</b><span>" + esc(CUR[state.lang] || "so'm") + " / " + esc(t("plan.word.month")) + "</span></span>" +
         '<span class="ob-opt-note">' + icon("check", 13) + esc(t("ob.paid_note")) + "</span>" +
@@ -27594,7 +27594,7 @@ async function obPost(body) {
   });
 }
 function obFinishTrial(row) {
-  obApplyRow(row);
+  if (row) obApplyRow(row);
   obCache(false);
   OB.busy = false;
   OB.err = "";
@@ -27612,7 +27612,8 @@ async function obStartTrial() {
     obFinishTrial(row);
   } catch (e) {
     OB.busy = false;
-    OB.err = e && e.code === "onboarding_done" ? t("ob.err_done") : (e && e.message) || t("ob.err_net");
+    if (e && e.code === "onboarding_done") { obFinishTrial(null); return; }
+    OB.err = (e && e.message) || t("ob.err_net");
     render();
   }
 }
@@ -27637,7 +27638,13 @@ async function obBuyPlan(planId) {
     }
   } catch (e) {
     OB.busy = false;
-    OB.err = e && e.code === "onboarding_done" ? t("ob.err_done") : (e && e.message) || t("ob.err_net");
+    if (e && e.code === "onboarding_done") {
+      obCache(false);
+      if (typeof svxLoadData === "function") svxLoadData({ render: true, silent: true });
+      render();
+      return;
+    }
+    OB.err = (e && e.message) || t("ob.err_net");
     render();
   }
 }
