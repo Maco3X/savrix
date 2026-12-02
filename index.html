@@ -29369,8 +29369,11 @@ async function checkPlanBankPayment(manual) {
   }
   try {
     const fresh = await svxReadIntent(it.id);
+    /* har 5 soniyada oynani qayta chizmaymiz: fayl tanlash ochiq paytda
+       almashtirilsa iOS «change» yubormay qoladi va oyna lipillaydi */
+    const changed = fresh.status !== it.status || (fresh.receipt_note || "") !== (it.receipt_note || "");
     ui.payIntent = fresh;
-    if (document.querySelector(".bank-pay")) refreshModal(planBankModal());
+    if (changed && document.querySelector(".bank-pay")) refreshModal(planBankModal());
     if (fresh.status === "paid") {
       stopPlanPoll();
       toast(t("hc.pay_done_toast"));
