@@ -30017,6 +30017,7 @@ function obTgBotName() {
 }
 /* `lu_...` qismi: javobdagi `token` yoki havolaning `?start=` qismidan */
 function obTgToken() {
+  if (obTgStale()) return "";
   if (OB.tg.tok) return OB.tg.tok;
   const m = /[?&]start=([^&\s]+)/.exec(OB.tg.link || "");
   return m ? m[1] : "";
