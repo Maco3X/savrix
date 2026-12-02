@@ -5905,6 +5905,17 @@ button.adm-rrow:hover{background:var(--surface-3)}
 /* --- tarif kartalari: 7 kunlik bepul sinov belgisi ---
    Landing kartasida kichik chip, Tarif va balans kartasida ro'yxat qatori. */
 .land-plan .lp-trial{font-size:9.5px;padding:2px 7px;gap:3px;flex:0 0 auto}
+/* To'lovni qo'lda tugatish oynasi (platforma kartasi hali yo'q) — Macho #45323 */
+.manual-pay .bank-row{display:flex;justify-content:space-between;gap:12px;align-items:center;
+  padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.manual-pay .bank-row span{color:var(--ink-3)}
+.manual-pay .bank-row b{font-weight:700;text-align:right}
+.manual-pay .manual-cta{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.manual-pay .manual-cta .btn{width:100%;justify-content:center;text-decoration:none}
+/* Free tarifiga o'tish ro'yxati */
+.free-plan-list{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:8px}
+.free-plan-list li{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--ink)}
+.free-plan-list svg{color:var(--accent);flex:0 0 14px;margin-top:1px}
 .plan-trial-line{color:var(--accent)!important}
 .plan-trial-line svg{color:var(--accent)}
 
@@ -7687,6 +7698,15 @@ const I18N = {
     "set.biometric": "Face ID / barmoq izi", "set.biometric_d": "Telefon ilovasida biometrik kirish — ilova chiqqach yonadi",
     "set.sessions": "Faol sessiyalar", "set.sess_now": "Hozirgi qurilma", "set.sess_now_d": "Chrome · Toshkent, O'zbekiston",
     "set.sess_active": "Faol", "set.sess_yest": "kecha 21:40", "set.sess_end": "Tugatish",
+    "manual.title_plan": "Tarifni faollashtirish",
+    "manual.title_pack": "Paketni faollashtirish",
+    "manual.note": "Platforma to'lov kartasi hali sozlanmagan. To'lovni quyidagi yo'l bilan tugatishingiz mumkin — menejer to'lovni tasdiqlab, tarifni qo'lda yoqadi.",
+    "manual.what": "Tanlangan",
+    "manual.sum": "Summa",
+    "manual.code": "Do'kon kodi",
+    "manual.bot": "@Savrixuzbot orqali to'lash",
+    "manual.manager": "Menejer (@uzmaco) ga yozish",
+    "manual.tg_text": "Salom! SAVRIX: {{code}} do'koni uchun «{{what}}» — {{sum}}. To'lovni qanday amalga oshiraman?",
     "set.plans": "Tariflar va Balans", "set.plans_sub": "Oylik tarif yoki ishlatganingizcha to'lang — istalgan vaqtda almashtirish mumkin",
     "set.current": "Joriy tarif", "set.choose": "Tanlash", "set.plan_changed": "{{plan}} tarifi tanlandi (demo)",
     "set.danger": "Demo ma'lumotlari", "set.danger_sub": "Barcha o'zgarishlarni boshlang'ich holatga qaytaradi",
@@ -7722,6 +7742,11 @@ const I18N = {
     "plan.pro.f3": "Barcha kanallar + ustuvor navbat", "plan.pro.f4": "Barcha kanallar + ustuvor navbat",
     "plan.bal.f1": "Yangi do'konlar uchun — oylik to'lovsiz", "plan.bal.f2": "Hisobga pul tashlanadi, har javobdan yechiladi",
     "plan.bal.f3": "Balans tugasa bir bosishda to'ldirish",
+    "free.switch_title": "Free tarifiga o'tish",
+    "free.switch_sub": "Bepul tarif — to'lovsiz, darhol faollashadi",
+    "free.switch_note": "Pullik tarif imkoniyatlari yopiladi. Keyin istalgan vaqtda paket yoki Start sotib olishingiz mumkin.",
+    "free.switch_go": "Free ga o'tish",
+    "free.switched": "Free tarifi faollashtirildi",
     "plan.free.note": "Sinab ko'rish uchun",
     "plan.free.f1": "Oyiga 100 ta AI javob", "plan.free.f2": "1 do'kon · 1 kanal · 20 ta mahsulot",
     "plan.free.f3": "Karta talab qilinmaydi",
@@ -9056,6 +9081,15 @@ const I18N = {
     "set.biometric": "Face ID / fingerprint", "set.biometric_d": "Biometric sign-in inside the phone app — switches on when the app ships",
     "set.sessions": "Active sessions", "set.sess_now": "This device", "set.sess_now_d": "Chrome · Tashkent, Uzbekistan",
     "set.sess_active": "Active", "set.sess_yest": "yesterday 21:40", "set.sess_end": "End",
+    "manual.title_plan": "Activate the plan",
+    "manual.title_pack": "Activate the pack",
+    "manual.note": "The platform payment card is not set up yet. You can finish the payment this way — the manager confirms it and switches the plan on by hand.",
+    "manual.what": "Selected",
+    "manual.sum": "Amount",
+    "manual.code": "Store code",
+    "manual.bot": "Pay via @Savrixuzbot",
+    "manual.manager": "Message the manager (@uzmaco)",
+    "manual.tg_text": "Hello! SAVRIX: «{{what}}» for store {{code}} — {{sum}}. How do I pay?",
     "set.plans": "Plans & Balance", "set.plans_sub": "A monthly plan or pay as you go — switch anytime",
     "set.current": "Current plan", "set.choose": "Choose", "set.plan_changed": "{{plan}} selected (demo)",
     "set.danger": "Demo data", "set.danger_sub": "Restore everything to the initial state",
@@ -9091,6 +9125,11 @@ const I18N = {
     "plan.pro.f3": "All channels + a priority queue", "plan.pro.f4": "All channels + a priority queue",
     "plan.bal.f1": "For new shops — no monthly fee", "plan.bal.f2": "Top up the account, charged per reply",
     "plan.bal.f3": "One-tap top up when the balance runs low",
+    "free.switch_title": "Switch to Free",
+    "free.switch_sub": "Free plan — no payment, activates at once",
+    "free.switch_note": "Paid features close. You can buy a pack or Start at any time later.",
+    "free.switch_go": "Switch to Free",
+    "free.switched": "The Free plan is active",
     "plan.free.note": "To try it out",
     "plan.free.f1": "100 AI replies a month", "plan.free.f2": "1 store · 1 channel · 20 products",
     "plan.free.f3": "No card required",
@@ -10425,6 +10464,15 @@ const I18N = {
     "set.biometric": "Face ID / отпечаток", "set.biometric_d": "Биометрический вход в мобильном приложении — включится после его выхода",
     "set.sessions": "Активные сессии", "set.sess_now": "Это устройство", "set.sess_now_d": "Chrome · Ташкент, Узбекистан",
     "set.sess_active": "Активна", "set.sess_yest": "вчера 21:40", "set.sess_end": "Завершить",
+    "manual.title_plan": "Активировать тариф",
+    "manual.title_pack": "Активировать пакет",
+    "manual.note": "Платёжная карта платформы ещё не настроена. Оплату можно завершить так — менеджер подтвердит её и включит тариф вручную.",
+    "manual.what": "Выбрано",
+    "manual.sum": "Сумма",
+    "manual.code": "Код магазина",
+    "manual.bot": "Оплатить через @Savrixuzbot",
+    "manual.manager": "Написать менеджеру (@uzmaco)",
+    "manual.tg_text": "Здравствуйте! SAVRIX: «{{what}}» для магазина {{code}} — {{sum}}. Как оплатить?",
     "set.plans": "Тарифы и Баланс", "set.plans_sub": "Месячный тариф или оплата по факту — можно менять в любое время",
     "set.current": "Текущий тариф", "set.choose": "Выбрать", "set.plan_changed": "Выбран тариф {{plan}} (демо)",
     "set.danger": "Демо-данные", "set.danger_sub": "Вернуть всё в исходное состояние",
@@ -10459,6 +10507,11 @@ const I18N = {
     "plan.pro.f1": "20 000 AI-ответов в месяц", "plan.pro.f2": "Несколько магазинов и складов",
     "plan.pro.f3": "Все каналы + приоритетная очередь", "plan.pro.f4": "Все каналы + приоритетная очередь",
     "plan.bal.f1": "Для новых магазинов — без месячной платы", "plan.bal.f2": "Пополняете счёт, с каждого ответа списывается",
+    "free.switch_title": "Перейти на Free",
+    "free.switch_sub": "Бесплатный тариф — без оплаты, включается сразу",
+    "free.switch_note": "Платные возможности закроются. Позже можно купить пакет или Старт.",
+    "free.switch_go": "Перейти на Free",
+    "free.switched": "Тариф Free активирован",
     "plan.free.note": "Чтобы попробовать",
     "plan.free.f1": "100 AI-ответов в месяц", "plan.free.f2": "1 магазин · 1 канал · 20 товаров",
     "plan.free.f3": "Карта не нужна",
@@ -11234,6 +11287,13 @@ function svxCreateIntent(body) {
 }
 function svxReadIntent(id) {
   return apiFetch(API_V1 + "/payments/intents/" + encodeURIComponent(id), { timeout: 30000 });
+}
+/* Free tarifiga o'tish — bepul va darhol (to'lov oynasi kerak emas) */
+function svxSwitchToFree(code) {
+  const target = code || (typeof SVX !== "undefined" ? SVX.storeCode : "") || "";
+  return apiFetch(API_V1 + "/stores/" + encodeURIComponent(target) + "/plan", {
+    method: "POST", body: { plan: "free" }, store: false, timeout: 30000
+  });
 }
 /* 3 kunlik tarif sinovi — butun akkauntda bir marta (Macho #45146) */
 function svxStartPlanTrial(code, plan) {
@@ -21067,6 +21127,55 @@ function planBankModal() {
     "</div></div>";
 }
 
+/* Free tarifiga o'tish — bepul va darhol (Macho #45295): oyiga 100 AI javob,
+   20 ta mahsulot. Pullik imkoniyatlar yopiladi, shuning uchun tasdiq so'raladi. */
+function freePlanModal() {
+  return '<div class="modal" role="dialog" aria-modal="true" aria-label="' + esc(t("free.switch_title")) + '">' +
+    '<div class="modal-h"><div><h3>' + esc(t("free.switch_title")) + "</h3><p>" + esc(t("free.switch_sub")) + "</p></div>" +
+      '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b"><ul class="free-plan-list">' +
+      "<li>" + icon("check", 14) + "<span>" + esc(t("plan.free.f1")) + "</span></li>" +
+      "<li>" + icon("check", 14) + "<span>" + esc(t("plan.free.f2")) + "</span></li>" +
+      "<li>" + icon("check", 14) + "<span>" + esc(t("plan.free.f3")) + "</span></li>" +
+    "</ul><p class=\"tiny muted\">" + esc(t("free.switch_note")) + "</p></div>" +
+    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.cancel")) + "</button>" +
+      '<button class="btn btn-primary" data-act="plan_free_go">' + icon("check", 15) + esc(t("free.switch_go")) + "</button></div></div>";
+}
+
+/* Platforma kartasi hali kiritilmagan bo'lsa (409 platform_card_missing):
+   qizil toast o'rniga to'lovni qo'lda tugatish oynasi (Macho #45323) —
+   tarif/paket, summa, do'kon kodi va ikkita tayyor tugma. */
+function manualPayModal(kind, ref) {
+  const isPack = kind === "pack";
+  const packN = isPack ? (parseInt(ref, 10) || 0) : 0;
+  const plan = isPack ? null : state.plans.find((p) => p.id === ref);
+  if (!isPack && !plan) return "";
+  const period = ui.planPeriod || "monthly";
+  const sum = isPack ? (PACK_PRICE[packN] || 0) : planPriceFor(plan, period);
+  /* demo rejimda haqiqiy kod yo'q — saytdagi umumiy «SVX-00000» ko'rsatiladi */
+  const code = (typeof SVX !== "undefined" && SVX.storeCode) || "SVX-00000";
+  const what = isPack
+    ? "+" + fmtNum(packN) + " " + t("hc.pay_pack_unit")
+    : t("planname." + plan.id) + " · " + t(period === "yearly" ? "plan.p.year" : "plan.p.month");
+  const title = isPack ? t("manual.title_pack") : t("manual.title_plan");
+  const tgText = encodeURIComponent(t("manual.tg_text", { what: what, sum: fmtMoney(sum), code: code }));
+  return '<div class="modal pay-modal manual-pay" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' +
+    '<div class="modal-h"><div><h3>' + esc(title) + "</h3><p>" + esc(t("manual.note")) + "</p></div>" +
+      '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b">' +
+      '<div class="bank-row"><span>' + esc(t("manual.what")) + "</span><b>" + esc(what) + "</b></div>" +
+      '<div class="bank-row"><span>' + esc(t("manual.sum")) + "</span><b class=\"mono\">" + fmtMoney(sum) + "</b></div>" +
+      '<div class="bank-row"><span>' + esc(t("manual.code")) + "</span><b class=\"mono\">" + esc(code) + "</b></div>" +
+      '<div class="manual-cta">' +
+        '<a class="btn btn-primary btn-block" href="https://t.me/Savrixuzbot" target="_blank" rel="noopener">' +
+          icon("send", 15) + esc(t("manual.bot")) + "</a>" +
+        '<a class="btn btn-soft btn-block" href="https://t.me/uzmaco?text=' + tgText + '" target="_blank" rel="noopener">' +
+          icon("user", 15) + esc(t("manual.manager")) + "</a>" +
+      "</div>" +
+    "</div>" +
+    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.close")) + "</button></div></div>";
+}
+
 /* 3 kunlik tarif sinovi — butun hisobda bir marta, shuning uchun tasdiq oynasi */
 function planTry3Modal(planId) {
   const plan = state.plans.find((p) => p.id === planId);
@@ -21125,7 +21234,7 @@ function settingsBilling() {
 
   /* Faqat joriy tarifda ishlatilgan javob ko'rinadi; boshqa kartalarda soxta
      begona tarifda ishlatilgan javob qatori umuman chiqmaydi (#42981). */
-  const plans = state.plans.filter((p) => p.id !== "balance" && p.id !== "free" && !p.payg).map((p) => {
+  const plans = state.plans.filter((p) => p.id !== "balance" && !p.payg).map((p) => {
     const periodLimit = p.aiLimit || 0;
     const total = usedTotal(p);
     const pct = Math.min(100, Math.round(((p.used || 0) / Math.max(1, total)) * 100));
@@ -21159,7 +21268,7 @@ function settingsBilling() {
           ? (p.payg && !(typeof SVX !== "undefined" && SVX.live)
               ? '<button class="btn btn-soft" data-act="wallet_topup">' + icon("plus", 14) + esc(t("plan.topup", { sum: fmtMoney(30000) })) + "</button>"
               : "") +
-            (canTryPlan && !isCur
+            (canTryPlan && !isCur && p.id !== "free"
               ? '<button class="btn btn-soft btn-sm plan-try3" data-act="plan_trial" data-id="' + p.id + '">' + icon("clock", 14) + esc(t("plan.try3")) + "</button>"
               : "") +
             '<button class="btn ' + (isCur ? "btn-ghost" : "btn-primary") + '" data-act="plan" data-id="' + p.id + '">' + esc(isCur ? t("set.current") : t("set.choose")) + "</button>"
@@ -27058,12 +27167,15 @@ function onClick(e) {
     case "plan": {
       const id = el.getAttribute("data-id");
       if (!isStoreOwner()) { toast(t("plan.staff_locked"), "warn"); break; }
+      /* Free — to'lovsiz va darhol (Macho #45295), tasdiq oynasi bilan */
+      if (id === "free") { openModal(freePlanModal()); break; }
       ui.payPlanId = id; ui.payMethod = ui.payMethod || "card";
       /* haqiqiy hisob: karta + noyob summa ko'rsatmasi (HumoCard / Card Xabar) */
       if (isLiveAccount()) { startPlanBankPayment(id); break; }
       openModal(planPayModal(id));
       break;
     }
+    case "plan_free_go": switchToFreePlan(); break;
     case "plan_trial": {
       const id = el.getAttribute("data-id");
       if (!isStoreOwner()) { toast(t("plan.staff_locked"), "warn"); break; }
@@ -27654,7 +27766,35 @@ async function startRepliesBankPayment(n) {
   } catch (e) {
     ui.payIntentLoading = false;
     closeModal();
+    /* platforma kartasi hali kiritilmagan — to'lovni qo'lda tugatish oynasi */
+    if (e && e.code === "platform_card_missing") { openModal(manualPayModal("pack", n)); return; }
     toast(e && e.message ? e.message : t("hc.pay_err"), "err");
+  }
+}
+
+/* Free tarifiga o'tish: serverda bepul va darhol; demo'da qurilmada. */
+async function switchToFreePlan() {
+  const btn = document.querySelector('[data-act="plan_free_go"]');
+  if (btn) { btn.classList.add("busy"); btn.setAttribute("aria-busy", "true"); }
+  try {
+    if (isLiveAccount()) {
+      const row = await svxSwitchToFree(SVX.storeCode);
+      const list = SVX.stores || [];
+      const i = list.findIndex((s) => s.store_code === (row && row.store_code));
+      if (i >= 0) list[i] = Object.assign({}, list[i], row);
+      else if (row) list.push(row);
+      SVX.stores = list;
+      await svxLoadData({ render: true, silent: true });
+    } else {
+      choosePlan("free");
+    }
+    closeModal();
+    render();
+    toast(t("free.switched"));
+  } catch (e) {
+    closeModal();
+    render();
+    toast(e && e.message ? e.message : t("ob.err_net"), "err");
   }
 }
 
@@ -27708,6 +27848,8 @@ async function startPlanBankPayment(planId) {
   } catch (e) {
     ui.payIntentLoading = false;
     closeModal();
+    /* platforma kartasi hali kiritilmagan — to'lovni qo'lda tugatish oynasi */
+    if (e && e.code === "platform_card_missing") { openModal(manualPayModal("plan", planId)); return; }
     toast(e && e.message ? e.message : t("hc.pay_err"), "err");
   }
 }
