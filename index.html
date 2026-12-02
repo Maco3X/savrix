@@ -650,6 +650,7 @@ input[type=range]{width:100%;accent-color:var(--emerald);height:5px}
 .legend i{width:9px;height:9px;border-radius:3px;display:block}
 
 /* toast */
+body[data-page="onboarding"] .toasts{bottom:auto;top:14px}
 .toasts{position:fixed;left:18px;bottom:18px;z-index:110;display:flex;flex-direction:column;gap:var(--space-2);max-width:320px;align-items:flex-start}
 .toast{
   background:var(--surface-3);border:1px solid var(--line);border-radius:11px;padding:var(--space-3) var(--space-4);
@@ -2148,6 +2149,32 @@ html[data-theme] .tg-card .btn-primary[disabled]{opacity:1;cursor:not-allowed;bo
 .tg-pay-tx b{font-weight:600}
 .tg-pay-tx i{font-style:normal;font-size:11.5px;color:var(--ink-3)}
 .tg-pay-link > svg:last-child{color:var(--ink-3)}
+
+/* --- mijozlar uchun havola (Macho #47573): Instagram Bio'ga qo'yiladi ---
+   Telegram kartasida ham, onboarding'da ham bir xil ko'rinadi. */
+.store-link{margin-top:12px;padding:12px 13px;border-radius:13px;border:1px solid var(--line);
+  background:var(--surface-3)}
+.store-link-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.store-link-k{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:650;color:var(--ink-2)}
+.store-link-k svg{color:var(--accent);flex:0 0 13px}
+.store-link-bio{font-size:10px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--ink-4)}
+.store-link-row{display:flex;align-items:flex-start;gap:7px}
+.store-link-v{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.45;
+  font-family:var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:11.75px;color:var(--ink);
+  letter-spacing:-.01em;padding:9px 10px;border-radius:9px;background:var(--surface);border:1px solid var(--line-soft)}
+.store-link-copy{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 11px;flex:0 0 auto;
+  border-radius:9px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);
+  font:inherit;font-size:11.5px;font-weight:650;cursor:pointer;transition:background .18s var(--ease-soft),border-color .18s var(--ease-soft)}
+.store-link-copy:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.store-link-copy:active{transform:scale(.98)}
+.store-link-copy svg{flex:0 0 13px}
+.store-link-note{margin:8px 0 0;font-size:11px;line-height:1.45;color:var(--ink-3)}
+.ob-tg-link{margin-top:12px;background:var(--surface-3)}
+@media (max-width:400px){
+  .store-link-bio{display:none}
+  .store-link-copy span{display:none}
+  .store-link-copy{width:36px;padding:0;justify-content:center}
+}
 @media (max-width:400px){
   .tg-hero{flex-wrap:wrap}
   .tg-hero .chip{order:3}
@@ -6687,6 +6714,111 @@ html[data-theme] .modal.store-sheet,
   font-size:11.5px;font-weight:600;cursor:pointer;transition:.18s var(--ease-out)}
 .ob-store:hover{color:var(--ink);border-color:var(--accent-line);background:var(--accent-soft)}
 .ob-store svg{flex:0 0 13px;opacity:.8}
+
+/* ============================================================
+   2026-12-02 — majburiy zanjir (Macho #47364):
+   1) do'kon + Telegram → 2) tarif → 3) to'lov.
+   Qadam ko'rsatkichi, yo'nalish chiplari, Telegram kartasi va to'lov bloki.
+   ============================================================ */
+
+/* --- qadam ko'rsatkichi: 1 Do'kon · 2 Tarif · 3 To'lov --- */
+.ob-steps{list-style:none;display:flex;align-items:center;gap:6px;margin:0 0 18px;padding:0}
+.ob-steps li{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--ink-4);
+  letter-spacing:-.01em;white-space:nowrap}
+.ob-steps li i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;flex:0 0 20px;
+  font-style:normal;font-size:10.5px;font-weight:700;color:var(--ink-3);
+  background:var(--surface-2);border:1px solid var(--line)}
+.ob-steps li i svg{width:11px;height:11px}
+.ob-steps li.on{color:var(--ink)}
+.ob-steps li.on i{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.ob-steps li.done{color:var(--ink-3)}
+.ob-steps li.done i{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.ob-steps li + li::before{content:"";width:14px;height:1px;background:var(--line);margin-right:0}
+@media (max-width:370px){ .ob-steps li span{display:none} }
+
+/* --- 1-qadam: forma --- */
+.ob-field{margin:0 0 14px}
+.ob-niche{margin:0 0 16px}
+.ob-niche-k{display:block;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:8px}
+.ob-chips{display:flex;flex-wrap:wrap;gap:7px}
+.ob-chip-btn{height:34px;padding:0 12px;border-radius:999px;background:var(--surface-2);
+  border:1px solid var(--line);color:var(--ink-2);font:inherit;font-size:12.25px;font-weight:600;
+  letter-spacing:-.01em;cursor:pointer;transition:background .18s var(--ease-soft),border-color .18s var(--ease-soft),color .18s var(--ease-soft)}
+.ob-chip-btn:hover{color:var(--ink);border-color:var(--line-strong)}
+.ob-chip-btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.ob-chip-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* --- Telegram kartasi (majburiy) --- */
+.ob-tg{padding:15px 15px 14px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line);
+  margin:0 0 14px;transition:border-color .2s var(--ease-soft),background .2s var(--ease-soft)}
+.ob-tg.is-on{border-color:var(--accent-line);background:linear-gradient(180deg,var(--accent-soft),transparent 72%),var(--surface-2)}
+.ob-tg-head{display:flex;align-items:center;gap:10px}
+.ob-tg-mark{width:36px;height:36px;flex:0 0 36px;border-radius:11px;display:grid;place-items:center;
+  color:#fff;background:linear-gradient(160deg,#2AABEE,#229ED9);box-shadow:0 4px 12px rgba(34,158,217,.28)}
+.ob-tg-mark svg{width:18px;height:18px}
+.ob-tg-tx{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.ob-tg-tx b{font-size:13.5px;font-weight:680;color:var(--ink);letter-spacing:-.01em}
+.ob-tg-tx span{font-size:11.5px;color:var(--ink-3)}
+.ob-chip-req{flex:0 0 auto;font-size:10px;font-weight:650;padding:3px 7px;border-radius:999px;
+  color:var(--danger);background:color-mix(in srgb,var(--danger) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--danger) 30%,transparent)}
+.ob-tg-why{margin:10px 0 12px;font-size:12px;line-height:1.5;color:var(--ink-3)}
+.ob-tg-btn{height:44px;font-size:13.5px;text-decoration:none}
+.ob-tg-hint{display:flex;align-items:flex-start;gap:6px;margin:9px 0 0;font-size:11.5px;line-height:1.45;color:var(--ink-3)}
+.ob-tg-hint svg{flex:0 0 13px;margin-top:1px;color:var(--accent)}
+.ob-tg-ok{display:flex;align-items:flex-start;gap:9px;margin-top:12px;padding:10px 11px;border-radius:12px;
+  background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent)}
+.ob-tg-ok svg{flex:0 0 16px;margin-top:1px}
+.ob-tg-ok > div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ob-tg-ok b{font-size:12.75px;font-weight:680;color:var(--ink);line-height:1.35}
+.ob-tg-who{font-size:11px;color:var(--ink-3)}
+
+/* --- 3-qadam: to'lov bloki --- */
+.ob-pay{display:flex;flex-direction:column}
+.ob-pay-sum{position:relative;display:flex;flex-direction:column;gap:2px;padding:14px 15px;border-radius:16px;
+  background:var(--accent-soft);border:1px solid var(--accent-line);margin-bottom:12px}
+.ob-pay-k{font-size:11.5px;color:var(--ink-3)}
+.ob-pay-v{font-size:27px;line-height:1.15;letter-spacing:-.02em;font-weight:750;color:var(--ink);font-variant-numeric:tabular-nums}
+.ob-pay-v i{font-size:13px;font-weight:600;font-style:normal;color:var(--ink-3)}
+.ob-pay-hint{font-size:11px;line-height:1.4;color:var(--ink-3);margin-top:3px;max-width:88%}
+.ob-pay-copy{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;margin-top:8px;height:26px;
+  padding:0 8px;border-radius:8px;background:var(--surface-3);border:1px solid var(--line);
+  color:var(--ink-3);font:inherit;font-size:11px;font-weight:600;cursor:pointer}
+.ob-pay-copy:hover{color:var(--accent);border-color:var(--accent-line)}
+.ob-pay-copy.ic{width:26px;padding:0;justify-content:center;flex:0 0 26px;margin:0}
+.ob-pay-rows{display:flex;flex-direction:column;margin-bottom:12px}
+.ob-pay-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;
+  border-bottom:1px solid var(--line-soft);font-size:12.5px;color:var(--ink-3)}
+.ob-pay-row b{color:var(--ink);font-size:13px;font-weight:700;text-align:right;min-width:0}
+.ob-pay-row .mono{letter-spacing:.02em}
+.ob-card-full{letter-spacing:.06em}
+.ob-pay-steps{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.ob-pay-status{display:flex;align-items:center;gap:7px;padding:9px 11px;border-radius:11px;
+  background:var(--surface-2);border:1px solid var(--line);font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.ob-pay-status svg{flex:0 0 13px;color:var(--ink-3)}
+.ob-pay-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 7px;
+  box-shadow:0 0 0 3px var(--accent-soft);animation:obPulse 1.8s var(--ease-soft) infinite}
+@keyframes obPulse{0%,100%{opacity:1}50%{opacity:.35}}
+.ob-pay-wait{display:flex;align-items:center;gap:9px;padding:20px 4px;color:var(--ink-3);font-size:13px}
+.ob-pay-acts{display:flex;gap:8px;margin-top:4px}
+.ob-pay-acts .btn{flex:1 1 0;min-width:0;height:42px;font-size:12.75px;padding:0 10px}
+.ob-pay-miss{display:flex;gap:8px;align-items:flex-start;padding:11px 12px;border-radius:12px;
+  background:var(--surface-2);border:1px solid var(--line);font-size:12px;line-height:1.5;color:var(--ink-2);margin-bottom:12px}
+.ob-pay-miss svg{flex:0 0 16px;margin-top:1px;color:var(--amber,#e8b14c)}
+.ob-paid{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:26px 10px 18px}
+.ob-paid-mark{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:var(--on-accent);
+  background:var(--accent);box-shadow:0 8px 26px color-mix(in srgb,var(--accent) 34%,transparent);
+  animation:obPop .42s var(--ease-out) both}
+.ob-paid-mark svg{width:26px;height:26px}
+.ob-paid b{font-size:17px;font-weight:720;letter-spacing:-.02em;color:var(--ink);margin-top:4px}
+.ob-paid span.ob-tg-who,.ob-paid > span:last-child{font-size:12.5px;color:var(--ink-3)}
+@keyframes obPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .ob-pay-dot,.ob-paid-mark{animation:none}
+}
+
+/* Onboarding'da pastki tugma bor — toast uni to'smasin, yuqorida chiqadi. */
+body[data-page="onboarding"] .toasts{top:14px!important;bottom:auto!important;left:14px;right:14px;max-width:none}
 
 </style>
 </head>
@@ -12474,6 +12606,13 @@ function svxSaveStoreSettings(body) {
   return apiFetch(API_V1 + "/stores/" + encodeURIComponent(SVX.storeCode), {
     method: "PATCH", body: body, timeout: 30000
   });
+}
+
+/* Bitta do'konning holati — birinchi ekran to'lovni kutayotganda `paid_at` shu yerdan tekshiriladi */
+function svxReadStore(code) {
+  const target = code || SVX.storeCode || "";
+  if (!SVX.live || !SVX.token || !target) return Promise.resolve(null);
+  return apiFetch(API_V1 + "/stores/" + encodeURIComponent(target), { timeout: 30000 });
 }
 
 /* serverdan kelgan profilni holatga qo'llaydi (login va har sinxronda bir xil) */
@@ -21769,6 +21908,29 @@ function tgPayLink(plan, period) {
   return "https://t.me/Savrixuzbot?start=pay_" + encodeURIComponent(plan) + "_" +
     encodeURIComponent(code) + (period === "yearly" ? "_yearly" : "");
 }
+
+/* Do'kon egasining mijozlar uchun havolasi (Macho #47573):
+   https://t.me/Savrixuzbot?start=SVX-30164 — Instagram Bio'ga qo'yiladi.
+   Bir bosishda nusxalanadi; onboarding va Sozlamalar → Telegram bir xil ko'rinadi. */
+function storeCustomerLink() {
+  const code = (typeof SVX !== "undefined" && SVX.storeCode) || "";
+  if (!code) return "";
+  return "https://t.me/Savrixuzbot?start=" + encodeURIComponent(code);
+}
+function storeLinkHTML(cls) {
+  const link = storeCustomerLink();
+  if (!link) return "";
+  return '<div class="store-link' + (cls ? " " + cls : "") + '">' +
+    '<div class="store-link-h"><span class="store-link-k">' + icon("link", 13) + "<span>" + esc(t("tg.link_title")) + "</span></span>" +
+      '<span class="store-link-bio">' + esc(t("tg.link_bio")) + "</span></div>" +
+    '<div class="store-link-row">' +
+      '<code class="store-link-v">' + esc(link) + "</code>" +
+      '<button type="button" class="store-link-copy" data-act="store_link_copy" data-copy="' + esc(link) + '">' +
+        icon("copy", 13) + "<span>" + esc(t("tg.link_copy")) + "</span></button>" +
+    "</div>" +
+    '<p class="store-link-note">' + esc(t("tg.link_note")) + "</p>" +
+  "</div>";
+}
 function settingsTelegram() {
   const s = tgInfo();
   const linked = tgLinked();
@@ -21776,8 +21938,7 @@ function settingsTelegram() {
   const user = linked && s && s.telegram_username ? "@" + s.telegram_username : "";
   const chip = linked
     ? '<span class="chip green"><i></i>' + esc(t("tg.linked")) + "</span>"
-    : '<span class="chip slate"><i></i>' + esc(t("tg.unlinked")) + "</span>";
-  const benefits = ["tg.b1", "tg.b2", "tg.b3"].map((k) =>
+    : '<span class="chip slate"><i></i>' + esc(t("tg.unlinked")) + "</span>";  const benefits = ["tg.b1", "tg.b2", "tg.b3"].map((k) =>
     '<li><span class="tg-tick">' + icon("check", 13) + "</span><span>" + esc(t(k)) + "</span></li>").join("");
   const btn = !live
     ? '<button class="btn btn-primary btn-block" disabled>' + esc(t("tg.link_btn")) + "</button>" +
@@ -21790,7 +21951,7 @@ function settingsTelegram() {
     ? '<div class="tg-detail">' +
         '<div class="tg-row"><span>' + esc(t("tg.account")) + "</span><b>" + esc(user || "—") + "</b></div>" +
         '<div class="tg-row"><span>' + esc(t("tg.since")) + "</span><b>" + esc(tgLinkedDate()) + "</b></div>" +
-      "</div>"
+      "</div>" + storeLinkHTML("tg-store-link")
     : "";
   const waiting = ui.tgWaiting
     ? '<div class="tg-wait">' + icon("clock", 13) + "<span>" + esc(t("tg.waiting")) + "</span></div>" +
@@ -28431,6 +28592,12 @@ function onClick(e) {
       toast(t("hc.copied"));
       break;
     }
+    /* Mijozlar uchun havola: Instagram Bio'ga qo'yiladigan bot havolasi (Macho #47573) */
+    case "store_link_copy": {
+      copyText(el.getAttribute("data-copy") || "");
+      toast(t("tg.link_copied"));
+      break;
+    }
     /* ---------------- moliya (platforma kirim-chiqimi) ---------------- */
     case "adm_fin_form": {
       const fin = ui.admin.finance;
@@ -29408,11 +29575,21 @@ document.addEventListener("DOMContentLoaded", boot);
 if (document.readyState === "complete" || document.readyState === "interactive") boot();
 
 /* ============================================================
-   SAVRIX — birinchi ekran (onboarding): 15 kun bepul yoki pullik tarif
-   Macho #44609 / #44620: ro'yxatdan o'tgach Panelga to'g'ridan-to'g'ri
-   kirilmaydi. Ikki qadam: yo'lni tanlash → (pullik bo'lsa) tariflar sahifasi
-   va mavjud to'lov oynasi. Tariflar Grok'dagi tab mexanizmi namunasida,
-   lekin SAVRIX dizayni va narxlari bilan (Free ko'rsatilmaydi).
+   SAVRIX — majburiy birinchi zanjir (Macho #47364)
+
+   sign up → email kod → 1) do'kon ma'lumoti + Telegram bot (MAJBURIY)
+   → 2) tarif (15 kun bepul yoki pullik) → 3) to'lov → Panel.
+
+   * 1-qadam: nom (ro'yxatdan o'tgandagi nom bilan to'ldirilgan), yo'nalish va
+     @Savrixuzbot ni ulash. Telegram bog'lanmasa «Davom etish» o'tmaydi va
+     qizil ogohlantirish chiqadi.
+   * 2-qadam: sinov tanlansa Panel darhol ochiladi; pullik tarif tanlansa
+     to'lov qadami ochiladi (yopib ketib bo'lmaydi).
+   * 3-qadam: platforma kartasi, noyob summa, «Telegram'da to'lash» havolasi;
+     holat har 3 soniyada tekshiriladi. Pul tasdiqlangach Panel ochiladi.
+
+   Holat serverda (`stores.settings.onboarding`) — sahifa yangilansa ham
+   foydalanuvchi o'sha qadamdan davom etadi.
    ============================================================ */
 
 /* Server bilan bir xil: `subscription.TRIAL_DAYS` */
@@ -29421,15 +29598,29 @@ const OB_TRIAL_DAYS = 15;
 const OB_PLANS = ["start", "business", "pro", "enterprise"];
 /* mijoz ko'radigan tariflar sahifasida tavsiya etilgan tarif */
 const OB_RECOMMENDED = "start";
+/* do'kon yo'nalishlari — server `schemas.StoreUpdate.niche` bilan bir xil */
+const OB_NICHES = ["apparel", "tech", "beauty", "food", "other"];
 
 const OB = {
-  step: "choose",          /* choose | plans */
+  step: "store_tg",        /* store_tg | choose | plans | payment */
   planId: "start",
   period: "monthly",
   busy: false,
-  err: ""
+  err: "",
+  name: "",
+  niche: "other",
+  /* Telegram: state = idle | loading | waiting | linked */
+  tg: { linked: false, username: "", link: "", bot: "Savrixuzbot", state: "idle", err: "" },
+  /* To'lov: intent serverdan, `missing` — platforma kartasi hali yo'q */
+  pay: { intent: null, loading: false, err: "", missing: false, done: false, tick: 0 }
 };
 const OB_CACHE_KEY = "asa.svx.onboard";
+const OB_DRAFT_KEY = "asa.svx.obdraft";
+/* qaysi do'kon uchun boshlangan — hisob almashsa qaytadan o'qiladi */
+let OB_INIT_STORE = "";
+/* 3 soniyalik tekshiruv (Telegram holati / to'lov) */
+let OB_TIMER = null;
+let OB_TIMER_STEP = "";
 
 /* ---------------- matnlar (uz / en / ru) ---------------- */
 Object.assign(I18N.uz, {
@@ -29461,6 +29652,44 @@ Object.assign(I18N.uz, {
   "ob.trial_started": "15 kunlik bepul sinov boshlandi",
   "ob.err_net": "Serverga ulanib bo'lmadi — qayta urinib ko'ring.",
   "ob.err_done": "Tarif allaqachon tanlangan.",
+  "ob.continue": "Davom etish",
+  "ob.required": "Majburiy",
+  "ob.step1": "Do'kon",
+  "ob.step2": "Tarif",
+  "ob.step3": "To'lov",
+  /* 1-qadam */
+  "ob.s1_title": "Do'koningizni tanishtiramiz",
+  "ob.s1_sub": "Do'kon nomi, yo'nalishi va Telegram bot — keyingi qadamlar shu asosda ishlaydi.",
+  "ob.name": "Do'kon nomi",
+  "ob.name_ph": "Masalan: Kiyim do'koni",
+  "ob.niche": "Do'kon yo'nalishi",
+  "ob.tg_title": "Telegram botni ulash",
+  "ob.tg_why": "Bot orqali buyurtmalar keladi, AI mijozlar bilan suhbatlashadi va sizga bildirishnoma yuboradi.",
+  "ob.tg_btn": "Telegram botni ulash",
+  "ob.tg_wait": "Telegram'da «Start» tugmasini bosing — holat avtomatik tekshiriladi.",
+  "ob.tg_linked": "Telegram muvaffaqiyatli bog'landi",
+  "ob.tg_relink": "Qayta ulash",
+  "ob.err_name": "Do'kon nomini kiriting (kamida 2 ta belgi).",
+  "ob.err_tg": "Iltimos, davom etish uchun avval Telegram botni ulang",
+  /* 3-qadam */
+  "ob.pay_title": "To'lovni yakunlang",
+  "ob.pay_sub": "{{plan}} tarifi · {{period}}",
+  "ob.pay_preparing": "To'lov ko'rsatmasi tayyorlanmoqda…",
+  "ob.pay_locked": "To'lov tasdiqlanmaguncha Panel ochilmaydi.",
+  "ob.pay_done_title": "To'lov tasdiqlandi!",
+  "ob.pay_done_sub": "Tarif faollashtirildi — Panel ochilmoqda…",
+  "ob.pay_change": "Tarifni o'zgartirish",
+  "ob.pay_refresh": "Yangi summa olish",
+  "ob.pay_expired": "Summa muddati tugadi — yangi summani oling.",
+  "ob.pay_missing": "SAVRIX to'lov kartasi hali sozlanmagan. To'lovni bot orqali yakunlang — tarif pul tushishi bilan yonadi.",
+  "ob.pay_copy_card": "Kartani nusxalash",
+  "ob.pay_copy_amount": "Summani nusxalash",
+  "ob.card_full": "Karta raqami",
+  "tg.link_title": "Mijozlar uchun havola",
+  "tg.link_note": "Mijozlar Instagram Bio'dagi shu havolani bossa, botda to'g'ridan-to'g'ri sizning do'koningiz ochiladi.",
+  "tg.link_copy": "Nusxalash",
+  "tg.link_copied": "Havola nusxalandi",
+  "tg.link_bio": "Instagram Bio uchun",
   "plan.trial_name": "15 kunlik bepul sinov",
   /* sinov 15 kun — ro'yxatdan o'tish nishoni va tarif kartalaridagi belgi */
   "auth.trial": "15 kun bepul",
@@ -29496,6 +29725,42 @@ Object.assign(I18N.en, {
   "ob.trial_started": "Your 15-day free trial has started",
   "ob.err_net": "Could not reach the server — please try again.",
   "ob.err_done": "The plan has already been chosen.",
+  "ob.continue": "Continue",
+  "ob.required": "Required",
+  "ob.step1": "Store",
+  "ob.step2": "Plan",
+  "ob.step3": "Payment",
+  "ob.s1_title": "Tell us about your store",
+  "ob.s1_sub": "Store name, direction and the Telegram bot — everything after this uses them.",
+  "ob.name": "Store name",
+  "ob.name_ph": "For example: Clothing store",
+  "ob.niche": "Store direction",
+  "ob.tg_title": "Connect the Telegram bot",
+  "ob.tg_why": "Orders arrive through the bot, the AI talks to your customers and sends you notifications.",
+  "ob.tg_btn": "Connect the Telegram bot",
+  "ob.tg_wait": "Press “Start” in Telegram — the status refreshes automatically.",
+  "ob.tg_linked": "Telegram connected successfully",
+  "ob.tg_relink": "Connect again",
+  "ob.err_name": "Enter the store name (at least 2 characters).",
+  "ob.err_tg": "Please connect the Telegram bot first to continue",
+  "ob.pay_title": "Complete the payment",
+  "ob.pay_sub": "{{plan}} plan · {{period}}",
+  "ob.pay_preparing": "Preparing the payment instruction…",
+  "ob.pay_locked": "The panel stays locked until the payment is confirmed.",
+  "ob.pay_done_title": "Payment confirmed!",
+  "ob.pay_done_sub": "Plan activated — opening the panel…",
+  "ob.pay_change": "Change the plan",
+  "ob.pay_refresh": "Get a new amount",
+  "ob.pay_expired": "This amount has expired — get a new one.",
+  "ob.pay_missing": "The SAVRIX payment card is not set up yet. Finish the payment in the bot — the plan switches on as soon as the money lands.",
+  "ob.pay_copy_card": "Copy the card",
+  "ob.pay_copy_amount": "Copy the amount",
+  "ob.card_full": "Card number",
+  "tg.link_title": "Customer link",
+  "tg.link_note": "When a customer taps this link in your Instagram bio, the bot opens your store directly.",
+  "tg.link_copy": "Copy",
+  "tg.link_copied": "Link copied",
+  "tg.link_bio": "For your Instagram bio",
   "plan.trial_name": "15-day free trial",
   "auth.trial": "15 days free",
   "plan.trial_badge": "15-day free trial",
@@ -29530,6 +29795,42 @@ Object.assign(I18N.ru, {
   "ob.trial_started": "Пробный период на 15 дней начался",
   "ob.err_net": "Нет связи с сервером — попробуйте ещё раз.",
   "ob.err_done": "Тариф уже выбран.",
+  "ob.continue": "Продолжить",
+  "ob.required": "Обязательно",
+  "ob.step1": "Магазин",
+  "ob.step2": "Тариф",
+  "ob.step3": "Оплата",
+  "ob.s1_title": "Расскажите о магазине",
+  "ob.s1_sub": "Название, направление и Telegram-бот — на них работают следующие шаги.",
+  "ob.name": "Название магазина",
+  "ob.name_ph": "Например: Магазин одежды",
+  "ob.niche": "Направление магазина",
+  "ob.tg_title": "Подключить Telegram-бота",
+  "ob.tg_why": "Через бота приходят заказы, AI общается с покупателями и присылает вам уведомления.",
+  "ob.tg_btn": "Подключить Telegram-бота",
+  "ob.tg_wait": "Нажмите «Start» в Telegram — статус обновится автоматически.",
+  "ob.tg_linked": "Telegram успешно подключён",
+  "ob.tg_relink": "Подключить снова",
+  "ob.err_name": "Введите название магазина (не менее 2 символов).",
+  "ob.err_tg": "Чтобы продолжить, сначала подключите Telegram-бота",
+  "ob.pay_title": "Завершите оплату",
+  "ob.pay_sub": "Тариф {{plan}} · {{period}}",
+  "ob.pay_preparing": "Готовим инструкцию по оплате…",
+  "ob.pay_locked": "Панель откроется только после подтверждения оплаты.",
+  "ob.pay_done_title": "Оплата подтверждена!",
+  "ob.pay_done_sub": "Тариф включён — открываем панель…",
+  "ob.pay_change": "Сменить тариф",
+  "ob.pay_refresh": "Получить новую сумму",
+  "ob.pay_expired": "Срок суммы истёк — получите новую.",
+  "ob.pay_missing": "Карта SAVRIX для приёма оплаты ещё не настроена. Завершите оплату в боте — тариф включится сразу при поступлении денег.",
+  "ob.pay_copy_card": "Копировать карту",
+  "ob.pay_copy_amount": "Копировать сумму",
+  "ob.card_full": "Номер карты",
+  "tg.link_title": "Ссылка для покупателей",
+  "tg.link_note": "Если покупатель нажмёт эту ссылку в вашем Instagram Bio, бот сразу откроет ваш магазин.",
+  "tg.link_copy": "Копировать",
+  "tg.link_copied": "Ссылка скопирована",
+  "tg.link_bio": "Для Instagram Bio",
   "plan.trial_name": "15 дней бесплатно",
   "auth.trial": "15 дней бесплатно",
   "plan.trial_badge": "15 дней бесплатно",
@@ -29559,7 +29860,14 @@ function onboardPending() {
   if (row.onboarding_required === undefined) return false; /* eski server */
   const done = !row.onboarding_required;
   obCache(!done);
+  if (done) obReset();
   return !done;
+}
+function obReset() {
+  obStopTimer();
+  OB_INIT_STORE = "";
+  OB.busy = false;
+  OB.err = "";
 }
 function obPlan(id) {
   return (state.plans || []).find((p) => p.id === id) || null;
@@ -29568,15 +29876,124 @@ function obPrice(plan, period) {
   if (!plan) return 0;
   return period === "yearly" ? (plan.yearly || Math.round((plan.price || 0) * 0.8)) : (plan.price || 0);
 }
+/* Sahifa yangilansa ham: server aytgan qadamdan davom etiladi */
+function obInit() {
+  const row = obRow();
+  if (!row) return;
+  if (OB_INIT_STORE === row.store_code) return;
+  OB_INIT_STORE = row.store_code;
+  const ob = row.onboarding || {};
+  const info = ob.store || {};
+  let draft = null;
+  try { draft = JSON.parse(svxLS(OB_DRAFT_KEY) || "null"); } catch (e) { draft = null; }
+  OB.name = info.name || (draft && draft.name) || row.name || (SVX.user && SVX.user.full_name) || "";
+  OB.niche = info.niche || (draft && draft.niche) || row.niche || "other";
+  OB.err = "";
+  OB.busy = false;
+  OB.tg.err = "";
+  OB.tg.username = "";
+  OB.tg.state = "idle";
+  OB.pay = { intent: null, loading: false, err: "", missing: false, done: false, tick: 0 };
 
-/* ---------------- 1-qadam: yo'lni tanlash ---------------- */
-/* Bir hisobda bir nechta do'kon bo'lsa — birinchi ekrandan ham do'konni
-   almashtirish mumkin (yangi ochilgan do'kon tanlovni kutib qolib ketmasin). */
+  if (ob.step === "payment" || (ob.choice === "paid" && !ob.paid_at)) {
+    OB.step = "payment";
+    OB.planId = ob.plan || "start";
+    OB.period = ob.period === "yearly" ? "yearly" : "monthly";
+  } else if (info.done) {
+    OB.step = "choose";
+  } else {
+    OB.step = "store_tg";
+  }
+  /* /auth/me bilan kelgan Telegram holati — birinchi chizishdayoq to'g'ri ko'rinadi */
+  const tg = (typeof SVX !== "undefined" && SVX.telegram) || null;
+  if (tg && tg.linked) {
+    OB.tg.linked = true;
+    OB.tg.username = tg.telegram_username || "";
+    OB.tg.bot = tg.bot_username || OB.tg.bot;
+    OB.tg.state = "linked";
+  }
+}
+
+function obDraftSave() {
+  if (typeof svxLS !== "function") return;
+  try { svxLS(OB_DRAFT_KEY, JSON.stringify({ name: OB.name, niche: OB.niche })); } catch (e) { /* private mode */ }
+}
+function obDraftClear() {
+  if (typeof svxLS !== "function") return;
+  try { svxLS(OB_DRAFT_KEY, null); } catch (e) { /* private mode */ }
+}
+
+/* ---------------- umumiy qobiq ---------------- */
 function obStoreSwitchHTML() {
   if (typeof SVX === "undefined" || !SVX.live || !SVX.token) return "";
   if ((SVX.stores || []).length < 2) return "";
   return '<button type="button" class="ob-store" data-act="store_open">' + icon("chevdown", 13) + esc(t("ss.title")) + "</button>";
 }
+function obStepIndex() {
+  return OB.step === "store_tg" ? 0 : (OB.step === "payment" ? 2 : 1);
+}
+function obStepsHTML() {
+  const idx = obStepIndex();
+  const labels = [t("ob.step1"), t("ob.step2"), t("ob.step3")];
+  return '<ol class="ob-steps">' + labels.map((label, i) =>
+    '<li class="' + (i === idx ? "on" : i < idx ? "done" : "") + '"><i>' + (i < idx ? icon("check", 11) : (i + 1)) + "</i><span>" + esc(label) + "</span></li>").join("") + "</ol>";
+}
+function obShell(inner) {
+  return '<div class="ob" data-step="' + OB.step + '">' +
+    '<div class="ob-glow" aria-hidden="true"></div>' +
+    '<div class="ob-wrap">' +
+      '<header class="ob-head">' +
+        '<img class="ob-logo" src="assets/savrix-logo.png" alt="SAVRIX" height="26" decoding="async" onerror="this.remove()">' +
+        obStoreSwitchHTML() +
+      "</header>" +
+      obStepsHTML() +
+      inner +
+    "</div></div>";
+}
+
+/* ---------------- 1-qadam: do'kon + Telegram ---------------- */
+function obNicheChips() {
+  return OB_NICHES.map((id) =>
+    '<button type="button" class="ob-chip-btn' + (OB.niche === id ? " on" : "") + '" data-act="ob_niche" data-id="' + id + '" aria-pressed="' + (OB.niche === id ? "true" : "false") + '">' +
+      esc(t("niche." + id)) + "</button>").join("");
+}
+function obTgHTML() {
+  const bot = "@" + (OB.tg.bot || "Savrixuzbot");
+  const linked = OB.tg.linked;
+  const busy = OB.tg.state === "loading";
+  const link = OB.tg.link || "";
+  const head = '<div class="ob-tg-head">' +
+    '<span class="ob-tg-mark">' + icon("send", 18) + "</span>" +
+    '<div class="ob-tg-tx"><b>' + esc(t("ob.tg_title")) + "</b><span>" + esc(bot) + "</span></div>" +
+    (linked ? "" : '<span class="ob-chip ob-chip-req">' + esc(t("ob.required")) + "</span>") +
+  "</div>";
+  const body = linked
+    ? '<div class="ob-tg-ok">' + icon("check", 16) +
+        "<div><b>" + esc(t("ob.tg_linked")) + (OB.tg.username ? " (@" + esc(OB.tg.username) + ")" : "") + "</b></div>" +
+      "</div>" + storeLinkHTML("ob-tg-link")
+    : '<p class="ob-tg-why">' + esc(t("ob.tg_why")) + "</p>" +
+      (link
+        ? '<a class="btn btn-primary btn-block ob-tg-btn" href="' + esc(link) + '" target="_blank" rel="noopener" data-act="ob_tg_link">' +
+            icon("send", 16) + "<span>" + esc(t("ob.tg_btn")) + "</span></a>"
+        : '<button type="button" class="btn btn-primary btn-block ob-tg-btn" data-act="ob_tg_link"' + (busy ? ' disabled aria-busy="true"' : "") + ">" +
+            icon("send", 16) + "<span>" + esc(busy ? t("ob.busy") : t("ob.tg_btn")) + "</span></button>") +
+      (OB.tg.state === "waiting" ? '<p class="ob-tg-hint">' + icon("clock", 13) + "<span>" + esc(t("ob.tg_wait")) + "</span></p>" : "");
+  return '<div class="ob-tg' + (linked ? " is-on" : "") + '" id="ob-tg">' + head + body + "</div>";
+}
+function obStoreHTML() {
+  return '<h1 class="ob-h1">' + esc(t("ob.s1_title")) + "</h1>" +
+    '<p class="ob-sub">' + esc(t("ob.s1_sub")) + "</p>" +
+    '<label class="field ob-field"><span>' + esc(t("ob.name")) + "</span>" +
+      '<input class="input" id="ob-name" maxlength="160" autocomplete="organization" value="' + esc(OB.name) + '" placeholder="' + esc(t("ob.name_ph")) + '"></label>' +
+    '<div class="ob-niche"><span class="ob-niche-k">' + esc(t("ob.niche")) + "</span>" +
+      '<div class="ob-chips" id="ob-niches">' + obNicheChips() + "</div></div>" +
+    obTgHTML() +
+    '<p class="ob-err" id="ob-err" role="alert"' + (OB.err ? "" : " hidden") + ">" + esc(OB.err) + "</p>" +
+    '<button type="button" class="btn btn-primary btn-block ob-cta' + (OB.busy ? " is-busy" : "") + '" data-act="ob_store_next"' +
+      (OB.busy ? ' disabled aria-busy="true"' : "") + ">" + esc(OB.busy ? t("ob.busy") : t("ob.continue")) + "</button>";
+}
+
+/* ---------------- 2-qadam: yo'l tanlash ---------------- */
 function obChooseHTML() {
   const start = obPlan("start");
   const fromPrice = start ? fmtNum(start.price) : "49 900";
@@ -29596,23 +30013,18 @@ function obChooseHTML() {
         '<span class="ob-opt-note ob-used">' + icon("clock", 13) + esc(t("ob.trial_used")) + "</span>" +
       "</div>";
   const paidChip = trialOk ? "" : '<span class="ob-chip">' + esc(t("ob.rec")) + "</span>";
-  return '<div class="ob-wrap">' +
-    '<header class="ob-head"><img class="ob-logo" src="assets/savrix-logo.png" alt="SAVRIX" height="26" decoding="async" onerror="this.remove()">' +
-      obStoreSwitchHTML() +
-      '</header>' +
-    '<h1 class="ob-h1">' + esc(t("ob.head")) + "</h1>" +
+  return '<h1 class="ob-h1">' + esc(t("ob.head")) + "</h1>" +
     '<p class="ob-sub">' + esc(t("ob.sub")) + "</p>" +
     '<div class="ob-opts">' +
       trialBtn +
       '<button type="button" class="ob-opt" data-act="ob_plans"' + (OB.busy ? ' aria-busy="true" disabled' : "") + ">" +
         '<span class="ob-opt-top"><b>' + esc(t("ob.paid")) + "</b>" + paidChip + "</span>" +
-        '<span class="ob-price"><b>' + esc(fromPrice) + "</b><span>" + esc(CUR[state.lang] || "so'm") + " / " + esc(t("plan.word.month")) + "</span></span>" +
+        '<span class="ob-price"><b>' + esc(fromPrice) + '</b><span>' + esc(CUR[state.lang] || "so'm") + " / " + esc(t("plan.word.month")) + "</span></span>" +
         '<span class="ob-opt-note">' + icon("check", 13) + esc(t("ob.paid_note")) + "</span>" +
         '<span class="ob-opt-cta ghost">' + esc(t("ob.paid_cta")) + icon("chevright", 15) + "</span>" +
       "</button>" +
     "</div>" +
-    (OB.err ? '<p class="ob-err" role="alert">' + esc(OB.err) + "</p>" : "") +
-  "</div>";
+    (OB.err ? '<p class="ob-err" role="alert">' + esc(OB.err) + "</p>" : "");
 }
 
 /* ---------------- 2-qadam: tariflar (Grok tab mexanizmi) ---------------- */
@@ -29629,10 +30041,10 @@ function obPeriodsHTML(plan) {
   const year = plan.yearly || Math.round(month * 0.8);
   return '<div class="ob-periods">' +
     '<button type="button" class="ob-period' + (OB.period === "monthly" ? " on" : "") + '" data-act="ob_period" data-p="monthly">' +
-      '<b>' + esc(fmtNum(month)) + "</b><span>" + esc(t("ob.month")) + "</span></button>" +
+      "<b>" + esc(fmtNum(month)) + "</b><span>" + esc(t("ob.month")) + "</span></button>" +
     '<button type="button" class="ob-period' + (OB.period === "yearly" ? " on" : "") + '" data-act="ob_period" data-p="yearly">' +
-      '<b>' + esc(fmtNum(year * 12)) + "</b><span>" + esc(t("ob.year")) + "</span>" +
-      '<i>' + esc(t("ob.year_month", { sum: fmtNum(year) })) + "</i><em>" + esc(t("ob.save")) + "</em></button>" +
+      "<b>" + esc(fmtNum(year * 12)) + "</b><span>" + esc(t("ob.year")) + "</span>" +
+      "<i>" + esc(t("ob.year_month", { sum: fmtNum(year) })) + "</i><em>" + esc(t("ob.save")) + "</em></button>" +
     "</div>";
 }
 function obPlansHTML() {
@@ -29640,7 +30052,7 @@ function obPlansHTML() {
   const plan = id === "enterprise" ? null : obPlan(id);
   const body = id === "enterprise"
     ? '<div class="ob-panel">' +
-        '<div class="ob-panel-h"><span class="ob-k">' + esc(t("ob.get_started")) + '</span></div>' +
+        '<div class="ob-panel-h"><span class="ob-k">' + esc(t("ob.get_started")) + "</span></div>" +
         '<div class="ob-ent"><b>' + esc(t("ob.ent_price")) + "</b><span>" + esc(t("ob.ent_sub")) + "</span></div>" +
         '<a class="btn btn-primary btn-block ob-cta" href="mailto:support@savrix.uz">' + icon("spark", 15) + esc(t("ob.contact")) + "</a>" +
       "</div>"
@@ -29654,27 +30066,112 @@ function obPlansHTML() {
           "<li>" + icon("check", 14) + "<span>" + esc(t(f)) + "</span></li>").join("") + "</ul>" +
         obPeriodsHTML(plan) +
         '<button type="button" class="btn btn-primary btn-block ob-cta' + (OB.busy ? " is-busy" : "") + '" data-act="ob_buy" data-id="' + id + '"' +
-          (OB.busy ? ' disabled aria-busy="true"' : "") + ">" +
+          (OB.busy ? " disabled aria-busy=\"true\"" : "") + ">" +
           esc(OB.busy ? t("ob.busy") : t("ob.choose", { plan: t("planname." + id) })) + "</button>" +
         '<p class="ob-note">' + icon("shield", 12) + "<span>" + esc(t("ob.pay_note")) + "</span></p>" +
         (OB.err ? '<p class="ob-err" role="alert">' + esc(OB.err) + "</p>" : "") +
       "</div>";
-  return '<div class="ob-wrap">' +
-    '<header class="ob-head"><img class="ob-logo" src="assets/savrix-logo.png" alt="SAVRIX" height="26" decoding="async" onerror="this.remove()">' +
-      obStoreSwitchHTML() +
-      '</header>' +
-    '<button type="button" class="ob-back" data-act="ob_back">' + icon("chevleft", 14) + esc(t("ob.back")) + "</button>" +
+  return '<button type="button" class="ob-back" data-act="ob_back">' + icon("chevleft", 14) + esc(t("ob.back")) + "</button>" +
     '<h1 class="ob-h1">' + esc(t("ob.plans_title")) + "</h1>" +
     '<p class="ob-sub">' + esc(t("ob.plans_sub")) + "</p>" +
     obTabsHTML() +
-    body +
+    body;
+}
+
+/* ---------------- 3-qadam: to'lov ---------------- */
+/* Server vaqti vaqt mintaqasi bilan keladi; eski javobda u bo'lmasa ham
+   (masalan "2026-12-02T10:16:17") UTC deb o'qiladi — summa darhol tugab qolmasin. */
+function obTime(value) {
+  if (!value) return NaN;
+  const str = String(value).trim();
+  const hasZone = /(Z|[+-]\d{2}:?\d{2})$/.test(str);
+  return Date.parse(hasZone ? str : str.replace(" ", "T") + "Z");
+}
+function obPayIntentHTML(it) {
+  const mins = Math.max(0, Math.ceil((obTime(it.expires_at) - Date.now()) / 60000));
+  const expired = mins <= 0;
+  const cardNumber = it.card_number ? fmtCardNumber(it.card_number) : "";
+  return '<div class="ob-pay-sum">' +
+      '<span class="ob-pay-k">' + esc(t("hc.pay_amount")) + "</span>" +
+      '<b class="ob-pay-v mono">' + esc(fmtNum(it.amount)) + " <i>" + esc(t("plan.money")) + "</i></b>" +
+      '<span class="ob-pay-hint">' + esc(t("hc.pay_exact")) + "</span>" +
+      '<button type="button" class="ob-pay-copy" data-act="ob_copy" data-copy="' + esc(it.amount) + '">' + icon("copy", 12) + esc(t("ob.pay_copy_amount")) + "</button>" +
+    "</div>" +
+    '<div class="ob-pay-rows">' +
+      (it.card_masked ? '<div class="ob-pay-row"><span>' + esc(t("hc.pay_card")) + '</span><b class="mono">' + esc(it.card_masked) + "</b></div>" : "") +
+      (cardNumber
+        ? '<div class="ob-pay-row"><span>' + esc(t("ob.card_full")) + '</span><b class="mono ob-card-full">' + esc(cardNumber) + "</b>" +
+          '<button type="button" class="ob-pay-copy ic" data-act="ob_copy" data-copy="' + esc(cardNumber.replace(/ /g, "")) + '" title="' + esc(t("ob.pay_copy_card")) + '" aria-label="' + esc(t("ob.pay_copy_card")) + '">' + icon("copy", 13) + "</button></div>"
+        : "") +
+      (it.card_holder ? '<div class="ob-pay-row"><span>' + esc(t("hc.pay_holder")) + "</span><b>" + esc(it.card_holder) + "</b></div>" : "") +
+      (it.bank_bot ? '<div class="ob-pay-row"><span>' + esc(t("hc.pay_bot")) + "</span><b>" + esc(it.bank_bot === "uzcard" ? "@CardXabarBot" : "@HumoCardBot") + "</b></div>" : "") +
+      '<div class="ob-pay-row"><span>' + esc(t("hc.pay_left")) + "</span><b>" + (expired ? "0" : mins) + " " + esc(t("hc.minutes")) + "</b></div>" +
+    "</div>" +
+    '<div class="ob-pay-steps">' +
+      '<div class="hc-step"><b>1</b><span>' + esc(t("hc.pay_step1")) + "</span></div>" +
+      '<div class="hc-step"><b>2</b><span>' + esc(t("hc.pay_step2")) + "</span></div>" +
+      '<div class="hc-step"><b>3</b><span>' + esc(t("hc.pay_step3")) + "</span></div>" +
+    "</div>" +
+    (expired
+      ? '<p class="ob-err" role="alert">' + esc(t("ob.pay_expired")) + "</p>"
+      : '<div class="ob-pay-status"><span class="ob-pay-dot" aria-hidden="true"></span>' + icon("clock", 13) + "<span>" + esc(t("hc.pay_waiting")) + "</span></div>") +
+    (it.instruction && it.instruction.pay_url
+      ? '<a class="tg-pay-link" href="' + esc(it.instruction.pay_url) + '" target="_blank" rel="noopener">' +
+          icon("send", 15) + '<span class="tg-pay-tx"><b>' + esc(t("tg.pay_btn")) + "</b><i>" + esc(t("tg.pay_sub")) + "</i></span>" + icon("chevright", 14) + "</a>"
+      : (it.plan
+        ? '<a class="tg-pay-link" href="' + esc(tgPayLink(it.plan, it.period)) + '" target="_blank" rel="noopener">' +
+            icon("send", 15) + '<span class="tg-pay-tx"><b>' + esc(t("tg.pay_btn")) + "</b><i>" + esc(t("tg.pay_sub")) + "</i></span>" + icon("chevright", 14) + "</a>"
+        : "")) +
+    '<p class="ob-note">' + icon("shield", 12) + "<span>" + esc(t("ob.pay_locked")) + "</span></p>";
+}
+function obPayMissingHTML() {
+  return '<div class="ob-pay-miss">' + icon("alert", 16) + "<span>" + esc(t("ob.pay_missing")) + "</span></div>" +
+    '<a class="tg-pay-link" href="' + esc(tgPayLink(OB.planId, OB.period)) + '" target="_blank" rel="noopener">' +
+      icon("send", 15) + '<span class="tg-pay-tx"><b>' + esc(t("tg.pay_btn")) + "</b><i>" + esc(t("tg.pay_sub")) + "</i></span>" + icon("chevright", 14) + "</a>" +
+    '<div class="ob-pay-status"><span class="ob-pay-dot" aria-hidden="true"></span>' + icon("clock", 13) + "<span>" + esc(t("hc.pay_waiting")) + "</span></div>";
+}
+function obPaidHTML() {
+  return '<div class="ob-paid" role="status">' +
+    '<span class="ob-paid-mark">' + icon("check", 26) + "</span>" +
+    "<b>" + esc(t("ob.pay_done_title")) + "</b>" +
+    "<span>" + esc(t("ob.pay_done_sub")) + "</span>" +
   "</div>";
 }
+function obPayBodyHTML() {
+  const p = OB.pay;
+  let body;
+  if (p.done) body = obPaidHTML();
+  else if (p.loading) body = '<div class="ob-pay-wait">' + icon("clock", 16) + "<span>" + esc(t("ob.pay_preparing")) + "</span></div>";
+  else if (p.missing) body = obPayMissingHTML();
+  else if (p.intent) body = obPayIntentHTML(p.intent);
+  else body = '<p class="ob-err" role="alert">' + esc(p.err || t("ob.err_net")) + "</p>" +
+    '<button type="button" class="btn btn-primary btn-block ob-cta" data-act="ob_pay_retry">' + icon("refresh", 15) + esc(t("ob.pay_refresh")) + "</button>";
+  const expired = !!(p.intent && !p.done && obTime(p.intent.expires_at) <= Date.now());
+  const acts = p.done ? ""
+    : '<div class="ob-pay-acts">' +
+        '<button type="button" class="btn btn-ghost" data-act="ob_pay_back">' + icon("chevleft", 14) + esc(t("ob.pay_change")) + "</button>" +
+        (expired ? '<button type="button" class="btn btn-primary" data-act="ob_pay_retry">' + icon("refresh", 14) + esc(t("ob.pay_refresh")) + "</button>"
+                 : '<button type="button" class="btn btn-soft" data-act="ob_pay_check">' + icon("refresh", 14) + esc(t("hc.pay_check")) + "</button>") +
+      "</div>";
+  return '<div class="ob-pay">' + body + "</div>" + acts +
+    (p.err && p.intent ? '<p class="ob-err" role="alert">' + esc(p.err) + "</p>" : "");
+}
+function obPayHTML() {
+  const planName = t("planname." + OB.planId);
+  const periodName = t("plan.p." + (OB.period === "yearly" ? "year" : "month"));
+  return '<h1 class="ob-h1">' + esc(t("ob.pay_title")) + "</h1>" +
+    '<p class="ob-sub">' + esc(t("ob.pay_sub", { plan: planName, period: periodName })) + "</p>" +
+    '<div id="ob-pay-body">' + obPayBodyHTML() + "</div>";
+}
+
 function onboardHTML() {
-  return '<div class="ob" data-step="' + OB.step + '">' +
-    '<div class="ob-glow" aria-hidden="true"></div>' +
-    (OB.step === "plans" ? obPlansHTML() : obChooseHTML()) +
-  "</div>";
+  obInit();
+  let inner = "";
+  if (OB.step === "store_tg") inner = obStoreHTML();
+  else if (OB.step === "plans") inner = obPlansHTML();
+  else if (OB.step === "payment") inner = obPayHTML();
+  else inner = obChooseHTML();
+  return obShell(inner);
 }
 
 /* ---------------- server bilan ishlash ---------------- */
@@ -29694,31 +30191,84 @@ async function obPost(body) {
     store: false
   });
 }
-function obFinishTrial(row) {
+function obFinish(row, message) {
   if (row) obApplyRow(row);
   obCache(false);
+  obStopTimer();
+  obDraftClear();
+  obReset();
   OB.busy = false;
   OB.err = "";
   if (typeof svxLoadData === "function") svxLoadData({ render: true, silent: true });
   render();
-  toast(t("ob.trial_started"), "", true);
+  if (message) toast(message, "", true);
 }
+
+/* --- 1-qadam tugmasi --- */
+async function obSaveStore() {
+  if (OB.busy) return;
+  const input = document.getElementById("ob-name");
+  if (input) OB.name = String(input.value || "");
+  const name = OB.name.replace(/\s+/g, " ").trim();
+  if (name.length < 2) {
+    OB.name = name;
+    obSetErr(t("ob.err_name"));
+    if (input) { try { input.focus(); } catch (e) {} }
+    return;
+  }
+  if (!OB.tg.linked) {
+    obSetErr(t("ob.err_tg"));
+    const tg = document.getElementById("ob-tg");
+    if (tg) { try { tg.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { tg.scrollIntoView(); } }
+    return;
+  }
+  OB.name = name;
+  OB.busy = true;
+  obSetErr("");
+  render();
+  try {
+    const row = await obPost({ step: "store", name: name, niche: OB.niche });
+    obApplyRow(row);
+    OB.busy = false;
+    OB.step = "choose";
+    obDraftClear();
+    obStopTimer();
+    render();
+  } catch (e) {
+    OB.busy = false;
+    if (e && e.code === "telegram_required") {
+      OB.tg.linked = false;
+      OB.tg.state = "idle";
+      obSetErr(t("ob.err_tg"));
+      obPaintTg();
+      render();
+      return;
+    }
+    if (e && e.code === "store_info_required") {
+      OB.step = "store_tg";
+      render();
+    }
+    obSetErr((e && e.message) || t("ob.err_net"));
+    render();
+  }
+}
+
+/* --- 2-qadam --- */
 async function obStartTrial() {
   if (OB.busy) return;
   OB.busy = true;
   OB.err = "";
   render();
   try {
-    const row = await obPost({ choice: "trial" });
-    obFinishTrial(row);
+    const row = await obPost({ step: "choice", choice: "trial" });
+    obFinish(row, t("ob.trial_started"));
   } catch (e) {
     OB.busy = false;
-    if (e && e.code === "onboarding_done") { obFinishTrial(null); return; }
+    if (e && e.code === "onboarding_done") { obFinish(null); return; }
     OB.err = (e && e.message) || t("ob.err_net");
     render();
   }
 }
-/* Pullik yo'l: tanlov saqlanadi → mavjud to'lov oynasi (karta + summa) */
 async function obBuyPlan(planId) {
   if (OB.busy) return;
   if (OB_PLANS.indexOf(planId) < 0 || planId === "enterprise") return;
@@ -29726,17 +30276,14 @@ async function obBuyPlan(planId) {
   OB.err = "";
   render();
   try {
-    const row = await obPost({ choice: "paid", plan: planId, period: OB.period === "yearly" ? "yearly" : "monthly" });
+    const row = await obPost({ step: "choice", choice: "paid", plan: planId, period: OB.period === "yearly" ? "yearly" : "monthly" });
     obApplyRow(row);
-    obCache(false);
+    OB.planId = planId;
     OB.busy = false;
-    ui.planPeriod = OB.period === "yearly" ? "yearly" : "monthly";
+    OB.step = "payment";
+    OB.pay = { intent: null, loading: true, err: "", missing: false, done: false, tick: 0 };
     render();
-    if (typeof startPlanBankPayment === "function" && typeof isLiveAccount === "function" && isLiveAccount()) {
-      startPlanBankPayment(planId);
-    } else {
-      if (typeof toast === "function") toast(t("ob.pay_note"), "warn");
-    }
+    obStartPayment();
   } catch (e) {
     OB.busy = false;
     if (e && e.code === "onboarding_done") {
@@ -29750,26 +30297,247 @@ async function obBuyPlan(planId) {
   }
 }
 
-/* ---------------- klaviatura va bosishlar ---------------- */
+/* --- 3-qadam: to'lov ko'rsatmasi --- */
+async function obStartPayment() {
+  if (OB.pay.loading && OB.pay.intent) return;
+  OB.pay.loading = true;
+  OB.pay.err = "";
+  OB.pay.missing = false;
+  obPaintPay();
+  try {
+    const it = await svxCreateIntent({ purpose: "subscription", plan: OB.planId, period: OB.period });
+    OB.pay.intent = it;
+    OB.pay.loading = false;
+    if (it && it.status === "paid") { obPaid(); return; }
+  } catch (e) {
+    OB.pay.loading = false;
+    if (e && e.code === "platform_card_missing") OB.pay.missing = true;
+    else OB.pay.err = (e && e.message) || t("ob.err_net");
+  }
+  obPaintPay();
+  obStartTimer("payment");
+}
+async function obPollPayment() {
+  if (OB.step !== "payment" || OB.pay.done || document.hidden) return;
+  const it = OB.pay.intent;
+  OB.pay.tick = (OB.pay.tick || 0) + 1;
+  try {
+    if (it && it.status !== "paid") {
+      const fresh = await svxReadIntent(it.id);
+      OB.pay.intent = fresh;
+      if (fresh.status === "paid") { obPaid(); return; }
+      obPaintPay();
+    }
+    /* Bot orqali yoki Super-Admin tasdig'i: do'kon qatoridagi `paid_at`.
+       Har 4-urinishda (≈12 s) — ortiqcha so'rov yubormaslik uchun. */
+    if (!it || OB.pay.tick % 4 === 0) {
+      const row = await svxReadStore();
+      if (row && row.onboarding && row.onboarding.paid_at) {
+        obApplyRow(row);
+        obPaid(row);
+      }
+    }
+  } catch (e) { /* tarmoq uzildi — keyingi urinishda qayta */ }
+}
+function obPaid(row) {
+  if (OB.pay.done) return;
+  OB.pay.done = true;
+  obStopTimer();
+  if (row) obApplyRow(row);
+  obPaintPay();
+  /* qo'shimcha toast yo'q — ekranning o'zida «To'lov tasdiqlandi!» yozuvi bor */
+  setTimeout(() => {
+    obCache(false);
+    OB.busy = false;
+    if (typeof svxLoadData === "function") svxLoadData({ render: true, silent: true });
+    render();
+  }, 1500);
+}
+async function obChangePlan() {
+  obStopTimer();
+  const it = OB.pay.intent;
+  OB.pay = { intent: null, loading: false, err: "", missing: false, done: false, tick: 0 };
+  OB.step = "plans";
+  render();
+  /* eski noyob summa bekor qilinadi — yangi tarif tanlanganda adashtirmasin */
+  if (it && it.status === "pending") {
+    try {
+      await apiFetch(API_V1 + "/payments/intents/" + encodeURIComponent(it.id) + "/cancel", { method: "POST" });
+    } catch (e) { /* bekor qilinmasa ham 15 daqiqada o'zi tugaydi */ }
+  }
+}
+async function obRefreshIntent() {
+  const old = OB.pay.intent;
+  if (old && old.status === "pending") {
+    try { await apiFetch(API_V1 + "/payments/intents/" + encodeURIComponent(old.id) + "/cancel", { method: "POST" }); } catch (e) {}
+  }
+  OB.pay.intent = null;
+  obStartPayment();
+}
+
+/* ---------------- Telegram bog'lash ---------------- */
+async function obLoadTgLink() {
+  if (OB.tg.link || OB.tg.state === "loading" || OB.tg.linked) return;
+  OB.tg.state = "loading";
+  obPaintTg();
+  try {
+    const res = await svxTelegramLinkToken();
+    OB.tg.link = res.link;
+    OB.tg.bot = res.bot_username || OB.tg.bot;
+    OB.tg.state = "idle";
+  } catch (e) {
+    OB.tg.state = "idle";
+    OB.tg.err = (e && e.message) || "";
+  }
+  obPaintTg();
+}
+async function obPollTg() {
+  if (OB.step !== "store_tg" || OB.tg.linked || OB.tg.polling || document.hidden) return;
+  OB.tg.polling = true;
+  try {
+    const st = await svxTelegramStatus();
+    if (st && st.linked) {
+      OB.tg.linked = true;
+      OB.tg.username = st.telegram_username || "";
+      OB.tg.bot = st.bot_username || OB.tg.bot;
+      OB.tg.state = "linked";
+      obStopTimer();
+      obPaintTg();
+      obSetErr("");
+      return;
+    }
+  } catch (e) { /* keyingi urinishda qayta */ }
+  OB.tg.polling = false;
+}
+function obTgOpened() {
+  OB.tg.state = "waiting";
+  obPaintTg();
+  obPollTg();
+  obStartTimer("store_tg");
+}
+
+/* ---------------- 3 soniyalik tekshiruv ---------------- */
+function obStopTimer() {
+  if (OB_TIMER) { clearInterval(OB_TIMER); OB_TIMER = null; }
+  OB_TIMER_STEP = "";
+}
+function obStartTimer(step) {
+  if (OB_TIMER && OB_TIMER_STEP === step) return;
+  obStopTimer();
+  OB_TIMER_STEP = step;
+  const fn = step === "payment" ? obPollPayment : obPollTg;
+  OB_TIMER = setInterval(fn, 3000);
+}
+
+/* ---------------- joyida yangilash (fokus yo'qolmasin) ---------------- */
+function obSetErr(msg) {
+  OB.err = msg || "";
+  const el = document.getElementById("ob-err");
+  if (!el) return;
+  el.textContent = OB.err;
+  if (OB.err) el.removeAttribute("hidden");
+  else el.setAttribute("hidden", "");
+}
+function obPaintTg() {
+  const el = document.getElementById("ob-tg");
+  if (!el) return;
+  const box = document.createElement("div");
+  box.innerHTML = obTgHTML();
+  const fresh = box.firstElementChild;
+  if (fresh) el.replaceWith(fresh);
+}
+function obPaintNiches() {
+  const el = document.getElementById("ob-niches");
+  if (el) el.innerHTML = obNicheChips();
+}
+function obPaintPay() {
+  if (OB.step !== "payment") return;
+  const host = document.getElementById("ob-pay-body");
+  if (!host) { render(); return; }
+  /* faqat to'lov bloki joyida yangilanadi — sahifa lipillamaydi */
+  host.innerHTML = obPayBodyHTML();
+}
+
+/* ---------------- bosishlar ---------------- */
+document.addEventListener("input", (e) => {
+  if (!e.target || e.target.id !== "ob-name") return;
+  OB.name = String(e.target.value || "");
+  obDraftSave();
+});
+document.addEventListener("change", (e) => {
+  if (!e.target || e.target.id !== "ob-name") return;
+  OB.name = String(e.target.value || "");
+  obDraftSave();
+});
+
 document.addEventListener("click", (e) => {
   const el = e.target.closest ? e.target.closest("[data-act]") : null;
   if (!el) return;
   const act = el.getAttribute("data-act");
   if (!act || act.indexOf("ob_") !== 0) return;
   if (!document.querySelector(".ob")) return;
+  if (act === "ob_tg_link") {
+    /* havola tayyor bo'lsa — yangi oynada ochiladi (standart xatti-harakat) */
+    if (el.tagName === "A" && el.getAttribute("href")) {
+      obTgOpened();
+      return;
+    }
+    e.preventDefault();
+    obLoadTgLink().then(() => {
+      if (OB.tg.link) {
+        const win = window.open(OB.tg.link, "_blank");
+        if (!win) location.href = OB.tg.link;
+        obTgOpened();
+      }
+    });
+    return;
+  }
   e.preventDefault();
+  if (act === "ob_niche") {
+    const id = el.getAttribute("data-id") || "other";
+    if (OB_NICHES.indexOf(id) < 0) return;
+    OB.niche = id;
+    obDraftSave();
+    obPaintNiches();
+    return;
+  }
+  if (act === "ob_store_next") { obSaveStore(); return; }
   if (act === "ob_trial") { obStartTrial(); return; }
   if (act === "ob_plans") { OB.step = "plans"; OB.err = ""; render(); return; }
   if (act === "ob_back") { OB.step = "choose"; OB.err = ""; render(); return; }
   if (act === "ob_plan") { OB.planId = el.getAttribute("data-id") || "start"; OB.err = ""; render(); return; }
   if (act === "ob_period") { OB.period = el.getAttribute("data-p") === "yearly" ? "yearly" : "monthly"; render(); return; }
   if (act === "ob_buy") { obBuyPlan(el.getAttribute("data-id") || OB.planId); return; }
+  if (act === "ob_pay_back") { obChangePlan(); return; }
+  if (act === "ob_pay_check") { OB.pay.tick = 0; obPollPayment(); return; }
+  if (act === "ob_pay_retry") { obRefreshIntent(); return; }
+  if (act === "ob_copy") {
+    const v = el.getAttribute("data-copy") || "";
+    if (typeof copyText === "function") copyText(v);
+    toast(t("hc.copied"));
+    return;
+  }
 });
 
 /* render() onboardingni chizgandan keyin chaqiriladi */
 function afterOnboard() {
-  const first = document.querySelector('.ob [data-act="ob_plan"].on') || document.querySelector(".ob .ob-cta");
-  if (first && OB.step === "plans") { try { first.focus({ preventScroll: true }); } catch (e) {} }
+  obInit();
+  if (OB.step === "store_tg") {
+    obLoadTgLink();
+    if (!OB.tg.linked) obStartTimer("store_tg");
+    const first = document.querySelector('.ob [data-act="ob_store_next"]');
+    if (first && !OB.name) { try { first.focus({ preventScroll: true }); } catch (e) {} }
+  } else if (OB.step === "payment") {
+    if (!OB.pay.intent && !OB.pay.loading && !OB.pay.missing && !OB.pay.done) {
+      OB.pay.loading = true;
+      obStartPayment();
+    } else {
+      obStartTimer("payment");
+    }
+  } else if (OB.step === "plans") {
+    const first = document.querySelector('.ob [data-act="ob_plan"].on') || document.querySelector(".ob .ob-cta");
+    if (first) { try { first.focus({ preventScroll: true }); } catch (e) {} }
+  }
   window.scrollTo(0, 0);
 }
 
