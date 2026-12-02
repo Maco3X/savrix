@@ -6152,6 +6152,14 @@ button.adm-rrow:hover{background:var(--surface-3)}
 .hc-card .cs-row>span{min-width:118px}
 .hc-in-wide{flex:1 1 190px;min-width:0;height:44px;text-align:left;letter-spacing:.06em;font-size:13px}
 .hc-saved-note{margin-top:8px;line-height:1.5}
+/* Telegram avto-o'qish (userbot): To'lovlar va Super-Admin kartasi */
+.tg-auto .tg-err{display:flex;gap:6px;align-items:flex-start;margin-top:9px;font-size:11.5px;line-height:1.45;color:#fb923c}
+.tg-auto .tg-err svg{flex:0 0 auto;margin-top:1px}
+.tg-auto header{flex-wrap:wrap;row-gap:6px}
+.tg-auto .card-h .chip,.tg-auto header .chip{flex:0 0 auto;max-width:100%}
+.tg-auto .hc-row .input{height:44px}
+.tg-auto .cs-acts .l-confirm{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:520px){.tg-auto .hc-row>.btn{width:100%}}
 .bank-full{letter-spacing:.04em}
 .bank-pay .bank-row .card-copy{width:24px;height:24px;flex:0 0 24px}
 
@@ -7355,7 +7363,42 @@ const I18N = {
     "hc.mode": "Xabarnoma usuli",
     "hc.mode_forward": "Forward (@Savrixuzbot)",
     "hc.mode_auto": "Avtomatik",
-    "hc.mode_auto_chip": "Avtomatik · tez kunda",
+    "hc.mode_auto_chip": "Avtomatik",
+    "hc.step1_auto": "Pastdagi «Avtomatik Telegram ulash» kartasida raqamingizni bir marta ulang.",
+    "hc.step2_auto": "Shundan keyin bank botidan kelgan xabar serverda o'qiladi — to'lov o'zi tasdiqlanadi.",
+    /* --- Telegram avto-o'qish (userbot) --- */
+    "hc.tg.title": "Avtomatik Telegram ulash (Forward'siz)",
+    "hc.tg.sub": "Bir marta raqamingizni ulang — server @HumoCardBot va @CardXabarBot xabarini o'zi o'qib to'lovni tasdiqlaydi",
+    "hc.tg.chip_on": "Avto-o'qish yoqilgan",
+    "hc.tg.chip_off": "Ulanmagan",
+    "hc.tg.chip_soon": "Sozlanmagan",
+    "hc.tg.no_api": "Serverda my.telegram.org API kaliti hali kiritilmagan (TELEGRAM_API_ID, TELEGRAM_API_HASH).",
+    "hc.tg.no_api_hint": "Kalit qo'shilgach bu karta o'zi ishlaydi; hozircha bank xabarini @Savrixuzbot ga uzatish ishlaydi.",
+    "hc.tg.phone": "Telegram raqami",
+    "hc.tg.phone_ph": "+998 90 123 45 67",
+    "hc.tg.phone_need": "Telefon raqamini kiriting",
+    "hc.tg.send": "Kod yuborish",
+    "hc.tg.sent": "Kod Telegram'ga yuborildi",
+    "hc.tg.code": "Telegram kodi",
+    "hc.tg.code_need": "Telegram'dan kelgan kodni kiriting",
+    "hc.tg.code_hint": "Kod SMS emas — Telegram xizmat xabarida keladi (5 xona).",
+    "hc.tg.pass": "Ikki bosqichli parol (2FA)",
+    "hc.tg.pass_ph": "Telegram paroli",
+    "hc.tg.verify": "Tasdiqlash va yoqish",
+    "hc.tg.on": "Avto-o'qish yoqildi",
+    "hc.tg.off": "Uzish",
+    "hc.tg.off_ask": "Avto-o'qish uzilsinmi? Shundan keyin to'lov yana @Savrixuzbot ga uzatish bilan tasdiqlanadi.",
+    "hc.tg.off_yes": "Ha, uzish",
+    "hc.tg.off_done": "Avto-o'qish uzildi",
+    "hc.tg.phone_saved": "Telefon",
+    "hc.tg.state": "Holat",
+    "hc.tg.listening": "Tinglayapti — xabar kelganda o'zi tasdiqlaydi",
+    "hc.tg.waiting": "Ulangan — tinglash tiklanmoqda",
+    "hc.tg.since": "Ulangan vaqt",
+    "hc.tg.bots": "Bank botlari",
+    "hc.tg.auto_note": "Faqat shu ikki botning xabari o'qiladi; boshqa chatlarga tegmaydi.",
+    "hc.tg.privacy": "Sessiya serverda shifrlangan holda saqlanadi va faqat bank xabarlarini o'qish uchun ishlatiladi.",
+    "hc.tg.switch_hint": "«Avtomatik» rejimini saqlasangiz, pastda Telegram ulash kartasi chiqadi — to'lov forward'siz tasdiqlanadi.",
     "hc.ready": "Forward tayyor",
     "hc.auto_soon": "100% avtomatik rejim (qo'shimcha Telegram raqamini ulash) keyingi yangilanishda yonadi. Hozir Forward ishlaydi.",
     "hc.step1": "Kartangizga pul tushganda {{bot}} dan kelgan xabarni bitta bosib @Savrixuzbot ga uzating.",
@@ -8760,7 +8803,42 @@ const I18N = {
     "hc.mode": "Notification route",
     "hc.mode_forward": "Forward (@Savrixuzbot)",
     "hc.mode_auto": "Automatic",
-    "hc.mode_auto_chip": "Automatic · coming soon",
+    "hc.mode_auto_chip": "Automatic",
+    "hc.step1_auto": "Link your number once in the “Automatic Telegram link” card below.",
+    "hc.step2_auto": "From then on the bank bot's message is read on the server and the payment confirms itself.",
+    /* --- Telegram auto-read (userbot) --- */
+    "hc.tg.title": "Automatic Telegram link (no forwarding)",
+    "hc.tg.sub": "Link your number once — the server reads @HumoCardBot and @CardXabarBot messages and confirms the payment itself",
+    "hc.tg.chip_on": "Auto-read is on",
+    "hc.tg.chip_off": "Not linked",
+    "hc.tg.chip_soon": "Not configured",
+    "hc.tg.no_api": "The server has no my.telegram.org API keys yet (TELEGRAM_API_ID, TELEGRAM_API_HASH).",
+    "hc.tg.no_api_hint": "This card starts working as soon as the keys are added; forwarding the bank message to @Savrixuzbot works meanwhile.",
+    "hc.tg.phone": "Telegram number",
+    "hc.tg.phone_ph": "+998 90 123 45 67",
+    "hc.tg.phone_need": "Enter the phone number",
+    "hc.tg.send": "Send code",
+    "hc.tg.sent": "The code was sent in Telegram",
+    "hc.tg.code": "Telegram code",
+    "hc.tg.code_need": "Enter the code Telegram sent",
+    "hc.tg.code_hint": "The code arrives in a Telegram service message, not by SMS (5 digits).",
+    "hc.tg.pass": "Two-step password (2FA)",
+    "hc.tg.pass_ph": "Telegram password",
+    "hc.tg.verify": "Confirm and turn on",
+    "hc.tg.on": "Auto-read is on",
+    "hc.tg.off": "Disconnect",
+    "hc.tg.off_ask": "Disconnect auto-read? Payments will again be confirmed by forwarding to @Savrixuzbot.",
+    "hc.tg.off_yes": "Yes, disconnect",
+    "hc.tg.off_done": "Auto-read disconnected",
+    "hc.tg.phone_saved": "Phone",
+    "hc.tg.state": "State",
+    "hc.tg.listening": "Listening — confirms each message by itself",
+    "hc.tg.waiting": "Linked — restoring the listener",
+    "hc.tg.since": "Linked at",
+    "hc.tg.bots": "Bank bots",
+    "hc.tg.auto_note": "Only these two bots are read; no other chat is touched.",
+    "hc.tg.privacy": "The session is stored encrypted on the server and used only to read bank messages.",
+    "hc.tg.switch_hint": "Save the “Automatic” mode and the Telegram link card appears below — payments confirm without forwarding.",
     "hc.ready": "Forward is ready",
     "hc.auto_soon": "The fully automatic route (linking an extra Telegram number) arrives in the next update. Forward works today.",
     "hc.step1": "When money arrives, open the message from {{bot}} and forward it to @Savrixuzbot.",
@@ -10163,7 +10241,42 @@ const I18N = {
     "hc.mode": "Способ уведомления",
     "hc.mode_forward": "Пересылка (@Savrixuzbot)",
     "hc.mode_auto": "Автоматически",
-    "hc.mode_auto_chip": "Автоматически · скоро",
+    "hc.mode_auto_chip": "Автоматически",
+    "hc.step1_auto": "Привяжите номер один раз в карточке «Автоматическая привязка Telegram» ниже.",
+    "hc.step2_auto": "После этого сообщение банк-бота читается на сервере, и оплата подтверждается сама.",
+    /* --- Авточтение Telegram (userbot) --- */
+    "hc.tg.title": "Автоматическая привязка Telegram (без пересылки)",
+    "hc.tg.sub": "Привяжите номер один раз — сервер сам читает сообщения @HumoCardBot и @CardXabarBot и подтверждает оплату",
+    "hc.tg.chip_on": "Авточтение включено",
+    "hc.tg.chip_off": "Не привязан",
+    "hc.tg.chip_soon": "Не настроено",
+    "hc.tg.no_api": "На сервере пока нет ключей my.telegram.org (TELEGRAM_API_ID, TELEGRAM_API_HASH).",
+    "hc.tg.no_api_hint": "Карточка заработает сразу после добавления ключей; пока работает пересылка банк-сообщения в @Savrixuzbot.",
+    "hc.tg.phone": "Номер Telegram",
+    "hc.tg.phone_ph": "+998 90 123 45 67",
+    "hc.tg.phone_need": "Введите номер телефона",
+    "hc.tg.send": "Отправить код",
+    "hc.tg.sent": "Код отправлен в Telegram",
+    "hc.tg.code": "Код Telegram",
+    "hc.tg.code_need": "Введите код из Telegram",
+    "hc.tg.code_hint": "Код приходит в сервисном сообщении Telegram, не по SMS (5 цифр).",
+    "hc.tg.pass": "Двухэтапный пароль (2FA)",
+    "hc.tg.pass_ph": "Пароль Telegram",
+    "hc.tg.verify": "Подтвердить и включить",
+    "hc.tg.on": "Авточтение включено",
+    "hc.tg.off": "Отключить",
+    "hc.tg.off_ask": "Отключить авточтение? Оплата снова будет подтверждаться пересылкой в @Savrixuzbot.",
+    "hc.tg.off_yes": "Да, отключить",
+    "hc.tg.off_done": "Авточтение отключено",
+    "hc.tg.phone_saved": "Телефон",
+    "hc.tg.state": "Состояние",
+    "hc.tg.listening": "Слушает — подтверждает каждое сообщение сам",
+    "hc.tg.waiting": "Привязан — слушатель восстанавливается",
+    "hc.tg.since": "Привязан",
+    "hc.tg.bots": "Банк-боты",
+    "hc.tg.auto_note": "Читаются только эти два бота; другие чаты не затрагиваются.",
+    "hc.tg.privacy": "Сессия хранится на сервере в зашифрованном виде и используется только для чтения банк-сообщений.",
+    "hc.tg.switch_hint": "Сохраните режим «Автоматически», и ниже появится карточка привязки Telegram — оплата подтверждается без пересылки.",
     "hc.ready": "Пересылка готова",
     "hc.auto_soon": "Полностью автоматический режим (привязка второго номера Telegram) появится в следующем обновлении. Пересылка работает уже сейчас.",
     "hc.step1": "Когда приходят деньги, перешлите сообщение от {{bot}} в @Savrixuzbot.",
@@ -11679,6 +11792,34 @@ function svxAdminPaymentCard() {
 }
 function svxAdminSetPaymentCard(body) {
   return apiFetch(API_V1 + "/admin/payment-card", { method: "PUT", body: body, store: false, timeout: 30000 });
+}
+
+/* ---------- Telegram avto-o'qish (userbot) ----------
+   `scope`: "store" — do'konning qabul qiluvchi kartasi (To'lovlar sahifasi),
+   "platform" — Super-Adminning tarif to'lovlari kartasi (Admin panel).
+   Server kod so'raydi, 2FA bo'lsa parol ham; sessiya shifrlanib saqlanadi. */
+function tgSessionPath(scope) {
+  return API_V1 + (scope === "platform" ? "/admin/telegram-session" : "/payments/telegram-session");
+}
+function svxTelegramSessionStatus(scope) {
+  return apiFetch(tgSessionPath(scope) + "/status", { store: scope !== "platform", timeout: 30000 });
+}
+function svxTelegramSendCode(scope, phone) {
+  return apiFetch(tgSessionPath(scope) + "/send-code", {
+    method: "POST", body: { phone: phone }, store: scope !== "platform", timeout: 45000
+  });
+}
+function svxTelegramVerifyCode(scope, code, password) {
+  const body = { code: code };
+  if (password) body.password = password;
+  return apiFetch(tgSessionPath(scope) + "/verify-code", {
+    method: "POST", body: body, store: scope !== "platform", timeout: 60000
+  });
+}
+function svxTelegramDisconnect(scope) {
+  return apiFetch(tgSessionPath(scope) + "/disconnect", {
+    method: "POST", body: {}, store: scope !== "platform", timeout: 45000
+  });
 }
 
 /* ---------- P2P chek tekshiruvi ---------- */
@@ -20078,12 +20219,120 @@ function hcState() {
   return c;
 }
 
+/* ---------------- Telegram avto-o'qish (userbot) --------------
+   Forward'siz: do'kon egasi (yoki Super-Admin o'z kartasi uchun) bir marta
+   Telegram raqamini ulaydi; server @HumoCardBot / @CardXabarBot xabarini o'zi
+   o'qib to'lovni tasdiqlaydi.  Bir xil karta ikki joyda: To'lovlar sahifasida
+   (`scope = "store"`) va Super-Admin → Sozlamalar (`scope = "platform"`). */
+function tgAutoKey(scope) { return scope === "platform" ? "platform" : "store"; }
+
+function tgAutoState(scope) {
+  const key = tgAutoKey(scope);
+  if (!ui.tgAuto) ui.tgAuto = {};
+  if (!ui.tgAuto[key]) {
+    ui.tgAuto[key] = { loaded: false, loading: false, data: null, phase: "idle", twoFactor: false, busy: false, error: "", confirmOff: false };
+  }
+  return ui.tgAuto[key];
+}
+
+/* Holat serverdan bir marta: karta ochilganda `setTimeout` bilan chaqiriladi
+   (render ichida render bo'lmasin). */
+function tgAutoEnsure(scope) {
+  const key = tgAutoKey(scope);
+  const s = tgAutoState(key);
+  if (!isLiveAccount() || s.loaded || s.loading) return;
+  s.loading = true;
+  svxTelegramSessionStatus(key).then(function (st) {
+    s.data = st || null;
+    s.loaded = true;
+    s.loading = false;
+    if (ui.page === "payments" || ui.page === "admin") render();
+  }).catch(function (e) {
+    s.loading = false;
+    s.loaded = true;
+    s.error = (e && e.message) || String(e);
+    if (ui.page === "payments" || ui.page === "admin") render();
+  });
+}
+
+function tgAutoCardHTML(scope, variant) {
+  const key = tgAutoKey(scope);
+  const s = tgAutoState(key);
+  const d = s.data || {};
+  const live = isLiveAccount();
+  const on = d.connected === true;
+  const configured = d.configured !== false && !s.needApi;
+  const listening = d.listening === true;
+  if (live && !s.loaded && !s.loading) setTimeout(function () { tgAutoEnsure(key); }, 30);
+
+  const chip = !configured
+    ? '<span class="chip amber"><i></i>' + esc(t("hc.tg.chip_soon")) + "</span>"
+    : on
+      ? '<span class="chip green saved-badge"><i></i>' + esc(t("hc.tg.chip_on")) + (d.phone_masked ? " (" + esc(d.phone_masked) + ")" : "") + "</span>"
+      : '<span class="chip slate"><i></i>' + esc(t("hc.tg.chip_off")) + "</span>";
+
+  let body = "";
+  if (!live) {
+    body = '<div class="tiny muted">' + esc(t("rcpt.need_live")) + "</div>";
+  } else if (s.loading && !s.loaded) {
+    body = '<div class="tiny muted">' + esc(t("adm.loading")) + "</div>";
+  } else if (!configured) {
+    body = '<div class="hc-soon">' + icon("alert", 12) + "<span>" + esc(d.message || t("hc.tg.no_api")) + "</span></div>" +
+      '<div class="tiny muted hc-saved-note">' + esc(t("hc.tg.no_api_hint")) + "</div>";
+  } else if (on) {
+    const bots = (d.bots && d.bots.length ? d.bots : ["@HumoCardBot", "@CardXabarBot"]).join(" · ");
+    body = '<div class="cs-list">' +
+        '<div class="cs-row"><span>' + esc(t("hc.tg.phone_saved")) + '</span><b class="mono">' + esc(d.phone_masked || d.phone || "") + "</b></div>" +
+        '<div class="cs-row"><span>' + esc(t("hc.tg.state")) + "</span><b>" + esc(listening ? t("hc.tg.listening") : t("hc.tg.waiting")) + "</b></div>" +
+        (d.connected_at ? '<div class="cs-row"><span>' + esc(t("hc.tg.since")) + "</span><b>" + esc(fmtDate(d.connected_at)) + "</b></div>" : "") +
+        '<div class="cs-row"><span>' + esc(t("hc.tg.bots")) + "</span><b>" + esc(bots) + "</b></div>" +
+      "</div>" +
+      '<div class="cs-acts">' +
+        (s.confirmOff
+          ? '<span class="l-confirm"><button type="button" class="btn btn-danger btn-sm" data-act="tga_off_yes" data-scope="' + key + '">' + esc(t("hc.tg.off_yes")) + "</button>" +
+            '<button type="button" class="btn btn-ghost btn-sm" data-act="tga_off_no" data-scope="' + key + '">' + esc(t("c.cancel")) + "</button></span>"
+          : '<button type="button" class="btn btn-soft btn-sm" data-act="tga_off" data-scope="' + key + '">' + icon("x", 13) + esc(t("hc.tg.off")) + "</button>") +
+      "</div>" +
+      (s.confirmOff ? '<div class="tiny muted hc-saved-note">' + esc(t("hc.tg.off_ask")) + "</div>" : "") +
+      '<div class="tiny muted hc-saved-note">' + esc(t("hc.tg.auto_note")) + "</div>";
+  } else {
+    const codePhase = s.phase === "code";
+    body = '<div class="hc-row"><span class="hc-k">' + esc(t("hc.tg.phone")) + "</span>" +
+        '<input class="input mono hc-in-wide" id="tga-phone-' + key + '" type="tel" inputmode="tel" autocomplete="off" maxlength="24" placeholder="' + esc(t("hc.tg.phone_ph")) + '" value="' + esc(s.phoneInput || "") + '" aria-label="' + esc(t("hc.tg.phone")) + '">' +
+        '<button type="button" class="btn btn-soft btn-sm' + (s.busy ? " is-busy" : "") + '" data-act="tga_send" data-scope="' + key + '"' + (s.busy ? ' disabled aria-busy="true"' : "") + ">" + icon(s.busy ? "refresh" : "send", 13) + esc(t("hc.tg.send")) + "</button></div>" +
+      (codePhase
+        ? '<div class="hc-row"><span class="hc-k">' + esc(t("hc.tg.code")) + "</span>" +
+            '<input class="input mono hc-in-wide" id="tga-code-' + key + '" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="12345" aria-label="' + esc(t("hc.tg.code")) + '">' +
+            '<button type="button" class="btn btn-primary btn-sm' + (s.busy ? " is-busy" : "") + '" data-act="tga_verify" data-scope="' + key + '"' + (s.busy ? ' disabled aria-busy="true"' : "") + ">" + icon(s.busy ? "refresh" : "check", 13) + esc(t("hc.tg.verify")) + "</button></div>" +
+          (s.twoFactor
+            ? '<div class="hc-row"><span class="hc-k">' + esc(t("hc.tg.pass")) + "</span>" +
+                '<input class="input hc-in-wide" id="tga-pass-' + key + '" type="password" autocomplete="current-password" maxlength="128" placeholder="' + esc(t("hc.tg.pass_ph")) + '" aria-label="' + esc(t("hc.tg.pass")) + '"></div>'
+            : "") +
+          '<div class="tiny muted">' + esc(t("hc.tg.code_hint")) + "</div>"
+        : "") +
+      (s.error ? '<div class="tiny tg-err">' + icon("alert", 11) + "<span>" + esc(s.error) + "</span></div>" : "") +
+      '<div class="tiny muted hc-saved-note">' + esc(t("hc.tg.privacy")) + "</div>";
+  }
+
+  if (variant === "adm") {
+    return '<section class="adm-card tg-auto" id="tg-auto-' + key + '"><header><b>' + esc(t("hc.tg.title")) + "</b>" +
+      '<span class="spacer"></span>' + chip + "</header>" +
+      '<p class="adm-card-note">' + esc(t("hc.tg.sub")) + "</p>" + body + "</section>";
+  }
+  return '<div class="card hc-card mt16 tg-auto" id="tg-auto-' + key + '">' +
+    '<div class="card-h"><div><h2><span class="hc-ic">' + icon("link", 13) + "</span>" +
+      esc(t("hc.tg.title")) + "</h2><p>" + esc(t("hc.tg.sub")) + "</p></div>" +
+      '<div class="spacer"></div>' + chip + "</div>" +
+    '<div class="card-b">' + body + "</div></div>";
+}
+
 function humoCardHTML() {
   const c = hcState();
   const live = !!(typeof SVX !== "undefined" && SVX.live && SVX.token);
   const bot = c.bank_bot === "uzcard" ? "@CardXabarBot" : "@HumoCardBot";
   const mode = (c.mode || "forward") === "auto" ? t("hc.mode_auto") : t("hc.mode_forward");
   const saved = !!c.last4;
+  const auto = c.mode === "auto";
   const editing = ui.hcEdit === true;
   const saving = ui.hcSaving === true;
   const masked = c.masked || (c.last4 ? "•••• " + c.last4 : "");
@@ -20133,14 +20382,15 @@ function humoCardHTML() {
       '<div class="spacer"></div>' + chip + "</div>" +
     '<div class="card-b">' +
       summary +
-      (c.mode === "auto" && (!saved || editing)
-        ? '<div class="hc-soon">' + icon("clock", 12) + "<span>" + esc(t("hc.auto_soon")) + "</span></div>"
-        : "") +
       '<div class="hc-steps">' +
-        '<div class="hc-step"><b>1</b><span>' + esc(t("hc.step1", { bot: bot })) + "</span></div>" +
-        '<div class="hc-step"><b>2</b><span>' + esc(t("hc.step2")) + "</span></div>" +
+        (auto
+          ? '<div class="hc-step"><b>1</b><span>' + esc(t("hc.step1_auto")) + "</span></div>" +
+            '<div class="hc-step"><b>2</b><span>' + esc(t("hc.step2_auto")) + "</span></div>"
+          : '<div class="hc-step"><b>1</b><span>' + esc(t("hc.step1", { bot: bot })) + "</span></div>" +
+            '<div class="hc-step"><b>2</b><span>' + esc(t("hc.step2")) + "</span></div>") +
       "</div>" +
-    "</div></div>";
+    "</div></div>" +
+    (auto ? tgAutoCardHTML("store") : "");
 }
 
 /* ---------------- payments ---------------- */
@@ -23518,6 +23768,9 @@ function adminCardSectionHTML() {
           [["forward", t("hc.mode_forward")], ["auto", t("hc.mode_auto")]].map((m) =>
             '<option value="' + m[0] + '"' + ((c.mode || "forward") === m[0] ? " selected" : "") + ">" + esc(m[1]) + "</option>").join("") +
         "</select></div>" +
+      ((c.mode || "forward") !== "auto"
+        ? '<p class="adm-card-note">' + icon("link", 11) + " " + esc(t("hc.tg.switch_hint")) + "</p>"
+        : "") +
       '<div class="cs-acts">' +
         '<button type="button" class="btn btn-primary btn-sm' + (saving ? " is-busy" : "") + '" data-act="adm_card_save"' + (saving ? " disabled aria-busy=\"true\"" : "") + ">" +
           icon(saving ? "refresh" : "check", 14) + esc(saving ? t("c.saving") : t("c.save")) + "</button>" +
@@ -23548,6 +23801,9 @@ function adminSettingsHTML() {
       '<div class="adm-price-row muted"><b>' + esc(t("adm.plan_free_name")) + "</b><span>" + esc(t("adm.free_price_note")) + "</span><em>" + esc(t("adm.fin_replies", { n: fmtNum(ADMIN_PLAN_REPLIES.free) })) + "</em></div>" +
     "</section>" +
     adminCardSectionHTML() +
+    (admCardHTML().mode === "auto" || (tgAutoState("platform").data || {}).connected
+      ? tgAutoCardHTML("platform", "adm")
+      : "") +
     '<section class="adm-card adm-set-actions"><header><b>' + esc(t("adm.set_actions")) + "</b></header>" +
       '<button type="button" class="btn btn-soft" data-act="adm_store_view">' + icon("box", 15) + esc(t("adm.store_view")) + "</button>" +
       '<p class="adm-card-note">' + esc(t("adm.store_view_d")) + "</p>" +
@@ -27966,6 +28222,11 @@ function onClick(e) {
     case "hc_bot": setHumoCard({ bank_bot: el.getAttribute("data-b") }); break;
     case "hc_mode": setHumoCard({ mode: el.getAttribute("data-m") }); break;
     case "hc_test": testBankMessage(); break;
+    case "tga_send": tgAutoSend(el.getAttribute("data-scope")); break;
+    case "tga_verify": tgAutoVerify(el.getAttribute("data-scope")); break;
+    case "tga_off": tgAutoAskOff(el.getAttribute("data-scope")); break;
+    case "tga_off_yes": tgAutoDisconnect(el.getAttribute("data-scope")); break;
+    case "tga_off_no": tgAutoCancelOff(el.getAttribute("data-scope")); break;
     case "hc_pay_check": checkPlanBankPayment(true); break;
     case "hc_fast_pay": {
       const code = el.getAttribute("data-order");
@@ -28521,6 +28782,94 @@ async function setHumoCard(patch) {
     state.bankCard = next;
   }
   save(); render();
+}
+
+/* ---------- Telegram avto-o'qish (userbot): ulash / kod / uzish ----------
+   Telefon -> kod -> (2FA parol) -> sessiya serverda shifrlanib saqlanadi va
+   bank botlari o'zi o'qiladi.  Xato matni serverdan keladi (o'zbekcha). */
+async function tgAutoSend(scope) {
+  const key = typeof tgAutoKey === "function" ? tgAutoKey(scope) : "store";
+  const s = tgAutoState(key);
+  if (s.busy) return;
+  const el = document.getElementById("tga-phone-" + key);
+  const phone = String(el ? el.value : s.phoneInput || "").replace(/\s+/g, " ").trim();
+  s.phoneInput = phone;
+  if (!phone) { toast(t("hc.tg.phone_need"), "warn"); return; }
+  if (!isLiveAccount()) { toast(t("rcpt.need_live"), "warn"); return; }
+  s.busy = true; s.error = ""; s.needApi = false;
+  render();
+  try {
+    const out = await svxTelegramSendCode(key, phone);
+    s.data = (out && out.status) || s.data;
+    s.phase = "code";
+    s.twoFactor = !!(out && out.two_factor);
+    s.busy = false;
+    toast(t("hc.tg.sent"));
+  } catch (e) {
+    s.busy = false;
+    s.error = (e && e.message) || String(e);
+    if (e && e.code === "telegram_api_not_configured") s.needApi = true;
+  }
+  render();
+}
+
+async function tgAutoVerify(scope) {
+  const key = typeof tgAutoKey === "function" ? tgAutoKey(scope) : "store";
+  const s = tgAutoState(key);
+  if (s.busy) return;
+  const code = String((document.getElementById("tga-code-" + key) || {}).value || "").trim();
+  const pass = String((document.getElementById("tga-pass-" + key) || {}).value || "");
+  if (!code && !pass) { toast(t("hc.tg.code_need"), "warn"); return; }
+  s.busy = true; s.error = ""; s.needApi = false;
+  render();
+  try {
+    const out = await svxTelegramVerifyCode(key, code, pass);
+    s.data = (out && out.status) || s.data;
+    s.phase = "idle";
+    s.twoFactor = false;
+    s.busy = false;
+    s.error = "";
+    toast(t("hc.tg.on"));
+  } catch (e) {
+    s.busy = false;
+    s.error = (e && e.message) || String(e);
+    if (e && e.code === "2fa_required") s.twoFactor = true;
+    if (e && e.code === "telegram_code_expired") { s.phase = "phone"; s.twoFactor = false; }
+    if (e && e.code === "telegram_api_not_configured") s.needApi = true;
+  }
+  render();
+}
+
+function tgAutoAskOff(scope) {
+  const s = tgAutoState(typeof tgAutoKey === "function" ? tgAutoKey(scope) : "store");
+  s.confirmOff = true;
+  render();
+}
+
+function tgAutoCancelOff(scope) {
+  const s = tgAutoState(typeof tgAutoKey === "function" ? tgAutoKey(scope) : "store");
+  s.confirmOff = false;
+  render();
+}
+
+async function tgAutoDisconnect(scope) {
+  const key = typeof tgAutoKey === "function" ? tgAutoKey(scope) : "store";
+  const s = tgAutoState(key);
+  if (s.busy) return;
+  s.busy = true; s.confirmOff = false; s.error = "";
+  render();
+  try {
+    const out = await svxTelegramDisconnect(key);
+    s.data = (out && out.status) || null;
+    s.phase = "idle";
+    s.twoFactor = false;
+    s.busy = false;
+    toast(t("hc.tg.off_done"));
+  } catch (e) {
+    s.busy = false;
+    s.error = (e && e.message) || String(e);
+  }
+  render();
 }
 
 /* Bank xabarini sinash: summa va karta to'g'ri o'qilishini ko'rsatadi (tasdiqlamaydi) */
