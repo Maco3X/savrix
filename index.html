@@ -6365,6 +6365,22 @@ body.ai-min-on .topbar{top:calc(env(safe-area-inset-top,0px) + 76px)}
 .aia-pane-voice .orb.thinking + .orb-glow{
   background:radial-gradient(closest-side,rgba(96,156,255,.3) 0%,rgba(52,102,220,.12) 55%,rgba(52,102,220,0) 100%)}
 
+/* ============ AI xotirasi: sozlamalar kartasi va suhbatdagi izoh ============ */
+.aia-mem-note{display:flex;align-items:center;gap:6px;align-self:center;max-width:92%;
+  font-size:10.5px;color:var(--ink-4);padding:4px 9px;border-radius:999px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line-soft)}
+.aia-mem-note svg{opacity:.7}
+.ai-mem-sum{font-size:13px;line-height:1.6;color:var(--ink-2);margin:0 0 8px}
+.ai-mem-facts{margin:0 0 10px;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.ai-mem-facts li{font-size:12.5px;line-height:1.5;color:var(--ink-2);overflow-wrap:anywhere}
+.ai-mem-facts li.more{list-style:none;color:var(--ink-4);font-size:11.5px;margin-left:-18px}
+.ai-mem-foot{align-items:center;gap:8px}
+.ai-mem-card .btn-danger{background:var(--danger-soft);border-color:var(--danger-line);color:var(--danger)}
+@media (max-width:520px){
+  .ai-mem-foot{flex-direction:column;align-items:stretch;gap:10px}
+  .ai-mem-foot .btn{width:100%;justify-content:center}
+}
+
 
 /* ============================================================
    Birinchi ekran (onboarding) — Macho #44609 / #44620
@@ -7100,6 +7116,19 @@ const I18N = {
     "aia.mode_text": "Matn",
     "aia.mode_voice": "Ovozli suhbat",
     "aia.modes_a11y": "Suhbat rejimi",
+    "aia.mem_title": "AI xotirasi",
+    "aia.mem_sub": "AI do'koningiz haqida eslab qolgan narsalar — keyingi suhbatda ham ishlatadi",
+    "aia.mem_empty_chip": "Hali bo'sh",
+    "aia.mem_empty": "Hozircha xotira bo'sh. AI bilan bir-ikki marta gaplashsangiz, do'kon haqidagi faktlar shu yerda yig'iladi.",
+    "aia.mem_facts": "{{n}} fakt",
+    "aia.mem_more": "+{{n}} ta yana",
+    "aia.mem_updated": "yangilandi: {{at}}",
+    "aia.mem_none_yet": "hali saqlanmagan",
+    "aia.mem_owner_only": "faqat do'kon egasi tozalay oladi",
+    "aia.mem_clear": "Xotirani tozalash",
+    "aia.mem_clear_yes": "Haqiqatan tozalash",
+    "aia.mem_cleared": "AI xotirasi tozalandi",
+    "aia.mem_restored": "Oldingi suhbatdan {{n}} xabar tiklandi",
     "aia.minimize": "Kichraytirish — boshqa bo'limlarga o'tish",
     "aia.expand": "To'liq oynaga qaytish",
     "aia.min_text": "Matn rejimi — suhbat saqlangan",
@@ -8447,6 +8476,19 @@ const I18N = {
     "aia.mode_text": "Text",
     "aia.mode_voice": "Voice chat",
     "aia.modes_a11y": "Chat mode",
+    "aia.mem_title": "AI memory",
+    "aia.mem_sub": "What your AI remembers about the shop — used again next time",
+    "aia.mem_empty_chip": "Empty",
+    "aia.mem_empty": "Nothing is remembered yet. After a chat or two, the facts about your shop collect here.",
+    "aia.mem_facts": "{{n}} facts",
+    "aia.mem_more": "+{{n}} more",
+    "aia.mem_updated": "updated {{at}}",
+    "aia.mem_none_yet": "not saved yet",
+    "aia.mem_owner_only": "only the owner can clear it",
+    "aia.mem_clear": "Clear memory",
+    "aia.mem_clear_yes": "Yes, clear it",
+    "aia.mem_cleared": "AI memory cleared",
+    "aia.mem_restored": "{{n}} messages restored from the last chat",
     "aia.minimize": "Minimize — keep browsing",
     "aia.expand": "Back to the full window",
     "aia.min_text": "Text mode — chat kept",
@@ -9793,6 +9835,19 @@ const I18N = {
     "aia.mode_text": "Текст",
     "aia.mode_voice": "Голосовой чат",
     "aia.modes_a11y": "Режим общения",
+    "aia.mem_title": "Память AI",
+    "aia.mem_sub": "Что AI помнит о магазине — используется и в следующий раз",
+    "aia.mem_empty_chip": "Пусто",
+    "aia.mem_empty": "Память пока пуста. После пары разговоров здесь соберутся факты о магазине.",
+    "aia.mem_facts": "{{n}} фактов",
+    "aia.mem_more": "+{{n}} ещё",
+    "aia.mem_updated": "обновлено {{at}}",
+    "aia.mem_none_yet": "ещё не сохранено",
+    "aia.mem_owner_only": "очистить может только владелец",
+    "aia.mem_clear": "Очистить память",
+    "aia.mem_clear_yes": "Да, очистить",
+    "aia.mem_cleared": "Память AI очищена",
+    "aia.mem_restored": "Восстановлено {{n}} сообщений",
     "aia.minimize": "Свернуть — продолжить работу",
     "aia.expand": "Вернуться в окно",
     "aia.min_text": "Текстовый режим — чат сохранён",
@@ -10880,6 +10935,14 @@ async function apiFetchOnce(path, opts) {
 /* ---------- Platforma AI: tarif limiti va javob (kalit serverda) ---------- */
 function svxAiQuota() {
   return apiFetch(API_V1 + "/ai/quota", { timeout: 30000 });
+}
+/* ---------- AI xotirasi: do'kon haqidagi faktlar (server, faqat shu do'kon) ----------
+   Panel yangilanganda oxirgi suhbat qaytadi; tozalash — faqat do'kon egasi. */
+function svxAiMemory() {
+  return apiFetch(API_V1 + "/ai/memory", { timeout: 20000 });
+}
+function svxAiMemoryClear() {
+  return apiFetch(API_V1 + "/ai/memory/clear", { method: "POST", body: {}, timeout: 20000 });
 }
 function svxAiChat(turns, system, scope, extra) {
   const body = { turns: turns, system: system };
@@ -15601,6 +15664,10 @@ function afterRender() {
   }
   syncSegPills(false);
   syncNavPill();
+  /* AI sozlamalari: xotira kartasi serverdan to'ldiriladi (faqat jonli rejimda) */
+  if (ui.authed && ui.page === "ai" && typeof aiaLoadMemory === "function") {
+    try { aiaLoadMemory(); } catch (e) {}
+  }
   fitChatInput();
   syncInboxTopHeight();
   if (ui.enterAnim) animateCounts();
@@ -20191,6 +20258,52 @@ function aiQuotaChip() {
 }
 
 /* Tarifning AI javob limiti — egasi faqat shu kartani ko'radi */
+function aiMemoryCard() {
+  /* xotira faqat jonli rejimda mavjud (serverda saqlanadi) */
+  const live = typeof SVX !== "undefined" && SVX.live && !!SVX.token;
+  if (!live) return "";
+  const m = ui.aiMem || {};
+  const facts = (m.facts || []).slice(0, 5);
+  const more = Math.max(0, (m.facts || []).length - facts.length);
+  const owner = typeof roleId === "function" ? roleId() === "owner" : true;
+  const updated = m.updated_at ? fmtDate(new Date(m.updated_at)) : "";
+  const empty = !m.summary && !(m.facts || []).length;
+  let acts = "";
+  if (owner && !empty) {
+    acts = ui.aiMemConfirm
+      ? '<div class="row wrap" style="gap:8px"><button type="button" class="btn btn-danger btn-sm" data-act="ai_mem_clear"' +
+          (ui.aiMemBusy ? ' disabled aria-busy="true"' : "") + ">" + icon("trash", 13) + esc(t("aia.mem_clear_yes")) + "</button>" +
+        '<button type="button" class="btn btn-ghost btn-sm" data-act="ai_mem_cancel">' + esc(t("c.cancel")) + "</button></div>"
+      : '<button type="button" class="btn btn-soft btn-sm" data-act="ai_mem_ask">' + icon("trash", 13) + esc(t("aia.mem_clear")) + "</button>";
+  }
+  return '<div class="card ai-mem-card mt16" id="ai-mem-card">' +
+    '<div class="card-h"><div><h2>' + icon("database", 15) + " " + esc(t("aia.mem_title")) + '</h2><p>' + esc(t("aia.mem_sub")) + "</p></div>" +
+      '<div class="spacer"></div><span class="chip ' + (empty ? "slate" : "green") + '"><i></i>' +
+      esc(empty ? t("aia.mem_empty_chip") : t("aia.mem_facts", { n: fmtNum((m.facts || []).length) })) + "</span></div>" +
+    '<div class="card-b">' +
+      (empty
+        ? '<p class="tiny muted">' + esc(t("aia.mem_empty")) + "</p>"
+        : (m.summary ? '<div class="ai-mem-sum">' + esc(m.summary) + "</div>" : "") +
+          (facts.length
+            ? '<ul class="ai-mem-facts">' + facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") +
+              (more ? '<li class="more">' + esc(t("aia.mem_more", { n: fmtNum(more) })) + "</li>" : "") + "</ul>"
+            : "")) +
+      '<div class="row wrap ai-mem-foot"><span class="tiny muted">' +
+        (updated ? icon("clock", 11) + " " + esc(t("aia.mem_updated", { at: updated })) : esc(t("aia.mem_none_yet"))) +
+        (owner ? "" : " · " + esc(t("aia.mem_owner_only"))) + '</span><span class="spacer"></span>' + acts + "</div>" +
+    "</div></div>";
+}
+/* Sozlamalar sahifasida faqat xotira kartasini yangilaymiz (sahifa sakramasin) */
+function refreshAiSettingsCard() {
+  const host = document.getElementById("ai-mem-card");
+  if (!host) return;
+  const wrap = document.createElement("div");
+  wrap.innerHTML = aiMemoryCard();
+  const fresh = wrap.firstChild;
+  if (fresh) host.replaceWith(fresh);
+}
+
+/* Tarifning AI javob limiti — egasi faqat shu kartani ko'radi */
 function aiQuotaCard() {
   const q = state.aiQuota || {};
   const limit = q.limit || 0;
@@ -20251,7 +20364,7 @@ function aiSettingsBody() {
   const toneOpts = [["friendly", "ai.tone.friendly"], ["pro", "ai.tone.pro"], ["brief", "ai.tone.brief"]];
   const langs = [["uz", "O'zbekcha"], ["ru", "Русский"], ["en", "English"]];
   const handoffs = [["angry", "ai.handoff.angry"], ["price", "ai.handoff.price"], ["refund", "ai.handoff.refund"], ["unknown", "ai.handoff.unknown"]];
-  return '<div class="ai-settings-body' + (aiIsEditing() ? " is-editing" : " is-locked") + '">' + aiQuotaCard() + aiPromptCard() +
+  return '<div class="ai-settings-body' + (aiIsEditing() ? " is-editing" : " is-locked") + '">' + aiQuotaCard() + aiPromptCard() + aiMemoryCard() +
     '<div class="dash-split" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">' +
     '<div class="card"><div class="card-h"><div><h2>' + esc(t("aic.tab.settings")) + "</h2><p>" + esc(t("aic.settings.sub")) + "</p></div>" +
       '<div class="spacer"></div>' + (aiIsEditing() ? "" : aiSavedBadge()) + "</div>" +
@@ -22400,7 +22513,54 @@ function openAiPanel(mode) {
     if (typeof voiceStart === "function") voiceStart();
   } else {
     aiaScrollLog();
+    /* xotira: oldingi suhbat va faktlar serverdan qaytadi */
+    if (typeof aiaLoadMemory === "function") { try { aiaLoadMemory(); } catch (e) {} }
   }
+}
+
+/* ---------- xotira (server, do'kon bo'yicha) ---------- */
+function aiaMemoryLive() {
+  return typeof SVX !== "undefined" && SVX.live && !!SVX.token;
+}
+/* Suhbatni xotiradan tiklaydi — faqat panel bo'sh bo'lsa va jonli rejimda.
+   `force` — Sozlamalar kartasi uchun (uqida emas, har safar yangilanadi). */
+let __aiaMemAt = 0;
+function aiaLoadMemory(force) {
+  if (!aiaMemoryLive() || typeof svxAiMemory !== "function") return;
+  const now = Date.now();
+  if (!force && now - __aiaMemAt < 4000) return;
+  __aiaMemAt = now;
+  svxAiMemory().then(function (mem) {
+    ui.aiMem = mem || {};
+    const s = aiaAddState();
+    const turns = (mem && mem.turns) || [];
+    /* faqat bo'sh (salomlashuvdan boshqa xabari yo'q) panelga tiklaymiz */
+    const fresh = !s.messages.some(function (m) { return m.role === "user"; });
+    if (turns.length && fresh) {
+      s.messages = turns.map(function (m) {
+        return { role: m.role === "assistant" ? "assistant" : "user", text: String(m.text || "") };
+      });
+      s.remembered = turns.length;
+    }
+    if (ui.modal && aiaMode() === "text") aiaRepaint();
+    else if (ui.page === "ai") { try { refreshAiSettingsCard(); } catch (e) {} }
+  }).catch(function () { /* xotira yo'q bo'lsa panel o'zgarmaydi */ });
+}
+/* Xotirani tozalash — ikki bosqichli tasdiq (faqat egasi) */
+function aiMemoryClear() {
+  if (!aiaMemoryLive()) return;
+  ui.aiMemBusy = true;
+  svxAiMemoryClear().then(function (mem) {
+    ui.aiMem = mem || {};
+    ui.aiMemConfirm = false;
+    ui.aiMemBusy = false;
+    aiaResetState();
+    if (ui.modal) aiaRepaint();
+    toast(t("aia.mem_cleared"), "ok");
+  }).catch(function (e) {
+    ui.aiMemBusy = false;
+    toast((e && e.message) || t("voice.err_net"), "err");
+  }).then(function () { try { refreshAiSettingsCard(); } catch (e) {} });
 }
 
 /* ---------- kichraytirish: oyna pastga yig'iladi, suhbat davom etadi ----------
@@ -22844,7 +23004,18 @@ function aiaMessagesHTML() {
     ? '<div class="aia-msg ai aia-typing" aria-label="' + esc(t("aia.thinking")) + '"><i></i><i></i><i></i></div>'
     : "";
   const chips = (!s.busy && !s.working && s.messages.length <= 1) ? aiaChatChipsHTML() : "";
-  return s.messages.map((m, i) => aiaBubbleHTML(Object.assign({ idx: i }, m))).join("") + chips + typing;
+  return aiaRestoreNoteHTML() + s.messages.map((m, i) => aiaBubbleHTML(Object.assign({ idx: i }, m))).join("") + chips + typing;
+}
+
+/* «Oldingi suhbatdan tiklandi» — xotira serverdan qaytganda ko'rinadi */
+function aiaRestoreNoteHTML() {
+  const s = aiaAddState();
+  if (!s.remembered) return "";
+  const mem = ui.aiMem || {};
+  const facts = (mem.facts || []).length;
+  return '<div class="aia-mem-note">' + icon("database", 12) +
+    '<span>' + esc(t("aia.mem_restored", { n: fmtNum(s.remembered) })) +
+    (facts ? " · " + esc(t("aia.mem_facts", { n: fmtNum(facts) })) : "") + "</span></div>";
 }
 
 /* rasm chiplari — faqat rasm biriktirilganda, kiritish qatori ustida (#42725) */
@@ -26169,6 +26340,18 @@ function onClick(e) {
     case "aia_mode":
       aiaSetMode(el.getAttribute("data-mode"));
       break;
+    /* AI xotirasi: tozalash — ikki bosqichli tasdiq (faqat egasi) */
+    case "ai_mem_ask":
+      ui.aiMemConfirm = true;
+      refreshAiSettingsCard();
+      break;
+    case "ai_mem_cancel":
+      ui.aiMemConfirm = false;
+      refreshAiSettingsCard();
+      break;
+    case "ai_mem_clear":
+      aiMemoryClear();
+      break;
     /* kichraytirish: oyna tepaga yig'iladi, ovoz sessiyasi davom etadi (#44455) */
     case "aia_min":
       aiaMinimize();
@@ -27393,7 +27576,11 @@ Object.assign(I18N.uz, {
   "ob.trial_started": "15 kunlik bepul sinov boshlandi",
   "ob.err_net": "Serverga ulanib bo'lmadi — qayta urinib ko'ring.",
   "ob.err_done": "Tarif allaqachon tanlangan.",
-  "plan.trial_name": "15 kunlik bepul sinov"
+  "plan.trial_name": "15 kunlik bepul sinov",
+  /* sinov 15 kun — ro'yxatdan o'tish nishoni va tarif kartalaridagi belgi */
+  "auth.trial": "15 kun bepul",
+  "plan.trial_badge": "15 kun bepul",
+  "plan.trial_line": "15 kun bepul"
 });
 Object.assign(I18N.en, {
   "ob.head": "Grow your business with SAVRIX!",
@@ -27424,7 +27611,10 @@ Object.assign(I18N.en, {
   "ob.trial_started": "Your 15-day free trial has started",
   "ob.err_net": "Could not reach the server — please try again.",
   "ob.err_done": "The plan has already been chosen.",
-  "plan.trial_name": "15-day free trial"
+  "plan.trial_name": "15-day free trial",
+  "auth.trial": "15 days free",
+  "plan.trial_badge": "15-day free trial",
+  "plan.trial_line": "15-day free trial"
 });
 Object.assign(I18N.ru, {
   "ob.head": "Развивайте бизнес вместе с SAVRIX!",
@@ -27455,7 +27645,10 @@ Object.assign(I18N.ru, {
   "ob.trial_started": "Пробный период на 15 дней начался",
   "ob.err_net": "Нет связи с сервером — попробуйте ещё раз.",
   "ob.err_done": "Тариф уже выбран.",
-  "plan.trial_name": "15 дней бесплатно"
+  "plan.trial_name": "15 дней бесплатно",
+  "auth.trial": "15 дней бесплатно",
+  "plan.trial_badge": "15 дней бесплатно",
+  "plan.trial_line": "15 дней бесплатно"
 });
 
 /* ---------------- holat ---------------- */
