@@ -6165,17 +6165,6 @@ button.adm-rrow:hover{background:var(--surface-3)}
   background:linear-gradient(180deg,#9cc2ff,#5c8ef0);color:#0a1424}
 .voice-send:disabled{opacity:.5}
 .orb.connecting{animation:orbBreath 1.4s ease-in-out infinite;opacity:.75}
-.voice-fab{position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:120;
-  display:flex;align-items:center;justify-content:center;gap:7px;width:50px;height:50px;padding:0;border-radius:50%;
-  border:1px solid rgba(160,195,255,.32);
-  background:linear-gradient(180deg,rgba(60,106,196,.96),rgba(30,58,128,.96));color:#f2f8ff;font-size:13px;font-weight:600;
-  box-shadow:0 10px 26px rgba(6,18,40,.42)}
-.voice-fab .vf-tx{display:none}
-.voice-fab:hover{filter:brightness(1.08)}
-@media (min-width:900px){
-  .voice-fab{right:22px;bottom:22px;width:auto;height:46px;padding:0 16px 0 14px;border-radius:23px}
-  .voice-fab .vf-tx{display:inline}
-}
 @media (max-width:640px){
   .voice-transcript{max-height:26vh}
   .voice-screen.has-msgs .orb-wrap{width:min(34vw,120px);height:min(34vw,120px)}
@@ -6219,6 +6208,253 @@ button.adm-rrow:hover{background:var(--surface-3)}
   .pw-card{padding:26px 18px 22px}
   .voice-line{font-size:13px}
   .orb-wrap{width:min(66vw,230px);height:min(66vw,230px)}
+}
+
+/* ================= SAVRIX AI — bitta oyna: Matn ⇄ Ovoz (#44395, #44465) =================
+   ✨ tugmasi bitta modal ochadi: ichida matnli chat (rasm, chiplar) va jonli ovozli
+   suhbat (orb + orbital halqalar + shisha holat kartasi). Alohida suzuvchi mikrofon
+   tugmasi yo'q. Dizayn namunasi: glassmorphic qorong'i karta, ko'k nurlanuvchi orb. */
+.modal.aia.aia-voice{background:radial-gradient(120% 88% at 50% 10%,#132740 0%,#0a1220 54%,#04070c 100%)}
+.modal.aia.aia-text{background:linear-gradient(180deg,rgba(19,30,49,.97),rgba(9,15,26,.99))}
+.modal.aia.aia-voice .aia-head{background:rgba(9,16,29,.72);border-bottom-color:rgba(120,170,255,.14);backdrop-filter:blur(14px)}
+.modal.aia.aia-text .aia-head{background:rgba(16,26,43,.9);backdrop-filter:blur(14px)}
+
+/* rejim almashtirgichi — glass pill, yoniq rejim ko'k nur bilan */
+.aia-modes{display:flex;gap:4px;padding:4px;margin:10px 12px 0;flex:0 0 auto;
+  border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(140,175,235,.14)}
+.aia-mode{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:6px;height:34px;
+  border:0;border-radius:11px;background:transparent;color:var(--ink-3);font:inherit;font-size:12px;
+  font-weight:600;cursor:pointer;transition:background .2s var(--ease-soft),color .2s var(--ease-soft)}
+.aia-mode svg{opacity:.85}
+.aia-mode.on{color:#eaf2ff;
+  background:linear-gradient(180deg,rgba(96,146,246,.34),rgba(48,92,190,.2));
+  box-shadow:inset 0 0 0 1px rgba(130,180,255,.34),0 6px 18px rgba(16,44,110,.28)}
+.aia-mode:focus-visible{outline:2px solid var(--accent-line);outline-offset:2px}
+
+/* --- matn rejimi: mavjud chat tuzilishi, faqat ramka ichida --- */
+.aia-pane-text{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.modal.aia.aia-text .aia-log{margin:10px 12px 0;border-radius:16px;
+  background:rgba(255,255,255,.035);border:1px solid rgba(140,175,235,.12)}
+
+/* --- ovoz rejimi: markaz, orb, orbital halqalar, shisha karta --- */
+.aia-pane-voice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  flex:1 1 auto;min-height:0;padding:6px 14px calc(12px + env(safe-area-inset-bottom));overflow-y:auto}
+.voice-stage{position:relative;display:grid;place-items:center;padding:8px 0 0}
+.aia-pane-voice .orb-wrap{width:min(58vw,208px);height:min(58vw,208px);margin:0}
+.aia-pane-voice .orb{z-index:2}
+.orb-orbit{position:absolute;top:50%;left:50%;width:150%;height:150%;border-radius:50%;z-index:1;
+  border:1px solid rgba(112,166,255,.34);pointer-events:none;
+  transform:translate(-50%,-50%) rotate(-20deg) scaleY(.26);
+  filter:drop-shadow(0 0 7px rgba(70,130,255,.35))}
+.orb-orbit.o2{width:176%;height:176%;border-color:rgba(112,166,255,.16);
+  transform:translate(-50%,-50%) rotate(22deg) scaleY(.21)}
+.orb-glow{position:absolute;inset:-40%;border-radius:50%;z-index:0;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(104,164,255,.42) 0%,rgba(70,130,255,.2) 40%,rgba(52,102,220,.07) 68%,rgba(52,102,220,0) 100%)}
+.orb-reflect{display:block;width:min(58vw,208px);height:20px;margin-top:-8px;
+  background:radial-gradient(ellipse at center,rgba(96,156,255,.5),rgba(96,156,255,0) 72%);
+  filter:blur(5px);pointer-events:none}
+
+/* shisha holat kartasi — dizayn namunasi */
+.voice-card{display:flex;align-items:flex-start;gap:10px;width:min(100%,430px);padding:11px 13px;
+  border-radius:16px;text-align:left;
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.028));
+  border:1px solid rgba(140,180,255,.18);backdrop-filter:blur(12px);
+  box-shadow:0 12px 30px rgba(4,10,22,.35)}
+.vc-ic{flex:0 0 28px;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+  color:#bcd7ff;background:rgba(90,150,255,.16);border:1px solid rgba(120,170,255,.3)}
+.vc-tx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 auto}
+.vc-tx b{font-size:13px;font-weight:600;color:rgba(236,245,255,.95);letter-spacing:.01em}
+.aia-pane-voice .voice-lat{font-size:10.5px;color:rgba(168,198,255,.62);font-variant-numeric:tabular-nums}
+.aia-pane-voice .voice-notice{margin:0;max-width:none;text-align:left;font-size:11.5px;
+  background:rgba(255,190,90,.1);border:1px solid rgba(255,190,90,.26);border-radius:9px;padding:6px 9px}
+
+/* xato holati: «Qayta urinish» + «Matn rejimida davom etish» */
+.voice-fix{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.voice-fix[hidden]{display:none}
+.voice-fix .btn{min-height:36px}
+
+/* transcript va boshqaruv modal ichida */
+.aia-pane-voice .voice-transcript{width:100%;max-height:26vh;margin-top:2px}
+.aia-pane-voice .voice-line{max-width:none;font-size:13px;min-height:0}
+.aia-pane-voice .voice-controls{width:100%;max-width:430px;margin-top:2px}
+.aia-pane-voice .voice-hint{max-width:none}
+
+/* kiritish qatoridagi mikrofon — jonli ovoz rejimini ochadi */
+.aia-voicemode{width:42px;height:42px;flex:0 0 42px;border-radius:12px;display:grid;place-items:center;
+  padding:0;border:1px solid var(--line);background:var(--surface-3);color:var(--ink-3);cursor:pointer;
+  transition:color .2s var(--ease-soft),border-color .2s var(--ease-soft),background .2s var(--ease-soft)}
+.aia-voicemode:hover{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft)}
+
+@media (max-width:520px){
+  .aia-voicemode{width:40px;height:40px;flex-basis:40px}
+  .aia-modes{margin:8px 10px 0}
+  .modal.aia.aia-text .aia-log{margin:8px 10px 0}
+  .aia-pane-voice{padding:4px 12px calc(10px + env(safe-area-inset-bottom))}
+  .aia-pane-voice .orb-wrap{width:min(52vw,184px);height:min(52vw,184px)}
+  .orb-reflect{width:min(52vw,184px)}
+  .voice-card{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .orb,.orb.listening,.orb.thinking,.orb.speaking,.orb.connecting{animation:none}
+}
+
+/* --- kichraytirish tugmasi (sarlavhada) va ixcham YUQORI karta (#44455, #44476) --- */
+.aia-min{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;margin-right:6px;
+  border-radius:10px;border:1px solid var(--line);background:var(--surface-3);color:var(--ink-3);cursor:pointer}
+.aia-min:hover{color:var(--ink);border-color:var(--accent-line)}
+.vc-time{align-self:center;margin-left:auto;font-size:12px;color:rgba(200,220,255,.72);
+  font-variant-numeric:tabular-nums;letter-spacing:.02em}
+
+/* Pickle qo'ng'iroq uslubi: oyna yig'ilganda ekran TEPASIDA ixcham shisha karta qoladi.
+   Balandligi 64px: orb 32 · nom/taymer bir qatorda · mikrofon · tugatish. */
+.ai-mini{position:fixed;z-index:150;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 8px);
+  max-width:520px;margin:0 auto;display:flex;align-items:center;gap:9px;height:64px;padding:0 10px 0 12px;
+  border-radius:18px;background:rgba(15,25,42,.84);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+  border:1px solid rgba(140,180,255,.22);box-shadow:0 14px 30px rgba(4,10,22,.5)}
+.am-orb{width:32px;height:32px;flex:0 0 32px;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:radial-gradient(circle at 34% 28%,#f4faff 0%,#a9c9ff 34%,#4f7fe4 70%,#1d3a8c 100%);
+  box-shadow:0 0 16px rgba(96,152,255,.55),inset 0 0 10px rgba(255,255,255,.3)}
+.am-orb.listening{animation:orbListen 1.7s ease-in-out infinite;box-shadow:0 0 22px rgba(120,180,255,.8)}
+.am-orb.thinking{animation:orbBreath 2.1s ease-in-out infinite;opacity:.9}
+.am-orb.speaking{animation:orbSpeak .95s ease-in-out infinite}
+.am-orb.connecting{animation:orbBreath 1.4s ease-in-out infinite;opacity:.8}
+.am-orb.text{background:var(--accent-soft);border:1px solid var(--accent-line);
+  box-shadow:none;display:grid;place-items:center;color:var(--accent)}
+.am-orb.text::after{content:"";width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.85}
+.am-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;
+  padding:0;border:0;background:none;color:inherit;cursor:pointer;text-align:left}
+.am-tx b{font-size:12.5px;font-weight:600;color:var(--ink);letter-spacing:.01em}
+.am-tx span{font-size:10.8px;color:var(--ink-3);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.am-time{font-size:11.5px;color:rgba(198,220,255,.75);font-variant-numeric:tabular-nums}
+.am-btn{width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;padding:0;
+  border:1px solid rgba(150,190,255,.22);background:rgba(255,255,255,.06);color:#dbe8ff;cursor:pointer}
+.am-btn[hidden]{display:none}
+.am-btn.off{background:rgba(255,120,120,.16);border-color:rgba(255,140,140,.42);color:#ffd7d7}
+.am-x{background:rgba(255,80,80,.16);border-color:rgba(255,110,110,.38);color:#ffd9d9}
+/* karta kontentni to'smasin — shu balandlikcha tepadan bo'sh joy */
+body.ai-min-on #app{padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+body.ai-min-on .topbar{top:calc(env(safe-area-inset-top,0px) + 76px)}
+/* suhbat boshlanganda orb kichrayadi — transcript va boshqaruvga joy bo'shaydi */
+.aia-pane-voice .orb-wrap{transition:width .32s var(--ease-soft),height .32s var(--ease-soft)}
+.aia-pane-voice .orb-reflect{transition:width .32s var(--ease-soft)}
+.aia-pane-voice.has-msgs .orb-wrap{width:min(34vw,124px);height:min(34vw,124px)}
+.aia-pane-voice.has-msgs .orb-reflect{width:min(34vw,124px);height:14px}
+.aia-pane-voice.has-msgs .voice-card{padding:9px 12px}
+.aia-pane-voice.has-msgs .voice-transcript{margin-top:0}
+/* suhbat boshlangach: orb tepada, boshqaruv pastda yopishib turadi */
+.aia-pane-voice.has-msgs{justify-content:flex-start;padding-top:8px}
+.aia-pane-voice.has-msgs .voice-controls{margin-top:auto}
+/* orb "nurlanishi": katta box-shadow ba'zi brauzerlarda kvadrat iz qoldiradi
+   (compositing) — shuning uchun yorug'lik radial gradient bilan beriladi */
+.aia-pane-voice .orb{box-shadow:inset 0 0 46px rgba(255,255,255,.32)}
+.aia-pane-voice .orb.listening{box-shadow:inset 0 0 46px rgba(255,255,255,.4)}
+.aia-pane-voice .orb.speaking{box-shadow:inset 0 0 54px rgba(255,255,255,.48)}
+.aia-pane-voice .orb.thinking{box-shadow:inset 0 0 40px rgba(255,255,255,.3)}
+.aia-pane-voice .orb.listening + .orb-glow,
+.aia-pane-voice .orb.speaking + .orb-glow{
+  background:radial-gradient(closest-side,rgba(132,190,255,.62) 0%,rgba(70,130,255,.26) 42%,rgba(52,102,220,.09) 70%,rgba(52,102,220,0) 100%)}
+.aia-pane-voice .orb.thinking + .orb-glow{
+  background:radial-gradient(closest-side,rgba(96,156,255,.3) 0%,rgba(52,102,220,.12) 55%,rgba(52,102,220,0) 100%)}
+
+
+/* ============================================================
+   Birinchi ekran (onboarding) — Macho #44609 / #44620
+   Qorong'i shisha fon, yashil urg'u; telefonda 390px da bir ustun.
+   ============================================================ */
+.ob{
+  position:relative;min-height:100vh;z-index:1;
+  display:flex;justify-content:center;align-items:flex-start;
+  padding:28px 18px 40px;
+  background:radial-gradient(120% 60% at 50% -8%,var(--accent-soft) 0%,transparent 56%);
+  color:var(--ink);
+}
+.ob-glow{position:fixed;left:50%;top:-220px;width:520px;height:420px;transform:translateX(-50%);
+  background:radial-gradient(closest-side,var(--accent-soft-2),transparent 72%);filter:blur(6px);pointer-events:none}
+.ob-wrap{position:relative;width:100%;max-width:520px;display:flex;flex-direction:column;gap:0}
+.ob-head{display:flex;align-items:center;gap:9px;margin-bottom:22px}
+.ob-logo{height:26px;width:auto;display:block}
+.ob-brand{font-size:14px;font-weight:750;letter-spacing:.16em;color:var(--ink-2)}
+.ob-h1{margin:0 0 8px;font-size:25px;line-height:1.22;font-weight:720;letter-spacing:-.025em}
+.ob-sub{margin:0 0 20px;font-size:13px;line-height:1.5;color:var(--ink-3)}
+
+/* --- 1-qadam: ikki yo'l --- */
+.ob-opts{display:grid;gap:12px}
+.ob-opt{
+  display:flex;flex-direction:column;align-items:stretch;gap:0;text-align:left;
+  padding:18px 17px 15px;border-radius:18px;cursor:pointer;
+  background:var(--surface-2);border:1px solid var(--line);
+  color:var(--ink);font:inherit;
+  transition:border-color .2s var(--ease-soft),background .2s var(--ease-soft),transform .2s var(--ease-soft);
+}
+.ob-opt:hover{border-color:var(--line-strong);background:var(--surface-3)}
+.ob-opt:active{transform:scale(.995)}
+.ob-opt-trial{border-color:var(--accent-line);background:linear-gradient(180deg,var(--accent-soft),transparent 70%),var(--surface-2)}
+.ob-opt-top{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:10px}
+.ob-opt-top b{font-size:15.5px;font-weight:680;letter-spacing:-.01em}
+.ob-chip{flex:0 0 auto;font-size:10.5px;font-weight:650;letter-spacing:.01em;padding:3px 8px;border-radius:999px;
+  color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line)}
+.ob-price{display:flex;align-items:baseline;gap:6px;margin-bottom:10px}
+.ob-price b{font-size:27px;font-weight:750;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ob-price span{font-size:12.5px;color:var(--ink-3);font-weight:550}
+.ob-opt-note{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-3);margin-bottom:14px}
+.ob-opt-note svg{color:var(--accent);flex:0 0 13px}
+.ob-opt-cta{
+  display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:12px;
+  background:var(--accent);color:var(--on-accent);font-size:13.5px;font-weight:700;letter-spacing:-.01em;
+}
+.ob-opt-cta.ghost{background:var(--surface-3);color:var(--ink);border:1px solid var(--line-strong)}
+.ob-opt:hover .ob-opt-cta.ghost{border-color:var(--ink-4)}
+
+/* --- 2-qadam: tariflar --- */
+.ob-back{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;margin:-6px 0 14px;
+  background:transparent;border:0;padding:6px 2px;color:var(--ink-3);font:inherit;font-size:12.5px;cursor:pointer}
+.ob-back:hover{color:var(--ink)}
+.ob-tabs{display:flex;gap:4px;padding:4px;margin-bottom:14px;border-radius:14px;
+  background:var(--surface-2);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.ob-tabs::-webkit-scrollbar{display:none}
+.ob-tab{flex:1 1 0;min-width:0;height:38px;padding:0 8px;border:0;border-radius:11px;background:transparent;
+  color:var(--ink-3);font:inherit;font-size:12.5px;font-weight:640;letter-spacing:-.01em;cursor:pointer;
+  white-space:nowrap;transition:background .18s var(--ease-soft),color .18s var(--ease-soft)}
+.ob-tab:hover{color:var(--ink-2)}
+.ob-tab.on{background:var(--surface-4);color:var(--ink);box-shadow:var(--sh-1)}
+.ob-panel{display:flex;flex-direction:column;padding:18px 17px 16px;border-radius:18px;
+  background:var(--surface-2);border:1px solid var(--line)}
+.ob-panel-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line-soft)}
+.ob-k{font-size:12.5px;color:var(--ink-3);font-weight:550}
+.ob-feats{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:9px}
+.ob-feats li{display:flex;align-items:flex-start;gap:8px;font-size:12.75px;line-height:1.42;color:var(--ink-2)}
+.ob-feats svg{flex:0 0 14px;margin-top:1px;color:var(--accent)}
+.ob-periods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.ob-period{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;padding:12px 13px;border-radius:14px;
+  background:var(--surface);border:1.5px solid var(--line);color:var(--ink);font:inherit;cursor:pointer;text-align:left;
+  transition:border-color .18s var(--ease-soft),background .18s var(--ease-soft)}
+.ob-period:hover{border-color:var(--line-strong)}
+.ob-period.on{border-color:var(--accent);background:var(--accent-soft)}
+.ob-period b{font-size:16.5px;font-weight:730;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ob-period span{font-size:11.5px;color:var(--ink-3)}
+.ob-period em{font-style:normal;font-size:11.5px;font-weight:650;color:var(--accent);margin-top:2px}
+.ob-period i{font-style:normal;font-size:10.5px;color:var(--ink-4);line-height:1.3}
+.ob-cta{height:46px;font-size:14px}
+.ob-note{display:flex;align-items:flex-start;gap:6px;margin:10px 0 0;font-size:11px;line-height:1.4;color:var(--ink-4)}
+.ob-note svg{flex:0 0 12px;margin-top:1px}
+.ob-ent{display:flex;flex-direction:column;gap:4px;padding:4px 0 16px}
+.ob-ent b{font-size:21px;font-weight:730;letter-spacing:-.02em}
+.ob-ent span{font-size:12.5px;color:var(--ink-3)}
+.ob-err{margin:12px 0 0;font-size:12px;font-weight:600;color:var(--danger)}
+
+@media (min-width:560px){
+  .ob{padding-top:48px}
+  .ob-h1{font-size:29px}
+  .ob-opts{grid-template-columns:1fr 1fr;align-items:stretch}
+  .ob-opt{height:100%}
+}
+@media (max-width:430px){
+  .ob{padding:22px 14px 32px}
+  .ob-h1{font-size:23px}
+  .ob-tabs{gap:2px}
+  .ob-tab{font-size:11.75px;padding:0 5px;letter-spacing:-.02em}
+  .ob-price b{font-size:25px}
 }
 
 </style>
@@ -6463,7 +6699,8 @@ const I18N = {
     "goal.edit_title": "Oylik sotuv maqsadi", "goal.edit_sub": "Maqsadni o'zgartirsangiz — Panel kartasi darhol yangilanadi.",
     "goal.note": "Maqsad joriy do'kon uchun saqlanadi va kanallar kesimi shunga moslashadi.",
     "goal.saved": "Oylik maqsad: {{sum}}",
-    "role.owner": "Do'kon egasi", "role.operator": "Operator", "role.cashier": "Kassir", "role.courier": "Kuryer",
+    "role.owner": "Do'kon egasi", "role.manager": "Menejer", "role.operator": "Operator", "role.cashier": "Kassir",
+    "role.warehouse": "Omborchi", "role.courier": "Kuryer",
     "role.who": "Kim bo'lib kirayapsiz?", "role.who_hint": "rol tanlang — bo'limlar shunga mos ochiladi",
     "role.demo_hint": "Demo xodim:", "role.fill": "To'ldirish",
     "role.filled": "Email va parol to'ldirildi: {{email}}",
@@ -6851,6 +7088,13 @@ const I18N = {
     "aia.chip_help": "Qanday ishlaydi?",
     "aia.help_text": "Menga rasm yoki oddiy gap yozing — nomini, narxini, o'lcham va ranglarini o'zim ajrataman, keyin bir bosishda omborga saqlaymiz. Savdo haqida so'rasangiz (masalan «bugun qancha sotdik?»), faqat shu do'konning haqiqiy raqamlarini aytaman.",
     "aia.sub": "Mahsulot qo'shaman, savdo raqamlarini aytaman",
+    "aia.sub_voice": "Gaplashamiz — doirani bosing",
+    "aia.mode_text": "Matn",
+    "aia.mode_voice": "Ovozli suhbat",
+    "aia.modes_a11y": "Suhbat rejimi",
+    "aia.minimize": "Kichraytirish — boshqa bo'limlarga o'tish",
+    "aia.expand": "To'liq oynaga qaytish",
+    "aia.min_text": "Matn rejimi — suhbat saqlangan",
     "aia.input_ph": "Savol yozing yoki rasm…",
     "aia.snap_delta": "kechaga {{p}}",
     "aia.mic": "Ovoz bilan yozish",
@@ -7268,8 +7512,8 @@ const I18N = {
     "set.goal_bad": "Maqsad 0 dan katta son bo'lishi kerak",
     "set.team": "Jamoa va rollar", "set.team_sub": "Multi-tenant: har bir rol faqat o'z vakolatini ko'radi",
     "set.col.member": "Xodim", "set.col.role": "Rol", "set.col.access": "Ruxsat",
-    "set.role.owner": "Do'kon egasi", "set.role.manager": "Do'kon menejeri", "set.role.operator": "Operator",
-    "set.role.warehouse": "Ombor xodimi", "set.role.courier": "Kuryer",
+    "set.role.owner": "Do'kon egasi", "set.role.manager": "Menejer", "set.role.operator": "Operator",
+    "set.role.warehouse": "Omborchi", "set.role.courier": "Kuryer",
     "set.role.owner_d": "To'liq nazorat, tarif va to'lovlar",
     "set.role.manager_d": "Kundalik operatsiyalar, hisobotlar",
     "set.role.operator_d": "Chat va mijozlarga javob",
@@ -7802,7 +8046,8 @@ const I18N = {
     "goal.edit_title": "Monthly sales goal", "goal.edit_sub": "Change the goal — the dashboard card updates instantly.",
     "goal.note": "The goal is saved for the current store and the channel split follows it.",
     "goal.saved": "Monthly goal: {{sum}}",
-    "role.owner": "Store owner", "role.operator": "Operator", "role.cashier": "Cashier", "role.courier": "Courier",
+    "role.owner": "Store owner", "role.manager": "Manager", "role.operator": "Operator", "role.cashier": "Cashier",
+    "role.warehouse": "Warehouse staff", "role.courier": "Courier",
     "role.who": "Who is signing in?", "role.who_hint": "pick a role — sections open accordingly",
     "role.demo_hint": "Demo staff:", "role.fill": "Fill in",
     "role.filled": "Email and password filled: {{email}}",
@@ -8190,6 +8435,13 @@ const I18N = {
     "aia.chip_help": "How does it work?",
     "aia.help_text": "Send me a photo or a plain sentence — I pick out the name, price, sizes and colours, and we save it to the warehouse in one tap. Ask about sales (for example “how much did we sell today?”) and I answer with this store's real numbers only.",
     "aia.sub": "I add products and read your real sales numbers",
+    "aia.sub_voice": "Let's talk — tap the circle",
+    "aia.mode_text": "Text",
+    "aia.mode_voice": "Voice chat",
+    "aia.modes_a11y": "Chat mode",
+    "aia.minimize": "Minimize — keep browsing",
+    "aia.expand": "Back to the full window",
+    "aia.min_text": "Text mode — chat kept",
     "aia.input_ph": "Ask or attach a photo…",
     "aia.snap_delta": "{{p}} vs yesterday",
     "aia.mic": "Speak instead of typing",
@@ -8606,8 +8858,8 @@ const I18N = {
     "set.goal_bad": "The goal must be a number greater than 0",
     "set.team": "Team and roles", "set.team_sub": "Multi-tenant: every role sees only its own scope",
     "set.col.member": "Member", "set.col.role": "Role", "set.col.access": "Access",
-    "set.role.owner": "Store Owner", "set.role.manager": "Store Manager", "set.role.operator": "Operator",
-    "set.role.warehouse": "Warehouse Staff", "set.role.courier": "Courier",
+    "set.role.owner": "Store Owner", "set.role.manager": "Manager", "set.role.operator": "Operator",
+    "set.role.warehouse": "Warehouse", "set.role.courier": "Courier",
     "set.role.owner_d": "Full control, plan and billing",
     "set.role.manager_d": "Daily operations and reports",
     "set.role.operator_d": "Chats and customer replies",
@@ -9140,7 +9392,8 @@ const I18N = {
     "goal.edit_title": "Месячная цель продаж", "goal.edit_sub": "Измените цель — карточка на панели обновится сразу.",
     "goal.note": "Цель сохраняется для текущего магазина, разбивка по каналам подстраивается.",
     "goal.saved": "Месячная цель: {{sum}}",
-    "role.owner": "Владелец магазина", "role.operator": "Оператор", "role.cashier": "Кассир", "role.courier": "Курьер",
+    "role.owner": "Владелец магазина", "role.manager": "Менеджер", "role.operator": "Оператор", "role.cashier": "Кассир",
+    "role.warehouse": "Сотрудник склада", "role.courier": "Курьер",
     "role.who": "Кто входит?", "role.who_hint": "выберите роль — разделы откроются по ней",
     "role.demo_hint": "Демо-сотрудник:", "role.fill": "Заполнить",
     "role.filled": "Email и пароль заполнены: {{email}}",
@@ -9528,6 +9781,13 @@ const I18N = {
     "aia.chip_help": "Как это работает?",
     "aia.help_text": "Пришлите фото или простое описание — я сам выделю название, цену, размеры и цвета, и мы в один клик сохраним товар на склад. Спросите о продажах (например «сколько продали сегодня?») — отвечу только реальными цифрами этого магазина.",
     "aia.sub": "Добавлю товар и назову реальные цифры продаж",
+    "aia.sub_voice": "Поговорим голосом — нажмите круг",
+    "aia.mode_text": "Текст",
+    "aia.mode_voice": "Голосовой чат",
+    "aia.modes_a11y": "Режим общения",
+    "aia.minimize": "Свернуть — продолжить работу",
+    "aia.expand": "Вернуться в окно",
+    "aia.min_text": "Текстовый режим — чат сохранён",
     "aia.input_ph": "Вопрос или фото…",
     "aia.snap_delta": "{{p}} ко вчера",
     "aia.mic": "Говорить вместо печати",
@@ -9944,8 +10204,8 @@ const I18N = {
     "set.goal_bad": "План должен быть числом больше 0",
     "set.team": "Команда и роли", "set.team_sub": "Multi-tenant: каждая роль видит только свою область",
     "set.col.member": "Сотрудник", "set.col.role": "Роль", "set.col.access": "Доступ",
-    "set.role.owner": "Владелец магазина", "set.role.manager": "Менеджер магазина", "set.role.operator": "Оператор",
-    "set.role.warehouse": "Сотрудник склада", "set.role.courier": "Курьер",
+    "set.role.owner": "Владелец магазина", "set.role.manager": "Менеджер", "set.role.operator": "Оператор",
+    "set.role.warehouse": "Кладовщик", "set.role.courier": "Курьер",
     "set.role.owner_d": "Полный контроль, тариф и оплата",
     "set.role.manager_d": "Ежедневные операции и отчёты",
     "set.role.operator_d": "Чаты и ответы клиентам",
@@ -10314,6 +10574,11 @@ Object.assign(I18N.uz, {
   "voice.key_missing": "Ovozli suhbat hozircha yoqilmagan. Matn rejimida davom eting.",
   "voice.err_net": "Aloqa uzildi — qaytadan urinib ko'ring.",
   "voice.err_connect": "Ovozli suhbatga ulanib bo'lmadi.",
+  "voice.err_timeout": "Serverdan javob kelmadi (12 s). Qayta urinib ko'ring.",
+  "voice.retry": "Qayta urinish",
+  "voice.text_mode": "Matn rejimida davom etish",
+  "voice.lat_answer": "javob {{a}}",
+  "voice.lat_setup": "ulanish {{a}}",
   "voice.rate_limited": "Juda tez-tez ochilmoqda — bir daqiqadan keyin urinib ko'ring.",
   "voice.limit": "Bu oy uchun AI limiti tugadi — tarifni tanlang.",
   "voice.sub_expired": "Sinov muddati tugadi — davom etish uchun tarifni tanlang."
@@ -10380,6 +10645,11 @@ Object.assign(I18N.en, {
   "voice.key_missing": "Live voice is not switched on yet. Continue in text mode.",
   "voice.err_net": "The connection dropped — please try again.",
   "voice.err_connect": "Could not connect the voice call.",
+  "voice.err_timeout": "The server did not answer (12 s). Please try again.",
+  "voice.retry": "Try again",
+  "voice.text_mode": "Continue in text mode",
+  "voice.lat_answer": "reply {{a}}",
+  "voice.lat_setup": "connect {{a}}",
   "voice.rate_limited": "Too many attempts — try again in a minute.",
   "voice.limit": "This month's AI limit is used up — choose a plan.",
   "voice.sub_expired": "The trial has ended — choose a plan to continue."
@@ -10446,6 +10716,11 @@ Object.assign(I18N.ru, {
   "voice.key_missing": "Голосовой режим пока не включён. Продолжайте текстом.",
   "voice.err_net": "Связь прервалась — попробуйте ещё раз.",
   "voice.err_connect": "Не удалось подключить голосовой разговор.",
+  "voice.err_timeout": "Сервер не ответил (12 с). Попробуйте ещё раз.",
+  "voice.retry": "Повторить",
+  "voice.text_mode": "Продолжить текстом",
+  "voice.lat_answer": "ответ {{a}}",
+  "voice.lat_setup": "подключение {{a}}",
   "voice.rate_limited": "Слишком часто — попробуйте через минуту.",
   "voice.limit": "Лимит AI на этот месяц исчерпан — выберите тариф.",
   "voice.sub_expired": "Пробный период закончился — выберите тариф, чтобы продолжить."
@@ -10608,12 +10883,15 @@ function svxAiChat(turns, system, scope, extra) {
 }
 /* SAVRIX AI — jonli ovozli suhbat (OpenAI Realtime, WebRTC).
    Server faqat qisqa muddatli `ek_…` client secret beradi; platforma kaliti
-   brauzerga hech qachon chiqmaydi. */
-function svxRealtimeSession(lang) {
+   brauzerga hech qachon chiqmaydi.
+   12 s chegara (#44373): Render uyg'onishi yoki tarmoq osilib qolsa foydalanuvchi
+   cheksiz «Ulanmoqda…»da qotib qolmaydi — xato va «Qayta urinish» chiqadi.
+   `page` — hozirgi bo'lim: AI shundan yo'l ko'rsatadi (#44490). */
+function svxRealtimeSession(lang, page) {
   return apiFetch(API_V1 + "/ai/realtime/session", {
     method: "POST",
-    body: { lang: lang || "uz" },
-    timeout: 45000
+    body: { lang: lang || "uz", page: page || null },
+    timeout: 12000
   });
 }
 
@@ -10637,6 +10915,35 @@ function svxRealtimeUsage(sessionRef, seconds, turns) {
 
 function svxRealtimeStatus() {
   return apiFetch(API_V1 + "/ai/realtime/status", { timeout: 20000 });
+}
+
+/* ---------- Render'ni oldindan uyg'otish (#44373) -------------------------
+   Bepul reja 15 daqiqa harakatsizlikdan keyin uxlaydi: mikrofonni bosganda
+   birinchi so'rov 30–50 s kutardi. Endi ilova ochilishida (va har 5 daqiqada)
+   `/health` ga jim, bloklamaydigan so'rov ketadi — tugma bosilganda server
+   allaqachon uyg'oq bo'ladi. Xato bo'lsa hech narsa buzilmaydi. */
+const SVX_PREWARM_EVERY_MS = 5 * 60 * 1000;
+let SVX_PREWARM_AT = 0;
+let SVX_PREWARM_TIMER = null;
+function svxPrewarm(force) {
+  const now = Date.now();
+  if (!force && now - SVX_PREWARM_AT < 30000) return;
+  SVX_PREWARM_AT = now;
+  try {
+    /* `no-cors`: faqat serverni uyg'otish uchun — javob o'qilmaydi, konsolda
+       CORS xatosi ham chiqmaydi (boshqa origin'dan ochilganda ham jim) */
+    fetch(API_BASE + "/health", { method: "GET", mode: "no-cors", cache: "no-store" })
+      .then(function () { SVX.health = "ok"; })
+      .catch(function () { SVX.health = "off"; });
+  } catch (e) { /* jim */ }
+}
+function svxPrewarmStart() {
+  svxPrewarm(true);
+  if (SVX_PREWARM_TIMER) return;
+  SVX_PREWARM_TIMER = setInterval(function () {
+    /* fonda tarmoq sarflamaymiz — faqat ilova ochiq turganda */
+    if (document.visibilityState === "visible") svxPrewarm(false);
+  }, SVX_PREWARM_EVERY_MS);
 }
 
 /* Javob matnini ovozga aylantirish: server mp3 qaytaradi (Edge TTS, 0 so'm). */
@@ -10952,6 +11259,19 @@ function svxStoreAuth(res) {
   svxLS(SVX_LIVE_KEY, "1");
   svxLS("asa.svx.super", SVX.user && SVX.user.is_superadmin ? "1" : null);
 }
+/* Sessiya tugadi: ilova login oynasiga qaytadi (demo/eski ma'lumot ko'rsatilmaydi). */
+function svxRequireSignin() {
+  try {
+    if (typeof ui === "undefined") return;
+    ui.authed = false;
+    ui.authMode = "signin";
+    ui.authView = "land";
+    ui.authStep = "form";
+    ui.otpOpen = false;
+    if (typeof store !== "undefined") store.set(LS_AUTH, "0");
+    if (typeof render === "function") render();
+  } catch (e) { /* jim */ }
+}
 function svxRemembered() {
   SVX.token = svxLS(SVX_TOKEN_KEY);
   SVX.storeCode = svxLS(SVX_STORE_KEY);
@@ -11148,6 +11468,9 @@ function svxBuildState() {
     prevAI ? { provider: prevAI.provider, model: prevAI.model, apiKey: prevAI.apiKey,
       keyVerified: prevAI.keyVerified, promptCustom: prevAI.promptCustom } : {},
     { storeName: s.business.name });
+  /* egasi kiritgan profil va AI sozlamalari serverdan (bo'lsa) — login ham ular bilan boshlanadi.
+     API kaliti (apiKey) qurilmada qoladi, qolgan hamma narsa serverdan. */
+  svxApplyStoreProfile(s, store);
   /* tariflar — yagona ro'yxat: joriy tarif serverdagi plan, ishlatilgan javob 0 */
   s.plans = canonicalPlans((store && store.plan) || "free");
   s.plansVersion = PLANS_VERSION;
@@ -11191,7 +11514,95 @@ function svxPatchState(products, orders, movements) {
       state.stores[0].address = store.address || "";
     }
     if (state.aiSettings) state.aiSettings.storeName = store.name;
+    /* tarif nomi va profil ham serverdan: demo «Biznes» qiymati jonli do'konda ko'rinmaydi */
+    svxApplyStoreProfile(state, store);
   }
+}
+
+/* ---------- Do'kon profili va AI sozlamalari (serverda saqlanadi) -----------
+   Macho (2026-12-02): «sayt yangilanganda hamma narsa 00 ga tushib, o'zim kiritgan
+   ma'lumotlarim yo'qoladi». Sabab: Biznes profili va AI sozlamalari faqat brauzerda
+   (`localStorage`) qolardi. Endi ular serverdagi `stores.settings` ichida saqlanadi —
+   deploy, yangi qurilma yoki brauzer almashsa ham qaytadi.  API kaliti serverga
+   YUBORILMAYDI: u faqat shu qurilmada qoladi. */
+
+/* telefon formati serverdagi qoidaga mos bo'lsa yuboriladi (aks holda o'tkazib yuboriladi) */
+function svxPhoneOrNull(value) {
+  const raw = String(value || "").trim();
+  if (!raw) return null;
+  return /^\+?[0-9][0-9\s\-()]{6,19}$/.test(raw) ? raw : undefined;
+}
+
+function svxStoreProfilePayload() {
+  if (!state || !state.business) return null;
+  const b = state.business;
+  const payload = {
+    name: b.name || null,
+    address: b.address ? String(b.address).slice(0, 500) : null,
+    monthly_goal: Math.max(0, Math.round(Number(b.monthlyGoal) || 0)),
+    niche: b.niche || null
+  };
+  const phone = svxPhoneOrNull(b.phone);
+  if (phone !== undefined) payload.phone = phone;
+  const a = state.aiSettings || {};
+  payload.operator_phone = a.operatorPhone ? String(a.operatorPhone).slice(0, 40) : null;
+  payload.operator_username = a.operatorUsername ? String(a.operatorUsername).slice(0, 80) : null;
+  return payload;
+}
+
+/* AI sozlamalari — API kaliti va tasdiqlash belgisisiz (ular qurilmada qoladi) */
+function svxAiSettingsPayload() {
+  const a = (state && state.aiSettings) || null;
+  if (!a) return null;
+  const out = {};
+  Object.keys(a).forEach((k) => { if (k !== "apiKey" && k !== "keyVerified") out[k] = a[k]; });
+  /* AI vositalarining yoniq/o'chir holati ham serverga (nom bo'yicha) */
+  if (Array.isArray(state.tools)) {
+    out.tools = state.tools.map((tool) => ({ name: tool.name, on: !!tool.on }));
+  }
+  return out;
+}
+
+function svxSaveStoreSettings(body) {
+  if (!SVX.live || !SVX.token || !SVX.storeCode || !body) return Promise.resolve(null);
+  return apiFetch(API_V1 + "/stores/" + encodeURIComponent(SVX.storeCode), {
+    method: "PATCH", body: body, timeout: 30000
+  });
+}
+
+/* serverdan kelgan profilni holatga qo'llaydi (login va har sinxronda bir xil) */
+function svxApplyStoreProfile(s, store) {
+  if (!s || !store) return s;
+  if (store.monthly_goal != null) {
+    const goal = Number(store.monthly_goal) || 0;
+    s.business.monthlyGoal = goal;
+    s.business.goal = goal;
+    if (s.stores && s.stores[0]) s.stores[0].goal = goal;
+  }
+  if (store.niche) s.business.niche = store.niche;
+  if (store.plan) s.business.plan = store.plan;
+  if (s.aiSettings) {
+    if (store.operator_phone) s.aiSettings.operatorPhone = store.operator_phone;
+    if (store.operator_username) s.aiSettings.operatorUsername = store.operator_username;
+    const remote = store.ai_settings;
+    if (remote && typeof remote === "object" && Object.keys(remote).length) {
+      const keepKey = s.aiSettings.apiKey || "";
+      const keepOk = !!s.aiSettings.keyVerified;
+      const remoteTools = remote.tools;
+      const remoteRest = Object.assign({}, remote);
+      delete remoteRest.tools;
+      s.aiSettings = Object.assign({}, s.aiSettings, remoteRest, {
+        apiKey: keepKey, keyVerified: keepOk, storeName: s.business.name
+      });
+      if (Array.isArray(remoteTools) && Array.isArray(s.tools)) {
+        remoteTools.forEach((rt) => {
+          const tool = s.tools.find((x) => x.name === rt.name);
+          if (tool) tool.on = !!rt.on;
+        });
+      }
+    }
+  }
+  return s;
 }
 
 /* ---------- Ma'lumotni serverdan o'qish ---------- */
@@ -11269,8 +11680,11 @@ async function svxLoadData(opts) {
   } catch (e) {
     SVX.lastError = e.message || String(e);
     if (e.status === 401) {
-      /* token eskirgan — chiqarib yuboramiz, foydalanuvchi qayta kiradi */
+      /* token eskirgan — chiqarib yuboramiz va LOGIN oynasiga qaytaramiz.
+         Panel eski ma'lumot bilan ochiq qolsa, foydalanuvchi kiritgan narsasi
+         faqat brauzerda qolib, keyingi kirishda «yo'qoladi» (2026-12-02). */
       svxLeaveLive(true);
+      svxRequireSignin();
       toast(t("live.session_end"), "warn");
     } else if (!opts.silent) {
       toast(t("live.sync_err", { msg: SVX.lastError }), "err");
@@ -14238,30 +14652,52 @@ function aiEngine(conv, raw) {
 
 /* ---------------- layout ---------------- */
 /* ---------------- rollar: kim qaysi bo'limni ko'radi ---------------- */
+/* Beshta rol: do'kon egasi + 4 ta xodim roli. Tartib ruxsat jadvali (`state.roles`)
+   bilan bir xil: egasi, menejer, operator, kassir, omborchi. */
 const ROLES = [
   { id: "owner", label: "role.owner", icon: "shield" },
+  { id: "manager", label: "role.manager", icon: "users" },
   { id: "operator", label: "role.operator", icon: "inbox" },
-  { id: "cashier", label: "role.cashier", icon: "cash" }
+  { id: "cashier", label: "role.cashier", icon: "cash" },
+  { id: "warehouse", label: "role.warehouse", icon: "box" }
 ];
+/* Server ham, ruxsat jadvali ham biladigan rollar — boshqasi owner'ga tushadi */
+const STORE_ROLE_IDS = ["owner", "manager", "operator", "cashier", "warehouse"];
 /* Har rol uchun ochiq sahifalar (Do'kon egasi — hammasi) */
 const ROLE_PAGES = {
   owner: ["dashboard", "inbox", "products", "orders", "pos", "payments", "delivery", "analytics", "ai", "connectors", "admin", "settings", "support", "more"],
   manager: ["dashboard", "inbox", "products", "orders", "pos", "payments", "delivery", "analytics", "settings", "support", "more"],
   operator: ["dashboard", "inbox", "orders", "products", "settings", "support", "more"],
   cashier: ["dashboard", "pos", "orders", "products", "settings", "support", "more"],
-  warehouse: ["dashboard", "products", "orders", "settings", "support", "more"]
+  /* omborchi pul ko'rsatkichlarini ko'rmaydi — bosh sahifasi Mahsulotlar (Ombor) */
+  warehouse: ["products", "orders", "settings", "support", "more"]
 };
 function roleId() {
   const r = (ui && ui.role) || "owner";
-  /* kuryer roli kirishdan olib tashlangan — eski saqlangan holat owner'ga tushadi */
-  return ["owner", "operator", "cashier"].indexOf(r) >= 0 ? r : "owner";
+  /* notanish (eski saqlangan) rol owner'ga tushadi */
+  return STORE_ROLE_IDS.indexOf(r) >= 0 ? r : "owner";
 }
 function roleCan(page) {
   if (page === "more") return true;
   const list = ROLE_PAGES[roleId()] || ROLE_PAGES.owner;
   return list.indexOf(page) >= 0;
 }
+/* Panel ko'rinishi: egasi va menejer umumiy raqamlarni, analitikani ko'radi */
 function isOwner() { return roleId() === "owner" || roleId() === "manager"; }
+/* Faqat do'kon egasi: jamoa, tarif, to'lov va Sozlamalar bo'limlari (server ham shuni talab qiladi) */
+function isStoreOwner() { return roleId() === "owner"; }
+/* Rolning ruxsat jadvali (`state.roles`) — bitta manba, jadval bilan bir xil */
+function rolePerms(id) {
+  const key = id || roleId();
+  const row = ((typeof state !== "undefined" && state && state.roles) || []).find((r) => r.key === key);
+  return (row && row.perms) || {};
+}
+/* Xodimga beriladigan rollar: egasidan boshqa hammasi (menejer, operator, kassir, omborchi) */
+function assignableRoleIds() {
+  const keys = ((typeof state !== "undefined" && state && state.roles) || []).map((r) => r.key);
+  const known = keys.filter((k) => STORE_ROLE_IDS.indexOf(k) >= 0 && k !== "owner");
+  return known.length ? known : STORE_ROLE_IDS.filter((k) => k !== "owner");
+}
 /* Platforma egasi (Super-Admin): faqat serverdan kelgan `is_superadmin: true` bilan.
    Demo rejim, mehmon va oddiy do'kon egasi uchun har doim false. */
 function isSuperadmin() {
@@ -14276,7 +14712,7 @@ function navAllowed(id) {
 /* Xodim Sozlamalarda faqat tarif holatini ko'radi (o'zgar tira olmaydi) */
 function setSectionAllowed(sec) {
   if (!sec) return true;
-  return isOwner() || sec === "billing" || sec === "support";
+  return isStoreOwner() || sec === "billing" || sec === "support";
 }
 function homePage() {
   /* platforma egasi uchun bosh sahifa — o'z admin maydoni */
@@ -14285,9 +14721,10 @@ function homePage() {
   return list.indexOf("dashboard") >= 0 ? "dashboard" : list[0];
 }
 function roleName(id) { return t("role." + (id || roleId())); }
-function roleChipCls() {
-  const r = roleId();
-  return r === "owner" ? "green" : r === "operator" ? "blue" : r === "cashier" ? "slate" : r === "courier" ? "amber" : "slate";
+function roleChipCls(id) {
+  const r = id || roleId();
+  return r === "owner" ? "green" : r === "manager" ? "violet" : r === "operator" ? "blue"
+    : r === "cashier" ? "slate" : r === "warehouse" ? "amber" : "slate";
 }
 /* Kuryer kimligi: xodim ismi bo'yicha kuryer yozuvi (bo'lmasa — demo kuryer) */
 function myCourierId() {
@@ -14812,7 +15249,7 @@ function authCardHTML(signup) {
     '<form id="auth-form" autocomplete="on">' +
     (signup ? '<label class="field"><span>' + esc(t("auth.name")) + '</span><input class="input" id="auth-name" placeholder="Mako A." autocomplete="name"></label>' : "") +
     (signup ? '<label class="field"><span>' + esc(t("live.store_name")) + '</span><input class="input" id="auth-store" placeholder="' + esc(t("live.store_name_ph")) + '" autocomplete="organization"><span class="hint">' + esc(t("live.store_name_hint")) + "</span></label>" : "") +
-    (signup ? '<label class="field"><span>' + esc(t("auth.phone")) + '</span><input class="input" id="auth-phone" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" autocomplete="tel"><span class="hint">' + esc(t("auth.phone_hint")) + "</span></label>" : "") +
+    (signup ? '<label class="field"><span>' + esc(t("auth.phone")) + '</span><input class="input" id="auth-phone" type="tel" inputmode="tel" maxlength="17" placeholder="+998 90 123 45 67" autocomplete="tel"><span class="hint">' + esc(t("auth.phone_hint")) + "</span></label>" : "") +
     '<label class="field"><span>' + esc(t("auth.email")) + '</span><input class="input" id="auth-email" type="email" placeholder="maco@abcshop.uz" autocomplete="username"></label>' +
     '<label class="field"><span>' + esc(t("auth.password")) + '</span><input class="input" id="auth-pass" type="password" placeholder="••••••••" autocomplete="' + (signup ? "new-password" : "current-password") + '"></label>' +
     '<div class="auth-err" id="auth-err"></div>' +
@@ -14877,8 +15314,8 @@ function submitAuth() {
   };
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.trim());
   /* telefon: +998 va 9 raqam (bo'shliq/tire hisobga olinmaydi) */
-  const digits = ph.replace(/[^0-9]/g, "");
-  const phoneOk = digits.length >= 9 && digits.length <= 15 && /^\+?[0-9\s\-()]+$/.test(ph.trim());
+  /* Macho #44691: faqat +998 XX XXX XX XX */
+  const phoneOk = /^\+998 \d{2} \d{3} \d{2} \d{2}$/.test(ph.trim());
   const nice = nm.trim() || em.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 
   if (signup) {
@@ -14988,6 +15425,18 @@ function render(softForce) {
   /* Telefon/planshetda chap yon menyu ochiq bo'lsa, pastki kapsula pastga surilib yashiriladi (#32756) */
   document.body.classList.toggle("drawer-open", !!(ui.authed && ui.menuOpen));
   if (!ui.authed) { __lastPage = null; __lastSec = null; renderAuth(softForce === true); return; }
+  /* Birinchi ekran: yangi do'kon yo'lni tanlamaguncha panel ochilmaydi (Macho #44609) */
+  if (typeof onboardPending === "function" && onboardPending()) {
+    __lastPage = null; __lastSec = null;
+    document.documentElement.lang = state.lang;
+    document.title = "SAVRIX — " + t("ob.head");
+    document.body.setAttribute("data-page", "onboarding");
+    document.body.setAttribute("data-admin", "0");
+    document.body.classList.remove("drawer-open");
+    document.getElementById("app").innerHTML = onboardHTML();
+    if (typeof afterOnboard === "function") afterOnboard();
+    return;
+  }
   ui.page = canonPage(ui.page);
   if (!roleCan(ui.page)) ui.page = homePage();
   /* AI sozlamalaridan chiqilsa, tugallanmagan tahrir yopiladi — qaytganda forma qulf turadi */
@@ -16453,7 +16902,8 @@ function trialBannerHTML() {
       '<button type="button" class="btn btn-primary btn-sm" data-act="set_sec" data-sec="billing">' + esc(t("trial.cta")) + "</button></div>";
   }
   const label = s.days != null && s.days <= 0 ? t("trial.banner_today") : t("trial.banner", { n: s.days == null ? 15 : s.days });
-  return '<div class="trial-bar' + (s.days != null && s.days <= 3 ? " warn" : "") + '" role="status">' + icon("clock", 15) +
+  /* 5 kun qolganda sariq ogohlantirish (Macho: 5 / 3 / 1 / 0 kun) */
+  return '<div class="trial-bar' + (s.days != null && s.days <= 5 ? " warn" : "") + '" role="status">' + icon("clock", 15) +
     "<div class=\"tb-tx\"><b>" + esc(label) + "</b>" +
     (s.endsAt ? "<span>" + esc(fmtDate(Date.parse(s.endsAt))) + "</span>" : "") + "</div>" +
     '<button type="button" class="btn btn-soft btn-sm" data-act="set_sec" data-sec="billing">' + esc(t("trial.cta")) + "</button></div>";
@@ -18722,11 +19172,6 @@ function humoCardHTML() {
         '<div class="hc-step"><b>1</b><span>' + esc(t("hc.step1", { bot: bot })) + "</span></div>" +
         '<div class="hc-step"><b>2</b><span>' + esc(t("hc.step2")) + "</span></div>" +
       "</div>" +
-      '<div class="hc-test">' +
-        '<input class="input" id="hc-test" placeholder="' + esc(t("hc.test_ph")) + '" aria-label="' + esc(t("hc.test")) + '">' +
-        '<button type="button" class="btn btn-soft btn-sm" data-act="hc_test">' + icon("search", 13) + esc(t("hc.test")) + "</button>" +
-      "</div>" +
-      '<div class="tiny muted" id="hc-test-out">' + (c.testOut || "") + "</div>" +
     "</div></div>";
 }
 
@@ -19978,14 +20423,14 @@ function settingsIndex() {
           [["uz", "O'zb"], ["en", "EN"], ["ru", "РУС"]].map((l) =>
             '<button type="button" data-act="lang" data-lang="' + l[0] + '" class="' + (state.lang === l[0] ? "on" : "") + '">' + l[1] + "</button>").join("") +
         "</span></div>" +
-      (isOwner() ? setRow("profile", "set.row.profile", "set.row.profile_d", "user") : "") +
-      (isOwner() ? setRow("stores", "set.row.stores", "set.row.stores_d", "pin", '<span class="srow-val">' + (state.stores || []).length + "</span>") : "") +
+      (isStoreOwner() ? setRow("profile", "set.row.profile", "set.row.profile_d", "user") : "") +
+      (isStoreOwner() ? setRow("stores", "set.row.stores", "set.row.stores_d", "pin", '<span class="srow-val">' + (state.stores || []).length + "</span>") : "") +
       setRow("billing", "set.row.billing", "set.row.billing_d", "cash") +
-      (isOwner() ? setRow("notif", "set.row.notif", "set.row.notif_d", "bell") : "") +
+      (isStoreOwner() ? setRow("notif", "set.row.notif", "set.row.notif_d", "bell") : "") +
     "</div>" +
     '<div class="set-group"><div class="set-group-h">' + esc(t("set.group.system")) + "</div>" +
-      (isOwner() ? setRow("team", "set.row.team", "set.row.team_d", "users", '<span class="srow-val">' + state.members.length + "</span>") : "") +
-      (isOwner() ? setRow("security", "set.row.security", "set.row.security_d", "lock") : "") +
+      (isStoreOwner() ? setRow("team", "set.row.team", "set.row.team_d", "users", '<span class="srow-val">' + state.members.length + "</span>") : "") +
+      (isStoreOwner() ? setRow("security", "set.row.security", "set.row.security_d", "lock") : "") +
     "</div>" +
     '<div class="set-note">' + icon("alert", 12) + esc(t("set.note")) + "</div>";
 }
@@ -20225,7 +20670,7 @@ function settingsBilling() {
       price + (extraLine || "") + usage +
       "<ul>" + limitLine + (p.id === "free" ? "" : '<li class="plan-trial-line">' + icon("clock", 15) + esc(t("plan.trial_badge")) + "</li>") + feats + "</ul>" +
       '<div class="plan-cta">' +
-        (isOwner()
+        (isStoreOwner()
           ? (p.payg && !(typeof SVX !== "undefined" && SVX.live)
               ? '<button class="btn btn-soft" data-act="wallet_topup">' + icon("plus", 14) + esc(t("plan.topup", { sum: fmtMoney(30000) })) + "</button>"
               : "") +
@@ -20250,10 +20695,10 @@ function settingsBilling() {
     "</div>";
 
   return settingsSectionHead("billing", t("set.row.billing"), t("set.plans_sub"),
-      (isOwner() ? '<div class="pills plan-period">' + periodPills + "</div>"
+      (isStoreOwner() ? '<div class="pills plan-period">' + periodPills + "</div>"
         : '<span class="chip green"><i></i>' + esc(t("plan.staff_active")) + "</span>")) +
     trialBannerHTML() +
-    (isOwner() ? "" : '<div class="staff-plan-note">' + icon("shield", 13) + "<span>" + esc(t("plan.staff_note")) + "</span></div>") +
+    (isStoreOwner() ? "" : '<div class="staff-plan-note">' + icon("shield", 13) + "<span>" + esc(t("plan.staff_note")) + "</span></div>") +
     '<div class="card plans-card"><div class="card-b">' + limitCard +
       '<div class="grid g4 plan-grid" style="gap:14px">' + plans + "</div>" +
       '<p class="land-plans-common" style="margin-top:14px">' + icon("check", 12) + "<span>" + esc(t("plan.common")) + "</span></p></div></div>";
@@ -20304,8 +20749,8 @@ function settingsTeam() {
   const memberRow = (m) =>
     '<div class="courier"><div class="cv" style="background:var(--surface-4)">' + esc(String(m.name || "?").split(" ").map((x) => x[0]).slice(0, 2).join("")) + "</div>" +
       '<div class="c-meta"><b>' + esc(m.name) + (m.me ? ' <span class="chip slate" style="font-size:9.5px">' + esc(t("set.role.owner")) + "</span>" : "") + "</b><span>" + esc(m.email || "") + "</span></div>" +
-      '<span class="chip ' + (m.role === "owner" ? "navy" : m.role === "operator" ? "blue" : "slate") + '">' + esc(t("set.role." + m.role)) + "</span>" +
-      (!m.me && m.role !== "owner" && isOwner()
+      '<span class="chip ' + (m.role === "owner" ? "navy" : roleChipCls(m.role)) + '">' + esc(t("set.role." + m.role)) + "</span>" +
+      (!m.me && m.role !== "owner" && isStoreOwner()
         ? '<button class="icon-btn sm danger" data-act="team_del" data-id="' + esc(m.id) + '" aria-label="' + esc(t("c.delete")) + '" title="' + esc(t("c.delete")) + '">' + icon("trash", 13) + "</button>"
         : "") + "</div>";
 
@@ -20317,9 +20762,9 @@ function settingsTeam() {
   const staffRows = staff.map((st) =>
     '<div class="staff-row"><span class="sr-av">' + esc(st.name.split(" ").map((x) => x[0]).slice(0, 3).join("").slice(0, 2)) + "</span>" +
       '<span class="sr-tx"><b>' + esc(st.name) + "</b><span>" + esc(st.email) + "</span></span>" +
-      '<span class="chip ' + (st.role === "operator" ? "blue" : st.role === "cashier" ? "violet" : "slate") + '">' + esc(t("set.role." + st.role)) + "</span>" +
+      '<span class="chip ' + roleChipCls(st.role) + '">' + esc(t("set.role." + st.role)) + "</span>" +
       '<span class="sr-pass mono" title="' + esc(t("staff.pass")) + '">' + esc(st.password) + "</span>" +
-      (isOwner() ? '<button class="icon-btn sm danger" data-act="staff_del" data-id="' + esc(st.id) + '" aria-label="' + esc(t("c.delete")) + '" title="' + esc(t("c.delete")) + '">' + icon("trash", 13) + "</button>" : "") +
+      (isStoreOwner() ? '<button class="icon-btn sm danger" data-act="staff_del" data-id="' + esc(st.id) + '" aria-label="' + esc(t("c.delete")) + '" title="' + esc(t("c.delete")) + '">' + icon("trash", 13) + "</button>" : "") +
     "</div>").join("");
   const staffCard = live
     ? ""
@@ -20329,7 +20774,7 @@ function settingsTeam() {
           '<div class="tiny muted mt12" style="display:flex;gap:6px;align-items:flex-start">' + icon("shield", 12) + "<span>" + esc(t("staff.note")) + "</span></div></div></div>";
 
   return settingsSectionHead("team", t("set.team"), t("set.team_sub"),
-      (isOwner() ? '<button class="btn btn-soft btn-sm" data-act="staff_add_open">' + icon("plus", 14) + esc(live ? t("staff.invite") : t("staff.add")) + "</button>" : "")) +
+      (isStoreOwner() ? '<button class="btn btn-soft btn-sm" data-act="staff_add_open">' + icon("plus", 14) + esc(live ? t("staff.invite") : t("staff.add")) + "</button>" : "")) +
     staffCard +
     '<div class="card' + (live ? "" : " mt16") + '"><div class="card-h"><div><h2>' + esc(live ? t("staff.members") : t("staff.members")) + "</h2><p>" + esc(t("set.team_sub")) + "</p></div>" +
       '<div class="spacer"></div><span class="chip slate">' + (live ? team.length : (state.members || []).length) + "</span></div>" +
@@ -20352,21 +20797,22 @@ function confirmStaffDeleteModal(id) {
     '<div class="modal-b"><div class="del-warn">' + icon("alert", 16) + "<span>" + esc(t("staff.del_confirm", { name: st.name })) + "</span></div>" +
       '<div class="staff-row plain"><span class="sr-av">' + esc(st.name.split(" ").map((x) => x[0]).slice(0, 2).join("")) + "</span>" +
         '<span class="sr-tx"><b>' + esc(st.name) + "</b><span>" + esc(st.email) + "</span></span>" +
-        '<span class="chip ' + (st.role === "operator" ? "blue" : st.role === "cashier" ? "violet" : "slate") + '">' + esc(t("set.role." + st.role)) + "</span></div></div>" +
+        '<span class="chip ' + roleChipCls(st.role) + '">' + esc(t("set.role." + st.role)) + "</span></div></div>" +
     '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.cancel")) + "</button>" +
       '<button class="btn btn-danger" data-act="staff_del_do" data-id="' + esc(st.id) + '">' + icon("trash", 15) + esc(t("c.delete")) + "</button></div></div>";
 }
 
-/* Yangi xodim: ism, rol, email, parol */
+/* Yangi xodim: ism, rol, email, parol — egasidan boshqa 4 ta rol (ruxsat jadvali bilan bir xil) */
 function staffAddModal() {
-  const roles = ["operator", "cashier"];
+  const roles = assignableRoleIds();
+  const def = roles.indexOf("operator") >= 0 ? "operator" : roles[0];
   return '<div class="modal" role="dialog" aria-modal="true" aria-label="' + esc(t("staff.add")) + '">' +
     '<div class="modal-h"><div><h3>' + esc(t("staff.add")) + "</h3><p>" + esc(t("staff.add_sub")) + "</p></div>" +
       '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
     '<div class="modal-b">' +
       '<label class="field"><span>' + esc(t("c.name")) + '</span><input class="input" id="stf-name" placeholder="Oybek Usmonov"></label>' +
       '<label class="field"><span>' + esc(t("set.col.role")) + '</span><select class="select" id="stf-role">' +
-        roles.map((r) => '<option value="' + r + '">' + esc(t("set.role." + r)) + "</option>").join("") + "</select></label>" +
+        roles.map((r) => '<option value="' + r + '"' + (r === def ? " selected" : "") + '>' + esc(t("set.role." + r)) + "</option>").join("") + "</select></label>" +
       '<label class="field"><span>' + esc(t("auth.email")) + '</span><input class="input" id="stf-email" type="email" placeholder="xodim@gmail.com"></label>' +
       '<label class="field"><span>' + esc(t("auth.password")) + '</span><input class="input" id="stf-pass" placeholder="kamida 6 belgi"></label>' +
       '<div class="tiny muted" style="display:flex;gap:6px">' + icon("alert", 12) + "<span>" + esc(t("staff.pass_note")) + "</span></div></div>" +
@@ -20414,7 +20860,7 @@ PAGES.settings = function () {
   if (sec === "profile") return settingsProfile();
   if (sec === "stores") return settingsStores();
   if (sec === "billing") return settingsBilling();
-  if (!setSectionAllowed(sec)) { ui.setSection = isOwner() ? sec : "billing"; sec = ui.setSection; }
+  if (!setSectionAllowed(sec)) { ui.setSection = isStoreOwner() ? sec : "billing"; sec = ui.setSection; }
   if (sec === "notif") return settingsNotif();
   if (sec === "team") return settingsTeam();
   if (sec === "security") return settingsSecurity();
@@ -20653,6 +21099,8 @@ function refreshModal(html) {
   if (typeof bindChartTips === "function") bindChartTips();
 }
 function closeModal() {
+  /* ovozli rejim ochiq bo'lsa — mikrofon va ulanish ham yopiladi (#44395) */
+  if (typeof voiceLeave === "function") { try { voiceLeave(); } catch (e) {} }
   ui.modal = null;
   ui.ledgerConfirm = null;
   const root = document.getElementById("modal-root");
@@ -21889,6 +22337,141 @@ function aiaResetState() {
   };
 }
 
+/* ---------- rejim: Matn ⇄ Ovoz (bitta oyna — #44395) --------------------- */
+function aiaMode() { return ui.aiMode === "voice" ? "voice" : "text"; }
+/* Rejimni almashtirish; `voice` bosilsa — o'sha bosish ichida mikrofon ochiladi
+   (iOS audio faqat foydalanuvchi bosishida ruxsat beriladi). */
+function aiaSetMode(mode) {
+  const next = mode === "voice" ? "voice" : "text";
+  const prev = aiaMode();
+  ui.aiMode = next;
+  if (next !== "voice" && typeof voiceLeave === "function") voiceLeave();
+  if (ui.modal === null) { openAiPanel(next); return; }
+  refreshModal(aiAddModal());
+  /* transformatsiyadan keyin FOKUS va skroll */
+  if (next === "voice") {
+    if (typeof voiceOutEl === "function") { try { const p = voiceOutEl().play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    if (typeof voiceStart === "function") voiceStart();
+  } else {
+    /* matn rejimiga qaytganda kiritish maydoni darhol tayyor */
+    const inp = document.getElementById("aia-input");
+    if (inp) { try { inp.focus({ preventScroll: true }); } catch (e) {} }
+    aiaScrollLog();
+  }
+  if (prev === next) return;
+}
+/* Panelni ochish: `voice` bo'lsa darhol ovoz rejimida (Chat tepasidagi chip) */
+function openAiPanel(mode) {
+  aiMinClear();
+  if (typeof aiaResetState === "function") aiaResetState();
+  ui.aiMode = mode === "voice" ? "voice" : "text";
+  openModal(aiAddModal());
+  if (typeof aiaBindDrop === "function") aiaBindDrop();
+  if (ui.aiMode === "voice") {
+    if (typeof voiceOutEl === "function") { try { const p = voiceOutEl().play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    if (typeof voiceStart === "function") voiceStart();
+  } else {
+    aiaScrollLog();
+  }
+}
+
+/* ---------- kichraytirish: oyna pastga yig'iladi, suhbat davom etadi ----------
+   (#44455) Sahifa bo'ylab yurish uchun modal to'liq ekranni bloklamasin: oyna
+   yig'ilganda WebRTC sessiyasi va matn suhbati UZILMAYDI — pastda kichik suzuvchi
+   panel qoladi, uni bosib yana to'liq oynaga qaytish mumkin. */
+function aiMinimized() { return !!ui.aiMin; }
+function aiaMinimize() {
+  if (!ui.modal || ui.aiMin) return;
+  ui.aiMin = true;
+  ui.aiMinText = String(aiaAddState().input || "");
+  /* modal DOM dan chiqadi, lekin VOICE_RT va suhbat holati saqlanadi */
+  ui.modal = null;
+  const root = document.getElementById("modal-root");
+  if (root) { root.innerHTML = ""; root.removeAttribute("data-open"); }
+  document.documentElement.classList.remove("modal-open");
+  if (document.body) document.body.classList.remove("modal-open");
+  aiMinPanelSync();
+}
+function aiMinClear() {
+  ui.aiMin = false;
+  const el = document.getElementById("ai-mini");
+  if (el) el.remove();
+  if (document.body) document.body.classList.remove("ai-min-on");
+}
+/* Kichik panelni yopish — ovoz sessiyasi ham tugaydi (foydalanuvchi o'zi tanlaydi) */
+function aiMinClose() {
+  if (typeof voiceStop === "function") { try { voiceStop(); } catch (e) {} }
+  const v = typeof voiceState === "function" ? voiceState() : null;
+  if (v) { v.status = "idle"; v.notice = ""; v.code = ""; }
+  aiMinClear();
+}
+function aiaRestore() {
+  if (!ui.aiMin) return;
+  aiMinClear();
+  openModal(aiAddModal());
+  if (aiaMode() === "text") { aiaBindDrop(); aiaScrollLog(); }
+  else if (typeof voicePaint === "function") voicePaint();
+}
+function aiMinPanelSync() {
+  if (!ui.aiMin) { const old = document.getElementById("ai-mini"); if (old) old.remove(); document.body.classList.remove("ai-min-on"); return; }
+  let el = document.getElementById("ai-mini");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "ai-mini";
+    el.className = "ai-mini";
+    /* ixcham yuqori karta: orb — nom/taymer — mikrofon — tugatish (#44455, #44476) */
+    el.innerHTML = '<button type="button" class="am-orb" data-act="aia_restore" aria-label="' + esc(t("aia.expand")) + '"></button>' +
+      '<button type="button" class="am-tx" data-act="aia_restore">' +
+        '<b>' + esc(t("aia.title")) + '</b>' +
+        '<span id="ai-mini-state"></span>' +
+      "</button>" +
+      '<span class="am-time" id="ai-mini-time" hidden></span>' +
+      '<button type="button" class="am-btn" data-act="voice_mute" aria-label="' + esc(t("voice.mute")) + '">' + icon("mic", 14) + "</button>" +
+      '<button type="button" class="am-btn am-x" data-act="aia_min_close" aria-label="' + esc(t("voice.end")) + '">' + icon("x", 14) + "</button>";
+    document.body.appendChild(el);
+  }
+  document.body.classList.add("ai-min-on");
+  aiMinPaint();
+}
+/* Kichik panel holati: matn rejimi — «Matn rejimi», ovoz — jonli holat */
+function aiMinPaint() {
+  const el = document.getElementById("ai-mini");
+  if (!el) return;
+  const mode = aiaMode();
+  const v = typeof voiceState === "function" ? voiceState() : null;
+  el.setAttribute("data-mode", mode);
+  const orb = el.querySelector(".am-orb");
+  if (orb) orb.className = "am-orb" + (mode === "voice" && v ? " " + (v.status || "idle") : " text");
+  const st = el.querySelector("#ai-mini-state");
+  if (st) st.textContent = mode === "voice"
+    ? (v && v.status === "error" ? (v.notice || t("voice.err_connect")) : (typeof voiceStateText === "function" ? voiceStateText(v) : ""))
+    : t("aia.min_text");
+  const time = el.querySelector("#ai-mini-time");
+  if (time) {
+    const live = mode === "voice" && typeof VOICE_RT !== "undefined" && VOICE_RT;
+    const txt = live && typeof voiceElapsedText === "function" ? voiceElapsedText() : "";
+    time.textContent = txt;
+    if (txt) time.removeAttribute("hidden"); else time.setAttribute("hidden", "");
+  }
+  const mic = el.querySelector('[data-act="voice_mute"]');
+  if (mic) {
+    mic.className = "am-btn" + (mode === "voice" && v && v.muted ? " off" : "");
+    if (mode !== "voice") mic.setAttribute("hidden", ""); else mic.removeAttribute("hidden");
+    mic.setAttribute("aria-label", v && v.muted ? t("voice.unmute") : t("voice.mute"));
+  }
+}
+
+/* Rejim almashtirgichi — bitta oynaning ikkita rejimi */
+function aiaModesHTML() {
+  const mode = aiaMode();
+  return '<div class="aia-modes" role="tablist" aria-label="' + esc(t("aia.modes_a11y")) + '">' +
+    [["text", "edit", t("aia.mode_text")], ["voice", "mic", t("aia.mode_voice")]].map(function (m) {
+      const on = mode === m[0];
+      return '<button type="button" class="aia-mode' + (on ? " on" : "") + '" role="tab" aria-selected="' + (on ? "true" : "false") + '"' +
+        ' data-act="aia_mode" data-mode="' + m[0] + '">' + icon(m[1], 13) + "<span>" + esc(m[2]) + "</span></button>";
+    }).join("") + "</div>";
+}
+
 function aiaEscRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
 function aiaLow(text) { return String(text || "").toLowerCase().replace(/[’‘`]/g, "'"); }
 
@@ -22334,23 +22917,29 @@ function aiAddModal() {
   const s = aiaAddState();
   const voice = aiaVoiceOn();
   const ready = aiaSendReady(s);
-  return '<div class="modal aia" role="dialog" aria-modal="true" aria-label="' + esc(t("aia.agent")) + '">' +
+  const mode = aiaMode();
+  const body = mode === "voice"
+    ? (typeof voicePaneHTML === "function" ? voicePaneHTML() : "")
+    : '<div class="aia-pane aia-pane-text" id="aia-text-pane">' +
+        '<div class="aia-log" id="aia-log" role="log" aria-label="' + esc(t("aia.log_a11y")) + '">' + aiaMessagesHTML() + "</div>" +
+        aiaPhotosHTML() +
+        '<div class="aia-inputrow">' +
+          '<button type="button" class="aia-attach" data-act="aia_file" title="' + esc(t("aia.photo_add")) + '" aria-label="' + esc(t("aia.photo_add")) + '">' + icon("image", 17) + "</button>" +
+          '<textarea id="aia-input" rows="1" placeholder="' + esc(t("aia.input_ph")) + '" aria-label="' + esc(t("aia.input_ph")) + '">' + esc(s.input) + "</textarea>" +
+          /* mikrofon = jonli ovoz rejimi (brauzer STT o'rniga) — bitta oyna ichida */
+          '<button type="button" class="aia-voicemode" data-act="aia_mode" data-mode="voice" title="' + esc(t("aia.mode_voice")) + '" aria-label="' + esc(t("aia.mode_voice")) + '">' + icon("mic", 17) + "</button>" +
+          '<button type="button" class="btn btn-primary aia-send' + (ready ? " on" : "") + '" data-act="aia_send" title="' + esc(t("aia.send")) + '" aria-label="' + esc(t("aia.send")) + '">' + icon("send", 15) + "</button>" +
+        "</div></div>";
+  return '<div class="modal aia aia-' + mode + '" role="dialog" aria-modal="true" aria-label="' + esc(t("aia.agent")) + '">' +
     '<div class="aia-head">' +
       '<span class="aia-headic">' + aiLogoSVG(17) + "</span>" +
-      '<div class="aia-headtx"><b>' + esc(t("aia.title")) + "</b><span>" + esc(t("aia.sub")) + "</span></div>" +
+      '<div class="aia-headtx"><b>' + esc(t("aia.title")) + "</b><span>" + esc(t(mode === "voice" ? "aia.sub_voice" : "aia.sub")) + "</span></div>" +
       '<button type="button" class="aia-voice' + (voice ? " on" : "") + '" data-act="aia_voice" aria-pressed="' + (voice ? "true" : "false") + '" title="' + esc(t(voice ? "aia.voice_on" : "aia.voice_off")) + '">' + icon("sound", 14) + "<span>" + esc(t("aia.voice")) + "</span></button>" +
+      '<button type="button" class="aia-min" data-act="aia_min" title="' + esc(t("aia.minimize")) + '" aria-label="' + esc(t("aia.minimize")) + '">' + icon("chevdown", 18) + "</button>" +
       '<button type="button" class="modal-x aia-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button>" +
     "</div>" +
-    '<div class="aia-log" id="aia-log" role="log" aria-label="' + esc(t("aia.log_a11y")) + '">' + aiaMessagesHTML() + "</div>" +
-    aiaPhotosHTML() +
-    '<div class="aia-inputrow">' +
-      '<button type="button" class="aia-attach" data-act="aia_file" title="' + esc(t("aia.photo_add")) + '" aria-label="' + esc(t("aia.photo_add")) + '">' + icon("image", 17) + "</button>" +
-      '<textarea id="aia-input" rows="1" placeholder="' + esc(t("aia.input_ph")) + '" aria-label="' + esc(t("aia.input_ph")) + '">' + esc(s.input) + "</textarea>" +
-      (aiaSpeechSupported()
-        ? '<button type="button" class="aia-mic' + (s.listening ? " on" : "") + '" data-act="aia_mic" aria-pressed="' + (s.listening ? "true" : "false") + '" title="' + esc(s.listening ? t("aia.mic_on") : t("aia.mic")) + '" aria-label="' + esc(t("aia.mic")) + '">' + icon("mic", 17) + "</button>"
-        : "") +
-      '<button type="button" class="btn btn-primary aia-send' + (ready ? " on" : "") + '" data-act="aia_send" title="' + esc(t("aia.send")) + '" aria-label="' + esc(t("aia.send")) + '">' + icon("send", 15) + "</button>" +
-    "</div></div>";
+    aiaModesHTML() +
+    body + "</div>";
 }
 
 function aiaScrollLog() {
@@ -22632,7 +23221,16 @@ function aiaEdit() {
   draft.name = d.name || "";
   draft.price = d.price != null ? String(d.price) : "";
   draft.desc = d.description || "";
-  draft.photos = s.photos.slice(0, MAX_PHOTOS);
+  /* rasmlar: hozir biriktirilgani, bo'lmasa oxirgi rasmli xabarimniki
+     («narxini 195 ming qil» kabi davomi xabardan keyin ham rasm yo'qolmaydi) */
+  let photos = (s.photos.length ? s.photos : (s.draftPhotos || [])).slice(0, MAX_PHOTOS);
+  if (!photos.length) {
+    for (let i = s.messages.length - 1; i >= 0; i--) {
+      const m = s.messages[i];
+      if (m && m.role === "user" && m.photos && m.photos.length) { photos = m.photos.slice(0, MAX_PHOTOS); break; }
+    }
+  }
+  draft.photos = photos;
   draft.photo = draft.photos[0] || "";
   draft.attrs = Object.assign({}, d.attributes || {});
   const rows = (d.variants || []).filter((v) => parseInt(v.qty, 10) >= 0 && (v.size || v.color || parseInt(v.qty, 10) > 0));
@@ -24252,7 +24850,7 @@ function setLang(code, clicked) {
     keep.classList.add("on");
   }
   document.querySelectorAll('[data-act="lang"]').forEach((b) => b.classList.toggle("on", b.getAttribute("data-lang") === code));
-  /* ovozli suhbat ochiq bo'lsa — mikrofon va keyingi ovoz darhol yangi tilda */
+  /* ovozli suhbat ochiq bo'lsa — keyingi javob yangi tilda bo'ladi */
   if (typeof voiceOnLangChange === "function") voiceOnLangChange();
 }
 
@@ -24438,6 +25036,13 @@ function saveAISettings(opts) {
   const modelVal = v("ai-model", "");
   if (modelVal && aiModelList(a.provider).indexOf(modelVal) >= 0) a.model = modelVal;
   save();
+  /* AI sozlamalari ham serverga (API kalitisiz) — boshqa qurilmada ham bir xil
+     ko'rinadi, deploydan keyin yo'qolmaydi. */
+  if (typeof SVX !== "undefined" && SVX.live && typeof svxSaveStoreSettings === "function" &&
+      typeof svxAiSettingsPayload === "function") {
+    svxSaveStoreSettings({ ai_settings: svxAiSettingsPayload() })
+      .catch((e) => { if (typeof svxErrorToast === "function") svxErrorToast(e); });
+  }
   /* saqlangach forma darhol yana qulflanadi: «✓ Saqlandi» + «O'zgartirish» */
   ui.aiEdit = false;
   render();
@@ -24501,6 +25106,20 @@ function saveBusiness() {
   if (closing) ui.setSection = null;
   render();
   if (closing) { try { window.scrollTo(0, 0); } catch (e) {} }
+  /* Jonli hisobda profil SERVERGA ham yoziladi (2026-12-02): deploy, yangi qurilma
+     yoki brauzer almashsa ham egasi kiritgan nom/manzil/maqsad qaytadi. */
+  if (typeof SVX !== "undefined" && SVX.live && typeof svxSaveStoreSettings === "function") {
+    svxSaveStoreSettings(svxStoreProfilePayload())
+      .then((out) => {
+        if (out && out.store_code) {
+          const row = Object.assign({}, (SVX.stores || [])[0] || {}, out);
+          SVX.stores = [row].concat((SVX.stores || []).slice(1));
+        }
+        toast(t("set.saved"));
+      })
+      .catch((e) => { if (typeof svxErrorToast === "function") svxErrorToast(e); });
+    return;
+  }
   toast(t("set.saved"));
 }
 
@@ -24522,7 +25141,7 @@ function syncPosMini() {
 function choosePlan(id) {
   const plan = state.plans.find((p) => p.id === id);
   if (!plan) return;
-  if (!isOwner()) { toast(t("plan.staff_locked"), "warn"); return; }
+  if (!isStoreOwner()) { toast(t("plan.staff_locked"), "warn"); return; }
   state.plans.forEach((p) => { p.current = p.id === id; });
   state.business.plan = id;
   save();
@@ -24534,7 +25153,7 @@ function choosePlan(id) {
 function payPlan(id) {
   const plan = state.plans.find((p) => p.id === id);
   if (!plan) return;
-  if (!isOwner()) { toast(t("plan.staff_locked"), "warn"); return; }
+  if (!isStoreOwner()) { toast(t("plan.staff_locked"), "warn"); return; }
   const m = payMethod(ui.payMethod || "card");
   const period = ui.planPeriod || "monthly";
   const sum = period === "weekly" ? plan.weekly : period === "yearly" ? plan.yearly : plan.price;
@@ -24552,9 +25171,13 @@ function payPlan(id) {
 /* Yangi xodim: haqiqiy hisobda serverga yoziladi (u o'zi shu email bilan kiradi),
    demo rejimda qurilmadagi ro'yxatga qo'shiladi. */
 async function addStaff() {
-  if (!isOwner()) { toast(t("plan.staff_locked"), "warn"); return; }
+  if (!isStoreOwner()) { toast(t("plan.staff_locked"), "warn"); return; }
   const val = (id) => String((document.getElementById(id) || {}).value || "").trim();
-  const name = val("stf-name"), email = val("stf-email"), pass = val("stf-pass"), role = val("stf-role") || "operator";
+  const name = val("stf-name"), email = val("stf-email"), pass = val("stf-pass");
+  /* faqat egasidan boshqa 4 ta rol qabul qilinadi (menejer, operator, kassir, omborchi) */
+  const allowed = assignableRoleIds();
+  const picked = val("stf-role");
+  const role = allowed.indexOf(picked) >= 0 ? picked : (allowed.indexOf("operator") >= 0 ? "operator" : allowed[0]);
   if (!name) { toast(t("prod.intake.need_name"), "err"); return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { toast(t("auth.need_email"), "err"); return; }
   if (pass.length < 6) { toast(t("auth.need_pass"), "err"); return; }
@@ -24564,7 +25187,7 @@ async function addStaff() {
     try {
       await apiFetch(API_V1 + "/stores/" + encodeURIComponent(SVX.storeCode) + "/team", {
         method: "POST", store: false,
-        body: { full_name: name, email: email, role: role === "cashier" ? "cashier" : "operator", password: pass }
+        body: { full_name: name, email: email, role: role, password: pass }
       });
       await svxLoadTeam();
       closeModal(); render();
@@ -24957,7 +25580,6 @@ function onClick(e) {
     case "lang": setLang(el.getAttribute("data-lang"), el); break;
     /* ---------------- ovozli suhbat (Voice Mode) ---------------- */
     case "voice_open": openVoice(); break;
-    case "voice_close": closeVoice(); break;
     case "voice_tap": voiceTap(); break;
     case "auth_signin": submitAuth(); break;
     /* rol tanlash va demo xodim ma'lumotlarini to'ldirish */
@@ -25507,12 +26129,37 @@ function onClick(e) {
       openModal(intakeModal());
       bindDrop();
       break;
-    /* ✨ AI orqali qo'shish — rasm + suhbat bilan mahsulot qoralasi */
+    /* ✨ AI orqali qo'shish — rasm + suhbat bilan mahsulot qoralasi.
+       Bitta oyna: Matn va Ovoz rejimi (Macho #44395). */
     case "aia_open":
-      aiaResetState();
-      openModal(aiAddModal());
-      aiaBindDrop();
-      aiaScrollLog();
+      openAiPanel("text");
+      break;
+    /* 🎤 Ovozli rejim — o'sha oynani ovoz bilan ochadi (alohida ekran yo'q) */
+    case "voice_open":
+      openAiPanel("voice");
+      break;
+    case "aia_mode":
+      aiaSetMode(el.getAttribute("data-mode"));
+      break;
+    /* kichraytirish: oyna tepaga yig'iladi, ovoz sessiyasi davom etadi (#44455) */
+    case "aia_min":
+      aiaMinimize();
+      break;
+    case "aia_restore":
+      aiaRestore();
+      break;
+    case "aia_min_close":
+      aiMinClose();
+      break;
+    case "voice_retry":
+      voiceRetry();
+      break;
+    case "voice_mute":
+      voiceToggleMute();
+      break;
+    case "voice_text_send":
+      if (e && e.preventDefault) e.preventDefault();
+      voiceSendText();
       break;
     case "aia_file": {
       const f = document.getElementById("aia-file");
@@ -25719,7 +26366,7 @@ function onClick(e) {
     }
     case "plan": {
       const id = el.getAttribute("data-id");
-      if (!isOwner()) { toast(t("plan.staff_locked"), "warn"); break; }
+      if (!isStoreOwner()) { toast(t("plan.staff_locked"), "warn"); break; }
       ui.payPlanId = id; ui.payMethod = ui.payMethod || "card";
       /* haqiqiy hisob: karta + noyob summa ko'rsatmasi (HumoCard / Card Xabar) */
       if (isLiveAccount()) { startPlanBankPayment(id); break; }
@@ -26525,7 +27172,6 @@ function onKey(e) {
     }
     if (ui.authed && !ui.modal) { e.preventDefault(); openModal(searchModal()); return; }
   }
-  if (e.key === "Escape" && ui.voiceOpen) { closeVoice(); return; }
   if (e.key === "Escape" && ui.modal) { closeModal(); return; }
   /* data-act qo'yilgan div (masalan, do'kon almashtirgich) klaviaturadan ham ochiladi */
   if ((e.key === "Enter" || e.key === " ") && e.target && e.target.getAttribute && e.target.getAttribute("data-act")
@@ -26583,10 +27229,24 @@ function boot() {
   if (__booted) return;
   __booted = true;
   state = load();
+  /* Jonli hisob, lekin sessiya (token) yo'q: panelni eski yoki demo ma'lumot bilan
+     ochmaymiz — foydalanuvchi qayta kiradi. Aks holda u kiritgan narsa faqat
+     brauzerda qolib, keyingi kirishda «yo'qoladi» (Macho, 2026-12-02). */
+  if (store.get(LS_AUTH) === "1" && state && state.live &&
+      typeof svxRemembered === "function" && !svxRemembered()) {
+    store.set(LS_AUTH, "0");
+    ui.authed = false;
+    ui.authMode = "signin";
+    ui.authView = "land";
+    ui.authStep = "form";
+  }
   /* eski saqlangan «ulangan» integratsiyalar tozalanadi (faqat telegram bot haqiqiy) */
   if (typeof svxNormalizeConnectors === "function") { try { svxNormalizeConnectors(); } catch (e) {} }
   /* eslab qolingan jonli sessiya (JWT) bo'lsa — serverdan ma'lumot fonda yangilanadi */
   if (typeof svxBoot === "function") { try { svxBoot(); } catch (e) {} }
+  /* Render bepul rejasi uxlab qolmasin: mikrofonni bosganda emas, ilova
+     ochilishidanoq server uyg'otiladi (#44373). Bloklamaydi. */
+  if (typeof svxPrewarmStart === "function") { try { svxPrewarmStart(); } catch (e) {} }
   const rawHash = (location.hash || "").replace(/^#\/?/, "");
   const adminTab = adminTabFromHash(rawHash);
   const h = canonPage(adminTab ? "admin" : rawHash);
@@ -26651,51 +27311,395 @@ function boot() {
 document.addEventListener("DOMContentLoaded", boot);
 if (document.readyState === "complete" || document.readyState === "interactive") boot();
 
+/* ============================================================
+   SAVRIX — birinchi ekran (onboarding): 15 kun bepul yoki pullik tarif
+   Macho #44609 / #44620: ro'yxatdan o'tgach Panelga to'g'ridan-to'g'ri
+   kirilmaydi. Ikki qadam: yo'lni tanlash → (pullik bo'lsa) tariflar sahifasi
+   va mavjud to'lov oynasi. Tariflar Grok'dagi tab mexanizmi namunasida,
+   lekin SAVRIX dizayni va narxlari bilan (Free ko'rsatilmaydi).
+   ============================================================ */
+
+/* Server bilan bir xil: `subscription.TRIAL_DAYS` */
+const OB_TRIAL_DAYS = 15;
+/* pullik yo'lda ko'rsatiladigan tariflar — Free faqat Super-Admin panelida */
+const OB_PLANS = ["start", "business", "pro", "enterprise"];
+/* mijoz ko'radigan tariflar sahifasida tavsiya etilgan tarif */
+const OB_RECOMMENDED = "start";
+
+const OB = {
+  step: "choose",          /* choose | plans */
+  planId: "start",
+  period: "monthly",
+  busy: false,
+  err: ""
+};
+const OB_CACHE_KEY = "asa.svx.onboard";
+
+/* ---------------- matnlar (uz / en / ru) ---------------- */
+Object.assign(I18N.uz, {
+  "ob.head": "SAVRIX bilan biznesingizni rivojlantiring!",
+  "ob.sub": "Boshlash uchun yo'lni tanlang — imkoniyatlardan bugunoq foydalaning.",
+  "ob.trial": "15 kun bepul sinash",
+  "ob.trial_note": "Karta talab qilinmaydi",
+  "ob.trial_cta": "15 kun bepul boshlash",
+  "ob.paid": "Pullik tarif sotib olish",
+  "ob.paid_note": "Barcha imkoniyatlar darhol ochiladi",
+  "ob.paid_cta": "Tariflarni ko'rish",
+  "ob.from": "{{sum}} so'mdan / oy",
+  "ob.rec": "Tavsiya etiladi",
+  "ob.plans_title": "Tariflar",
+  "ob.plans_sub": "Biznesingizga mos tarifni tanlang.",
+  "ob.get_started": "Boshlash uchun:",
+  "ob.replies": "Oyiga {{n}} ta AI javob",
+  "ob.month": "so'm · oyiga",
+  "ob.year": "so'm · yiliga",
+  "ob.year_month": "{{sum}} so'm / oy",
+  "ob.save": "−20%",
+  "ob.choose": "{{plan}}ni tanlash",
+  "ob.ent_price": "Individual narx",
+  "ob.ent_sub": "Hajmingizga qarab hisoblanadi.",
+  "ob.contact": "Bog'lanish",
+  "ob.pay_note": "To'lov tasdiqlangach tarif darhol faollashadi.",
+  "ob.back": "Orqaga",
+  "ob.busy": "Yuklanmoqda…",
+  "ob.trial_started": "15 kunlik bepul sinov boshlandi",
+  "ob.err_net": "Serverga ulanib bo'lmadi — qayta urinib ko'ring.",
+  "ob.err_done": "Tarif allaqachon tanlangan."
+});
+Object.assign(I18N.en, {
+  "ob.head": "Grow your business with SAVRIX!",
+  "ob.sub": "Choose how to start — use the platform today.",
+  "ob.trial": "Try free for 15 days",
+  "ob.trial_note": "No card required",
+  "ob.trial_cta": "Start free for 15 days",
+  "ob.paid": "Buy a paid plan",
+  "ob.paid_note": "Every feature opens right away",
+  "ob.paid_cta": "See plans",
+  "ob.from": "from {{sum}} so'm / mo",
+  "ob.rec": "Recommended",
+  "ob.plans_title": "Plans",
+  "ob.plans_sub": "Pick the plan that fits your business.",
+  "ob.get_started": "Get started with:",
+  "ob.replies": "{{n}} AI replies per month",
+  "ob.month": "so'm · monthly",
+  "ob.year": "so'm · yearly",
+  "ob.year_month": "{{sum}} so'm / mo",
+  "ob.save": "−20%",
+  "ob.choose": "Choose {{plan}}",
+  "ob.ent_price": "Custom price",
+  "ob.ent_sub": "Based on your volume.",
+  "ob.contact": "Contact us",
+  "ob.pay_note": "The plan activates as soon as the payment is confirmed.",
+  "ob.back": "Back",
+  "ob.busy": "Loading…",
+  "ob.trial_started": "Your 15-day free trial has started",
+  "ob.err_net": "Could not reach the server — please try again.",
+  "ob.err_done": "The plan has already been chosen."
+});
+Object.assign(I18N.ru, {
+  "ob.head": "Развивайте бизнес вместе с SAVRIX!",
+  "ob.sub": "Выберите, как начать — пользуйтесь платформой уже сегодня.",
+  "ob.trial": "15 дней бесплатно",
+  "ob.trial_note": "Карта не нужна",
+  "ob.trial_cta": "Начать 15 дней бесплатно",
+  "ob.paid": "Купить платный тариф",
+  "ob.paid_note": "Все возможности открываются сразу",
+  "ob.paid_cta": "Смотреть тарифы",
+  "ob.from": "от {{sum}} сум / мес",
+  "ob.rec": "Рекомендуем",
+  "ob.plans_title": "Тарифы",
+  "ob.plans_sub": "Выберите тариф под ваш бизнес.",
+  "ob.get_started": "Начать с:",
+  "ob.replies": "{{n}} ответов AI в месяц",
+  "ob.month": "сум · в месяц",
+  "ob.year": "сум · в год",
+  "ob.year_month": "{{sum}} сум / мес",
+  "ob.save": "−20%",
+  "ob.choose": "Выбрать {{plan}}",
+  "ob.ent_price": "Индивидуальная цена",
+  "ob.ent_sub": "Зависит от объёма.",
+  "ob.contact": "Связаться",
+  "ob.pay_note": "Тариф включается сразу после подтверждения оплаты.",
+  "ob.back": "Назад",
+  "ob.busy": "Загрузка…",
+  "ob.trial_started": "Пробный период на 15 дней начался",
+  "ob.err_net": "Нет связи с сервером — попробуйте ещё раз.",
+  "ob.err_done": "Тариф уже выбран."
+});
+
+/* ---------------- holat ---------------- */
+function obRow() {
+  if (typeof SVX === "undefined" || !SVX.live || !SVX.token) return null;
+  if (SVX.user && SVX.user.is_superadmin) return null;
+  const list = SVX.stores || [];
+  if (!list.length) return null;
+  return list.find((s) => s.store_code === SVX.storeCode) || list[0] || null;
+}
+function obCache(value) {
+  if (typeof svxLS !== "function") return;
+  svxLS(OB_CACHE_KEY, value === null ? null : value ? "1" : "0");
+}
+/* Birinchi ekran faqat yangi do'konda: server `onboarding_required` beradi */
+function onboardPending() {
+  const row = obRow();
+  if (!row) {
+    /* eslab qolingan sessiya hali /auth/me javobini kutmoqda — oxirgi holat */
+    return typeof svxLS === "function" && svxLS(OB_CACHE_KEY) === "1";
+  }
+  if (row.role && row.role !== "owner") return false;
+  if (row.onboarding_required === undefined) return false; /* eski server */
+  const done = !row.onboarding_required;
+  obCache(!done);
+  return !done;
+}
+function obPlan(id) {
+  return (state.plans || []).find((p) => p.id === id) || null;
+}
+function obPrice(plan, period) {
+  if (!plan) return 0;
+  return period === "yearly" ? (plan.yearly || Math.round((plan.price || 0) * 0.8)) : (plan.price || 0);
+}
+
+/* ---------------- 1-qadam: yo'lni tanlash ---------------- */
+function obChooseHTML() {
+  const start = obPlan("start");
+  const fromPrice = start ? fmtNum(start.price) : "49 900";
+  return '<div class="ob-wrap">' +
+    '<header class="ob-head"><img class="ob-logo" src="assets/savrix-logo.png" alt="SAVRIX" height="26" decoding="async" onerror="this.remove()">' +
+      '</header>' +
+    '<h1 class="ob-h1">' + esc(t("ob.head")) + "</h1>" +
+    '<p class="ob-sub">' + esc(t("ob.sub")) + "</p>" +
+    '<div class="ob-opts">' +
+      '<button type="button" class="ob-opt ob-opt-trial" data-act="ob_trial">' +
+        '<span class="ob-opt-top"><b>' + esc(t("ob.trial")) + '</b><span class="ob-chip">' + esc(t("ob.rec")) + "</span></span>" +
+        '<span class="ob-price"><b>0</b><span>' + esc(CUR[state.lang] || "so'm") + "</span></span>" +
+        '<span class="ob-opt-note">' + icon("check", 13) + esc(t("ob.trial_note")) + "</span>" +
+        '<span class="ob-opt-cta">' + esc(t("ob.trial_cta")) + icon("chevright", 15) + "</span>" +
+      "</button>" +
+      '<button type="button" class="ob-opt" data-act="ob_plans">' +
+        '<span class="ob-opt-top"><b>' + esc(t("ob.paid")) + "</b></span>" +
+        '<span class="ob-price"><b>' + esc(fromPrice) + "</b><span>" + esc(CUR[state.lang] || "so'm") + " / " + esc(t("plan.word.month")) + "</span></span>" +
+        '<span class="ob-opt-note">' + icon("check", 13) + esc(t("ob.paid_note")) + "</span>" +
+        '<span class="ob-opt-cta ghost">' + esc(t("ob.paid_cta")) + icon("chevright", 15) + "</span>" +
+      "</button>" +
+    "</div>" +
+    (OB.err ? '<p class="ob-err" role="alert">' + esc(OB.err) + "</p>" : "") +
+  "</div>";
+}
+
+/* ---------------- 2-qadam: tariflar (Grok tab mexanizmi) ---------------- */
+function obTabsHTML() {
+  return '<div class="ob-tabs" role="tablist" aria-label="' + esc(t("ob.plans_title")) + '">' +
+    OB_PLANS.map((id) =>
+      '<button type="button" role="tab" class="ob-tab' + (OB.planId === id ? " on" : "") + '"' +
+        ' aria-selected="' + (OB.planId === id ? "true" : "false") + '" data-act="ob_plan" data-id="' + id + '">' +
+        esc(id === "enterprise" ? "Enterprise" : t("planname." + id)) + "</button>").join("") +
+    "</div>";
+}
+function obPeriodsHTML(plan) {
+  const month = plan.price || 0;
+  const year = plan.yearly || Math.round(month * 0.8);
+  return '<div class="ob-periods">' +
+    '<button type="button" class="ob-period' + (OB.period === "monthly" ? " on" : "") + '" data-act="ob_period" data-p="monthly">' +
+      '<b>' + esc(fmtNum(month)) + "</b><span>" + esc(t("ob.month")) + "</span></button>" +
+    '<button type="button" class="ob-period' + (OB.period === "yearly" ? " on" : "") + '" data-act="ob_period" data-p="yearly">' +
+      '<b>' + esc(fmtNum(year * 12)) + "</b><span>" + esc(t("ob.year")) + "</span>" +
+      '<i>' + esc(t("ob.year_month", { sum: fmtNum(year) })) + "</i><em>" + esc(t("ob.save")) + "</em></button>" +
+    "</div>";
+}
+function obPlansHTML() {
+  const id = OB_PLANS.indexOf(OB.planId) >= 0 ? OB.planId : "start";
+  const plan = id === "enterprise" ? null : obPlan(id);
+  const body = id === "enterprise"
+    ? '<div class="ob-panel">' +
+        '<div class="ob-panel-h"><span class="ob-k">' + esc(t("ob.get_started")) + '</span></div>' +
+        '<div class="ob-ent"><b>' + esc(t("ob.ent_price")) + "</b><span>" + esc(t("ob.ent_sub")) + "</span></div>" +
+        '<a class="btn btn-primary btn-block ob-cta" href="mailto:support@savrix.uz">' + icon("spark", 15) + esc(t("ob.contact")) + "</a>" +
+      "</div>"
+    : '<div class="ob-panel">' +
+        '<div class="ob-panel-h"><span class="ob-k">' + esc(t("ob.get_started")) + "</span>" +
+          (id === OB_RECOMMENDED ? '<span class="ob-chip">' + esc(t("ob.rec")) + "</span>" : "") + "</div>" +
+        '<ul class="ob-feats">' + (plan ? plan.features : []).map((f) =>
+          "<li>" + icon("check", 14) + "<span>" + esc(t(f)) + "</span></li>").join("") + "</ul>" +
+        obPeriodsHTML(plan) +
+        '<button type="button" class="btn btn-primary btn-block ob-cta' + (OB.busy ? " is-busy" : "") + '" data-act="ob_buy" data-id="' + id + '"' +
+          (OB.busy ? ' disabled aria-busy="true"' : "") + ">" +
+          esc(OB.busy ? t("ob.busy") : t("ob.choose", { plan: t("planname." + id) })) + "</button>" +
+        '<p class="ob-note">' + icon("shield", 12) + "<span>" + esc(t("ob.pay_note")) + "</span></p>" +
+        (OB.err ? '<p class="ob-err" role="alert">' + esc(OB.err) + "</p>" : "") +
+      "</div>";
+  return '<div class="ob-wrap">' +
+    '<header class="ob-head"><img class="ob-logo" src="assets/savrix-logo.png" alt="SAVRIX" height="26" decoding="async" onerror="this.remove()">' +
+      '</header>' +
+    '<button type="button" class="ob-back" data-act="ob_back">' + icon("chevleft", 14) + esc(t("ob.back")) + "</button>" +
+    '<h1 class="ob-h1">' + esc(t("ob.plans_title")) + "</h1>" +
+    '<p class="ob-sub">' + esc(t("ob.plans_sub")) + "</p>" +
+    obTabsHTML() +
+    body +
+  "</div>";
+}
+function onboardHTML() {
+  return '<div class="ob" data-step="' + OB.step + '">' +
+    '<div class="ob-glow" aria-hidden="true"></div>' +
+    (OB.step === "plans" ? obPlansHTML() : obChooseHTML()) +
+  "</div>";
+}
+
+/* ---------------- server bilan ishlash ---------------- */
+function obApplyRow(row) {
+  if (!row || typeof SVX === "undefined") return;
+  const list = SVX.stores || [];
+  const i = list.findIndex((s) => s.store_code === row.store_code);
+  if (i >= 0) list[i] = Object.assign({}, list[i], row);
+  else list.push(row);
+  SVX.stores = list;
+}
+async function obPost(body) {
+  const code = (typeof SVX !== "undefined" && SVX.storeCode) || "";
+  return apiFetch(API_V1 + "/stores/" + encodeURIComponent(code) + "/onboarding", {
+    method: "POST",
+    body: body,
+    store: false
+  });
+}
+function obFinishTrial(row) {
+  obApplyRow(row);
+  obCache(false);
+  OB.busy = false;
+  OB.err = "";
+  if (typeof svxLoadData === "function") svxLoadData({ render: true, silent: true });
+  render();
+  toast(t("ob.trial_started"), "", true);
+}
+async function obStartTrial() {
+  if (OB.busy) return;
+  OB.busy = true;
+  OB.err = "";
+  render();
+  try {
+    const row = await obPost({ choice: "trial" });
+    obFinishTrial(row);
+  } catch (e) {
+    OB.busy = false;
+    OB.err = e && e.code === "onboarding_done" ? t("ob.err_done") : (e && e.message) || t("ob.err_net");
+    render();
+  }
+}
+/* Pullik yo'l: tanlov saqlanadi → mavjud to'lov oynasi (karta + summa) */
+async function obBuyPlan(planId) {
+  if (OB.busy) return;
+  if (OB_PLANS.indexOf(planId) < 0 || planId === "enterprise") return;
+  OB.busy = true;
+  OB.err = "";
+  render();
+  try {
+    const row = await obPost({ choice: "paid", plan: planId, period: OB.period === "yearly" ? "yearly" : "monthly" });
+    obApplyRow(row);
+    obCache(false);
+    OB.busy = false;
+    ui.planPeriod = OB.period === "yearly" ? "yearly" : "monthly";
+    render();
+    if (typeof startPlanBankPayment === "function" && typeof isLiveAccount === "function" && isLiveAccount()) {
+      startPlanBankPayment(planId);
+    } else {
+      if (typeof toast === "function") toast(t("ob.pay_note"), "warn");
+    }
+  } catch (e) {
+    OB.busy = false;
+    OB.err = e && e.code === "onboarding_done" ? t("ob.err_done") : (e && e.message) || t("ob.err_net");
+    render();
+  }
+}
+
+/* ---------------- klaviatura va bosishlar ---------------- */
+document.addEventListener("click", (e) => {
+  const el = e.target.closest ? e.target.closest("[data-act]") : null;
+  if (!el) return;
+  const act = el.getAttribute("data-act");
+  if (!act || act.indexOf("ob_") !== 0) return;
+  if (!document.querySelector(".ob")) return;
+  e.preventDefault();
+  if (act === "ob_trial") { obStartTrial(); return; }
+  if (act === "ob_plans") { OB.step = "plans"; OB.err = ""; render(); return; }
+  if (act === "ob_back") { OB.step = "choose"; OB.err = ""; render(); return; }
+  if (act === "ob_plan") { OB.planId = el.getAttribute("data-id") || "start"; OB.err = ""; render(); return; }
+  if (act === "ob_period") { OB.period = el.getAttribute("data-p") === "yearly" ? "yearly" : "monthly"; render(); return; }
+  if (act === "ob_buy") { obBuyPlan(el.getAttribute("data-id") || OB.planId); return; }
+});
+
+/* render() onboardingni chizgandan keyin chaqiriladi */
+function afterOnboard() {
+  const first = document.querySelector('.ob [data-act="ob_plan"].on') || document.querySelector(".ob .ob-cta");
+  if (first && OB.step === "plans") { try { first.focus({ preventScroll: true }); } catch (e) {} }
+  window.scrollTo(0, 0);
+}
+
 /* ============================================================================
    «SAVRIX AI — Jonli suhbat» — OpenAI Realtime API, WebRTC
    ---------------------------------------------------------------------------
-   Bitta bosish — haqiqiy jonli telefon suhbati. Eski MediaRecorder → /ai/transcribe
-   → /ai/chat → /ai/tts zanjiri **olib tashlandi**: endi ovoz brauzerdan
-   to'g'ridan-to'g'ri OpenAI Realtime sessiyasiga (WebRTC) ketadi va modelning
-   ovozi ham shu media oqimida qaytadi. Hech qanday `speechSynthesis`, hech
-   qanday soxta/demo javob yo'q.
+   ✨ SAVRIX AI oynasining ichida ikki rejim bor: **Matn** va **Ovoz**. Ikkisi
+   bitta modal — alohida tugma, alohida ekran yo'q (Macho #44395).
 
-   Oqim:
-     bosish → mikrofon → POST /ai/realtime/session (server kalit bilan)
+   Oqim (mikrofon bosilganda):
+     getUserMedia  ─┐                            (ikkisi PARALLEL — #44373)
+     POST /ai/realtime/session ─┘
        → RTCPeerConnection + `oai-events` data channel
        → SDP offer → https://api.openai.com/v1/realtime/calls (ek_… secret)
        → answer → server VAD gapiradi/tinglaydi, ustidan gapirsa to'xtaydi
 
    * **Kalit brauzerga chiqmaydi** — faqat qisqa muddatli `ek_…` secret.
-   * **Tool'lar** data channel'dan `POST /ai/realtime/tool` ga boradi va shu
-     do'konning haqiqiy bazasidan javob oladi. Narx/o'chirish/bekor qilish kabi
-     amallar serverda tasdiq tokeni bilan qo'riqlanadi — model «Tasdiqlaysizmi?»
-     deb so'ramaguncha hech narsa o'zgarmaydi.
-   * **Matn ham** ishlaydi: pastdagi maydon `conversation.item.create` yuboradi.
-   * Holatlar ko'rinadi: ulanmoqda / tinglayapman / o'ylayapman / gapiryapman /
-     xato. Mikrofonni o'chirish va suhbatni tugatish tugmalari bor.
-   * iPhone Safari: `<audio autoplay playsinline>` — birinchi bosish ichida
-     yaratiladi, shuning uchun iOS ovozni bloklamaydi.
+   * **Tool'lar** data channel'dan `POST /ai/realtime/tool` ga boradi.
+   * **Hech qanday cheksiz kutish yo'q**: sessiya 12 s, SDP 12 s, ulanish 15 s
+     qo'riqchisi. Xato bo'lsa — aniq matn, «Qayta urinish» va «Matn rejimida
+     davom etish» tugmalari shu oynada chiqadi.
+   * **Vaqt loglari** (item 6–7): gapirish tugashi → javob boshlanishi → birinchi
+     audio → javob tugashi; tarmoq/API vaqtlari alohida. Konsolda
+     `[SAVRIX voice]`, `window.__svxVoice` da saqlanadi, oynada kichik qatorda
+     ko'rsatiladi.
    ========================================================================== */
 
 const VOICE_LANGS = { uz: "uz", en: "en", ru: "ru" };
+/*: Ilova bo'limlari — AI qaysi sahifada ekanini biladi va `navigate_to` bilan ochadi (#44490).
+   Nomlar serverdagi NAV_SECTIONS bilan bir xil bo'lishi kerak. */
+const VOICE_SECTIONS = {
+  dashboard: "Panel",
+  inbox: "Chat",
+  pos: "Kassa",
+  products: "Mahsulotlar va Ombor",
+  orders: "Buyurtmalar",
+  payments: "To'lovlar",
+  delivery: "Yetkazib berish",
+  analytics: "Analitika",
+  ai: "AI sozlamalari",
+  connectors: "Integratsiyalar",
+  settings: "Sozlamalar"
+};
 /*: suhbat tugagach serverga yuboriladigan eng katta daqiqa (xavfsizlik) */
 const VOICE_MAX_REPORT_S = 3600;
+/*: hech qanday so'rov 12 s dan uzoq kutilmaydi (#44373 item 8) */
+const VOICE_TIMEOUT_MS = 12000;
+/*: ulanish qo'riqchisi: data channel 15 s da ochilmasa — xato */
+const VOICE_WATCHDOG_MS = 15000;
 
 /*: bitta jonli sessiya — RTCPeerConnection, data channel, mikrofon, audio */
 let VOICE_RT = null;
-let VOICE_FAB_TIMER = null;
 /*: model ovozi chiqadigan `<audio>` — iOS uni birinchi bosish ichida ko'rishi shart */
 let VOICE_OUT = null;
+/*: o'lchangan vaqtlar (oxirgi 40 navbat) — hisobot va konsol uchun */
+const VOICE_TIMINGS = [];
+/*: jonli suhbat taymeri (har soniyada) */
+let VOICE_TICK = null;
 
 function voiceState() {
   if (!ui.voice) {
-    ui.voice = { msgs: [], status: "idle", line: "", notice: "", muted: false, text: "", busy: false };
+    ui.voice = {
+      msgs: [], status: "idle", line: "", notice: "", muted: false, text: "", busy: false,
+      code: "", retry: false, lat: ""
+    };
   }
   if (!ui.voice.msgs) ui.voice.msgs = [];
   return ui.voice;
 }
-function voiceScreenOpen() { return !!ui.voiceOpen; }
 function voiceLive() { return typeof SVX !== "undefined" && SVX.live && SVX.token; }
 function voiceLang() { return VOICE_LANGS[(state && state.lang) || "uz"] || "uz"; }
 function voiceSupported() {
@@ -26703,22 +27707,90 @@ function voiceSupported() {
     !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
 }
 
-/* ---------- ekran ------------------------------------------------------- */
-function voiceScreenHTML() {
+/* ---------- vaqt o'lchovi -------------------------------------------------- */
+function voiceNow() {
+  return (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+}
+function voiceMs(from, to) {
+  if (from == null || to == null) return null;
+  return Math.round(to - from);
+}
+function voiceSec(ms) {
+  if (ms == null) return "—";
+  const v = Math.round(ms) / 1000;
+  return (v < 10 ? v.toFixed(1) : String(Math.round(v))).replace(".", ",") + " s";
+}
+/* Jonli suhbat taymerи — 0:41 (Pickle qo'ng'iroq ekranidek) */
+function voiceElapsedText() {
+  const rt = VOICE_RT;
+  if (!rt || !rt.startedAt) return "";
+  const sec = Math.max(0, Math.floor((Date.now() - rt.startedAt) / 1000));
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return m + ":" + (s < 10 ? "0" + s : String(s));
+}
+function voiceTickStart() {
+  if (VOICE_TICK) return;
+  VOICE_TICK = setInterval(function () {
+    const txt = voiceElapsedText();
+    const el = document.getElementById("voice-time");
+    if (el) { el.textContent = txt; if (txt) el.removeAttribute("hidden"); }
+    if (typeof aiMinPaint === "function") { try { aiMinPaint(); } catch (e) {} }
+  }, 1000);
+}
+function voiceTickStop() {
+  if (VOICE_TICK) { clearInterval(VOICE_TICK); VOICE_TICK = null; }
+}
+/* Har bir bosqich konsolga va `window.__svxVoice` ga yoziladi (#44373 item 6–7) */
+function voiceRecord(kind, data) {
+  const row = Object.assign({ at: new Date().toISOString(), kind: kind }, data || {});
+  VOICE_TIMINGS.push(row);
+  if (VOICE_TIMINGS.length > 40) VOICE_TIMINGS.shift();
+  try { window.__svxVoice = VOICE_TIMINGS; } catch (e) {}
+  try {
+    if (typeof console !== "undefined" && console.info) console.info("[SAVRIX voice] " + kind, row);
+  } catch (e) {}
+  return row;
+}
+function voiceLatSet(rt) {
   const v = voiceState();
-  return '<div class="voice-screen" id="voice-screen" role="dialog" aria-modal="true" aria-label="' + esc(t("voice.title")) + '">' +
-    '<div class="voice-top"><span class="voice-ttl">' + esc(t("voice.title")) + '</span>' +
-      '<button type="button" class="voice-x" data-act="voice_close" aria-label="' + esc(t("voice.end")) + '">' + icon("x", 18) + "</button></div>" +
-    '<div class="orb-wrap">' +
-      '<button type="button" class="orb' + (v.status === "idle" ? "" : " " + v.status) + '" id="voice-orb" data-act="voice_tap" aria-label="' + esc(t("voice.tap_end")) + '"></button>' +
-      '<span class="orb-ring" aria-hidden="true"></span>' +
-      '<span class="orb-ring" aria-hidden="true" style="animation-delay:.6s"></span>' +
+  if (!rt) { v.lat = ""; return; }
+  const parts = [];
+  if (rt.turn && rt.turn.ttfaMs != null) parts.push(t("voice.lat_answer", { a: voiceSec(rt.turn.ttfaMs) }));
+  if (rt.setup && rt.setup.totalMs != null) parts.push(t("voice.lat_setup", { a: voiceSec(rt.setup.totalMs) }));
+  v.lat = parts.length ? "⏱ " + parts.join(" · ") : "";
+}
+
+/* ---------- ekran (modal ichidagi ovoz paneli) --------------------------- */
+function voicePaneHTML() {
+  const v = voiceState();
+  return '<div class="aia-pane aia-pane-voice" id="voice-pane">' +
+    '<div class="voice-stage">' +
+      '<div class="orb-wrap">' +
+        '<span class="orb-orbit o1" aria-hidden="true"></span>' +
+        '<span class="orb-orbit o2" aria-hidden="true"></span>' +
+        '<button type="button" class="orb' + (v.status === "idle" ? "" : " " + v.status) + '" id="voice-orb" data-act="voice_tap" aria-label="' + esc(t("voice.tap_end")) + '"></button>' +
+        '<span class="orb-glow" aria-hidden="true"></span>' +
+      "</div>" +
+      '<span class="orb-reflect" aria-hidden="true"></span>' +
     "</div>" +
-    '<div class="voice-state" id="voice-state">' + esc(voiceStateText(v)) + "</div>" +
+    /* shisha holat kartasi (dizayn namunasi #44465) */
+    '<div class="voice-card" id="voice-card">' +
+      '<span class="vc-ic">' + icon("spark", 15) + "</span>" +
+      '<div class="vc-tx">' +
+        '<b id="voice-state">' + esc(voiceStateText(v)) + "</b>" +
+        '<span class="voice-lat" id="voice-lat"' + (v.lat ? "" : " hidden") + ">" + esc(v.lat || "") + "</span>" +
+        '<span class="voice-notice" id="voice-notice"' + (v.notice ? "" : " hidden") + ">" + esc(v.notice || "") + "</span>" +
+      "</div>" +
+      '<span class="vc-time" id="voice-time" hidden></span>' +
+    "</div>" +
     '<div class="voice-transcript" id="voice-transcript" aria-live="polite"></div>' +
     '<div class="voice-line" id="voice-line"' + (v.line ? "" : " hidden") + ">" + esc(v.line) + "</div>" +
-    '<div class="voice-notice" id="voice-notice"' + (v.notice ? "" : " hidden") + ">" + esc(v.notice) + "</div>" +
-    '<div class="voice-controls">' +
+    '<div class="voice-fix" id="voice-fix"' + (v.status === "error" ? "" : " hidden") + ">" +
+      '<button type="button" class="btn btn-primary btn-sm" data-act="voice_retry">' + icon("refresh", 14) + esc(t("voice.retry")) + "</button>" +
+      '<button type="button" class="btn btn-ghost btn-sm" data-act="aia_mode" data-mode="text">' + icon("edit", 14) + esc(t("voice.text_mode")) + "</button>" +
+    "</div>" +
+    '<div class="voice-controls" id="voice-controls">' +
       '<button type="button" class="voice-ctl' + (v.muted ? " off" : "") + '" id="voice-mute" data-act="voice_mute" aria-pressed="' + (v.muted ? "true" : "false") + '" aria-label="' + esc(v.muted ? t("voice.unmute") : t("voice.mute")) + '">' + icon("mic", 16) + "</button>" +
       '<form class="voice-text" id="voice-text-form" data-act="voice_text_send">' +
         '<input class="voice-text-in" id="voice-text" type="text" autocomplete="off" enterkeyhint="send" placeholder="' + esc(t("voice.text_ph")) + '" aria-label="' + esc(t("voice.text_ph")) + '">' +
@@ -26742,19 +27814,24 @@ function voiceStateText(v) {
 
 function voiceHintText(v) {
   if (!v) v = voiceState();
-  if (!VOICE_RT) return t("voice.hint");
+  if (!VOICE_RT) return v.status === "error" ? "" : t("voice.hint");
   if (v.muted) return t("voice.muted");
   if (v.status === "listening") return t("voice.live_hint");
   return t("voice.tap_end");
 }
 
-/* DOM ni joyida yangilaymiz — ekran qayta qurilmaydi (lipillash yo'q) */
+/* DOM ni joyida yangilaymiz — modal qayta qurilmaydi (lipillash yo'q) */
 function voicePaint() {
   const v = voiceState();
   const orb = document.getElementById("voice-orb");
   if (orb) orb.className = "orb" + (v.status === "idle" ? "" : " " + v.status);
   const st = document.getElementById("voice-state");
   if (st) st.textContent = voiceStateText(v);
+  const lat = document.getElementById("voice-lat");
+  if (lat) {
+    lat.textContent = v.lat || "";
+    if (v.lat) lat.removeAttribute("hidden"); else lat.setAttribute("hidden", "");
+  }
   const line = document.getElementById("voice-line");
   if (line) {
     /* transcript bor bo'lsa, satr ikki marta ko'rinmaydi */
@@ -26762,12 +27839,20 @@ function voicePaint() {
     line.textContent = show ? v.line : "";
     if (show) line.removeAttribute("hidden"); else line.setAttribute("hidden", "");
   }
-  const screen = document.getElementById("voice-screen");
-  if (screen) screen.classList.toggle("has-msgs", v.msgs.length > 0);
   const notice = document.getElementById("voice-notice");
   if (notice) {
     notice.textContent = v.notice || "";
     if (v.notice) notice.removeAttribute("hidden"); else notice.setAttribute("hidden", "");
+  }
+  const fix = document.getElementById("voice-fix");
+  if (fix) {
+    if (v.status === "error") fix.removeAttribute("hidden"); else fix.setAttribute("hidden", "");
+  }
+  /* «Matn rejimida davom etish» faqat rejim bilan bog'liq xatoda mazmunli */
+  const textBtn = document.querySelector('#voice-fix [data-act="aia_mode"]');
+  if (textBtn) {
+    const configIssue = v.code === "openai_not_configured" || v.code === "openai_auth_error" || v.code === "unsupported";
+    if (configIssue) textBtn.removeAttribute("hidden"); else textBtn.setAttribute("hidden", "");
   }
   const hint = document.getElementById("voice-hint");
   if (hint) {
@@ -26780,6 +27865,14 @@ function voicePaint() {
     mute.setAttribute("aria-pressed", v.muted ? "true" : "false");
     mute.setAttribute("aria-label", v.muted ? t("voice.unmute") : t("voice.mute"));
   }
+  const time = document.getElementById("voice-time");
+  if (time) {
+    const txt = VOICE_RT ? voiceElapsedText() : "";
+    time.textContent = txt;
+    if (txt) time.removeAttribute("hidden"); else time.setAttribute("hidden", "");
+  }
+  /* kichraytirilgan panel ham shu holatdan yangilanadi */
+  if (typeof aiMinPaint === "function") { try { aiMinPaint(); } catch (e) {} }
   voiceTranscriptPaint();
 }
 
@@ -26810,6 +27903,9 @@ function voiceTranscriptPaint() {
   const host = document.getElementById("voice-transcript");
   if (!host) return;
   const v = voiceState();
+  /* suhbat boshlandi — orb kichrayadi, javoblar uchun joy bo'shaydi */
+  const pane = document.getElementById("voice-pane");
+  if (pane) pane.classList.toggle("has-msgs", v.msgs.length > 0);
   const nodes = host.children;
   if (nodes.length !== v.msgs.length) {
     host.innerHTML = v.msgs.map(voiceMsgHTML).join("");
@@ -26842,10 +27938,14 @@ function voiceFail(code, fallback) {
     subscription_expired: "voice.sub_expired",
     ai_limit_reached: "voice.limit",
     mic_denied: "voice.mic_denied",
-    net: "voice.err_net"
+    timeout: "voice.err_timeout",
+    net: "voice.err_net",
+    network: "voice.err_net"
   };
   v.status = "error";
+  v.code = code || "";
   v.notice = t(map[code] || "") || fallback || t("voice.err_connect");
+  voiceRecord("error", { code: v.code || null, notice: v.notice });
   voicePaint();
 }
 
@@ -26854,38 +27954,57 @@ async function voiceStart() {
   const v = voiceState();
   if (VOICE_RT) return;
   if (!voiceLive()) { toast(t("rcpt.demo_only"), "warn"); return; }
-  if (!voiceSupported()) { voiceFail("", t("voice.unsupported")); return; }
+  if (!voiceSupported()) { voiceFail("unsupported", t("voice.unsupported")); return; }
 
   v.msgs = [];
   v.line = "";
   v.notice = "";
+  v.code = "";
   v.muted = false;
   v.busy = true;
+  v.lat = "";
   voiceSet("connecting");
 
-  let stream = null;
-  try {
-    stream = await navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
-    });
-  } catch (e) {
+  /* Server uyg'oq bo'lsin — mikrofon bosilganda Render sovuq start bo'lmasin */
+  if (typeof svxPrewarm === "function") { try { svxPrewarm(); } catch (e) {} }
+
+  /* (#44373) getYserMedia va sessiya so'rovi PARALLEL: mikrofon ruxsati bilan
+     Render javobi bir-birini kutmaydi. */
+  const t0 = voiceNow();
+  const micP = navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+  }).then(function (s) { return { stream: s, ms: voiceMs(t0, voiceNow()) }; },
+    function () { return { stream: null, ms: voiceMs(t0, voiceNow()) }; });
+  const sesP = svxRealtimeSession(voiceLang(), voiceSection()).then(function (s) {
+    return { session: s, ms: voiceMs(t0, voiceNow()) };
+  }, function (e) { return { error: e, ms: voiceMs(t0, voiceNow()) }; });
+
+  const results = await Promise.all([micP, sesP]);
+  const mic = results[0] || {};
+  const ses = results[1] || {};
+  const session = ses.session;
+
+  if (!session) {
+    if (mic.stream) voiceReleaseStream(mic.stream);
     v.busy = false;
+    const code = (ses.error && ses.error.code) || "net";
+    voiceRecord("session_failed", { ms: ses.ms, code: code });
+    voiceFail(code, (ses.error && ses.error.message) || t("voice.err_connect"));
+    return;
+  }
+  if (!mic.stream) {
+    v.busy = false;
+    /* sessiya ochildi-yu mikrofon yo'q: sessiyani yopamiz, xarajat yozilmaydi */
+    if (session.session_ref && typeof svxRealtimeUsage === "function") {
+      svxRealtimeUsage(session.session_ref, 0, 0).catch(function () {});
+    }
+    voiceRecord("mic_denied", { ms: mic.ms });
     voiceFail("mic_denied", t("voice.mic_denied"));
     return;
   }
 
-  let session;
-  try {
-    session = await svxRealtimeSession(voiceLang());
-  } catch (e) {
-    voiceReleaseStream(stream);
-    v.busy = false;
-    voiceFail((e && e.code) || "net", (e && e.message) || t("voice.err_connect"));
-    return;
-  }
-
   const rt = {
-    pc: null, dc: null, stream: stream, audio: null,
+    pc: null, dc: null, stream: mic.stream, audio: null,
     secret: session.client_secret || "",
     ref: session.session_ref || "",
     model: session.model || "",
@@ -26894,9 +28013,21 @@ async function voiceStart() {
     calls: {},
     assistant: "",
     assistantLive: false,
-    closed: false
+    connected: false,
+    closed: false,
+    watchdog: null,
+    setup: {
+      micMs: mic.ms,
+      sessionMs: ses.ms,
+      providerMs: session.provider_ms != null ? session.provider_ms : null,
+      serverMs: session.server_ms != null ? session.server_ms : null,
+      sdpMs: null,
+      totalMs: null
+    },
+    turn: null
   };
   VOICE_RT = rt;
+  voiceTickStart();
 
   try {
     const pc = new RTCPeerConnection({
@@ -26904,13 +28035,15 @@ async function voiceStart() {
     });
     rt.pc = pc;
 
-    /* modelning ovozi — oddiy media track (element openVoice'da ochilgan) */
+    /* modelning ovozi — oddiy media track (element rejim almashganda ochilgan) */
     rt.audio = voiceOutEl();
     pc.ontrack = function (ev) {
       try {
         rt.audio.srcObject = ev.streams[0];
         const p = rt.audio.play && rt.audio.play();
         if (p && p.catch) p.catch(function () { /* iOS: keyingi bosishda ochiladi */ });
+        rt.trackAt = voiceNow();
+        voiceRecord("remote_track", { setupMs: rt.setup.totalMs });
       } catch (e) { /* jim */ }
     };
 
@@ -26919,29 +28052,56 @@ async function voiceStart() {
       const s = pc.connectionState;
       if (s === "failed" || s === "disconnected") {
         voiceSet("error", t("voice.err_net"));
+        voiceState().retry = true;
       }
     };
 
     /* matn va hodisalar — `oai-events` data channel */
     const dc = pc.createDataChannel("oai-events");
     rt.dc = dc;
-    dc.onopen = function () { voiceSet("listening"); };
+    dc.onopen = function () {
+      rt.connected = true;
+      if (rt.watchdog) { clearTimeout(rt.watchdog); rt.watchdog = null; }
+      rt.setup.totalMs = voiceMs(t0, voiceNow());
+      voiceRecord("connected", {
+        session_api_ms: rt.setup.sessionMs,
+        provider_ms: rt.setup.providerMs,
+        server_ms: rt.setup.serverMs,
+        sdp_ms: rt.setup.sdpMs,
+        mic_ms: rt.setup.micMs,
+        total_ms: rt.setup.totalMs
+      });
+      voiceLatSet(rt);
+      voiceSet("listening");
+      /* AI darhol joriy bo'limni bilsin */
+      voicePushContext(true);
+    };
     dc.onmessage = function (ev) { voiceOnEvent(ev.data); };
     dc.onclose = function () {
-      if (!rt.closed && voiceScreenOpen()) voiceSet("error", t("voice.err_net"));
+      if (!rt.closed && voiceState().status !== "error") voiceSet("error", t("voice.err_net"));
     };
 
-    stream.getTracks().forEach(function (track) { pc.addTrack(track, stream); });
+    rt.stream.getTracks().forEach(function (track) { pc.addTrack(track, rt.stream); });
 
     const offer = await pc.createOffer();
     await pc.setLocalDescription(offer);
     await voiceIceDone(pc);
 
+    const sdpStart = voiceNow();
     const answer = await voiceSdp(rt, pc.localDescription.sdp);
+    rt.setup.sdpMs = voiceMs(sdpStart, voiceNow());
     await pc.setRemoteDescription({ type: "answer", sdp: answer });
+    voiceRecord("sdp_done", { sdp_ms: rt.setup.sdpMs, total_ms: voiceMs(t0, voiceNow()) });
 
     v.busy = false;
     voiceSet("listening");
+    /* qo'riqchi: 15 s ichida data channel ochilmasa — cheksiz «Ulanmoqda…» yo'q */
+    rt.watchdog = setTimeout(function () {
+      if (VOICE_RT !== rt || rt.connected || rt.closed) return;
+      voiceRecord("timeout", { stage: "connect", ms: voiceMs(t0, voiceNow()) });
+      voiceRelease();
+      voiceFail("timeout", t("voice.err_timeout"));
+    }, VOICE_WATCHDOG_MS);
   } catch (e) {
     voiceRelease();
     voiceFail((e && e.code) || "net", t("voice.err_connect"));
@@ -26961,18 +28121,30 @@ function voiceIceDone(pc) {
   });
 }
 
-/* SDP offer → OpenAI Realtime calls; javobda answer SDP */
+/* SDP offer → OpenAI Realtime calls; javobda answer SDP (12 s chegara) */
 async function voiceSdp(rt, offerSdp) {
-  const res = await fetch("https://api.openai.com/v1/realtime/calls", {
-    method: "POST",
-    body: offerSdp,
-    headers: {
-      Authorization: "Bearer " + rt.secret,
-      "Content-Type": "application/sdp"
-    },
-    mode: "cors",
-    cache: "no-store"
-  });
+  const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, VOICE_TIMEOUT_MS) : null;
+  let res;
+  try {
+    res = await fetch("https://api.openai.com/v1/realtime/calls", {
+      method: "POST",
+      body: offerSdp,
+      headers: {
+        Authorization: "Bearer " + rt.secret,
+        "Content-Type": "application/sdp"
+      },
+      mode: "cors",
+      cache: "no-store",
+      signal: ctrl ? ctrl.signal : undefined
+    });
+  } catch (e) {
+    const err = new Error(e && e.name === "AbortError" ? "timeout" : "sdp_network");
+    err.code = e && e.name === "AbortError" ? "timeout" : "net";
+    throw err;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
   if (!res.ok) {
     const text = await res.text().catch(function () { return ""; });
     const err = new Error(text || ("sdp_" + res.status));
@@ -26989,6 +28161,7 @@ function voiceOnEvent(raw) {
   if (!msg || !msg.type) return;
   const v = voiceState();
   const rt = VOICE_RT;
+  const now = voiceNow();
 
   switch (msg.type) {
     case "session.created":
@@ -26998,8 +28171,24 @@ function voiceOnEvent(raw) {
 
     case "input_audio_buffer.speech_started":
       /* foydalanuvchi gap boshladi — model gapirsa, u to'xtaydi */
-      if (rt) { rt.assistant = ""; rt.assistantLive = false; }
+      if (rt) {
+        rt.assistant = "";
+        rt.assistantLive = false;
+        rt.speechStartedAt = now;
+        rt.turn = { speechStartMs: null, speechEndMs: null, responseStartMs: null, firstAudioMs: null, doneMs: null };
+      }
       voiceSet("listening");
+      break;
+
+    case "input_audio_buffer.speech_stopped":
+      /* (#44373 item 6) — foydalanuvchi gapirishni tugatgan payt: tayanch nuqta */
+      if (rt) {
+        rt.speechStoppedAt = now;
+        if (!rt.turn) rt.turn = {};
+        rt.turn.speechEndMs = now;
+        voiceRecord("speech_stopped", { at_ms: Math.round(now) });
+      }
+      voiceSet("thinking");
       break;
 
     case "conversation.item.input_audio_transcription.completed":
@@ -27009,7 +28198,25 @@ function voiceOnEvent(raw) {
       break;
 
     case "response.created":
+      /* (#44373 item 6) — AI javob yaratishni boshladi */
+      if (rt) {
+        if (!rt.turn) rt.turn = {};
+        rt.turn.responseStartMs = now;
+        rt.turn.afterSpeechMs = voiceMs(rt.speechStoppedAt, now);
+      }
       voiceSet("thinking");
+      break;
+
+    case "response.output_audio.delta":
+      /* (#44373 item 6) — birinchi audio bo'lagi: foydalanuvchi eshitadigan lahza */
+      if (rt) {
+        if (!rt.turn) rt.turn = {};
+        if (rt.turn.firstAudioMs == null) {
+          rt.turn.firstAudioMs = now;
+          rt.turn.ttfaMs = voiceMs(rt.speechStoppedAt, now);
+          rt.turn.firstChunkAfterStartMs = voiceMs(rt.turn.responseStartMs, now);
+        }
+      }
       break;
 
     case "response.output_audio_transcript.delta":
@@ -27045,12 +28252,32 @@ function voiceOnEvent(raw) {
       break;
 
     case "response.done":
-      if (rt) { rt.turns += 1; rt.assistant = ""; rt.assistantLive = false; }
+      /* (#44373 item 6) — javob tugadi */
+      if (rt) {
+        if (!rt.turn) rt.turn = {};
+        rt.turn.doneMs = now;
+        rt.turn.totalMs = voiceMs(rt.speechStoppedAt, now);
+        voiceRecord("turn", {
+          turn: (rt.turns || 0) + 1,
+          speech_end_to_response_created_ms: rt.turn.afterSpeechMs,
+          speech_end_to_first_audio_ms: rt.turn.ttfaMs,
+          first_chunk_after_response_ms: rt.turn.firstChunkAfterStartMs,
+          speech_end_to_done_ms: rt.turn.totalMs,
+          session_api_ms: rt.setup.sessionMs,
+          sdp_ms: rt.setup.sdpMs
+        });
+        voiceLatSet(rt);
+        rt.turns += 1;
+        rt.assistant = "";
+        rt.assistantLive = false;
+        rt.turn = null;
+      }
       v.line = "";
       voiceSet("listening");
       break;
 
     case "error":
+      voiceRecord("provider_error", { message: (msg.error && msg.error.message) || "" });
       voiceSet("error", (msg.error && msg.error.message) || t("voice.err_connect"));
       break;
   }
@@ -27071,6 +28298,12 @@ function voiceRunTool(msg) {
   svxRealtimeTool(name, args, rt.ref).then(function (out) {
     if (!rt.dc || rt.dc.readyState !== "open") return;
     const payload = out || {};
+    /* «Men ochib berdim»: navigate_to — AI bo'limni o'zi ochadi (#44490) */
+    const nav = payload && payload.result && payload.result.navigate;
+    if (nav) {
+      voiceRecord("navigate", { section: nav });
+      try { if (typeof go === "function") go(nav); } catch (e) { /* jim */ }
+    }
     rt.dc.send(JSON.stringify({
       type: "conversation.item.create",
       item: {
@@ -27101,12 +28334,16 @@ function voiceSendText() {
   const text = String((input && input.value) || "").trim();
   if (!text) return;
   if (!VOICE_RT || !VOICE_RT.dc || VOICE_RT.dc.readyState !== "open") {
+    /* jonli sessiya yo'q — xabar yo'qolmasin: matn rejimiga o'tkazamiz */
     v.notice = t("voice.err_net");
     voicePaint();
     return;
   }
   if (input) input.value = "";
   voiceMsgAdd("user", text);
+  /* yangi javob yangi pufakchadan boshlanadi (eski matnga qo'shilib ketmasin) */
+  VOICE_RT.assistant = "";
+  VOICE_RT.assistantLive = false;
   VOICE_RT.dc.send(JSON.stringify({
     type: "conversation.item.create",
     item: { type: "message", role: "user", content: [{ type: "input_text", text: text }] }
@@ -27121,15 +28358,15 @@ function voiceToggleMute() {
   const rt = VOICE_RT;
   v.muted = !v.muted;
   if (rt && rt.stream) {
-    rt.stream.getAudioTracks().forEach(function (t) { t.enabled = !v.muted; });
+    rt.stream.getAudioTracks().forEach(function (track) { track.enabled = !v.muted; });
   }
   voicePaint();
 }
 
 function voiceReleaseStream(stream) {
   try {
-    (stream || { getTracks: function () { return []; } }).getTracks().forEach(function (t) {
-      try { t.stop(); } catch (e) {}
+    (stream || { getTracks: function () { return []; } }).getTracks().forEach(function (track) {
+      try { track.stop(); } catch (e) {}
     });
   } catch (e) { /* jim */ }
 }
@@ -27137,8 +28374,10 @@ function voiceReleaseStream(stream) {
 function voiceRelease() {
   const rt = VOICE_RT;
   VOICE_RT = null;
+  voiceTickStop();
   if (!rt) return;
   rt.closed = true;
+  if (rt.watchdog) { try { clearTimeout(rt.watchdog); } catch (e) {} }
   try { if (rt.dc) rt.dc.close(); } catch (e) {}
   try { if (rt.pc) rt.pc.close(); } catch (e) {}
   voiceReleaseStream(rt.stream);
@@ -27155,10 +28394,56 @@ function voiceStop() {
   const turns = rt.turns || 0;
   const ref = rt.ref;
   voiceRelease();
-  if (ref) {
+  if (ref && typeof svxRealtimeUsage === "function") {
     svxRealtimeUsage(ref, seconds, turns).catch(function () { /* hisob keyin ham yoziladi */ });
   }
   voiceSet("idle", "");
+}
+
+/* Rejim almashganda chaqiriladi (modal ichida) — xato bo'lsa ham tozalanadi */
+function voiceLeave() {
+  if (VOICE_RT) voiceStop();
+  else {
+    const v = voiceState();
+    v.status = "idle"; v.notice = ""; v.code = ""; v.line = "";
+  }
+}
+
+/* ---------- joriy sahifa konteksti (#44490) ------------------------------
+   AI yonidagi yordamchi: qaysi bo'limda ekanini biladi. Sahifa almashganda
+   faqat kichik `system` xabar yuboriladi (instruksiya qayta yuborilmaydi) —
+   tarmoq ham, kechikish ham o'smaydi. */
+function voiceSection() {
+  const page = (ui && ui.page) || "dashboard";
+  return VOICE_SECTIONS[page] ? page : "dashboard";
+}
+function voiceContextLine() {
+  const page = voiceSection();
+  let extra = "";
+  try {
+    if (page === "pos" && Array.isArray(ui.posCart) && ui.posCart.length) {
+      const count = ui.posCart.reduce(function (a, l) { return a + (l.qty || 0); }, 0);
+      extra = " Savatda " + count + " dona tovar bor.";
+    } else if (page === "orders" && Array.isArray(state.orders)) {
+      const open = state.orders.filter(function (o) { return o.status !== "DELIVERED" && o.status !== "CANCELLED"; }).length;
+      if (open) extra = " Ochiq buyurtmalar: " + open + " ta.";
+    }
+  } catch (e) { /* jim */ }
+  return "[LOCATION] Foydalanuvchi hozir «" + VOICE_SECTIONS[page] + "» bo'limida (" + page + ")." + extra;
+}
+function voicePushContext(force) {
+  const rt = VOICE_RT;
+  if (!rt || !rt.dc || rt.dc.readyState !== "open") return;
+  const line = voiceContextLine();
+  if (!force && line === rt.contextLine) return;
+  rt.contextLine = line;
+  try {
+    rt.dc.send(JSON.stringify({
+      type: "conversation.item.create",
+      item: { type: "message", role: "system", content: [{ type: "input_text", text: line }] }
+    }));
+    voiceRecord("context", { page: voiceSection() });
+  } catch (e) { /* jim */ }
 }
 
 /* iOS Safari: `<audio>` faqat foydalanuvchi bosishi ichida "unlock" bo'ladi */
@@ -27174,96 +28459,53 @@ function voiceOutEl() {
   return VOICE_OUT;
 }
 
-/* ---------- ekran ochish / yopish -------------------------------------- */
+/* Ovoz rejimini ochish (✨ oynasi ichida) — tugma bosilganda chaqiriladi */
 function openVoice() {
-  if (!voiceLive()) { toast(t("rcpt.demo_only"), "warn"); return; }
-  if (voiceScreenOpen()) return;
-  ui.voiceOpen = true;
-  ui.voice = { msgs: [], status: "idle", line: "", notice: "", muted: false, text: "", busy: false };
-  const host = document.createElement("div");
-  host.id = "voice-root";
-  host.innerHTML = voiceScreenHTML();
-  document.body.appendChild(host);
-  document.body.classList.add("voice-on");
-  /* iOS: ovoz elementi shu bosish ichida ochiladi (keyin `autoplay` bloklanmaydi) */
-  try {
-    const p = voiceOutEl().play();
-    if (p && p.catch) p.catch(function () {});
-  } catch (e) { /* jim */ }
-  /* matn formasi sahifani qayta yuklamasin */
-  const form = document.getElementById("voice-text-form");
-  if (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      voiceSendText();
-    });
-  }
-  /* mikrofon tugmasi — umumiy `data-act` ishlovchisidan oldin ushlanadi */
-  host.addEventListener("click", function (e) {
-    const btn = e.target && e.target.closest ? e.target.closest('[data-act="voice_mute"]') : null;
-    if (!btn) return;
-    e.preventDefault();
-    e.stopPropagation();
-    voiceToggleMute();
-  }, true);
+  if (typeof aiaSetMode === "function" && ui.modal) { aiaSetMode("voice"); return; }
+  if (typeof openAiPanel === "function") { openAiPanel("voice"); return; }
+}
+
+/* Suhbatni tugatib, matn rejimiga qaytish */
+function voiceBackToText() {
+  voiceLeave();
+  if (typeof aiaSetMode === "function") aiaSetMode("text");
+}
+
+/* Orb — yagona boshqaruv: ulanish yo'q bo'lsa boshlaydi, bor bo'lsa tugatadi */
+function voiceTap() {
+  const v = voiceState();
+  if (v.status === "error" || v.code) { voiceRetry(); return; }
+  if (!VOICE_RT) { voiceStart(); return; }
+  voiceStop();
+  voiceRecord("ended_by_tap", {});
+}
+
+/* «Qayta urinish» — xato holatidan toza qayta ulanish (#44373 item 8) */
+function voiceRetry() {
+  voiceRelease();
+  const v = voiceState();
+  v.notice = "";
+  v.code = "";
+  v.status = "idle";
+  v.lat = "";
   voicePaint();
   voiceStart();
 }
 
-function closeVoice() {
-  voiceStop();
-  ui.voiceOpen = false;
-  const host = document.getElementById("voice-root");
-  if (host) host.remove();
-  document.body.classList.remove("voice-on");
-  voiceFabSync();
-}
-
-function voiceTap() {
-  /* Orb — yagona boshqaruv: boshla yoki tugat */
-  if (!VOICE_RT) { voiceStart(); return; }
-  closeVoice();
-}
-
-/* Til o'zgardi — model keyingi gapdan shu tilda davom etadi */
+/* Til o'zgardi — keyingi javob yangi tilda (modal ochiq bo'lsa qayta chiziladi) */
 function voiceOnLangChange() {
-  voiceFabSync();
-  if (!voiceScreenOpen()) return;
+  if (!ui.modal) return;
   const v = voiceState();
-  v.line = "";
+  if (v.line) { v.line = ""; }
   voicePaint();
 }
 
-/* ---------- doimiy «SAVRIX AI» tugmasi --------------------------------- */
-function voiceFabSync() {
-  let fab = document.getElementById("voice-fab");
-  const show = !!(SVX && SVX.token) && !voiceScreenOpen() && !!document.querySelector(".app-shell, .app");
-  if (!show) { if (fab) fab.remove(); return; }
-  if (!fab) {
-    fab = document.createElement("button");
-    fab.id = "voice-fab";
-    fab.type = "button";
-    fab.className = "voice-fab";
-    fab.setAttribute("data-act", "voice_open");
-    fab.setAttribute("aria-label", t("voice.open"));
-    document.body.appendChild(fab);
-  }
-  fab.innerHTML = icon("mic", 18) + '<span class="vf-tx">' + esc(t("voice.open")) + "</span>";
-}
-
-/* Kirish/chiqish va sahifa almashganda tugma holati yangilanadi */
+/* Sahifa almashdi — AI joriy bo'limni biladi, sessiya uzilmaydi (#44490) */
 window.addEventListener("hashchange", function () {
-  clearTimeout(VOICE_FAB_TIMER);
-  VOICE_FAB_TIMER = setTimeout(voiceFabSync, 60);
-});
-document.addEventListener("visibilitychange", function () {
-  if (document.visibilityState !== "visible") return;
-  /* fonda iOS audio sessiyasi uzilgan bo'lsa — qayta ulanish */
-  const rt = VOICE_RT;
-  if (!rt || rt.closed || !voiceScreenOpen()) return;
-  if (rt.pc && (rt.pc.connectionState === "failed" || rt.pc.connectionState === "closed")) {
-    voiceFail("net", t("voice.err_net"));
-  }
+  setTimeout(function () {
+    if (VOICE_RT) voicePushContext();
+    if (ui.aiMin && typeof aiMinPaint === "function") aiMinPaint();
+  }, 150);
 });
 
 /* ============ Kirish sahifasi: nurli to'lqinlar, jonli o'sish grafigi va Glassy OTP ============ */
@@ -27735,10 +28977,39 @@ function bindOtp() {
   });
 }
 
+/* ---------------- telefon: faqat +998 XX XXX XX XX (Macho #44691) ----------------
+   Maydon avtomatik formatlanadi: raqamdan boshqa belgi qabul qilinmaydi, oxirida
+   +998 dan keyin roppa-rosa 9 raqam qoladi. Server ham xuddi shu formatni
+   tekshiradi (schemas._check_uz_phone). */
+function fmtUzPhone(value) {
+  const raw = String(value || "");
+  let d = raw.replace(/\D/g, "");
+  /* maydon allaqachon «+998» bilan boshlansa — o'sha prefiks olinadi */
+  if (raw.trim().indexOf("+998") === 0) d = d.slice(3);
+  else if (d.length > 9 && d.indexOf("998") === 0) d = d.slice(3);
+  d = d.slice(0, 9);
+  if (!d) return "";
+  let out = "+998 " + d.slice(0, 2);
+  if (d.length > 2) out += " " + d.slice(2, 5);
+  if (d.length > 5) out += " " + d.slice(5, 7);
+  if (d.length > 7) out += " " + d.slice(7, 9);
+  return out;
+}
+function bindPhone() {
+  const el = document.getElementById("auth-phone");
+  if (!el) return;
+  el.addEventListener("input", () => {
+    el.value = fmtUzPhone(el.value);
+    try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {}
+    el.classList.remove("bad");
+  });
+}
+
 /* ---------------- auth sahifasi tayyor bo'lgach ---------------- */
 function afterAuth() {
   initAuthWaves();
   bindOtp();
+  bindPhone();
   if (ui.otpOpen && ui.otpState === "form") startOtpTimer();
   else if (ui.otpTimer) { clearInterval(ui.otpTimer); ui.otpTimer = null; }
 }

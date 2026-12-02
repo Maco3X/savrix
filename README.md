@@ -302,6 +302,36 @@ yon menyu va telefon pastidagi kapsula ham o'z bo'limlariga almashtiriladi:
   POS/ERP, AI va Instagram kartalari **«Tez kunda»** chipi bilan o'chiq turadi — soxta
   «Ulangan»/«Uzish» yo'q.
 
+## 3d. SAVRIX AI — bitta oyna: Matn ⇄ Ovoz (#44373, #44395, #44455, #44465, #44490)
+
+Yuqori paneldagi **✨** belgisi bitta oynani ochadi; ichida ikkita rejim bor va ular
+bitta almashtirgich bilan almashadi (alohida suzuvchi mikrofon tugmasi **yo'q**):
+
+* **Matn** — rasm biriktirish, tezkor chiplar, mahsulot qoralamasi, savdo raqamlari;
+* **Ovozli suhbat** — markazda nurlanuvchi orb (orbital halqalar + ostida yorug'lik aksi),
+  shisha holat kartasi (holat, javob/ulanish vaqti, suhbat taymeri), suhbat yozuvi,
+  mikrofonni o'chirish va matn bilan davom etish.
+
+**Tezlik (o'lchangan):** mikrofon va `/ai/realtime/session` **parallel** ochiladi;
+sessiya va SDP ga **12 s**, ulanishga **15 s** qo'riqchi; VAD `silence_duration_ms` 600 → **450**,
+`prefix_padding_ms` 300 → **200** (uzilish saqlanadi). Har bosqich vaqti konsolda
+`[SAVRIX voice]` va `window.__svxVoice` da: `speech_stopped` → `response.created` →
+birinchi audio (`ttfa`) → `response.done`, alohida `session_api_ms`, `provider_ms`, `sdp_ms`.
+Ilova ochilishida (va har 5 daqiqada) `/health` ga jim pre-warm so'rovi ketadi — Render
+bepul rejasi mikrofon bosilganda sovuq start qilmaydi.
+
+**Xatoda cheksiz kutish yo'q:** xato matni, **«Qayta urinish»** va (kalit yo'q bo'lsa)
+**«Matn rejimida davom etish»** shu oynaning o'zida chiqadi.
+
+**Yonidagi yordamchi:** sessiya joriy bo'limni biladi (`page` + sahifa almashganda yengil
+`system` xabar), javobni **bitta qadam** qilib aytadi va `navigate_to(section)` tool'i bilan
+kerakli bo'limni o'zi ochadi (faqat navigatsiya — ma'lumot o'zgarmaydi, tasdiq talab qilmaydi).
+
+**Kichraytirish:** sarlavhadagi ⌄ oynani ekran **tepasida ixcham karta** (64 px: orb, nom,
+taymer, mikrofon, tugatish) qilib yig'adi — WebRTC sessiyasi uzilmaydi, pastdagi panel
+(Mahsulotlar, Buyurtma, Kassa) to'liq ishlatiladi, sahifa almashsa ham karta qoladi.
+Kartani bosish — to'liq oynaga qaytish. `python3 check_voice_realtime.py` — **58/58**.
+
 ## 4. Demo ssenariy (qo'lda sinash uchun 7 qadam)
 
 0. **Kirish:** login ekranida **«Demo do'konga kirish»** ni bosing (yoki email/parol bilan kiring,
