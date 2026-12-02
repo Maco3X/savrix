@@ -692,6 +692,14 @@ input[type=range]{width:100%;accent-color:var(--emerald);height:5px}
 .courier .c-meta{flex:1;min-width:0}
 .courier b{font-size:13px;display:block}
 .courier span{font-size:11.5px;color:var(--ink-3)}
+/* Jamoa a'zosi qatori: uzun ism/email rol chipini va o'chirish tugmasini siqib chiqarmasin */
+.courier.team-row{min-width:0;max-width:100%}
+.courier.team-row .c-meta{overflow:hidden}
+.courier.team-row .c-meta b,
+.courier.team-row .c-meta span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.courier.team-row .c-meta b .chip{display:inline-flex;vertical-align:2px}
+.courier.team-row > .chip,
+.courier.team-row > .icon-btn{flex:0 0 auto}
 .online-dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);display:inline-block;margin-right:var(--space-1)}
 .offline-dot{width:7px;height:7px;border-radius:50%;background:var(--slate-300);display:inline-block;margin-right:var(--space-1)}
 .job{border:1px solid var(--line);border-radius:12px;background:var(--surface-3);padding:var(--space-4);color:var(--ink)}
@@ -11649,9 +11657,12 @@ async function svxLoadData(opts) {
         used: quota.used, limit: quota.limit, remaining: quota.remaining,
         exhausted: quota.exhausted, plan: quota.plan, live: true
       });
-      /* haqiqiy ishlatilgan javob faqat joriy tarif kartasida ko'rinadi */
+      /* haqiqiy ishlatilgan javob faqat joriy tarif kartasida ko'rinadi.
+         Sinov paytida hech bir tarif joriy emas — Free kartasi belgilanib
+         qolmaydi (Macho #44620); limit ustidagi kartada «15 kunlik bepul sinov». */
+      const trialQuota = quota.plan === "trial";
       (state.plans || []).forEach((p) => {
-        const isCur = p.id === quota.plan || p.current;
+        const isCur = !trialQuota && (p.id === quota.plan || p.current);
         p.current = isCur;
         p.used = isCur ? (quota.used || 0) : 0;
         p.extra = isCur ? (p.extra || 0) : 0;
@@ -14814,7 +14825,7 @@ function sidebarHTML() {
     "</div>" +
     '<div class="store-switch" data-act="store_open" role="button" tabindex="0" data-tip="' + esc(t("more.store")) + '">' +
       '<div class="store-logo">' + esc(initial) + "</div>" +
-      '<div class="store-meta"><b>' + esc(state.business.name) + "</b><span>" + esc(t("planname." + curPlan.id)) + " · " + esc((curStore() && curStore().city) || "Toshkent") + "</span></div>" +
+      '<div class="store-meta"><b>' + esc(state.business.name) + "</b><span>" + esc(isOnTrial() ? t("plan.trial_name") : t("planname." + curPlan.id)) + " · " + esc((curStore() && curStore().city) || "Toshkent") + "</span></div>" +
       icon("chevdown", 16) + "</div>" +
     '<nav class="nav">' + items + "</nav>" +
     '<div class="sidebar-foot">' +
@@ -15403,7 +15414,7 @@ function profileModal() {
       '<div><div class="b" style="font-size:14px">' + esc(ui.user.name) + '</div><div class="tiny muted">' + esc(ui.user.email) + "</div></div>" +
       '<div class="spacer"></div><span class="chip ' + roleChipCls() + '"><i></i>' + esc(roleName()) + "</span></div>" +
       '<div class="stat-line"><span class="muted">' + esc(t("auth.store")) + "</span><b>" + esc(state.business.name) + "</b></div>" +
-      '<div class="stat-line"><span class="muted">' + esc(t("app.plan")) + '</span><b>' + esc(t("planname." + currentPlan().id) + (currentPlan().payg ? "" : " · " + fmtMoney(currentPlan().price))) + '</b></div></div>' +
+      '<div class="stat-line"><span class="muted">' + esc(t("app.plan")) + '</span><b>' + esc(planStateName()) + '</b></div></div>' +
     '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.close")) + "</button>" +
     '<button class="btn btn-danger" data-act="logout">' + icon("logout", 15) + esc(t("auth.logout")) + "</button></div></div>";
 }
@@ -16891,6 +16902,15 @@ function subInfo() {
     endsAt: row.subscription_ends_at || null,
     plan: row.plan || ""
   };
+}
+/* Joriy tarif nomi: sinov paytida «15 kunlik bepul sinov» (Free emas) */
+function planStateName() {
+  return isOnTrial() ? t("plan.trial_name") : t("planname." + currentPlan().id);
+}
+/* Sinov tugamagan bo'lsa — joriy holat «15 kunlik bepul sinov» (Free emas) */
+function isOnTrial() {
+  const s = subInfo();
+  return !!(s.live && s.trial && !s.expired);
 }
 /* Panel va «Tarif va balans» ustidagi yumshoq sinov satri */
 function trialBannerHTML() {
@@ -20630,6 +20650,9 @@ function planBankModal() {
 
 function settingsBilling() {
   const cur = currentPlan();
+  /* Sinov paytida joriy holat — «15 kunlik bepul sinov» (Free emas) */
+  const onTrial = isOnTrial();
+  const liveQ = state.aiQuota && state.aiQuota.live ? state.aiQuota : null;
   const period = ui.planPeriod || "monthly";
   const periodWord = period === "weekly" ? t("plan.word.week") : t("plan.word.month");
   /* oylik limit — ishlatilmagan javoblar keyingi oyga o'tmaydi (#42467) */
@@ -20646,7 +20669,9 @@ function settingsBilling() {
     const periodLimit = p.aiLimit || 0;
     const total = usedTotal(p);
     const pct = Math.min(100, Math.round(((p.used || 0) / Math.max(1, total)) * 100));
-    const usage = p.current
+    /* sinov paytida hech bir tarif «joriy» emas — aks holda Free belgilanib qoladi */
+    const isCur = !onTrial && !!p.current;
+    const usage = isCur
       ? '<div class="plan-usage"><div class="pu-top"><span>' + esc(t("plan.used_month")) + "</span><b>" + esc(fmtNum(p.used || 0)) + " / " + esc(fmtNum(total)) + "</b></div>" +
         '<span class="prog-bar' + (pct >= 80 ? " warm" : "") + '"><i style="--w:' + pct + '%"></i></span>' +
         '<div class="pu-foot">' + esc(t("plan.ai_left", { n: fmtNum(totalLeft(p)) })) + "</div></div>"
@@ -20665,7 +20690,7 @@ function settingsBilling() {
     const limitLine = p.payg ? ""
       : '<li class="plan-ai-line">' + icon("ai", 15) + esc(t("plan.ai_per", { n: fmtNum(periodLimit), period: periodWord })) + "</li>";
     const feats = p.features.map((f) => "<li>" + icon("check", 15) + esc(t(f)) + "</li>").join("");
-    return '<div class="plan' + (p.current ? " current" : "") + " plan-" + p.id + '">' + (p.current ? '<div class="ribbon">' + esc(t("set.current")) + "</div>" : "") +
+    return '<div class="plan' + (isCur ? " current" : "") + " plan-" + p.id + '">' + (isCur ? '<div class="ribbon">' + esc(t("set.current")) + "</div>" : "") +
       "<h3>" + esc(t("planname." + p.id)) + "</h3>" +
       price + (extraLine || "") + usage +
       "<ul>" + limitLine + (p.id === "free" ? "" : '<li class="plan-trial-line">' + icon("clock", 15) + esc(t("plan.trial_badge")) + "</li>") + feats + "</ul>" +
@@ -20674,20 +20699,23 @@ function settingsBilling() {
           ? (p.payg && !(typeof SVX !== "undefined" && SVX.live)
               ? '<button class="btn btn-soft" data-act="wallet_topup">' + icon("plus", 14) + esc(t("plan.topup", { sum: fmtMoney(30000) })) + "</button>"
               : "") +
-            '<button class="btn ' + (p.current ? "btn-ghost" : "btn-primary") + '" data-act="plan" data-id="' + p.id + '">' + esc(p.current ? t("set.current") : t("set.choose")) + "</button>"
+            '<button class="btn ' + (isCur ? "btn-ghost" : "btn-primary") + '" data-act="plan" data-id="' + p.id + '">' + esc(isCur ? t("set.current") : t("set.choose")) + "</button>"
           : '<span class="chip green staff-plan"><i></i>' + esc(t("plan.staff_active")) + "</span>") +
       "</div></div>";
   }).join("");
 
   const curTotal = usedTotal(cur);
-  const curPct = Math.min(100, Math.round(((cur.used || 0) / Math.max(1, curTotal)) * 100));
+  /* sinov limiti serverdan keladi (Start: 3 000) — Free kartasining 100 emas */
+  const shownTotal = onTrial && liveQ ? (liveQ.limit || curTotal) : curTotal;
+  const shownUsed = onTrial && liveQ ? (liveQ.used || 0) : (cur.used || 0);
+  const curPct = Math.min(100, Math.round((shownUsed / Math.max(1, shownTotal)) * 100));
   const limitCard = '<div class="limit-top">' +
     '<div class="lt-main"><div class="lt-top"><span class="lt-k">' + icon("ai", 12) + esc(t("plan.cur_limit")) + "</span>" +
-      '<span class="chip green"><i></i>' + esc(t("planname." + cur.id)) + (cur.payg ? "" : " · " + esc(fmtMoney(cur.price)) + esc(t("plan.per_month"))) + "</span></div>" +
-      '<div class="lt-nums"><b>' + esc(fmtNum(cur.used || 0)) + " / " + esc(fmtNum(curTotal)) + '</b> <span>' + esc(t("plan.ai_used_short")) + "</span>" +
+      '<span class="chip green"><i></i>' + (onTrial ? esc(t("plan.trial_name")) : esc(t("planname." + cur.id)) + (cur.payg ? "" : " · " + esc(fmtMoney(cur.price)) + esc(t("plan.per_month")))) + "</span></div>" +
+      '<div class="lt-nums"><b>' + esc(fmtNum(shownUsed)) + " / " + esc(fmtNum(shownTotal)) + '</b> <span>' + esc(t("plan.ai_used_short")) + "</span>" +
         ((cur.extra || 0) > 0 ? '<span class="chip violet">' + icon("plus", 10) + "+" + esc(fmtNum(cur.extra)) + "</span>" : "") + "</div>" +
       '<span class="prog-bar"><i style="--w:' + curPct + '%"></i></span></div>' +
-    (cur.payg ? "" : '<div class="lt-buy"><span class="tiny muted">' + esc(t("plan.buy_hint")) + "</span>" +
+    (cur.payg || onTrial ? "" : '<div class="lt-buy"><span class="tiny muted">' + esc(t("plan.buy_hint")) + "</span>" +
       '<button class="btn btn-soft btn-sm" data-act="plan_buy" data-n="500">' + icon("plus", 13) + esc(t("plan.buy_500")) + "</button>" +
       '<button class="btn btn-soft btn-sm" data-act="plan_buy" data-n="1000">' + icon("plus", 13) + esc(t("plan.buy_1k")) + "</button>" +
       '<button class="btn btn-soft btn-sm" data-act="plan_buy" data-n="5000">' + icon("plus", 13) + esc(t("plan.buy_5k")) + "</button>" +
@@ -20747,7 +20775,7 @@ function settingsTeam() {
         '<td class="role-' + (r.perms[p] ? "check" : "no") + '">' + (r.perms[p] ? icon("check", 15) : icon("x", 14)) + "</td>").join("") + "</tr>").join("");
 
   const memberRow = (m) =>
-    '<div class="courier"><div class="cv" style="background:var(--surface-4)">' + esc(String(m.name || "?").split(" ").map((x) => x[0]).slice(0, 2).join("")) + "</div>" +
+    '<div class="courier team-row"><div class="cv" style="background:var(--surface-4)">' + esc(String(m.name || "?").split(" ").map((x) => x[0]).slice(0, 2).join("")) + "</div>" +
       '<div class="c-meta"><b>' + esc(m.name) + (m.me ? ' <span class="chip slate" style="font-size:9.5px">' + esc(t("set.role.owner")) + "</span>" : "") + "</b><span>" + esc(m.email || "") + "</span></div>" +
       '<span class="chip ' + (m.role === "owner" ? "navy" : roleChipCls(m.role)) + '">' + esc(t("set.role." + m.role)) + "</span>" +
       (!m.me && m.role !== "owner" && isStoreOwner()
@@ -27364,7 +27392,8 @@ Object.assign(I18N.uz, {
   "ob.busy": "Yuklanmoqda…",
   "ob.trial_started": "15 kunlik bepul sinov boshlandi",
   "ob.err_net": "Serverga ulanib bo'lmadi — qayta urinib ko'ring.",
-  "ob.err_done": "Tarif allaqachon tanlangan."
+  "ob.err_done": "Tarif allaqachon tanlangan.",
+  "plan.trial_name": "15 kunlik bepul sinov"
 });
 Object.assign(I18N.en, {
   "ob.head": "Grow your business with SAVRIX!",
@@ -27394,7 +27423,8 @@ Object.assign(I18N.en, {
   "ob.busy": "Loading…",
   "ob.trial_started": "Your 15-day free trial has started",
   "ob.err_net": "Could not reach the server — please try again.",
-  "ob.err_done": "The plan has already been chosen."
+  "ob.err_done": "The plan has already been chosen.",
+  "plan.trial_name": "15-day free trial"
 });
 Object.assign(I18N.ru, {
   "ob.head": "Развивайте бизнес вместе с SAVRIX!",
@@ -27424,7 +27454,8 @@ Object.assign(I18N.ru, {
   "ob.busy": "Загрузка…",
   "ob.trial_started": "Пробный период на 15 дней начался",
   "ob.err_net": "Нет связи с сервером — попробуйте ещё раз.",
-  "ob.err_done": "Тариф уже выбран."
+  "ob.err_done": "Тариф уже выбран.",
+  "plan.trial_name": "15 дней бесплатно"
 });
 
 /* ---------------- holat ---------------- */
