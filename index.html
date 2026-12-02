@@ -26685,6 +26685,8 @@ const VOICE_MAX_REPORT_S = 3600;
 /*: bitta jonli sessiya — RTCPeerConnection, data channel, mikrofon, audio */
 let VOICE_RT = null;
 let VOICE_FAB_TIMER = null;
+/*: model ovozi chiqadigan `<audio>` — iOS uni birinchi bosish ichida ko'rishi shart */
+let VOICE_OUT = null;
 
 function voiceState() {
   if (!ui.voice) {
@@ -26902,13 +26904,8 @@ async function voiceStart() {
     });
     rt.pc = pc;
 
-    /* modelning ovozi — oddiy media track */
-    rt.audio = document.createElement("audio");
-    rt.audio.autoplay = true;
-    rt.audio.setAttribute("playsinline", "");
-    rt.audio.setAttribute("webkit-playsinline", "");
-    rt.audio.style.display = "none";
-    document.body.appendChild(rt.audio);
+    /* modelning ovozi — oddiy media track (element openVoice'da ochilgan) */
+    rt.audio = voiceOutEl();
     pc.ontrack = function (ev) {
       try {
         rt.audio.srcObject = ev.streams[0];
@@ -27146,7 +27143,7 @@ function voiceRelease() {
   try { if (rt.pc) rt.pc.close(); } catch (e) {}
   voiceReleaseStream(rt.stream);
   if (rt.audio) {
-    try { rt.audio.pause(); rt.audio.srcObject = null; rt.audio.remove(); } catch (e) {}
+    try { rt.audio.pause(); rt.audio.srcObject = null; } catch (e) {}
   }
 }
 
@@ -27164,6 +27161,19 @@ function voiceStop() {
   voiceSet("idle", "");
 }
 
+/* iOS Safari: `<audio>` faqat foydalanuvchi bosishi ichida "unlock" bo'ladi */
+function voiceOutEl() {
+  if (!VOICE_OUT) {
+    VOICE_OUT = document.createElement("audio");
+    VOICE_OUT.autoplay = true;
+    VOICE_OUT.setAttribute("playsinline", "");
+    VOICE_OUT.setAttribute("webkit-playsinline", "");
+    VOICE_OUT.style.display = "none";
+    document.body.appendChild(VOICE_OUT);
+  }
+  return VOICE_OUT;
+}
+
 /* ---------- ekran ochish / yopish -------------------------------------- */
 function openVoice() {
   if (!voiceLive()) { toast(t("rcpt.demo_only"), "warn"); return; }
@@ -27175,6 +27185,11 @@ function openVoice() {
   host.innerHTML = voiceScreenHTML();
   document.body.appendChild(host);
   document.body.classList.add("voice-on");
+  /* iOS: ovoz elementi shu bosish ichida ochiladi (keyin `autoplay` bloklanmaydi) */
+  try {
+    const p = voiceOutEl().play();
+    if (p && p.catch) p.catch(function () {});
+  } catch (e) { /* jim */ }
   /* matn formasi sahifani qayta yuklamasin */
   const form = document.getElementById("voice-text-form");
   if (form) {
