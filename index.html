@@ -26641,15 +26641,20 @@ function voiceListen(opts) {
     if (turn !== VOICE_TURN) return;
     const name = (err && (err.name || err.code)) || "";
     v.status = "idle";
-    if (name === "NotAllowedError" || name === "PermissionDeniedError" || name === "SecurityError") {
+    const noMic = name === "NotFoundError" || name === "DevicesNotFoundError" || name === "OverconstrainedError";
+    if (auto) {
+      /* javobdan keyingi avtomatik tinglash jim qoladi: iOS bu paytda ruxsat
+         so'ramaydi.  Foydalanuvchi orbanga o'zi bosganda haqiqiy sabab ko'rinadi —
+         shu bilan eski «Mikrofonga ruxsat berilmadi» yolg'on xabari qaytmaydi. */
+      v.notice = noMic ? t("voice.no_mic") : "";
+    } else if (name === "NotAllowedError" || name === "PermissionDeniedError" || name === "SecurityError") {
       /* faqat haqiqiy rad etish — «Mikrofonga ruxsat berilmadi» */
       v.notice = t("voice.mic_denied");
-    } else if (name === "NotFoundError" || name === "DevicesNotFoundError" || name === "OverconstrainedError") {
+    } else if (noMic) {
       v.notice = t("voice.no_mic");
-    } else if (!auto) {
+    } else {
       v.notice = t("voice.unsupported");
     }
-    /* avtomatik qayta tinglashda jim qolamiz: orbanga bosish kerak */
     voicePaint();
   });
 }
