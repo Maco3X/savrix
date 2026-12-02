@@ -6141,6 +6141,46 @@ button.adm-rrow:hover{background:var(--surface-3)}
 .voice-hint{font-size:11.5px;color:rgba(198,218,255,.55);text-align:center;max-width:min(80vw,420px)}
 .voice-notice{font-size:11.5px;color:#ffd9a8;background:rgba(255,190,90,.1);border:1px solid rgba(255,190,90,.28);
   border-radius:10px;padding:7px 11px;max-width:min(84vw,460px);text-align:center}
+/* --- jonli Realtime suhbat: transcript, boshqaruv, doimiy tugma --- */
+.voice-screen{gap:12px;justify-content:center;padding:64px 18px 22px;overflow:hidden}
+.voice-screen.has-msgs .orb-wrap{width:min(30vw,170px);height:min(30vw,170px)}
+.voice-transcript{width:min(92vw,560px);max-height:30vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;flex:0 1 auto;
+  padding:2px 2px 0;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.voice-transcript:empty{display:none}
+.vt-msg{display:flex;flex-direction:column;gap:1px;max-width:88%;padding:7px 11px;border-radius:12px;
+  background:rgba(255,255,255,.055);border:1px solid rgba(150,190,255,.12)}
+.vt-msg.me{align-self:flex-end;background:rgba(96,152,255,.16);border-color:rgba(140,185,255,.24)}
+.vt-msg.ai{align-self:flex-start}
+.vt-who{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:rgba(190,214,255,.55)}
+.vt-tx{font-size:13px;line-height:1.55;color:rgba(240,247,255,.95);word-break:break-word}
+.voice-controls{display:flex;align-items:center;gap:8px;width:min(92vw,560px);margin-top:6px;padding-bottom:2px;flex:0 0 auto}
+.voice-ctl{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(160,195,255,.28);background:rgba(255,255,255,.07);color:#dbe8ff}
+.voice-ctl.off{background:rgba(255,120,120,.16);border-color:rgba(255,140,140,.42);color:#ffd7d7}
+.voice-text{flex:1 1 auto;display:flex;align-items:center;gap:6px;min-width:0;height:44px;padding:0 6px 0 12px;
+  border-radius:22px;border:1px solid rgba(160,195,255,.22);background:rgba(255,255,255,.06)}
+.voice-text-in{flex:1 1 auto;min-width:0;height:40px;border:0;background:transparent;color:#eaf2ff;font-size:13.5px;outline:none}
+.voice-text-in::placeholder{color:rgba(198,218,255,.45)}
+.voice-send{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:0;
+  background:linear-gradient(180deg,#9cc2ff,#5c8ef0);color:#0a1424}
+.voice-send:disabled{opacity:.5}
+.orb.connecting{animation:orbBreath 1.4s ease-in-out infinite;opacity:.75}
+.voice-fab{position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:120;
+  display:flex;align-items:center;justify-content:center;gap:7px;width:50px;height:50px;padding:0;border-radius:50%;
+  border:1px solid rgba(160,195,255,.32);
+  background:linear-gradient(180deg,rgba(60,106,196,.96),rgba(30,58,128,.96));color:#f2f8ff;font-size:13px;font-weight:600;
+  box-shadow:0 10px 26px rgba(6,18,40,.42)}
+.voice-fab .vf-tx{display:none}
+.voice-fab:hover{filter:brightness(1.08)}
+@media (min-width:900px){
+  .voice-fab{right:22px;bottom:22px;width:auto;height:46px;padding:0 16px 0 14px;border-radius:23px}
+  .voice-fab .vf-tx{display:inline}
+}
+@media (max-width:640px){
+  .voice-transcript{max-height:26vh}
+  .voice-screen.has-msgs .orb-wrap{width:min(34vw,120px);height:min(34vw,120px)}
+  .voice-controls{padding-bottom:4px}
+}
 @keyframes orbBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 @keyframes orbListen{0%,100%{transform:scale(1.02)}50%{transform:scale(1.085)}}
 @keyframes orbSpeak{0%,100%{transform:scale(1.03)}50%{transform:scale(1.075)}}
@@ -10260,7 +10300,23 @@ Object.assign(I18N.uz, {
   "voice.transcribing": "Yozuvni matnga aylantiryapman…",
   "voice.empty": "Ovoz eshitilmadi — yana bir marta gapiring.",
   "voice.no_mic": "Mikrofon topilmadi — ovoz rejimi ishlamaydi.",
-  "voice.stt_err": "Ovozni matnga aylantira olmadim — yana bir marta urinib ko'ring.", "voice.live_hint": "Gapiring — jim bo'lsangiz, o'zim javob beraman", "voice.tap_end": "Suhbatni tugatish uchun bosing"
+  "voice.stt_err": "Ovozni matnga aylantira olmadim — yana bir marta urinib ko'ring.", "voice.live_hint": "Gapiring — jim bo'lsangiz, o'zim javob beraman", "voice.tap_end": "Suhbatni tugatish uchun bosing",
+  /* Jonli Realtime suhbat (WebRTC) */
+  "voice.connecting": "Ulanmoqda…",
+  "voice.you": "Siz",
+  "voice.ai": "SAVRIX AI",
+  "voice.mute": "Mikrofonni o'chirish",
+  "voice.unmute": "Mikrofonni yoqish",
+  "voice.muted": "Mikrofon o'chirilgan — yoqish uchun tugmani bosing",
+  "voice.end": "Suhbatni tugatish",
+  "voice.text_ph": "Yoki shu yerga yozing…",
+  "voice.send": "Yuborish",
+  "voice.key_missing": "Ovozli suhbat hozircha yoqilmagan. Matn rejimida davom eting.",
+  "voice.err_net": "Aloqa uzildi — qaytadan urinib ko'ring.",
+  "voice.err_connect": "Ovozli suhbatga ulanib bo'lmadi.",
+  "voice.rate_limited": "Juda tez-tez ochilmoqda — bir daqiqadan keyin urinib ko'ring.",
+  "voice.limit": "Bu oy uchun AI limiti tugadi — tarifni tanlang.",
+  "voice.sub_expired": "Sinov muddati tugadi — davom etish uchun tarifni tanlang."
 });
 
 Object.assign(I18N.en, {
@@ -10311,7 +10367,22 @@ Object.assign(I18N.en, {
   "voice.transcribing": "Turning your voice into text…",
   "voice.empty": "I did not hear anything — please say it again.",
   "voice.no_mic": "No microphone found — voice mode cannot work.",
-  "voice.stt_err": "I could not turn your voice into text — please try again.", "voice.live_hint": "Just talk — I answer when you pause", "voice.tap_end": "Tap to end the call"
+  "voice.stt_err": "I could not turn your voice into text — please try again.", "voice.live_hint": "Just talk — I answer when you pause", "voice.tap_end": "Tap to end the call",
+  "voice.connecting": "Connecting…",
+  "voice.you": "You",
+  "voice.ai": "SAVRIX AI",
+  "voice.mute": "Mute the microphone",
+  "voice.unmute": "Turn the microphone on",
+  "voice.muted": "Microphone is off — tap to turn it on",
+  "voice.end": "End the call",
+  "voice.text_ph": "Or type here…",
+  "voice.send": "Send",
+  "voice.key_missing": "Live voice is not switched on yet. Continue in text mode.",
+  "voice.err_net": "The connection dropped — please try again.",
+  "voice.err_connect": "Could not connect the voice call.",
+  "voice.rate_limited": "Too many attempts — try again in a minute.",
+  "voice.limit": "This month's AI limit is used up — choose a plan.",
+  "voice.sub_expired": "The trial has ended — choose a plan to continue."
 });
 
 Object.assign(I18N.ru, {
@@ -10362,7 +10433,22 @@ Object.assign(I18N.ru, {
   "voice.transcribing": "Преобразую запись в текст…",
   "voice.empty": "Ничего не расслышал — скажите ещё раз.",
   "voice.no_mic": "Микрофон не найден — голосовой режим не работает.",
-  "voice.stt_err": "Не удалось распознать речь — попробуйте ещё раз.", "voice.live_hint": "Просто говорите — отвечу, когда замолчите", "voice.tap_end": "Нажмите, чтобы завершить"
+  "voice.stt_err": "Не удалось распознать речь — попробуйте ещё раз.", "voice.live_hint": "Просто говорите — отвечу, когда замолчите", "voice.tap_end": "Нажмите, чтобы завершить",
+  "voice.connecting": "Подключение…",
+  "voice.you": "Вы",
+  "voice.ai": "SAVRIX AI",
+  "voice.mute": "Выключить микрофон",
+  "voice.unmute": "Включить микрофон",
+  "voice.muted": "Микрофон выключен — нажмите, чтобы включить",
+  "voice.end": "Завершить разговор",
+  "voice.text_ph": "Или напишите здесь…",
+  "voice.send": "Отправить",
+  "voice.key_missing": "Голосовой режим пока не включён. Продолжайте текстом.",
+  "voice.err_net": "Связь прервалась — попробуйте ещё раз.",
+  "voice.err_connect": "Не удалось подключить голосовой разговор.",
+  "voice.rate_limited": "Слишком часто — попробуйте через минуту.",
+  "voice.limit": "Лимит AI на этот месяц исчерпан — выберите тариф.",
+  "voice.sub_expired": "Пробный период закончился — выберите тариф, чтобы продолжить."
 });
 
 /* Super-Admin: Free (Tekin · muddatsiz) va sinov nishoni */
@@ -10520,6 +10606,39 @@ function svxAiChat(turns, system, scope, extra) {
   if (extra && typeof extra === "object") Object.assign(body, extra);
   return apiFetch(API_V1 + "/ai/chat", { method: "POST", body: body, timeout: 60000 });
 }
+/* SAVRIX AI — jonli ovozli suhbat (OpenAI Realtime, WebRTC).
+   Server faqat qisqa muddatli `ek_…` client secret beradi; platforma kaliti
+   brauzerga hech qachon chiqmaydi. */
+function svxRealtimeSession(lang) {
+  return apiFetch(API_V1 + "/ai/realtime/session", {
+    method: "POST",
+    body: { lang: lang || "uz" },
+    timeout: 45000
+  });
+}
+
+/* Data channel'dan kelgan tool chaqiruvi — shu do'konning haqiqiy bazasi. */
+function svxRealtimeTool(name, args, sessionRef) {
+  return apiFetch(API_V1 + "/ai/realtime/tool", {
+    method: "POST",
+    body: { name: name, arguments: args || {}, session_ref: sessionRef || null },
+    timeout: 30000
+  });
+}
+
+/* Suhbat tugadi: daqiqalar, navbatlar va taxminiy xarajat serverga yoziladi. */
+function svxRealtimeUsage(sessionRef, seconds, turns) {
+  return apiFetch(API_V1 + "/ai/realtime/usage", {
+    method: "POST",
+    body: { session_ref: sessionRef, seconds: seconds || 0, turns: turns || 0 },
+    timeout: 20000
+  });
+}
+
+function svxRealtimeStatus() {
+  return apiFetch(API_V1 + "/ai/realtime/status", { timeout: 20000 });
+}
+
 /* Javob matnini ovozga aylantirish: server mp3 qaytaradi (Edge TTS, 0 so'm). */
 function svxAiTts(text, lang) {
   const headers = { "Content-Type": "application/json" };
@@ -26533,92 +26652,96 @@ document.addEventListener("DOMContentLoaded", boot);
 if (document.readyState === "complete" || document.readyState === "interactive") boot();
 
 /* ============================================================================
-   «Ovozli suhbat» (Voice Mode) — qo'lsiz, uzluksiz telefon suhbati
+   «SAVRIX AI — Jonli suhbat» — OpenAI Realtime API, WebRTC
    ---------------------------------------------------------------------------
-   Bitta bosish (orb yoki «Jonli suhbat» tugmasi) — suhbat boshlanadi; undan
-   keyin hech narsa bosilmaydi:
+   Bitta bosish — haqiqiy jonli telefon suhbati. Eski MediaRecorder → /ai/transcribe
+   → /ai/chat → /ai/tts zanjiri **olib tashlandi**: endi ovoz brauzerdan
+   to'g'ridan-to'g'ri OpenAI Realtime sessiyasiga (WebRTC) ketadi va modelning
+   ovozi ham shu media oqimida qaytadi. Hech qanday `speechSynthesis`, hech
+   qanday soxta/demo javob yo'q.
 
-     tinglash → jimlikni o'zi sezadi → klip serverga → /ai/transcribe →
-     /ai/chat → /ai/tts ovozi → yana tinglash …
+   Oqim:
+     bosish → mikrofon → POST /ai/realtime/session (server kalit bilan)
+       → RTCPeerConnection + `oai-events` data channel
+       → SDP offer → https://api.openai.com/v1/realtime/calls (ek_… secret)
+       → answer → server VAD gapiradi/tinglaydi, ustidan gapirsa to'xtaydi
 
-   * **VAD** (WebAudio `AnalyserNode`, RMS): ovoz balandligi fon shovqinidan
-     yuqori bo'lsa — gap boshlandi; ~0,95 s jimlikdan keyin — gap tugadi,
-     klip o'zi yuboriladi.  Fon shovqini doimiy o'lchanadi (adaptive), eng
-     uzun gap 25 s, umuman gap bo'lmasa 12 s dan keyin qaytadan tinglaydi.
-   * Mikrofon ruxsati **bir marta** — sessiya boshida; bitta `MediaStream`
-     butun suhbat davomida qoladi, har navbatda faqat `MediaRecorder`
-     qaytadan ochiladi (ruxsat qayta so'ralmaydi).
-   * **iOS Safari audio unlock**: birinchi bosishda `AudioContext` ochiladi
-     va jim buffer bilan "unlock" qilinadi; javob o'sha kontekstda
-     o'ynaladi (avtomatik `play()` bloklanmaydi).  Zaxira: bitta `<audio>`
-     elementi (jim wav bilan unlock) → brauzer ovozi.
-   * Matn o'rtada to'xtatib turmaydi: tanilgan gap va javob faqat kichik
-     satr («subtitr») sifatida ko'rinadi.
-   * Xato jim qolmaydi: har qanday nosozlik (402 limit, tarmoq, STT, TTS)
-     ekranda ko'rinadi **va** ovoz bilan aytiladi.
-   * Orb — yagona boshqaruv: bir bosish boshla, yana bir bosish tugat.
+   * **Kalit brauzerga chiqmaydi** — faqat qisqa muddatli `ek_…` secret.
+   * **Tool'lar** data channel'dan `POST /ai/realtime/tool` ga boradi va shu
+     do'konning haqiqiy bazasidan javob oladi. Narx/o'chirish/bekor qilish kabi
+     amallar serverda tasdiq tokeni bilan qo'riqlanadi — model «Tasdiqlaysizmi?»
+     deb so'ramaguncha hech narsa o'zgarmaydi.
+   * **Matn ham** ishlaydi: pastdagi maydon `conversation.item.create` yuboradi.
+   * Holatlar ko'rinadi: ulanmoqda / tinglayapman / o'ylayapman / gapiryapman /
+     xato. Mikrofonni o'chirish va suhbatni tugatish tugmalari bor.
+   * iPhone Safari: `<audio autoplay playsinline>` — birinchi bosish ichida
+     yaratiladi, shuning uchun iOS ovozni bloklamaydi.
    ========================================================================== */
-const VOICE_LOCALES = { uz: "uz-UZ", en: "en-US", ru: "ru-RU" };
 
-/*: bitta gapning eng uzun davomiyligi — undan keyin o'zi to'xtaydi */
-const VOICE_MAX_MS = 25000;
-/*: gap tugaganini bildiradigan jimlik */
-const VOICE_SILENCE_MS = 950;
-/*: «gap boshlandi» deb hisoblash uchun eng kam ovoz davomiyligi */
-const VOICE_SPEECH_MIN_MS = 180;
-/*: umuman gap bo'lmasa — shuncha vaqtdan keyin qaytadan tinglaydi */
-const VOICE_IDLE_MS = 12000;
-/*: fon shovqinini o'lchash oynasi (sessiya boshida) */
-const VOICE_CALIB_MS = 450;
-/*: WebAudio bo'lmasa — qat'iy uzunlikdagi navbat (qo'lsizlik saqlanadi) */
-const VOICE_FALLBACK_MS = 8000;
-/*: iOS'da `<audio>` ni "unlock" qiladigan 10 ms jim wav */
-const VOICE_SILENT_WAV = "data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";
+const VOICE_LANGS = { uz: "uz", en: "en", ru: "ru" };
+/*: suhbat tugagach serverga yuboriladigan eng katta daqiqa (xavfsizlik) */
+const VOICE_MAX_REPORT_S = 3600;
 
-let VOICE_SESSION = null;    /* bitta jonli suhbat: stream, ctx, analyser, rec */
-let VOICE_REC = null;
-let VOICE_CHUNKS = [];
-let VOICE_AUDIO = null;
-let VOICE_URL = null;
-let VOICE_TURN = 0;          /* eski javob yangisini bosib ketmasin */
-let VOICE_VAD_TIMER = null;
+/*: bitta jonli sessiya — RTCPeerConnection, data channel, mikrofon, audio */
+let VOICE_RT = null;
+let VOICE_FAB_TIMER = null;
 
 function voiceState() {
-  if (!ui.voice) ui.voice = { turns: [], status: "idle", line: "", notice: "", busy: false };
+  if (!ui.voice) {
+    ui.voice = { msgs: [], status: "idle", line: "", notice: "", muted: false, text: "", busy: false };
+  }
+  if (!ui.voice.msgs) ui.voice.msgs = [];
   return ui.voice;
 }
-function voiceLocale() { return VOICE_LOCALES[(state && state.lang) || "uz"] || VOICE_LOCALES.uz; }
 function voiceScreenOpen() { return !!ui.voiceOpen; }
-function voiceLive() { return typeof SVX !== "undefined" && SVX.live && SVX.token && typeof svxAiChat === "function"; }
+function voiceLive() { return typeof SVX !== "undefined" && SVX.live && SVX.token; }
+function voiceLang() { return VOICE_LANGS[(state && state.lang) || "uz"] || "uz"; }
+function voiceSupported() {
+  return typeof RTCPeerConnection !== "undefined" &&
+    !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+}
 
+/* ---------- ekran ------------------------------------------------------- */
 function voiceScreenHTML() {
   const v = voiceState();
   return '<div class="voice-screen" id="voice-screen" role="dialog" aria-modal="true" aria-label="' + esc(t("voice.title")) + '">' +
     '<div class="voice-top"><span class="voice-ttl">' + esc(t("voice.title")) + '</span>' +
-      '<button type="button" class="voice-x" data-act="voice_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
+      '<button type="button" class="voice-x" data-act="voice_close" aria-label="' + esc(t("voice.end")) + '">' + icon("x", 18) + "</button></div>" +
     '<div class="orb-wrap">' +
-      '<button type="button" class="orb' + (v.status === "idle" ? "" : " " + v.status) + '" id="voice-orb" data-act="voice_tap" aria-label="' + esc(t("voice.hint")) + '"></button>' +
+      '<button type="button" class="orb' + (v.status === "idle" ? "" : " " + v.status) + '" id="voice-orb" data-act="voice_tap" aria-label="' + esc(t("voice.tap_end")) + '"></button>' +
       '<span class="orb-ring" aria-hidden="true"></span>' +
       '<span class="orb-ring" aria-hidden="true" style="animation-delay:.6s"></span>' +
     "</div>" +
     '<div class="voice-state" id="voice-state">' + esc(voiceStateText(v)) + "</div>" +
+    '<div class="voice-transcript" id="voice-transcript" aria-live="polite"></div>' +
     '<div class="voice-line" id="voice-line"' + (v.line ? "" : " hidden") + ">" + esc(v.line) + "</div>" +
     '<div class="voice-notice" id="voice-notice"' + (v.notice ? "" : " hidden") + ">" + esc(v.notice) + "</div>" +
+    '<div class="voice-controls">' +
+      '<button type="button" class="voice-ctl' + (v.muted ? " off" : "") + '" id="voice-mute" data-act="voice_mute" aria-pressed="' + (v.muted ? "true" : "false") + '" aria-label="' + esc(v.muted ? t("voice.unmute") : t("voice.mute")) + '">' + icon("mic", 16) + "</button>" +
+      '<form class="voice-text" id="voice-text-form" data-act="voice_text_send">' +
+        '<input class="voice-text-in" id="voice-text" type="text" autocomplete="off" enterkeyhint="send" placeholder="' + esc(t("voice.text_ph")) + '" aria-label="' + esc(t("voice.text_ph")) + '">' +
+        '<button type="submit" class="voice-send" aria-label="' + esc(t("voice.send")) + '">' + icon("send", 16) + "</button>" +
+      "</form>" +
+    "</div>" +
     '<div class="voice-hint" id="voice-hint">' + esc(voiceHintText(v)) + "</div>" +
   "</div>";
 }
 
 function voiceStateText(v) {
   if (!v) v = voiceState();
+  if (v.status === "connecting") return t("voice.connecting");
   if (v.status === "listening") return t("voice.listening");
   if (v.status === "thinking") return t("voice.thinking");
   if (v.status === "speaking") return t("voice.speaking");
-  return VOICE_SESSION ? t("voice.listening") : t("voice.hint");
+  /* xato matni alohida `.voice-notice` da — bu yerda takrorlanmaydi */
+  if (v.status === "error") return "";
+  return VOICE_RT ? t("voice.listening") : t("voice.hint");
 }
 
 function voiceHintText(v) {
   if (!v) v = voiceState();
-  if (!VOICE_SESSION) return t("voice.hint");
+  if (!VOICE_RT) return t("voice.hint");
+  if (v.muted) return t("voice.muted");
   if (v.status === "listening") return t("voice.live_hint");
   return t("voice.tap_end");
 }
@@ -26631,634 +26754,463 @@ function voicePaint() {
   const st = document.getElementById("voice-state");
   if (st) st.textContent = voiceStateText(v);
   const line = document.getElementById("voice-line");
-  if (line) { line.textContent = v.line || ""; if (v.line) line.removeAttribute("hidden"); else line.setAttribute("hidden", ""); }
+  if (line) {
+    /* transcript bor bo'lsa, satr ikki marta ko'rinmaydi */
+    const show = !!v.line && !v.msgs.length;
+    line.textContent = show ? v.line : "";
+    if (show) line.removeAttribute("hidden"); else line.setAttribute("hidden", "");
+  }
+  const screen = document.getElementById("voice-screen");
+  if (screen) screen.classList.toggle("has-msgs", v.msgs.length > 0);
   const notice = document.getElementById("voice-notice");
-  if (notice) { notice.textContent = v.notice || ""; if (v.notice) notice.removeAttribute("hidden"); else notice.setAttribute("hidden", ""); }
+  if (notice) {
+    notice.textContent = v.notice || "";
+    if (v.notice) notice.removeAttribute("hidden"); else notice.setAttribute("hidden", "");
+  }
   const hint = document.getElementById("voice-hint");
-  if (hint) { hint.textContent = voiceHintText(v); if (hint.textContent) hint.removeAttribute("hidden"); else hint.setAttribute("hidden", ""); }
-}
-
-/* ---------- iOS: audio va AudioContext ni birinchi bosishda ochish ------ */
-function voiceEl() {
-  if (!VOICE_AUDIO) {
-    VOICE_AUDIO = document.createElement("audio");
-    VOICE_AUDIO.preload = "auto";
-    VOICE_AUDIO.setAttribute("playsinline", "");
-    VOICE_AUDIO.setAttribute("webkit-playsinline", "");
-    VOICE_AUDIO.volume = 1;
-    VOICE_AUDIO.style.display = "none";
-    document.body.appendChild(VOICE_AUDIO);
+  if (hint) {
+    hint.textContent = voiceHintText(v);
+    if (hint.textContent) hint.removeAttribute("hidden"); else hint.setAttribute("hidden", "");
   }
-  return VOICE_AUDIO;
-}
-
-/* Qo'ng'iroq paytida ishlatiladigan yagona AudioContext (VAD ham, ijro ham) */
-function voiceCtxObj() {
-  const s = VOICE_SESSION;
-  if (s && s.ctx) return s.ctx;
-  try {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return null;
-    const ctx = new Ctx();
-    if (VOICE_SESSION) VOICE_SESSION.ctx = ctx;
-    return ctx;
-  } catch (e) { return null; }
-}
-
-function voiceResumeCtx() {
-  const ctx = voiceCtxObj();
-  if (ctx && ctx.state === "suspended") { try { const p = ctx.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
-  return ctx;
-}
-
-/* Bu bosish — iOS ruxsat beradigan yagona payt: jim buffer bilan unlock */
-function voiceUnlockAudio() {
-  try {
-    const ctx = voiceResumeCtx();
-    if (ctx) {
-      const buf = ctx.createBuffer(1, 1, ctx.sampleRate || 22050);
-      const src = ctx.createBufferSource();
-      src.buffer = buf;
-      src.connect(ctx.destination);
-      try { src.start(0); } catch (e) {}
-    }
-  } catch (e) {}
-  try {
-    const a = voiceEl();
-    a.muted = true;
-    a.src = VOICE_SILENT_WAV;
-    const p = a.play();
-    if (p && p.then) {
-      p.then(function () { try { a.pause(); a.currentTime = 0; a.removeAttribute("src"); a.muted = false; } catch (e) {} })
-        .catch(function () { try { a.muted = false; } catch (e) {} });
-    }
-  } catch (e) { /* eski brauzer */ }
-}
-
-/* ---------- yozib olish (bitta stream, har gap uchun yangi recorder) ---- */
-function voiceIsIOS() {
-  try {
-    const ua = navigator.userAgent || "";
-    if (/iPad|iPhone|iPod/.test(ua)) return true;
-    return navigator.platform === "MacIntel" && (navigator.maxTouchPoints || 0) > 1;
-  } catch (e) { return false; }
-}
-
-function voiceCaptureSupported() {
-  try { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
-  catch (e) { return false; }
-}
-
-/* Safari `audio/mp4` beradi, Chrome/Android — `audio/webm` */
-function voicePickMime() {
-  const R = window.MediaRecorder;
-  if (!R || !R.isTypeSupported) return "";
-  const types = voiceIsIOS()
-    ? ["audio/mp4", "audio/mp4;codecs=mp4a.40.2", "audio/webm;codecs=opus", "audio/webm"]
-    : ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
-  for (let i = 0; i < types.length; i++) {
-    try { if (R.isTypeSupported(types[i])) return types[i]; } catch (e) {}
+  const mute = document.getElementById("voice-mute");
+  if (mute) {
+    mute.className = "voice-ctl" + (v.muted ? " off" : "");
+    mute.setAttribute("aria-pressed", v.muted ? "true" : "false");
+    mute.setAttribute("aria-label", v.muted ? t("voice.unmute") : t("voice.mute"));
   }
-  return "";
+  voiceTranscriptPaint();
 }
 
-function voiceNewRecorder(stream) {
-  const mime = voicePickMime();
-  let rec = null;
-  try { rec = mime ? new window.MediaRecorder(stream, { mimeType: mime, audioBitsPerSecond: 96000 }) : new window.MediaRecorder(stream); }
-  catch (e) { try { rec = new window.MediaRecorder(stream); } catch (e2) { rec = null; } }
-  return rec;
+/* ---------- suhbat yozuvi (transcript) ---------------------------------- */
+function voiceMsgAdd(role, text) {
+  const v = voiceState();
+  v.msgs.push({ role: role, text: String(text || "") });
+  if (v.msgs.length > 40) v.msgs = v.msgs.slice(-40);
+  voiceTranscriptPaint();
 }
 
-function voiceStreamAlive(stream) {
-  try {
-    const tracks = stream.getAudioTracks ? stream.getAudioTracks() : stream.getTracks();
-    return !!tracks.length && tracks[0].readyState === "live";
-  } catch (e) { return false; }
-}
-
-function voiceReleaseStream(session) {
-  /* tugatishda VOICE_SESSION allaqachon null bo'ladi — suhbat obyekti berib yuboriladi,
-     aks holda mikrofon treki ochiq qoladi (yorliqdagi mikrofon belgisi o'chmaydi) */
-  const s = session || VOICE_SESSION;
-  if (s && s.stream) {
-    try { s.stream.getTracks().forEach(function (tr) { tr.stop(); }); } catch (e) {}
-    s.stream = null;
-    s.analyser = null;
-    s.buf = null;
+function voiceMsgLast(role) {
+  const v = voiceState();
+  for (let i = v.msgs.length - 1; i >= 0; i--) {
+    if (v.msgs[i].role === role) return v.msgs[i];
   }
+  return null;
 }
 
-/* Mikrofon ruxsati — butun suhbat uchun bir marta */
-function voiceEnsureStream(s) {
-  if (s.stream && voiceStreamAlive(s.stream)) return Promise.resolve(s.stream);
-  voiceReleaseStream();
-  let p;
+function voiceMsgHTML(m) {
+  const who = m.role === "user" ? t("voice.you") : t("voice.ai");
+  return '<div class="vt-msg ' + (m.role === "user" ? "me" : "ai") + '">' +
+    '<span class="vt-who">' + esc(who) + "</span>" +
+    '<span class="vt-tx">' + esc(m.text) + "</span></div>";
+}
+
+function voiceTranscriptPaint() {
+  const host = document.getElementById("voice-transcript");
+  if (!host) return;
+  const v = voiceState();
+  const nodes = host.children;
+  if (nodes.length !== v.msgs.length) {
+    host.innerHTML = v.msgs.map(voiceMsgHTML).join("");
+  } else if (v.msgs.length) {
+    /* oxirgi satr oqib kelmoqda — butun ro'yxatni qayta qurmaymiz */
+    const last = nodes[nodes.length - 1];
+    const tx = last && last.querySelector(".vt-tx");
+    const text = v.msgs[v.msgs.length - 1].text;
+    if (tx && tx.textContent !== text) tx.textContent = text;
+  }
+  host.scrollTop = host.scrollHeight;
+}
+
+/* ---------- holat / xato ------------------------------------------------ */
+function voiceSet(status, notice) {
+  const v = voiceState();
+  v.status = status;
+  if (notice !== undefined) v.notice = notice || "";
+  voicePaint();
+}
+
+function voiceFail(code, fallback) {
+  const v = voiceState();
+  const map = {
+    openai_not_configured: "voice.key_missing",
+    openai_auth_error: "voice.key_missing",
+    openai_rate_limited: "voice.rate_limited",
+    realtime_rate_limited: "voice.rate_limited",
+    realtime_minutes_exhausted: "voice.limit",
+    subscription_expired: "voice.sub_expired",
+    ai_limit_reached: "voice.limit",
+    mic_denied: "voice.mic_denied",
+    net: "voice.err_net"
+  };
+  v.status = "error";
+  v.notice = t(map[code] || "") || fallback || t("voice.err_connect");
+  voicePaint();
+}
+
+/* ---------- sessiya: ochish -------------------------------------------- */
+async function voiceStart() {
+  const v = voiceState();
+  if (VOICE_RT) return;
+  if (!voiceLive()) { toast(t("rcpt.demo_only"), "warn"); return; }
+  if (!voiceSupported()) { voiceFail("", t("voice.unsupported")); return; }
+
+  v.msgs = [];
+  v.line = "";
+  v.notice = "";
+  v.muted = false;
+  v.busy = true;
+  voiceSet("connecting");
+
+  let stream = null;
   try {
-    p = navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 }
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
     });
-  } catch (e) { return Promise.reject(e); }
-  if (!p || !p.then) return Promise.reject(new Error("no getUserMedia"));
-  return p.then(function (stream) {
-    s.stream = stream;
-    s.analyser = null;
-    s.buf = null;
-    s.thr = 0;
-    return stream;
-  });
-}
-
-/* ---------- VAD: AnalyserNode RMS, fon shovqiniga moslashadi ------------- */
-function voiceSetupVad(s) {
-  try {
-    const ctx = voiceCtxObj();
-    if (!ctx || !s.stream) return false;
-    if (s.ctx !== ctx) s.ctx = ctx;
-    if (ctx.state === "suspended") { try { ctx.resume(); } catch (e) {} }
-    if (!s.analyser) {
-      const src = ctx.createMediaStreamSource(s.stream);
-      const an = ctx.createAnalyser();
-      an.fftSize = 1024;
-      an.smoothingTimeConstant = 0.55;
-      src.connect(an);
-      s.analyser = an;
-      s.buf = new Float32Array(an.fftSize);
-    }
-    return true;
-  } catch (e) { return false; }
-}
-
-function voiceRms(s) {
-  if (!s.analyser || !s.buf) return -1;
-  try {
-    const n = s.buf.length;
-    let sum = 0;
-    if (s.analyser.getFloatTimeDomainData) {
-      s.analyser.getFloatTimeDomainData(s.buf);
-      for (let i = 0; i < n; i++) sum += s.buf[i] * s.buf[i];
-      return Math.sqrt(sum / n);
-    }
-    const bytes = new Uint8Array(n);
-    s.analyser.getByteTimeDomainData(bytes);
-    for (let i = 0; i < n; i++) { const d = (bytes[i] - 128) / 128; sum += d * d; }
-    return Math.sqrt(sum / n);
-  } catch (e) { return -1; }
-}
-
-function voiceVadStop() {
-  if (VOICE_VAD_TIMER) { clearTimeout(VOICE_VAD_TIMER); VOICE_VAD_TIMER = null; }
-}
-
-function voiceVadStart(s, turn) {
-  voiceVadStop();
-  const tick = function () {
-    VOICE_VAD_TIMER = null;
-    if (!VOICE_SESSION || VOICE_SESSION !== s || turn !== VOICE_TURN || !voiceScreenOpen()) return;
-    if (!s.rec) return;                      /* gap allaqachon yuborilgan */
-    const now = voiceNow();
-    const level = voiceRms(s);
-    if (level < 0) {                         /* WebAudio yo'q — qat'iy uzunlik */
-      if (now - s.recStart >= VOICE_FALLBACK_MS) voiceStopCapture(false);
-      else VOICE_VAD_TIMER = setTimeout(tick, 80);
-      return;
-    }
-    /* fon shovqini: gap bo'lmaganda sekin kuzatiladi */
-    if (!s.thr) {
-      if (!s.noise || level > s.noise) s.noise = level;
-      if (now - s.recStart >= VOICE_CALIB_MS) {
-        s.thr = Math.min(0.08, Math.max(0.012, (s.noise || 0) * 2.4));
-      }
-    } else {
-      const thr = Math.min(0.08, Math.max(0.012, (s.noise || 0) * 2.4));
-      s.thr = thr;
-      const loud = level > thr;
-      if (loud) {
-        s.speechMs += 55;
-        s.lastVoice = now;
-        if (s.speechMs >= VOICE_SPEECH_MIN_MS) s.heard = true;
-      } else {
-        s.noise = 0.92 * (s.noise || 0) + 0.08 * level;
-      }
-    }
-    const elapsed = now - s.recStart;
-    if (s.heard && s.lastVoice && now - s.lastVoice >= VOICE_SILENCE_MS) { voiceStopCapture(false); return; }
-    if (elapsed >= VOICE_MAX_MS) { s.heard ? voiceStopCapture(false) : voiceStopCapture(true); return; }
-    if (elapsed >= VOICE_IDLE_MS && !s.heard) { voiceStopCapture(true); return; }  /* jim: qayta tinglaymiz */
-    VOICE_VAD_TIMER = setTimeout(tick, 55);
-  };
-  VOICE_VAD_TIMER = setTimeout(tick, 55);
-}
-
-function voiceNow() {
-  try { return (window.performance && performance.now) ? performance.now() : Date.now(); }
-  catch (e) { return Date.now(); }
-}
-
-/* ---------- tinglashni boshlash ----------------------------------------- */
-function voiceListenStart() {
-  const v = voiceState();
-  const s = VOICE_SESSION;
-  if (!s || !voiceScreenOpen() || VOICE_TURN !== s.turn) return;
-  if (s.rec || v.status === "thinking" || v.status === "speaking") return;
-  if (!voiceCaptureSupported()) {
-    v.status = "idle"; v.notice = t("voice.unsupported"); voicePaint(); return;
+  } catch (e) {
+    v.busy = false;
+    voiceFail("mic_denied", t("voice.mic_denied"));
+    return;
   }
-  voiceEnsureStream(s).then(function (stream) {
-    if (VOICE_TURN !== s.turn || !voiceScreenOpen() || s.rec) return;
-    voiceSetupVad(s);
-    const rec = voiceNewRecorder(stream);
-    if (!rec) { voiceSayError(t("voice.unsupported")); return; }
-    s.rec = rec;
-    s.chunks = [];
-    s.recStart = voiceNow();
-    s.noise = 0; s.thr = 0; s.heard = false; s.speechMs = 0; s.lastVoice = 0;
-    s.discard = false;
-    rec.ondataavailable = function (ev) { if (ev && ev.data && ev.data.size) s.chunks.push(ev.data); };
-    rec.onstop = function () {
-      const type = String(rec.mimeType || "").split(";")[0] || "audio/webm";
-      const blob = new Blob(s.chunks || [], { type: type });
-      s.chunks = [];
-      s.rec = null;
-      voiceVadStop();
-      if (VOICE_TURN !== s.turn || !voiceScreenOpen()) return;
-      if (s.discard || !blob.size) {          /* jim gap — hech narsa yubormaymiz */
-        s.discard = false;
-        v.status = "listening";
-        voicePaint();
-        setTimeout(function () { if (VOICE_TURN === s.turn) voiceListenStart(); }, 120);
-        return;
-      }
-      voiceSendClip(blob, s.turn);
+
+  let session;
+  try {
+    session = await svxRealtimeSession(voiceLang());
+  } catch (e) {
+    voiceReleaseStream(stream);
+    v.busy = false;
+    voiceFail((e && e.code) || "net", (e && e.message) || t("voice.err_connect"));
+    return;
+  }
+
+  const rt = {
+    pc: null, dc: null, stream: stream, audio: null,
+    secret: session.client_secret || "",
+    ref: session.session_ref || "",
+    model: session.model || "",
+    startedAt: Date.now(),
+    turns: 0,
+    calls: {},
+    assistant: "",
+    assistantLive: false,
+    closed: false
+  };
+  VOICE_RT = rt;
+
+  try {
+    const pc = new RTCPeerConnection({
+      iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
+    });
+    rt.pc = pc;
+
+    /* modelning ovozi — oddiy media track */
+    rt.audio = document.createElement("audio");
+    rt.audio.autoplay = true;
+    rt.audio.setAttribute("playsinline", "");
+    rt.audio.setAttribute("webkit-playsinline", "");
+    rt.audio.style.display = "none";
+    document.body.appendChild(rt.audio);
+    pc.ontrack = function (ev) {
+      try {
+        rt.audio.srcObject = ev.streams[0];
+        const p = rt.audio.play && rt.audio.play();
+        if (p && p.catch) p.catch(function () { /* iOS: keyingi bosishda ochiladi */ });
+      } catch (e) { /* jim */ }
     };
-    try { rec.start(); }
-    catch (e) {
-      s.rec = null;
-      voiceReleaseStream();                   /* keyingi safar stream yangilanadi */
-      voiceSayError(t("voice.mic_denied"));
-      return;
-    }
-    v.status = "listening";
-    v.notice = "";
-    v.line = "";
-    voicePaint();
-    voiceVadStart(s, s.turn);
-  }).catch(function (err) {
-    if (VOICE_TURN !== s.turn) return;
-    const name = (err && (err.name || err.code)) || "";
-    const denied = name === "NotAllowedError" || name === "PermissionDeniedError" || name === "SecurityError";
-    const noMic = name === "NotFoundError" || name === "DevicesNotFoundError" || name === "OverconstrainedError";
-    voiceSayError(denied ? t("voice.mic_denied") : noMic ? t("voice.no_mic") : t("voice.unsupported"), { end: denied || noMic });
-  });
-}
 
-/* Yozuvni to'xtatadi; `onstop` klipni yuboradi.  discard=true — jim gap */
-function voiceStopCapture(discard) {
-  voiceVadStop();
-  const s = VOICE_SESSION;
-  const rec = (s && s.rec) || VOICE_REC;
-  if (s) { s.discard = !!discard; if (rec) s.rec = null; }
-  if (rec && rec.state !== "inactive") { try { rec.stop(); } catch (e) { if (s) s.rec = null; } }
-  else if (s) { s.rec = null; }
-}
+    pc.onconnectionstatechange = function () {
+      if (rt.closed) return;
+      const s = pc.connectionState;
+      if (s === "failed" || s === "disconnected") {
+        voiceSet("error", t("voice.err_net"));
+      }
+    };
 
-/* Eski nom — boshqa joydan chaqirilishi mumkin */
-function voiceStopListening() { voiceStopCapture(true); }
+    /* matn va hodisalar — `oai-events` data channel */
+    const dc = pc.createDataChannel("oai-events");
+    rt.dc = dc;
+    dc.onopen = function () { voiceSet("listening"); };
+    dc.onmessage = function (ev) { voiceOnEvent(ev.data); };
+    dc.onclose = function () {
+      if (!rt.closed && voiceScreenOpen()) voiceSet("error", t("voice.err_net"));
+    };
 
-/* ---------- klip → matn → javob ---------------------------------------- */
-function voiceTranscribe(blob, lang) {
-  if (typeof svxAiTranscribe === "function") return svxAiTranscribe(blob, lang);
-  return Promise.reject(new Error("no transcribe"));
-}
+    stream.getTracks().forEach(function (track) { pc.addTrack(track, stream); });
 
-function voiceSendClip(blob, turn) {
-  const v = voiceState();
-  const s = VOICE_SESSION;
-  if (!s || turn !== s.turn || !voiceScreenOpen()) return;
-  const lang = (state && state.lang) || "uz";
-  v.busy = true;
-  v.status = "thinking";
-  v.notice = "";
-  v.line = "";
-  voicePaint();
+    const offer = await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    await voiceIceDone(pc);
 
-  voiceTranscribe(blob, lang).then(function (res) {
-    if (VOICE_TURN !== turn || !voiceScreenOpen()) { v.busy = false; return; }
-    const text = String((res && res.text) || "").replace(/\s+/g, " ").trim();
+    const answer = await voiceSdp(rt, pc.localDescription.sdp);
+    await pc.setRemoteDescription({ type: "answer", sdp: answer });
+
     v.busy = false;
-    if (!text) {                       /* jim klip — yana tinglaymiz */
-      v.status = "listening";
-      voicePaint();
-      voiceListenStart();
-      return;
-    }
-    v.line = "«" + text + "»";          /* kichik subtitr — jarayonni to'xtatmaydi */
-    voicePaint();
-    voiceAsk(text, turn);
-  }).catch(function (e) {
-    v.busy = false;
-    if (VOICE_TURN !== turn || !voiceScreenOpen()) return;
-    const code = (e && e.code) || "";
-    const msg = (e && e.message) || t("voice.stt_err");
-    const stop = code === "ai_limit_reached" || code === "subscription_expired" || code === "ai_not_configured";
-    voiceSayError(msg, { end: stop });
-  });
-}
-
-/* ---------- ovoz chiqarish --------------------------------------------- */
-function voiceCleanSpeech(text) {
-  let s = String(text || "");
-  s = s.replace(/```[\s\S]*?```/g, " ");
-  s = s.replace(/[*_#>`~|]+/g, " ");
-  s = s.replace(/https?:\/\/\S+/g, " ");
-  s = s.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, " ");
-  s = s.replace(/[•·–—]+/g, ", ");
-  s = s.replace(/\s+/g, " ").trim();
-  return s.slice(0, 800);
-}
-
-/* Brauzer ovozi faqat ilova tiliga mos ovoz bo'lsa */
-function voiceBrowserSpeak(text) {
-  try {
-    const synth = window.speechSynthesis;
-    if (!synth) return false;
-    const prefix = voiceLocale().slice(0, 2).toLowerCase();
-    const voices = synth.getVoices() || [];
-    const match = voices.find(function (x) { return x.lang && x.lang.toLowerCase().indexOf(prefix) === 0; });
-    if (!match) return false;
-    synth.cancel();
-    const u = new SpeechSynthesisUtterance(voiceCleanSpeech(text));
-    u.voice = match;
-    u.lang = match.lang;
-    u.rate = 1.02;
-    synth.speak(u);
-    return true;
-  } catch (e) { return false; }
-}
-
-function voiceStopAudio() {
-  try {
-    if (VOICE_AUDIO) { VOICE_AUDIO.pause(); VOICE_AUDIO.onended = null; VOICE_AUDIO.onerror = null; VOICE_AUDIO.removeAttribute("src"); VOICE_AUDIO.load(); }
-  } catch (e) {}
-  if (VOICE_URL) { try { URL.revokeObjectURL(VOICE_URL); } catch (e) {} VOICE_URL = null; }
-  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
-  if (VOICE_SESSION && VOICE_SESSION.node) {
-    try { VOICE_SESSION.node.onended = null; VOICE_SESSION.node.stop(0); } catch (e) {}
-    VOICE_SESSION.node = null;
+    voiceSet("listening");
+  } catch (e) {
+    voiceRelease();
+    voiceFail((e && e.code) || "net", t("voice.err_connect"));
   }
 }
 
-/* mp3 ni WebAudio'da o'ynaydi (iOS unlock qilingan kontekst) → Promise */
-function voicePlayBlob(blob, s, turn) {
-  return new Promise(function (resolve, reject) {
-    let settled = false;
-    let watch = null;
-    const ok = function () { if (settled) return; settled = true; if (watch) clearTimeout(watch); resolve(); };
-    const no = function (e) { if (settled) return; settled = true; if (watch) clearTimeout(watch); reject(e); };
-
-    /* iOS qo'ng'iroq paytida AudioContext "interrupted" bo'lishi mumkin —
-       u holda ovoz jim chiqadi; <audio> zaxirasiga o'tamiz. */
-    const ctx = voiceResumeCtx();
-    const ctxReady = !!(ctx && ctx.decodeAudioData && ctx.state === "running");
-    if (ctxReady) {
-      const done = function (buf) {
-        if (!buf) return no(new Error("decode"));
-        if (VOICE_TURN !== turn || !voiceScreenOpen()) return no(new Error("cancelled"));
-        try {
-          const node = ctx.createBufferSource();
-          node.buffer = buf;
-          node.connect(ctx.destination);
-          node.onended = function () { if (s) s.node = null; ok(); };
-          if (s) s.node = node;
-          /* qo'riqchi: `onended` kelmasa ham tsikl qotib qolmaydi */
-          const dur = Math.max(1, Number(buf.duration) || 1);
-          watch = setTimeout(function () { if (s) s.node = null; ok(); }, dur * 1000 + 2500);
-          node.start(0);
-        } catch (e) { no(e); }
-      };
-      const file = blob.arrayBuffer ? blob.arrayBuffer() : Promise.reject(new Error("no arrayBuffer"));
-      file.then(function (ab) {
-        let p = null;
-        try { p = ctx.decodeAudioData(ab, done, function () { no(new Error("decode")); }); }
-        catch (e) { no(e); return; }
-        if (p && p.then) p.then(done).catch(function () { no(new Error("decode")); });
-      }).catch(function () { no(new Error("decode")); });
-      return;
-    }
-
-    /* zaxira: bitta <audio> elementi (birinchi bosishda haqiqiy jim wav bilan unlock) */
-    try {
-      const url = URL.createObjectURL(blob);
-      VOICE_URL = url;
-      const a = voiceEl();
-      a.muted = false;
-      a.src = url;
-      a.onended = function () {
-        if (VOICE_URL === url) { try { URL.revokeObjectURL(url); } catch (e) {} VOICE_URL = null; }
-        ok();
-      };
-      a.onerror = function () { no(new Error("audio")); };
-      const pr = a.play();
-      if (pr && pr.catch) pr.catch(function (e) { no(e); });
-      watch = setTimeout(ok, 60000);
-    } catch (e) { no(e); }
+/* ICE yig'ilishini kutamiz (uzun kutmasdan — 1,5 s chegarasi) */
+function voiceIceDone(pc) {
+  if (pc.iceGatheringState === "complete") return Promise.resolve();
+  return new Promise(function (resolve) {
+    let done = false;
+    const finish = function () { if (!done) { done = true; resolve(); } };
+    const timer = setTimeout(finish, 1500);
+    pc.addEventListener("icegatheringstatechange", function () {
+      if (pc.iceGatheringState === "complete") { clearTimeout(timer); finish(); }
+    });
   });
 }
 
-function voiceAfterSpeech() {
-  const v = voiceState();
-  if (!voiceScreenOpen()) return;
-  const s = VOICE_SESSION;
-  if (!s) { v.status = "idle"; voicePaint(); return; }
-  v.status = "listening";
-  voicePaint();
-  setTimeout(function () {
-    if (VOICE_SESSION === s && voiceScreenOpen() && !v.busy && !s.rec) voiceListenStart();
-  }, 220);
+/* SDP offer → OpenAI Realtime calls; javobda answer SDP */
+async function voiceSdp(rt, offerSdp) {
+  const res = await fetch("https://api.openai.com/v1/realtime/calls", {
+    method: "POST",
+    body: offerSdp,
+    headers: {
+      Authorization: "Bearer " + rt.secret,
+      "Content-Type": "application/sdp"
+    },
+    mode: "cors",
+    cache: "no-store"
+  });
+  if (!res.ok) {
+    const text = await res.text().catch(function () { return ""; });
+    const err = new Error(text || ("sdp_" + res.status));
+    err.code = res.status === 401 || res.status === 403 ? "openai_auth_error" : "net";
+    throw err;
+  }
+  return res.text();
 }
 
-function voiceSpeak(text) {
+/* ---------- server hodisalari ------------------------------------------ */
+function voiceOnEvent(raw) {
+  let msg = null;
+  try { msg = JSON.parse(raw); } catch (e) { return; }
+  if (!msg || !msg.type) return;
   const v = voiceState();
-  const s = VOICE_SESSION;
-  const turn = VOICE_TURN;
-  const body = voiceCleanSpeech(text);
-  if (!body) { voiceAfterSpeech(); return; }
-  v.status = "speaking";
-  v.line = String(text || "").slice(0, 220);
-  v.notice = "";
-  voicePaint();
+  const rt = VOICE_RT;
 
-  if (!voiceLive() || typeof svxAiTts !== "function") { voiceFallbackSpeak(body, turn); return; }
-  svxAiTts(body, (state && state.lang) || "uz").then(function (blob) {
-    if (VOICE_TURN !== turn || !voiceScreenOpen()) return;
-    return voicePlayBlob(blob, s, turn);
-  }).then(function () {
-    if (VOICE_TURN !== turn || !voiceScreenOpen()) return;
-    voiceAfterSpeech();
-  }).catch(function () {
-    if (VOICE_TURN !== turn || !voiceScreenOpen()) return;
-    voiceFallbackSpeak(body, turn);
+  switch (msg.type) {
+    case "session.created":
+    case "session.updated":
+      if (v.status === "connecting") voiceSet("listening");
+      break;
+
+    case "input_audio_buffer.speech_started":
+      /* foydalanuvchi gap boshladi — model gapirsa, u to'xtaydi */
+      if (rt) { rt.assistant = ""; rt.assistantLive = false; }
+      voiceSet("listening");
+      break;
+
+    case "conversation.item.input_audio_transcription.completed":
+      if (msg.transcript && String(msg.transcript).trim()) {
+        voiceMsgAdd("user", String(msg.transcript).trim());
+      }
+      break;
+
+    case "response.created":
+      voiceSet("thinking");
+      break;
+
+    case "response.output_audio_transcript.delta":
+    case "response.output_text.delta":
+      if (msg.delta) {
+        if (rt) {
+          if (!rt.assistantLive) { rt.assistant = ""; rt.assistantLive = true; voiceMsgAdd("ai", ""); }
+          rt.assistant += msg.delta;
+          const last = voiceMsgLast("ai");
+          if (last) last.text = rt.assistant;
+        }
+        v.line = rt ? rt.assistant : (v.line + msg.delta);
+        voiceSet("speaking", "");
+      }
+      break;
+
+    case "response.output_audio_transcript.done":
+    case "response.output_text.done":
+      if (msg.transcript) {
+        const last = voiceMsgLast("ai");
+        if (last) last.text = String(msg.transcript);
+      }
+      break;
+
+    case "response.output_item.added":
+      if (msg.item && msg.item.type === "function_call" && rt) {
+        rt.calls[msg.item.id] = { name: msg.item.name, call_id: msg.item.call_id };
+      }
+      break;
+
+    case "response.function_call_arguments.done":
+      voiceRunTool(msg);
+      break;
+
+    case "response.done":
+      if (rt) { rt.turns += 1; rt.assistant = ""; rt.assistantLive = false; }
+      v.line = "";
+      voiceSet("listening");
+      break;
+
+    case "error":
+      voiceSet("error", (msg.error && msg.error.message) || t("voice.err_connect"));
+      break;
+  }
+}
+
+/* ---------- tool chaqiruvi --------------------------------------------- */
+function voiceRunTool(msg) {
+  const rt = VOICE_RT;
+  if (!rt || !rt.dc) return;
+  const known = msg.item_id && rt.calls[msg.item_id];
+  const name = msg.name || (known && known.name) || "";
+  const callId = msg.call_id || (known && known.call_id) || "";
+  if (!name || !callId) return;
+  let args = {};
+  try { args = msg.arguments ? JSON.parse(msg.arguments) : {}; } catch (e) { args = {}; }
+  voiceSet("thinking");
+
+  svxRealtimeTool(name, args, rt.ref).then(function (out) {
+    if (!rt.dc || rt.dc.readyState !== "open") return;
+    const payload = out || {};
+    rt.dc.send(JSON.stringify({
+      type: "conversation.item.create",
+      item: {
+        type: "function_call_output",
+        call_id: callId,
+        output: JSON.stringify(payload.confirmation_required ? payload : (payload.result || payload))
+      }
+    }));
+    rt.dc.send(JSON.stringify({ type: "response.create" }));
+  }).catch(function (e) {
+    if (!rt.dc || rt.dc.readyState !== "open") return;
+    rt.dc.send(JSON.stringify({
+      type: "conversation.item.create",
+      item: {
+        type: "function_call_output",
+        call_id: callId,
+        output: JSON.stringify({ ok: false, error: (e && e.message) || "tool_failed" })
+      }
+    }));
+    rt.dc.send(JSON.stringify({ type: "response.create" }));
   });
 }
 
-function voiceFallbackSpeak(body, turn) {
+/* ---------- matn -------------------------------------------------------- */
+function voiceSendText() {
+  const input = document.getElementById("voice-text");
   const v = voiceState();
-  if (voiceBrowserSpeak(body)) {
-    v.status = "speaking";
+  const text = String((input && input.value) || "").trim();
+  if (!text) return;
+  if (!VOICE_RT || !VOICE_RT.dc || VOICE_RT.dc.readyState !== "open") {
+    v.notice = t("voice.err_net");
     voicePaint();
-    setTimeout(function () {
-      if (VOICE_TURN !== turn || !voiceScreenOpen()) return;
-      if (window.speechSynthesis && window.speechSynthesis.speaking) { voiceFallbackSpeakWait(body, turn, 0); return; }
-      voiceAfterSpeech();
-    }, 900);
     return;
   }
-  v.notice = t("voice.tts_off");
-  voicePaint();
-  setTimeout(function () { if (VOICE_TURN === turn) voiceAfterSpeech(); }, 900);
+  if (input) input.value = "";
+  voiceMsgAdd("user", text);
+  VOICE_RT.dc.send(JSON.stringify({
+    type: "conversation.item.create",
+    item: { type: "message", role: "user", content: [{ type: "input_text", text: text }] }
+  }));
+  VOICE_RT.dc.send(JSON.stringify({ type: "response.create", response: { output_modalities: ["audio"] } }));
+  voiceSet("thinking", "");
 }
 
-function voiceFallbackSpeakWait(body, turn, n) {
-  const synth = window.speechSynthesis;
-  if (!synth || !synth.speaking || n > 400) { voiceAfterSpeech(); return; }
-  setTimeout(function () { voiceFallbackSpeakWait(body, turn, n + 1); }, 250);
-}
-
-/* ---------- savol → javob ---------------------------------------------- */
-function voiceAsk(text, turn) {
+/* ---------- mikrofon / tugatish --------------------------------------- */
+function voiceToggleMute() {
   const v = voiceState();
-  const s = VOICE_SESSION;
-  if (!s || turn !== s.turn) return;
-  v.busy = true;
-  v.status = "thinking";
-  v.notice = "";
-  voicePaint();
-  v.turns.push({ role: "user", text: String(text).slice(0, 600) });
-  if (v.turns.length > 12) v.turns = v.turns.slice(-12);
-  const lang = (state && state.lang) || "uz";
-  let run;
-  try { run = svxAiChat(v.turns.slice(), null, "owner", { voice: true, lang: lang }); }
-  catch (e) { run = Promise.reject(e); }
-  if (!run || !run.then) run = Promise.reject(new Error("no chat"));
-  run.then(function (res) {
-    v.busy = false;
-    if (VOICE_TURN !== turn || !voiceScreenOpen()) return;
-    const reply = (res && (res.reply || res.text)) || "";
-    if (!reply) { voiceSayError(t("voice.err")); return; }
-    v.turns.push({ role: "model", text: reply });
-    if (v.turns.length > 12) v.turns = v.turns.slice(-12);
-    voiceSpeak(reply);
-  }).catch(function (e) {
-    v.busy = false;
-    if (VOICE_TURN !== turn || !voiceScreenOpen()) return;
-    const code = (e && e.code) || "";
-    const stop = code === "ai_limit_reached" || code === "subscription_expired" || code === "ai_not_configured";
-    voiceSayError((e && e.message) || t("voice.err"), { end: stop });
-  });
-}
-
-/* Xato jim qolmaydi: ekranda ko'rinadi va ovoz bilan aytiladi */
-function voiceSayError(msg, opts) {
-  const v = voiceState();
-  const s = VOICE_SESSION;
-  const turn = VOICE_TURN;
-  const end = !!(opts && opts.end);
-  const text = String(msg || t("voice.err"));
-  v.notice = text;
-  v.status = "speaking";
-  voicePaint();
-  const finish = function () {
-    if (VOICE_TURN !== turn || !voiceScreenOpen()) return;
-    if (end) { v.status = "idle"; voicePaint(); return; }
-    voiceAfterSpeech();
-  };
-  const spoken = voiceCleanSpeech(text);
-  if (!spoken || !voiceLive() || typeof svxAiTts !== "function") {
-    if (!voiceBrowserSpeak(spoken)) { setTimeout(finish, 1400); return; }
-    setTimeout(finish, Math.min(9000, 800 + spoken.length * 70));
-    return;
+  const rt = VOICE_RT;
+  v.muted = !v.muted;
+  if (rt && rt.stream) {
+    rt.stream.getAudioTracks().forEach(function (t) { t.enabled = !v.muted; });
   }
-  svxAiTts(spoken, (state && state.lang) || "uz").then(function (blob) {
-    if (VOICE_TURN !== turn || !voiceScreenOpen()) return;
-    return voicePlayBlob(blob, s, turn);
-  }).then(function () {
-    if (VOICE_TURN !== turn || !voiceScreenOpen()) return;
-    finish();
-  }).catch(function () {
-    if (VOICE_TURN !== turn || !voiceScreenOpen()) return;
-    if (!voiceBrowserSpeak(spoken)) setTimeout(finish, 1400);
-    else setTimeout(finish, Math.min(9000, 800 + spoken.length * 70));
-  });
-}
-
-/* ---------- sessiya: ochish / tugatish --------------------------------- */
-function voiceSessionStart() {
-  const v = voiceState();
-  if (VOICE_SESSION) return;
-  VOICE_TURN++;
-  VOICE_SESSION = { turn: VOICE_TURN, stream: null, ctx: null, analyser: null, buf: null, rec: null, chunks: [], node: null, noise: 0, thr: 0 };
-  v.status = "listening";
-  v.notice = "";
-  v.line = "";
-  v.busy = false;
-  v.turns = [];
   voicePaint();
-  voiceListenStart();
 }
 
-function voiceSessionStop() {
-  VOICE_TURN++;
-  const s = VOICE_SESSION;
-  VOICE_SESSION = null;
-  voiceVadStop();
-  if (s && s.rec) { try { if (s.rec.state !== "inactive") s.rec.stop(); } catch (e) {} s.rec = null; }
-  VOICE_REC = null;
-  VOICE_CHUNKS = [];
-  voiceStopAudio();
-  voiceReleaseStream(s);
-  if (s && s.ctx) { try { if (s.ctx.close) s.ctx.close(); } catch (e) {} }
+function voiceReleaseStream(stream) {
+  try {
+    (stream || { getTracks: function () { return []; } }).getTracks().forEach(function (t) {
+      try { t.stop(); } catch (e) {}
+    });
+  } catch (e) { /* jim */ }
 }
 
+function voiceRelease() {
+  const rt = VOICE_RT;
+  VOICE_RT = null;
+  if (!rt) return;
+  rt.closed = true;
+  try { if (rt.dc) rt.dc.close(); } catch (e) {}
+  try { if (rt.pc) rt.pc.close(); } catch (e) {}
+  voiceReleaseStream(rt.stream);
+  if (rt.audio) {
+    try { rt.audio.pause(); rt.audio.srcObject = null; rt.audio.remove(); } catch (e) {}
+  }
+}
+
+/* suhbatni yakunlash: serverga daqiqa/navbat yuboriladi (xarajat hisobi) */
+function voiceStop() {
+  const rt = VOICE_RT;
+  if (!rt) return;
+  const seconds = Math.min(VOICE_MAX_REPORT_S, Math.round((Date.now() - rt.startedAt) / 1000));
+  const turns = rt.turns || 0;
+  const ref = rt.ref;
+  voiceRelease();
+  if (ref) {
+    svxRealtimeUsage(ref, seconds, turns).catch(function () { /* hisob keyin ham yoziladi */ });
+  }
+  voiceSet("idle", "");
+}
+
+/* ---------- ekran ochish / yopish -------------------------------------- */
 function openVoice() {
   if (!voiceLive()) { toast(t("rcpt.demo_only"), "warn"); return; }
   if (voiceScreenOpen()) return;
   ui.voiceOpen = true;
-  ui.voice = { turns: [], status: "listening", line: "", notice: "", busy: false };
+  ui.voice = { msgs: [], status: "idle", line: "", notice: "", muted: false, text: "", busy: false };
   const host = document.createElement("div");
   host.id = "voice-root";
   host.innerHTML = voiceScreenHTML();
   document.body.appendChild(host);
   document.body.classList.add("voice-on");
-  voiceUnlockAudio();          /* bu bosish — iOS ruxsat beradigan yagona payt */
-  if (!voiceCaptureSupported()) {
-    const v = voiceState();
-    v.status = "idle";
-    v.notice = t("voice.unsupported");
-    voicePaint();
-    return;
+  /* matn formasi sahifani qayta yuklamasin */
+  const form = document.getElementById("voice-text-form");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      voiceSendText();
+    });
   }
-  voiceSessionStart();
+  /* mikrofon tugmasi — umumiy `data-act` ishlovchisidan oldin ushlanadi */
+  host.addEventListener("click", function (e) {
+    const btn = e.target && e.target.closest ? e.target.closest('[data-act="voice_mute"]') : null;
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    voiceToggleMute();
+  }, true);
+  voicePaint();
+  voiceStart();
 }
 
 function closeVoice() {
-  voiceSessionStop();
+  voiceStop();
   ui.voiceOpen = false;
   const host = document.getElementById("voice-root");
   if (host) host.remove();
   document.body.classList.remove("voice-on");
+  voiceFabSync();
 }
 
 function voiceTap() {
-  /* Orb — yagona boshqaruv: bir bosish boshla, yana bir bosish tugat */
-  if (!VOICE_SESSION) { voiceUnlockAudio(); voiceSessionStart(); return; }
-  voiceSessionStop();          /* tugatish: suhbat shu yerda yakunlanadi */
-  ui.voiceOpen = false;
-  const host = document.getElementById("voice-root");
-  if (host) host.remove();
-  document.body.classList.remove("voice-on");
+  /* Orb — yagona boshqaruv: boshla yoki tugat */
+  if (!VOICE_RT) { voiceStart(); return; }
+  closeVoice();
 }
 
-/* Til o'zgardi — keyingi navbat shu tilda (tinglash uzilmaydi) */
+/* Til o'zgardi — model keyingi gapdan shu tilda davom etadi */
 function voiceOnLangChange() {
   if (!voiceScreenOpen()) return;
   const v = voiceState();
@@ -27266,12 +27218,36 @@ function voiceOnLangChange() {
   voicePaint();
 }
 
-/* Ilova fondan qaytganda mikrofon oqimi o'lgan bo'lsa — qayta tiklanadi */
+/* ---------- doimiy «SAVRIX AI» tugmasi --------------------------------- */
+function voiceFabSync() {
+  let fab = document.getElementById("voice-fab");
+  const show = !!(SVX && SVX.token) && !voiceScreenOpen() && !!document.querySelector(".app-shell, .app");
+  if (!show) { if (fab) fab.remove(); return; }
+  if (!fab) {
+    fab = document.createElement("button");
+    fab.id = "voice-fab";
+    fab.type = "button";
+    fab.className = "voice-fab";
+    fab.setAttribute("data-act", "voice_open");
+    fab.setAttribute("aria-label", t("voice.open"));
+    document.body.appendChild(fab);
+  }
+  fab.innerHTML = icon("mic", 18) + '<span class="vf-tx">' + esc(t("voice.open")) + "</span>";
+}
+
+/* Kirish/chiqish va sahifa almashganda tugma holati yangilanadi */
+window.addEventListener("hashchange", function () {
+  clearTimeout(VOICE_FAB_TIMER);
+  VOICE_FAB_TIMER = setTimeout(voiceFabSync, 60);
+});
 document.addEventListener("visibilitychange", function () {
-  if (document.visibilityState !== "visible" || !VOICE_SESSION || !voiceScreenOpen()) return;
-  VOICE_SESSION.thr = 0;
-  VOICE_SESSION.noise = 0;
-  if (!VOICE_SESSION.rec && voiceState().status === "listening") voiceListenStart();
+  if (document.visibilityState !== "visible") return;
+  /* fonda iOS audio sessiyasi uzilgan bo'lsa — qayta ulanish */
+  const rt = VOICE_RT;
+  if (!rt || rt.closed || !voiceScreenOpen()) return;
+  if (rt.pc && (rt.pc.connectionState === "failed" || rt.pc.connectionState === "closed")) {
+    voiceFail("net", t("voice.err_net"));
+  }
 });
 
 /* ============ Kirish sahifasi: nurli to'lqinlar, jonli o'sish grafigi va Glassy OTP ============ */
