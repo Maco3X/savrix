@@ -27212,6 +27212,7 @@ function voiceTap() {
 
 /* Til o'zgardi — model keyingi gapdan shu tilda davom etadi */
 function voiceOnLangChange() {
+  voiceFabSync();
   if (!voiceScreenOpen()) return;
   const v = voiceState();
   v.line = "";
