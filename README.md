@@ -189,12 +189,15 @@ https://raw.githack.com/Maco3X/ai-savdo-agent/main/index.html
     **Hisob** (Biznes profili, Do'konlar va filiallar, Tarif va balans, Bildirishnomalar) hamda **Jamoa va tizim**
     (Jamoa va rollar, Ko'rinish va til, Xavfsizlik) guruhlari; har bir qator `ui.setSection` orqali ichki sahifani
     ochadi (`← Sozlamalar` bilan qaytish).
-    **Tariflar va Balans:** **Balans** (oylik to'lovsiz, 30 000 so'm demo hamyon, ≈175 so'm/javob, «Hisobni
-    to'ldirish (+30 000 so'm Demo)»), **Start 99 900 so'm/oy · 3 000 AI javob**, **Biznes 299 000 so'm/oy ·
-    10 000**, **Pro 500 000 so'm/oy · 30 000** (maksimal tarif) — har birida joriy reja belgisi, AI javob
-    progress bari va reja almashtirish tugmasi. Tepada **Haftalik / Oylik / Yillik (−15%)** pillalari (yillikda
-    narx ustiga chizilgan + yashil 425 000 / 254 150 / 84 900 va yillik jami), rollover («O'tgan oydan o'tgan:
-    +420 ta javob») va **+1 000 / +5 000 AI javob** qo'shimcha paketlari.
+    **Tariflar va Balans (2026-12-02, haqiqiy cheklovlar):** **Free — 0 so'm:** 150 AI javob/oy, 1 do'kon,
+    20 mahsulot, faqat Telegram, matnli AI; **Start — 49 900:** 1 500 javob, 2 do'kon, 200 mahsulot,
+    Telegram + Instagram, matnli AI; **Biznes — 149 900:** 7 000 javob, 3 do'kon, 700 mahsulot,
+    TG/IG/TG Business, matn + ovozli AI; **Pro — 299 900:** 20 000 javob, 5 do'kon, cheksiz mahsulot,
+    barcha kanallar + vebsayt va IG Target 4 marta/oy (ikkisi «Tez kunda»). Xodim va rollar **barcha
+    tariflarda** ochiq. Har bir kartada joriy reja belgisi, ✨ AI javob qatori va **ℹ️ «Batafsil»** oynasi
+    (3 tilda sodda tushuntirish); tepada **Oylik / Yillik (−20%)** pillalari va qo'shimcha AI javob paketlari.
+    Cheklovlar serverda: `savrix-api/app/services/plan_features.py` (402 `plan_feature_locked` /
+    `product_limit_reached`, `upgrade_to` bilan).
     **Ko'rinish va til:** Kunduzgi / Tungi / **Tizim (avto)** — `System` qurilma mavzusiga (`prefers-color-scheme`)
     moslashadi; Night Shift olib tashlangan.
     **Bildirishnomalar:** Push / Telegram / SMS qatorlaridan keyin **Ish vaqti** (Ochilish / Yopilish,
