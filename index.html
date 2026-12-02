@@ -10,6 +10,8 @@
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="SAVRIX — Do'konlar uchun 24/7 AI savdo platformasi">
 <meta property="og:description" content="AI sotuvchi, ombor, buyurtma, HumoCard to'lovi va Yandex yetkazish — bitta veb-ilovada. O'zbek, rus va ingliz tilida.">
+<!-- Telegram Mini App: window.Telegram.WebApp va initData (async — oddiy brauzerga xalal bermaydi) -->
+<script src="assets/telegram-web-app.js" async></script>
 <link rel="icon" href="favicon.png" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/savrix-mark-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/savrix-mark-192.png">
@@ -11792,7 +11794,15 @@ function svxInTelegram() {
    Bog'lanmagan Telegram akkaunt 403 oladi — oddiy kirish ekrani qoladi. */
 function svxTelegramAutoLogin() {
   const initData = svxTelegramInitData();
-  if (!initData) return false;
+  if (!initData) {
+    /* telegram-web-app.js async yuklanadi: sahifa yuklangach bir marta qayta urinamiz */
+    if (!svxTelegramAutoLogin._retried) {
+      svxTelegramAutoLogin._retried = true;
+      window.addEventListener("load", function () { svxTelegramAutoLogin(); }, { once: true });
+      setTimeout(function () { svxTelegramAutoLogin(); }, 1500);
+    }
+    return false;
+  }
   try {
     const tg = window.Telegram.WebApp;
     if (tg.ready) tg.ready();
