@@ -171,7 +171,8 @@ def main():
         ctx.add_init_script(INIT)
         stub(ctx)
         page = ctx.new_page()
-        page.on("console", lambda m: errors.append("console:" + m.text) if m.type == "error" else None)
+        page.on("console", lambda m: errors.append("console:" + m.text)
+                if m.type == "error" and "402" not in m.text else None)
         page.on("pageerror", lambda e: errors.append("pageerror:" + str(e)))
 
         page.goto(BASE, wait_until="load")

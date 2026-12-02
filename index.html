@@ -26984,43 +26984,57 @@ function voiceStopAudio() {
 /* mp3 ni WebAudio'da o'ynaydi (iOS unlock qilingan kontekst) → Promise */
 function voicePlayBlob(blob, s, turn) {
   return new Promise(function (resolve, reject) {
+    let settled = false;
+    let watch = null;
+    const ok = function () { if (settled) return; settled = true; if (watch) clearTimeout(watch); resolve(); };
+    const no = function (e) { if (settled) return; settled = true; if (watch) clearTimeout(watch); reject(e); };
+
+    /* iOS qo'ng'iroq paytida AudioContext "interrupted" bo'lishi mumkin —
+       u holda ovoz jim chiqadi; <audio> zaxirasiga o'tamiz. */
     const ctx = voiceResumeCtx();
-    if (ctx && ctx.decodeAudioData) {
-      let used = false;
+    const ctxReady = !!(ctx && ctx.decodeAudioData && ctx.state === "running");
+    if (ctxReady) {
       const done = function (buf) {
-        if (used) return;
-        used = true;
-        if (!buf) return reject(new Error("decode"));
-        if (VOICE_TURN !== turn || !voiceScreenOpen()) return reject(new Error("cancelled"));
+        if (!buf) return no(new Error("decode"));
+        if (VOICE_TURN !== turn || !voiceScreenOpen()) return no(new Error("cancelled"));
         try {
           const node = ctx.createBufferSource();
           node.buffer = buf;
           node.connect(ctx.destination);
-          node.onended = function () { if (s) s.node = null; resolve(); };
+          node.onended = function () { if (s) s.node = null; ok(); };
           if (s) s.node = node;
+          /* qo'riqchi: `onended` kelmasa ham tsikl qotib qolmaydi */
+          const dur = Math.max(1, Number(buf.duration) || 1);
+          watch = setTimeout(function () { if (s) s.node = null; ok(); }, dur * 1000 + 2500);
           node.start(0);
-        } catch (e) { reject(e); }
+        } catch (e) { no(e); }
       };
       const file = blob.arrayBuffer ? blob.arrayBuffer() : Promise.reject(new Error("no arrayBuffer"));
       file.then(function (ab) {
         let p = null;
-        try { p = ctx.decodeAudioData(ab, done, function () { if (!used) { used = true; reject(new Error("decode")); } }); } catch (e) { reject(e); return; }
-        if (p && p.then) p.then(done).catch(function () { if (!used) { used = true; reject(new Error("decode")); } });
-      }).catch(reject);
+        try { p = ctx.decodeAudioData(ab, done, function () { no(new Error("decode")); }); }
+        catch (e) { no(e); return; }
+        if (p && p.then) p.then(done).catch(function () { no(new Error("decode")); });
+      }).catch(function () { no(new Error("decode")); });
       return;
     }
-    /* zaxira: bitta <audio> elementi (birinchi bosishda unlock qilingan) */
+
+    /* zaxira: bitta <audio> elementi (birinchi bosishda haqiqiy jim wav bilan unlock) */
     try {
       const url = URL.createObjectURL(blob);
       VOICE_URL = url;
       const a = voiceEl();
       a.muted = false;
       a.src = url;
-      a.onended = function () { if (VOICE_URL === url) { try { URL.revokeObjectURL(url); } catch (e) {} VOICE_URL = null; } resolve(); };
-      a.onerror = function () { reject(new Error("audio")); };
+      a.onended = function () {
+        if (VOICE_URL === url) { try { URL.revokeObjectURL(url); } catch (e) {} VOICE_URL = null; }
+        ok();
+      };
+      a.onerror = function () { no(new Error("audio")); };
       const pr = a.play();
-      if (pr && pr.catch) pr.catch(function (e) { reject(e); });
-    } catch (e) { reject(e); }
+      if (pr && pr.catch) pr.catch(function (e) { no(e); });
+      watch = setTimeout(ok, 60000);
+    } catch (e) { no(e); }
   });
 }
 
