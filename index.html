@@ -7796,7 +7796,7 @@ const I18N = {
     "tg.note": "Hisobingiz bog'lansa, botdagi «SAVRIX'ni ochish» tugmasi bilan login/parolsiz kirasiz hamda parolni tiklash va hisobotlar Telegram'ga keladi.",
     "tg.need_live": "Bu bo'lim haqiqiy hisob bilan ishlaydi — avval hisobingizga kiring.",
     "tg.waiting": "Telegram'da botni ochib «Start» bosing — bu oyna o'zi yangilanadi.",
-    "tg.opened": "Telegram ochildi — botda «Start» ni bosing",
+    "tg.opened": "Telegram ochildi — botda «Start» ni bosing", "tg.open_again": "Telegram'ni ochish",
     "tg.ok_toast": "Telegram hisobingizga bog'landi ✓",
     "tg.unlink_done": "Telegram uzildi",
     "tg.err": "Telegram bilan bog'lanishda xatolik. Keyinroq urinib ko'ring.",
@@ -9199,7 +9199,7 @@ const I18N = {
     "tg.note": "Once linked, the bot's «Open SAVRIX» button signs you in without a password, and password resets and reports arrive on Telegram.",
     "tg.need_live": "This section works with a real account — sign in first.",
     "tg.waiting": "Open the bot in Telegram and press Start — this screen refreshes itself.",
-    "tg.opened": "Telegram opened — press Start in the bot",
+    "tg.opened": "Telegram opened — press Start in the bot", "tg.open_again": "Open Telegram",
     "tg.ok_toast": "Telegram is linked to your account ✓",
     "tg.unlink_done": "Telegram unlinked",
     "tg.err": "Could not reach Telegram. Try again later.",
@@ -10602,7 +10602,7 @@ const I18N = {
     "tg.note": "После подключения кнопка «Открыть SAVRIX» в боте входит без пароля, а коды восстановления и отчёты приходят в Telegram.",
     "tg.need_live": "Этот раздел работает с реальным аккаунтом — сначала войдите.",
     "tg.waiting": "Откройте бота в Telegram и нажмите Start — экран обновится сам.",
-    "tg.opened": "Telegram открыт — нажмите Start в боте",
+    "tg.opened": "Telegram открыт — нажмите Start в боте", "tg.open_again": "Открыть Telegram",
     "tg.ok_toast": "Telegram подключён к аккаунту ✓",
     "tg.unlink_done": "Telegram отключён",
     "tg.err": "Не удалось связаться с Telegram. Попробуйте позже.",
@@ -21530,7 +21530,11 @@ function settingsTelegram() {
       "</div>"
     : "";
   const waiting = ui.tgWaiting
-    ? '<div class="tg-wait">' + icon("clock", 13) + "<span>" + esc(t("tg.waiting")) + "</span></div>"
+    ? '<div class="tg-wait">' + icon("clock", 13) + "<span>" + esc(t("tg.waiting")) + "</span></div>" +
+      (ui.tgLink
+        ? '<a class="btn btn-soft btn-block tg-open" href="' + esc(ui.tgLink) + '" target="_blank" rel="noopener">' +
+          icon("send", 15) + esc(t("tg.open_again")) + "</a>"
+        : "")
     : "";
   return settingsSectionHead("telegram", t("set.row.telegram"), t("tg.sub"), "") +
     '<div class="card tg-card"><div class="card-b">' +
@@ -28911,6 +28915,7 @@ async function tgStartLink() {
   try {
     const res = await svxTelegramLinkToken();
     ui.tgWaiting = true;
+    ui.tgLink = res.link;
     render();
     const w = window.open(res.link, "_blank");
     if (!w) location.href = res.link;
@@ -28926,12 +28931,14 @@ async function tgStartLink() {
       if (done || tries >= 20) {
         tgStopPoll();
         ui.tgWaiting = false;
+        ui.tgLink = null;
         render();
         if (done) toast(t("tg.ok_toast"));
       }
     }, 3000);
   } catch (e) {
     ui.tgWaiting = false;
+    ui.tgLink = null;
     render();
     toast(e && e.message ? e.message : t("tg.err"), "err");
   }
