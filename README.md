@@ -332,6 +332,25 @@ taymer, mikrofon, tugatish) qilib yig'adi — WebRTC sessiyasi uzilmaydi, pastda
 (Mahsulotlar, Buyurtma, Kassa) to'liq ishlatiladi, sahifa almashsa ham karta qoladi.
 Kartani bosish — to'liq oynaga qaytish. `python3 check_voice_realtime.py` — **58/58**.
 
+## 3e. AI xotirasi — do'kon haqidagi faktlar esda qoladi (#44490+)
+
+AI yordamchi faqat bitta ochiq suhbatni emas, **keyingi safar ham** do'konni eslaydi:
+do'kon nomi, narxlar, yetkazish/to'lov shartlari, tez-tez so'raladigan savollar.
+
+* **Server**: `ai_memory` jadvali (har do'kon uchun bitta qator — `summary`, `facts` jsonb,
+  `turns`). Xotira faqat shu do'kon doirasida, `store_id` bilan filtrlanadi.
+* **Yozish**: matnli suhbatda `/ai/chat` javobdan keyin fon vazifasida yozadi; ovozli suhbat
+  tugagach brauzer `POST /ai/memory/note` bilan qisqa yozuvni yuboradi. Xabarlar soni
+  8 dan oshsa, model ularni **qisqa xulosa + faktlarga** siqadi (tez model, `thinkingBudget 0`,
+  qat'iy token chegaralari) — xotira o'sib ketmaydi.
+* **O'qish**: `/ai/chat` va Realtime sessiyaning tizim ko'rsatmasiga saqlangan xulosa qo'shiladi.
+* **Panel**: sahifa yangilanganda suhbat serverdan qaytadi (`GET /ai/memory`), tepada
+  «Oldingi suhbatdan N xabar tiklandi · N fakt» izohi chiqadi.
+* **Tozalash**: `Sozlamalar → AI → AI xotirasi` kartasi, `Xotirani tozalash` (ikki bosqichli
+  tasdiq) — **faqat do'kon egasi**; xodimga server `403` qaytaradi.
+* Sinov: `pytest tests/test_memory.py` (6 ta) va `python3 check_ai_memory.py` — **13/13**,
+  skrinshotlar `preview/ai-memory-*.png`.
+
 ## 4. Demo ssenariy (qo'lda sinash uchun 7 qadam)
 
 0. **Kirish:** login ekranida **«Demo do'konga kirish»** ni bosing (yoki email/parol bilan kiring,

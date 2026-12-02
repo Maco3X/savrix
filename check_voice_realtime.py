@@ -160,6 +160,14 @@ def setup(page, *, session_status=200, session_delay=0, session_stall=False):
             return
         route.fulfill(status=200, content_type="application/json", body="{}")
 
+    page.route("**/api/v1/ai/memory", lambda route: route.fulfill(
+        status=200, content_type="application/json",
+        body=json.dumps({"exists": False, "summary": "", "facts": [], "turns": [],
+                         "turns_count": 0, "updated_at": None, "can_clear": True})))
+    page.route("**/api/v1/ai/memory/**", lambda route: route.fulfill(
+        status=200, content_type="application/json",
+        body=json.dumps({"exists": False, "summary": "", "facts": [], "turns": [],
+                         "turns_count": 0, "updated_at": None, "can_clear": True})))
     page.route("**/api/v1/ai/tts", lambda route: route.fulfill(status=200, content_type="audio/mpeg", body=""))
     page.route("**/api/v1/ai/chat", lambda route: route.fulfill(
         status=200, content_type="application/json",
