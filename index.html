@@ -21080,7 +21080,8 @@ function planTry3Modal(planId) {
 /* Demo to'lov ko'rsatmasi: server yo'q, lekin oqim bir xil — karta, summa,
    15 daqiqa va «to'lov kutilmoqda» holati (Macho #45186). */
 function demoPayIntent(opts) {
-  const o = opts || {};</n  const card = state.bankCard || {};
+  const o = opts || {};
+  const card = state.bankCard || {};
   const last4 = card.last4 || "4444";
   return {
     id: "demo", demo: true,
@@ -21168,9 +21169,16 @@ function settingsBilling() {
   const shownTotal = onTrial && liveQ ? (liveQ.limit || curTotal) : curTotal;
   const shownUsed = onTrial && liveQ ? (liveQ.used || 0) : (cur.used || 0);
   const curPct = Math.min(100, Math.round((shownUsed / Math.max(1, shownTotal)) * 100));
+  /* joriy holat: 15 kunlik sinov / 3 kunlik tarif sinovi / tarif nomi */
+  const planChip = onTrial
+    ? t("plan.trial_name")
+    : onPlanTrial
+      ? t("plan.trial3_name") + " · " + t("ss.trial_short", { n: liveRow.days_left == null ? 3 : liveRow.days_left })
+      : t("planname." + cur.id) + (cur.payg ? "" : " · " + fmtMoney(cur.price) + t("plan.per_month"));
+
   const limitCard = '<div class="limit-top">' +
     '<div class="lt-main"><div class="lt-top"><span class="lt-k">' + icon("ai", 12) + esc(t("plan.cur_limit")) + "</span>" +
-      '<span class="chip green"><i></i>' + (onTrial ? esc(t("plan.trial_name")) : onPlanTrial ? esc(t("plan.trial3_name")) + " · " + esc(t("ss.trial_short", { n: liveRow.days_left == null ? 3 : liveRow.days_left }) : esc(t("planname." + cur.id)) + (cur.payg ? "" : " · " + esc(fmtMoney(cur.price)) + esc(t("plan.per_month")))) + "</span></div>" +
+      '<span class="chip green"><i></i>' + esc(planChip) + "</span></div>" +
       '<div class="lt-nums"><b>' + esc(fmtNum(shownUsed)) + " / " + esc(fmtNum(shownTotal)) + '</b> <span>' + esc(t("plan.ai_used_short")) + "</span>" +
         ((cur.extra || 0) > 0 ? '<span class="chip violet">' + icon("plus", 10) + "+" + esc(fmtNum(cur.extra)) + "</span>" : "") + "</div>" +
       '<span class="prog-bar"><i style="--w:' + curPct + '%"></i></span></div>' +
