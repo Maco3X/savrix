@@ -6602,6 +6602,24 @@ html[data-theme] .modal.store-sheet,
   .land-actions .btn-sm{height:32px;padding:0 12px;font-size:12px}
 }
 
+/* --- to'lov oynasi: Payme havolasi, chek yuborish va xato satri --- */
+.bank-pay .pay-payme{display:flex;align-items:center;gap:10px;margin-top:12px;padding:11px 13px;
+  border-radius:12px;border:1px solid var(--line);background:var(--glass-2);color:var(--ink);
+  font-size:13px;font-weight:650;text-decoration:none}
+.bank-pay .pay-payme:hover,.bank-pay .pay-payme:focus-visible{border-color:var(--accent-line)}
+.bank-pay .pay-payme .pay-payme-tx{flex:1;min-width:0}
+.bank-pay .pay-payme>svg:last-child{color:var(--ink-3)}
+.bank-pay .bank-status.is-paid{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.bank-pay .pay-err{display:flex;gap:6px;align-items:flex-start;margin-top:8px;font-size:11.5px;
+  line-height:1.45;color:#fb923c}
+.bank-pay .pay-err svg{flex:0 0 auto;margin-top:1px}
+.bank-pay .pay-upload{display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+.bank-pay .bank-rows{display:flex;flex-direction:column}
+@media (max-width:420px){
+  .bank-pay .modal-f{flex-wrap:wrap}
+  .bank-pay .modal-f .pay-upload,.bank-pay .modal-f .btn{flex:1 1 auto;justify-content:center}
+}
+
 
 /* ============================================================
    Birinchi ekran (onboarding) — Macho #44609 / #44620
@@ -6840,6 +6858,13 @@ html[data-theme] .modal.store-sheet,
 
 /* Onboarding'da pastki tugma bor — toast uni to'smasin, yuqorida chiqadi. */
 body[data-page="onboarding"] .toasts{top:14px!important;bottom:auto!important;left:14px;right:14px;max-width:none}
+
+/* to'lov: Payme havolasi, chek va izoh satri */
+.ob-pay-payme{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:11px 13px;border-radius:12px;
+  border:1px solid var(--line);background:var(--glass-2);color:var(--ink);font-size:13px;font-weight:650;text-decoration:none}
+.ob-pay-payme span{flex:1;min-width:0}
+.ob-pay-payme>svg:last-child{color:var(--ink-3)}
+.ob-pay-note{margin:8px 0 0;font-size:11.5px;line-height:1.5;color:var(--ink-3)}
 
 </style>
 </head>
@@ -7554,18 +7579,25 @@ const I18N = {
     "hc.tg.switch_hint": "«Avtomatik» rejimini saqlasangiz, pastda Telegram ulash kartasi chiqadi — to'lov forward'siz tasdiqlanadi.",
     "hc.ready": "Forward tayyor",
     "hc.auto_soon": "100% avtomatik rejim (qo'shimcha Telegram raqamini ulash) keyingi yangilanishda yonadi. Hozir Forward ishlaydi.",
-    "hc.step1": "Kartangizga pul tushganda {{bot}} dan kelgan xabarni bitta bosib @Savrixuzbot ga uzating.",
+    "hc.step1": "Pastdagi karta bilan birga Telegram raqamingizni bir marta ulang — xabarnoma serverda o'qiladi.",
     "hc.step2": "SAVRIX summani va karta oxirgi 4 raqamini solishtirib buyurtmani darhol «To'landi» qiladi.",
     "hc.test": "Xabarni sinash",
     "hc.test_ph": "Bank xabarini shu yerga qo'ying (masalan: ➕ 180 007 UZS HUMO *5555)",
     "hc.test_need": "Avval bank xabarini qo'ying",
     "hc.test_ok": "O'qildi: {amount} so'm · karta {card} · {bank}",
     "hc.test_bad": "Bu matn bank xabariga o'xshamadi",
-    "hc.pay_title": "Tarifni kartadan to'lash", "hc.pay_title_pack": "AI javob paketini to'lash", "hc.pay_sub_pack": "Aynan quyidagi summani o'tkazing — pul tushishi bilan javoblar limiti oshadi", "hc.pay_pack": "Paket", "hc.pay_pack_unit": "ta AI javob", "hc.pay_demo": "Demo rejim — haqiqiy pul yechilmaydi. Oqim jonli hisobdagidek: karta, summa, 15 daqiqa.", "hc.pay_waiting_demo": "To'lov kutilmoqda (demo) — «Tekshirish»ni bosing", "hc.pay_done_demo": "Pul tushdi (demo) — limit oshirildi ✅",
-    "hc.pay_sub": "Aynan quyidagi summani o'tkazing — pul tushishi bilan tarif o'zi yonadi",
-    "hc.pay_amount": "O'tkaziladigan summa",
-    "hc.pay_exact": "Summani yaxlitlamang: oxiridagi qo'shimcha so'm to'lovni adashtirmasdan tanib olish uchun.",
-    "hc.pay_card": "Karta",
+    "hc.pay_title": "To'lov", "hc.pay_title_pack": "To'lov", "hc.pay_sub_pack": "AI javob paketi uchun to'lov.", "hc.pay_pack": "Paket", "hc.pay_pack_unit": "ta AI javob", "hc.pay_demo": "Demo rejim — haqiqiy pul yechilmaydi. Oqim jonli hisobdagidek: karta, summa, 15 daqiqa.", "hc.pay_waiting_demo": "To'lov kutilmoqda (demo) — «Tekshirish»ni bosing", "hc.pay_done_demo": "Pul tushdi (demo) — limit oshirildi ✅",
+    "hc.pay_sub": "Quyidagi kartaga to'lovni o'tkazing.",
+    "hc.pay_amount": "To'lov summasi",
+    "hc.pay_after": "To'lovdan so'ng «To'ladim» tugmasini bosing yoki chekni yuboring.",
+    "hc.pay_payme": "Payme orqali to'lash",
+    "hc.pay_claim": "To'ladim",
+    "hc.pay_receipt": "Chek yuborish",
+    "hc.pay_review": "To'lov tekshirilmoqda — tasdiqlangach tarif faollashadi",
+    "hc.pay_receipt_ok": "Chek qabul qilindi — tekshirilmoqda",
+    "hc.pay_receipt_bad": "Chekni yuborib bo'lmadi — qayta urinib ko'ring",
+    "hc.pay_uploading": "Yuborilmoqda…",
+    "hc.pay_card": "Karta raqami",
     "hc.pay_bot": "Xabarnoma",
     "hc.pay_left": "Amal qiladi",
     "hc.minutes": "daqiqa",
@@ -7573,7 +7605,7 @@ const I18N = {
     "hc.pay_step2": "Bank botidan kelgan xabarni @Savrixuzbot ga uzating.",
     "hc.pay_step3": "Tasdiqlanishi bilan tarif avtomatik yonadi.",
     "hc.pay_step3_pack": "Tasdiqlanishi bilan javoblar limiti oshadi.",
-    "hc.pay_waiting": "To'lov kutilmoqda — pul tushgach o'zi tasdiqlanadi",
+    "hc.pay_waiting": "To'lov kutilmoqda",
     "hc.pay_done": "To'lov tasdiqlandi — tarif yoqildi ✅",
     "hc.pay_check": "Tekshirish",
     "hc.pay_note": "Pul to'g'ridan-to'g'ri kartaga tushadi; SAVRIX faqat xabarnomani o'qiydi.",
@@ -8121,7 +8153,7 @@ const I18N = {
     "sup.faq.q1": "Telegram botni qanday ulayman?",
     "sup.faq.a1": "Integratsiyalar → Telegram Bot → «Ulash». BotFather bergan tokenni qo'ying — webhook o'zi o'rnatiladi. Shaxsiy akkaunt uchun «Telegram Shaxsiy / Business» kartasidan foydalaning.",
     "sup.faq.q2": "HumoCard / Card Xabar to'lovi qanday tasdiqlanadi?",
-    "sup.faq.a2": "Do'kon kartangizga pul tushganda @HumoCardBot yoki @CardXabarBot xabarini @Savrixuzbot ga uzating — SAVRIX summani va karta oxirgi 4 raqamini solishtirib buyurtmani darhol «To'landi» qiladi. Mijoz yuborgan chek rasmi esa faqat «Kutilmoqda» bo'lib turadi va siz tasdiqlagach yopiladi.",
+    "sup.faq.a2": "Do'kon kartangizga pul tushganda to'lov o'zi tasdiqlanadi: To'lovlar bo'limida Telegram'ni bir marta ulasangiz, bank kartasi xabarnomasi serverda o'qiladi. Mijoz yuborgan chek rasmi ham tekshiriladi — summa va karta mos kelsa buyurtma darhol «To'landi» bo'ladi, aks holda siz bir bosishda tasdiqlaysiz.",
     "sup.faq.q3": "AI zaxira kalitlari qanday ishlaydi?",
     "sup.faq.a3": "SAVRIX AI platforma kalitlari bilan ishlaydi — sizga API kalit kerak emas. Model band yoki yangilangan bo'lsa, tizim avtomatik navbatdagi modelga o'tadi (masalan Gemini 3.8 → 3.5 → 3.1 Flash), shuning uchun javob to'xtab qolmaydi.",
     "sup.faq.q4": "Ombor «band» qoldig'i nimani bildiradi?",
@@ -8994,18 +9026,24 @@ const I18N = {
     "hc.tg.switch_hint": "Save the “Automatic” mode and the Telegram link card appears below — payments confirm without forwarding.",
     "hc.ready": "Forward is ready",
     "hc.auto_soon": "The fully automatic route (linking an extra Telegram number) arrives in the next update. Forward works today.",
-    "hc.step1": "When money arrives, open the message from {{bot}} and forward it to @Savrixuzbot.",
+    "hc.step1": "Link your Telegram number once next to the card below — the notification is read on the server.",
     "hc.step2": "SAVRIX matches the amount and the last 4 digits of the card and marks the order Paid instantly.",
     "hc.test": "Test a message",
     "hc.test_ph": "Paste a bank message here (e.g. ➕ 180 007 UZS HUMO *5555)",
     "hc.test_need": "Paste a bank message first",
     "hc.test_ok": "Read: {amount} so'm · card {card} · {bank}",
     "hc.test_bad": "This does not look like a bank message",
-    "hc.pay_title": "Pay the plan by card", "hc.pay_title_pack": "Pay for the AI reply pack", "hc.pay_sub_pack": "Send exactly this amount — the reply limit grows as soon as it lands", "hc.pay_pack": "Pack", "hc.pay_pack_unit": "AI replies", "hc.pay_demo": "Demo mode — no real money is charged. The flow matches a live account: card, amount, 15 minutes.", "hc.pay_waiting_demo": "Waiting for payment (demo) — press \"Check\"", "hc.pay_done_demo": "Payment received (demo) — the limit has grown ✅",
-    "hc.pay_sub": "Send exactly this amount — the plan activates as soon as it lands",
-    "hc.pay_amount": "Amount to send",
-    "hc.pay_exact": "Do not round it: the extra so'm at the end is what identifies your payment.",
-    "hc.pay_card": "Card",
+    "hc.pay_title": "Payment", "hc.pay_title_pack": "Payment", "hc.pay_sub_pack": "Payment for the AI reply pack.", "hc.pay_pack": "Pack", "hc.pay_pack_unit": "AI replies", "hc.pay_demo": "Demo mode — no real money is charged. The flow matches a live account: card, amount, 15 minutes.", "hc.pay_waiting_demo": "Waiting for payment (demo) — press \"Check\"", "hc.pay_done_demo": "Payment received (demo) — the limit has grown ✅",
+    "hc.pay_sub": "Send the payment to the card below.",
+    "hc.pay_amount": "Payment amount",
+    "hc.pay_after": "After paying, press \u00abI've paid\u00bb or send the receipt.",
+    "hc.pay_payme": "Pay with Payme",
+    "hc.pay_claim": "I've paid",
+    "hc.pay_receipt": "Send receipt",
+    "hc.pay_review": "Payment is being checked — the plan switches on once confirmed",
+    "hc.pay_receipt_ok": "Receipt received — checking",
+    "hc.pay_receipt_bad": "Could not send the receipt — try again",
+    "hc.pay_card": "Card number",
     "hc.pay_bot": "Notification",
     "hc.pay_left": "Valid for",
     "hc.minutes": "min",
@@ -9013,7 +9051,7 @@ const I18N = {
     "hc.pay_step2": "Forward the bank bot message to @Savrixuzbot.",
     "hc.pay_step3": "The plan switches on automatically once confirmed.",
     "hc.pay_step3_pack": "The reply limit grows as soon as it is confirmed.",
-    "hc.pay_waiting": "Waiting for the payment — it confirms itself when the money arrives",
+    "hc.pay_waiting": "Waiting for the payment",
     "hc.pay_done": "Payment confirmed — plan activated ✅",
     "hc.pay_check": "Check",
     "hc.pay_note": "Money goes straight to the card; SAVRIX only reads the notification.",
@@ -9559,7 +9597,7 @@ const I18N = {
     "sup.faq.q1": "How do I connect the Telegram bot?",
     "sup.faq.a1": "Integrations → Telegram Bot → Connect. Paste the token from BotFather — the webhook is set automatically. For a personal account use the Telegram Personal / Business card.",
     "sup.faq.q2": "How is a HumoCard / Card Xabar payment confirmed?",
-    "sup.faq.a2": "When money arrives on your card, forward the message from @HumoCardBot or @CardXabarBot to @Savrixuzbot — SAVRIX matches the amount and the last 4 digits of the card and marks the order Paid right away. A customer's receipt photo only sets «Waiting» until you approve it.",
+    "sup.faq.a2": "A payment confirms itself when the money lands: link Telegram once on the Payments page and the bank notification is read on the server. A receipt photo from the customer is checked too — when the amount and the card match, the order becomes Paid right away; otherwise you approve it in one tap.",
     "sup.faq.q3": "How do the AI models keep answering?",
     "sup.faq.a3": "SAVRIX AI runs on the platform's own keys — you never enter an API key. If a model is busy or retired, the app moves to the next one automatically (for example Gemini 3.8 → 3.5 → 3.1 Flash), so a reply never hangs.",
     "sup.faq.q4": "What does the reserved stock mean?",
@@ -10432,18 +10470,25 @@ const I18N = {
     "hc.tg.switch_hint": "Сохраните режим «Автоматически», и ниже появится карточка привязки Telegram — оплата подтверждается без пересылки.",
     "hc.ready": "Пересылка готова",
     "hc.auto_soon": "Полностью автоматический режим (привязка второго номера Telegram) появится в следующем обновлении. Пересылка работает уже сейчас.",
-    "hc.step1": "Когда приходят деньги, перешлите сообщение от {{bot}} в @Savrixuzbot.",
+    "hc.step1": "Привяжите номер Telegram рядом с картой ниже — уведомление банка читается на сервере.",
     "hc.step2": "SAVRIX сверит сумму и последние 4 цифры карты и сразу поставит заказу «Оплачен».",
     "hc.test": "Проверить сообщение",
     "hc.test_ph": "Вставьте банковское сообщение (например: ➕ 180 007 UZS HUMO *5555)",
     "hc.test_need": "Сначала вставьте банковское сообщение",
     "hc.test_ok": "Прочитано: {amount} сум · карта {card} · {bank}",
     "hc.test_bad": "Это не похоже на банковское сообщение",
-    "hc.pay_title": "Оплата тарифа картой", "hc.pay_title_pack": "Оплата пакета AI-ответов", "hc.pay_sub_pack": "Отправьте ровно эту сумму — лимит ответов увеличится сразу после зачисления", "hc.pay_pack": "Пакет", "hc.pay_pack_unit": "AI-ответов", "hc.pay_demo": "Демо-режим — реальные деньги не списываются. Всё как в живом аккаунте: карта, сумма, 15 минут.", "hc.pay_waiting_demo": "Ожидаем оплату (демо) — нажмите «Проверить»", "hc.pay_done_demo": "Деньги поступили (демо) — лимит увеличен ✅",
-    "hc.pay_sub": "Отправьте ровно эту сумму — тариф включится сразу после поступления",
-    "hc.pay_amount": "Сумма к отправке",
-    "hc.pay_exact": "Не округляйте: добавленные в конце сумы нужны, чтобы платёж опознавался без ошибок.",
-    "hc.pay_card": "Карта",
+    "hc.pay_title": "Оплата", "hc.pay_title_pack": "Оплата", "hc.pay_sub_pack": "Оплата пакета AI-ответов.", "hc.pay_pack": "Пакет", "hc.pay_pack_unit": "AI-ответов", "hc.pay_demo": "Демо-режим — реальные деньги не списываются. Всё как в живом аккаунте: карта, сумма, 15 минут.", "hc.pay_waiting_demo": "Ожидаем оплату (демо) — нажмите «Проверить»", "hc.pay_done_demo": "Деньги поступили (демо) — лимит увеличен ✅",
+    "hc.pay_sub": "Переведите оплату на карту ниже.",
+    "hc.pay_amount": "Сумма платежа",
+    "hc.pay_after": "После оплаты нажмите «Я оплатил» или отправьте чек.",
+    "hc.pay_payme": "Оплатить через Payme",
+    "hc.pay_claim": "Я оплатил",
+    "hc.pay_receipt": "Отправить чек",
+    "hc.pay_review": "Платёж проверяется — тариф включится после подтверждения",
+    "hc.pay_receipt_ok": "Чек получен — проверяем",
+    "hc.pay_receipt_bad": "Не удалось отправить чек — попробуйте ещё раз",
+    "hc.pay_uploading": "Отправка…",
+    "hc.pay_card": "Номер карты",
     "hc.pay_bot": "Уведомление",
     "hc.pay_left": "Действует",
     "hc.minutes": "мин",
@@ -10451,7 +10496,7 @@ const I18N = {
     "hc.pay_step2": "Перешлите сообщение банковского бота в @Savrixuzbot.",
     "hc.pay_step3": "После подтверждения тариф включится автоматически.",
     "hc.pay_step3_pack": "После подтверждения лимит ответов увеличится.",
-    "hc.pay_waiting": "Ожидаем платёж — он подтвердится сам при поступлении денег",
+    "hc.pay_waiting": "Ожидаем платёж",
     "hc.pay_done": "Платёж подтверждён — тариф включён ✅",
     "hc.pay_check": "Проверить",
     "hc.pay_note": "Деньги идут прямо на карту; SAVRIX читает только уведомление.",
@@ -10997,7 +11042,7 @@ const I18N = {
     "sup.faq.q1": "Как подключить Telegram-бота?",
     "sup.faq.a1": "Интеграции → Telegram Bot → «Подключить». Вставьте токен из BotFather — webhook установится автоматически. Для личного аккаунта используйте карточку «Telegram Shaxsiy / Business».",
     "sup.faq.q2": "Как подтверждается оплата HumoCard / Card Xabar?",
-    "sup.faq.a2": "Когда деньги приходят на вашу карту, перешлите сообщение от @HumoCardBot или @CardXabarBot в @Savrixuzbot — SAVRIX сверит сумму и последние 4 цифры карты и сразу переведёт заказ в «Оплачен». Фото чека от клиента лишь ставит «Ожидает» и закрывается после вашего подтверждения.",
+    "sup.faq.a2": "Оплата подтверждается сама, когда деньги поступают: привяжите Telegram один раз на странице «Оплаты», и уведомление банка читается на сервере. Фото чека от клиента тоже проверяется — если сумма и карта совпадают, заказ сразу становится «Оплачен», иначе вы подтверждаете в один тап.",
     "sup.faq.q3": "Как AI продолжает отвечать?",
     "sup.faq.a3": "SAVRIX AI работает на ключах платформы — API-ключ вводить не нужно. Если модель занята или закрыта, приложение само переходит к следующей (например Gemini 3.8 → 3.5 → 3.1 Flash), поэтому ответ не зависает.",
     "sup.faq.q4": "Что означает «в резерве» на складе?",
@@ -11190,6 +11235,7 @@ Object.assign(I18N.uz, {
   "adm.card_saved": "Saqlangan",
   "adm.card_saved_d": "Karta saqlandi. O'zgartirish uchun «O'zgartirish» tugmasini bosing.",
   "adm.card_holder": "Karta egasi",
+  "adm.card_payme": "Payme havolasi",
   "adm.card_number": "Karta raqami (16 xona)",
   "adm.plan_trial": "Sinov",
   "adm.trial_price_note": "15 kunlik · bepul",
@@ -11262,6 +11308,7 @@ Object.assign(I18N.en, {
   "adm.card_saved": "Saved",
   "adm.card_saved_d": "The card is saved. Press «Edit» to change it.",
   "adm.card_holder": "Card holder",
+  "adm.card_payme": "Payme link",
   "adm.card_number": "Card number (16 digits)",
   "adm.plan_trial": "Trial",
   "adm.trial_price_note": "15 days · free",
@@ -11333,6 +11380,7 @@ Object.assign(I18N.ru, {
   "adm.card_saved": "Сохранено",
   "adm.card_saved_d": "Карта сохранена. Чтобы изменить, нажмите «Изменить».",
   "adm.card_holder": "Владелец карты",
+  "adm.card_payme": "Ссылка Payme",
   "adm.card_number": "Номер карты (16 цифр)",
   "adm.plan_trial": "Пробный",
   "adm.trial_price_note": "15 дней · бесплатно",
@@ -11925,6 +11973,18 @@ function svxCreateIntent(body) {
 }
 function svxReadIntent(id) {
   return apiFetch(API_V1 + "/payments/intents/" + encodeURIComponent(id), { timeout: 30000 });
+}
+/* «To'ladim» — pul o'tkazildi, to'lov tekshiruvga o'tadi */
+function svxClaimIntent(id) {
+  return apiFetch(API_V1 + "/payments/intents/" + encodeURIComponent(id) + "/claim", {
+    method: "POST", timeout: 30000
+  });
+}
+/* Chek rasmi: server o'qiydi, summa va karta mos kelsa to'lov o'zi tasdiqlanadi */
+function svxIntentReceipt(id, image, mime) {
+  return apiFetch(API_V1 + "/payments/intents/" + encodeURIComponent(id) + "/receipt", {
+    method: "POST", body: { image_base64: image, mime: mime || "image/jpeg" }, timeout: 60000
+  });
 }
 /* Free tarifiga o'tish — bepul va darhol (to'lov oynasi kerak emas) */
 function svxSwitchToFree(code) {
@@ -22143,12 +22203,15 @@ function planBankModal() {
   const it = ui.payIntent;
   const busy = !it || ui.payIntentLoading;
   const paid = it && it.status === "paid";
+  const review = it && it.status === "review";
   const isPack = !!(it && it.purpose === "replies");
   const card = it ? it.card_masked : "•••• ••••";
   const fullCard = it && it.card_number ? fmtCardNumber(it.card_number) : "";
   const amount = it ? fmtNum(it.amount) : "—";
+  const payme = it && it.payme_url ? it.payme_url : "";
   /* qolgan daqiqa: serverdagi 15 daqiqalik oyna (soat farqiga qaramay chegaralanadi) */
   const mins = it ? Math.min(15, Math.max(0, Math.ceil((Date.parse(it.expires_at) - Date.now()) / 60000))) : 0;
+  const statusText = paid ? t("hc.pay_done") : review ? t("hc.pay_review") : t("hc.pay_waiting");
   return '<div class="modal pay-modal bank-pay" role="dialog" aria-modal="true" aria-label="' + esc(t(isPack ? "hc.pay_title_pack" : "hc.pay_title")) + '">' +
     '<div class="modal-h"><div><h3>' + esc(t(isPack ? "hc.pay_title_pack" : "hc.pay_title")) + "</h3><p>" + esc(t(isPack ? "hc.pay_sub_pack" : "hc.pay_sub")) + "</p></div>" +
       '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
@@ -22158,33 +22221,43 @@ function planBankModal() {
         : (it && it.demo ? '<div class="pay-note" style="margin-bottom:10px">' + icon("spark", 12) + "<span>" + esc(t("hc.pay_demo")) + "</span></div>" : "") +
           (isPack ? '<div class="bank-row"><span>' + esc(t("hc.pay_pack")) + "</span><b>+" + esc(fmtNum(it.replies || 0)) + " " + esc(t("hc.pay_pack_unit")) + "</b></div>" : "") +
           '<div class="bank-sum"><span class="bs-k">' + esc(t("hc.pay_amount")) + "</span>" +
-            '<b class="bs-v mono">' + amount + " <i>" + esc(t("plan.money")) + "</i></b>" +
-            '<span class="bs-hint">' + esc(t("hc.pay_exact")) + "</span></div>" +
-          '<div class="bank-row"><span>' + esc(t("hc.pay_card")) + "</span><b class=\"mono\">" + esc(card) + "</b></div>" +
-          (fullCard
-            ? '<div class="bank-row"><span>' + esc(t("adm.card_number")) + "</span><b class=\"mono bank-full\">" + esc(fullCard) + "</b>" + cardCopyBtn(it.card_number) + "</div>"
-            : "") +
-          (it.card_holder
-            ? '<div class="bank-row"><span>' + esc(t("hc.pay_holder")) + "</span><b>" + esc(it.card_holder) + "</b></div>"
-            : "") +
-          '<div class="bank-row"><span>' + esc(t("hc.pay_bot")) + "</span><b>" + esc(it.bank_bot === "uzcard" ? "@CardXabarBot" : "@HumoCardBot") + "</b></div>" +
-          '<div class="bank-row"><span>' + esc(t("hc.pay_left")) + "</span><b>" + mins + " " + esc(t("hc.minutes")) + "</b></div>" +
-          '<div class="bank-steps">' +
-            '<div class="hc-step"><b>1</b><span>' + esc(t("hc.pay_step1")) + "</span></div>" +
-            '<div class="hc-step"><b>2</b><span>' + esc(t("hc.pay_step2")) + "</span></div>" +
-            '<div class="hc-step"><b>3</b><span>' + esc(t(isPack ? "hc.pay_step3_pack" : "hc.pay_step3")) + "</span></div>" +
+            '<b class="bs-v mono">' + amount + " <i>" + esc(t("plan.money")) + "</i></b></div>" +
+          '<div class="bank-rows">' +
+            '<div class="bank-row"><span>' + esc(t("hc.pay_card")) + '</span><b class="mono bank-full">' + esc(fullCard || card) + "</b>" + (fullCard ? cardCopyBtn(it.card_number) : "") + "</div>" +
+            (it.card_holder
+              ? '<div class="bank-row"><span>' + esc(t("hc.pay_holder")) + "</span><b>" + esc(it.card_holder) + "</b></div>"
+              : "") +
+            (!paid && mins > 0
+              ? '<div class="bank-row"><span>' + esc(t("hc.pay_left")) + "</span><b>" + mins + " " + esc(t("hc.minutes")) + "</b></div>"
+              : "") +
           "</div>" +
-          '<div class="bank-status">' + icon(paid ? "check" : "clock", 13) +
-            "<span>" + esc(paid ? (it && it.demo ? t("hc.pay_done_demo") : t("hc.pay_done")) : (it && it.demo ? t("hc.pay_waiting_demo") : t("hc.pay_waiting"))) + "</span></div>" +
-          '<div class="tiny muted">' + esc(t("hc.pay_note")) + "</div>" +
-          /* botda to'lash: bank forwardi bilan avtomatik tasdiqlanadi (Macho #46607) */
+          (payme && !paid
+            ? '<a class="pay-payme" href="' + esc(payme) + '" target="_blank" rel="noopener">' +
+                payMethodTile("payme", 22) + '<span class="pay-payme-tx">' + esc(t("hc.pay_payme")) + "</span>" + icon("chevright", 14) + "</a>"
+            : "") +
+          (paid ? "" :
+            '<div class="bank-steps"><div class="hc-step"><b>1</b><span>' + esc(t("hc.pay_after")) + "</span></div></div>") +
+          '<div class="bank-status' + (paid ? " is-paid" : "") + '">' + icon(paid ? "check" : "clock", 13) +
+            "<span>" + esc(statusText) + "</span></div>" +
+          (!paid && it.status === "review" && it.receipt_note
+            ? '<div class="tiny muted">' + esc(it.receipt_note) + "</div>"
+            : "") +
+          (ui.payError ? '<div class="pay-err" role="alert">' + icon("alert", 12) + "<span>" + esc(ui.payError) + "</span></div>" : "") +
+          /* botda to'lash: u yerda ham xuddi shu to'lov ko'rsatmasi va chek (Macho #46607) */
           (!isPack && !paid && it.plan
             ? '<a class="tg-pay-link" href="' + esc(tgPayLink(it.plan, it.period)) + '" target="_blank" rel="noopener">' +
               icon("send", 15) + '<span class="tg-pay-tx"><b>' + esc(t("tg.pay_btn")) + "</b><i>" + esc(t("tg.pay_sub")) + "</i></span>" + icon("chevright", 14) + "</a>"
             : "")) +
     "</div>" +
-    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(paid ? t("c.close") : t("c.cancel")) + "</button>" +
-      (paid ? "" : '<button class="btn btn-soft" data-act="hc_pay_check">' + icon("refresh", 14) + esc(t("hc.pay_check")) + "</button>") +
+    '<div class="modal-f">' +
+      (paid
+        ? '<button class="btn btn-primary" data-act="modal_close">' + esc(t("c.close")) + "</button>"
+        : '<button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.cancel")) + "</button>" +
+          '<label class="btn btn-soft pay-upload' + (ui.payUploading ? " is-busy" : "") + '" for="pay-receipt"' + (ui.payUploading ? ' aria-busy="true"' : "") + ">" +
+            icon(ui.payUploading ? "refresh" : "upload", 14) + esc(ui.payUploading ? t("hc.pay_uploading") : t("hc.pay_receipt")) +
+            '<input type="file" id="pay-receipt" accept="image/*" hidden></label>' +
+          '<button class="btn btn-primary' + (ui.payClaiming ? " is-busy" : "") + '" data-act="hc_pay_claim"' + (ui.payClaiming ? ' disabled aria-busy="true"' : "") + ">" +
+            icon("check", 15) + esc(t("hc.pay_claim")) + "</button>") +
     "</div></div>";
 }
 
@@ -22328,9 +22401,10 @@ function demoPayIntent(opts) {
     plan: o.plan || null,
     base_amount: o.amount || 0,
     amount: o.amount || 0,
-    card_masked: card.masked || ("•••• " + last4),
-    card_number: card.number || "",
+    card_masked: card.masked || "8600 •••• •••• 4444",
+    card_number: card.number || "8600000000004444",
     card_holder: card.holder || "SAVRIX DEMO",
+    payme_url: o.payme || card.payme || "",
     bank_bot: card.bank_bot || "humo",
     status: "pending",
     expires_at: new Date(Date.now() + 15 * 60000).toISOString(),
@@ -23940,6 +24014,8 @@ function adminCardSectionHTML() {
         '<input class="input mono" id="adm-card-number" inputmode="numeric" autocomplete="off" maxlength="19" placeholder="8600 1234 5678 6809" value="' + esc(c.card_number || "") + '"></div>' +
       '<div class="adm-set-row"><span>' + esc(t("adm.card_holder")) + "</span>" +
         '<input class="input" id="adm-card-holder" autocomplete="off" maxlength="60" placeholder="AZODOV MAHMUDJON" value="' + esc(c.card_holder || "") + '"></div>' +
+      '<div class="adm-set-row"><span>' + esc(t("adm.card_payme")) + "</span>" +
+        '<input class="input" id="adm-card-payme" inputmode="url" autocomplete="off" maxlength="200" placeholder="https://payme.uz/6b0ee6c1..." value="' + esc(c.payme_url || "") + '"></div>' +
       '<div class="adm-set-row"><span>' + esc(t("adm.card_bot")) + "</span>" +
         '<select class="select" id="adm-card-bot">' +
           [["humo", "@HumoCardBot"], ["uzcard", "@CardXabarBot"]].map((b) =>
@@ -28413,6 +28489,7 @@ function onClick(e) {
     case "tga_off_yes": tgAutoDisconnect(el.getAttribute("data-scope")); break;
     case "tga_off_no": tgAutoCancelOff(el.getAttribute("data-scope")); break;
     case "hc_pay_check": checkPlanBankPayment(true); break;
+    case "hc_pay_claim": claimPlanBankPayment(); break;
     case "hc_fast_pay": {
       const code = el.getAttribute("data-order");
       if (code) startOrderBankPayment(code);
@@ -28875,6 +28952,12 @@ function onChange(e) {
     next();
     return;
   }
+  if (el.id === "pay-receipt" && el.files && el.files[0]) {
+    /* to'lov cheki: rasm 1280px JPEG ga kichraytiriladi (tez yuklansin) */
+    sendPayReceipt(el.files[0]);
+    try { el.value = ""; } catch (e2) {}
+    return;
+  }
   if (el.id === "aia-file" && el.files && el.files.length) {
     /* «AI orqali qo'shish»: 6 tagacha rasm, 720px JPEG */
     aiaAddPhotos(el.files);
@@ -29088,7 +29171,7 @@ async function testBankMessage() {
 
 /* AI javob paketi: platforma kartasiga P2P to'lov → tasdiqlangach limit oshadi */
 async function startRepliesBankPayment(n) {
-  ui.payIntent = null; ui.payIntentLoading = true; ui.payPlanId = null;
+  ui.payIntent = null; ui.payIntentLoading = true; ui.payPlanId = null; ui.payError = "";
   openModal(planBankModal());
   try {
     const intent = await svxCreateIntent({ purpose: "replies", replies: n });
@@ -29168,7 +29251,7 @@ function stopPlanPoll() {
   if (HC_POLL) { clearInterval(HC_POLL); HC_POLL = null; }
 }
 async function startPlanBankPayment(planId) {
-  ui.payIntent = null; ui.payIntentLoading = true; ui.payPlanId = planId;
+  ui.payIntent = null; ui.payIntentLoading = true; ui.payPlanId = planId; ui.payError = "";
   openModal(planBankModal());
   try {
     const intent = await svxCreateIntent({
@@ -29217,8 +29300,109 @@ async function checkPlanBankPayment(manual) {
   }
 }
 
+/* «To'ladim» — mijoz pul o'tkazganini aytdi: to'lov tekshiruvga o'tadi.
+   Demo rejimda pul yo'q — to'lov darhol bajarilgandek ko'rsatiladi. */
+async function claimPlanBankPayment() {
+  const it = ui.payIntent;
+  if (!it || ui.payClaiming) return;
+  ui.payError = "";
+  if (it.demo) {
+    it.status = "paid";
+    it.paid_at = new Date().toISOString();
+    if (it.purpose === "replies") applyDemoReplies(it.replies);
+    refreshModal(planBankModal());
+    render();
+    toast(t("hc.pay_done_demo"), null, true);
+    return;
+  }
+  ui.payClaiming = true;
+  refreshModal(planBankModal());
+  try {
+    const fresh = await svxClaimIntent(it.id);
+    ui.payIntent = fresh;
+    ui.payClaiming = false;
+    refreshModal(planBankModal());
+  } catch (e) {
+    ui.payClaiming = false;
+    ui.payError = (e && e.message) || t("hc.pay_err");
+    refreshModal(planBankModal());
+  }
+}
+
+/* Chek rasmi: o'qiladi, summa va karta mos kelsa to'lov o'zi tasdiqlanadi;
+   aks holda tekshiruvga qo'yiladi (admin/do'kon egasi ko'radi). */
+function sendPayReceipt(file) {
+  const it = ui.payIntent;
+  if (!it || !file) return;
+  if (!/^image\//.test(file.type || "")) { ui.payError = t("hc.pay_receipt_bad"); refreshModal(planBankModal()); return; }
+  ui.payError = "";
+  ui.payUploading = true;
+  refreshModal(planBankModal());
+  const reader = new FileReader();
+  reader.onload = function () {
+    const img = new Image();
+    img.onload = function () {
+      let dataUrl = reader.result;
+      try {
+        const max = 1280;
+        const scale = Math.min(1, max / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        dataUrl = canvas.toDataURL("image/jpeg", 0.86);
+      } catch (err) { /* canvas yo'q bo'lsa asl rasm ketadi */ }
+      uploadPayReceipt(it, dataUrl);
+    };
+    img.onerror = function () { uploadPayReceipt(it, reader.result); };
+    img.src = reader.result;
+  };
+  reader.onerror = function () {
+    ui.payUploading = false;
+    ui.payError = t("hc.pay_receipt_bad");
+    refreshModal(planBankModal());
+  };
+  reader.readAsDataURL(file);
+}
+
+async function uploadPayReceipt(it, dataUrl) {
+  const base64 = String(dataUrl || "").split(",")[1] || "";
+  if (!base64) {
+    ui.payUploading = false;
+    ui.payError = t("hc.pay_receipt_bad");
+    refreshModal(planBankModal());
+    return;
+  }
+  if (it.demo) {
+    /* demo: server yo'q — chek qabul qilingandek ko'rsatiladi */
+    it.status = "paid";
+    it.paid_at = new Date().toISOString();
+    if (it.purpose === "replies") applyDemoReplies(it.replies);
+    ui.payUploading = false;
+    refreshModal(planBankModal());
+    render();
+    toast(t("hc.pay_done_demo"), null, true);
+    return;
+  }
+  try {
+    const res = await svxIntentReceipt(it.id, base64, "image/jpeg");
+    ui.payUploading = false;
+    if (res && res.intent) ui.payIntent = res.intent;
+    refreshModal(planBankModal());
+    if (res && res.outcome === "paid") {
+      stopPlanPoll();
+      if (typeof svxLoadData === "function") await svxLoadData({ render: true });
+    }
+  } catch (e) {
+    ui.payUploading = false;
+    ui.payError = (e && e.message) || t("hc.pay_receipt_bad");
+    refreshModal(planBankModal());
+  }
+}
+
 /* Buyurtma uchun karta to'lovi: karta + noyob summa (buyurtma kartasidan ochiladi) */
 async function startOrderBankPayment(orderCode) {
+  ui.payError = "";
   try {
     const intent = await svxCreateIntent({ purpose: "order", order_code: orderCode });
     ui.payIntent = intent;
@@ -29246,7 +29430,8 @@ async function admCardSave() {
   try {
     /* raqam bo'sh qoldirilgan bo'lsa mavjud karta saqlanib qoladi (o'chirilmaydi) */
     const existing = ((ui.admin.card || {}).card_last4) || "";
-    const body = { card_holder: holder, bank_bot: bot, mode: mode };
+    const payme = String((document.getElementById("adm-card-payme") || {}).value || "").trim();
+    const body = { card_holder: holder, bank_bot: bot, mode: mode, payme_url: payme };
     if (number.length === 16) body.card_number = number;
     else if (existing) body.card_last4 = existing;
     const out = await svxAdminSetPaymentCard(body);
@@ -30195,30 +30380,41 @@ function obPayIntentHTML(it) {
   const mins = Math.max(0, Math.ceil((obTime(it.expires_at) - Date.now()) / 60000));
   const expired = mins <= 0;
   const cardNumber = it.card_number ? fmtCardNumber(it.card_number) : "";
+  const paid = it.status === "paid";
+  const review = it.status === "review";
+  const payme = it.payme_url || (it.instruction && it.instruction.payme_url) || "";
   return '<div class="ob-pay-sum">' +
       '<span class="ob-pay-k">' + esc(t("hc.pay_amount")) + "</span>" +
       '<b class="ob-pay-v mono">' + esc(fmtNum(it.amount)) + " <i>" + esc(t("plan.money")) + "</i></b>" +
-      '<span class="ob-pay-hint">' + esc(t("hc.pay_exact")) + "</span>" +
       '<button type="button" class="ob-pay-copy" data-act="ob_copy" data-copy="' + esc(it.amount) + '">' + icon("copy", 12) + esc(t("ob.pay_copy_amount")) + "</button>" +
     "</div>" +
     '<div class="ob-pay-rows">' +
-      (it.card_masked ? '<div class="ob-pay-row"><span>' + esc(t("hc.pay_card")) + '</span><b class="mono">' + esc(it.card_masked) + "</b></div>" : "") +
       (cardNumber
-        ? '<div class="ob-pay-row"><span>' + esc(t("ob.card_full")) + '</span><b class="mono ob-card-full">' + esc(cardNumber) + "</b>" +
+        ? '<div class="ob-pay-row"><span>' + esc(t("hc.pay_card")) + '</span><b class="mono ob-card-full">' + esc(cardNumber) + "</b>" +
           '<button type="button" class="ob-pay-copy ic" data-act="ob_copy" data-copy="' + esc(cardNumber.replace(/ /g, "")) + '" title="' + esc(t("ob.pay_copy_card")) + '" aria-label="' + esc(t("ob.pay_copy_card")) + '">' + icon("copy", 13) + "</button></div>"
-        : "") +
+        : (it.card_masked ? '<div class="ob-pay-row"><span>' + esc(t("hc.pay_card")) + '</span><b class="mono">' + esc(it.card_masked) + "</b></div>" : "")) +
       (it.card_holder ? '<div class="ob-pay-row"><span>' + esc(t("hc.pay_holder")) + "</span><b>" + esc(it.card_holder) + "</b></div>" : "") +
-      (it.bank_bot ? '<div class="ob-pay-row"><span>' + esc(t("hc.pay_bot")) + "</span><b>" + esc(it.bank_bot === "uzcard" ? "@CardXabarBot" : "@HumoCardBot") + "</b></div>" : "") +
-      '<div class="ob-pay-row"><span>' + esc(t("hc.pay_left")) + "</span><b>" + (expired ? "0" : mins) + " " + esc(t("hc.minutes")) + "</b></div>" +
+      (!paid && !expired ? '<div class="ob-pay-row"><span>' + esc(t("hc.pay_left")) + "</span><b>" + mins + " " + esc(t("hc.minutes")) + "</b></div>" : "") +
     "</div>" +
-    '<div class="ob-pay-steps">' +
-      '<div class="hc-step"><b>1</b><span>' + esc(t("hc.pay_step1")) + "</span></div>" +
-      '<div class="hc-step"><b>2</b><span>' + esc(t("hc.pay_step2")) + "</span></div>" +
-      '<div class="hc-step"><b>3</b><span>' + esc(t("hc.pay_step3")) + "</span></div>" +
-    "</div>" +
+    (payme && !paid
+      ? '<a class="ob-pay-payme" href="' + esc(payme) + '" target="_blank" rel="noopener">' +
+          payMethodTile("payme", 22) + "<span>" + esc(t("hc.pay_payme")) + "</span>" + icon("chevright", 14) + "</a>"
+      : "") +
+    (paid ? "" :
+      '<div class="ob-pay-steps"><div class="hc-step"><b>1</b><span>' + esc(t("hc.pay_after")) + "</span></div></div>") +
     (expired
       ? '<p class="ob-err" role="alert">' + esc(t("ob.pay_expired")) + "</p>"
-      : '<div class="ob-pay-status"><span class="ob-pay-dot" aria-hidden="true"></span>' + icon("clock", 13) + "<span>" + esc(t("hc.pay_waiting")) + "</span></div>") +
+      : '<div class="ob-pay-status"><span class="ob-pay-dot" aria-hidden="true"></span>' + icon("clock", 13) + "<span>" + esc(review ? t("hc.pay_review") : t("hc.pay_waiting")) + "</span></div>") +
+    (review && it.receipt_note ? '<p class="ob-pay-note">' + esc(it.receipt_note) + "</p>" : "") +
+    (OB.pay.err ? '<p class="ob-err" role="alert">' + esc(OB.pay.err) + "</p>" : "") +
+    (paid || expired ? "" :
+      '<div class="ob-pay-acts">' +
+        '<label class="btn btn-soft' + (OB.pay.uploading ? " is-busy" : "") + '" for="ob-pay-receipt">' +
+          icon(OB.pay.uploading ? "refresh" : "upload", 14) + esc(OB.pay.uploading ? t("hc.pay_uploading") : t("hc.pay_receipt")) +
+          '<input type="file" id="ob-pay-receipt" accept="image/*" hidden></label>' +
+        '<button type="button" class="btn btn-primary' + (OB.pay.claiming ? " is-busy" : "") + '" data-act="ob_pay_claim"' + (OB.pay.claiming ? ' disabled aria-busy="true"' : "") + ">" +
+          icon("check", 15) + esc(t("hc.pay_claim")) + "</button>" +
+      "</div>") +
     (it.instruction && it.instruction.pay_url
       ? '<a class="tg-pay-link" href="' + esc(it.instruction.pay_url) + '" target="_blank" rel="noopener">' +
           icon("send", 15) + '<span class="tg-pay-tx"><b>' + esc(t("tg.pay_btn")) + "</b><i>" + esc(t("tg.pay_sub")) + "</i></span>" + icon("chevright", 14) + "</a>"
@@ -30465,6 +30661,79 @@ function obPaid(row) {
     render();
   }, 1500);
 }
+/* «To'ladim» — to'lov tekshiruvga o'tadi (chek keyin ham yuborilishi mumkin) */
+async function obClaimPayment() {
+  const it = OB.pay.intent;
+  if (!it || OB.pay.claiming) return;
+  OB.pay.err = "";
+  OB.pay.claiming = true;
+  obPaintPay();
+  try {
+    const fresh = await svxClaimIntent(it.id);
+    OB.pay.intent = fresh;
+  } catch (e) {
+    OB.pay.err = (e && e.message) || t("hc.pay_err");
+  }
+  OB.pay.claiming = false;
+  obPaintPay();
+}
+
+/* Chek rasmi: server o'qiydi; summa va karta mos kelsa tarif darhol yonadi */
+function obSendReceipt(file) {
+  const it = OB.pay.intent;
+  if (!it || !file) return;
+  if (!/^image\//.test(file.type || "")) { OB.pay.err = t("hc.pay_receipt_bad"); obPaintPay(); return; }
+  OB.pay.err = "";
+  OB.pay.uploading = true;
+  obPaintPay();
+  const reader = new FileReader();
+  reader.onload = function () {
+    const img = new Image();
+    img.onload = function () {
+      let dataUrl = reader.result;
+      try {
+        const max = 1280;
+        const scale = Math.min(1, max / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        dataUrl = canvas.toDataURL("image/jpeg", 0.86);
+      } catch (err) { /* canvas yo'q — asl rasm ketadi */ }
+      obUploadReceipt(it, dataUrl);
+    };
+    img.onerror = function () { obUploadReceipt(it, reader.result); };
+    img.src = reader.result;
+  };
+  reader.onerror = function () {
+    OB.pay.uploading = false;
+    OB.pay.err = t("hc.pay_receipt_bad");
+    obPaintPay();
+  };
+  reader.readAsDataURL(file);
+}
+
+async function obUploadReceipt(it, dataUrl) {
+  const base64 = String(dataUrl || "").split(",")[1] || "";
+  if (!base64) {
+    OB.pay.uploading = false;
+    OB.pay.err = t("hc.pay_receipt_bad");
+    obPaintPay();
+    return;
+  }
+  try {
+    const res = await svxIntentReceipt(it.id, base64, "image/jpeg");
+    OB.pay.uploading = false;
+    if (res && res.intent) OB.pay.intent = res.intent;
+    obPaintPay();
+    if (res && res.outcome === "paid") { obPaid(); return; }
+  } catch (e) {
+    OB.pay.uploading = false;
+    OB.pay.err = (e && e.message) || t("hc.pay_receipt_bad");
+    obPaintPay();
+  }
+}
+
 async function obChangePlan() {
   obStopTimer();
   const it = OB.pay.intent;
@@ -30635,6 +30904,11 @@ document.addEventListener("input", (e) => {
   obDraftSave();
 });
 document.addEventListener("change", (e) => {
+  if (e.target && e.target.id === "ob-pay-receipt" && e.target.files && e.target.files[0]) {
+    obSendReceipt(e.target.files[0]);
+    try { e.target.value = ""; } catch (e2) {}
+    return;
+  }
   if (!e.target || e.target.id !== "ob-name") return;
   OB.name = String(e.target.value || "");
   obDraftSave();
@@ -30677,6 +30951,7 @@ document.addEventListener("click", (e) => {
   if (act === "ob_pay_back") { obChangePlan(); return; }
   if (act === "ob_pay_check") { OB.pay.tick = 0; obPollPayment(); return; }
   if (act === "ob_pay_retry") { obRefreshIntent(); return; }
+  if (act === "ob_pay_claim") { obClaimPayment(); return; }
   if (act === "ob_copy") {
     const v = el.getAttribute("data-copy") || "";
     if (typeof copyText === "function") copyText(v);
