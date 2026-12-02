@@ -6552,6 +6552,13 @@ html[data-theme] .modal.store-sheet,
   .ob-price b{font-size:25px}
 }
 
+/* Bir hisobda bir nechta do'kon: birinchi ekrandan ham «Do'konlar» oynasi */
+.ob-store{margin-left:auto;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px 0 9px;
+  border:1px solid var(--line);border-radius:999px;background:var(--surface-3);color:var(--ink-2);
+  font-size:11.5px;font-weight:600;cursor:pointer;transition:.18s var(--ease-out)}
+.ob-store:hover{color:var(--ink);border-color:var(--accent-line);background:var(--accent-soft)}
+.ob-store svg{flex:0 0 13px;opacity:.8}
+
 </style>
 </head>
 <body>
@@ -28048,11 +28055,19 @@ function obPrice(plan, period) {
 }
 
 /* ---------------- 1-qadam: yo'lni tanlash ---------------- */
+/* Bir hisobda bir nechta do'kon bo'lsa — birinchi ekrandan ham do'konni
+   almashtirish mumkin (yangi ochilgan do'kon tanlovni kutib qolib ketmasin). */
+function obStoreSwitchHTML() {
+  if (typeof SVX === "undefined" || !SVX.live || !SVX.token) return "";
+  if ((SVX.stores || []).length < 2) return "";
+  return '<button type="button" class="ob-store" data-act="store_open">' + icon("chevdown", 13) + esc(t("ss.title")) + "</button>";
+}
 function obChooseHTML() {
   const start = obPlan("start");
   const fromPrice = start ? fmtNum(start.price) : "49 900";
   return '<div class="ob-wrap">' +
     '<header class="ob-head"><img class="ob-logo" src="assets/savrix-logo.png" alt="SAVRIX" height="26" decoding="async" onerror="this.remove()">' +
+      obStoreSwitchHTML() +
       '</header>' +
     '<h1 class="ob-h1">' + esc(t("ob.head")) + "</h1>" +
     '<p class="ob-sub">' + esc(t("ob.sub")) + "</p>" +
@@ -28117,6 +28132,7 @@ function obPlansHTML() {
       "</div>";
   return '<div class="ob-wrap">' +
     '<header class="ob-head"><img class="ob-logo" src="assets/savrix-logo.png" alt="SAVRIX" height="26" decoding="async" onerror="this.remove()">' +
+      obStoreSwitchHTML() +
       '</header>' +
     '<button type="button" class="ob-back" data-act="ob_back">' + icon("chevleft", 14) + esc(t("ob.back")) + "</button>" +
     '<h1 class="ob-h1">' + esc(t("ob.plans_title")) + "</h1>" +
