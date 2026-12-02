@@ -21313,12 +21313,16 @@ PAGES.more = function () {
   const dlvActive = state.orders.filter((o) => o.deliveryInfo && ["courier_assigned", "picked_up"].includes(o.status)).length;
   const connected = state.connectors.filter((c) => c.connected).length;
   const openTickets = (state.tickets || []).filter((tk) => tk.status !== "done").length;
-  const planName = t("planname." + plan.id);
+  /* tarif nomi va javoblar soni: sinovda «15 kunlik bepul sinov», jonli hisobda
+     serverdagi haqiqiy limit (state.aiQuota) — «Free · 0 / 100» qolmaydi */
+  const planName = planStateName();
   const planPrice = plan.payg ? t("plan.payg_short") : fmtMoney(plan.price) + t("plan.per_month");
-  const planTotal = (plan.aiLimit || 0) + (plan.extra || 0);
-  const planPct = plan.payg ? walletPct() : Math.min(100, Math.round(((plan.used || 0) / Math.max(1, planTotal)) * 100));
+  const liveQ = state.aiQuota && state.aiQuota.live ? state.aiQuota : null;
+  const planTotal = liveQ ? (liveQ.limit || 0) : (plan.aiLimit || 0) + (plan.extra || 0);
+  const planUsed = liveQ ? (liveQ.used || 0) : (plan.used || 0);
+  const planPct = plan.payg ? walletPct() : Math.min(100, Math.round((planUsed / Math.max(1, planTotal)) * 100));
   const planUse = plan.payg ? t("side.balance", { sum: fmtMoney(state.wallet.balance) })
-    : t("side.ai_used", { used: fmtNum(plan.used || 0), limit: fmtNum(planTotal) });
+    : t("side.ai_used", { used: fmtNum(planUsed), limit: fmtNum(planTotal) });
   /* ruxsatsiz bo'lim qatori butunlay tushiriladi (soni, izohi bilan) */
   const row = (page, titleKey, desc, ic, val, badge) =>
     roleCan(page) ? moreRow(page, titleKey, desc, ic, val, badge) : "";
