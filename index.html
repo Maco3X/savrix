@@ -11810,6 +11810,8 @@ function svxTelegramAutoLogin() {
     if (tg.setHeaderColor) tg.setHeaderColor("#0B1220");
   } catch (e) { /* eski Telegram */ }
   if (SVX.live && SVX.token && ui.authed) return false;
+  if (svxTelegramAutoLogin._busy) return false;
+  svxTelegramAutoLogin._busy = true;
   svxTelegramWebappLogin(initData)
     .then(function (res) {
       return svxFinishLive(res).then(function () {
@@ -11819,7 +11821,8 @@ function svxTelegramAutoLogin() {
     .catch(function (e) {
       /* 403 telegram_not_linked — jim: foydalanuvchi oddiy kirishdan foydalanadi */
       if (e && e.status !== 403) console.warn("Telegram login:", e && e.message);
-    });
+    })
+    .then(function () { svxTelegramAutoLogin._busy = false; });
   return true;
 }
 
