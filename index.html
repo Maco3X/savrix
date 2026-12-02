@@ -7217,6 +7217,8 @@ const I18N = {
     "aia.mem_empty_chip": "Hali bo'sh",
     "aia.mem_empty": "Hozircha xotira bo'sh. AI bilan bir-ikki marta gaplashsangiz, do'kon haqidagi faktlar shu yerda yig'iladi.",
     "aia.mem_facts": "{{n}} fakt",
+    "aia.mem_turns": "{{n}} xabar",
+    "aia.mem_pending": "Suhbat yozildi ({{n}} xabar). Faktlar keyingi suhbatlardan keyin yig'iladi.",
     "aia.mem_more": "+{{n}} ta yana",
     "aia.mem_updated": "yangilandi: {{at}}",
     "aia.mem_none_yet": "hali saqlanmagan",
@@ -8602,6 +8604,8 @@ const I18N = {
     "aia.mem_empty_chip": "Empty",
     "aia.mem_empty": "Nothing is remembered yet. After a chat or two, the facts about your shop collect here.",
     "aia.mem_facts": "{{n}} facts",
+    "aia.mem_turns": "{{n}} messages",
+    "aia.mem_pending": "Chat saved ({{n}} messages). Facts build up after a few more chats.",
     "aia.mem_more": "+{{n}} more",
     "aia.mem_updated": "updated {{at}}",
     "aia.mem_none_yet": "not saved yet",
@@ -9985,6 +9989,8 @@ const I18N = {
     "aia.mem_empty_chip": "Пусто",
     "aia.mem_empty": "Память пока пуста. После пары разговоров здесь соберутся факты о магазине.",
     "aia.mem_facts": "{{n}} фактов",
+    "aia.mem_turns": "{{n}} сообщений",
+    "aia.mem_pending": "Разговор сохранён ({{n}} сообщений). Факты соберутся после следующих разговоров.",
     "aia.mem_more": "+{{n}} ещё",
     "aia.mem_updated": "обновлено {{at}}",
     "aia.mem_none_yet": "ещё не сохранено",
@@ -12083,7 +12089,9 @@ async function svxLoadData(opts) {
          qolmaydi (Macho #44620); limit ustidagi kartada «15 kunlik bepul sinov». */
       const trialQuota = quota.plan === "trial";
       (state.plans || []).forEach((p) => {
-        const isCur = !trialQuota && (p.id === quota.plan || p.current);
+        /* faqat serverdagi tarif «joriy» — eski holatdan qolgan bayroq qolmasin
+           (Free va Biznes birga «Joriy tarif» bo'lib qolgan edi) */
+        const isCur = !trialQuota && p.id === quota.plan;
         p.current = isCur;
         p.used = isCur ? (quota.used || 0) : 0;
         p.extra = isCur ? (p.extra || 0) : 0;
@@ -20631,7 +20639,10 @@ function aiMemoryCard() {
   const more = Math.max(0, (m.facts || []).length - facts.length);
   const owner = typeof roleId === "function" ? roleId() === "owner" : true;
   const updated = m.updated_at ? fmtDate(new Date(m.updated_at)) : "";
-  const empty = !m.summary && !(m.facts || []).length;
+  const empty = !m.summary && !(m.facts || []).length && !m.turns_count;
+  const chipTx = (m.facts || []).length
+    ? t("aia.mem_facts", { n: fmtNum((m.facts || []).length) })
+    : (m.turns_count ? t("aia.mem_turns", { n: fmtNum(m.turns_count) }) : t("aia.mem_empty_chip"));
   let acts = "";
   if (owner && !empty) {
     acts = ui.aiMemConfirm
@@ -20642,16 +20653,17 @@ function aiMemoryCard() {
   }
   return '<div class="card ai-mem-card mt16" id="ai-mem-card">' +
     '<div class="card-h"><div><h2>' + icon("database", 15) + " " + esc(t("aia.mem_title")) + '</h2><p>' + esc(t("aia.mem_sub")) + "</p></div>" +
-      '<div class="spacer"></div><span class="chip ' + (empty ? "slate" : "green") + '"><i></i>' +
-      esc(empty ? t("aia.mem_empty_chip") : t("aia.mem_facts", { n: fmtNum((m.facts || []).length) })) + "</span></div>" +
+      '<div class="spacer"></div><span class="chip ' + (empty ? "slate" : "green") + '"><i></i>' + esc(chipTx) + "</span></div>" +
     '<div class="card-b">' +
       (empty
         ? '<p class="tiny muted">' + esc(t("aia.mem_empty")) + "</p>"
+        : (!m.summary && !(m.facts || []).length
+          ? '<p class="tiny muted">' + esc(t("aia.mem_pending", { n: fmtNum(m.turns_count) })) + "</p>"
         : (m.summary ? '<div class="ai-mem-sum">' + esc(m.summary) + "</div>" : "") +
           (facts.length
             ? '<ul class="ai-mem-facts">' + facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") +
               (more ? '<li class="more">' + esc(t("aia.mem_more", { n: fmtNum(more) })) + "</li>" : "") + "</ul>"
-            : "")) +
+            : ""))) +
       '<div class="row wrap ai-mem-foot"><span class="tiny muted">' +
         (updated ? icon("clock", 11) + " " + esc(t("aia.mem_updated", { at: updated })) : esc(t("aia.mem_none_yet"))) +
         (owner ? "" : " · " + esc(t("aia.mem_owner_only"))) + '</span><span class="spacer"></span>' + acts + "</div>" +
