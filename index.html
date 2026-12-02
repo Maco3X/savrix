@@ -6381,6 +6381,77 @@ body.ai-min-on .topbar{top:calc(env(safe-area-inset-top,0px) + 76px)}
   .ai-mem-foot .btn{width:100%;justify-content:center}
 }
 
+/* ================= Do'konlar oynasi — YouTube Studio'dagi «Hisoblar» =================
+   «Almashtirish» bosilganda ochiladi: yuqorida hisob (ism + aloqa), joriy do'kon ✓
+   bilan, ostida «Boshqa do'konlar», eng pastda «+ Yangi do'kon». Har qatorda avatar,
+   nom, SVX-kod va tarif/sinov holati. Telefonda — pastdan chiqadigan varaq. */
+html[data-theme] .modal.store-sheet,
+.modal.store-sheet{max-width:432px;border-radius:22px;padding:0}
+.store-sheet .modal-h.ss-h{align-items:flex-start;padding:18px 20px 8px}
+.store-sheet .modal-h.ss-h h3{font-size:17px;font-weight:650;letter-spacing:-.02em}
+.store-sheet .modal-h.ss-h p{margin-top:3px;font-size:12px;color:var(--ink-3)}
+.store-sheet .modal-x{background:transparent}
+.store-sheet .modal-x:hover{background:var(--glass-2)}
+.store-sheet .ss-b{padding:0 0 8px}
+.store-sheet .ss-acc{display:flex;align-items:center;gap:12px;padding:4px 20px 14px;border-bottom:1px solid var(--line-soft)}
+.ss-acc-av{width:36px;height:36px;flex:0 0 36px;border-radius:50%;display:grid;place-items:center;
+  background:var(--surface-4);color:var(--ink);font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.ss-acc-tx{display:flex;flex-direction:column;gap:1px;min-width:0}
+.ss-acc-tx b{font-size:13.5px;font-weight:600;color:var(--ink)}
+.ss-acc-tx span{font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ss-list{padding:6px 0 2px}
+.ss-group{padding:12px 20px 4px;font-size:10.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.ss-row{display:flex;align-items:center;gap:12px;width:100%;padding:10px 20px;border:0;background:transparent;
+  text-align:left;color:var(--ink);cursor:pointer;font:inherit;transition:background .18s var(--ease-out)}
+.ss-row:hover{background:var(--glass-2)}
+.ss-row:active{background:var(--glass-1)}
+.ss-row.cur{background:var(--accent-soft)}
+.ss-row.busy{background:var(--glass-2)}
+.ss-row:focus-visible{outline:2px solid var(--accent-line);outline-offset:-2px}
+.ss-av{width:40px;height:40px;flex:0 0 40px;border-radius:50%;display:grid;place-items:center;
+  font-size:15px;font-weight:700;color:#08110E;background:var(--ss-tint,#34D399)}
+.ss-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ss-row .ss-tx b{font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ss-meta{display:flex;align-items:center;gap:6px;min-width:0;font-size:11.5px;color:var(--ink-3);flex-wrap:nowrap}
+.ss-code{font-style:normal;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:11px;letter-spacing:.01em;color:var(--ink-2)}
+.ss-city{color:var(--ink-3);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ss-dot{flex:0 0 3px;width:3px;height:3px;border-radius:50%;background:var(--ink-4)}
+.ss-chip{display:inline-flex;align-items:center;gap:3px;height:17px;padding:0 6px;border-radius:999px;
+  font-size:9.8px;font-weight:650;letter-spacing:.01em;white-space:nowrap;
+  background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn-line)}
+.ss-chip.ok{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
+.ss-chip.bad{background:var(--danger-soft);color:var(--danger);border-color:var(--danger-line)}
+.ss-role{font-size:9.8px;font-weight:600;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:0 5px;height:17px;display:inline-flex;align-items:center;white-space:nowrap}
+.ss-check{flex:0 0 22px;display:grid;place-items:center;color:var(--accent)}
+.ss-go{flex:0 0 18px;display:grid;place-items:center;color:var(--ink-4)}
+.ss-spin{flex:0 0 18px;width:16px;height:16px;border-radius:50%;border:2px solid var(--line-strong);
+  border-top-color:var(--accent);animation:sssp .7s linear infinite}
+@keyframes sssp{to{transform:rotate(360deg)}}
+.ss-new{display:flex;align-items:center;gap:12px;width:100%;padding:12px 20px 14px;border:0;
+  border-top:1px solid var(--line-soft);background:transparent;text-align:left;cursor:pointer;font:inherit;transition:background .18s var(--ease-out)}
+.ss-new:hover{background:var(--glass-2)}
+.ss-plus{width:40px;height:40px;flex:0 0 40px;border-radius:50%;display:grid;place-items:center;
+  border:1px dashed var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.ss-new .ss-tx b{font-size:13.5px;font-weight:600;color:var(--accent)}
+.ss-new .ss-tx span{font-size:11.5px;color:var(--ink-3)}
+.ss-new .ss-go{color:var(--ink-4)}
+.ss-new-hint{display:flex;align-items:center;gap:6px;margin:2px 0 0}
+.ss-new-hint svg{flex:0 0 12px;color:var(--accent)}
+@media (max-width:560px){
+  .modal-back:has(.store-sheet){align-items:flex-end;padding:0}
+  html[data-theme] .modal.store-sheet,.modal.store-sheet{width:100%;max-width:100%;margin:0;
+    border-radius:22px 22px 0 0;max-height:92vh;
+    box-shadow:0 -18px 60px rgba(0,0,0,.55)}
+  .store-sheet .modal-h.ss-h{padding:20px 18px 8px}
+  .store-sheet .modal-h.ss-h::before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);
+    width:36px;height:4px;border-radius:999px;background:var(--line-strong)}
+  .store-sheet .ss-acc{padding:4px 18px 14px}
+  .ss-row{padding:11px 18px}
+  .ss-new{padding:12px 18px calc(16px + env(safe-area-inset-bottom,0px))}
+  .ss-group{padding:12px 18px 4px}
+}
+
 
 /* ============================================================
    Birinchi ekran (onboarding) — Macho #44609 / #44620
@@ -7562,6 +7633,16 @@ const I18N = {
     "store.new_sub": "Nomi, turi, shahri va manzilini kiriting", "store.name": "Nomi", "store.kind": "Turi",
     "store.city": "Viloyat / shahar", "store.address": "Manzil", "store.create": "Qo'shish",
     "store.switched": "{{name}} · {{city}} tanlandi", "store.created": "{{name}} qo'shildi",
+    /* Almashtirish oynasi — YouTube Studio'dagi «Hisoblar» kabi */
+    "ss.title": "Do'konlar", "ss.sub": "Almashtirish uchun do'konni tanlang",
+    "ss.other": "Boshqa do'konlar", "ss.new": "Yangi do'kon",
+    "ss.new_sub": "Shu hisobda yana bitta do'kon ochish",
+    "ss.new_trial": "Yangi do'kon 15 kunlik bepul sinovdan boshlanadi",
+    "ss.trial": "Sinov · {{n}} kun", "ss.ended": "Sinov tugadi", "ss.blocked_short": "Bloklangan",
+    "ss.switched": "{{name}} ga o'tildi", "ss.switch_err": "Do'kon almashmadi — aloqani tekshirib qayta urinib ko'ring",
+    "ss.creating": "Yaratilmoqda…", "ss.create_err": "Do'kon yaratilmadi — {{msg}}",
+    "ss.create_err_generic": "Server do'kon kodini qaytarmadi",
+    "ss.blocked": "Bu do'kon platforma tomonidan bloklangan",
     "store.delete": "O'chirish", "store.delete_title": "Do'konni o'chirish",
     "store.delete_confirm": "\u00ab{{name}}\u00bb o'chiriladi. Do'kon ro'yxatidan butunlay olib tashlanadi.",
     "store.delete_current": "Bu joriy do'kon — o'chirilgach birinchi qolgan do'konga o'tiladi.",
@@ -8921,6 +9002,15 @@ const I18N = {
     "store.new_sub": "Enter the name, type, city and address", "store.name": "Name", "store.kind": "Type",
     "store.city": "Region / city", "store.address": "Address", "store.create": "Add",
     "store.switched": "{{name}} · {{city}} selected", "store.created": "{{name}} added",
+    "ss.title": "Stores", "ss.sub": "Choose a store to switch to",
+    "ss.other": "Other stores", "ss.new": "New store",
+    "ss.new_sub": "Open another store under this account",
+    "ss.new_trial": "A new store starts with a 15-day free trial",
+    "ss.trial": "Trial · {{n}} days", "ss.ended": "Trial ended", "ss.blocked_short": "Blocked",
+    "ss.switched": "Switched to {{name}}", "ss.switch_err": "The store didn't switch — check the connection and try again",
+    "ss.creating": "Creating…", "ss.create_err": "The store wasn't created — {{msg}}",
+    "ss.create_err_generic": "The server didn't return a store code",
+    "ss.blocked": "This store was blocked by the platform",
     "store.delete": "Delete", "store.delete_title": "Delete store",
     "store.delete_confirm": "\u00ab{{name}}\u00bb will be deleted and removed from the store list.",
     "store.delete_current": "This is the current store — after deleting, the first remaining store is selected.",
@@ -10280,6 +10370,15 @@ const I18N = {
     "store.new_sub": "Укажите название, тип, город и адрес", "store.name": "Название", "store.kind": "Тип",
     "store.city": "Область / город", "store.address": "Адрес", "store.create": "Добавить",
     "store.switched": "Выбран {{name}} · {{city}}", "store.created": "{{name}} добавлен",
+    "ss.title": "Магазины", "ss.sub": "Выберите магазин для переключения",
+    "ss.other": "Другие магазины", "ss.new": "Новый магазин",
+    "ss.new_sub": "Открыть ещё один магазин в этом аккаунте",
+    "ss.new_trial": "Новый магазин начинается с 15 дней бесплатно",
+    "ss.trial": "Пробный · {{n}} дн.", "ss.ended": "Пробный период закончился", "ss.blocked_short": "Заблокирован",
+    "ss.switched": "Переключено на {{name}}", "ss.switch_err": "Магазин не переключился — проверьте связь и повторите",
+    "ss.creating": "Создаётся…", "ss.create_err": "Магазин не создан — {{msg}}",
+    "ss.create_err_generic": "Сервер не вернул код магазина",
+    "ss.blocked": "Этот магазин заблокирован платформой",
     "store.delete": "Удалить", "store.delete_title": "Удалить магазин",
     "store.delete_confirm": "«{{name}}» будет удалён и убран из списка магазинов.",
     "store.delete_current": "Это текущий магазин — после удаления будет выбран первый оставшийся.",
@@ -10944,6 +11043,14 @@ function svxAiMemory() {
 function svxAiMemoryClear() {
   return apiFetch(API_V1 + "/ai/memory/clear", { method: "POST", body: {}, timeout: 20000 });
 }
+/* Ovozli suhbat yozuvi — suhbat tugagach xotiraga qo'shiladi */
+function svxAiMemoryNote(turns, lang) {
+  return apiFetch(API_V1 + "/ai/memory/note", {
+    method: "POST",
+    body: { turns: (turns || []).slice(-12), lang: lang || null },
+    timeout: 20000
+  });
+}
 function svxAiChat(turns, system, scope, extra) {
   const body = { turns: turns, system: system };
   /* «owner» — egasining AI paneli: savdo raqamlari tizim promptiga serverda qo'shiladi */
@@ -11483,6 +11590,69 @@ function svxDailyFromOrders(orders) {
   return out;
 }
 
+/* ================= Do'konlar: bitta hisobdagi hamma do'kon =================
+   Macho (2026-12-02): «Almashtirish» YouTube Studio'dagi «Hisobni almashtirish»
+   kabi bo'lsin — hisobning HAMMA do'koni bitta ro'yxatda (avatar, nom, SVX-kod,
+   tarif/sinov holati), joriysida ✓, pastda «+ Yangi do'kon». Almashganda faqat
+   o'sha do'konning serverdagi ma'lumoti ko'rinadi: eski do'konning mahsuloti,
+   buyurtmasi, cheki va AI xotirasi bir lahzaga ham qolmaydi. */
+const SVX_STORE_TINTS = ["#34D399", "#7CC4F2", "#F3B84B", "#A78BFA", "#F472B6", "#FB923C"];
+/* do'kon kodi → barqaror rang: bir xil do'kon har safar bir xil rangda */
+function svxStoreTint(code) {
+  const s = String(code || "");
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 1009;
+  return SVX_STORE_TINTS[h % SVX_STORE_TINTS.length];
+}
+function svxStoreInitial(name) {
+  return (String(name || "").trim().charAt(0) || "S").toUpperCase();
+}
+/* serverdagi do'kon qatori → `state.stores` qatori (demo «live» yozuvi emas) */
+function svxStoreRow(st) {
+  const code = String((st && st.store_code) || "");
+  return {
+    id: code, store_code: code, name: (st && st.name) || "", slug: (st && st.slug) || "",
+    address: (st && st.address) || "", phone: (st && st.phone) || "",
+    role: (st && st.role) || "owner", plan: (st && st.plan) || "",
+    trial: !!(st && st.trial), trial_days: (st && st.trial_days) || 0,
+    days_left: st && st.days_left != null ? st.days_left : null,
+    subscription_active: !st || st.subscription_active !== false,
+    subscription_ends_at: (st && st.subscription_ends_at) || null,
+    store_active: !st || st.is_active !== false,
+    status: (st && st.status) || "active",
+    onboarding_required: !!(st && st.onboarding_required),
+    created_at: (st && st.created_at) || null,
+    scale: 1, orderScale: 1, aiScale: 1,
+    color: svxStoreTint(code), initial: svxStoreInitial(st && st.name)
+  };
+}
+/* hozir ochiq do'kon (serverdagi qator) */
+function svxActiveStore() {
+  const rows = SVX.stores || [];
+  if (!rows.length) return null;
+  return rows.find((s) => s.store_code === SVX.storeCode) || rows[0] || null;
+}
+/* holatdagi do'konlar ro'yxatini serverdan to'ldiradi — demo do'kon hech qachon qolmaydi */
+function svxStoreStateFill(s) {
+  const rows = (SVX.stores || []).map(svxStoreRow);
+  if (!rows.length) {
+    /* /auth/me javobi hali kelmagan: bo'sh joyda bitta joriy do'kon turadi */
+    const code = SVX.storeCode || "";
+    s.stores = [{
+      id: code || "live", store_code: code, name: "SAVRIX", address: "", phone: "",
+      role: "owner", plan: "", trial: false, scale: 1, orderScale: 1, aiScale: 1,
+      color: svxStoreTint(code), initial: "S"
+    }];
+    s.currentStore = s.stores[0].id;
+    return s;
+  }
+  if (!SVX.storeCode) SVX.storeCode = rows[0].id;
+  const cur = rows.find((r) => r.id === SVX.storeCode) || rows[0];
+  s.stores = rows;
+  s.currentStore = cur.id;
+  return s;
+}
+
 /* Haqiqiy hisob uchun boshlang'ich holat: barcha maydonlar mavjud, lekin
    daromad, buyurtma va mijoz suhbatlari bo'sh — noldan boshlanadi. */
 function svxBuildState() {
@@ -11490,7 +11660,7 @@ function svxBuildState() {
      qurilmada qoladi — qayta kirishda kalit yana kiritilmaydi */
   const prevAI = (state && state.aiSettings) || null;
   const s = createInitialState();
-  const store = (SVX.stores || [])[0] || null;
+  const store = svxActiveStore();
   s.live = true;
   s.products = [];
   s.orders = [];
@@ -11518,12 +11688,8 @@ function svxBuildState() {
     phone: (store && store.phone) || "",
     goal: 0
   });
-  s.stores = [{
-    id: "live", store_code: SVX.storeCode, name: s.business.name, address: s.business.address,
-    phone: s.business.phone, scale: 1, orderScale: 1, aiScale: 1, goal: 0,
-    mix: { instagram: 0, telegram: 0, web: 0 }
-  }];
-  s.currentStore = "live";
+  /* do'konlar to'liq serverdan — bitta hisobdagi hamma do'kon, demo aralashmaydi */
+  svxStoreStateFill(s);
   s.members = SVX.user ? [{ name: SVX.user.full_name, email: SVX.user.email || SVX.user.phone || "", role: "owner", me: true }] : [];
   /* haqiqiy jamoa serverdan keladi — demo xodim ismlari hech qachon ko'rinmaydi */
   s.team = [];
@@ -11574,17 +11740,18 @@ function svxPatchState(products, orders, movements) {
       ts: m.created_at ? Date.parse(m.created_at) : ts()
     };
   });
-  const store = (SVX.stores || [])[0];
+  /* joriy do'kon = serverdagi faol do'kon; ro'yxat har sinxronda yangilanadi
+     (boshqa qurilmada ochilgan yangi do'kon ham shu yerda paydo bo'ladi) */
+  svxStoreStateFill(state);
+  const store = svxActiveStore();
+  const active = (state.stores || []).find((x) => x.id === state.currentStore) || null;
+  if (active) {
+    state.business.name = active.name;
+    state.business.address = active.address || "";
+    state.business.phone = active.phone || "";
+    if (state.aiSettings) state.aiSettings.storeName = active.name;
+  }
   if (store) {
-    state.business.name = store.name;
-    state.business.address = store.address || "";
-    state.business.phone = store.phone || "";
-    if (state.stores[0]) {
-      state.stores[0].name = store.name;
-      state.stores[0].store_code = store.store_code;
-      state.stores[0].address = store.address || "";
-    }
-    if (state.aiSettings) state.aiSettings.storeName = store.name;
     /* tarif nomi va profil ham serverdan: demo «Biznes» qiymati jonli do'konda ko'rinmaydi */
     svxApplyStoreProfile(state, store);
   }
@@ -11648,7 +11815,8 @@ function svxApplyStoreProfile(s, store) {
     const goal = Number(store.monthly_goal) || 0;
     s.business.monthlyGoal = goal;
     s.business.goal = goal;
-    if (s.stores && s.stores[0]) s.stores[0].goal = goal;
+    const goalRow = (s.stores || []).find((x) => x.id === s.currentStore);
+    if (goalRow) goalRow.goal = goal;
   }
   if (store.niche) s.business.niche = store.niche;
   if (store.plan) s.business.plan = store.plan;
@@ -11676,6 +11844,91 @@ function svxApplyStoreProfile(s, store) {
   return s;
 }
 
+/* ---------- Do'konni almashtirish (1 bosish) ----------
+   `X-Store-Code` yangi do'konga o'tadi va hamma ma'lumot serverdan qaytadan
+   o'qiladi. Holat shu do'kondan qayta quriladi, shuning uchun eski do'konning
+   mahsuloti, buyurtmasi, cheki, kartasi, jamoasi va AI xotirasi ko'rinmaydi. */
+async function svxSwitchStore(code, quiet) {
+  code = String(code || "");
+  if (!SVX.live || !SVX.token || !code || SVX.switching) return false;
+  const target = (SVX.stores || []).find((s) => s.store_code === code);
+  if (!target) return false;
+  if (target.is_active === false || target.status === "blocked") { toast(t("ss.blocked"), "warn"); return false; }
+  if (code === SVX.storeCode) {
+    if (document.querySelector(".modal-back")) closeModal();
+    return true;
+  }
+  SVX.switching = code;
+  const prev = SVX.storeCode;
+  const page = ui.page;
+  const sec = ui.setSection;
+  /* oyna ochiq turgan bo'lsa — tanlangan qatorda «yuklanmoqda» ko'rinadi */
+  if (document.querySelector(".modal-back") && typeof storeModal === "function") {
+    try { refreshModal(storeModal()); } catch (e) {}
+  }
+  SVX.storeCode = code;
+  svxLS(SVX_STORE_KEY, code);
+  state = svxBuildState();
+  /* AI sozlamalari ham do'kon bilan: ko'rsatma serverdagi yangi do'konnikidan qaytadi */
+  if (state.aiSettings) state.aiSettings.promptCustom = null;
+  ui.page = page;
+  ui.setSection = sec === "stores" ? null : sec;
+  ui.role = target.role || "owner";
+  ui.loginRole = ui.role;
+  if (typeof aiaResetState === "function") { try { aiaResetState(); } catch (e) {} }
+  ui.aiMem = {};
+  try { __aiaMemAt = 0; } catch (e) {}
+  if (typeof markChromeStale === "function") markChromeStale();
+  closeModal();
+  render();
+  const ok = await svxWaitData();
+  if (ok && typeof svxLoadTeam === "function") { try { await svxLoadTeam(); } catch (e) {} }
+  SVX.switching = null;
+  if (ok) {
+    if (!quiet) toast(t("ss.switched", { name: target.name }), "", true);
+    return true;
+  }
+  /* almashmadi — eski do'konga qaytadi, ekranda yolg'on holat qolmaydi */
+  SVX.storeCode = prev;
+  svxLS(SVX_STORE_KEY, prev || "");
+  state = svxBuildState();
+  ui.page = page;
+  const prevRow = (SVX.stores || []).find((s) => s.store_code === prev);
+  ui.role = (prevRow && prevRow.role) || "owner";
+  ui.loginRole = ui.role;
+  render();
+  if (!quiet) toast(t("ss.switch_err"), "err");
+  return false;
+}
+/* ketayotgan sinxronizatsiya tugashini kutib, keyin ma'lumotni qayta o'qiydi */
+async function svxWaitData() {
+  for (let i = 0; i < 60 && SVX.syncing; i++) await new Promise((r) => setTimeout(r, 150));
+  return svxLoadData({ render: true, silent: true });
+}
+
+/* ---------- Shu hisobda yangi do'kon ochish ----------
+   Server `POST /stores`: yangi do'kon 15 kunlik sinov bilan ochiladi va
+   ro'yxatga qo'shiladi; keyin o'sha do'kon darhol ochiladi (birinchi ekran
+   tarif tanlashni so'raydi — bu to'g'ri oqim). */
+async function svxCreateStore(name, address) {
+  if (!SVX.live || !SVX.token) return null;
+  const body = { name: String(name || "").trim() };
+  if (address) body.address = String(address).slice(0, 500);
+  return apiFetch(API_V1 + "/stores", { method: "POST", body: body, store: false, timeout: 90000 });
+}
+async function svxCreateAndOpenStore(name, address) {
+  const created = await svxCreateStore(name, address);
+  if (!created || !created.store_code) throw new Error(t("ss.create_err_generic"));
+  const me = await svxMe().catch(() => null);
+  if (me && Array.isArray(me.stores)) SVX.stores = me.stores;
+  if (!(SVX.stores || []).some((s) => s.store_code === created.store_code)) {
+    SVX.stores = (SVX.stores || []).concat([created]);
+  }
+  if (document.querySelector(".modal-back")) closeModal();
+  const ok = await svxSwitchStore(created.store_code, true);
+  return { store: created, ok: ok };
+}
+
 /* ---------- Ma'lumotni serverdan o'qish ---------- */
 async function svxLoadData(opts) {
   opts = opts || {};
@@ -11686,6 +11939,18 @@ async function svxLoadData(opts) {
     const wasSuper = !!(SVX.user && SVX.user.is_superadmin);
     const me = await svxMe();
     SVX.user = me.user || SVX.user;
+    /* hisob ismi va aloqasi qobiqda ham serverdan: eslab qolingan sessiyada
+       «Macho / maco@abcshop.uz» kabi demo yozuv qolmaydi (Almashtirish oynasi
+       yuqorisidagi hisob bloki ham shundan olinadi) */
+    if (SVX.user) {
+      const uname = SVX.user.full_name || "";
+      const ucontact = SVX.user.email || SVX.user.phone || "";
+      const changed = (uname && ui.user.name !== uname) || (ucontact && ui.user.email !== ucontact);
+      if (uname) ui.user.name = uname;
+      if (ucontact) ui.user.email = ucontact;
+      if (SVX.user.phone) ui.user.phone = SVX.user.phone;
+      if (changed && typeof markChromeStale === "function") markChromeStale();
+    }
     /* platforma egasi bayrog'i birinchi marta kelganda yon menyu qayta chiziladi */
     if (wasSuper !== !!(SVX.user && SVX.user.is_superadmin) && typeof markChromeStale === "function") markChromeStale();
     /* haqiqiy superadmin sessiyasi tiklandi — darhol o'z maydoniga */
@@ -15915,6 +16180,12 @@ function fmtGoalInput(n) {
   return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 }
 function applyStore(id) {
+  /* jonli rejim (haqiqiy hisob): do'kon serverda almashadi va faqat shu
+     do'konning ma'lumoti qaytadi — demo do'kon ro'yxatiga tushmaydi */
+  if (typeof SVX !== "undefined" && SVX.live && SVX.token && typeof svxSwitchStore === "function") {
+    svxSwitchStore(id);
+    return;
+  }
   const s = (state.stores || []).find((x) => x.id === id);
   if (!s) return;
   state.currentStore = s.id;
@@ -21456,12 +21727,15 @@ function newOrderModal() {
 /* ---------------- do'konlar va filiallar ---------------- */
 function storeRowHTML(s, compact, from) {
   const mine = s.id === state.currentStore;
-  const canDel = (state.stores || []).length > 1;
+  /* jonli rejimda do'konni serverdan o'chirish hali yo'q — tugma ko'rsatilmaydi */
+  const canDel = !state.live && (state.stores || []).length > 1;
+  const initial = s.initial || ((s.name || "?").split(" ")[1] || s.name || "?").charAt(0);
+  const place = s.city || s.store_code || "—";
   return '<div class="store-row' + (mine ? " on" : "") + '">' +
     '<button type="button" class="sr-pick" data-act="store_pick" data-id="' + esc(s.id) + '">' +
-    '<span class="sr-badge" style="background:' + esc(s.color || "#0E7490") + '">' + esc(((s.name || "?").split(" ")[1] || s.name || "?").charAt(0)) + "</span>" +
+    '<span class="sr-badge" style="background:' + esc(s.color || "#0E7490") + '">' + esc(initial) + "</span>" +
     '<span class="sr-main"><b>' + esc(s.name) + (s.kind === "branch" ? ' <span class="chip slate sr-kind">' + esc(t("store.kind.branch")) + "</span>" : "") + "</b>" +
-      "<span>" + icon("pin", 11) + esc(s.city || "—") + (s.region ? " · " + esc(s.region) : "") + "</span>" +
+      "<span>" + icon("pin", 11) + esc(place) + (s.region ? " · " + esc(s.region) : "") + "</span>" +
       (compact ? "" : '<span class="tiny muted sr-addr">' + esc(s.address || "") + "</span>") + "</span>" +
     '<span class="sr-right">' + (mine ? '<span class="chip green"><i></i>' + esc(t("store.current")) + "</span>" : '<span class="sr-go">' + esc(t("store.switch")) + icon("chevright", 12) + "</span>") + "</span></button>" +
     /* Kamida 1 ta do'kon qoladi — oxirgi do'konda o'chirish tugmasi chiqmaydi (#32779) */
@@ -21469,29 +21743,95 @@ function storeRowHTML(s, compact, from) {
     "</div>";
 }
 
+/* ================= Do'konlar oynasi (Almashtirish) =================
+   YouTube Studio'dagi «Hisobni almashtirish» kabi: yuqorida hisob (ism + aloqa),
+   joriy do'kon ✓ bilan, ostida «Boshqa do'konlar», eng pastda «+ Yangi do'kon».
+   Har bir qatorda avatar, nom, SVX-kod va tarif/sinov holati. Ro'yxat faqat
+   hisobning haqiqiy do'konlaridan — demo do'kon aralashmaydi. */
+function storeSheetRows() {
+  if (typeof SVX !== "undefined" && SVX.live && (SVX.stores || []).length) {
+    return SVX.stores.map(svxStoreRow);
+  }
+  return state.stores || [];
+}
+function storeSheetCode(s) {
+  if (!s) return "";
+  /* demo rejimda ichki id (wear-tsh) ko'rsatilmaydi — faqat serverdagi SVX-kod */
+  if (typeof SVX === "undefined" || !SVX.live) return "";
+  return s.store_code || "";
+}
+/* tarif holati: sinov necha kun qoldi / to'liq tarif / sinov tugagan / bloklangan */
+function storePlanChip(s) {
+  if (!s) return "";
+  /* demo rejim: tarif serverdan emas — shahar ko'rsatiladi */
+  if (typeof SVX === "undefined" || !SVX.live) return s.city ? '<span class="ss-city">' + esc(s.city) + "</span>" : "";
+  if (s.status === "blocked" || s.store_active === false) return '<span class="ss-chip bad">' + esc(t("ss.blocked_short")) + "</span>";
+  if (s.subscription_active === false) return '<span class="ss-chip bad">' + esc(t("ss.ended")) + "</span>";
+  if (s.trial) return '<span class="ss-chip">' + esc(t("ss.trial", { n: s.days_left == null ? s.trial_days : s.days_left })) + "</span>";
+  if (s.plan) return '<span class="ss-chip ok">' + esc(t("planname." + s.plan)) + "</span>";
+  return "";
+}
+function storeSheetRowHTML(s, current) {
+  const busy = typeof SVX !== "undefined" && SVX.switching === s.id;
+  const code = storeSheetCode(s);
+  const chip = storePlanChip(s);
+  const role = s.role && s.role !== "owner" ? '<span class="ss-role">' + esc(t("role." + s.role)) + "</span>" : "";
+  const meta = (code ? '<em class="ss-code">' + esc(code) + "</em>" : "") +
+    (code && (chip || role) ? '<i class="ss-dot"></i>' : "") + chip + role;
+  return '<button type="button" class="ss-row' + (current ? " cur" : "") + (busy ? " busy" : "") + '" data-act="store_pick" data-id="' + esc(s.id) + '"' +
+      (current ? ' aria-current="true"' : "") + (busy ? ' aria-busy="true"' : "") + ">" +
+    '<span class="ss-av" style="--ss-tint:' + esc(s.color || svxStoreTint(s.id)) + '">' + esc(s.initial || svxStoreInitial(s.name)) + "</span>" +
+    '<span class="ss-tx"><b>' + esc(s.name) + "</b>" +
+      '<span class="ss-meta">' + meta + "</span></span>" +
+    (busy ? '<span class="ss-spin" aria-hidden="true"></span>'
+      : current ? '<span class="ss-check">' + icon("check", 19) + "</span>"
+      : '<span class="ss-go">' + icon("chevright", 16) + "</span>") +
+    "</button>";
+}
 function storeModal() {
-  const list = (state.stores || []).map((s) => storeRowHTML(s, false, "modal")).join("");
-  return '<div class="modal store-modal" role="dialog" aria-modal="true">' +
-    '<div class="modal-h"><div><h3>' + esc(t("store.title")) + "</h3><p>" + esc(t("store.sub")) + "</p></div>" +
+  const rows = storeSheetRows();
+  const curId = (typeof SVX !== "undefined" && SVX.live && SVX.storeCode) ? SVX.storeCode : state.currentStore;
+  const cur = rows.find((s) => s.id === curId) || rows[0] || null;
+  const others = rows.filter((s) => !cur || s.id !== cur.id);
+  const user = (typeof SVX !== "undefined" && SVX.user) || null;
+  const name = (user && user.full_name) || (ui.user && ui.user.name) || "";
+  const contact = (user && (user.email || user.phone)) || (ui.user && ui.user.email) || "";
+  const initials = String(name || "S").trim().split(/\s+/).map((x) => x.charAt(0)).slice(0, 2).join("").toUpperCase();
+  return '<div class="modal store-sheet" role="dialog" aria-modal="true" aria-label="' + esc(t("ss.title")) + '">' +
+    '<div class="modal-h ss-h"><div><h3>' + esc(t("ss.title")) + "</h3><p>" + esc(t("ss.sub")) + "</p></div>" +
       '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
-    '<div class="modal-b"><div class="store-list">' + list + "</div></div>" +
-    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.close")) + "</button>" +
-      '<button class="btn btn-primary" data-act="store_new_open">' + icon("plus", 15) + esc(t("store.add")) + "</button></div></div>";
+    '<div class="modal-b ss-b">' +
+      '<div class="ss-acc"><span class="ss-acc-av">' + esc(initials) + "</span>" +
+        '<span class="ss-acc-tx"><b>' + esc(name) + "</b><span>" + esc(contact) + "</span></span></div>" +
+      '<div class="ss-list">' +
+        (cur ? storeSheetRowHTML(cur, true) : "") +
+        (others.length ? '<div class="ss-group">' + esc(t("ss.other")) + "</div>" + others.map((s) => storeSheetRowHTML(s, false)).join("") : "") +
+      "</div>" +
+      '<button type="button" class="ss-new" data-act="store_new_open">' +
+        '<span class="ss-plus">' + icon("plus", 18) + "</span>" +
+        '<span class="ss-tx"><b>' + esc(t("ss.new")) + "</b><span>" + esc(t("ss.new_sub")) + "</span></span>" +
+        '<span class="ss-go">' + icon("chevright", 16) + "</span>" +
+      "</button>" +
+    "</div></div>";
 }
 
 function storeNewModal() {
-  return '<div class="modal" role="dialog" aria-modal="true">' +
-    '<div class="modal-h"><div><h3>' + esc(t("store.new_title")) + "</h3><p>" + esc(t("store.new_sub")) + "</p></div>" +
+  /* jonli rejimda serverda «filial» tushunchasi yo'q — faqat nom va manzil */
+  const live = typeof SVX !== "undefined" && SVX.live && !!SVX.token;
+  return '<div class="modal store-new" role="dialog" aria-modal="true">' +
+    '<div class="modal-h"><div><h3>' + esc(t("store.new_title")) + "</h3><p>" + esc(t("ss.new_sub")) + "</p></div>" +
       '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
     '<div class="modal-b">' +
+      '<label class="field"><span>' + esc(t("store.name")) + '</span><input class="input" id="st-name" placeholder="MACO Kids" autocomplete="off"></label>' +
+      (live ? "" :
       '<div class="form-grid">' +
-        '<label class="field"><span>' + esc(t("store.name")) + '</span><input class="input" id="st-name" placeholder="MACO Kids"></label>' +
         '<label class="field"><span>' + esc(t("store.kind")) + '</span><select class="select" id="st-kind">' +
           '<option value="store">' + esc(t("store.kind.store")) + "</option>" +
           '<option value="branch">' + esc(t("store.kind.branch")) + "</option></select></label>" +
-      "</div>" +
-      '<label class="field"><span>' + esc(t("store.city")) + '</span><input class="input" id="st-city" placeholder="Toshkent / Samarqand / Urganch"></label>' +
+        '<label class="field"><span>' + esc(t("store.city")) + '</span><input class="input" id="st-city" placeholder="Toshkent / Samarqand / Urganch"></label>' +
+      "</div>") +
       '<label class="field"><span>' + esc(t("store.address")) + '</span><input class="input" id="st-address" placeholder="' + esc(t("profile.addr_ph")) + '"></label>' +
+      (live ? '<p class="tiny muted ss-new-hint">' + icon("check", 12) + "<span>" + esc(t("ss.new_trial")) + "</span></p>" : "") +
     "</div>" +
     '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.cancel")) + "</button>" +
       '<button class="btn btn-primary" data-act="store_new_submit">' + icon("check", 15) + esc(t("store.create")) + "</button></div></div>";
@@ -23249,7 +23589,7 @@ function aiaSend() {
   /* --- statistika savoli --- */
   if (intent === "stats") {
     if (live) {
-      svxAiChat(history.slice(-12), null, "owner").then(function (res) {
+      svxAiChat(history.concat([{ role: "user", text: text || t("aia.photo_only", { n: photos.length }) }]).slice(-12), null, "owner").then(function (res) {
         if (res && res.quota) {
           state.aiQuota = Object.assign({}, state.aiQuota, {
             used: res.quota.used, limit: res.quota.limit, remaining: res.quota.remaining,
@@ -25474,6 +25814,29 @@ function createStoreFromForm() {
   const kind = v("st-kind") || "store";
   const city = v("st-city").trim() || "Toshkent";
   const address = v("st-address").trim() || (city + ", " + name);
+  /* jonli rejim: do'kon serverda yaratiladi va shu zahoti ochiladi */
+  if (typeof SVX !== "undefined" && SVX.live && SVX.token && typeof svxCreateAndOpenStore === "function") {
+    if (SVX.creating) return;
+    const btn = document.querySelector('[data-act="store_new_submit"]');
+    SVX.creating = true;
+    if (btn) {
+      btn.dataset.label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = t("ss.creating");
+    }
+    svxCreateAndOpenStore(name, v("st-address").trim()).then(function (res) {
+      SVX.creating = false;
+      if (res && res.ok) toast(t("store.created", { name: name }), "", true);
+    }).catch(function (e) {
+      SVX.creating = false;
+      if (btn && btn.isConnected) {
+        btn.disabled = false;
+        if (btn.dataset.label) btn.textContent = btn.dataset.label;
+      }
+      toast(t("ss.create_err", { msg: (e && e.message) || "" }), "err");
+    });
+    return;
+  }
   addStore(name, kind, city, address);
   closeModal();
   toast(t("store.created", { name: name }));
@@ -28624,9 +28987,16 @@ function voiceStop() {
   const seconds = Math.min(VOICE_MAX_REPORT_S, Math.round((Date.now() - rt.startedAt) / 1000));
   const turns = rt.turns || 0;
   const ref = rt.ref;
+  const convo = (voiceState().msgs || []).slice(-12).map(function (m) {
+    return { role: m.role === "user" ? "user" : "model", text: m.text };
+  });
   voiceRelease();
   if (ref && typeof svxRealtimeUsage === "function") {
     svxRealtimeUsage(ref, seconds, turns).catch(function () { /* hisob keyin ham yoziladi */ });
+  }
+  /* xotira: suhbat matni serverda qolmaydi — qisqa yozuvni yuboramiz (#44490+) */
+  if (convo.length >= 2 && typeof svxAiMemoryNote === "function") {
+    svxAiMemoryNote(convo, voiceLang()).catch(function () { /* jim */ });
   }
   voiceSet("idle", "");
 }
