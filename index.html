@@ -26551,6 +26551,12 @@ function createStoreFromForm() {
         btn.disabled = false;
         if (btn.dataset.label) btn.textContent = btn.dataset.label;
       }
+      /* tarif chegarasi bo'lsa — qizil toast emas, tushunarli upgrade taklifi (Macho #45596) */
+      if (e && (e.code === "plan_feature_locked" || e.code === "product_limit_reached") && typeof planLimitModal === "function") {
+        closeModal();
+        openModal(planLimitModal(e));
+        return;
+      }
       toast(t("ss.create_err", { msg: (e && e.message) || "" }), "err");
     });
     return;
