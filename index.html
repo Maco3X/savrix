@@ -4025,11 +4025,13 @@ html[data-theme] .auth.land,html[data-theme] .auth.auth--form{display:block}
 .land-hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:38px;align-items:center;
   padding:54px 0 20px}
 .land-copy{min-width:0}
+.land-eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+.land-trial-line{margin-top:16px}
 .auth-trial{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 11px;border-radius:999px;
   background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);font-size:11.5px;font-weight:700}
 .auth-trial em{font-style:normal;color:var(--accent);opacity:.72;font-weight:600}
-.land-h1{margin:18px 0 0;font-size:44px;line-height:1.1;letter-spacing:-.035em;font-weight:800;color:var(--ink);
-  max-width:15em}
+.land-h1{margin:14px 0 0;font-size:48px;line-height:1.08;letter-spacing:-.035em;font-weight:800;color:var(--ink);
+  max-width:14em}
 .land-lead{margin:14px 0 0;font-size:15px;line-height:1.62;color:var(--ink-2);max-width:32em}
 .land-cta{display:flex;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap}
 .land-cta .btn{height:44px;padding:0 20px;font-size:14px}
@@ -4043,6 +4045,8 @@ html[data-theme] .auth.land,html[data-theme] .auth.auth--form{display:block}
 .land-shot-top{display:flex;align-items:center;gap:6px;padding:2px 4px 10px}
 .land-shot-top i{width:8px;height:8px;border-radius:50%;background:var(--surface-4);display:block}
 .land-shot-top b{margin-left:6px;font-size:10.5px;color:var(--ink-3);font-weight:600;letter-spacing:.06em}
+.land-demo-tag{margin-left:auto;font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:999px;
+  background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent)}
 .land-shot-body{background:var(--canvas);border:1px solid var(--line-soft);border-radius:12px;padding:12px;display:grid;gap:10px}
 .lp-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .lp-kpi{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:10px;padding:8px 9px}
@@ -4108,6 +4112,20 @@ html[data-theme] .auth.land,html[data-theme] .auth.auth--form{display:block}
 .land-foot{margin-top:46px;padding:18px 0 0;border-top:1px solid var(--line-soft);
   display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-4)}
 .land-foot .spacer{flex:1}
+.land-trust-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.land-faq{margin-top:26px}
+.land-faq h3{margin:0 0 12px;font-size:16px;font-weight:700;color:var(--ink)}
+.land-faq-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.land-faq-item{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+.land-faq-item b{display:block;font-size:13px;font-weight:700;color:var(--ink)}
+.land-faq-item p{margin:6px 0 0;font-size:12px;line-height:1.55;color:var(--ink-3)}
+.land-final-cta{margin-top:24px;padding:22px 24px;border-radius:16px;
+  background:linear-gradient(155deg,rgba(33,208,122,.10),var(--surface-2));border:1px solid var(--accent-line);
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.land-final-cta h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.land-final-cta p{margin:4px 0 0;font-size:13px;color:var(--ink-2)}
+.land-final-cta .land-cta{margin-top:0}
+@media (max-width:900px){.land-trust-grid,.land-faq-list{grid-template-columns:1fr}}
 
 /* kirish/ro'yxatdan o'tish kartasi — bosh sahifadan keyin toza holatda */
 html[data-theme] .auth.auth--form{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
@@ -8184,9 +8202,10 @@ const I18N = {
     "auth.trial": "15 kun bepul", "auth.nocard": "Karta talab qilinmaydi",
     "auth.niche": "Sohani tanlash", "auth.niche_hint": "Keyin o'zgartirasiz",
     /* bosh sahifa (kirishdan oldin) */
-    "land.login": "Kirish", "land.start": "Boshlash", "land.demo": "Demo ko'rish",
-    "land.head": "Savdo bir joyda. Boshqaruv sizning qo'lingizda.",
-    "land.lead": "Telegram suhbati, AI sotuvchi, ombor va kassa — bitta platformada. Instagram Direct Meta ruxsatidan keyin qo'shiladi.",
+    "land.login": "Kirish", "land.start": "Boshlash", "land.demo": "Platformani ko'rish",
+    "land.eyebrow": "DO'KONLAR UCHUN 24/7 AI SAVDO PLATFORMASI",
+    "land.head": "Savdoingizni aqlli boshqaring.",
+    "land.lead": "Mijozlarga avtomatik javob bering, buyurtmalarni qabul qiling va biznesingizni bitta joydan boshqaring.",
     "land.f1t": "24/7 AI Sotuvchi", "land.f1d": "Mijozlarga avtomatik javob beradi va buyurtmalarni rasmiylashtiradi",
     "land.f2t": "Kassa + Ombor", "land.f2d": "Sotuvda qoldiq bir soniyada kamayadi",
     "land.f3t": "To'lov + Yetkazish", "land.f3d": "P2P chek nazorati, naqd va karta, kuryerga topshirish — bitta oynada",
@@ -8197,7 +8216,8 @@ const I18N = {
     "land.signin_sub": "Email va parolingiz bilan kiring — do'koningiz serverdan ochiladi.",
     "land.signup_sub": "Do'koningiz uchun hisob — karta talab qilinmaydi, do'kon darhol ochiladi.",
     "land.note": "O'zbekiston do'konlari uchun · UZ / EN / RU",
-    "land.nav.features": "Imkoniyatlar", "land.nav.plans": "Tariflar",
+    "land.nav.platform": "Platforma", "land.nav.features": "Imkoniyatlar", "land.nav.plans": "Narxlar", "land.nav.about": "Biz haqimizda",
+    "land.pv.demo": "Demo ma'lumotlar",
     "land.pv.rev": "Bugungi tushum", "land.pv.ord": "Buyurtmalar", "land.pv.ai": "AI yakunlagan buyurtmalar",
     "land.pv.chart": "Savdo dinamikasi", "land.pv.week": "7 kun",
     "land.pv.ai_name": "SAVRIX AI:", "land.pv.ai_msg": "Ha, M o'lchami bor — bugun yetkazib beramiz. Buyurtmani tasdiqlaymi?",
@@ -8214,6 +8234,16 @@ const I18N = {
     "land.plans_kicker": "Tariflar", "land.plans_title": "O'zingizga mos tarifni tanlang",
     "land.plans_sub": "Free — oyiga 150 javob, karta talab qilinmaydi. Har bir yangi akkauntga 15 kun bepul sinov — faqat bir marta.",
     "land.per_month": "so'm / oy", "land.year_note": "Yillik to'lovda −20%",
+    "land.trust_kicker": "Ishonch va xavfsizlik", "land.trust_title": "Ishonchli infratuzilma va tezkor ulanish",
+    "land.trust_sub": "Do'koningiz ma'lumotlari himoyalangan, Telegram bot esa bir necha daqiqada ulanadi.",
+    "land.t1t": "Telegram bot — bugundan faol", "land.t1d": "Mijozlar bilan suhbat, AI javoblar va buyurtma qabul qilish hozirdanoq ishlaydi.",
+    "land.t2t": "Xavfsizlik va 2FA himoya", "land.t2d": "HTTPS shifrlash, Email OTP tasdiqlash kodi va rollar bo'yicha ruxsat nazorati.",
+    "land.t3t": "Instagram Direct — yo'l xaritasida", "land.t3d": "Meta ruxsatidan so'ng Instagram Direct va Telegram Business ham shu oynaga ulanadi.",
+    "land.faq_title": "Tez-tez so'raladigan savollar",
+    "land.q1": "15 kunlik bepul sinov qanday ishlaydi?", "land.a1": "Yangi do'kon ochganingizda 15 kun asosiy imkoniyatlar bepul beriladi. Karta kiritish talab qilinmaydi.",
+    "land.q2": "Telegram botni ulash qiyinmi?", "land.a2": "Yo'q — sozlamalarda bot tokenini kiritsangiz kifoya, AI sotuvchi katalogingiz asosida javob bera boshlaydi.",
+    "land.q3": "Free tarifi qancha vaqt bepul?", "land.a3": "Free tarifi muddatsiz bepul — oyiga 150 ta AI javob va 1 ta do'kon uchun doimiy ochiq.",
+    "land.cta_title": "SAVRIX bilan boshlang", "land.cta_sub": "15 kun bepul sinov · karta talab qilinmaydi · darhol ishga tushadi.",
     /* mahsulot statistikasi */
     "ps.title": "Mahsulot statistikasi", "ps.sub": "Har mahsulot: ko'rish, yozishma, sotuv va konversiya",
     "ps.views": "Ko'rishlar", "ps.chats": "Yozishmalar", "ps.orders": "Buyurtmalar",
@@ -9628,9 +9658,10 @@ const I18N = {
     "auth.trial": "15 days free", "auth.nocard": "No card required",
     "auth.niche": "Choose your niche", "auth.niche_hint": "Change it later",
     /* landing (before sign-in) */
-    "land.login": "Sign in", "land.start": "Get started", "land.demo": "See the demo",
-    "land.head": "Sales in one place. Control stays with you.",
-    "land.lead": "Telegram chats, an AI seller, stock and the cash register — on one platform. Instagram Direct arrives after Meta approval.",
+    "land.login": "Sign in", "land.start": "Get started", "land.demo": "Explore platform",
+    "land.eyebrow": "24/7 AI COMMERCE PLATFORM FOR SHOPS",
+    "land.head": "Manage your sales smartly.",
+    "land.lead": "Reply to customers automatically, take orders, and manage your business in one place.",
     "land.f1t": "24/7 AI seller", "land.f1d": "Replies to customers automatically and completes their orders",
     "land.f2t": "POS + Inventory", "land.f2d": "Stock drops the second you sell",
     "land.f3t": "Payment + Delivery", "land.f3d": "P2P receipt checks, cash and card, handover to a courier — one window",
@@ -9641,7 +9672,8 @@ const I18N = {
     "land.signin_sub": "Sign in with your email and password — your store loads from the server.",
     "land.signup_sub": "An account for your store — no card required, the store opens at once.",
     "land.note": "Built for shops in Uzbekistan · UZ / EN / RU",
-    "land.nav.features": "Features", "land.nav.plans": "Pricing",
+    "land.nav.platform": "Platform", "land.nav.features": "Features", "land.nav.plans": "Pricing", "land.nav.about": "About",
+    "land.pv.demo": "Demo data",
     "land.pv.rev": "Today's revenue", "land.pv.ord": "Orders", "land.pv.ai": "Orders completed by AI",
     "land.pv.chart": "Sales trend", "land.pv.week": "7 days",
     "land.pv.ai_name": "SAVRIX AI:", "land.pv.ai_msg": "Yes, size M is in stock — we deliver today. Shall I confirm the order?",
@@ -9658,6 +9690,16 @@ const I18N = {
     "land.plans_kicker": "Pricing", "land.plans_title": "Pick the plan that fits you",
     "land.plans_sub": "Free — 150 replies a month, no card required. Every new account gets a 15-day free trial, once.",
     "land.per_month": "UZS / mo", "land.year_note": "Yearly billing −20%",
+    "land.trust_kicker": "Trust & security", "land.trust_title": "Reliable infrastructure and fast setup",
+    "land.trust_sub": "Your store data stays protected, and your Telegram bot connects in minutes.",
+    "land.t1t": "Telegram bot — live today", "land.t1d": "Customer chats, AI replies, and order capture work right away.",
+    "land.t2t": "Security & 2FA protection", "land.t2d": "HTTPS encryption, Email OTP verification, and role-based access control.",
+    "land.t3t": "Instagram Direct — on the roadmap", "land.t3d": "After Meta approval, Instagram Direct and Telegram Business join the same inbox.",
+    "land.faq_title": "Frequently asked questions",
+    "land.q1": "How does the 15-day free trial work?", "land.a1": "Every new store gets 15 days free with core features. No card required.",
+    "land.q2": "Is it hard to connect a Telegram bot?", "land.a2": "Not at all — paste your bot token in settings and your AI seller replies using your catalog.",
+    "land.q3": "How long is the Free plan free?", "land.a3": "Forever free — 150 AI replies per month for 1 store.",
+    "land.cta_title": "Start with SAVRIX", "land.cta_sub": "15-day free trial · no card required · launch in minutes.",
     /* product statistics */
     "ps.title": "Product statistics", "ps.sub": "Per product: views, chats, sales and conversion",
     "ps.views": "Views", "ps.chats": "Chats", "ps.orders": "Orders",
@@ -11073,9 +11115,10 @@ const I18N = {
     "auth.trial": "15 дней бесплатно", "auth.nocard": "Карта не нужна",
     "auth.niche": "Выберите сферу", "auth.niche_hint": "Можно изменить позже",
     /* главная страница (до входа) */
-    "land.login": "Вход", "land.start": "Начать", "land.demo": "Смотреть демо",
-    "land.head": "Продажи в одном месте. Управление — у вас.",
-    "land.lead": "Чат Telegram, AI-продавец, склад и касса — на одной платформе. Instagram Direct добавится после разрешения Meta.",
+    "land.login": "Вход", "land.start": "Начать", "land.demo": "Смотреть платформу",
+    "land.eyebrow": "AI-ПЛАТФОРМА ПРОДАЖ 24/7 ДЛЯ МАГАЗИНОВ",
+    "land.head": "Управляйте продажами умно.",
+    "land.lead": "Отвечайте клиентам автоматически, принимайте заказы и управляйте бизнесом из одного места.",
     "land.f1t": "AI-продавец 24/7", "land.f1d": "Автоматически отвечает клиентам и оформляет их заказы",
     "land.f2t": "Касса + Склад", "land.f2d": "Остаток падает сразу после продажи",
     "land.f3t": "Оплата + Доставка", "land.f3d": "Контроль P2P-чеков, наличные и карта, передача курьеру — одно окно",
@@ -11086,7 +11129,8 @@ const I18N = {
     "land.signin_sub": "Войдите с email и паролем — магазин загрузится с сервера.",
     "land.signup_sub": "Аккаунт для магазина — карта не нужна, магазин откроется сразу.",
     "land.note": "Для магазинов Узбекистана · UZ / EN / RU",
-    "land.nav.features": "Возможности", "land.nav.plans": "Тарифы",
+    "land.nav.platform": "Платформа", "land.nav.features": "Возможности", "land.nav.plans": "Тарифы", "land.nav.about": "О нас",
+    "land.pv.demo": "Демо-данные",
     "land.pv.rev": "Выручка сегодня", "land.pv.ord": "Заказы", "land.pv.ai": "Заказы, закрытые AI",
     "land.pv.chart": "Динамика продаж", "land.pv.week": "7 дней",
     "land.pv.ai_name": "SAVRIX AI:", "land.pv.ai_msg": "Да, размер M есть — доставим сегодня. Подтвердить заказ?",
@@ -11103,6 +11147,16 @@ const I18N = {
     "land.plans_kicker": "Тарифы", "land.plans_title": "Выберите подходящий тариф",
     "land.plans_sub": "Free — 150 ответов в месяц, карта не нужна. Каждому новому аккаунту — 15 дней бесплатно, один раз.",
     "land.per_month": "сум / мес", "land.year_note": "При годовой оплате −20%",
+    "land.trust_kicker": "Надёжность и безопасность", "land.trust_title": "Надёжная инфраструктура и быстрый запуск",
+    "land.trust_sub": "Данные магазина защищены, а Telegram-бот подключается за несколько минут.",
+    "land.t1t": "Telegram-бот — работает сегодня", "land.t1d": "Диалоги с клиентами, AI-ответы и приём заказов доступны уже сейчас.",
+    "land.t2t": "Безопасность и 2FA", "land.t2d": "HTTPS-шифрование, одноразовый Email OTP и контроль доступа по ролям.",
+    "land.t3t": "Instagram Direct — в планах", "land.t3d": "После одобрения Meta Instagram Direct и Telegram Business появятся в том же окне.",
+    "land.faq_title": "Частые вопросы",
+    "land.q1": "Как работает 15-дневный пробный период?", "land.a1": "Новый магазин получает 15 дней бесплатно без привязки карты.",
+    "land.q2": "Сложно ли подключить Telegram-бота?", "land.a2": "Нет — достаточно вставить токен бота в настройках, и AI начнёт отвечать по каталогу.",
+    "land.q3": "Сколько действует тариф Free?", "land.a3": "Бессрочно бесплатно — до 150 AI-ответов в месяц для 1 магазина.",
+    "land.cta_title": "Начните с SAVRIX", "land.cta_sub": "15 дней бесплатно · без карты · быстрый старт.",
     /* статистика товаров */
     "ps.title": "Статистика товаров", "ps.sub": "По каждому товару: просмотры, чаты, продажи и конверсия",
     "ps.views": "Просмотры", "ps.chats": "Чаты", "ps.orders": "Заказы",
@@ -12175,6 +12229,30 @@ function svxTelegramLinkToken() {
 function svxTelegramStatus() {
   return apiFetch(API_V1 + "/auth/telegram/status").catch(() => null);
 }
+function svxCreateCustomer(body) {
+  return apiFetch(API_V1 + "/customers", { method: "POST", body: body });
+}
+function svxUpdateCustomer(id, body) {
+  return apiFetch(API_V1 + "/customers/" + encodeURIComponent(id), { method: "PATCH", body: body });
+}
+function svxDeleteCustomer(id) {
+  return apiFetch(API_V1 + "/customers/" + encodeURIComponent(id), { method: "DELETE" });
+}
+function svxCreateBranch(body) {
+  return apiFetch(API_V1 + "/branches", { method: "POST", body: body });
+}
+function svxUpdateBranch(id, body) {
+  return apiFetch(API_V1 + "/branches/" + encodeURIComponent(id), { method: "PATCH", body: body });
+}
+function svxDeleteBranch(id) {
+  return apiFetch(API_V1 + "/branches/" + encodeURIComponent(id), { method: "DELETE" });
+}
+function svxAnalytics(days) {
+  return apiFetch(API_V1 + "/analytics/overview?days=" + encodeURIComponent(days || 7));
+}
+function svxInboxThread(id) {
+  return apiFetch(API_V1 + "/inbox/" + encodeURIComponent(id));
+}
 function svxTelegramUnlink() {
   return apiFetch(API_V1 + "/auth/telegram/unlink", { method: "POST", body: {} });
 }
@@ -12907,7 +12985,7 @@ async function svxLoadData(opts) {
        eski qurilmada saqlanib qolgan «Ulangan» belgilari tozalanadi */
     if (typeof svxNormalizeConnectors === "function") svxNormalizeConnectors();
     if (!SVX.storeCode) SVX.storeCode = me.active_store || (SVX.stores[0] && SVX.stores[0].store_code) || null;
-    const [prods, ords, moves, receiptPage, quota, secrets, teamPage, tgStatus] = await Promise.all([
+    const [prods, ords, moves, receiptPage, quota, secrets, teamPage, tgStatus, custPage, branchPage, analyticsData, inboxPage] = await Promise.all([
       apiFetch(API_V1 + "/products?limit=200"),
       apiFetch(API_V1 + "/orders?limit=200"),
       apiFetch(API_V1 + "/inventory/movements?limit=100").catch(() => []),
@@ -12916,7 +12994,11 @@ async function svxLoadData(opts) {
       apiFetch(API_V1 + "/ai/quota").catch(() => null),
       apiFetch(API_V1 + "/stores/" + encodeURIComponent(SVX.storeCode || "") + "/secrets", { store: false }).catch(() => null),
       apiFetch(API_V1 + "/stores/" + encodeURIComponent(SVX.storeCode || "") + "/team", { store: false }).catch(() => null),
-      svxTelegramStatus()
+      svxTelegramStatus(),
+      apiFetch(API_V1 + "/customers?limit=200").catch(() => null),
+      apiFetch(API_V1 + "/branches").catch(() => null),
+      apiFetch(API_V1 + "/analytics/overview?days=7").catch(() => null),
+      apiFetch(API_V1 + "/inbox?limit=50").catch(() => null)
     ]);
     SVX.telegram = tgStatus || SVX.telegram;
     svxPatchState(prods.items || [], ords.items || [], moves || []);
@@ -12953,6 +13035,51 @@ async function svxLoadData(opts) {
       };
     }
     if (teamPage && Array.isArray(teamPage.items)) state.team = teamPage.items;
+    if (custPage && Array.isArray(custPage.items)) {
+      state.customers = custPage.items.map(function (c) {
+        return {
+          id: c.id,
+          name: c.name || "Mijoz",
+          phone: c.phone || "",
+          handle: c.telegram_id ? ("tg:" + c.telegram_id) : "",
+          points: c.points || 0,
+          notes: c.notes || "",
+          orderCount: c.order_count || 0,
+          totalSpent: c.total_spent || 0
+        };
+      });
+    }
+    if (branchPage && Array.isArray(branchPage.items)) {
+      state.branches = branchPage.items.map(function (b) {
+        return {
+          id: b.id,
+          name: b.name,
+          address: b.address || "",
+          phone: b.phone || "",
+          manager: b.manager_name || "",
+          main: !!b.is_main,
+          active: b.active !== false
+        };
+      });
+    }
+    if (analyticsData && typeof analyticsData.total_revenue === "number") {
+      state.analyticsLive = analyticsData;
+    }
+    if (inboxPage && Array.isArray(inboxPage.items)) {
+      state.chats = inboxPage.items.map(function (t) {
+        return {
+          id: "tg_" + t.id,
+          apiId: t.id,
+          channel: "tg",
+          customer: t.customer_name || ("Telegram #" + t.chat_id),
+          phone: t.customer_phone || "",
+          preview: t.last_message || "",
+          unread: 0,
+          updatedAt: t.updated_at ? Date.parse(t.updated_at) : ts(),
+          messages: []
+        };
+      });
+    }
     /* ovozli rejim holati: serverda kalit bormi (tugma «Tez kunda» bo'lib turmasin
        yoki yolg'on va'da bermasin — Macho #45691) */
     if (typeof svxRealtimeStatus === "function") {
@@ -16412,7 +16539,7 @@ const LAND_FEATS = [
 /* Kichik «jonli» dashboard ko'rinishi — bosh sahifadagi preview bloki */
 function landPreviewHTML() {
   return '<div class="land-shot">' +
-    '<div class="land-shot-top"><i></i><i></i><i></i><b>SAVRIX · Boshqaruv paneli</b></div>' +
+    '<div class="land-shot-top"><i></i><i></i><i></i><b>SAVRIX · Boshqaruv paneli</b><span class="land-demo-tag">' + esc(t("land.pv.demo")) + "</span></div>" +
     '<div class="land-shot-body">' +
       '<div class="lp-kpis">' +
         '<div class="lp-kpi"><em>' + esc(t("land.pv.rev")) + '</em><b>4,82 mln</b><i>+18%</i></div>' +
@@ -16460,8 +16587,10 @@ function landingHTML() {
         '<img class="land-logo" src="assets/savrix-logo.png" alt="SAVRIX — Smart commerce, AI powered" height="30" decoding="async" onerror="this.remove()">' +
         "</div>" +
       '<nav class="land-nav" aria-label="SAVRIX">' +
+        '<button type="button" data-act="land_go" data-sec="platform">' + esc(t("land.nav.platform")) + "</button>" +
         '<button type="button" data-act="land_go" data-sec="feats">' + esc(t("land.nav.features")) + "</button>" +
         '<button type="button" data-act="land_go" data-sec="plans">' + esc(t("land.nav.plans")) + "</button>" +
+        '<button type="button" data-act="land_go" data-sec="trust">' + esc(t("land.nav.about")) + "</button>" +
       "</nav>" +
       '<span class="spacer"></span>' +
       authLangSeg() +
@@ -16472,15 +16601,16 @@ function landingHTML() {
       "</span>" +
     "</div></header>" +
     '<div class="land-wrap">' +
-    '<main class="land-hero">' +
+    '<main class="land-hero" id="land-platform">' +
       '<div class="land-copy">' +
-        '<div class="auth-trial">' + icon("check", 13) + "<b>" + esc(t("auth.trial")) + "</b><em>· " + esc(t("auth.nocard")) + "</em></div>" +
+        '<div class="land-eyebrow">' + esc(t("land.eyebrow")) + "</div>" +
         '<h1 class="land-h1">' + esc(t("land.head")) + "</h1>" +
         '<p class="land-lead">' + esc(t("land.lead")) + "</p>" +
         '<div class="land-cta">' +
           '<button type="button" class="btn btn-primary land-cta-main" data-act="auth_start">' + esc(t("land.start")) + icon("chevright", 16) + "</button>" +
           '<button type="button" class="btn btn-ghost" data-act="auth_demo">' + icon("eye", 15) + esc(t("land.demo")) + "</button>" +
         "</div>" +
+        '<div class="land-trial-line"><span class="auth-trial">' + icon("check", 13) + "<b>" + esc(t("auth.trial")) + "</b><em>· " + esc(t("auth.nocard")) + "</em></span></div>" +
         '<p class="land-note">' + icon("lock", 12) + esc(t("land.note")) + "</p>" +
       "</div>" +
       '<div class="land-preview">' + landPreviewHTML() + "</div>" +
@@ -16503,6 +16633,29 @@ function landingHTML() {
       '<div class="land-plans">' + landPlanCard("free") + landPlanCard("start") + landPlanCard("business", true) + landPlanCard("pro") + "</div>" +
       '<p class="land-plans-common">' + icon("check", 12) + "<span>" + esc(t("plan.common")) + "</span></p>" +
       '<p class="land-plans-common">' + icon("clock", 12) + "<span>" + esc(t("land.plans_note")) + "</span></p>" +
+    "</section>" +
+    '<section class="land-sec" id="land-trust">' +
+      '<div class="land-sec-h"><span>' + esc(t("land.trust_kicker")) + "</span><h2>" + esc(t("land.trust_title")) + "</h2><p>" + esc(t("land.trust_sub")) + "</p></div>" +
+      '<div class="land-trust-grid">' +
+        '<article class="land-feat"><span class="lf-ic">' + icon("send", 17) + "</span><b>" + esc(t("land.t1t")) + "</b><p>" + esc(t("land.t1d")) + "</p></article>" +
+        '<article class="land-feat"><span class="lf-ic">' + icon("lock", 17) + "</span><b>" + esc(t("land.t2t")) + "</b><p>" + esc(t("land.t2d")) + "</p></article>" +
+        '<article class="land-feat"><span class="lf-ic">' + icon("zap", 17) + "</span><b>" + esc(t("land.t3t")) + "</b><p>" + esc(t("land.t3d")) + "</p></article>" +
+      "</div>" +
+      '<div class="land-faq">' +
+        '<h3>' + esc(t("land.faq_title")) + "</h3>" +
+        '<div class="land-faq-list">' +
+          '<div class="land-faq-item"><b>' + esc(t("land.q1")) + "</b><p>" + esc(t("land.a1")) + "</p></div>" +
+          '<div class="land-faq-item"><b>' + esc(t("land.q2")) + "</b><p>" + esc(t("land.a2")) + "</p></div>" +
+          '<div class="land-faq-item"><b>' + esc(t("land.q3")) + "</b><p>" + esc(t("land.a3")) + "</p></div>" +
+        "</div>" +
+      "</div>" +
+      '<div class="land-final-cta">' +
+        '<div><h2>' + esc(t("land.cta_title")) + "</h2><p>" + esc(t("land.cta_sub")) + "</p></div>" +
+        '<div class="land-cta">' +
+          '<button type="button" class="btn btn-primary land-cta-main" data-act="auth_start">' + esc(t("land.start")) + icon("chevright", 16) + "</button>" +
+          '<button type="button" class="btn btn-ghost" data-act="auth_demo">' + icon("eye", 15) + esc(t("land.demo")) + "</button>" +
+        "</div>" +
+      "</div>" +
     "</section>" +
     '<footer class="land-foot">' +
       '<a href="/privacy/">' + esc(t("land.foot.privacy")) + "</a>" +
@@ -23472,7 +23625,7 @@ function readImageResized(file, max, cb) {
 
 function setIntakePhoto(src) {  ui.intake.photo = src;
   const prev = document.getElementById("ik-preview");
-  if (prev) prev.innerHTML = src ? '<img src="' + src + '" alt="photo" style="width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid var(--line)">' : '<div class="dz-ic">' + icon("image", 20) + "</div>";
+  if (prev) prev.innerHTML = src ? '<img src="' + esc(src) + '" alt="photo" style="width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid var(--line)">' : '<div class="dz-ic">' + icon("image", 20) + "</div>";
 }
 
 function submitIntake() {
