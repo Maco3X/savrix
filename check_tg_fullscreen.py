@@ -174,6 +174,17 @@ def main():
         pad3 = p2.evaluate("() => getComputedStyle(document.querySelector('.cm-top')).paddingTop")
         check("brauzerda sarlavha odatdagi joyda", pad3 == "0px", pad3)
         check("brauzerda konsol xatosi yo'q", not errors2, errors2[:3])
+
+        # Telegram manzilga launch parametrlarini qo'shadi:
+        # `#/market&tgWebAppData=...&tgWebAppVersion=8.0` — marshrut buzilmasin
+        p3 = ctx2.new_page()
+        p3.route("https://savrix-api.onrender.com/**", proxy)
+        p3.goto(base + "#/market&tgWebAppData=query_id%3D1&tgWebAppVersion=8.0&tgWebAppPlatform=ios",
+                wait_until="load", timeout=90000)
+        p3.wait_for_selector(".cm-card", timeout=60000)
+        p3.wait_for_timeout(700)
+        check("tg parametrli manzilda bozor ochiladi", p3.query_selector(".cm-home") is not None)
+        p3.close()
         ctx2.close()
         b.close()
     httpd.shutdown()
