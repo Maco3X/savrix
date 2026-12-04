@@ -8242,9 +8242,9 @@ const I18N = {
     "plan.common": "Barcha tariflarda: katalog, ombor, kassa (POS), chek nazorati, hisobotlar va Telegram bot",
     "plan.biz.f1": "Oyiga 4 000 ta AI javob", "plan.biz.f2": "Barcha kanallar: TG, IG, TG Business, veb",
     "plan.biz.f3": "Bir nechta xodim va rollar",
-    "plan.biz.f4": "Oyiga 60 daqiqa ovozli AI",
-    "plan.pro.f1": "Oyiga 12 000 ta AI javob", "plan.pro.f2": "Bir nechta do'kon va ombor",
-    "plan.pro.f3": "Barcha kanallar + ustuvor navbat", "plan.pro.f4": "Oyiga 150 daqiqa ovozli AI",
+    "plan.biz.f4": "Oyiga 30 daqiqa ovozli AI",
+    "plan.pro.f1": "Oyiga 8 000 ta AI javob", "plan.pro.f2": "Bir nechta do'kon va ombor",
+    "plan.pro.f3": "Barcha kanallar + ustuvor navbat", "plan.pro.f4": "Oyiga 60 daqiqa ovozli AI",
     "plan.bal.f1": "Yangi do'konlar uchun — oylik to'lovsiz", "plan.bal.f2": "Hisobga pul tashlanadi, har javobdan yechiladi",
     "plan.bal.f3": "Balans tugasa bir bosishda to'ldirish",
     "side.balance": "Balans: {{sum}}", "side.ai_used": "{{used}} / {{limit}} AI javob",
@@ -9717,9 +9717,9 @@ const I18N = {
     "plan.common": "In every plan: catalogue, stock, POS, receipt control, reports and the Telegram bot",
     "plan.biz.f1": "4 000 AI replies a month", "plan.biz.f2": "All channels: TG, IG, TG Business, web",
     "plan.biz.f3": "Several staff members and roles",
-    "plan.biz.f4": "60 minutes of AI voice a month",
-    "plan.pro.f1": "12 000 AI replies a month", "plan.pro.f2": "Several stores and warehouses",
-    "plan.pro.f3": "All channels + a priority queue", "plan.pro.f4": "150 minutes of AI voice a month",
+    "plan.biz.f4": "30 minutes of AI voice a month",
+    "plan.pro.f1": "8 000 AI replies a month", "plan.pro.f2": "Several stores and warehouses",
+    "plan.pro.f3": "All channels + a priority queue", "plan.pro.f4": "60 minutes of AI voice a month",
     "plan.bal.f1": "For new shops — no monthly fee", "plan.bal.f2": "Top up the account, charged per reply",
     "plan.bal.f3": "One-tap top up when the balance runs low",
     "side.balance": "Balance: {{sum}}", "side.ai_used": "{{used}} / {{limit}} AI replies",
@@ -11193,9 +11193,9 @@ const I18N = {
     "plan.common": "Во всех тарифах: каталог, склад, касса (POS), контроль чеков, отчёты и Telegram-бот",
     "plan.biz.f1": "4 000 AI-ответов в месяц", "plan.biz.f2": "Все каналы: TG, IG, TG Business, сайт",
     "plan.biz.f3": "Несколько сотрудников и ролей",
-    "plan.biz.f4": "60 минут AI-голоса в месяц",
-    "plan.pro.f1": "12 000 AI-ответов в месяц", "plan.pro.f2": "Несколько магазинов и складов",
-    "plan.pro.f3": "Все каналы + приоритетная очередь", "plan.pro.f4": "150 минут AI-голоса в месяц",
+    "plan.biz.f4": "30 минут AI-голоса в месяц",
+    "plan.pro.f1": "8 000 AI-ответов в месяц", "plan.pro.f2": "Несколько магазинов и складов",
+    "plan.pro.f3": "Все каналы + приоритетная очередь", "plan.pro.f4": "60 минут AI-голоса в месяц",
     "plan.bal.f1": "Для новых магазинов — без месячной платы", "plan.bal.f2": "Пополняете счёт, с каждого ответа списывается",
     "plan.bal.f3": "Пополнение в один клик, когда баланс кончается",
     "side.balance": "Баланс: {{sum}}", "side.ai_used": "{{used}} / {{limit}} AI-ответов",
@@ -14609,13 +14609,14 @@ const SEED = {
      yangi do'kon tarif tanlanmaguncha to'lov oynasida turadi.
      price = oylik, weekly = haftalik, yearly = yillik to'lovdagi oylik narx (−7%, 2026-12-04 #53652).
      aiLimit = oylik AI javob; har oy 1-sanada tiklanadi, ishlatilmagan javob
-     keyingi oyga o'tmaydi (#42467). Qo'shimcha paket: 500 · 1 000 · 5 000 · 10 000. */
+     keyingi oyga o'tmaydi (#42467). Qo'shimcha paket: 500 · 1 000 · 5 000 · 10 000.
+     2026-12-04: Pro 12 000 → 8 000 javob; ovoz Biznes 30 / Pro 60 daqiqa. */
   plans: [
     { id: "start", name: "Start", price: 49900, weekly: 14970, yearly: 46407, aiLimit: 1500, voiceMin: 0, weeklyLimit: 375, used: 0, rollover: 0, extra: 0,
       features: ["plan.start.f2", "plan.start.f3", "plan.start.f4"], current: false },
-    { id: "business", name: "Biznes", price: 149900, weekly: 44970, yearly: 139407, aiLimit: 4000, voiceMin: 60, weeklyLimit: 1750, used: 0, rollover: 0, extra: 0,
+    { id: "business", name: "Biznes", price: 149900, weekly: 44970, yearly: 139407, aiLimit: 4000, voiceMin: 30, weeklyLimit: 1750, used: 0, rollover: 0, extra: 0,
       features: ["plan.biz.f2", "plan.biz.f3", "plan.biz.f4"], current: true },
-    { id: "pro", name: "Pro", price: 299900, weekly: 89970, yearly: 278907, aiLimit: 12000, voiceMin: 150, weeklyLimit: 5000, used: 0, rollover: 0, extra: 0,
+    { id: "pro", name: "Pro", price: 299900, weekly: 89970, yearly: 278907, aiLimit: 8000, voiceMin: 60, weeklyLimit: 5000, used: 0, rollover: 0, extra: 0,
       features: ["plan.pro.f2", "plan.pro.f3", "plan.pro.f4", "plan.pro.f5"], current: false }
   ],
 
@@ -15709,10 +15710,10 @@ function migrateCouriers(s) {
 
 /* avvalgi localStorage holatiga yangi tariflarni, balans hamyonini va limit sozlamalarini qo'shadi */
 /* Tariflar bir marta yangilanadi: 2026-12-04 dagi yagona ro'yxat
-   (Start 49 900 / Biznes 149 900 / Pro 299 900).  Eski brauzerda
-   saqlanib qolgan eski narxlar, «Balans» yoki olib tashlangan «Free»
-   qatori shu yerda yo'qoladi. */
-const PLANS_VERSION = 20261204;
+   (Start 49 900 / Biznes 149 900 / Pro 299 900; Pro 8 000 javob, ovoz Biznes
+   30 / Pro 60 daqiqa).  Eski brauzerda saqlanib qolgan eski narxlar, eski
+   limitlar, «Balans» yoki olib tashlangan «Free» qatori shu yerda yo'qoladi. */
+const PLANS_VERSION = 20261205;
 function canonicalPlans(keepId) {
   const list = clone(SEED.plans).map((p) => Object.assign({}, p, { used: 0, extra: 0, rollover: 0 }));
   const keep = list.find((p) => p.id === keepId) || list[0];
@@ -15721,7 +15722,7 @@ function canonicalPlans(keepId) {
 }
 function migratePlans(s) {
   const prices = [49900, 149900, 299900];
-  const limits = [1500, 4000, 12000];
+  const limits = [1500, 4000, 8000];
   const badPrice = !Array.isArray(s.plans) || s.plans.length !== SEED.plans.length ||
     s.plans.some((p) => prices.indexOf(p.price) < 0 || limits.indexOf(p.aiLimit) < 0 ||
       p.id === "free" || p.id === "balance");
@@ -24542,7 +24543,7 @@ const ADMIN_PLAN_FILTERS = ["all", "trial", "free", "start", "business", "pro"];
 const ADMIN_STATUS_FILTERS = ["all", "active", "blocked", "dormant"];
 /* Oylik narxlar — Sozlamalar bo'limidagi ma'lumot kartasi uchun (serverdagi bilan bir xil) */
 const ADMIN_PLAN_PRICES = { trial: 0, free: 0, start: 49900, business: 149900, pro: 299900 };
-const ADMIN_PLAN_REPLIES = { trial: 3000, free: 150, start: 1500, business: 4000, pro: 12000 };
+const ADMIN_PLAN_REPLIES = { trial: 3000, free: 150, start: 1500, business: 4000, pro: 8000 };
 const ADMIN_FIN_CATS = ["subscription", "server", "api", "ai", "refund", "salary", "other"];
 
 function admNum(v) { return Number(v || 0); }
