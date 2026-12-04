@@ -6696,88 +6696,334 @@ html[data-theme] .modal.store-sheet,
 .cust-row>.cm-tx b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cust-row>.cm-tx span{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* ============ Ommaviy bozor (#/market) — 18/33-topshiriq, 2026-12-04 ============ */
-.mkt-wrap{max-width:1080px}
-/* ambient fon (`position:fixed;z-index:0`) oddiy oqimdagi matnni bosib qolmasin —
-   ommaviy sahifalar (bozor va do'kon) o'z qatlamida turadi */
+/* ============ SAVRIX Bozor (#/market) — Coupang uslubidagi ommaviy bozor, 2026-12-04 ============
+   Tuzilish Coupang iOS ilovasidan: yuqori qatlam -> bo'lim tablari -> qidiruv ->
+   filtr chiplari -> 2 ustunli to'r; mahsulot sahifasida galereya, variant, narx,
+   yetkazish kartasi, tavsiya, sharhlar va pastdagi doimiy sotib olish paneli.
+   Ranglar faqat SAVRIX obsidian + emerald (style.css o'zgaruvchilari). */
 .shop-wrap{position:relative;z-index:1}
-.mkt-hero{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line);border-radius:20px;
-  background:radial-gradient(120% 140% at 12% 0%,var(--accent-soft),transparent 60%),var(--surface-3)}
-.mkt-hero-kicker{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:10.5px;font-weight:700;
-  letter-spacing:.04em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft-2);
-  border:1px solid var(--accent-line);border-radius:999px;padding:4px 10px}
-.mkt-hero h1{margin:0;font-size:clamp(22px,3vw,30px);letter-spacing:-.03em}
-.mkt-hero p{margin:0;font-size:13px;line-height:1.6;color:var(--ink-3);max-width:62ch}
-.mkt-search{display:flex;gap:8px;margin-top:4px}
-.mkt-search .input{flex:1;min-width:0}
-.mkt-search-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.mkt-photo{cursor:pointer}
-.mkt-card{margin-top:16px;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:16px}
-.mkt-card-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.mkt-card-h h2{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.02em}
-.mkt-card-h p{margin:2px 0 0;font-size:11.5px;color:var(--ink-3)}
-.mkt-step{width:24px;height:24px;flex:0 0 24px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800;
-  color:var(--accent);background:var(--accent-soft-2);border:1px solid var(--accent-line)}
-.mkt-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
-.mkt-cat{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;cursor:pointer;
-  padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);
-  transition:border-color .18s,background .18s,transform .18s}
-.mkt-cat:hover{border-color:var(--accent-line);background:var(--accent-soft);transform:translateY(-1px)}
-.mkt-cat b{font-size:13.5px}
-.mkt-cat-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--surface-3);color:var(--accent)}
-.mkt-cat-all .mkt-cat-ic{color:var(--info)}
-.mkt-chips{display:flex;gap:7px;flex-wrap:wrap}
-.mkt-chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);
-  color:var(--ink-2);font-size:12px;font-weight:600;cursor:pointer;transition:all .16s}
-.mkt-chip:hover{border-color:var(--accent-line);color:var(--ink)}
-.mkt-chip.on{background:var(--accent-soft-2);border-color:var(--accent);color:var(--accent-deep)}
-.mkt-q{margin-top:14px}
-.mkt-q>b{display:block;font-size:12.5px;margin-bottom:7px}
-.mkt-go{margin-top:18px}
-.mkt-summary{margin-bottom:12px}
-.mkt-prod{cursor:pointer}
-.mkt-store{display:flex;align-items:center;gap:4px}
-.mkt-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.mkt-stars{display:inline-flex;gap:1px;color:var(--amber-line)}
-.mkt-stars i{display:inline-flex;color:color-mix(in srgb,var(--ink-4) 45%,transparent)}
-.mkt-stars i.on,.mkt-stars i.half{color:#F5B301}
-.mkt-drop-price{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.mkt-old{text-decoration:line-through;color:var(--ink-4);font-size:12px}
-.mkt-drop{font-size:10.5px;font-weight:700;color:var(--accent);background:var(--accent-soft-2);
-  border:1px solid var(--accent-line);border-radius:999px;padding:2px 7px}
-.mkt-open{margin-top:6px}
-.mkt-foot{display:flex;align-items:center;gap:6px;margin-top:18px}
-.mkt-detail .modal-b{display:flex;flex-direction:column;gap:14px;max-height:70vh;overflow:auto}
-.mkt-d-top{display:flex;gap:14px}
-.mkt-d-img{width:132px;height:132px;border-radius:14px;object-fit:cover;background:var(--surface-2);flex:0 0 132px}
-.mkt-d-ph{display:grid;place-items:center;color:var(--ink-3)}
-.mkt-d-info{display:flex;flex-direction:column;gap:7px;min-width:0}
-.mkt-d-desc{margin:2px 0 0;line-height:1.55}
-.mkt-d-rev-h{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line-soft);padding-top:12px}
-.mkt-rev{border:1px solid var(--line-soft);border-radius:12px;padding:10px 12px;background:var(--surface-2)}
-.mkt-rev + .mkt-rev{margin-top:8px}
-.mkt-rev-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.mkt-rev-h b{font-size:12.5px}
-.mkt-rev-t{margin:6px 0 0;font-size:12.5px;line-height:1.55}
-.mkt-rev-reply{margin-top:7px;padding:8px 10px;border-radius:10px;background:var(--surface-3);font-size:12px;
-  display:flex;flex-direction:column;gap:2px}
-.mkt-rev-reply b{font-size:11px;color:var(--accent)}
-.mkt-rev-f{display:flex;align-items:center;gap:8px;margin-top:7px}
-.mkt-form{border:1px dashed var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
-.mkt-form>b{font-size:13px}
-.mkt-rating{display:flex;gap:4px}
-.mkt-rate{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);
-  color:var(--ink-4);display:grid;place-items:center;cursor:pointer}
-.mkt-rate.on{color:#F5B301;border-color:var(--amber-line);background:var(--amber-soft)}
-.mkt-ok{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;
-  background:var(--emerald-soft);border:1px solid var(--emerald-line);color:var(--emerald-dark);font-size:12.5px}
-@media (max-width:640px){
-  .mkt-hero{padding:15px;border-radius:16px}
-  .mkt-search{flex-direction:column}
-  .mkt-cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .mkt-cat{padding:11px 12px}
-  .mkt-d-top{flex-direction:column}
-  .mkt-d-img{width:100%;height:180px;flex:0 0 auto}
+
+.cm-shell{position:relative;z-index:1;max-width:1120px;margin:0 auto;min-height:100vh;
+  background:var(--canvas);padding-bottom:28px}
+
+/* --- yuqori qatlam --- */
+.cm-top{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:auto 1fr auto auto;
+  align-items:center;gap:6px;height:54px;padding:0 8px;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line)}
+.cm-title{font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink);text-align:center;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-icon{position:relative;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;
+  border:1px solid transparent;background:transparent;color:var(--ink-2);cursor:pointer;
+  transition:background .16s,color .16s,border-color .16s;padding:0}
+.cm-icon:hover{background:var(--surface-2);color:var(--ink)}
+.cm-icon:active{background:var(--surface-3)}
+.cm-langbtn{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--ink-3);
+  border-color:var(--line);background:var(--surface-2)}
+.cm-heart.on{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft)}
+.cm-heart.on svg{fill:currentColor}
+.cm-heart i{position:absolute;top:-2px;right:-2px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;
+  background:var(--accent-strong);color:var(--accent-ink);font-size:9.5px;font-weight:800;font-style:normal;
+  display:grid;place-items:center;line-height:1}
+
+/* --- bo'lim tablari --- */
+.cm-tabs{position:sticky;top:54px;z-index:25;display:flex;align-items:stretch;gap:2px;overflow-x:auto;
+  padding:0 6px;background:var(--surface);border-bottom:1px solid var(--line);
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cm-tabs::-webkit-scrollbar{display:none}
+.cm-tab{position:relative;flex:0 0 auto;padding:12px 10px 11px;border:0;background:none;cursor:pointer;
+  font:inherit;font-size:13.5px;font-weight:600;color:var(--ink-3);white-space:nowrap;
+  transition:color .16s}
+.cm-tab:hover{color:var(--ink-2)}
+.cm-tab.on{color:var(--ink);font-weight:800}
+.cm-tab.on::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:2.5px;border-radius:2px;background:var(--accent)}
+.cm-tab i{margin-left:4px;font-style:normal;font-size:10.5px;font-weight:700;color:var(--ink-4);font-variant-numeric:tabular-nums}
+.cm-tab.on i{color:var(--accent)}
+.cm-tab-sk{flex:0 0 auto;width:56px;height:12px;margin:18px 8px;border-radius:6px;
+  background:linear-gradient(90deg,var(--surface-2),var(--surface-3),var(--surface-2));
+  background-size:200% 100%;animation:cmShimmer 1.4s linear infinite}
+
+/* --- qidiruv --- */
+.cm-searchwrap{padding:10px 12px 6px;background:var(--surface)}
+.cm-search{display:flex;align-items:center;gap:4px;height:44px;padding:0 4px 0 4px;
+  border:1px solid var(--line-strong);border-radius:12px;background:var(--surface-2);
+  transition:border-color .16s,box-shadow .16s}
+.cm-search:focus-within{border-color:var(--accent-line);box-shadow:var(--ring-accent)}
+.cm-search input{flex:1;min-width:0;height:100%;border:0;background:none;outline:none;
+  color:var(--ink);font:inherit;font-size:13.5px}
+.cm-search input::placeholder{color:var(--ink-4)}
+.cm-search input::-webkit-search-cancel-button{filter:invert(.6)}
+.cm-sgo,.cm-cam{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border:0;
+  border-radius:9px;background:none;color:var(--ink-3);cursor:pointer;padding:0;transition:color .16s,background .16s}
+.cm-sgo:hover,.cm-cam:hover{color:var(--accent);background:var(--accent-soft)}
+
+/* --- filtr chiplari --- */
+.cm-chipsbar{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:6px 12px 12px;
+  background:var(--surface);border-bottom:1px solid var(--line);
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cm-chipsbar::-webkit-scrollbar{display:none}
+.cm-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:31px;padding:0 12px;
+  border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--ink-2);
+  font:inherit;font-size:12px;font-weight:650;white-space:nowrap;cursor:pointer;transition:all .16s}
+.cm-chip:hover{border-color:var(--line-strong);color:var(--ink)}
+.cm-chip.on{border-color:var(--accent-line);background:var(--accent-soft-2);color:var(--accent)}
+.cm-chip i{margin-left:2px;font-style:normal;font-size:10.5px;color:inherit;opacity:.8;font-variant-numeric:tabular-nums}
+.cm-chip-sep{flex:0 0 auto;width:1px;height:18px;background:var(--line);margin:0 2px}
+
+/* --- natijalar --- */
+.cm-main{padding:12px 12px 0;background:var(--canvas)}
+.cm-results-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 10px;
+  font-size:12px;font-weight:650;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.cm-muted{color:var(--ink-4);font-size:11.5px;font-weight:500}
+.cm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
+.cm-card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:14px;
+  background:var(--surface);overflow:hidden;cursor:pointer;text-align:left;
+  transition:border-color .16s,transform .16s,box-shadow .16s}
+.cm-card:hover{border-color:var(--line-strong);transform:translateY(-1px);box-shadow:var(--sh-2)}
+.cm-card:focus-visible{outline:none;box-shadow:var(--ring-accent)}
+.cm-photo{position:relative;aspect-ratio:1/1;background:var(--surface-3);overflow:hidden;display:grid;place-items:center}
+.cm-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.cm-photo-ph{display:grid;place-items:center;color:var(--ink-4)}
+.cm-photo-ph b{font-size:34px;font-weight:800;line-height:1;color:rgba(237,239,243,.13);letter-spacing:-.03em}
+.cm-photo-badge{position:absolute;top:6px;left:6px;padding:2px 6px;border-radius:6px;
+  background:var(--accent-strong);color:var(--accent-ink);font-size:10.5px;font-weight:800;
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.cm-info{display:flex;flex-direction:column;gap:5px;padding:9px 10px 11px;min-width:0}
+.cm-name{margin:0;font-size:12.5px;line-height:1.36;font-weight:600;color:var(--ink);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.cm-prices{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;min-width:0}
+.cm-pct{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.cm-price{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cm-price.agree{white-space:normal;font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.3}
+.cm-xbody span.agree{font-size:11px;font-weight:650;color:var(--ink-2);line-height:1.25}
+.cm-old{font-size:11px;color:var(--ink-4);text-decoration:line-through;
+  font-variant-numeric:tabular-nums;margin-top:-2px}
+.cm-store{display:flex;align-items:center;gap:3px;font-size:11px;color:var(--ink-3);min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-deliv{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--accent)}
+.cm-deliv i{width:5px;height:5px;border-radius:50%;background:currentColor;flex:0 0 5px}
+.cm-deliv.low{color:var(--warn)}
+.cm-deliv.out{color:var(--ink-4)}
+.cm-rate{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:11px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums}
+.cm-rate b{font-weight:700;color:var(--ink-2)}
+.cm-stars{display:inline-flex;gap:1px;line-height:0}
+.cm-stars i{display:inline-flex;color:var(--line-strong)}
+.cm-stars i.on{color:var(--warn)}
+.cm-stars i svg{fill:transparent}
+.cm-stars i.on svg{fill:currentColor}
+.cm-stars.lg i svg{width:14px;height:14px}
+.cm-empty{padding:30px 16px;text-align:center;color:var(--ink-3);font-size:13px;line-height:1.6;
+  border:1px dashed var(--line-strong);border-radius:14px;background:var(--surface)}
+.cm-empty-actions{display:flex;justify-content:center;padding:10px 0 0}
+.cm-empty-sm{padding:12px;border:1px dashed var(--line);border-radius:12px;color:var(--ink-3);font-size:12.5px;text-align:center}
+.cm-sub-h{margin:18px 2px 10px;font-size:12.5px;font-weight:750;color:var(--ink-2)}
+.cm-imgbar{display:flex;align-items:center;gap:7px;padding:8px 10px;margin-bottom:12px;
+  border:1px solid var(--accent-line);border-radius:12px;background:var(--accent-soft);
+  color:var(--ink-2);font-size:12px}
+.cm-imgbar span{flex:1;min-width:0}
+.cm-clear{flex:0 0 auto;border:0;background:none;color:var(--accent);font:inherit;font-size:11.5px;
+  font-weight:700;cursor:pointer;padding:2px 4px}
+.cm-note{display:flex;align-items:center;gap:6px;margin:16px 4px 0;font-size:11px;color:var(--ink-4);line-height:1.5}
+
+/* skelet */
+@keyframes cmShimmer{0%{background-position:0 0}100%{background-position:-200% 0}}
+.cm-skcard{aspect-ratio:1/2.05;border-radius:14px;border:1px solid var(--line);
+  background:linear-gradient(90deg,var(--surface),var(--surface-2),var(--surface));
+  background-size:200% 100%;animation:cmShimmer 1.4s linear infinite}
+.cm-skel{border-radius:10px;background:linear-gradient(90deg,var(--surface-2),var(--surface-3),var(--surface-2));
+  background-size:200% 100%;animation:cmShimmer 1.4s linear infinite;height:14px;margin-bottom:12px}
+.cm-skel-line{width:70%}
+.cm-skel-line.short{width:40%}
+.cm-skel-lg{height:82px;border-radius:14px}
+
+/* --- mahsulot sahifasi --- */
+.cm-dpage{padding-bottom:104px}
+.cm-gallery{position:relative;background:var(--surface-2);overflow:hidden}
+.cm-gallery-ph{aspect-ratio:1/1;display:grid;place-items:center;color:var(--ink-4)}
+.cm-gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;aspect-ratio:1/1}
+.cm-gtrack::-webkit-scrollbar{display:none}
+.cm-gslide{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;background:var(--surface-3)}
+.cm-gslide img{width:100%;height:100%;object-fit:contain;display:block}
+.cm-gslide-ph{color:var(--ink-4)}
+.cm-gslide-ph span{display:flex;flex-direction:column;align-items:center;gap:9px;font-size:12px}
+.cm-gslide-ph i{font-style:normal;color:var(--ink-4)}
+.cm-gtrack-ph{aspect-ratio:auto;height:210px;background:var(--surface-3)}
+.cm-gdots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.cm-gdot{width:6px;height:6px;padding:0;border:0;border-radius:50%;background:rgba(237,239,243,.32);
+  cursor:pointer;pointer-events:auto;transition:background .16s,width .16s}
+.cm-gdot.on{width:16px;border-radius:3px;background:var(--ink)}
+.cm-gshare{position:absolute;right:12px;bottom:12px;width:38px;height:38px;border-radius:11px;
+  border:1px solid var(--line-strong);background:color-mix(in srgb,var(--surface) 82%,transparent);
+  backdrop-filter:blur(10px);color:var(--ink-2);display:grid;place-items:center;cursor:pointer}
+.cm-gshare:hover{color:var(--ink);border-color:var(--accent-line)}
+
+.cm-dbody{display:flex;flex-direction:column;gap:13px;padding:14px 14px 4px}
+.cm-dhead{display:flex;align-items:center;gap:8px;min-width:0}
+.cm-storelink{font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:none;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-storelink:hover{text-decoration:underline}
+.cm-drate{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;flex:0 0 auto}
+.cm-drate b{color:var(--ink-2);font-weight:700}
+.cm-dtitle{margin:0;font-size:17px;line-height:1.34;font-weight:750;letter-spacing:-.022em;color:var(--ink);
+  word-break:break-word}
+.cm-dmeta{display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;margin-top:-7px}
+
+.cm-varwrap{display:flex;flex-direction:column;gap:8px}
+.cm-opt{display:flex;align-items:center;gap:8px;width:100%;padding:12px 13px;border-radius:12px;
+  border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);cursor:pointer;
+  font:inherit;font-size:12.5px;text-align:left;transition:border-color .16s}
+.cm-opt:hover{border-color:var(--accent-line)}
+.cm-opt>span:first-child{color:var(--ink-3);flex:0 0 auto}
+.cm-opt b{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-opt-chev{display:inline-flex;color:var(--ink-3)}
+.cm-vopts{display:flex;flex-direction:column;gap:6px;padding:2px;border-radius:12px;
+  border:1px solid var(--line);background:var(--surface-2)}
+.cm-vopt{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:1px solid transparent;
+  border-radius:9px;background:transparent;color:var(--ink-2);font:inherit;font-size:12.5px;cursor:pointer;
+  text-align:left}
+.cm-vopt:hover{background:var(--surface-3);color:var(--ink)}
+.cm-vopt.on{border-color:var(--accent-line);background:var(--accent-soft);color:var(--ink)}
+.cm-vopt:disabled{opacity:.45;cursor:not-allowed}
+.cm-vname{flex:1;min-width:0;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.cm-dprice{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cm-dprice .cm-price{font-size:22px;font-weight:850}
+.cm-dprice .cm-pct{font-size:15px}
+.cm-dprice .cm-old{font-size:13px;margin-top:0}
+.cm-dbadges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:-4px}
+.cm-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;
+  border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);
+  font-size:11px;font-weight:750;letter-spacing:-.01em}
+.cm-badge i{width:5px;height:5px;border-radius:50%;background:currentColor}
+.cm-badge.low{border-color:var(--warn-line);background:var(--warn-soft);color:var(--warn)}
+.cm-badge.out{border-color:var(--line-strong);background:var(--surface-2);color:var(--ink-4)}
+.cm-badge.ghost{border-color:var(--line);background:var(--surface-2);color:var(--ink-2)}
+.cm-badge.ghost svg{color:var(--accent)}
+
+.cm-delivcard{position:relative;display:flex;flex-direction:column;gap:9px;padding:13px 14px;
+  border:1px solid var(--accent-line);border-radius:14px;
+  background:linear-gradient(180deg,var(--accent-soft),rgba(0,0,0,0)),var(--surface-2);
+  box-shadow:var(--sh-2)}
+.cm-delivcard .bt{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:750;color:var(--ink)}
+.cm-delivcard .bt svg{color:var(--accent)}
+.cm-delivcard ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.cm-delivcard li{display:flex;align-items:flex-start;gap:7px;font-size:12px;line-height:1.45;color:var(--ink-2)}
+.cm-delivcard li svg{flex:0 0 13px;margin-top:2px;color:var(--accent)}
+
+.cm-sec{display:flex;flex-direction:column;gap:10px;padding-top:4px;margin-top:2px;
+  border-top:1px solid var(--line-soft)}
+.cm-sec-h{display:flex;align-items:center;gap:8px}
+.cm-sec-h h2{margin:0;font-size:14px;font-weight:750;letter-spacing:-.02em;color:var(--ink)}
+.cm-xrow{display:flex;gap:9px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch}
+.cm-xrow::-webkit-scrollbar{display:none}
+.cm-xcard{flex:0 0 112px;display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);
+  border-radius:12px;background:var(--surface);overflow:hidden;cursor:pointer;padding:0;text-align:left;
+  color:inherit;font:inherit;transition:border-color .16s}
+.cm-xcard:hover{border-color:var(--accent-line)}
+.cm-xphoto{aspect-ratio:1/1;background:var(--surface-3);display:grid;place-items:center;color:var(--ink-4);overflow:hidden}
+.cm-xphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.cm-xbody{display:flex;flex-direction:column;gap:3px;padding:7px 8px 9px;min-width:0}
+.cm-xbody b{font-size:11.5px;line-height:1.32;font-weight:600;color:var(--ink);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.cm-xbody span{font-size:12px;font-weight:750;color:var(--ink);font-variant-numeric:tabular-nums}
+.cm-desc{margin:0;font-size:12.5px;line-height:1.65;color:var(--ink-2)}
+.cm-specs{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:12px}
+.cm-specs dt{color:var(--ink-3)}
+.cm-specs dd{margin:0;color:var(--ink-2);font-weight:600;word-break:break-word}
+
+.cm-rsum{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;
+  background:var(--surface-2);border:1px solid var(--line)}
+.cm-rsum b{font-size:16px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.cm-rev{display:flex;flex-direction:column;gap:6px;padding:11px 12px;border-radius:12px;
+  border:1px solid var(--line-soft);background:var(--surface-2)}
+.cm-rev-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px}
+.cm-rev-h b{font-weight:700;color:var(--ink)}
+.cm-tag{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:6px;
+  background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);font-size:10px;font-weight:700}
+.cm-rev-t{margin:0;font-size:12.5px;line-height:1.55;color:var(--ink-2);word-break:break-word}
+.cm-rev-reply{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:10px;
+  background:var(--surface-3);font-size:11.5px;color:var(--ink-2)}
+.cm-rev-reply b{font-size:10.5px;color:var(--accent)}
+.cm-rev-f{display:flex;align-items:center;gap:8px;font-size:11px}
+.cm-form{display:flex;flex-direction:column;gap:9px;padding:12px;border:1px dashed var(--line-strong);
+  border-radius:14px;background:var(--surface-2)}
+.cm-form>b{font-size:13px;font-weight:750}
+.cm-form .cm-note{margin:0;color:var(--ink-3)}
+.cm-form textarea.input{height:auto;min-height:76px;padding:10px 12px;line-height:1.5;resize:vertical}
+.cm-rating{display:flex;gap:4px}
+.cm-ratebtn{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;
+  border:1px solid var(--line);background:var(--surface-3);color:var(--ink-4);cursor:pointer}
+.cm-ratebtn.on{color:var(--warn);border-color:var(--warn-line);background:var(--warn-soft)}
+.cm-ok{display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:12px;
+  background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);font-size:12.5px}
+
+/* pastdagi doimiy panel */
+.cm-buybar{position:fixed;left:0;right:0;bottom:0;z-index:40;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));
+  background:color-mix(in srgb,var(--surface) 92%,transparent);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.cm-buybar-in{display:flex;align-items:center;gap:9px;max-width:1120px;margin:0 auto}
+.cm-fav{flex:0 0 52px;width:52px;height:48px;display:grid;place-items:center;border-radius:12px;
+  border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-2);cursor:pointer;
+  transition:all .16s;padding:0}
+.cm-fav:hover{color:var(--ink)}
+.cm-fav.on{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft)}
+.cm-fav.on svg{fill:currentColor}
+.cm-buy{flex:1;min-width:0;height:48px;border:0;border-radius:12px;background:var(--accent-strong);
+  color:var(--accent-ink);font:inherit;font-size:15px;font-weight:800;letter-spacing:-.01em;cursor:pointer;
+  transition:background .16s,transform .1s}
+.cm-buy:hover{background:var(--accent)}
+.cm-buy:active{transform:scale(.995)}
+.cm-buy:disabled{background:var(--surface-3);color:var(--ink-4);cursor:not-allowed}
+
+/* buyurtma oynasi */
+.cm-sheet .modal-b{display:flex;flex-direction:column;gap:10px}
+.cm-sheet-row{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:10px;
+  background:var(--surface-3);font-size:12px}
+.cm-sheet-row span{color:var(--ink-3)}
+.cm-sheet-row b{margin-left:auto;font-weight:700;color:var(--ink)}
+.cm-qty{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:10px;
+  background:var(--surface-3);font-size:12px;color:var(--ink-2)}
+.cm-qty b{font-variant-numeric:tabular-nums;color:var(--ink)}
+.cm-qty .cm-price{font-size:15px}
+.cm-qbtn{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line-strong);
+  background:var(--surface-2);color:var(--ink);font:inherit;font-size:15px;line-height:1;cursor:pointer;padding:0}
+.cm-qbtn:hover{border-color:var(--accent-line);color:var(--accent)}
+.cm-field{display:flex;flex-direction:column;gap:5px}
+.cm-field>span{font-size:11.5px;font-weight:600;color:var(--ink-3)}
+.cm-okbox{display:flex;align-items:flex-start;gap:9px;padding:13px;border-radius:12px;
+  background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);font-size:13px;
+  line-height:1.5;font-weight:650}
+.cm-okbox svg{flex:0 0 20px}
+
+/* planshet va kompyuter */
+@media (min-width:720px){
+  .cm-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px}
+  .cm-gtrack-ph{height:260px}
+  .cm-main{padding:16px 16px 0}
+  .cm-searchwrap,.cm-chipsbar{padding-left:16px;padding-right:16px}
+  .cm-tabs{padding:0 10px}
+  .cm-dbody{padding:18px 18px 6px;gap:15px}
+  .cm-name{font-size:13px}
+  .cm-price{font-size:15px}
+  .cm-gallery,.cm-gtrack{aspect-ratio:16/10}
+}
+@media (min-width:1080px){
+  .cm-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cm-dpage{max-width:860px}
+  .cm-dpage .cm-buybar-in{max-width:836px}
+}
+@media (max-width:380px){
+  .cm-name{font-size:12px}
+  .cm-price{font-size:13.5px}
+  .cm-info{padding:8px 9px 10px}
 }
 
 
@@ -12319,6 +12565,186 @@ Object.assign(I18N.uz, { "mkt.a.size.S": "S", "mkt.a.size.M": "M", "mkt.a.size.L
 Object.assign(I18N.en, { "mkt.a.size.S": "S", "mkt.a.size.M": "M", "mkt.a.size.L": "L", "mkt.a.size.XL": "XL", "mkt.a.size.42": "42", "mkt.a.size.43": "43" });
 Object.assign(I18N.ru, { "mkt.a.size.S": "S", "mkt.a.size.M": "M", "mkt.a.size.L": "L", "mkt.a.size.XL": "XL", "mkt.a.size.42": "42", "mkt.a.size.43": "43" });
 
+/* ============ SAVRIX Bozor — Coupang uslubidagi ommaviy bozor (2026-12-04) ============ */
+Object.assign(I18N.uz, {
+  "mkt.brand": "SAVRIX Bozor",
+  "mkt.home": "SAVRIX bosh sahifasi",
+  "mkt.lang": "Til",
+  "mkt.count": "{{n}} ta mahsulot",
+  "mkt.result_q": "«{{q}}» bo'yicha {{n}} ta natija",
+  "mkt.search_hint": "SAVRIX bozoridan qidirish",
+  "mkt.goback": "Orqaga",
+  "mkt.share": "Ulashish",
+  "mkt.share_ok": "Havola nusxalandi",
+  "mkt.fav": "Saqlash",
+  "mkt.saved": "Saqlanganlar",
+  "mkt.saved_empty": "Hali saqlangan mahsulot yo'q. Mahsulot sahifasidagi yurakchani bosing.",
+  "mkt.saved_missing": "{{n}} ta saqlangan mahsulot endi sotuvda emas.",
+  "mkt.buy": "Sotib olish",
+  "mkt.agree": "Narx kelishiladi",
+  "mkt.stock_ok": "Omborda mavjud",
+  "mkt.low": "Oz qoldi",
+  "mkt.sold_short": "{{n}} sotilgan",
+  "mkt.deals": "Chegirmalar",
+  "mkt.popular": "Ommabop",
+  "mkt.new": "Yangi",
+  "mkt.deals_none": "Hozircha chegirmadagi mahsulot yo'q.",
+  "mkt.others": "Boshqa mavjud mahsulotlar",
+  "mkt.no_result_q": "«{{q}}» bo'yicha mahsulot topilmadi.",
+  "mkt.empty_tab": "Bu bo'limda hozircha mahsulot yo'q — boshqa mavjud mahsulotlar:",
+  "mkt.no_products": "Hozircha sotuvda mahsulot yo'q. Do'konlar mahsulot qo'shgach shu yerda chiqadi.",
+  "mkt.retry": "Qayta urinish",
+  "mkt.clear": "Tozalash",
+  "mkt.photo_working": "Rasm bo'yicha qidirilmoqda…",
+  "mkt.photo_found": "Rasm bo'yicha {{n}} ta o'xshash mahsulot",
+  "mkt.variant": "Variant",
+  "mkt.variant_pick": "Tanlang",
+  "mkt.cross": "Birga olsangiz yaxshi bo'ladi",
+  "mkt.desc": "Tavsif",
+  "mkt.dcard_title": "Buyurtma va yetkazish",
+  "mkt.dcard_pay": "To'lov: naqd yoki karta, qabul qilganda",
+  "mkt.dcard_deliv": "Yetkazish: Yandex orqali, manzilga qarab",
+  "mkt.dcard_confirm": "Do'kon buyurtmani tasdiqlab, vaqtini aytadi",
+  "mkt.badge_fast": "Tezkor buyurtma",
+  "mkt.customer": "Mijoz",
+  "mkt.order.title": "Buyurtma berish",
+  "mkt.order.qty": "Soni",
+  "mkt.order.name": "Ismingiz",
+  "mkt.order.phone": "Telefon raqamingiz",
+  "mkt.order.addr": "Manzil (shahar, ko'cha, uy)",
+  "mkt.order.send": "Buyurtmani yuborish",
+  "mkt.order.busy": "Yuborilmoqda…",
+  "mkt.order.note": "Buyurtma do'konga tushadi; to'lov va yetkazishni do'kon o'zi tasdiqlaydi.",
+  "mkt.order.ok": "Buyurtma qabul qilindi. Kodi: {{code}}. Do'kon siz bilan bog'lanadi.",
+  "mkt.order.need_name": "Ismingizni kiriting.",
+  "mkt.order.need_phone": "Telefon raqamingizni kiriting.",
+  "mkt.order.err": "Buyurtma yuborilmadi. Qayta urinib ko'ring.",
+  "mkt.order.done": "Buyurtma qabul qilindi",
+  "mkt.order.close": "Yopish"
+});
+Object.assign(I18N.en, {
+  "mkt.brand": "SAVRIX Market",
+  "mkt.home": "SAVRIX home",
+  "mkt.lang": "Language",
+  "mkt.count": "{{n}} products",
+  "mkt.result_q": "{{n}} results for “{{q}}”",
+  "mkt.search_hint": "Search the SAVRIX market",
+  "mkt.goback": "Back",
+  "mkt.share": "Share",
+  "mkt.share_ok": "Link copied",
+  "mkt.fav": "Save",
+  "mkt.saved": "Saved",
+  "mkt.saved_empty": "Nothing saved yet. Tap the heart on a product page.",
+  "mkt.saved_missing": "{{n}} saved products are no longer on sale.",
+  "mkt.buy": "Buy now",
+  "mkt.agree": "Price on request",
+  "mkt.stock_ok": "In stock",
+  "mkt.low": "Few left",
+  "mkt.sold_short": "{{n}} sold",
+  "mkt.deals": "Deals",
+  "mkt.popular": "Popular",
+  "mkt.new": "New",
+  "mkt.deals_none": "No discounted products right now.",
+  "mkt.others": "Other available products",
+  "mkt.no_result_q": "No products found for “{{q}}”.",
+  "mkt.empty_tab": "Nothing in this section yet — other available products:",
+  "mkt.no_products": "No products on sale yet. They will appear here as stores add them.",
+  "mkt.retry": "Try again",
+  "mkt.clear": "Clear",
+  "mkt.photo_working": "Searching by photo…",
+  "mkt.photo_found": "{{n}} similar products by photo",
+  "mkt.variant": "Option",
+  "mkt.variant_pick": "Choose",
+  "mkt.cross": "Frequently bought together",
+  "mkt.desc": "Details",
+  "mkt.dcard_title": "Order and delivery",
+  "mkt.dcard_pay": "Payment: cash or card on delivery",
+  "mkt.dcard_deliv": "Delivery: via Yandex, priced by address",
+  "mkt.dcard_confirm": "The store confirms the order and the time",
+  "mkt.badge_fast": "Fast order",
+  "mkt.customer": "Customer",
+  "mkt.order.title": "Place an order",
+  "mkt.order.qty": "Quantity",
+  "mkt.order.name": "Your name",
+  "mkt.order.phone": "Your phone number",
+  "mkt.order.addr": "Address (city, street, house)",
+  "mkt.order.send": "Send order",
+  "mkt.order.busy": "Sending…",
+  "mkt.order.note": "The order goes to the store; the store confirms payment and delivery.",
+  "mkt.order.ok": "Order received. Code: {{code}}. The store will contact you.",
+  "mkt.order.need_name": "Enter your name.",
+  "mkt.order.need_phone": "Enter your phone number.",
+  "mkt.order.err": "The order was not sent. Please try again.",
+  "mkt.order.done": "Order received",
+  "mkt.order.close": "Close"
+});
+Object.assign(I18N.ru, {
+  "mkt.brand": "SAVRIX Маркет",
+  "mkt.home": "Главная SAVRIX",
+  "mkt.lang": "Язык",
+  "mkt.count": "{{n}} товаров",
+  "mkt.result_q": "{{n}} результатов по «{{q}}»",
+  "mkt.search_hint": "Поиск по маркету SAVRIX",
+  "mkt.goback": "Назад",
+  "mkt.share": "Поделиться",
+  "mkt.share_ok": "Ссылка скопирована",
+  "mkt.fav": "В избранное",
+  "mkt.saved": "Избранное",
+  "mkt.saved_empty": "Пока ничего не сохранено. Нажмите сердечко на странице товара.",
+  "mkt.saved_missing": "{{n}} сохранённых товаров больше не продаются.",
+  "mkt.buy": "Купить",
+  "mkt.agree": "Цена по договорённости",
+  "mkt.stock_ok": "В наличии",
+  "mkt.low": "Мало осталось",
+  "mkt.sold_short": "Продано {{n}}",
+  "mkt.deals": "Скидки",
+  "mkt.popular": "Популярное",
+  "mkt.new": "Новинки",
+  "mkt.deals_none": "Сейчас нет товаров со скидкой.",
+  "mkt.others": "Другие товары в наличии",
+  "mkt.no_result_q": "По «{{q}}» ничего не найдено.",
+  "mkt.empty_tab": "В этом разделе пока нет товаров — другие товары в наличии:",
+  "mkt.no_products": "Пока нет товаров в продаже. Они появятся здесь, когда магазины их добавят.",
+  "mkt.retry": "Повторить",
+  "mkt.clear": "Сбросить",
+  "mkt.photo_working": "Ищем по фото…",
+  "mkt.photo_found": "{{n}} похожих товаров по фото",
+  "mkt.variant": "Вариант",
+  "mkt.variant_pick": "Выберите",
+  "mkt.cross": "С этим часто покупают",
+  "mkt.desc": "Описание",
+  "mkt.dcard_title": "Заказ и доставка",
+  "mkt.dcard_pay": "Оплата: наличными или картой при получении",
+  "mkt.dcard_deliv": "Доставка: через Yandex, цена по адресу",
+  "mkt.dcard_confirm": "Магазин подтвердит заказ и время",
+  "mkt.badge_fast": "Быстрый заказ",
+  "mkt.customer": "Клиент",
+  "mkt.order.title": "Оформить заказ",
+  "mkt.order.qty": "Количество",
+  "mkt.order.name": "Ваше имя",
+  "mkt.order.phone": "Ваш номер телефона",
+  "mkt.order.addr": "Адрес (город, улица, дом)",
+  "mkt.order.send": "Отправить заказ",
+  "mkt.order.busy": "Отправляем…",
+  "mkt.order.note": "Заказ уходит в магазин; оплату и доставку подтверждает магазин.",
+  "mkt.order.ok": "Заказ принят. Код: {{code}}. Магазин свяжется с вами.",
+  "mkt.order.need_name": "Введите имя.",
+  "mkt.order.need_phone": "Введите номер телефона.",
+  "mkt.order.err": "Заказ не отправлен. Попробуйте ещё раз.",
+  "mkt.order.done": "Заказ принят",
+  "mkt.order.close": "Закрыть"
+});
+
+/* Panel «Bozor» sahifasidan mijozlar ko'rinishiga o'tish (2026-12-04) */
+Object.assign(I18N.uz, { "eco.market.public": "Mijozlar ko'rinishi" });
+Object.assign(I18N.en, { "eco.market.public": "Customer view" });
+Object.assign(I18N.ru, { "eco.market.public": "Вид покупателя" });
+
+/* Rasm yuklanmagan mahsulot uchun galereya yorlig'i */
+Object.assign(I18N.uz, { "mkt.no_photo": "Rasm yuklanmagan" });
+Object.assign(I18N.en, { "mkt.no_photo": "No photo" });
+Object.assign(I18N.ru, { "mkt.no_photo": "Нет фото" });
+
 /* ============ SAVRIX — jonli API bilan aloqa ============
    Demo rejim o'zgarishsiz qoladi: bu qatlam faqat haqiqiy hisob bilan ishlaganda
    yoqiladi (SVX.live). Auth (ro'yxatdan o'tish / kirish), mahsulotlar, ombor va
@@ -17548,7 +17974,8 @@ function render(softForce) {
   }
   /* Ommaviy bozor (#/market) — Telegram Mini App va havola orqali kirishsiz
      ochiladi (18/33-topshiriq). Do'kon egasi uchun panel sahifasi o'z holida. */
-  if (!ui.authed && typeof ecoPubMarketRoute === "function" && ecoPubMarketRoute()) {
+  if (typeof ecoPubMarketRoute === "function" && ecoPubMarketRoute() &&
+      (!ui.authed || (typeof ecoPubMarketForce === "function" && ecoPubMarketForce()))) {
     if (ecoPaintPubMarket()) return;
   }
   /* Telefon/planshetda chap yon menyu ochiq bo'lsa, pastki kapsula pastga surilib yashiriladi (#32756) */
@@ -25053,7 +25480,8 @@ PAGES.market = function () {
   const box = ECO.market || {};
   const buyer = ECO.buyer || {};
   const orders = (buyer.items || []).slice(0, 6);
-  return pageHead('<div class="crumb"><h1>' + esc(t("page.market.title")) + '</h1><p>' + esc(t("page.market.sub")) + "</p></div>", "") +
+  return pageHead('<div class="crumb"><h1>' + esc(t("page.market.title")) + '</h1><p>' + esc(t("page.market.sub")) + "</p></div>",
+    '<a class="btn btn-ghost btn-sm" href="#/market?public=1">' + icon("external", 14) + esc(t("eco.market.public")) + "</a>") +
     '<div class="eco-wrap">' +
       ecoCard(t("eco.market.title"), '<div class="eco-form"><input id="eco-q" placeholder="' + esc(t("eco.market.ph")) + '" maxlength="100">' +
         '<button class="btn btn-primary" data-act="eco_market_search">' + icon("search", 15) + esc(t("eco.search")) + "</button></div>" +
@@ -25337,72 +25765,96 @@ async function ecoAct(act, el) {
 }
 
 /* ============================================================================
-   Ommaviy bozor — `#/market` (18 va 33-topshiriqlar, Macho #54742)
+   SAVRIX Bozor — ommaviy bozor sahifasi `#/market` (Coupang uslubida, 2026-12-04)
 
-   Mijoz Telegram Mini App'dan (yoki to'g'ridan-to'g'ri havoladan) kiradi va
-   kirishsiz: kategoriyani tanlaydi -> AI savollariga bir bosishda javob beradi
-   -> barcha hamkor do'konlardan mos mahsulotlar chiqadi. Kartada narx, do'kon,
-   mavjudlik, «nechta sotilgan», 5 yulduzli reyting va sharhlar ko'rinadi;
-   narx pasaygan bo'lsa «Narx pasaydi» belgisi chiqadi (ko'tarilganda — yo'q).
+   Ikki ekran, xuddi Coupang ilovasidagidek:
+   · Ro'yxat — yuqori qatlam (orqaga · SAVRIX Bozor · til · yurakcha), gorizontal
+     bo'lim tablari, qidiruv maydoni, filtr chiplari va 2 ustunli mahsulot to'ri
+     (telefonda 2, katta ekranda 3–4 ustun).
+   · Mahsulot — galereya (nuqtalar bilan), do'kon havolasi va reyting, nom,
+     variant tanlash, narx, yetkazish kartasi, «birga olsangiz yaxshi bo'ladi»,
+     tavsif va sharhlar; pastda doimiy `♡` · «Sotib olish» paneli.
 
-   Hamma ma'lumot `/api/v1/public/...` dan: server faqat ommaviy maydonlarni
-   beradi (tannarx, qoldiq soni va boshqa do'kon ma'lumoti chiqmaydi).
+   Ranglar — faqat SAVRIX obsidian + emerald (`style.css` o'zgaruvchilari).
+   Ma'lumot — faqat `/api/v1/public/...`: demo mahsulot yo'q, bo'sh bo'lim
+   ko'rsatilmaydi, chegirma belgisi faqat narx pasayganda chiqadi, aniq qoldiq
+   soni aytilmaydi («Omborda mavjud» / «Oz qoldi»).
    ============================================================================ */
 
 const MKT = {
-  ready: false,
-  loading: false,
-  cats: [],
-  step: 1,
-  cat: null,
-  sub: null,
-  answers: {},
-  items: [],
-  total: 0,
-  q: "",
+  booted: false,
+  booting: false,
   error: "",
+  meta: [],          // API bo'limlar daraxti (joriy tilda)
+  tabs: null,        // [{id,label,count}] — faqat mahsuloti borlari
+  kids: [],          // tanlangan bo'limning kenja bo'limlari [{id,label,count}]
+  cat: "all",
+  sub: "",
+  q: "",
+  sort: "relevance", // relevance | popular | new
+  deals: false,
+  all: [],           // butun katalog (bir marta yuklanadi: tavsiya va saqlanganlar)
+  total: 0,
+  items: [],
+  rtotal: 0,
+  gridLoading: false,
+  gridErr: "",
+  imgNote: "",
+  savedOpen: false,
   detail: null,
-  detailLoading: false,
-  reviewSent: "",
+  detailKey: "",
+  detailBusy: false,
+  detailErr: "",
+  galleryIdx: 0,
+  sel: null,
+  optOpen: false,
+  favs: null,
   reviewDraft: { rating: 5, name: "", order: "", text: "" },
-  reportSent: {}
+  reviewSent: "",
+  reportSent: {},
+  order: { open: false, name: "", phone: "", address: "", qty: 1, busy: false, code: "", err: "" }
 };
 
-const MKT_BUDGETS = [300000, 700000, 1500000, 0];
+const LS_MKT_FAVS = "asa.mkt.favs";
+const LS_MKT_CNT = "asa.mkt.cnt.";
+const LS_MKT_KIDS = "asa.mkt.kids.";
+const MKT_CNT_TTL = 3 * 60 * 1000;
 
-/* Qidiruv so'zi — server `q` ni bitta matn sifatida qidiradi (ILIKE '%...%'),
-   shuning uchun bir vaqtda bitta eng aniq so'z yuboriladi; rang/o'lcham/budjet
-   esa alohida filtr bo'lib ketadi. So'zlar o'zbekcha: do'konlar katalogi
-   o'zbekcha yoziladi (UZ/EN/RU interfeysda ham). */
-const MKT_WORDS = {
-  sub: {
-    women: "ayollar", men: "erkaklar", kids: "bolalar", shoes: "oyoq kiyim",
-    phones: "telefon", computers: "kompyuter", appliances: "maishiy texnika", accessories: "aksessuar",
-    cosmetics: "kosmetika", perfume: "atir", furniture: "mebel", kitchen: "oshxona",
-    fitness: "fitnes", outdoor: "outdoor"
-  },
-  for_whom: { men: "erkaklar", women: "ayollar", kids: "bolalar" },
-  style: { sport: "sport", classic: "klassik", casual: "casual", street: "street" },
-  kind: { phone: "telefon", laptop: "noutbuk", appliance: "texnika", accessory: "aksessuar" },
-  brand: { samsung: "samsung", apple: "apple", xiaomi: "xiaomi", artel: "artel", other: "" },
-  color: { black: "qora", white: "oq", blue: "ko'k", red: "qizil" }
+/* Qo'shimcha ikonkalar (app-core'dagi P da yo'q): yurakcha va ulashish */
+const MKT_ICONS = {
+  heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>',
+  share: '<path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v14"/>'
 };
 
-function mktPrimaryWord() {
-  const a = MKT.answers || {};
-  const order = [
-    MKT.sub ? MKT_WORDS.sub[MKT.sub] : "",
-    a.kind ? MKT_WORDS.kind[a.kind] : "",
-    a.brand ? MKT_WORDS.brand[a.brand] : "",
-    a.for_whom ? MKT_WORDS.for_whom[a.for_whom] : "",
-    a.style ? MKT_WORDS.style[a.style] : ""
-  ];
-  return order.find(Boolean) || "";
+function cmIcon(name, size, cls) {
+  const d = MKT_ICONS[name];
+  if (!d) return icon(name, size, cls);
+  return '<svg class="' + (cls || "") + '" width="' + (size || 18) + '" height="' + (size || 18) +
+    '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>";
 }
+
+/* ---------------- holat va manzil ---------------- */
+function mktLang() { return (state && state.lang) || "uz"; }
 
 function ecoPubMarketRoute() {
   const raw = (location.hash || "").replace(/^#\/?/, "");
   return /^market(\?|$|\/)/.test(raw);
+}
+
+/* Do'kon egasi ham mijoz ko'rinishini ocha oladi: `#/market?public=1` */
+function ecoPubMarketForce() {
+  return /(^|[?&])public=1/.test(location.hash || "");
+}
+
+/* `#/market/p/<slug>/<id>` — mahsulot sahifasi (ulashish mumkin bo'lgan havola) */
+function mktRoute() {
+  const raw = (location.hash || "").replace(/^#\/?/, "");
+  const m = /^market\/p\/([^\/?#]+)\/(\d+)/.exec(raw);
+  return m ? { slug: decodeURIComponent(m[1]), id: Number(m[2]) } : null;
+}
+
+function mktProductHash(slug, id) {
+  return "#/market/p/" + encodeURIComponent(slug) + "/" + id;
 }
 
 function mktApi(path) {
@@ -25414,37 +25866,803 @@ function mktApi(path) {
   );
 }
 
+function mktFavs() {
+  if (MKT.favs) return MKT.favs;
+  try {
+    const raw = JSON.parse(store.get(LS_MKT_FAVS) || "[]");
+    MKT.favs = Array.isArray(raw) ? raw.map(Number).filter((n) => n > 0) : [];
+  } catch (e) { MKT.favs = []; }
+  return MKT.favs;
+}
+function mktFavOn(id) { return mktFavs().indexOf(Number(id)) >= 0; }
+function mktToggleFav(id) {
+  const list = mktFavs().slice();
+  const num = Number(id);
+  const at = list.indexOf(num);
+  if (at >= 0) list.splice(at, 1); else list.push(num);
+  MKT.favs = list;
+  try { store.set(LS_MKT_FAVS, JSON.stringify(list)); } catch (e) {}
+}
+
+/* ---------------- formatlash ---------------- */
+function mktNum(v) { return Number(v || 0); }
+function mktRatingText(v) { return mktNum(v).toFixed(1); }
+
+function mktPrice(v) {
+  return mktNum(v) > 0 ? fmtMoney(mktNum(v)) : t("mkt.agree");
+}
+
+function mktPriceCls(v) { return mktNum(v) > 0 ? "" : " agree"; }
+
+function mktPct(item) {
+  const given = mktNum(item.price_drop_percent);
+  if (given > 0) return Math.round(given);
+  const prev = mktNum(item.previous_price);
+  const cur = mktNum(item.price);
+  if (prev > cur && prev > 0) return Math.round((1 - cur / prev) * 100);
+  return 0;
+}
+
+function mktAvail(item) {
+  if (!item || !item.available || item.availability === "out") return { cls: "out", label: t("mkt.out") };
+  if (item.availability === "low") return { cls: "low", label: t("mkt.low") };
+  return { cls: "ok", label: t("mkt.stock_ok") };
+}
+
+function mktStars(avg, cls) {
+  const value = Math.round(mktNum(avg));
+  let out = '<span class="cm-stars' + (cls ? " " + cls : "") + '" aria-hidden="true">';
+  for (let i = 1; i <= 5; i += 1) out += '<i class="' + (i <= value ? "on" : "") + '">' + icon("star", 11) + "</i>";
+  return out + "</span>";
+}
+
+function mktVariantLabel(v) {
+  if (!v) return "";
+  const name = String(v.name || "").trim();
+  if (name) return name;
+  const attrs = v.attributes || {};
+  return Object.keys(attrs).map((k) => String(attrs[k])).filter(Boolean).join(" · ");
+}
+
+function mktVariantReal(it) {
+  const list = (it && it.variants) || [];
+  if (list.length > 1) return true;
+  if (!list.length) return false;
+  const label = mktVariantLabel(list[0]).trim().toLowerCase();
+  if (!label) return false;
+  if (["standart", "default", "asosiy", "base"].indexOf(label) >= 0) return false;
+  return label !== String(it.name || "").trim().toLowerCase();
+}
+
+function mktSelectedVariant(it) {
+  const list = (it && it.variants) || [];
+  if (!list.length) return null;
+  if (MKT.sel != null) {
+    const hit = list.filter((v) => Number(v.id) === Number(MKT.sel))[0];
+    if (hit) return hit;
+  }
+  return list.filter((v) => mktNum(v.stock) > 0)[0] || list[0];
+}
+
+/* ---------------- yuklash ---------------- */
+async function mktBoot() {
+  if (MKT.booting) return;
+  MKT.booting = true;
+  MKT.error = "";
+  try {
+    const lang = mktLang();
+    const both = await Promise.all([
+      mktApi("/api/v1/public/market/categories?lang=" + encodeURIComponent(lang)),
+      mktApi("/api/v1/public/market/search?limit=100")
+    ]);
+    MKT.meta = (both[0] && both[0].items) || [];
+    MKT.all = (both[1] && both[1].items) || [];
+    MKT.total = Number((both[1] && both[1].total) || MKT.all.length);
+    MKT.items = MKT.all.slice();
+    MKT.rtotal = MKT.total;
+    MKT.gridErr = "";
+    MKT.booted = true;
+  } catch (e) {
+    MKT.error = (e && e.message) || String(e);
+  }
+  MKT.booting = false;
+  if (MKT.booted) mktSeedTabs();
+  mktPaintTabs();
+  mktPaintChips();
+  mktPaintGrid();
+  if (MKT.booted) mktLoadCounts();
+}
+
+/* Bo'limlar darhol ko'rinadi (sonisiz), hisoblar kelgach bo'shlari yashiriladi */
+function mktSeedTabs() {
+  if (MKT.tabs) return;
+  MKT.tabs = [{ id: "all", label: t("mkt.cat.all"), count: mktNum(MKT.total) }].concat(
+    (MKT.meta || []).map((c) => ({ id: c.id, label: c.label, count: -1 }))
+  );
+}
+
+async function mktLoadCounts() {
+  const lang = mktLang();
+  const key = LS_MKT_CNT + lang;
+  const stamp = String(MKT.total) + ":" + (MKT.meta || []).length;
+  try {
+    const cached = JSON.parse(store.get(key) || "null");
+    if (cached && cached.stamp === stamp && cached.at > Date.now() - MKT_CNT_TTL && Array.isArray(cached.tabs)) {
+      MKT.tabs = cached.tabs;
+      mktPaintTabs();
+      mktPaintChips();
+      return;
+    }
+  } catch (e) {}
+  const cats = MKT.meta || [];
+  const totals = await Promise.all(cats.map((c) =>
+    mktApi("/api/v1/public/market/search?category=" + encodeURIComponent(c.id) + "&limit=1")
+      .then((d) => Number(d.total || 0))
+      .catch(() => -1)
+  ));
+  MKT.tabs = [{ id: "all", label: t("mkt.cat.all"), count: mktNum(MKT.total) }].concat(
+    cats.map((c, i) => ({ id: c.id, label: c.label, count: totals[i] })).filter((c) => c.count !== 0)
+  );
+  mktPaintTabs();
+  mktPaintChips();
+  try { store.set(key, JSON.stringify({ stamp: stamp, at: Date.now(), tabs: MKT.tabs })); } catch (e) {}
+}
+
+async function mktLoadKids() {
+  const id = MKT.cat;
+  const meta = (MKT.meta || []).filter((c) => c.id === id)[0];
+  const kids = (meta && meta.children) || [];
+  if (id === "all" || !kids.length) {
+    MKT.kids = [];
+    mktPaintChips();
+    return;
+  }
+  const key = LS_MKT_KIDS + mktLang() + "." + id;
+  try {
+    const cached = JSON.parse(store.get(key) || "null");
+    if (cached && cached.at > Date.now() - MKT_CNT_TTL && Array.isArray(cached.list)) {
+      MKT.kids = cached.list;
+      mktPaintChips();
+      return;
+    }
+  } catch (e) {}
+  const counts = await Promise.all(kids.map((k) =>
+    mktApi("/api/v1/public/market/search?category=" + encodeURIComponent(k.id) + "&limit=1")
+      .then((d) => Number(d.total || 0))
+      .catch(() => -1)
+  ));
+  MKT.kids = kids.map((k, i) => ({ id: k.id, label: k.label, count: counts[i] })).filter((k) => k.count !== 0);
+  mktPaintChips();
+  try { store.set(key, JSON.stringify({ at: Date.now(), list: MKT.kids })); } catch (e) {}
+}
+
+function mktDefaultGrid() {
+  return MKT.cat === "all" && !MKT.sub && !MKT.q && MKT.sort === "relevance" && !MKT.imgNote;
+}
+
+async function mktLoadGrid() {
+  if (mktDefaultGrid() && MKT.all.length) {
+    MKT.items = MKT.all.slice();
+    MKT.rtotal = mktNum(MKT.total);
+    MKT.gridLoading = false;
+    MKT.gridErr = "";
+    mktPaintGrid();
+    return;
+  }
+  const params = new URLSearchParams();
+  const cat = MKT.sub || (MKT.cat === "all" ? "" : MKT.cat);
+  if (cat) params.set("category", cat);
+  if (MKT.q) params.set("q", MKT.q);
+  if (MKT.sort === "new") params.set("sort", "new");
+  if (MKT.sort === "popular") params.set("sort", "relevance");
+  params.set("limit", "100");
+  MKT.gridLoading = true;
+  MKT.gridErr = "";
+  mktPaintGrid();
+  try {
+    const data = await mktApi("/api/v1/public/market/search?" + params.toString());
+    MKT.items = (data && data.items) || [];
+    MKT.rtotal = Number((data && data.total) || MKT.items.length);
+  } catch (e) {
+    MKT.gridErr = (e && e.message) || String(e);
+    MKT.items = [];
+    MKT.rtotal = 0;
+  }
+  MKT.gridLoading = false;
+  mktPaintGrid();
+}
+
+/* ---------------- ro'yxat ko'rinishi ---------------- */
+function mktTopBar(saved) {
+  const count = mktFavs().length;
+  const lang = mktLang();
+  return '<header class="cm-top">' +
+    '<button type="button" class="cm-icon" data-act="mkt_home" aria-label="' + esc(t("mkt.home")) + '">' + icon("chevleft", 18) + "</button>" +
+    '<div class="cm-title">' + esc(saved ? t("mkt.saved") : t("mkt.brand")) + "</div>" +
+    '<button type="button" class="cm-icon cm-langbtn" data-act="mkt_lang" aria-label="' + esc(t("mkt.lang")) + '">' + esc(lang.toUpperCase()) + "</button>" +
+    '<button type="button" class="cm-icon cm-heart' + (count ? " on" : "") + '" data-act="mkt_saved" aria-label="' + esc(t("mkt.saved")) + '">' +
+      cmIcon("heart", 18) + (count ? "<i>" + esc(String(count)) + "</i>" : "") +
+    "</button>" +
+  "</header>";
+}
+
+function mktTabsInner() {
+  const tabs = MKT.tabs;
+  if (!tabs) {
+    return '<span class="cm-tab-sk"></span><span class="cm-tab-sk"></span><span class="cm-tab-sk"></span>';
+  }
+  return tabs.map((x) =>
+    '<button type="button" class="cm-tab' + (MKT.cat === x.id ? " on" : "") + '" data-act="mkt_tab" data-id="' + esc(x.id) + '"' +
+      ' aria-pressed="' + (MKT.cat === x.id ? "true" : "false") + '">' + esc(x.label) +
+      (x.count > 0 && x.id !== "all" ? "<i>" + esc(fmtNum(x.count)) + "</i>" : "") +
+    "</button>").join("");
+}
+
+function mktSearchInner() {
+  return '<div class="cm-search">' +
+    '<button type="button" class="cm-sgo" data-act="mkt_search" aria-label="' + esc(t("mkt.search")) + '">' + icon("search", 16) + "</button>" +
+    '<input id="cm-q" type="search" enterkeyhint="search" maxlength="100" value="' + esc(MKT.q) + '" placeholder="' + esc(t("mkt.search_hint")) + '" aria-label="' + esc(t("mkt.search_hint")) + '">' +
+    '<label class="cm-cam" title="' + esc(t("mkt.photo")) + '">' + icon("image", 16) +
+      '<input type="file" id="mkt-photo" accept="image/*" hidden aria-label="' + esc(t("mkt.photo")) + '"></label>' +
+  "</div>";
+}
+
+function mktChipsInner() {
+  const chip = (label, on, act, extra) =>
+    '<button type="button" class="cm-chip' + (on ? " on" : "") + '" data-act="' + act + '"' + (extra || "") +
+      ' aria-pressed="' + (on ? "true" : "false") + '">' + esc(label) + "</button>";
+  let out = "";
+  out += chip(t("mkt.deals"), MKT.deals, "mkt_deals");
+  out += chip(t("mkt.popular"), MKT.sort === "popular", "mkt_sort", ' data-v="popular"');
+  out += chip(t("mkt.new"), MKT.sort === "new", "mkt_sort", ' data-v="new"');
+  return out;
+}
+
+function mktKidsInner() {
+  const kids = (MKT.kids || []).filter((k) => k.count !== 0);
+  if (!kids.length) return "";
+  return '<span class="cm-chip-sep" aria-hidden="true"></span>' + kids.map((k) =>
+    '<button type="button" class="cm-chip' + (MKT.sub === k.id ? " on" : "") + '" data-act="mkt_sub" data-id="' + esc(k.id) + '"' +
+      ' aria-pressed="' + (MKT.sub === k.id ? "true" : "false") + '">' + esc(k.label) +
+      (k.count > 0 ? "<i>" + esc(fmtNum(k.count)) + "</i>" : "") +
+    "</button>").join("");
+}
+
+function mktListPage() {
+  const saved = !!MKT.savedOpen;
+  return '<div class="cm-shell">' +
+    mktTopBar(saved) +
+    (saved ? "" :
+      '<nav class="cm-tabs" id="cm-tabs" aria-label="' + esc(t("mkt.cat.all")) + '">' + mktTabsInner() + "</nav>" +
+      '<div class="cm-searchwrap">' + mktSearchInner() + "</div>" +
+      '<div class="cm-chipsbar" id="cm-chips">' + mktChipsInner() + mktKidsInner() + "</div>") +
+    '<main class="cm-main"><div id="cm-grid">' + mktGridInner() + "</div></main>" +
+    '<p class="cm-note">' + icon("shield", 12) + " " + esc(t("mkt.foot")) + "</p>" +
+  "</div>";
+}
+
+function mktCard(item) {
+  const av = mktAvail(item);
+  const pct = item.price_dropped ? mktPct(item) : 0;
+  const rate = mktNum(item.rating_avg);
+  const rc = mktNum(item.rating_count);
+  const sold = mktNum(item.sold_count);
+  const photo = item.image
+    ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy">'
+    : '<span class="cm-photo-ph"><b>' + esc(String(item.name || "").trim().charAt(0).toUpperCase()) + "</b></span>";
+  return '<article class="cm-card" role="button" tabindex="0" data-act="mkt_open" data-id="' + esc(String(item.id)) + '"' +
+      ' data-slug="' + esc((item.store && item.store.slug) || "") + '" aria-label="' + esc(item.name) + '">' +
+    '<div class="cm-photo">' + photo + "</div>" +
+    '<div class="cm-info">' +
+      '<h3 class="cm-name">' + esc(item.name) + "</h3>" +
+      '<div class="cm-prices">' + (pct ? '<span class="cm-pct">−' + pct + "%</span>" : "") +
+        '<b class="cm-price' + mktPriceCls(item.price) + '">' + esc(mktPrice(item.price)) + "</b></div>" +
+      (item.price_dropped && item.previous_price ? '<div class="cm-old">' + esc(mktPrice(item.previous_price)) + "</div>" : "") +
+      '<div class="cm-store">' + icon("pin", 11) + " " + esc((item.store && item.store.name) || "") + "</div>" +
+      '<div class="cm-deliv ' + av.cls + '"><i></i>' + esc(av.label) + "</div>" +
+      '<div class="cm-rate">' +
+        (rc > 0
+          ? mktStars(rate) + '<b>' + esc(mktRatingText(rate)) + "</b>" + '<span class="cm-muted">(' + esc(fmtNum(rc)) + ")</span>"
+          : '<span class="cm-muted">' + esc(t("mkt.no_rating")) + "</span>") +
+        (sold > 0 ? '<span class="cm-muted">· ' + esc(t("mkt.sold_short", { n: fmtNum(sold) })) + "</span>" : "") +
+      "</div>" +
+    "</div></article>";
+}
+
+function mktVisibleItems() {
+  let list = (MKT.items || []).slice();
+  if (MKT.deals) list = list.filter((x) => x.price_dropped);
+  if (MKT.sort === "popular") {
+    list.sort((a, b) => (mktNum(b.sold_count) - mktNum(a.sold_count)) || (mktNum(b.rating_avg) - mktNum(a.rating_avg)));
+  }
+  return list;
+}
+
+function mktGridHTML(list) {
+  if (!list.length) return "";
+  return '<div class="cm-grid">' + list.map(mktCard).join("") + "</div>";
+}
+
+function mktGridInner() {
+  if (MKT.savedOpen) {
+    const ids = mktFavs();
+    const list = (MKT.all || []).filter((x) => ids.indexOf(Number(x.id)) >= 0);
+    const missing = ids.length - list.length;
+    if (!ids.length) return '<div class="cm-empty">' + esc(t("mkt.saved_empty")) + "</div>";
+    if (!list.length) return '<div class="cm-empty">' + esc(t("mkt.saved_empty")) + "</div>" +
+      (missing ? '<p class="cm-note">' + esc(t("mkt.saved_missing", { n: fmtNum(missing) })) + "</p>" : "");
+    return '<div class="cm-results-h"><span>' + esc(t("mkt.count", { n: fmtNum(list.length) })) + "</span></div>" + mktGridHTML(list);
+  }
+  if (MKT.error && !MKT.booted) {
+    return '<div class="cm-empty">⚠️ ' + esc(MKT.error) + "</div>" +
+      '<div class="cm-empty-actions"><button class="btn btn-soft btn-sm" data-act="mkt_retry">' + esc(t("mkt.retry")) + "</button></div>";
+  }
+  if (!MKT.booted && MKT.booting) {
+    return '<div class="cm-grid">' + [0, 1, 2, 3].map(() => '<div class="cm-skcard"><span></span></div>').join("") + "</div>";
+  }
+  if (MKT.booted && !MKT.q && MKT.cat === "all" && !mktNum(MKT.total)) {
+    return '<div class="cm-empty">' + esc(t("mkt.no_products")) + "</div>";
+  }
+  if (MKT.gridErr && !MKT.items.length) {
+    return '<div class="cm-empty">⚠️ ' + esc(MKT.gridErr) + "</div>" +
+      '<div class="cm-empty-actions"><button class="btn btn-soft btn-sm" data-act="mkt_retry">' + esc(t("mkt.retry")) + "</button></div>";
+  }
+  const visible = mktVisibleItems();
+  const head = MKT.imgNote
+    ? '<div class="cm-imgbar">' + icon("image", 13) + " <span>" + esc(MKT.imgNote) + '</span><button type="button" class="cm-clear" data-act="mkt_clear">' + esc(t("mkt.clear")) + "</button></div>"
+    : '<div class="cm-results-h"><span>' + esc(MKT.q ? t("mkt.result_q", { q: MKT.q, n: fmtNum(MKT.rtotal) }) : t("mkt.count", { n: fmtNum(MKT.rtotal) })) + "</span>" +
+      (MKT.gridLoading ? '<span class="cm-muted">' + esc(t("mkt.working")) + "</span>" : "") + "</div>";
+  if (!visible.length) {
+    const filtered = MKT.deals && (MKT.items || []).length;
+    const msg = filtered ? t("mkt.deals_none") : (MKT.q ? t("mkt.no_result_q", { q: MKT.q }) : t("mkt.empty_tab"));
+    const others = (MKT.all || []).filter((x) => !(MKT.items || []).some((y) => Number(y.id) === Number(x.id)));
+    const fallback = others.length
+      ? '<div class="cm-sub-h">' + esc(t("mkt.others")) + "</div>" + mktGridHTML(others.slice(0, 8))
+      : "";
+    return head + '<div class="cm-empty">' + esc(msg) + "</div>" + fallback;
+  }
+  return head + mktGridHTML(visible);
+}
+
+/* ---------------- mahsulot sahifasi ---------------- */
+function mktCurrentDetail(route) {
+  if (!MKT.detail) return null;
+  if (route && String(MKT.detail.id) !== String(route.id)) return null;
+  return MKT.detail;
+}
+
+function mktDetailPage(route) {
+  const item = mktCurrentDetail(route);
+  let body;
+  if (item) body = mktDetailBodyHTML(item);
+  else if (MKT.detailErr) body = '<div class="cm-empty">⚠️ ' + esc(MKT.detailErr) + "</div>" +
+    '<div class="cm-empty-actions"><button class="btn btn-soft btn-sm" data-act="mkt_back">' + esc(t("mkt.goback")) + "</button></div>";
+  else body = mktDetailSkeleton();
+  return '<div class="cm-shell cm-dpage">' +
+    '<header class="cm-top">' +
+      '<button type="button" class="cm-icon" data-act="mkt_back" aria-label="' + esc(t("mkt.goback")) + '">' + icon("chevleft", 18) + "</button>" +
+      '<div class="cm-title">' + esc(t("mkt.brand")) + "</div>" +
+      '<button type="button" class="cm-icon" data-act="mkt_share" aria-label="' + esc(t("mkt.share")) + '">' + cmIcon("share", 17) + "</button>" +
+    "</header>" +
+    '<div id="cm-gallery" class="cm-gallery">' + (item ? mktGalleryHTML(item) : '<div class="cm-gallery-ph" style="aspect-ratio:1/1"></div>') + "</div>" +
+    '<div class="cm-dbody" id="cm-dbody">' + body + "</div>" +
+    '<div class="cm-buybar" id="cm-buybar"><div class="cm-buybar-in" id="cm-buybar-in">' + (item ? mktBuyInner(item) : "") + "</div></div>" +
+  "</div>";
+}
+
+function mktGalleryHTML(item) {
+  const list = ((item.images && item.images.length) ? item.images : (item.image ? [item.image] : [])).filter(Boolean);
+  if (!list.length) {
+    return '<div class="cm-gtrack cm-gtrack-ph" id="cm-gtrack" role="group" aria-label="' + esc(item.name) + '">' +
+      '<div class="cm-gslide cm-gslide-ph"><span>' + icon("image", 32) + "<i>" + esc(t("mkt.no_photo")) + "</i></span></div></div>";
+  }
+  const slides = list.map((src) => '<div class="cm-gslide"><img src="' + esc(src) + '" alt="' + esc(item.name) + '"></div>').join("");
+  const dots = list.length > 1
+    ? '<div class="cm-gdots">' + list.map((_, i) =>
+        '<button type="button" class="cm-gdot' + (i === 0 ? " on" : "") + '" data-act="mkt_gdot" data-v="' + i + '" aria-label="' + (i + 1) + '"></button>').join("") + "</div>"
+    : "";
+  return '<div class="cm-gtrack" id="cm-gtrack" role="group" aria-label="' + esc(item.name) + '">' + slides + "</div>" +
+    dots +
+    '<button type="button" class="cm-gshare" data-act="mkt_share" aria-label="' + esc(t("mkt.share")) + '">' + cmIcon("share", 17) + "</button>";
+}
+
+function mktDetailSkeleton() {
+  return '<div class="cm-skel cm-skel-line"></div><div class="cm-skel cm-skel-line short"></div><div class="cm-skel cm-skel-lg"></div>';
+}
+
+function mktDetailBodyHTML(item) {
+  const av = mktAvail(item);
+  const pct = item.price_dropped ? mktPct(item) : 0;
+  const rate = mktNum(item.rating_avg);
+  const rc = mktNum(item.rating_count);
+  const sold = mktNum(item.sold_count);
+  const variants = item.variants || [];
+  const showVar = mktVariantReal(item);
+  const chosen = mktSelectedVariant(item);
+
+  let varBlock = "";
+  if (showVar) {
+    const rows = variants.map((v) => {
+      const vAv = mktAvail({ available: mktNum(v.stock) > 0, availability: mktNum(v.stock) > 3 ? "in_stock" : (mktNum(v.stock) > 0 ? "low" : "out") });
+      const on = chosen && Number(chosen.id) === Number(v.id);
+      return '<button type="button" class="cm-vopt' + (on ? " on" : "") + '" data-act="mkt_variant" data-id="' + esc(String(v.id)) + '"' +
+        ' aria-pressed="' + (on ? "true" : "false") + '"' + (vAv.cls === "out" ? " disabled" : "") + ">" +
+        '<span class="cm-vname">' + esc(mktVariantLabel(v)) + "</span>" +
+        '<span class="cm-deliv ' + vAv.cls + '"><i></i>' + esc(vAv.label) + "</span>" +
+      "</button>";
+    }).join("");
+    varBlock = '<div class="cm-varwrap">' +
+      '<button type="button" class="cm-opt" data-act="mkt_opt" aria-expanded="' + (MKT.optOpen ? "true" : "false") + '">' +
+        '<span>' + esc(t("mkt.variant")) + "</span><b>" + esc(mktVariantLabel(chosen) || t("mkt.variant_pick")) + "</b>" +
+        '<span class="cm-opt-chev">' + icon(MKT.optOpen ? "chevup" : "chevdown", 15) + "</span>" +
+      "</button>" +
+      (MKT.optOpen ? '<div class="cm-vopts">' + rows + "</div>" : "") +
+    "</div>";
+  }
+
+  const specs = mktSpecRows(item);
+  return '<div class="cm-dhead">' +
+      '<a class="cm-storelink" href="' + esc("#/shop/" + ((item.store && item.store.slug) || "")) + '" data-act="mkt_store" data-slug="' + esc((item.store && item.store.slug) || "") + '">' +
+        esc((item.store && item.store.name) || "") + "</a>" +
+      '<span class="cm-drate">' + (rc > 0
+        ? mktStars(rate) + '<b>' + esc(mktRatingText(rate)) + "</b>" + '<span class="cm-muted">(' + esc(fmtNum(rc)) + ")</span>"
+        : '<span class="cm-muted">' + esc(t("mkt.no_rating")) + "</span>") + "</span>" +
+    "</div>" +
+    '<h1 class="cm-dtitle">' + esc(item.name) + "</h1>" +
+    '<div class="cm-dmeta">' +
+      (sold > 0 ? "<span>" + esc(t("mkt.sold_short", { n: fmtNum(sold) })) + "</span>" : "") +
+      (item.product_code ? '<span class="cm-muted">' + esc(item.product_code) + "</span>" : "") +
+    "</div>" +
+    varBlock +
+    '<div class="cm-dprice">' +
+      (pct ? '<span class="cm-pct">−' + pct + "%</span>" : "") +
+      '<b class="cm-price' + mktPriceCls(item.price) + '">' + esc(mktPrice(item.price)) + "</b>" +
+      (item.price_dropped && item.previous_price ? '<span class="cm-old">' + esc(mktPrice(item.previous_price)) + "</span>" : "") +
+    "</div>" +
+    '<div class="cm-dbadges"><span class="cm-badge ' + av.cls + '"><i></i>' + esc(av.label) + "</span>" +
+      (item.available ? '<span class="cm-badge ghost">' + icon("zap", 11) + " " + esc(t("mkt.badge_fast")) + "</span>" : "") + "</div>" +
+    '<div class="cm-delivcard">' +
+      '<div class="bt">' + icon("delivery", 15) + " " + esc(t("mkt.dcard_title")) + "</div>" +
+      "<ul>" +
+        "<li>" + icon("check", 13) + "<span>" + esc(t("mkt.dcard_pay")) + "</span></li>" +
+        "<li>" + icon("check", 13) + "<span>" + esc(t("mkt.dcard_deliv")) + "</span></li>" +
+        "<li>" + icon("check", 13) + "<span>" + esc(t("mkt.dcard_confirm")) + "</span></li>" +
+      "</ul>" +
+    "</div>" +
+    mktCrossHTML(item) +
+    (item.description || specs
+      ? '<section class="cm-sec"><div class="cm-sec-h"><h2>' + esc(t("mkt.desc")) + "</h2></div>" +
+        (item.description ? '<p class="cm-desc">' + esc(item.description).replace(/\n/g, "<br>") + "</p>" : "") +
+        (specs ? '<dl class="cm-specs">' + specs + "</dl>" : "") +
+        "</section>"
+      : "") +
+    mktReviewsHTML(item);
+}
+
+function mktSpecRows(item) {
+  const attrs = item.attributes && typeof item.attributes === "object" ? item.attributes : {};
+  const keys = Object.keys(attrs).filter((k) => String(attrs[k] == null ? "" : attrs[k]).trim());
+  return keys.map((k) => "<dt>" + esc(k) + "</dt><dd>" + esc(String(attrs[k])) + "</dd>").join("");
+}
+
+function mktCrossHTML(item) {
+  const all = (MKT.all || []).filter((x) => Number(x.id) !== Number(item.id));
+  const same = all.filter((x) => String(x.category || "") === String(item.category || ""));
+  const rest = all.filter((x) => same.indexOf(x) < 0);
+  const list = same.concat(rest).slice(0, 8);
+  if (!list.length) return "";
+  return '<section class="cm-sec"><div class="cm-sec-h"><h2>' + esc(t("mkt.cross")) + "</h2></div>" +
+    '<div class="cm-xrow">' + list.map((x) =>
+      '<button type="button" class="cm-xcard" data-act="mkt_open" data-id="' + esc(String(x.id)) + '" data-slug="' + esc((x.store && x.store.slug) || "") + '">' +
+        '<span class="cm-xphoto">' + (x.image ? '<img src="' + esc(x.image) + '" alt="" loading="lazy">' : icon("image", 18)) + "</span>" +
+        '<span class="cm-xbody"><b>' + esc(x.name) + '</b><span class="' + (mktNum(x.price) > 0 ? "" : "agree") + '">' + esc(mktPrice(x.price)) + "</span></span>" +
+      "</button>").join("") + "</div></section>";
+}
+
+function mktReviewsHTML(item) {
+  const reviews = item.reviews || [];
+  const rate = mktNum(item.rating_avg);
+  const rc = mktNum(item.rating_count);
+  return '<section class="cm-sec cm-reviews" id="cm-reviews">' +
+    '<div class="cm-sec-h"><h2>' + esc(t("mkt.reviews_title")) + "</h2>" +
+      (rc > 0 ? '<span class="cm-muted">' + esc(t("mkt.reviews_n", { n: fmtNum(rc) })) + "</span>" : "") + "</div>" +
+    (rc > 0
+      ? '<div class="cm-rsum">' + mktStars(rate, "lg") + "<b>" + esc(mktRatingText(rate)) + "</b></div>"
+      : "") +
+    (reviews.length ? reviews.map(mktReviewHTML).join("") : '<div class="cm-empty-sm">' + esc(t("mkt.reviews_empty")) + "</div>") +
+    mktReviewFormHTML(item) +
+  "</section>";
+}
+
+function mktReviewHTML(r) {
+  return '<div class="cm-rev">' +
+    '<div class="cm-rev-h"><b>' + esc(r.author || t("mkt.customer")) + "</b>" +
+      (r.verified_purchase ? '<span class="cm-tag">' + icon("check", 10) + " " + esc(t("mkt.verified")) + "</span>" : "") +
+      '<span class="spacer"></span>' + mktStars(r.rating) + "</div>" +
+    (r.text ? '<p class="cm-rev-t">' + esc(r.text) + "</p>" : "") +
+    (r.reply ? '<div class="cm-rev-reply"><b>' + esc(t("mkt.owner_reply")) + "</b><span>" + esc(r.reply) + "</span></div>" : "") +
+    '<div class="cm-rev-f"><span class="cm-muted">' + esc(String(r.created_at || "").slice(0, 10)) + "</span>" +
+      '<span class="spacer"></span>' +
+      '<button type="button" class="btn btn-ghost btn-sm" data-act="mkt_report" data-id="' + esc(String(r.id)) + '">' +
+        icon("alert", 12) + esc(MKT.reportSent[r.id] ? t("mkt.reported") : t("mkt.report")) + "</button></div>" +
+  "</div>";
+}
+
+function mktReviewFormHTML(item) {
+  if (MKT.reviewSent === "ok") return '<div class="cm-ok">' + icon("check", 14) + " " + esc(t("mkt.review_ok")) + "</div>";
+  const draft = MKT.reviewDraft || { rating: 5 };
+  return '<div class="cm-form"><b>' + esc(t("mkt.review_form")) + "</b>" +
+    '<p class="cm-note">' + esc(t("mkt.review_hint")) + "</p>" +
+    (MKT.reviewSent ? '<div class="cm-empty-sm">⚠️ ' + esc(MKT.reviewSent) + "</div>" : "") +
+    '<div class="cm-rating" role="group" aria-label="' + esc(t("mkt.rating")) + '">' +
+      [1, 2, 3, 4, 5].map((n) => '<button type="button" data-act="mkt_rate" data-v="' + n + '" class="cm-ratebtn' + (n <= (draft.rating || 5) ? " on" : "") + '" aria-label="' + n + '★">' + icon("star", 16) + "</button>").join("") +
+    "</div>" +
+    '<input class="input" id="cm-rev-name" maxlength="120" placeholder="' + esc(t("mkt.rev_name")) + '" value="' + esc(draft.name || "") + '">' +
+    '<input class="input" id="cm-rev-order" maxlength="24" placeholder="' + esc(t("mkt.rev_order")) + '" value="' + esc(draft.order || "") + '">' +
+    '<textarea class="input" id="cm-rev-text" rows="3" maxlength="2000" placeholder="' + esc(t("mkt.rev_text")) + '">' + esc(draft.text || "") + "</textarea>" +
+    '<button type="button" class="btn btn-primary btn-block" data-act="mkt_review_send" data-pid="' + esc(String(item.id)) + '" data-slug="' + esc((item.store && item.store.slug) || "") + '">' + esc(t("mkt.rev_send")) + "</button>" +
+  "</div>";
+}
+
+function mktBuyInner(item) {
+  const fav = mktFavOn(item.id);
+  const out = !item.available || item.availability === "out";
+  return '<button type="button" class="cm-fav' + (fav ? " on" : "") + '" data-act="mkt_fav" data-id="' + esc(String(item.id)) + '"' +
+      ' aria-pressed="' + (fav ? "true" : "false") + '" aria-label="' + esc(t("mkt.fav")) + '">' + cmIcon("heart", 21) + "</button>" +
+    '<button type="button" class="cm-buy" data-act="mkt_buy" data-id="' + esc(String(item.id)) + '"' + (out ? " disabled" : "") + ">" +
+      esc(out ? t("mkt.out") : t("mkt.buy")) + "</button>";
+}
+
+/* ---------------- buyurtma oynasi ---------------- */
+function mktSheetHTML() {
+  const item = MKT.detail;
+  if (!item) return "";
+  const o = MKT.order;
+  const v = mktSelectedVariant(item);
+  const unit = mktNum(item.price);
+  const total = unit * mktNum(o.qty || 1);
+  return '<div class="modal cm-sheet" role="dialog" aria-modal="true" aria-label="' + esc(t("mkt.order.title")) + '">' +
+    '<div class="modal-h"><div><h3>' + esc(t("mkt.order.title")) + "</h3><p>" + esc(item.name) + "</p></div>" +
+      '<button class="modal-x" data-act="mkt_close" aria-label="' + esc(t("mkt.order.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b">' +
+      (v && mktVariantReal(item) ? '<div class="cm-sheet-row"><span>' + esc(t("mkt.variant")) + "</span><b>" + esc(mktVariantLabel(v)) + "</b></div>" : "") +
+      '<div class="cm-qty"><span>' + esc(t("mkt.order.qty")) + "</span>" +
+        '<button type="button" class="cm-qbtn" data-act="mkt_qty" data-v="-1" aria-label="−">−</button>' +
+        "<b>" + esc(String(o.qty || 1)) + "</b>" +
+        '<button type="button" class="cm-qbtn" data-act="mkt_qty" data-v="1" aria-label="+">+</button>' +
+        '<span class="spacer"></span><b class="cm-price' + mktPriceCls(unit) + '">' + esc(unit > 0 ? fmtMoney(total) : t("mkt.agree")) + "</b></div>" +
+      '<label class="cm-field"><span>' + esc(t("mkt.order.name")) + '</span><input class="input" id="cm-oname" maxlength="120" autocomplete="name" value="' + esc(o.name) + '"></label>' +
+      '<label class="cm-field"><span>' + esc(t("mkt.order.phone")) + '</span><input class="input" id="cm-ophone" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="+998 __ ___ __ __" value="' + esc(o.phone) + '"></label>' +
+      '<label class="cm-field"><span>' + esc(t("mkt.order.addr")) + '</span><input class="input" id="cm-oaddr" maxlength="400" autocomplete="street-address" value="' + esc(o.address) + '"></label>' +
+      (o.err ? '<div class="cm-empty-sm">⚠️ ' + esc(o.err) + "</div>" : "") +
+      '<p class="cm-note">' + esc(t("mkt.order.note")) + "</p>" +
+    "</div>" +
+    '<div class="modal-f"><button class="btn btn-primary btn-block" data-act="mkt_order_send" data-id="' + esc(String(item.id)) + '"' + (o.busy ? " disabled" : "") + ">" +
+      esc(o.busy ? t("mkt.order.busy") : t("mkt.order.send")) + "</button></div>" +
+  "</div>";
+}
+
+function mktSheetDoneHTML() {
+  const o = MKT.order;
+  return '<div class="modal cm-sheet" role="dialog" aria-modal="true" aria-label="' + esc(t("mkt.order.done")) + '">' +
+    '<div class="modal-h"><div><h3>' + esc(t("mkt.order.done")) + "</h3></div>" +
+      '<button class="modal-x" data-act="mkt_close" aria-label="' + esc(t("mkt.order.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b"><div class="cm-okbox">' + icon("check", 20) +
+      "<span>" + esc(t("mkt.order.ok", { code: o.code })) + "</span></div>" +
+      '<p class="cm-note">' + esc(t("mkt.order.note")) + "</p></div>" +
+    '<div class="modal-f"><button class="btn btn-ghost btn-block" data-act="mkt_close">' + esc(t("mkt.order.close")) + "</button></div>" +
+  "</div>";
+}
+
+function mktField(id, fallback) {
+  const el = document.getElementById(id);
+  return ((el && el.value) != null ? String(el.value) : (fallback || "")).trim();
+}
+
+/* ---------------- bo'yash (joyida, lipillashsiz) ---------------- */
+function mktPaintTabs() {
+  const el = document.getElementById("cm-tabs");
+  if (el) el.innerHTML = mktTabsInner();
+}
+function mktPaintChips() {
+  const el = document.getElementById("cm-chips");
+  if (el) el.innerHTML = mktChipsInner() + mktKidsInner();
+}
+function mktPaintGrid() {
+  const el = document.getElementById("cm-grid");
+  if (el) el.innerHTML = mktGridInner();
+}
+function mktPaintDetail() {
+  const item = MKT.detail;
+  if (!item) return;
+  const body = document.getElementById("cm-dbody");
+  if (body) body.innerHTML = mktDetailBodyHTML(item);
+  const bar = document.getElementById("cm-buybar-in");
+  if (bar) bar.innerHTML = mktBuyInner(item);
+  const heart = document.querySelector(".cm-top .cm-heart");
+  if (heart) heart.classList.toggle("on", mktFavs().length > 0);
+}
+
+function mktPaintAny() {
+  if (mktRoute()) { ecoPaintPubMarket(); return; }
+  mktPaintTabs();
+  mktPaintChips();
+  mktPaintGrid();
+}
+
+/* ---------------- sahifa chizish ---------------- */
 function ecoPaintPubMarket() {
   if (!ecoPubMarketRoute()) return false;
   const host = document.getElementById("app");
   if (!host) return true;
-  host.innerHTML = mktHTML();
   document.body.setAttribute("data-page", "market");
   document.body.setAttribute("data-admin", "0");
-  document.documentElement.lang = (state && state.lang) || "uz";
-  document.title = "SAVRIX — " + t("mkt.title");
-  if (!MKT.ready && !MKT.loading) mktBoot();
+  document.documentElement.lang = mktLang();
+  document.title = "SAVRIX — " + t("mkt.brand");
+  const route = mktRoute();
+  if (route) {
+    host.innerHTML = mktDetailPage(route);
+    mktBindDetail();
+    mktEnsureDetail(route);
+  } else {
+    MKT.order.open = false;
+    host.innerHTML = mktListPage();
+    mktBindList();
+    if (!MKT.booted && !MKT.booting) mktBoot();
+  }
+  return true;
+}
+
+/* Manzil o'zgardi (ro'yxat <-> mahsulot, brauzer «orqaga»): sahifani qayta chizamiz */
+function mktOnHash() {
+  if (!ecoPubMarketRoute()) return;
+  MKT.savedOpen = false;
+  ecoPaintPubMarket();
+}
+
+function mktBindList() {
   const photo = document.getElementById("mkt-photo");
   if (photo && !photo.dataset.bound) {
     photo.dataset.bound = "1";
     photo.addEventListener("change", mktPhotoPicked);
   }
-  return true;
+  const q = document.getElementById("cm-q");
+  if (q && !q.dataset.bound) {
+    q.dataset.bound = "1";
+    q.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        mktDoSearch();
+      }
+    });
+  }
 }
 
-/* Rasm orqali qidiruv — mijoz telefonidagi rasmni yuboradi (25-topshiriq) */
-function mktPhotoPicked(e) {
+function mktBindDetail() {
+  const track = document.getElementById("cm-gtrack");
+  if (!track || track.dataset.bound) return;
+  track.dataset.bound = "1";
+  let raf = 0;
+  track.addEventListener("scroll", () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const w = track.clientWidth || 1;
+      const idx = Math.round(track.scrollLeft / w);
+      const dots = track.parentElement ? track.parentElement.querySelectorAll(".cm-gdot") : [];
+      dots.forEach((d, i) => d.classList.toggle("on", i === idx));
+      MKT.galleryIdx = idx;
+    });
+  }, { passive: true });
+}
+
+async function mktEnsureDetail(route) {
+  const key = route.slug + ":" + route.id;
+  if (MKT.detailBusy && MKT.detailKey === key) return;
+  if (MKT.detailKey === key && (MKT.detail || MKT.detailErr)) return;
+  MKT.detailKey = key;
+  MKT.detailBusy = true;
+  MKT.detail = null;
+  MKT.detailErr = "";
+  MKT.galleryIdx = 0;
+  MKT.optOpen = false;
+  MKT.sel = null;
+  MKT.reviewSent = "";
+  MKT.reviewDraft = { rating: 5, name: "", order: "", text: "" };
+  try {
+    const data = await mktApi("/api/v1/public/stores/" + encodeURIComponent(route.slug) + "/products/" + encodeURIComponent(route.id));
+    MKT.detail = data;
+    MKT.sel = null;
+    const first = mktSelectedVariant(data);
+    MKT.sel = first ? Number(first.id) : null;
+  } catch (e) {
+    MKT.detailErr = (e && e.message) || String(e);
+  }
+  MKT.detailBusy = false;
+  if (mktRoute()) ecoPaintPubMarket();
+}
+
+/* ---------------- amallar ---------------- */
+function mktHome() {
+  if (MKT.savedOpen) { MKT.savedOpen = false; ecoPaintPubMarket(); return; }
+  try { location.hash = "#/"; } catch (e) {}
+  if (typeof render === "function") render();
+}
+
+function mktBackToList() {
+  MKT.detail = null;
+  MKT.detailKey = "";
+  MKT.detailErr = "";
+  try { history.replaceState(null, "", "#/market"); } catch (e) { location.hash = "#/market"; }
+  ecoPaintPubMarket();
+}
+
+function mktOpenProduct(slug, id) {
+  const hash = mktProductHash(slug, id);
+  MKT.savedOpen = false;
+  if (location.hash !== hash) {
+    try { history.pushState(null, "", hash); } catch (e) { location.hash = hash; }
+  }
+  ecoPaintPubMarket();
+  window.scrollTo(0, 0);
+}
+
+function mktShare() {
+  const item = MKT.detail;
+  const route = mktRoute();
+  const url = location.origin + location.pathname + (route ? mktProductHash(route.slug, route.id) : "#/market");
+  const title = item ? item.name + " — SAVRIX" : "SAVRIX Bozor";
+  if (navigator.share) {
+    navigator.share({ title: title, text: title, url: url }).catch(() => {});
+    return;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => toast(t("mkt.share_ok"))).catch(() => {});
+    return;
+  }
+  try { window.prompt(t("mkt.share"), url); } catch (e) {}
+}
+
+async function mktDoSearch() {
+  const el = document.getElementById("cm-q");
+  MKT.q = ((el && el.value) || "").trim();
+  MKT.imgNote = "";
+  MKT.savedOpen = false;
+  /* Qidiruv butun bozordan izlaydi (Coupang kabi): tanlangan bo'lim tozalanadi,
+     aks holda «Texnika» tanlanganda boshqa bo'limdagi mahsulot topilmasdi. */
+  if (MKT.q) {
+    MKT.cat = "all";
+    MKT.sub = "";
+    MKT.kids = [];
+    MKT.deals = false;
+    mktPaintTabs();
+    mktPaintChips();
+  }
+  await mktLoadGrid();
+  const grid = document.getElementById("cm-grid");
+  if (grid && grid.scrollIntoView) grid.scrollIntoView({ block: "start", behavior: "smooth" });
+}
+
+async function mktSwitchTab(id) {
+  if (MKT.cat === id) return;
+  MKT.cat = id;
+  MKT.sub = "";
+  MKT.kids = [];
+  MKT.deals = false;
+  mktPaintTabs();
+  mktPaintChips();
+  await Promise.all([mktLoadGrid(), mktLoadKids()]);
+}
+
+async function mktPhotoPicked(e) {
   const file = e.target && e.target.files && e.target.files[0];
   if (!file) return;
   if (file.size > 6 * 1024 * 1024) { toast(t("mkt.photo_big"), "err"); return; }
   const reader = new FileReader();
   reader.onload = async () => {
-    MKT.step = 3;
-    MKT.loading = true;
-    MKT.error = "";
-    MKT.items = [];
-    MKT.total = 0;
-    mktRepaint();
+    MKT.imgNote = t("mkt.photo_working");
+    MKT.gridLoading = true;
+    mktPaintGrid();
     try {
       const res = await fetch(API_BASE + "/api/v1/public/market/image-search", {
         method: "POST",
@@ -25453,440 +26671,241 @@ function mktPhotoPicked(e) {
       });
       const data = await res.json();
       if (!res.ok) throw new Error((data && data.error && data.error.message) || "error");
-      MKT.items = data.items || [];
-      MKT.total = Number(data.total || MKT.items.length);
-      MKT.photoReply = data.reply || "";
+      MKT.items = (data && data.items) || [];
+      MKT.rtotal = Number((data && data.total) || MKT.items.length);
+      MKT.imgNote = t("mkt.photo_found", { n: fmtNum(MKT.rtotal) });
+      MKT.cat = "all";
+      MKT.sub = "";
+      MKT.q = "";
+      MKT.deals = false;
+      mktPaintTabs();
+      mktPaintChips();
     } catch (err) {
-      MKT.error = err.message || String(err);
+      MKT.imgNote = "";
+      toast((err && err.message) || String(err), "err");
     }
-    MKT.loading = false;
-    mktRepaint();
+    MKT.gridLoading = false;
+    mktPaintGrid();
   };
   reader.readAsDataURL(file);
-}
-
-async function mktBoot() {
-  MKT.loading = true;
-  try {
-    const data = await mktApi("/api/v1/public/market/categories?lang=" + encodeURIComponent(mktLang()));
-    MKT.cats = data.items || [];
-    MKT.ready = true;
-  } catch (e) {
-    MKT.error = e.message || String(e);
-  } finally {
-    MKT.loading = false;
-  }
-  mktRepaint();
-}
-
-function mktLang() { return (state && state.lang) || "uz"; }
-
-function mktRepaint() {
-  if (!ecoPubMarketRoute()) return;
-  const host = document.getElementById("app");
-  if (!host) return;
-  host.innerHTML = mktHTML();
-}
-
-/* ---------------- ko'rinish ---------------- */
-function mktHead() {
-  const lang = mktLang();
-  return '<header class="shop-top"><div class="shop-brand">SAVRIX</div>' +
-    '<div class="lang-seg">' + [["uz", "O'zb"], ["en", "EN"], ["ru", "РУС"]].map((l) =>
-      '<button data-act="lang" data-lang="' + l[0] + '" class="' + (lang === l[0] ? "on" : "") + '">' + l[1] + "</button>").join("") +
-    "</div></header>";
-}
-
-function mktHTML() {
-  return '<div class="shop-wrap mkt-wrap">' + mktHead() +
-    '<section class="mkt-hero">' +
-      '<span class="mkt-hero-kicker">' + icon("search", 12) + esc(t("mkt.kicker")) + "</span>" +
-      "<h1>" + esc(t("mkt.title")) + "</h1>" +
-      "<p>" + esc(t("mkt.sub")) + "</p>" +
-      '<div class="mkt-search">' +
-        '<input class="input" id="mkt-q" maxlength="100" value="' + esc(MKT.q) + '" placeholder="' + esc(t("mkt.ph")) + '" aria-label="' + esc(t("mkt.ph")) + '">' +
-        '<button class="btn btn-primary" data-act="mkt_search">' + icon("search", 15) + esc(t("mkt.search")) + "</button>" +
-      "</div>" +
-      '<div class="mkt-search-foot">' +
-        '<label class="btn btn-ghost btn-sm mkt-photo">' + icon("image", 14) + esc(t("mkt.photo")) +
-          '<input type="file" id="mkt-photo" accept="image/*" hidden></label>' +
-        '<span class="tiny muted">' + esc(t("mkt.photo_note")) + "</span>" +
-      "</div>" +
-    "</section>" +
-    mktWizardHTML() +
-    mktResultsHTML() +
-    '<p class="tiny muted mkt-foot">' + icon("shield", 12) + " " + esc(t("mkt.foot")) + "</p>" +
-  "</div>";
-}
-
-function mktCatLabel(id) { return t("mkt.cat." + id); }
-function mktSubLabel(id) { return t("mkt.sub." + id); }
-function mktAnswerLabel(qid, val) { return t("mkt.a." + qid + "." + val); }
-
-function mktQuestions(cat) {
-  if (cat === "clothing") {
-    return [
-      { id: "for_whom", chips: ["men", "women", "kids"] },
-      { id: "style", chips: ["sport", "classic", "casual", "street"] },
-      { id: "size", chips: ["S", "M", "L", "XL", "42", "43"] },
-      { id: "color", chips: ["black", "white", "blue", "red"] },
-      { id: "budget", chips: [0, 1, 2, 3] }
-    ];
-  }
-  if (cat === "electronics") {
-    return [
-      { id: "kind", chips: ["phone", "laptop", "appliance", "accessory"] },
-      { id: "brand", chips: ["samsung", "apple", "xiaomi", "artel", "other"] },
-      { id: "budget", chips: [0, 1, 2, 3] }
-    ];
-  }
-  return [
-    { id: "budget", chips: [0, 1, 2, 3] },
-    { id: "color", chips: ["black", "white", "blue", "red"] }
-  ];
-}
-
-function mktChip(lab, on, attrs) {
-  return '<button type="button" class="mkt-chip' + (on ? " on" : "") + '" ' + attrs + ' aria-pressed="' + (on ? "true" : "false") + '">' + esc(lab) + "</button>";
-}
-
-function mktWizardHTML() {
-  if (!MKT.cat) {
-    const cats = MKT.cats.length ? MKT.cats : [];
-    let body;
-    if (!MKT.ready && MKT.loading) body = '<div class="eco-empty">…</div>';
-    else if (MKT.error && !MKT.ready) body = '<div class="eco-empty">⚠️ ' + esc(MKT.error) + "</div>";
-    else {
-      body = '<div class="mkt-cats">' + cats.map((c) =>
-        '<button type="button" class="mkt-cat" data-act="mkt_cat" data-id="' + esc(c.id) + '">' +
-          '<span class="mkt-cat-ic">' + icon(mktCatIcon(c.id), 18) + "</span>" +
-          "<b>" + esc(c.label) + "</b>" +
-          '<span class="tiny muted">' + esc((c.children || []).slice(0, 4).map((x) => x.label).join(" · ") || t("mkt.all_hint")) + "</span>" +
-        "</button>").join("") +
-        '<button type="button" class="mkt-cat mkt-cat-all" data-act="mkt_cat" data-id="all">' +
-          '<span class="mkt-cat-ic">' + icon("grid", 18) + "</span><b>" + esc(t("mkt.cat.all")) + "</b>" +
-          '<span class="tiny muted">' + esc(t("mkt.all_hint")) + "</span></button>" +
-      "</div>";
-    }
-    return '<section class="mkt-card"><div class="mkt-card-h"><span class="mkt-step">1</span><div>' +
-      "<h2>" + esc(t("mkt.s1.title")) + "</h2><p>" + esc(t("mkt.s1.sub")) + "</p></div></div>" + body + "</section>";
-  }
-
-  const questions = mktQuestions(MKT.cat);
-  const answered = questions.filter((q) => MKT.answers[q.id] != null && MKT.answers[q.id] !== "").length;
-  return '<section class="mkt-card"><div class="mkt-card-h"><span class="mkt-step">1</span><div>' +
-      "<h2>" + esc(mktCatLabel(MKT.cat)) + "</h2><p>" + esc(t("mkt.s1.picked")) + "</p></div>" +
-      '<span class="spacer"></span><button class="btn btn-ghost btn-sm" data-act="mkt_reset">' + icon("refresh", 13) + esc(t("mkt.reset")) + "</button></div>" +
-      '<div class="mkt-chips">' + ((MKT.cats.find((c) => c.id === MKT.cat) || {}).children || []).map((x) =>
-        mktChip(x.label, MKT.sub === x.id, 'data-act="mkt_sub" data-id="' + esc(x.id) + '"')).join("") +
-        mktChip(t("mkt.cat.all"), !MKT.sub, 'data-act="mkt_sub" data-id=""') + "</div></section>" +
-    '<section class="mkt-card"><div class="mkt-card-h"><span class="mkt-step">2</span><div>' +
-      "<h2>" + esc(t("mkt.s2.title")) + "</h2><p>" + esc(t("mkt.s2.sub")) + "</p></div>" +
-      '<span class="spacer"></span><span class="chip slate">' + esc(t("mkt.s2.count", { n: answered, total: questions.length })) + "</span></div>" +
-      questions.map((q) => {
-        const val = MKT.answers[q.id];
-        return '<div class="mkt-q"><b>' + esc(t("mkt.q." + q.id)) + "</b><div class=\"mkt-chips\">" +
-          q.chips.map((chip) => {
-            const label = q.id === "budget" ? (MKT_BUDGETS[chip] ? t("mkt.budget." + chip) : t("mkt.budget.any")) : mktAnswerLabel(q.id, chip);
-            const on = q.id === "budget" ? (val === chip) : (val === String(chip));
-            return mktChip(label, on, 'data-act="mkt_answer" data-q="' + q.id + '" data-v="' + esc(String(chip)) + '"');
-          }).join("") + "</div></div>";
-      }).join("") +
-      '<div class="mkt-go"><button class="btn btn-primary btn-block" data-act="mkt_show">' + icon("search", 15) + esc(t("mkt.show")) + "</button></div>" +
-    "</section>";
-}
-
-function mktCatIcon(id) {
-  return id === "clothing" ? "products" : id === "electronics" ? "phone" : id === "beauty" ? "star"
-    : id === "home" ? "home" : id === "sport" ? "trend" : "grid";
-}
-
-function mktStars(avg) {
-  const value = Math.round(Number(avg || 0) * 2) / 2;
-  let out = '<span class="mkt-stars" aria-label="' + esc(String(avg || 0)) + ' / 5">';
-  for (let i = 1; i <= 5; i += 1) {
-    out += '<i class="' + (value >= i ? "on" : value >= i - 0.5 ? "half" : "") + '">' + icon("star", 11) + "</i>";
-  }
-  return out + "</span>";
-}
-
-function mktPriceHTML(item) {
-  if (!item.price_dropped || !item.previous_price) {
-    /* narx ko'tarilganda ham, o'zgarmaganda ham — faqat joriy narx */
-    return '<div class="eco-price">' + ecoMoney(item.price) + "</div>";
-  }
-  return '<div class="eco-price mkt-drop-price">' +
-    '<span class="mkt-old">' + ecoMoney(item.previous_price) + "</span> → <b>" + ecoMoney(item.price) + "</b>" +
-    (item.price_drop_percent ? '<span class="mkt-drop">↓ ' + esc(t("mkt.dropped")) + " · −" + esc(String(Math.round(Number(item.price_drop_percent)))) + "%</span>" : '<span class="mkt-drop">↓ ' + esc(t("mkt.dropped")) + "</span>") +
-    "</div>";
-}
-
-function mktCard(item) {
-  const img = item.image
-    ? '<img class="eco-pimg" src="' + esc(item.image) + '" alt="" loading="lazy">'
-    : '<div class="eco-pimg eco-pimg-ph">' + icon("image", 26) + "</div>";
-  const rating = Number(item.rating_avg || 0);
-  return '<article class="eco-prod mkt-prod" data-act="mkt_open" data-id="' + item.id + '" data-slug="' + esc(item.store && item.store.slug || "") + '" role="button" tabindex="0">' + img +
-    '<div class="eco-pbody"><b>' + esc(item.name) + "</b>" +
-      '<div class="tiny muted mkt-store">' + icon("pin", 10) + " " + esc((item.store && item.store.name) || "") + "</div>" +
-      mktPriceHTML(item) +
-      '<div class="mkt-meta">' +
-        (rating > 0 ? mktStars(rating) + '<span class="tiny">' + esc(String(rating).replace(".0", "")) + " (" + item.rating_count + ")</span>" : '<span class="tiny muted">' + esc(t("mkt.no_rating")) + "</span>") +
-      "</div>" +
-      '<div class="mkt-meta"><span class="tiny muted">' + icon("check", 10) + " " + esc(t("mkt.sold", { n: fmtNum(item.sold_count || 0) })) + "</span>" +
-        '<span class="spacer"></span><span class="chip ' + (item.available ? "green" : "slate") + '"><i></i>' + esc(item.available ? t("mkt.in_stock") : t("mkt.out")) + "</span></div>" +
-      '<button class="btn btn-soft btn-sm mkt-open" data-act="mkt_open" data-id="' + item.id + '" data-slug="' + esc(item.store && item.store.slug || "") + '">' + esc(t("mkt.open")) + "</button>" +
-    "</div></article>";
-}
-
-function mktResultsHTML() {
-  if (MKT.step < 3) return "";
-  if (MKT.loading) return '<section class="mkt-card"><div class="eco-empty">' + esc(t("mkt.working")) + "</div></section>";
-  const summary = Object.keys(MKT.answers)
-    .filter((k) => MKT.answers[k] != null && MKT.answers[k] !== "")
-    .map((k) => (k === "budget" ? (MKT_BUDGETS[MKT.answers[k]] ? t("mkt.budget." + MKT.answers[k]) : "") : mktAnswerLabel(k, MKT.answers[k])))
-    .filter(Boolean);
-  return '<section class="mkt-card"><div class="mkt-card-h"><span class="mkt-step">3</span><div>' +
-      "<h2>" + esc(t("mkt.s3.title")) + "</h2>" +
-      "<p>" + esc(t("mkt.s3.sub", { n: fmtNum(MKT.total) })) + "</p></div>" +
-      '<span class="spacer"></span><button class="btn btn-ghost btn-sm" data-act="mkt_back">' + icon("chevleft", 13) + esc(t("mkt.back")) + "</button></div>" +
-    (summary.length ? '<div class="mkt-chips mkt-summary">' + summary.map((x) => '<span class="chip slate">' + esc(x) + "</span>").join("") + "</div>" : "") +
-    (MKT.error ? '<div class="eco-empty">⚠️ ' + esc(MKT.error) + "</div>" : "") +
-    (MKT.items.length
-      ? '<div class="eco-grid">' + MKT.items.map(mktCard).join("") + "</div>"
-      : '<div class="eco-empty">' + esc(t("mkt.empty")) + "</div>") +
-    "</section>";
-}
-
-/* ---------------- mahsulot oynasi: reyting, sharhlar, narx ---------------- */
-function mktDetailHTML() {
-  const item = MKT.detail;
-  if (!item) return '<div class="modal" role="dialog" aria-modal="true"><div class="modal-b">' + (MKT.detailLoading ? "…" : "⚠️") + "</div></div>";
-  const img = item.image
-    ? '<img class="mkt-d-img" src="' + esc(item.image) + '" alt="">'
-    : '<div class="mkt-d-img mkt-d-ph">' + icon("image", 34) + "</div>";
-  const reviews = item.reviews || [];
-  const rating = Number(item.rating_avg || 0);
-  return '<div class="modal mkt-detail" role="dialog" aria-modal="true" aria-label="' + esc(item.name) + '">' +
-    '<div class="modal-h"><div><h3>' + esc(item.name) + "</h3><p>" + esc((item.store && item.store.name) || "") + "</p></div>" +
-      '<button class="modal-x" data-act="mkt_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
-    '<div class="modal-b">' +
-      '<div class="mkt-d-top">' + img + '<div class="mkt-d-info">' +
-        mktPriceHTML(item) +
-        '<div class="mkt-meta">' + (rating > 0 ? mktStars(rating) + '<span class="tiny">' + esc(String(rating).replace(".0", "")) + " · " + esc(t("mkt.reviews_n", { n: item.rating_count || 0 })) + "</span>" : '<span class="tiny muted">' + esc(t("mkt.no_rating")) + "</span>") + "</div>" +
-        '<div class="mkt-meta"><span class="chip ' + (item.available ? "green" : "slate") + '"><i></i>' + esc(item.available ? t("mkt.in_stock") : t("mkt.out")) + "</span>" +
-          '<span class="chip slate">' + esc(t("mkt.sold", { n: fmtNum(item.sold_count || 0) })) + "</span></div>" +
-        (item.description ? '<p class="tiny muted mkt-d-desc">' + esc(String(item.description).slice(0, 400)) + "</p>" : "") +
-      "</div></div>" +
-      '<div class="mkt-d-rev-h"><b>' + esc(t("mkt.reviews_title")) + "</b><span class=\"chip slate\">" + esc(fmtNum(reviews.length)) + "</span></div>" +
-      (reviews.length ? reviews.map(mktReviewHTML).join("") : '<div class="eco-empty">' + esc(t("mkt.reviews_empty")) + "</div>") +
-      mktReviewFormHTML(item) +
-    "</div>" +
-    '<div class="modal-f"><button class="btn btn-ghost" data-act="mkt_close">' + esc(t("c.close")) + "</button></div></div>";
-}
-
-function mktReviewHTML(r) {
-  return '<div class="mkt-rev">' +
-    '<div class="mkt-rev-h"><b>' + esc(r.author || "Mijoz") + "</b>" +
-      (r.verified_purchase ? '<span class="chip green"><i></i>' + esc(t("mkt.verified")) + "</span>" : "") +
-      '<span class="spacer"></span>' + mktStars(r.rating) + "</div>" +
-    (r.text ? '<p class="mkt-rev-t">' + esc(r.text) + "</p>" : "") +
-    (r.reply ? '<div class="mkt-rev-reply"><b>' + esc(t("mkt.owner_reply")) + "</b><span>" + esc(r.reply) + "</span></div>" : "") +
-    '<div class="mkt-rev-f"><span class="tiny muted">' + esc(String(r.created_at || "").slice(0, 10)) + "</span>" +
-      '<span class="spacer"></span><button class="btn btn-ghost btn-sm" data-act="mkt_report" data-id="' + r.id + '">' + icon("alert", 12) + esc(MKT.reportSent[r.id] ? t("mkt.reported") : t("mkt.report")) + "</button></div>" +
-    "</div>";
-}
-
-function mktReviewFormHTML(item) {
-  if (MKT.reviewSent === "ok") return '<div class="mkt-ok">' + icon("check", 14) + " " + esc(t("mkt.review_ok")) + "</div>";
-  return '<div class="mkt-form" id="mkt-review-form"><b>' + esc(t("mkt.review_form")) + "</b>" +
-    '<p class="tiny muted">' + esc(t("mkt.review_hint")) + "</p>" +
-    (MKT.reviewSent ? '<div class="eco-empty">⚠️ ' + esc(MKT.reviewSent) + "</div>" : "") +
-    '<div class="mkt-rating" role="group" aria-label="' + esc(t("mkt.rating")) + '">' +
-      [5, 4, 3, 2, 1].map((n) => '<button type="button" data-act="mkt_rate" data-v="' + n + '" class="mkt-rate' + ((MKT.reviewDraft || {}).rating === n ? " on" : "") + '" aria-label="' + n + '★">' + icon("star", 16) + "</button>").join("") +
-    "</div>" +
-    '<input class="input" id="mkt-rev-name" maxlength="120" placeholder="' + esc(t("mkt.rev_name")) + '" value="' + esc((MKT.reviewDraft || {}).name || "") + '">' +
-    '<input class="input" id="mkt-rev-order" maxlength="24" placeholder="' + esc(t("mkt.rev_order")) + '" value="' + esc((MKT.reviewDraft || {}).order || "") + '">' +
-    '<textarea class="input" id="mkt-rev-text" rows="3" maxlength="2000" placeholder="' + esc(t("mkt.rev_text")) + '">' + esc((MKT.reviewDraft || {}).text || "") + "</textarea>" +
-    '<button class="btn btn-primary btn-block" data-act="mkt_review_send" data-pid="' + item.id + '" data-slug="' + esc(item.store && item.store.slug || "") + '">' + esc(t("mkt.rev_send")) + "</button>" +
-  "</div>";
-}
-
-function mktOpenDetail(id, slug) {
-  MKT.detailLoading = true;
-  MKT.detail = null;
-  MKT.reviewSent = "";
-  MKT.reviewDraft = { rating: 5, name: "", order: "", text: "" };
-  openModal('<div class="modal" role="dialog" aria-modal="true"><div class="modal-b"><div class="eco-empty">…</div></div></div>');
-  (async () => {
-    try {
-      const data = await mktApi("/api/v1/public/stores/" + encodeURIComponent(slug) + "/products/" + encodeURIComponent(id));
-      MKT.detail = data;
-    } catch (e) {
-      MKT.detail = { error: e.message || String(e), reviews: [] };
-    }
-    MKT.detailLoading = false;
-    refreshModal(mktDetailHTML());
-  })();
-}
-
-/* ---------------- amallar ---------------- */
-async function mktLoadResults() {
-  const params = new URLSearchParams();
-  const answers = MKT.answers || {};
-  const cat = MKT.cat === "all" ? "" : (MKT.cat || "");
-  if (cat) params.set("category", cat);
-  const word = mktPrimaryWord();
-  if (word) params.set("q", word);
-  if (answers.color) params.set("color", MKT_WORDS.color[answers.color] || "");
-  if (answers.size) params.set("size", String(answers.size));
-  if (answers.budget != null && MKT_BUDGETS[answers.budget]) params.set("max_price", String(MKT_BUDGETS[answers.budget]));
-  params.set("limit", "30");
-  MKT.loading = true;
-  MKT.step = 3;
-  MKT.error = "";
-  mktRepaint();
-  let data = null;
-  try {
-    data = await mktApi("/api/v1/public/market/search?" + params.toString());
-    /* Mos mahsulot chiqmasa — filtrlarni birma-bir yengillashtiramiz (avval
-       qidiruv so'zi, keyin o'lcham/rang), mijoz bo'sh ekran ko'rmasin. */
-    for (const drop of ["q", "size", "color"]) {
-      if (data.items.length || !params.get(drop)) continue;
-      params.delete(drop);
-      data = await mktApi("/api/v1/public/market/search?" + params.toString());
-    }
-  } catch (e) {
-    MKT.error = e.message || String(e);
-    data = { items: [], total: 0 };
-  }
-  MKT.items = data.items || [];
-  MKT.total = Number(data.total || MKT.items.length);
-  MKT.loading = false;
-  mktRepaint();
-  const box = document.querySelector(".mkt-results-anchor");
-  if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
+  e.target.value = "";
 }
 
 async function mktAct(act, el) {
-  if (act === "mkt_cat") {
-    MKT.cat = el.getAttribute("data-id");
-    MKT.sub = null;
-    MKT.answers = {};
-    MKT.step = 2;
+  if (act === "mkt_home") { mktHome(); return; }
+  if (act === "mkt_lang") {
+    const order = ["uz", "ru", "en"];
+    const next = order[(order.indexOf(mktLang()) + 1) % order.length];
+    MKT.booted = false;
+    MKT.booting = false;
+    MKT.tabs = null;
+    MKT.meta = [];
+    MKT.kids = [];
+    MKT.all = [];
     MKT.items = [];
     MKT.total = 0;
-    mktRepaint();
+    MKT.rtotal = 0;
+    MKT.q = "";
+    MKT.imgNote = "";
+    MKT.detail = null;
+    MKT.detailKey = "";
+    MKT.detailErr = "";
+    if (typeof setLang === "function") setLang(next);
+    else ecoPaintPubMarket();
     return;
   }
+  if (act === "mkt_saved") { MKT.savedOpen = true; ecoPaintPubMarket(); return; }
+  if (act === "mkt_back") { mktBackToList(); return; }
+  if (act === "mkt_tab") { await mktSwitchTab(el.getAttribute("data-id") || "all"); return; }
   if (act === "mkt_sub") {
-    MKT.sub = el.getAttribute("data-id") || null;
-    mktRepaint();
+    const id = el.getAttribute("data-id") || "";
+    MKT.sub = MKT.sub === id ? "" : id;
+    mktPaintChips();
+    await mktLoadGrid();
     return;
   }
-  if (act === "mkt_answer") {
-    const qid = el.getAttribute("data-q");
-    const raw = el.getAttribute("data-v");
-    const value = qid === "budget" ? Number(raw) : raw;
-    MKT.answers[qid] = MKT.answers[qid] === value ? null : value;
-    mktRepaint();
+  if (act === "mkt_deals") { MKT.deals = !MKT.deals; mktPaintChips(); mktPaintGrid(); return; }
+  if (act === "mkt_sort") {
+    const v = el.getAttribute("data-v") || "relevance";
+    MKT.sort = MKT.sort === v ? "relevance" : v;
+    mktPaintChips();
+    await mktLoadGrid();
     return;
   }
-  if (act === "mkt_reset") {
-    MKT.cat = null; MKT.sub = null; MKT.answers = {}; MKT.step = 1; MKT.items = []; MKT.total = 0; MKT.error = "";
-    mktRepaint();
-    return;
-  }
-  if (act === "mkt_back") {
-    MKT.step = 2;
-    mktRepaint();
-    return;
-  }
-  if (act === "mkt_show") {
-    await mktLoadResults();
-    return;
-  }
-  if (act === "mkt_search") {
-    const q = ((document.getElementById("mkt-q") || {}).value || "").trim();
-    MKT.q = q;
-    if (!q) { toast(t("mkt.need_q"), "warn"); return; }
-    MKT.cat = null; MKT.sub = null; MKT.answers = {}; MKT.step = 3;
-    MKT.loading = true; MKT.error = "";
-    mktRepaint();
-    try {
-      const data = await mktApi("/api/v1/public/market/search?q=" + encodeURIComponent(q) + "&limit=30");
-      MKT.items = data.items || [];
-      MKT.total = Number(data.total || MKT.items.length);
-    } catch (e) {
-      MKT.error = e.message || String(e);
-      MKT.items = [];
-      MKT.total = 0;
-    }
-    MKT.loading = false;
-    mktRepaint();
+  if (act === "mkt_search") { await mktDoSearch(); return; }
+  if (act === "mkt_clear") { MKT.imgNote = ""; await mktLoadGrid(); return; }
+  if (act === "mkt_retry") {
+    MKT.error = "";
+    MKT.gridErr = "";
+    MKT.booted = false;
+    MKT.booting = false;
+    mktPaintGrid();
+    mktBoot();
     return;
   }
   if (act === "mkt_open") {
-    mktOpenDetail(el.getAttribute("data-id"), el.getAttribute("data-slug") || "");
+    const slug = el.getAttribute("data-slug") || (MKT.detail && MKT.detail.store && MKT.detail.store.slug) || "";
+    const id = el.getAttribute("data-id") || "";
+    if (slug && id) mktOpenProduct(slug, id);
+    return;
+  }
+  if (act === "mkt_store") {
+    const slug = el.getAttribute("data-slug") || "";
+    if (slug) location.hash = "#/shop/" + slug;
+    return;
+  }
+  if (act === "mkt_gdot") {
+    const track = document.getElementById("cm-gtrack");
+    const i = Number(el.getAttribute("data-v") || 0);
+    if (track) track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
+    return;
+  }
+  if (act === "mkt_share") { mktShare(); return; }
+  if (act === "mkt_fav") {
+    mktToggleFav(el.getAttribute("data-id"));
+    mktPaintDetail();
+    return;
+  }
+  if (act === "mkt_opt") { MKT.optOpen = !MKT.optOpen; mktPaintDetail(); return; }
+  if (act === "mkt_variant") {
+    MKT.sel = Number(el.getAttribute("data-id"));
+    MKT.optOpen = false;
+    mktPaintDetail();
+    return;
+  }
+  if (act === "mkt_buy") {
+    const item = MKT.detail;
+    if (!item) return;
+    if (!item.available || item.availability === "out") { toast(t("mkt.out"), "warn"); return; }
+    MKT.order = { open: true, name: MKT.order.name, phone: MKT.order.phone, address: MKT.order.address, qty: MKT.order.qty || 1, busy: false, code: "", err: "" };
+    openModal(mktSheetHTML());
     return;
   }
   if (act === "mkt_close") { closeModal(); return; }
+  if (act === "mkt_qty") {
+    const step = Number(el.getAttribute("data-v") || 0);
+    MKT.order.qty = Math.max(1, Math.min(10, mktNum(MKT.order.qty || 1) + step));
+    MKT.order.name = mktField("cm-oname", MKT.order.name);
+    MKT.order.phone = mktField("cm-ophone", MKT.order.phone);
+    MKT.order.address = mktField("cm-oaddr", MKT.order.address);
+    refreshModal(mktSheetHTML());
+    return;
+  }
+  if (act === "mkt_order_send") { await mktSendOrder(); return; }
   if (act === "mkt_rate") {
-    MKT.reviewDraft = MKT.reviewDraft || {};
-    MKT.reviewDraft.rating = Number(el.getAttribute("data-v")) || 5;
-    MKT.reviewDraft.name = ((document.getElementById("mkt-rev-name") || {}).value || "").trim();
-    MKT.reviewDraft.order = ((document.getElementById("mkt-rev-order") || {}).value || "").trim();
-    MKT.reviewDraft.text = ((document.getElementById("mkt-rev-text") || {}).value || "").trim();
-    refreshModal(mktDetailHTML());
+    MKT.reviewDraft = {
+      rating: Number(el.getAttribute("data-v")) || 5,
+      name: mktField("cm-rev-name", MKT.reviewDraft.name),
+      order: mktField("cm-rev-order", MKT.reviewDraft.order),
+      text: mktField("cm-rev-text", MKT.reviewDraft.text)
+    };
+    const box = document.getElementById("cm-reviews");
+    if (box && MKT.detail) box.outerHTML = mktReviewsHTML(MKT.detail);
     return;
   }
-  if (act === "mkt_review_send") {
-    const draft = MKT.reviewDraft || {};
-    const name = ((document.getElementById("mkt-rev-name") || {}).value || draft.name || "").trim();
-    const order = ((document.getElementById("mkt-rev-order") || {}).value || draft.order || "").trim().toUpperCase();
-    const text = ((document.getElementById("mkt-rev-text") || {}).value || draft.text || "").trim();
-    if (!order) { MKT.reviewSent = t("mkt.need_order"); refreshModal(mktDetailHTML()); return; }
-    if (!draft.rating) { MKT.reviewSent = t("mkt.need_rating"); refreshModal(mktDetailHTML()); return; }
-    try {
-      const res = await fetch(API_BASE + "/api/v1/public/stores/" + encodeURIComponent(el.getAttribute("data-slug")) + "/reviews", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          product_id: Number(el.getAttribute("data-pid")),
-          order_code: order,
-          rating: Number(draft.rating),
-          text: text || null,
-          name: name || null
-        })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error((data && data.error && data.error.message) || "error");
-      MKT.reviewSent = "ok";
-      const detail = await mktApi("/api/v1/public/stores/" + encodeURIComponent(el.getAttribute("data-slug")) + "/products/" + encodeURIComponent(el.getAttribute("data-pid")));
-      MKT.detail = detail;
-      refreshModal(mktDetailHTML());
-    } catch (e) {
-      MKT.reviewSent = e.message || String(e);
-      refreshModal(mktDetailHTML());
-    }
-    return;
+  if (act === "mkt_review_send") { await mktSendReview(el); return; }
+  if (act === "mkt_report") { await mktReportReview(el); return; }
+}
+
+async function mktSendOrder() {
+  const item = MKT.detail;
+  if (!item || !item.store || !item.store.slug) return;
+  const o = MKT.order;
+  const name = mktField("cm-oname", o.name);
+  const phone = mktField("cm-ophone", o.phone);
+  const address = mktField("cm-oaddr", o.address);
+  o.name = name;
+  o.phone = phone;
+  o.address = address;
+  if (!name) { o.err = t("mkt.order.need_name"); refreshModal(mktSheetHTML()); return; }
+  if (String(phone).replace(/\D/g, "").length < 7) { o.err = t("mkt.order.need_phone"); refreshModal(mktSheetHTML()); return; }
+  const variant = mktSelectedVariant(item);
+  const line = { product_id: Number(item.id), qty: mktNum(o.qty || 1) };
+  if (variant) line.variant_id = Number(variant.id);
+  o.busy = true;
+  o.err = "";
+  refreshModal(mktSheetHTML());
+  try {
+    const res = await fetch(API_BASE + "/api/v1/public/stores/" + encodeURIComponent(item.store.slug) + "/orders", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        items: [line],
+        name: name,
+        phone: phone,
+        address: address || null,
+        payment_method: "cash",
+        /* yetkazish — Yandex (taksi) orqali; backend `taxi` qiymatini qabul qiladi */
+        delivery_method: "taxi"
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error((data && data.error && data.error.message) || t("mkt.order.err"));
+    o.busy = false;
+    o.code = (data && data.order_code) || "";
+    refreshModal(mktSheetDoneHTML());
+  } catch (e) {
+    o.busy = false;
+    o.err = (e && e.message) || t("mkt.order.err");
+    refreshModal(mktSheetHTML());
   }
-  if (act === "mkt_report") {
-    const rid = el.getAttribute("data-id");
-    if (MKT.reportSent[rid]) return;
-    try {
-      const res = await fetch(API_BASE + "/api/v1/public/reviews/" + encodeURIComponent(rid) + "/report", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ reason: "shikoyat" })
-      });
-      if (!res.ok) throw new Error("error");
-      MKT.reportSent[rid] = true;
-      toast(t("mkt.reported"));
-      refreshModal(mktDetailHTML());
-    } catch (e) {
-      toast(t("mkt.report_err"), "err");
-    }
-    return;
+}
+
+async function mktSendReview(el) {
+  const item = MKT.detail;
+  if (!item) return;
+  const draft = MKT.reviewDraft || {};
+  const name = mktField("cm-rev-name", draft.name);
+  const order = mktField("cm-rev-order", draft.order).toUpperCase();
+  const text = mktField("cm-rev-text", draft.text);
+  MKT.reviewDraft = { rating: draft.rating || 5, name: name, order: order, text: text };
+  if (!order) { MKT.reviewSent = t("mkt.need_order"); mktPaintReviews(); return; }
+  if (!draft.rating) { MKT.reviewSent = t("mkt.need_rating"); mktPaintReviews(); return; }
+  try {
+    const res = await fetch(API_BASE + "/api/v1/public/stores/" + encodeURIComponent(el.getAttribute("data-slug") || "") + "/reviews", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product_id: Number(el.getAttribute("data-pid") || item.id),
+        order_code: order,
+        rating: Number(draft.rating),
+        text: text || null,
+        name: name || null
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error((data && data.error && data.error.message) || "error");
+    MKT.reviewSent = "ok";
+    const fresh = await mktApi("/api/v1/public/stores/" + encodeURIComponent(item.store.slug) + "/products/" + encodeURIComponent(item.id));
+    MKT.detail = fresh;
+    mktPaintDetail();
+  } catch (e) {
+    MKT.reviewSent = (e && e.message) || String(e);
+    mktPaintReviews();
   }
+}
+
+async function mktReportReview(el) {
+  const rid = el.getAttribute("data-id");
+  if (MKT.reportSent[rid]) return;
+  try {
+    const res = await fetch(API_BASE + "/api/v1/public/reviews/" + encodeURIComponent(rid) + "/report", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ reason: "shikoyat" })
+    });
+    if (!res.ok) throw new Error("error");
+    MKT.reportSent[rid] = true;
+    toast(t("mkt.reported"));
+    mktPaintReviews();
+  } catch (e) {
+    toast(t("mkt.report_err"), "err");
+  }
+}
+
+function mktPaintReviews() {
+  const box = document.getElementById("cm-reviews");
+  if (box && MKT.detail) box.outerHTML = mktReviewsHTML(MKT.detail);
 }
 
 /* ============================================================
@@ -31722,10 +32741,18 @@ function boot() {
   document.addEventListener("scroll", hideNavTip, true);
   window.addEventListener("resize", onResizeRail);
   /* Tungi rejim qat'iy: qurilma mavzusi o'zgarsa ham ilova qorong'i qoladi */
+  /* mahsulot sahifasidan brauzer «orqaga» bosilganda ham ro'yxat qaytadi */
+  window.addEventListener("popstate", () => {
+    if (typeof ecoPubMarketRoute === "function" && ecoPubMarketRoute() && typeof mktOnHash === "function") mktOnHash();
+  });
   window.addEventListener("hashchange", () => {
     const raw = (location.hash || "").replace(/^#\/?/, "");
     /* ommaviy do'kon sahifasi — login talab qilmaydi */
     if (typeof ecoShopSlug === "function" && ecoShopSlug()) { ECO.shop = null; render(); return; }
+    /* ommaviy bozor: `#/market` <-> `#/market/p/<slug>/<id>` manzil bo'yicha qayta chiziladi */
+    if (typeof ecoPubMarketRoute === "function" && ecoPubMarketRoute() &&
+        (!ui.authed || (typeof ecoPubMarketForce === "function" && ecoPubMarketForce())) &&
+        typeof mktOnHash === "function") { mktOnHash(); return; }
     const adminTab = adminTabFromHash(raw);
     const p = canonPage(adminTab ? "admin" : raw);
     /* admin bo'limi manzil orqali o'zgardi: #/admin/stores → do'konlar */
