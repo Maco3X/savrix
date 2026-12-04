@@ -24560,7 +24560,10 @@ function admDateTime(value, empty) {
 function admPlanName(plan) {
   if (!plan) return "—";
   if (plan === "free") return t("adm.plan_free_name");
-  return t("adm.plan_" + plan);
+  /* meros: eski 15 kunlik sinov do'konlari ro'yxatda shu nom bilan turadi */
+  if (plan === "trial") return t("plan.trial_name");
+  if (plan === "none") return t("planname.none");
+  return t("planname." + plan);
 }
 function admStoreStatus(row) {
   if (row.status === "blocked") return { key: "blocked", label: t("adm.status_blocked") };
