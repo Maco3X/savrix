@@ -25602,6 +25602,8 @@ function ecoShopSlug() {
 }
 
 async function ecoLoadShop(slug) {
+  if (ECO.shopLoading === slug) return;
+  ECO.shopLoading = slug;
   ECO.shopSlug = slug;
   try {
     const res = await fetch(API_BASE + "/api/v1/public/stores/" + encodeURIComponent(slug), { cache: "no-store" });
@@ -25611,6 +25613,8 @@ async function ecoLoadShop(slug) {
     try { fetch(API_BASE + "/api/v1/public/stores/" + encodeURIComponent(slug) + "/scan?source=qr", { method: "POST" }); } catch (e) {}
   } catch (e) {
     ECO.shop = { error: e.message || String(e) };
+  } finally {
+    ECO.shopLoading = null;
   }
   ecoPaintShop();
 }
@@ -25751,6 +25755,7 @@ async function ecoAct(act, el) {
     if (act === "eco_cart_add") {
       ECO.cart[id] = (ECO.cart[id] || 0) + 1;
       toast(t("eco.cart.added"));
+      if (ecoShopSlug()) render();
       return;
     }
     if (act === "eco_acc_ask") {
