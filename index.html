@@ -6782,10 +6782,10 @@ html[data-theme] .modal.store-sheet,
   transition:border-color .16s,transform .16s,box-shadow .16s}
 .cm-card:hover{border-color:var(--line-strong);transform:translateY(-1px);box-shadow:var(--sh-2)}
 .cm-card:focus-visible{outline:none;box-shadow:var(--ring-accent)}
-.cm-photo{position:relative;aspect-ratio:1/1;background:var(--surface-3);overflow:hidden;display:grid;place-items:center}
+.cm-photo{position:relative;aspect-ratio:1/1;overflow:hidden;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--surface-2),var(--surface-3))}
 .cm-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.cm-photo-ph{display:grid;place-items:center;color:var(--ink-4)}
-.cm-photo-ph b{font-size:34px;font-weight:800;line-height:1;color:rgba(237,239,243,.13);letter-spacing:-.03em}
+.cm-photo-ph{display:grid;place-items:center;color:var(--ink-4);opacity:.7}
 .cm-photo-badge{position:absolute;top:6px;left:6px;padding:2px 6px;border-radius:6px;
   background:var(--accent-strong);color:var(--accent-ink);font-size:10.5px;font-weight:800;
   font-variant-numeric:tabular-nums;letter-spacing:-.01em}
@@ -26149,7 +26149,7 @@ function mktCard(item) {
   const sold = mktNum(item.sold_count);
   const photo = item.image
     ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy">'
-    : '<span class="cm-photo-ph"><b>' + esc(String(item.name || "").trim().charAt(0).toUpperCase()) + "</b></span>";
+    : '<span class="cm-photo-ph">' + icon("image", 28) + "</span>";
   return '<article class="cm-card" role="button" tabindex="0" data-act="mkt_open" data-id="' + esc(String(item.id)) + '"' +
       ' data-slug="' + esc((item.store && item.store.slug) || "") + '" aria-label="' + esc(item.name) + '">' +
     '<div class="cm-photo">' + photo + "</div>" +
