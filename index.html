@@ -7368,6 +7368,7 @@ html.tg-full .cm-cartbar{bottom:calc(64px + env(safe-area-inset-bottom,0px) + va
   background:var(--accent-strong);color:var(--accent-ink);font-size:9.5px;font-weight:800;font-style:normal;
   display:grid;place-items:center;line-height:1}
 .cm-dpage .cm-top{grid-template-columns:auto 1fr auto auto}
+.cm-storemore{font-size:11.5px;font-weight:700;color:var(--accent);padding:0 2px}
 
 
 /* ============================================================
@@ -13271,6 +13272,9 @@ Object.assign(I18N.ru, {
 Object.assign(I18N.uz, { "mkt.brand_short": "Bozor" });
 Object.assign(I18N.en, { "mkt.brand_short": "Market" });
 Object.assign(I18N.ru, { "mkt.brand_short": "Маркет" });
+Object.assign(I18N.uz, { "mkt.store_others": "+{{n}} ta boshqa do'kon" });
+Object.assign(I18N.en, { "mkt.store_others": "+{{n}} more stores" });
+Object.assign(I18N.ru, { "mkt.store_others": "ещё магазинов: {{n}}" });
 
 /* ============ SAVRIX — jonli API bilan aloqa ============
    Demo rejim o'zgarishsiz qoladi: bu qatlam faqat haqiqiy hisob bilan ishlaganda
@@ -27496,19 +27500,22 @@ function mktStoreBlock() {
       '<button type="button" class="btn btn-primary btn-block" data-act="mkt_store_open">' + esc(t("mkt.store_open_cta")) + "</button>" +
     "</section>";
   }
-  const rows = stores.map(function (s) {
-    const cur = s.store_code && typeof SVX !== "undefined" && SVX.storeCode === s.store_code;
-    return '<div class="cm-storeline' + (cur ? " cur" : "") + '">' +
-      '<span class="cm-cg-av">' + esc(String(s.name || "S").charAt(0).toUpperCase()) + "</span>" +
-      '<span class="cm-me-tx"><b>' + esc(s.name || "") + "</b><span>" + esc(s.store_code || "") +
-        (cur ? " · " + esc(t("mkt.store_current")) : "") + "</span></span>" +
-      (cur ? '<span class="cm-me-ok">' + icon("check", 17) + "</span>" : "") +
-    "</div>";
-  }).join("");
+  const curCode = (typeof SVX !== "undefined" && SVX.storeCode) || "";
+  const cur = stores.filter(function (s) { return s.store_code === curCode; })[0] || stores[0];
+  const rows = cur
+    ? '<div class="cm-storeline cur">' +
+        '<span class="cm-cg-av">' + esc(String(cur.name || "S").charAt(0).toUpperCase()) + "</span>" +
+        '<span class="cm-me-tx"><b>' + esc(cur.name || "") + "</b><span>" + esc(cur.store_code || "") +
+          " · " + esc(t("mkt.store_current")) + "</span></span>" +
+        '<span class="cm-me-ok">' + icon("check", 17) + "</span>" +
+      "</div>"
+    : "";
+  const others = Math.max(0, stores.length - 1);
   return '<section class="cm-storecard">' +
     '<div class="cm-storecard-h">' + icon("dashboard", 20) + "<div><b>" + esc(t("mkt.store_manage")) + "</b>" +
       "<span>" + esc(t("mkt.store_manage_sub")) + "</span></div></div>" +
     (rows ? '<div class="cm-storelines">' + rows + "</div>" : "") +
+    (others ? '<div class="cm-storemore">' + esc(t("mkt.store_others", { n: fmtNum(others) })) + "</div>" : "") +
     '<div class="cm-storebtns">' +
       '<button type="button" class="btn btn-primary" data-act="mkt_store_manage">' + esc(t("mkt.store_manage_cta")) + "</button>" +
       '<button type="button" class="btn btn-ghost" data-act="mkt_store_new">' + icon("plus", 14) + esc(t("mkt.store_add")) + "</button>" +
