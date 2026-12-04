@@ -27603,6 +27603,10 @@ function mktStoreIntentModal() {
 
 function mktStoreStart() {
   if (mktAuthed()) {
+    /* do'kon bor bo'lsa — almashtirish va «Yangi do'kon» oynasi (YouTube Studio kabi);
+       do'kon yo'q bo'lsa birinchi ekran o'zi do'kon nomini so'raydi. */
+    const stores = mktMyStores();
+    if (stores.length && typeof storeModal === "function") { openModal(storeModal()); return; }
     if (typeof onboardPending === "function" && onboardPending()) {
       try { location.hash = "#/"; } catch (e) {}
       if (typeof render === "function") render();
