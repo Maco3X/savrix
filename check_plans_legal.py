@@ -54,20 +54,23 @@ with sync_playwright() as pw:
     page.goto(BASE + "/index.html", wait_until="load")
     page.wait_for_timeout(900)
 
-    check("landing: four plan cards (Free · Start · Biznes · Pro)",
-          page.locator(".land-plans .land-plan").count() == 4,
+    check("landing: three plan cards (Start · Biznes · Pro)",
+          page.locator(".land-plans .land-plan").count() == 3,
           page.locator(".land-plans .land-plan").count())
     names = page.locator(".land-plans .land-plan .lp-name b").all_inner_texts()
-    check("landing: Free is the first card", names[:1] == ["Free"], names)
+    check("landing: plans are Start / Biznes / Pro", names == ["Start", "Biznes", "Pro"], names)
     check("landing: each card has the ℹ️ Batafsil button",
-          page.locator(".land-plans .plan-info").count() == 4)
+          page.locator(".land-plans .plan-info").count() == 3)
     check("landing: AI replies line appears once per card",
-          page.locator(".land-plans .land-plan").count() == 4
-          and sum(1 for t in page.locator(".land-plans .land-plan").all_inner_texts() if "AI javob / oy" in t) == 4)
+          page.locator(".land-plans .land-plan").count() == 3
+          and sum(1 for t in page.locator(".land-plans .land-plan").all_inner_texts() if "AI javob / oy" in t) == 3)
     landing_txt = page.inner_text(".land-plans")
-    check("landing: Free card carries 150 AI replies", "150 ta AI javob / oy" in landing_txt)
-    check("landing: no leftover 7-day trial claim on the cards",
-          "7 kun" not in landing_txt and "7 kun bepul" not in page.inner_text("body"))
+    check("landing: no Free plan and no 150-reply claim",
+          "Free" not in landing_txt and "150 ta AI javob" not in landing_txt)
+    body_txt = page.inner_text("body")
+    check("landing: no 15-day or 7-day trial claim",
+          "15 kun" not in body_txt and "7 kun bepul" not in body_txt
+          and "bepul sinov" not in body_txt)
     plans_sec = page.inner_text("#land-plans")
     check("landing: Instagram honesty note under the plans",
           "Meta ruxsati" in plans_sec or "Tez kunda" in plans_sec, plans_sec[-120:])
@@ -77,36 +80,23 @@ with sync_playwright() as pw:
           and page.locator('.land-foot a[href="mailto:support@savrix.uz"]').count() == 1)
     page.locator("#land-plans").scroll_into_view_if_needed()
     page.wait_for_timeout(300)
-    shot(page, "60-landing-plans-4cards-1440.png")
-
-    # ℹ️ Free modal
-    page.click(".land-plans .land-plan .plan-info >> nth=0")
-    page.wait_for_timeout(420)
-    modal_txt = page.inner_text(".plan-info-modal")
-    check("modal: Free opens with the plain-language title", "Free tarifi — sodda tilda" in modal_txt, modal_txt[:60])
-    check("modal: shows stores, products, channels, AI and staff lines",
-          page.locator(".plan-info-modal .pinfo-row").count() >= 6, page.locator(".plan-info-modal .pinfo-row").count())
-    check("modal: Free says one store / 20 products", "Bitta do'konni boshqarasiz" in modal_txt and "20 tagacha mahsulot" in modal_txt)
-    check("modal: Free says voice is closed here", "Ovozli suhbat bu tarifda yopiq" in modal_txt)
-    check("modal: no raw 'Kanallar:' list or old voice-agent wording left",
-          "Kanallar:" not in modal_txt and "Ovozli AI agent ham bor" not in modal_txt, modal_txt[:120])
-    check("modal: Free channel line names the Telegram bot", "@Savrixuzbot" in modal_txt)
-    shot(page, "61-plan-info-free-1440.png")
-    page.click(".plan-info-modal .modal-x")
-    page.wait_for_timeout(250)
+    shot(page, "60-landing-plans-3cards-1440.png")
 
     # ℹ️ Start modal — 2 stores, honest Instagram note
-    page.click(".land-plans .land-plan .plan-info >> nth=1")
+    page.click(".land-plans .land-plan .plan-info >> nth=0")
     page.wait_for_timeout(420)
     start_txt = page.inner_text(".plan-info-modal")
     check("modal: Start says up to 2 stores / 200 products",
           "2 tagacha filial" in start_txt and "200 tagacha mahsulot" in start_txt, start_txt[:120])
     check("modal: Start keeps the Instagram approval note", "Meta ruxsatidan keyin" in start_txt)
+    check("modal: no raw 'Kanallar:' list or old voice-agent wording left",
+          "Kanallar:" not in start_txt and "Ovozli AI agent ham bor" not in start_txt, start_txt[:120])
+    shot(page, "61-plan-info-start-1440.png")
     page.click(".plan-info-modal .modal-x")
     page.wait_for_timeout(250)
 
     # ℹ️ Pro modal
-    page.click(".land-plans .land-plan .plan-info >> nth=3")
+    page.click(".land-plans .land-plan .plan-info >> nth=2")
     page.wait_for_timeout(420)
     pro_txt = page.inner_text(".plan-info-modal")
     check("modal: Pro shows up to 5 stores and unlimited products",
@@ -124,19 +114,19 @@ with sync_playwright() as pw:
     page.evaluate("() => { ui.page = 'settings'; ui.setSection = 'billing'; render(); }")
     page.wait_for_timeout(700)
     cards = page.locator(".plans-card .plan")
-    check("billing: four plan cards", cards.count() == 4, cards.count())
+    check("billing: three plan cards (Free yo'q)", cards.count() == 3, cards.count())
     texts = cards.all_inner_texts()
     check("billing: one AI line per card, no duplicate 'Oyiga ... AI javob' row",
           all(t.count("ta AI javob / oy") == 1 for t in texts) and not any("Oyiga" in t for t in texts),
           [t.count("ta AI javob / oy") for t in texts])
-    check("billing: start shows 2 stores · 200 products", "2 do'kon · 200 mahsulot" in texts[1])
-    check("billing: biznes shows 3 stores · 700 products", "3 do'kon · 700 mahsulot" in texts[2])
-    check("billing: pro shows 5 stores · unlimited products", "5 do'kon · cheksiz mahsulot" in texts[3])
+    check("billing: start shows 2 stores · 200 products", "2 do'kon · 200 mahsulot" in texts[0])
+    check("billing: biznes shows 3 stores · 700 products", "3 do'kon · 700 mahsulot" in texts[1])
+    check("billing: pro shows 5 stores · unlimited products", "5 do'kon · cheksiz mahsulot" in texts[2])
     check("billing: staff and roles on every plan card",
           all("xodim va rollar" in t.lower() for t in texts), [("xodim va rollar" in t.lower()) for t in texts])
-    check("billing: ℹ️ button on every card", page.locator(".plans-card .plan .plan-info").count() == 4)
+    check("billing: ℹ️ button on every card", page.locator(".plans-card .plan .plan-info").count() == 3)
     shot(page, "63-billing-plans-1440.png")
-    page.click(".plans-card .plan .plan-info >> nth=2")
+    page.click(".plans-card .plan .plan-info >> nth=1")
     page.wait_for_timeout(400)
     check("billing: ℹ️ Biznes modal opens with voice included",
           page.locator(".plan-info-modal").count() == 1
@@ -191,12 +181,12 @@ with sync_playwright() as pw:
 
     # Tarif chegarasi modali (qizil toast o'rniga)
     page.evaluate("""() => { openModal(planLimitModal({ code: 'product_limit_reached',
-        message: "Free tarifida omborda 20 tagacha mahsulot. Ko'proq mahsulot uchun tarifni ko'taring.",
-        details: { limit: 20, used: 20, plan: 'free', upgrade_to: 'start' } })); }""")
+        message: "Start tarifida omborda 200 tagacha mahsulot. Ko'proq mahsulot uchun tarifni ko'taring.",
+        details: { limit: 200, used: 200, plan: 'start', upgrade_to: 'business' } })); }""")
     page.wait_for_timeout(350)
     lim = page.inner_text(".modal")
     check("limit modal: shows the server message and the plans CTA",
-          "20 tagacha mahsulot" in lim and "Tariflarni ko'rish" in lim)
+          "200 tagacha mahsulot" in lim and "Tariflarni ko'rish" in lim)
     shot(page, "67-product-limit-modal-1440.png")
     page.click(".modal .modal-x")
     page.wait_for_timeout(200)
@@ -242,8 +232,8 @@ with sync_playwright() as pw:
     mp.wait_for_timeout(900)
     check("390: no horizontal overflow on the landing", mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1,
           mp.evaluate("() => document.documentElement.scrollWidth"))
-    check("390: four plan cards stacked with ℹ️ buttons",
-          mp.locator(".land-plans .land-plan").count() == 4 and mp.locator(".land-plans .plan-info").count() == 4)
+    check("390: three plan cards stacked with ℹ️ buttons",
+          mp.locator(".land-plans .land-plan").count() == 3 and mp.locator(".land-plans .plan-info").count() == 3)
     mp.locator("#land-plans").scroll_into_view_if_needed()
     mp.wait_for_timeout(300)
     shot(mp, "70-landing-plans-390.png")

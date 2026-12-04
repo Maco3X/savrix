@@ -3944,12 +3944,6 @@ html[data-theme="dark"] .mini-tag.pos{background:var(--accent-soft);color:var(--
 /* ============================================================
    🎁 Kirish sahifasi: sinov nishoni + soha tanlash
    ============================================================ */
-.auth-trial{display:inline-flex;align-items:center;gap:var(--space-2);margin:0 0 var(--space-4);
-  padding:5px var(--space-3) 5px var(--space-2);border-radius:999px;
-  background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);
-  font-size:11.5px;font-weight:700;letter-spacing:-.005em;max-width:100%}
-.auth-trial svg{flex:0 0 13px}
-.auth-trial em{font-style:normal;color:var(--ink-2);font-weight:600}
 .auth-niche{display:flex;flex-direction:column;gap:var(--space-2);margin:0 0 var(--space-4)}
 .auth-niche-h{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)}
 .auth-niche-h b{font-size:11.5px;font-weight:650;color:var(--ink-2)}
@@ -3964,7 +3958,6 @@ html[data-theme="dark"] .mini-tag.pos{background:var(--accent-soft);color:var(--
 .niche-chip.on svg{opacity:1}
 @media (max-width:420px){
   .niche-chip{height:29px;padding:0 10px;font-size:11px}
-  .auth-trial{font-size:11px}
 }
 
 /* ============================================================
@@ -4093,10 +4086,6 @@ html[data-theme] .auth.land,html[data-theme] .auth.auth--form{display:block}
   padding:54px 0 20px}
 .land-copy{min-width:0}
 .land-eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
-.land-trial-line{margin-top:16px}
-.auth-trial{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 11px;border-radius:999px;
-  background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);font-size:11.5px;font-weight:700}
-.auth-trial em{font-style:normal;color:var(--accent);opacity:.72;font-weight:600}
 .land-h1{margin:14px 0 0;font-size:48px;line-height:1.08;letter-spacing:-.035em;font-weight:800;color:var(--ink);
   max-width:14em}
 .land-lead{margin:14px 0 0;font-size:15px;line-height:1.62;color:var(--ink-2);max-width:32em}
@@ -4159,7 +4148,7 @@ html[data-theme] .auth.land,html[data-theme] .auth.auth--form{display:block}
 .land-feat.wide{grid-column:span 3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center}
 .land-feat.wide .lf-ic{margin-bottom:2px}
 
-.land-plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.land-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media (max-width:1100px){.land-plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .land-plan{border:1px solid var(--line);border-radius:14px;padding:15px 16px;background:var(--surface-2);display:flex;flex-direction:column;min-width:0}
 .land-plan.hot{border-color:var(--accent-line);box-shadow:0 0 0 1px var(--accent-line),0 24px 48px -34px rgba(16,185,129,.5);background:linear-gradient(170deg,rgba(16,185,129,.08),var(--surface-2))}
@@ -6063,8 +6052,7 @@ button.adm-rrow:hover{background:var(--surface-3)}
 .aia-delta.up{color:var(--accent)}
 .aia-delta.down{color:var(--danger)}
 
-/* --- tarif kartalari: 7 kunlik bepul sinov belgisi ---
-   Landing kartasida kichik chip, Tarif va balans kartasida ro'yxat qatori. */
+/* --- tarif kartalari: tarif kartasidagi kichik belgi --- */
 .land-plan .lp-trial{font-size:9.5px;padding:2px 7px;gap:3px;flex:0 0 auto}
 /* To'lovni qo'lda tugatish oynasi (platforma kartasi hali yo'q) — Macho #45323 */
 .manual-pay .bank-row{display:flex;justify-content:space-between;gap:12px;align-items:center;
@@ -6073,10 +6061,6 @@ button.adm-rrow:hover{background:var(--surface-3)}
 .manual-pay .bank-row b{font-weight:700;text-align:right}
 .manual-pay .manual-cta{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .manual-pay .manual-cta .btn{width:100%;justify-content:center;text-decoration:none}
-/* Free tarifiga o'tish ro'yxati */
-.free-plan-list{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:8px}
-.free-plan-list li{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--ink)}
-.free-plan-list svg{color:var(--accent);flex:0 0 14px;margin-top:1px}
 .plan-trial-line{color:var(--accent)!important}
 .plan-trial-line svg{color:var(--accent)}
 
@@ -6299,7 +6283,7 @@ button.adm-rrow:hover{background:var(--surface-3)}
 @keyframes pwIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .pw-card{animation:pwIn .35s ease both}
 
-/* --- 15 kun / Free tarif nishonlari --- */
+/* --- Super-Admin tarif nishonlari (eski `trial` va `free`) --- */
 .chip.adm-plan-chip.trial{color:var(--ink-2);border-color:color-mix(in srgb,#d97706 45%,var(--line));background:color-mix(in srgb,#f59e0b 14%,transparent)}
 .chip.adm-plan-chip.free{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft)}
 .adm-trial-note{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--ink-4)}
@@ -6796,8 +6780,6 @@ html[data-theme] .modal.store-sheet,
 }
 .ob-opt:hover{border-color:var(--line-strong);background:var(--surface-3)}
 .ob-opt:active{transform:scale(.995)}
-.ob-opt-trial{border-color:var(--accent-line);background:linear-gradient(180deg,var(--accent-soft),transparent 70%),var(--surface-2)}
-/* 15 kunlik sinov allaqachon ishlatilgan — karta o'chiq va tushunarli ko'rinadi */
 .ob-opt.is-off{cursor:default;opacity:.72;background:var(--surface-2);border-style:dashed}
 .ob-opt.is-off:hover{border-color:var(--line);background:var(--surface-2)}
 .ob-opt.is-off .ob-opt-note{margin-bottom:0}
@@ -7180,8 +7162,8 @@ const I18N = {
     "adm.search_ph": "Do'kon nomi, SVX-kod, email yoki telefon",
     "adm.filter_plan": "Tarif", "adm.filter_status": "Holat",
     "adm.plan_all": "Barchasi", "adm.status_all": "Barchasi",
-    "adm.plan_trial": "Free", "adm.plan_start": "Start", "adm.plan_business": "Biznes", "adm.plan_pro": "Pro",
-    "adm.plan_balance": "Balans", "adm.plan_free": "Bepul · sinov tarifi",
+    "adm.plan_start": "Start", "adm.plan_business": "Biznes", "adm.plan_pro": "Pro",
+    "adm.plan_balance": "Balans", "adm.plan_free": "Bepul · doimiy",
     "adm.status_active": "Faol", "adm.status_blocked": "Bloklangan", "adm.status_dormant": "Faolsiz",
     "adm.summary": "{{n}} do'kon · birinchi 200 ko'rsatiladi",
     "adm.empty": "Hozircha do'kon yo'q",
@@ -7993,7 +7975,7 @@ const I18N = {
     "ai.prompt_chars": "{{n}} belgi", "ai.prompt_stock": "{{n}} dona", "ai.prompt_out": "qoldiqda yo'q",
     "ai.prompt_more": "… yana {{n}} ta mahsulot katalogda",
     "ai.err.auth": "API kaliti noto'g'ri yoki ruxsat yo'q",
-    "ai.err.rate": "Bepul limit tugadi — birozdan keyin urinib ko'ring",
+    "ai.err.rate": "So'rovlar limiti tugadi — birozdan keyin urinib ko'ring",
     "ai.err.net": "Model bilan aloqa yo'q (tarmoq yoki brauzer ruxsati)",
     "ai.err.empty": "Model bo'sh javob qaytardi",
     "ai.err.http": "Model xatosi ({{n}})",
@@ -8168,7 +8150,7 @@ const I18N = {
     "ss.title": "Do'konlar", "ss.sub": "Almashtirish uchun do'konni tanlang",
     "ss.other": "Boshqa do'konlar", "ss.new": "Yangi do'kon",
     "ss.new_sub": "Shu hisobda yana bitta do'kon ochish",
-    "ss.new_trial": "Yangi do'kon 15 kunlik bepul sinovdan boshlanadi",
+    "ss.new_trial": "Do'kon tarif tanlanmaguncha to'lov oynasida turadi",
     "ss.trial": "Sinov · {{n}} kun", "ss.ended": "Sinov tugadi", "ss.blocked_short": "Bloklangan", "ss.trial_short": "{{n}} kun",
     "ss.switched": "{{name}} ga o'tildi", "ss.switch_err": "Do'kon almashmadi — aloqani tekshirib qayta urinib ko'ring",
     "ss.creating": "Yaratilmoqda…", "ss.create_err": "Do'kon yaratilmadi — {{msg}}",
@@ -8237,11 +8219,11 @@ const I18N = {
     "set.invite": "Xodim qo'shish", "set.saved": "Saqlandi", "set.billing": "Hisob-kitob",
     "set.perm.dashboard": "Panel", "set.perm.chat": "Chat", "set.perm.products": "Mahsulot",
     "set.perm.orders": "Buyurtma", "set.perm.payments": "To'lov", "set.perm.settings": "Sozlama",
-    "planname.free": "Free", "planname.balance": "Balans", "planname.start": "Start", "planname.business": "Biznes", "planname.pro": "Pro",
+    "planname.none": "Tarif tanlanmagan", "planname.balance": "Balans", "planname.start": "Start", "planname.business": "Biznes", "planname.pro": "Pro",
     "plan.money": "so'm", "plan.month": "oy", "plan.per_month": "/oy",
     "plan.p.week": "Haftalik", "plan.p.month": "Oylik", "plan.p.year": "Yillik",
     "plan.word.week": "hafta", "plan.word.month": "oy",
-    "plan.year_save": "-7%", "plan.year_total": "Yiliga {{sum}}", "plan.week_total": "Yiliga {{sum}} (haftalab)", "plan.trial_badge": "15 kun bepul", "plan.try3": "3 kun bepul sinab ko'rish", "plan.try3_note": "Tarifni 3 kun bepul sinab ko'rish — butun hisobingizda bir marta. Sinov tugagach faqat to'lov bilan davom etadi.", "plan.try3_title": "{{plan}} tarifini sinab ko'rish", "plan.try3_text": "{{plan}} tarifi 3 kunga ochiladi. Bu imkoniyat butun hisobingizda faqat bir marta beriladi — 3 kundan keyin davom etish uchun tarifni to'laysiz.", "plan.try3_go": "3 kun bepul boshlash", "plan.try3_started": "{{plan}} tarifi 3 kunga ochildi", "plan.trial3_name": "3 kunlik tarif sinovi", "ob.trial_used": "Sinov allaqachon ishlatilgan — pullik tarifni tanlang",
+    "plan.year_save": "-7%", "plan.year_total": "Yiliga {{sum}}", "plan.week_total": "Yiliga {{sum}} (haftalab)", "plan.try3": "3 kun bepul sinab ko'rish", "plan.try3_note": "Tarifni 3 kun bepul sinab ko'rish — butun hisobingizda bir marta. Sinov tugagach faqat to'lov bilan davom etadi.", "plan.try3_title": "{{plan}} tarifini sinab ko'rish", "plan.try3_text": "{{plan}} tarifi 3 kunga ochiladi. Bu imkoniyat butun hisobingizda faqat bir marta beriladi — 3 kundan keyin davom etish uchun tarifni to'laysiz.", "plan.try3_go": "3 kun bepul boshlash", "plan.try3_started": "{{plan}} tarifi 3 kunga ochildi", "plan.trial3_name": "3 kunlik tarif sinovi", "ob.trial_used": "Sinov allaqachon ishlatilgan — pullik tarifni tanlang",
     "plan.ai_per": "{{n}} ta AI javob / {{period}}", "plan.used_month": "Bu oy ishlatilgan",
     "plan.cur_limit": "Joriy limit", "plan.ai_used_short": "AI javob ishlatildi",
     "plan.rollover": "O'tgan oydan o'tgan: +{{n}} ta javob", "plan.f.rollover": "Ishlatilmagan javoblar keyingi oyga o'tadi",
@@ -8265,14 +8247,6 @@ const I18N = {
     "plan.pro.f3": "Barcha kanallar + ustuvor navbat", "plan.pro.f4": "Oyiga 150 daqiqa ovozli AI",
     "plan.bal.f1": "Yangi do'konlar uchun — oylik to'lovsiz", "plan.bal.f2": "Hisobga pul tashlanadi, har javobdan yechiladi",
     "plan.bal.f3": "Balans tugasa bir bosishda to'ldirish",
-    "free.switch_title": "Free tarifiga o'tish",
-    "free.switch_sub": "Bepul tarif — to'lovsiz, darhol faollashadi",
-    "free.switch_note": "Pullik tarif imkoniyatlari yopiladi. Keyin istalgan vaqtda paket yoki Start sotib olishingiz mumkin.",
-    "free.switch_go": "Free ga o'tish",
-    "free.switched": "Free tarifi faollashtirildi",
-    "plan.free.note": "Sinab ko'rish uchun",
-    "plan.free.f1": "Oyiga 100 ta AI javob", "plan.free.f2": "1 do'kon · 1 kanal (Telegram) · 20 ta mahsulot",
-    "plan.free.f3": "Karta talab qilinmaydi",
     "side.balance": "Balans: {{sum}}", "side.ai_used": "{{used}} / {{limit}} AI javob",
 
     "limit.title": "Spam va limit himoyasi", "limit.sub": "Ko'p yozadigan mijoz do'kon AI limitini tugatib qo'ymasligi uchun",
@@ -8341,7 +8315,6 @@ const I18N = {
     "short.more": "Boshqa",
     /* --- Yig'iladigan yon menyu, sinov nishoni va soha tanlash --- */
     "rail.collapse": "Menyuni yig'ish", "rail.expand": "Menyuni ochish",
-    "auth.trial": "15 kun bepul", "auth.nocard": "Karta talab qilinmaydi",
     "auth.niche": "Sohani tanlash", "auth.niche_hint": "Keyin o'zgartirasiz",
     /* bosh sahifa (kirishdan oldin) */
     "land.login": "Kirish", "land.start": "Boshlash", "land.demo": "Platformani ko'rish",
@@ -8356,7 +8329,7 @@ const I18N = {
     "land.continue": "Davom etish", "land.cancel": "Bosh sahifaga qaytish",
     "land.step": "{{n}} / 2", "land.change_niche": "Sohani o'zgartirish",
     "land.signin_sub": "Email va parolingiz bilan kiring — do'koningiz serverdan ochiladi.",
-    "land.signup_sub": "Do'koningiz uchun hisob — karta talab qilinmaydi, do'kon darhol ochiladi.",
+    "land.signup_sub": "Do'koningiz uchun hisob — tarifni tanlab, to'lov bilan do'kon ochiladi.",
     "land.note": "O'zbekiston do'konlari uchun · UZ / EN / RU",
     "land.nav.platform": "Platforma", "land.nav.features": "Imkoniyatlar", "land.nav.plans": "Narxlar", "land.nav.about": "Biz haqimizda",
     "land.pv.demo": "Demo ma'lumotlar",
@@ -8374,7 +8347,7 @@ const I18N = {
     "land.f5a": "Har mahsulot: ko'rish, yozishma, sotuv, konversiya", "land.f5b": "7 kunlik grafik va kanallar kesimi",
     "land.try_t": "Ko'rish bilan boshlang", "land.try_d": "Bir bosishda demo do'kon ochiladi — karta ham, ro'yxatdan o'tish ham shart emas.",
     "land.plans_kicker": "Tariflar", "land.plans_title": "O'zingizga mos tarifni tanlang",
-    "land.plans_sub": "Free — oyiga 150 javob, karta talab qilinmaydi. Har bir yangi akkauntga 15 kun bepul sinov — faqat bir marta.",
+    "land.plans_sub": "Start, Biznes yoki Pro — har birida o'z AI limiti, kanallari va do'kon soni. Yillik to'lovda −7%.",
     "land.per_month": "so'm / oy", "land.year_note": "Yillik to'lovda −7%",
     "land.trust_kicker": "Ishonch va xavfsizlik", "land.trust_title": "Ishonchli infratuzilma va tezkor ulanish",
     "land.trust_sub": "Do'koningiz ma'lumotlari himoyalangan, Telegram bot esa bir necha daqiqada ulanadi.",
@@ -8382,10 +8355,10 @@ const I18N = {
     "land.t2t": "Xavfsizlik va 2FA himoya", "land.t2d": "HTTPS shifrlash, Email OTP tasdiqlash kodi va rollar bo'yicha ruxsat nazorati.",
     "land.t3t": "Instagram Direct — yo'l xaritasida", "land.t3d": "Meta ruxsatidan so'ng Instagram Direct va Telegram Business ham shu oynaga ulanadi.",
     "land.faq_title": "Tez-tez so'raladigan savollar",
-    "land.q1": "15 kunlik bepul sinov qanday ishlaydi?", "land.a1": "Yangi do'kon ochganingizda 15 kun asosiy imkoniyatlar bepul beriladi. Karta kiritish talab qilinmaydi.",
+    "land.q1": "To'lovdan keyin do'kon darhol ochiladimi?", "land.a1": "Ha. Tarifni tanlab, to'lovni kartaga o'tkazasiz — pul tasdiqlangach tarif darhol yoqiladi va panel ochiladi.",
     "land.q2": "Telegram botni ulash qiyinmi?", "land.a2": "Yo'q — sozlamalarda bot tokenini kiritsangiz kifoya, AI sotuvchi katalogingiz asosida javob bera boshlaydi.",
-    "land.q3": "Free tarifi qancha vaqt bepul?", "land.a3": "Free tarifi muddatsiz bepul — oyiga 150 ta AI javob va 1 ta do'kon uchun doimiy ochiq.",
-    "land.cta_title": "SAVRIX bilan boshlang", "land.cta_sub": "15 kun bepul sinov · karta talab qilinmaydi · darhol ishga tushadi.",
+    "land.q3": "Tarifni keyin o'zgartirsam bo'ladimi?", "land.a3": "Ha — yuqori tarifga istalgan vaqtda o'tasiz, farq summasi keyingi to'lovga qo'shiladi.",
+    "land.cta_title": "SAVRIX bilan boshlang", "land.cta_sub": "Tarifni tanlang · karta orqali to'lov · darhol ishga tushadi.",
     /* mahsulot statistikasi */
     "ps.title": "Mahsulot statistikasi", "ps.sub": "Har mahsulot: ko'rish, yozishma, sotuv va konversiya",
     "ps.views": "Ko'rishlar", "ps.chats": "Yozishmalar", "ps.orders": "Buyurtmalar",
@@ -8667,8 +8640,8 @@ const I18N = {
     "adm.search_ph": "Store name, SVX code, email or phone",
     "adm.filter_plan": "Plan", "adm.filter_status": "Status",
     "adm.plan_all": "All", "adm.status_all": "All",
-    "adm.plan_trial": "Free", "adm.plan_start": "Start", "adm.plan_business": "Business", "adm.plan_pro": "Pro",
-    "adm.plan_balance": "Balance", "adm.plan_free": "Free · trial plan",
+    "adm.plan_start": "Start", "adm.plan_business": "Business", "adm.plan_pro": "Pro",
+    "adm.plan_balance": "Balance", "adm.plan_free": "Free · permanent",
     "adm.status_active": "Active", "adm.status_blocked": "Blocked", "adm.status_dormant": "Dormant",
     "adm.summary": "{{n}} stores · the first 200 are shown",
     "adm.empty": "No stores yet",
@@ -9479,7 +9452,7 @@ const I18N = {
     "ai.prompt_chars": "{{n}} characters", "ai.prompt_stock": "{{n}} in stock", "ai.prompt_out": "out of stock",
     "ai.prompt_more": "… {{n}} more products in the catalogue",
     "ai.err.auth": "The API key is wrong or has no permission",
-    "ai.err.rate": "Free limit reached — try again shortly",
+    "ai.err.rate": "Rate limit reached — try again shortly",
     "ai.err.net": "No connection to the model (network or browser permission)",
     "ai.err.empty": "The model returned an empty answer",
     "ai.err.http": "Model error ({{n}})",
@@ -9652,7 +9625,7 @@ const I18N = {
     "ss.title": "Stores", "ss.sub": "Choose a store to switch to",
     "ss.other": "Other stores", "ss.new": "New store",
     "ss.new_sub": "Open another store under this account",
-    "ss.new_trial": "A new store starts with a 15-day free trial",
+    "ss.new_trial": "A store stays in the payment step until a plan is chosen",
     "ss.trial": "Trial · {{n}} days", "ss.ended": "Trial ended", "ss.blocked_short": "Blocked", "ss.trial_short": "{{n}} days",
     "ss.switched": "Switched to {{name}}", "ss.switch_err": "The store didn't switch — check the connection and try again",
     "ss.creating": "Creating…", "ss.create_err": "The store wasn't created — {{msg}}",
@@ -9721,11 +9694,11 @@ const I18N = {
     "set.invite": "Add member", "set.saved": "Saved", "set.billing": "Billing",
     "set.perm.dashboard": "Panel", "set.perm.chat": "Chat", "set.perm.products": "Products",
     "set.perm.orders": "Orders", "set.perm.payments": "Payments", "set.perm.settings": "Settings",
-    "planname.free": "Free", "planname.balance": "Balance", "planname.start": "Start", "planname.business": "Business", "planname.pro": "Pro",
+    "planname.none": "No plan", "planname.balance": "Balance", "planname.start": "Start", "planname.business": "Business", "planname.pro": "Pro",
     "plan.money": "UZS", "plan.month": "mo", "plan.per_month": "/mo",
     "plan.p.week": "Weekly", "plan.p.month": "Monthly", "plan.p.year": "Yearly",
     "plan.word.week": "week", "plan.word.month": "mo",
-    "plan.year_save": "-7%", "plan.year_total": "{{sum}} per year", "plan.week_total": "{{sum}} per year (weekly)", "plan.trial_badge": "15-day free trial", "plan.try3": "Try free for 3 days", "plan.try3_note": "Try a plan free for 3 days — once per account. After it ends, only a paid plan continues.", "plan.try3_title": "Try the {{plan}} plan", "plan.try3_text": "The {{plan}} plan opens for 3 days. This chance is given once per account — after 3 days you pay to continue.", "plan.try3_go": "Start 3 free days", "plan.try3_started": "{{plan}} is open for 3 days", "plan.trial3_name": "3-day plan trial", "ob.trial_used": "The trial has already been used — choose a paid plan",
+    "plan.year_save": "-7%", "plan.year_total": "{{sum}} per year", "plan.week_total": "{{sum}} per year (weekly)", "plan.try3": "Try free for 3 days", "plan.try3_note": "Try a plan free for 3 days — once per account. After it ends, only a paid plan continues.", "plan.try3_title": "Try the {{plan}} plan", "plan.try3_text": "The {{plan}} plan opens for 3 days. This chance is given once per account — after 3 days you pay to continue.", "plan.try3_go": "Start 3 free days", "plan.try3_started": "{{plan}} is open for 3 days", "plan.trial3_name": "3-day plan trial", "ob.trial_used": "The trial has already been used — choose a paid plan",
     "plan.ai_per": "{{n}} AI replies / {{period}}", "plan.used_month": "Used this month",
     "plan.cur_limit": "Current limit", "plan.ai_used_short": "AI replies used",
     "plan.rollover": "Rolled over from last month: +{{n}} replies", "plan.f.rollover": "Unused replies roll over to the next month",
@@ -9749,14 +9722,6 @@ const I18N = {
     "plan.pro.f3": "All channels + a priority queue", "plan.pro.f4": "150 minutes of AI voice a month",
     "plan.bal.f1": "For new shops — no monthly fee", "plan.bal.f2": "Top up the account, charged per reply",
     "plan.bal.f3": "One-tap top up when the balance runs low",
-    "free.switch_title": "Switch to Free",
-    "free.switch_sub": "Free plan — no payment, activates at once",
-    "free.switch_note": "Paid features close. You can buy a pack or Start at any time later.",
-    "free.switch_go": "Switch to Free",
-    "free.switched": "The Free plan is active",
-    "plan.free.note": "To try it out",
-    "plan.free.f1": "100 AI replies a month", "plan.free.f2": "1 store · 1 channel (Telegram) · 20 products",
-    "plan.free.f3": "No card required",
     "side.balance": "Balance: {{sum}}", "side.ai_used": "{{used}} / {{limit}} AI replies",
 
     "limit.title": "Spam & limit protection", "limit.sub": "So a chatty customer cannot use up the store's AI limit",
@@ -9825,7 +9790,6 @@ const I18N = {
     "short.more": "More",
     /* --- Collapsible rail, trial badge and niche picker --- */
     "rail.collapse": "Collapse menu", "rail.expand": "Expand menu",
-    "auth.trial": "15 days free", "auth.nocard": "No card required",
     "auth.niche": "Choose your niche", "auth.niche_hint": "Change it later",
     /* landing (before sign-in) */
     "land.login": "Sign in", "land.start": "Get started", "land.demo": "Explore platform",
@@ -9840,7 +9804,7 @@ const I18N = {
     "land.continue": "Continue", "land.cancel": "Back to the home page",
     "land.step": "{{n}} / 2", "land.change_niche": "Change niche",
     "land.signin_sub": "Sign in with your email and password — your store loads from the server.",
-    "land.signup_sub": "An account for your store — no card required, the store opens at once.",
+    "land.signup_sub": "An account for your store — choose a plan and the store opens with payment.",
     "land.note": "Built for shops in Uzbekistan · UZ / EN / RU",
     "land.nav.platform": "Platform", "land.nav.features": "Features", "land.nav.plans": "Pricing", "land.nav.about": "About",
     "land.pv.demo": "Demo data",
@@ -9858,7 +9822,7 @@ const I18N = {
     "land.f5a": "Per product: views, chats, sales, conversion", "land.f5b": "7-day chart and channel split",
     "land.try_t": "Start by looking", "land.try_d": "A demo shop opens in one tap — no card and no sign-up needed.",
     "land.plans_kicker": "Pricing", "land.plans_title": "Pick the plan that fits you",
-    "land.plans_sub": "Free — 150 replies a month, no card required. Every new account gets a 15-day free trial, once.",
+    "land.plans_sub": "Start, Business or Pro — each with its own AI limit, channels and store count. −7% with yearly payment.",
     "land.per_month": "UZS / mo", "land.year_note": "Yearly billing −7%",
     "land.trust_kicker": "Trust & security", "land.trust_title": "Reliable infrastructure and fast setup",
     "land.trust_sub": "Your store data stays protected, and your Telegram bot connects in minutes.",
@@ -9866,10 +9830,10 @@ const I18N = {
     "land.t2t": "Security & 2FA protection", "land.t2d": "HTTPS encryption, Email OTP verification, and role-based access control.",
     "land.t3t": "Instagram Direct — on the roadmap", "land.t3d": "After Meta approval, Instagram Direct and Telegram Business join the same inbox.",
     "land.faq_title": "Frequently asked questions",
-    "land.q1": "How does the 15-day free trial work?", "land.a1": "Every new store gets 15 days free with core features. No card required.",
+    "land.q1": "Does the store open right after payment?", "land.a1": "Yes. Pick a plan and transfer the payment to the card — once it is confirmed the plan turns on and the panel opens.",
     "land.q2": "Is it hard to connect a Telegram bot?", "land.a2": "Not at all — paste your bot token in settings and your AI seller replies using your catalog.",
-    "land.q3": "How long is the Free plan free?", "land.a3": "Forever free — 150 AI replies per month for 1 store.",
-    "land.cta_title": "Start with SAVRIX", "land.cta_sub": "15-day free trial · no card required · launch in minutes.",
+    "land.q3": "Can I change the plan later?", "land.a3": "Yes — you can move to a higher plan any time; the difference is added to the next payment.",
+    "land.cta_title": "Start with SAVRIX", "land.cta_sub": "Choose a plan · pay by card · live right away.",
     /* product statistics */
     "ps.title": "Product statistics", "ps.sub": "Per product: views, chats, sales and conversion",
     "ps.views": "Views", "ps.chats": "Chats", "ps.orders": "Orders",
@@ -10151,8 +10115,8 @@ const I18N = {
     "adm.search_ph": "Название, код SVX, email или телефон",
     "adm.filter_plan": "Тариф", "adm.filter_status": "Статус",
     "adm.plan_all": "Все", "adm.status_all": "Все",
-    "adm.plan_trial": "Free", "adm.plan_start": "Старт", "adm.plan_business": "Бизнес", "adm.plan_pro": "Про",
-    "adm.plan_balance": "Баланс", "adm.plan_free": "Бесплатно · пробный тариф",
+    "adm.plan_start": "Старт", "adm.plan_business": "Бизнес", "adm.plan_pro": "Про",
+    "adm.plan_balance": "Баланс", "adm.plan_free": "Бесплатно · бессрочно",
     "adm.status_active": "Активный", "adm.status_blocked": "Заблокирован", "adm.status_dormant": "Неактивный",
     "adm.summary": "{{n}} магазинов · показаны первые 200",
     "adm.empty": "Пока нет магазинов",
@@ -10964,7 +10928,7 @@ const I18N = {
     "ai.prompt_chars": "{{n}} символов", "ai.prompt_stock": "{{n}} шт", "ai.prompt_out": "нет в наличии",
     "ai.prompt_more": "… ещё {{n}} товаров в каталоге",
     "ai.err.auth": "API-ключ неверный или нет доступа",
-    "ai.err.rate": "Бесплатный лимит исчерпан — попробуйте позже",
+    "ai.err.rate": "Лимит запросов исчерпан — попробуйте позже",
     "ai.err.net": "Нет связи с моделью (сеть или разрешение браузера)",
     "ai.err.empty": "Модель вернула пустой ответ",
     "ai.err.http": "Ошибка модели ({{n}})",
@@ -11137,7 +11101,7 @@ const I18N = {
     "ss.title": "Магазины", "ss.sub": "Выберите магазин для переключения",
     "ss.other": "Другие магазины", "ss.new": "Новый магазин",
     "ss.new_sub": "Открыть ещё один магазин в этом аккаунте",
-    "ss.new_trial": "Новый магазин начинается с 15 дней бесплатно",
+    "ss.new_trial": "Магазин остаётся на шаге оплаты, пока не выбран тариф",
     "ss.trial": "Пробный · {{n}} дн.", "ss.ended": "Пробный период закончился", "ss.blocked_short": "Заблокирован", "ss.trial_short": "{{n}} дн.",
     "ss.switched": "Переключено на {{name}}", "ss.switch_err": "Магазин не переключился — проверьте связь и повторите",
     "ss.creating": "Создаётся…", "ss.create_err": "Магазин не создан — {{msg}}",
@@ -11206,11 +11170,11 @@ const I18N = {
     "set.invite": "Добавить сотрудника", "set.saved": "Сохранено", "set.billing": "Оплата",
     "set.perm.dashboard": "Панель", "set.perm.chat": "Чат", "set.perm.products": "Товары",
     "set.perm.orders": "Заказы", "set.perm.payments": "Платежи", "set.perm.settings": "Настройки",
-    "planname.free": "Free", "planname.balance": "Баланс", "planname.start": "Старт", "planname.business": "Бизнес", "planname.pro": "Про",
+    "planname.none": "Тариф не выбран", "planname.balance": "Баланс", "planname.start": "Старт", "planname.business": "Бизнес", "planname.pro": "Про",
     "plan.money": "сум", "plan.month": "мес", "plan.per_month": "/мес",
     "plan.p.week": "Недельный", "plan.p.month": "Месячный", "plan.p.year": "Годовой",
     "plan.word.week": "нед", "plan.word.month": "мес",
-    "plan.year_save": "-7%", "plan.year_total": "{{sum}} в год", "plan.week_total": "{{sum}} в год (по неделям)", "plan.trial_badge": "15 дней бесплатно", "plan.try3": "3 дня бесплатно", "plan.try3_note": "Попробуйте тариф 3 дня бесплатно — один раз на аккаунт. После окончания — только оплата.", "plan.try3_title": "Попробовать тариф {{plan}}", "plan.try3_text": "Тариф {{plan}} открывается на 3 дня. Эта возможность даётся один раз на аккаунт — через 3 дня для продолжения нужна оплата.", "plan.try3_go": "Начать 3 дня бесплатно", "plan.try3_started": "Тариф {{plan}} открыт на 3 дня", "plan.trial3_name": "3-дневный триал тарифа", "ob.trial_used": "Пробный период уже использован — выберите платный тариф",
+    "plan.year_save": "-7%", "plan.year_total": "{{sum}} в год", "plan.week_total": "{{sum}} в год (по неделям)", "plan.try3": "3 дня бесплатно", "plan.try3_note": "Попробуйте тариф 3 дня бесплатно — один раз на аккаунт. После окончания — только оплата.", "plan.try3_title": "Попробовать тариф {{plan}}", "plan.try3_text": "Тариф {{plan}} открывается на 3 дня. Эта возможность даётся один раз на аккаунт — через 3 дня для продолжения нужна оплата.", "plan.try3_go": "Начать 3 дня бесплатно", "plan.try3_started": "Тариф {{plan}} открыт на 3 дня", "plan.trial3_name": "3-дневный триал тарифа", "ob.trial_used": "Пробный период уже использован — выберите платный тариф",
     "plan.ai_per": "{{n}} AI-ответов / {{period}}", "plan.used_month": "Использовано за месяц",
     "plan.cur_limit": "Текущий лимит", "plan.ai_used_short": "AI-ответов использовано",
     "plan.rollover": "Перенос с прошлого месяца: +{{n}} ответов", "plan.f.rollover": "Неиспользованные ответы переносятся на следующий месяц",
@@ -11233,14 +11197,6 @@ const I18N = {
     "plan.pro.f1": "12 000 AI-ответов в месяц", "plan.pro.f2": "Несколько магазинов и складов",
     "plan.pro.f3": "Все каналы + приоритетная очередь", "plan.pro.f4": "150 минут AI-голоса в месяц",
     "plan.bal.f1": "Для новых магазинов — без месячной платы", "plan.bal.f2": "Пополняете счёт, с каждого ответа списывается",
-    "free.switch_title": "Перейти на Free",
-    "free.switch_sub": "Бесплатный тариф — без оплаты, включается сразу",
-    "free.switch_note": "Платные возможности закроются. Позже можно купить пакет или Старт.",
-    "free.switch_go": "Перейти на Free",
-    "free.switched": "Тариф Free активирован",
-    "plan.free.note": "Чтобы попробовать",
-    "plan.free.f1": "100 AI-ответов в месяц", "plan.free.f2": "1 магазин · 1 канал (Telegram) · 20 товаров",
-    "plan.free.f3": "Карта не нужна",
     "plan.bal.f3": "Пополнение в один клик, когда баланс кончается",
     "side.balance": "Баланс: {{sum}}", "side.ai_used": "{{used}} / {{limit}} AI-ответов",
 
@@ -11310,7 +11266,6 @@ const I18N = {
     "short.more": "Ещё",
     /* --- Сворачиваемое меню, пробный бейдж и выбор сферы --- */
     "rail.collapse": "Свернуть меню", "rail.expand": "Развернуть меню",
-    "auth.trial": "15 дней бесплатно", "auth.nocard": "Карта не нужна",
     "auth.niche": "Выберите сферу", "auth.niche_hint": "Можно изменить позже",
     /* главная страница (до входа) */
     "land.login": "Вход", "land.start": "Начать", "land.demo": "Смотреть платформу",
@@ -11325,7 +11280,7 @@ const I18N = {
     "land.continue": "Продолжить", "land.cancel": "Вернуться на главную",
     "land.step": "{{n}} / 2", "land.change_niche": "Изменить сферу",
     "land.signin_sub": "Войдите с email и паролем — магазин загрузится с сервера.",
-    "land.signup_sub": "Аккаунт для магазина — карта не нужна, магазин откроется сразу.",
+    "land.signup_sub": "Аккаунт для вашего магазина — выберите тариф, и магазин откроется после оплаты.",
     "land.note": "Для магазинов Узбекистана · UZ / EN / RU",
     "land.nav.platform": "Платформа", "land.nav.features": "Возможности", "land.nav.plans": "Тарифы", "land.nav.about": "О нас",
     "land.pv.demo": "Демо-данные",
@@ -11343,7 +11298,7 @@ const I18N = {
     "land.f5a": "По товару: просмотры, чаты, продажи, конверсия", "land.f5b": "График за 7 дней и разбивка по каналам",
     "land.try_t": "Начните с просмотра", "land.try_d": "Демо-магазин открывается одним нажатием — без карты и регистрации.",
     "land.plans_kicker": "Тарифы", "land.plans_title": "Выберите подходящий тариф",
-    "land.plans_sub": "Free — 150 ответов в месяц, карта не нужна. Каждому новому аккаунту — 15 дней бесплатно, один раз.",
+    "land.plans_sub": "Старт, Бизнес или Про — у каждого свой лимит AI, каналы и число магазинов. −7% при годовой оплате.",
     "land.per_month": "сум / мес", "land.year_note": "При годовой оплате −7%",
     "land.trust_kicker": "Надёжность и безопасность", "land.trust_title": "Надёжная инфраструктура и быстрый запуск",
     "land.trust_sub": "Данные магазина защищены, а Telegram-бот подключается за несколько минут.",
@@ -11351,10 +11306,10 @@ const I18N = {
     "land.t2t": "Безопасность и 2FA", "land.t2d": "HTTPS-шифрование, одноразовый Email OTP и контроль доступа по ролям.",
     "land.t3t": "Instagram Direct — в планах", "land.t3d": "После одобрения Meta Instagram Direct и Telegram Business появятся в том же окне.",
     "land.faq_title": "Частые вопросы",
-    "land.q1": "Как работает 15-дневный пробный период?", "land.a1": "Новый магазин получает 15 дней бесплатно без привязки карты.",
+    "land.q1": "Магазин открывается сразу после оплаты?", "land.a1": "Да. Выберите тариф и переведите оплату на карту — после подтверждения тариф включается и панель открывается.",
     "land.q2": "Сложно ли подключить Telegram-бота?", "land.a2": "Нет — достаточно вставить токен бота в настройках, и AI начнёт отвечать по каталогу.",
-    "land.q3": "Сколько действует тариф Free?", "land.a3": "Бессрочно бесплатно — до 150 AI-ответов в месяц для 1 магазина.",
-    "land.cta_title": "Начните с SAVRIX", "land.cta_sub": "15 дней бесплатно · без карты · быстрый старт.",
+    "land.q3": "Можно ли сменить тариф позже?", "land.a3": "Да — перейти на старший тариф можно в любой момент, разница добавится к следующей оплате.",
+    "land.cta_title": "Начните с SAVRIX", "land.cta_sub": "Выберите тариф · оплата картой · сразу в работе.",
     /* статистика товаров */
     "ps.title": "Статистика товаров", "ps.sub": "По каждому товару: просмотры, чаты, продажи и конверсия",
     "ps.views": "Просмотры", "ps.chats": "Чаты", "ps.orders": "Заказы",
@@ -11481,14 +11436,14 @@ const I18N = {
 };
 
 
-/* ============ 2026-12-02: sinov (15 kun), karta va ovozli suhbat ============ */
+/* ============ 2026-12-02: obuna holati, karta va ovozli suhbat ============ */
 Object.assign(I18N.uz, {
-  "trial.banner": "Bepul sinov: {{n}} kun qoldi",
-  "trial.banner_today": "Bepul sinov bugun tugaydi",
+  "trial.banner": "Tarif muddati: {{n}} kun qoldi",
+  "trial.banner_today": "Tarif muddati bugun tugaydi",
   "trial.cta": "Tarifni tanlash",
-  "trial.ended": "Bepul sinov tugadi",
+  "trial.ended": "Tarif muddati tugadi",
 
-  "paywall.title": "15 kunlik sinov muddati tugadi",
+  "paywall.title": "Tarif muddati tugadi",
   "paywall.text": "Davom etish uchun tarifni tanlang — to'lovni kartaga o'tkazasiz va do'kon darhol ochiladi.",
   "paywall.cta": "Tarif va balans",
   "paywall.note": "Kirish, to'lov va sozlamalar doim ochiq.",
@@ -11509,8 +11464,6 @@ Object.assign(I18N.uz, {
   "adm.pay_confirmed": "To'lov tasdiqlandi — tarif yoqildi",
   "adm.pay_cancelled": "To'lov bekor qilindi",
   "adm.card_number": "Karta raqami (16 xona)",
-  "adm.plan_trial": "Sinov",
-  "adm.trial_price_note": "15 kunlik · bepul",
   "adm.free_price_note": "Muddatsiz · bepul",
 
   "c.edit": "O'zgartirish",
@@ -11560,16 +11513,16 @@ Object.assign(I18N.uz, {
   "voice.lat_setup": "ulanish {{a}}",
   "voice.rate_limited": "Juda tez-tez ochilmoqda — bir daqiqadan keyin urinib ko'ring.",
   "voice.limit": "Bu oy uchun AI limiti tugadi — tarifni tanlang.",
-  "voice.sub_expired": "Sinov muddati tugadi — davom etish uchun tarifni tanlang."
+  "voice.sub_expired": "Tarif muddati tugadi — davom etish uchun tarifni tanlang."
 });
 
 Object.assign(I18N.en, {
-  "trial.banner": "Free trial: {{n}} days left",
-  "trial.banner_today": "Your free trial ends today",
+  "trial.banner": "Plan ends in {{n}} days",
+  "trial.banner_today": "Your plan ends today",
   "trial.cta": "Choose a plan",
-  "trial.ended": "Free trial ended",
+  "trial.ended": "Plan ended",
 
-  "paywall.title": "Your 15-day trial has ended",
+  "paywall.title": "Your plan has ended",
   "paywall.text": "Choose a plan to continue — transfer the payment to the card and the store opens right away.",
   "paywall.cta": "Plan & balance",
   "paywall.note": "Sign-in, payment and settings always stay open.",
@@ -11590,8 +11543,6 @@ Object.assign(I18N.en, {
   "adm.pay_confirmed": "Payment approved — the plan is on",
   "adm.pay_cancelled": "Payment cancelled",
   "adm.card_number": "Card number (16 digits)",
-  "adm.plan_trial": "Trial",
-  "adm.trial_price_note": "15 days · free",
   "adm.free_price_note": "No expiry · free",
 
   "c.edit": "Edit",
@@ -11640,16 +11591,16 @@ Object.assign(I18N.en, {
   "voice.lat_setup": "connect {{a}}",
   "voice.rate_limited": "Too many attempts — try again in a minute.",
   "voice.limit": "This month's AI limit is used up — choose a plan.",
-  "voice.sub_expired": "The trial has ended — choose a plan to continue."
+  "voice.sub_expired": "Your plan has ended — choose a plan to continue."
 });
 
 Object.assign(I18N.ru, {
-  "trial.banner": "Пробный период: осталось {{n}} дн.",
-  "trial.banner_today": "Пробный период заканчивается сегодня",
+  "trial.banner": "Тариф: осталось {{n}} дн.",
+  "trial.banner_today": "Срок тарифа истекает сегодня",
   "trial.cta": "Выбрать тариф",
-  "trial.ended": "Пробный период закончился",
+  "trial.ended": "Срок тарифа истёк",
 
-  "paywall.title": "Пробный период на 15 дней закончился",
+  "paywall.title": "Срок тарифа истёк",
   "paywall.text": "Выберите тариф, чтобы продолжить — переведите оплату на карту, и магазин откроется сразу.",
   "paywall.cta": "Тариф и баланс",
   "paywall.note": "Вход, оплата и настройки всегда открыты.",
@@ -11670,8 +11621,6 @@ Object.assign(I18N.ru, {
   "adm.pay_confirmed": "Платёж подтверждён — тариф включён",
   "adm.pay_cancelled": "Платёж отменён",
   "adm.card_number": "Номер карты (16 цифр)",
-  "adm.plan_trial": "Пробный",
-  "adm.trial_price_note": "15 дней · бесплатно",
   "adm.free_price_note": "Без срока · бесплатно",
 
   "c.edit": "Изменить",
@@ -11720,25 +11669,22 @@ Object.assign(I18N.ru, {
   "voice.lat_setup": "подключение {{a}}",
   "voice.rate_limited": "Слишком часто — попробуйте через минуту.",
   "voice.limit": "Лимит AI на этот месяц исчерпан — выберите тариф.",
-  "voice.sub_expired": "Пробный период закончился — выберите тариф, чтобы продолжить."
+  "voice.sub_expired": "Срок тарифа истёк — выберите тариф, чтобы продолжить."
 });
 
-/* Super-Admin: Free (Tekin · muddatsiz) va sinov nishoni */
+/* Super-Admin: Free (Tekin · muddatsiz) nishoni */
 Object.assign(I18N.uz, {
   "adm.sub_free": "Muddatsiz · Tekin",
-  "adm.free_hint": "Do'st do'koni uchun doimiy bepul — 15 kunlik sinov to'sig'i tegmaydi.",
-  "adm.trial_hint": "Yangi do'konlar 15 kunlik sinovda: 100 AI javob, 20 mahsulot."
-});
+  "adm.free_hint": "Do'st do'koni uchun doimiy bepul — muddat talab qilinmaydi.",
+  });
 Object.assign(I18N.en, {
   "adm.sub_free": "No expiry · Free",
-  "adm.free_hint": "Permanent free access for a friend's store — the 15-day trial paywall never applies.",
-  "adm.trial_hint": "New stores start on a 15-day trial: 100 AI replies, 20 products."
-});
+  "adm.free_hint": "Permanent free access for a friend's store — no end date.",
+  });
 Object.assign(I18N.ru, {
   "adm.sub_free": "Без срока · Бесплатно",
-  "adm.free_hint": "Постоянный бесплатный доступ для магазина друга — пробный период на 15 дней не действует.",
-  "adm.trial_hint": "Новые магазины начинают с 15-дневного пробного периода: 100 ответов AI, 20 товаров."
-});
+  "adm.free_hint": "Постоянный бесплатный доступ для магазина друга — без срока.",
+  });
 
 /* ============ 2026-12-02 #45691/#45708/#45730/#45744: tarif matritsasi,
    ℹ️ «Batafsil» oynasi, do'kon xodimlari, halol va'dalar ============ */
@@ -11747,30 +11693,24 @@ Object.assign(I18N.uz, {
   "land.foot.privacy": "Maxfiylik siyosati", "land.foot.terms": "Ommaviy oferta",
 
   "plan.info_btn": "Batafsil",
-  "plan.free.year_note": "Doimiy bepul · karta kerak emas",
   "plan.info_title": "{{plan}} tarifi — sodda tilda",
   "plan.info.per_month": "Oyiga {{n}} ta AI javob",
-  "plan.info.stores.free": "Bitta do'konni boshqarasiz — mahsulot, buyurtma va mijozlar bir joyda",
   "plan.info.stores.start": "2 tagacha filial yoki do'konni bitta hisobdan boshqarasiz",
   "plan.info.stores.business": "3 tagacha filial yoki do'konni bitta hisobdan boshqarasiz",
   "plan.info.stores.pro": "5 tagacha filial yoki do'konni bitta hisobdan boshqarasiz",
-  "plan.info.products.free": "Omborga 20 tagacha mahsulot joylab, qoldiqni jonli kuzatasiz",
   "plan.info.products.start": "Omborga 200 tagacha mahsulot joylab, qoldiqni jonli kuzatasiz",
   "plan.info.products.business": "Omborga 700 tagacha mahsulot joylab, qoldiqni jonli kuzatasiz",
   "plan.info.products.pro": "Cheksiz mahsulot va variantlar — o'lcham, rang va model cheklovisiz",
-  "plan.info.channels.free": "Telegram bot (@Savrixuzbot) orqali avtomatik savdo va buyurtma qabul qilish",
   "plan.info.channels.start": "Telegram bot bilan 24/7 savdo; Instagram Direct ham qo'shiladi (Meta ruxsatidan keyin)",
   "plan.info.channels.business": "Telegram, Instagram Direct (Meta ruxsatidan keyin) va shaxsiy Telegram Business akkauntingizda savdo",
   "plan.info.channels.pro": "Telegram, Instagram va Telegram Business — barcha messenjerlar bitta panelda",
   "plan.info.ai_text": "Yozma AI yordamchi: omborga mahsulot qo'shish, kunlik hisobot va savdo bo'yicha maslahat",
-  "plan.info.voice.free": "Ovozli suhbat bu tarifda yopiq — yozma AI yordamchi to'liq ishlaydi",
   "plan.info.voice.start": "Ovozli suhbat bu tarifda yopiq — yozma AI yordamchi to'liq ishlaydi",
   "plan.info.voice.business": "Ovozli AI yordamchi: xuddi jonli suhbatdek gaplashib do'konni boshqarasiz",
   "plan.info.voice.pro": "Ovozli AI yordamchi: xuddi jonli suhbatdek gaplashib do'konni boshqarasiz",
   "plan.info.staff": "Xodimlar qo'shib, har biriga alohida huquq berasiz — operator, kassir, omborchi",
   "plan.info.web": "O'zingizning internet-do'koningiz — mijozlar to'g'ridan-to'g'ri sizdan buyurtma qiladi",
   "plan.info.ig_target": "Instagram reklamani (Target) AI bilan oyiga {{n}} martagacha sozlab berasiz",
-  "plan.info.free_note": "Karta so'ralmaydi va to'lov yo'q — Free tarifi muddatsiz bepul ishlaydi.",
   "plan.info.note": "AI javoblar har oyning 1-sanasida yangilanadi — ishlatilmagan javob keyingi oyga o'tmaydi.",
   "plan.info.cta": "Tarif va balans",
   "ch.telegram": "Telegram Bot", "ch.instagram": "Instagram Direct",
@@ -11778,7 +11718,6 @@ Object.assign(I18N.uz, {
   "plan.soon": "Tez kunda",
   "con.instagram": "Instagram Direct — Meta App Review kutilmoqda; tasdiqlanmaguncha DM qabul qilinmaydi",
   "con.telegrambiz": "Telegram Business — tez kunda; hozir oddiy Telegram bot ishlaydi",
-  "plan.free.f2": "1 do'kon · 20 mahsulot", "plan.free.f3": "Telegram bot · matnli AI chat", "plan.free.f4": "Xodim va rollar ochiq",
   "plan.start.f2": "2 do'kon · 200 mahsulot", "plan.start.f3": "Telegram + Instagram (ruxsatdan keyin)", "plan.start.f4": "Matnli AI chat · xodim va rollar",
   "plan.biz.f2": "3 do'kon · 700 mahsulot", "plan.biz.f3": "TG, IG, TG Business · matn + ovozli AI", "plan.biz.f4": "Xodim va rollar",
   "plan.pro.f2": "5 do'kon · cheksiz mahsulot", "plan.pro.f3": "Barcha kanallar + vebsayt (tez kunda)", "plan.pro.f4": "IG Target — oyiga 4 marta (tez kunda)", "plan.pro.f5": "Xodim va rollar",
@@ -11815,30 +11754,24 @@ Object.assign(I18N.en, {
   "land.foot.privacy": "Privacy Policy", "land.foot.terms": "Terms of Service",
 
   "plan.info_btn": "Details",
-  "plan.free.year_note": "Free forever · no card needed",
   "plan.info_title": "The {{plan}} plan, in plain words",
   "plan.info.per_month": "{{n}} AI replies a month",
-  "plan.info.stores.free": "One store to run — products, orders and customers in one place",
   "plan.info.stores.start": "Up to 2 branches or stores from one account",
   "plan.info.stores.business": "Up to 3 branches or stores from one account",
   "plan.info.stores.pro": "Up to 5 branches or stores from one account",
-  "plan.info.products.free": "Up to 20 products in stock, with live stock tracking",
   "plan.info.products.start": "Up to 200 products in stock, with live stock tracking",
   "plan.info.products.business": "Up to 700 products in stock, with live stock tracking",
   "plan.info.products.pro": "Unlimited products and variants — any sizes, colours and models",
-  "plan.info.channels.free": "Automatic selling and order taking through the Telegram bot (@Savrixuzbot)",
   "plan.info.channels.start": "Selling 24/7 through the Telegram bot; Instagram Direct joins after Meta approval",
   "plan.info.channels.business": "Selling in Telegram, Instagram Direct (after Meta approval) and your own Telegram Business account",
   "plan.info.channels.pro": "Telegram, Instagram and Telegram Business — every messenger in one panel",
   "plan.info.ai_text": "Text AI assistant: adds products to stock, sends a daily report and advises on sales",
-  "plan.info.voice.free": "Voice is closed on this plan — the text AI assistant works fully",
   "plan.info.voice.start": "Voice is closed on this plan — the text AI assistant works fully",
   "plan.info.voice.business": "Voice AI assistant: talk naturally and run the store by voice",
   "plan.info.voice.pro": "Voice AI assistant: talk naturally and run the store by voice",
   "plan.info.staff": "Add staff and give each their own permissions — operator, cashier, warehouse",
   "plan.info.web": "Your own online store — customers order straight from you",
   "plan.info.ig_target": "Instagram ads (Target) set up by AI, up to {{n}} times a month",
-  "plan.info.free_note": "No card and no payment — the Free plan stays free with no end date.",
   "plan.info.note": "AI replies reset on the 1st of each month — unused replies do not carry over.",
   "plan.info.cta": "Plan & balance",
   "ch.telegram": "Telegram Bot", "ch.instagram": "Instagram Direct",
@@ -11846,7 +11779,6 @@ Object.assign(I18N.en, {
   "plan.soon": "Coming soon",
   "con.instagram": "Instagram Direct — waiting for Meta App Review; no DMs are received until it is approved",
   "con.telegrambiz": "Telegram Business — coming soon; the regular Telegram bot works today",
-  "plan.free.f2": "1 store · 20 products", "plan.free.f3": "Telegram bot · text AI chat", "plan.free.f4": "Staff and roles included",
   "plan.start.f2": "2 stores · 200 products", "plan.start.f3": "Telegram + Instagram (after approval)", "plan.start.f4": "Text AI chat · staff and roles",
   "plan.biz.f2": "3 stores · 700 products", "plan.biz.f3": "TG, IG, TG Business · text + voice AI", "plan.biz.f4": "Staff and roles",
   "plan.pro.f2": "5 stores · unlimited products", "plan.pro.f3": "All channels + website (coming soon)", "plan.pro.f4": "IG Target — 4 times a month (coming soon)", "plan.pro.f5": "Staff and roles",
@@ -11883,30 +11815,24 @@ Object.assign(I18N.ru, {
   "land.foot.privacy": "Политика конфиденциальности", "land.foot.terms": "Публичная оферта",
 
   "plan.info_btn": "Подробнее",
-  "plan.free.year_note": "Бесплатно навсегда · карта не нужна",
   "plan.info_title": "Тариф {{plan}} — простыми словами",
   "plan.info.per_month": "{{n}} ответов AI в месяц",
-  "plan.info.stores.free": "Один магазин — товары, заказы и клиенты в одном месте",
   "plan.info.stores.start": "До 2 филиалов или магазинов — с одного аккаунта",
   "plan.info.stores.business": "До 3 филиалов или магазинов — с одного аккаунта",
   "plan.info.stores.pro": "До 5 филиалов или магазинов — с одного аккаунта",
-  "plan.info.products.free": "До 20 товаров на складе с живым учётом остатков",
   "plan.info.products.start": "До 200 товаров на складе с живым учётом остатков",
   "plan.info.products.business": "До 700 товаров на складе с живым учётом остатков",
   "plan.info.products.pro": "Товаров и вариантов без ограничений — любые размеры, цвета и модели",
-  "plan.info.channels.free": "Автоматические продажи и приём заказов через Telegram-бота (@Savrixuzbot)",
   "plan.info.channels.start": "Продажи 24/7 через Telegram-бота; Instagram Direct подключается после проверки Meta",
   "plan.info.channels.business": "Продажи в Telegram, Instagram Direct (после проверки Meta) и в вашем аккаунте Telegram Business",
   "plan.info.channels.pro": "Telegram, Instagram и Telegram Business — все мессенджеры в одной панели",
   "plan.info.ai_text": "Текстовый AI-помощник: добавляет товары на склад, присылает дневной отчёт и подсказывает по продажам",
-  "plan.info.voice.free": "Голосовой режим на этом тарифе закрыт — текстовый AI-помощник работает полностью",
   "plan.info.voice.start": "Голосовой режим на этом тарифе закрыт — текстовый AI-помощник работает полностью",
   "plan.info.voice.business": "Голосовой AI-помощник: говорите с ним как с живым человеком и управляйте магазином",
   "plan.info.voice.pro": "Голосовой AI-помощник: говорите с ним как с живым человеком и управляйте магазином",
   "plan.info.staff": "Добавляйте сотрудников и давайте каждому свои права — оператор, кассир, кладовщик",
   "plan.info.web": "Свой интернет-магазин — клиенты заказывают напрямую у вас",
   "plan.info.ig_target": "Настройка рекламы в Instagram (Target) с помощью AI — до {{n}} раз в месяц",
-  "plan.info.free_note": "Карта не нужна и платить не нужно — тариф Free бесплатен без срока.",
   "plan.info.note": "Ответы AI обновляются 1-го числа каждого месяца — неиспользованные не переносятся.",
   "plan.info.cta": "Тариф и баланс",
   "ch.telegram": "Telegram Bot", "ch.instagram": "Instagram Direct",
@@ -11914,7 +11840,6 @@ Object.assign(I18N.ru, {
   "plan.soon": "Скоро",
   "con.instagram": "Instagram Direct — ожидается проверка Meta; до одобрения DM не принимаются",
   "con.telegrambiz": "Telegram Business — скоро; сейчас работает обычный Telegram-бот",
-  "plan.free.f2": "1 магазин · 20 товаров", "plan.free.f3": "Telegram-бот · текстовый AI-чат", "plan.free.f4": "Сотрудники и роли открыты",
   "plan.start.f2": "2 магазина · 200 товаров", "plan.start.f3": "Telegram + Instagram (после разрешения)", "plan.start.f4": "Текстовый AI-чат · сотрудники и роли",
   "plan.biz.f2": "3 магазина · 700 товаров", "plan.biz.f3": "TG, IG, TG Business · текст + голос", "plan.biz.f4": "Сотрудники и роли",
   "plan.pro.f2": "5 магазинов · неограниченно товаров", "plan.pro.f3": "Все каналы + сайт (скоро)", "plan.pro.f4": "IG Target — 4 раза в месяц (скоро)", "plan.pro.f5": "Сотрудники и роли",
@@ -12574,14 +12499,9 @@ function svxIntentReceipt(id, image, mime) {
     method: "POST", body: { image_base64: image, mime: mime || "image/jpeg" }, timeout: 60000
   });
 }
-/* Free tarifiga o'tish — bepul va darhol (to'lov oynasi kerak emas) */
-function svxSwitchToFree(code) {
-  const target = code || (typeof SVX !== "undefined" ? SVX.storeCode : "") || "";
-  return apiFetch(API_V1 + "/stores/" + encodeURIComponent(target) + "/plan", {
-    method: "POST", body: { plan: "free" }, store: false, timeout: 30000
-  });
-}
-/* 3 kunlik tarif sinovi — butun akkauntda bir marta (Macho #45146) */
+/* 3 kunlik tarif sinovi — butun akkauntda bir marta (Macho #45146).
+   O'ziga-o'zi bepul tarif (`free`) yo'li 2026-12-04 da yopilgan: `free` ni
+   faqat Super-Admin beradi. */
 function svxStartPlanTrial(code, plan) {
   const target = code || (typeof SVX !== "undefined" ? SVX.storeCode : "") || "";
   return apiFetch(API_V1 + "/stores/" + encodeURIComponent(target) + "/plan-trial", {
@@ -13192,9 +13112,8 @@ function svxStoreRow(st) {
     address: (st && st.address) || "", phone: (st && st.phone) || "",
     role: (st && st.role) || "owner", plan: (st && st.plan) || "",
     trial: !!(st && st.trial), trial_days: (st && st.trial_days) || 0,
-    /* sinov huquqi: 15 kun bir marta, tarifni 3 kun sinash ham bir marta */
+    /* sinov huquqi: eski sinov (meros) va tarifni 3 kun sinash */
     trial_kind: (st && st.trial_kind) || "",
-    trial_available: !st || st.trial_available !== false,
     plan_trial_available: !!(st && st.plan_trial_available),
     plan_trial_used: !!(st && st.plan_trial_used),
     plan_trial: (st && st.plan_trial) || null,
@@ -13292,7 +13211,7 @@ function svxBuildState() {
      API kaliti (apiKey) qurilmada qoladi, qolgan hamma narsa serverdan. */
   svxApplyStoreProfile(s, store);
   /* tariflar — yagona ro'yxat: joriy tarif serverdagi plan, ishlatilgan javob 0 */
-  s.plans = canonicalPlans((store && store.plan) || "free");
+  s.plans = canonicalPlans((store && store.plan) || "start");
   s.plansVersion = PLANS_VERSION;
   ensurePosState(s);
   ensureProductAttrs(s);
@@ -13513,9 +13432,9 @@ async function svxWaitData() {
 }
 
 /* ---------- Shu hisobda yangi do'kon ochish ----------
-   Server `POST /stores`: yangi do'kon 15 kunlik sinov bilan ochiladi va
-   ro'yxatga qo'shiladi; keyin o'sha do'kon darhol ochiladi (birinchi ekran
-   tarif tanlashni so'raydi — bu to'g'ri oqim). */
+   Server `POST /stores`: yangi do'kon «tarif tanlanmagan» (`none`) holda
+   ro'yxatga qo'shiladi — birinchi ekran tarif tanlashni so'raydi, to'lov
+   tasdiqlanmaguncha do'kon ishlamaydi. */
 async function svxCreateStore(name, address) {
   if (!SVX.live || !SVX.token) return null;
   const body = { name: String(name || "").trim() };
@@ -13599,14 +13518,10 @@ async function svxLoadData(opts) {
         used: quota.used, limit: quota.limit, remaining: quota.remaining,
         exhausted: quota.exhausted, plan: quota.plan, live: true
       });
-      /* haqiqiy ishlatilgan javob faqat joriy tarif kartasida ko'rinadi.
-         Sinov paytida hech bir tarif joriy emas — Free kartasi belgilanib
-         qolmaydi (Macho #44620); limit ustidagi kartada «15 kunlik bepul sinov». */
-      const trialQuota = quota.plan === "trial";
+      /* haqiqiy ishlatilgan javob faqat joriy tarif kartasida ko'rinadi —
+         eski holatdan qolgan «Joriy tarif» bayrog'i boshqa kartada qolmaydi */
       (state.plans || []).forEach((p) => {
-        /* faqat serverdagi tarif «joriy» — eski holatdan qolgan bayroq qolmasin
-           (Free va Biznes birga «Joriy tarif» bo'lib qolgan edi) */
-        const isCur = !trialQuota && p.id === quota.plan;
+        const isCur = p.id === quota.plan;
         p.current = isCur;
         p.used = isCur ? (quota.used || 0) : 0;
         p.extra = isCur ? (p.extra || 0) : 0;
@@ -14689,13 +14604,13 @@ const SEED = {
     { tool: "get_delivery_quote", ms: 47, mins: 3 }
   ],
 
-  /* Tariflar (so'mda) — Macho #42499: Free · Start · Biznes · Pro.
+  /* Tariflar (so'mda) — Macho #53652: Start · Biznes · Pro.
+     2026-12-04: «Free (0 so'm · 150 AI javob)» tarifi olib tashlandi —
+     yangi do'kon tarif tanlanmaguncha to'lov oynasida turadi.
      price = oylik, weekly = haftalik, yearly = yillik to'lovdagi oylik narx (−7%, 2026-12-04 #53652).
      aiLimit = oylik AI javob; har oy 1-sanada tiklanadi, ishlatilmagan javob
      keyingi oyga o'tmaydi (#42467). Qo'shimcha paket: 500 · 1 000 · 5 000 · 10 000. */
   plans: [
-    { id: "free", name: "Free", price: 0, weekly: 0, yearly: 0, aiLimit: 150, voiceMin: 0, weeklyLimit: 37, used: 0, rollover: 0, extra: 0,
-      features: ["plan.free.f2", "plan.free.f3", "plan.free.f4"], current: false },
     { id: "start", name: "Start", price: 49900, weekly: 14970, yearly: 46407, aiLimit: 1500, voiceMin: 0, weeklyLimit: 375, used: 0, rollover: 0, extra: 0,
       features: ["plan.start.f2", "plan.start.f3", "plan.start.f4"], current: false },
     { id: "business", name: "Biznes", price: 149900, weekly: 44970, yearly: 139407, aiLimit: 4000, voiceMin: 60, weeklyLimit: 1750, used: 0, rollover: 0, extra: 0,
@@ -15793,25 +15708,27 @@ function migrateCouriers(s) {
 }
 
 /* avvalgi localStorage holatiga yangi tariflarni, balans hamyonini va limit sozlamalarini qo'shadi */
-/* Tariflar bir marta yangilanadi: 2026-12-01 dagi yagona ro'yxat
-   (Free 0 / Start 49 900 / Biznes 149 900 / Pro 299 900).  Eski brauzerda
-   saqlanib qolgan eski narxlar yoki «Balans» qatori shu yerda yo'qoladi. */
+/* Tariflar bir marta yangilanadi: 2026-12-04 dagi yagona ro'yxat
+   (Start 49 900 / Biznes 149 900 / Pro 299 900).  Eski brauzerda
+   saqlanib qolgan eski narxlar, «Balans» yoki olib tashlangan «Free»
+   qatori shu yerda yo'qoladi. */
 const PLANS_VERSION = 20261204;
 function canonicalPlans(keepId) {
   const list = clone(SEED.plans).map((p) => Object.assign({}, p, { used: 0, extra: 0, rollover: 0 }));
-  const keep = list.find((p) => p.id === keepId) || list.find((p) => p.id === "free") || list[0];
+  const keep = list.find((p) => p.id === keepId) || list[0];
   list.forEach((p) => { p.current = p.id === keep.id; });
   return list;
 }
 function migratePlans(s) {
-  const badPrice = !Array.isArray(s.plans) || s.plans.length !== 4 || !s.plans.some((p) => p.id === "balance") ||
-    s.plans.some((p) => typeof p.price === "number" && p.price > 0 && p.price < 1000);
-  const stale = s.plansVersion !== PLANS_VERSION || badPrice ||
-    !Array.isArray(s.plans) || s.plans.some((p) => [0, 49900, 149900, 299900].indexOf(p.price) < 0) ||
-    s.plans.some((p) => [150, 1500, 4000, 12000].indexOf(p.aiLimit) < 0);
+  const prices = [49900, 149900, 299900];
+  const limits = [1500, 4000, 12000];
+  const badPrice = !Array.isArray(s.plans) || s.plans.length !== SEED.plans.length ||
+    s.plans.some((p) => prices.indexOf(p.price) < 0 || limits.indexOf(p.aiLimit) < 0 ||
+      p.id === "free" || p.id === "balance");
+  const stale = s.plansVersion !== PLANS_VERSION || badPrice;
   if (stale) {
     const keep = (s.business && s.business.plan) ||
-      ((s.plans || []).find((p) => p && p.current) || {}).id || "free";
+      ((s.plans || []).find((p) => p && p.current) || {}).id || "start";
     s.plans = canonicalPlans(keep);
     s.plansVersion = PLANS_VERSION;
   }
@@ -16827,11 +16744,11 @@ function sidebarHTML() {
      o'sha raqamni ko'rsatadi, aks holda demo qiymat qoladi */
   const liveQ = state.aiQuota && state.aiQuota.live ? state.aiQuota : null;
   const sidePrice = curPlan.payg ? t("plan.payg_short") : fmtMoney(curPlan.price) + t("plan.per_month");
-  /* 09-audit: sinov davrida yon kartada «Free · 0 so'm/oy» emas, «15 kunlik
-     bepul sinov» va qolgan kun ko'rinadi (Free faqat haqiqiy Free tarifda). */
+  /* eski sinov do'konlari (meros) uchun yon kartada tarif nomi va qolgan kun
+     ko'rinadi; yangi do'kon hech qachon sinovda ochilmaydi (2026-12-04). */
   const trialNow = isOnTrial();
   const trialDays = subInfo().days;
-  const planPriceChip = trialNow ? (trialDays == null ? t("plan.trial_badge") : t("ss.trial_short", { n: trialDays })) : sidePrice;
+  const planPriceChip = trialNow ? (trialDays == null ? t("plan.trial_name") : t("ss.trial_short", { n: trialDays })) : sidePrice;
   const sideTotal = liveQ ? (liveQ.limit || 0) : (curPlan.aiLimit || 0) + (curPlan.extra || 0);
   const sideUsed = liveQ ? (liveQ.used || 0) : curPlan.used;
   const sidePct = curPlan.payg ? walletPct() : Math.min(100, Math.round((sideUsed / Math.max(1, sideTotal)) * 100));
@@ -17166,8 +17083,8 @@ function landPlanCard(pid, hot) {
   const pl = (state.plans || []).find((x) => x.id === pid) || { price: 0 };
   const year = pl.yearly || Math.round((pl.price || 0) * 0.93);
   const feats = pl.features || [];
-  /* Sinov nishoni har bir kartada emas: 15 kunlik bepul sinov butun akkauntda bir marta
-     (Masho #45134/#45596) — tarif kartasi faqat tarifning o'zini ko'rsatadi. */
+  /* Tarif kartasi faqat tarifning o'zini ko'rsatadi — sinov nishoni yo'q
+     (bepul sinov 2026-12-04 da olib tashlandi). */
   return '<article class="land-plan land-plan-' + esc(pid) + (hot ? " hot" : "") + '">' +
     /* nom + ℹ️ bitta qatorda, chip ostida — tugma hech qachon chipni bosmaydi (Masho #45744) */
     '<div class="lp-name"><b>' + esc(t("planname." + pid)) + '</b><span class="spacer"></span>' + planInfoBtn(pid) + "</div>" +
@@ -17176,7 +17093,7 @@ function landPlanCard(pid, hot) {
     "</div>" +
     '<div class="lp-price"><b>' + esc(fmtNum(pl.price || 0)) + '</b><span>' + esc(t("land.per_month")) + "</span></div>" +
     /* yillik to'lovda oylik ekvivalent aniq ko'rinadi: «46 407 so'm / oy · Yillik to'lovda −7%» */
-    (pl.price ? '<div class="lp-year"><b>' + esc(fmtNum(year)) + " " + esc(CUR[state.lang] || "so'm") + " / " + esc(t("plan.word.month")) + "</b> · " + esc(t("land.year_note")) + "</div>" : '<div class="lp-year">' + esc(t("plan.free.year_note")) + "</div>") +
+    '<div class="lp-year"><b>' + esc(fmtNum(year)) + " " + esc(CUR[state.lang] || "so'm") + " / " + esc(t("plan.word.month")) + "</b> · " + esc(t("land.year_note")) + "</div>" +
     '<ul><li class="lp-ai-line">' + icon("ai", 15) + "<span>" + esc(t("plan.ai_per", { n: fmtNum(pl.aiLimit || 0), period: t("plan.word.month") })) + "</span></li>" +
     feats.slice(0, 4).map((f) => "<li>" + icon("check", 13) + "<span>" + esc(t(f)) + "</span></li>").join("") + "</ul>" +
     '<button type="button" class="btn ' + (hot ? "btn-primary" : "btn-ghost") + ' btn-block" data-act="auth_start">' + esc(t("land.start")) + "</button>" +
@@ -17211,7 +17128,6 @@ function landingHTML() {
           '<button type="button" class="btn btn-primary land-cta-main" data-act="auth_start">' + esc(t("land.start")) + icon("chevright", 16) + "</button>" +
           '<button type="button" class="btn btn-ghost" data-act="auth_demo">' + icon("eye", 15) + esc(t("land.demo")) + "</button>" +
         "</div>" +
-        '<div class="land-trial-line"><span class="auth-trial">' + icon("check", 13) + "<b>" + esc(t("auth.trial")) + "</b><em>· " + esc(t("auth.nocard")) + "</em></span></div>" +
         '<p class="land-note">' + icon("lock", 12) + esc(t("land.note")) + "</p>" +
       "</div>" +
       '<div class="land-preview">' + landPreviewHTML() + "</div>" +
@@ -17231,7 +17147,7 @@ function landingHTML() {
     "</section>" +
     '<section class="land-sec" id="land-plans">' +
       '<div class="land-sec-h"><span>' + esc(t("land.plans_kicker")) + "</span><h2>" + esc(t("land.plans_title")) + "</h2><p>" + esc(t("land.plans_sub")) + "</p></div>" +
-      '<div class="land-plans">' + landPlanCard("free") + landPlanCard("start") + landPlanCard("business", true) + landPlanCard("pro") + "</div>" +
+      '<div class="land-plans">' + landPlanCard("start") + landPlanCard("business", true) + landPlanCard("pro") + "</div>" +
       '<p class="land-plans-common">' + icon("check", 12) + "<span>" + esc(t("plan.common")) + "</span></p>" +
       '<p class="land-plans-common">' + icon("clock", 12) + "<span>" + esc(t("land.plans_note")) + "</span></p>" +
     "</section>" +
@@ -17327,8 +17243,6 @@ function authCardHTML(signup) {
       (signup ? '<span class="chip slate">' + esc(t("land.step", { n: 2 })) + "</span>" : "") + authLangSeg() + "</div>" +
     '<h1>' + esc(t(signup ? "auth.signup_title" : "auth.title")) + "</h1>" +
     '<p class="auth-sub">' + esc(t(signup ? "land.signup_sub" : "land.signin_sub")) + "</p>" +
-    /* sinov nishoni — ro'yxatdan o'tishda ham ko'rinadi */
-    (signup ? '<div class="auth-trial">' + icon("check", 13) + "<b>" + esc(t("auth.trial")) + "</b><em>· " + esc(t("auth.nocard")) + "</em></div>" : "") +
     (signup ? "" : '<div id="auth-roles">' + rolePickerHTML() + demoStaffHint() + "</div>") +
     '<form id="auth-form" autocomplete="on">' +
     (signup ? '<label class="field"><span>' + esc(t("auth.name")) + '</span><input class="input" id="auth-name" placeholder="Mako A." autocomplete="name"></label>' : "") +
@@ -18975,7 +18889,7 @@ function fmtCardNumber(value) {
   return d.slice(0, 4) + " " + d.slice(4, 8) + " " + d.slice(8, 12) + " " + d.slice(12);
 }
 
-/* ---------------- Sinov (15 kun) / obuna holati ---------------- *//* Serverdan `subscription_ends_at`, `subscription_active`, `trial`, `days_left`
+/* ---------------- Obuna holati (eski sinov do'konlari) ---------------- *//* Serverdan `subscription_ends_at`, `subscription_active`, `trial`, `days_left`
    keladi (/auth/me → stores[]). Demo rejimda hech qanday to'siq yo'q. */
 function currentStoreRow() {
   const list = (typeof SVX !== "undefined" && SVX.stores) || [];
@@ -18996,11 +18910,13 @@ function subInfo() {
     plan: row.plan || ""
   };
 }
-/* Joriy tarif nomi: sinov paytida «15 kunlik bepul sinov» (Free emas) */
+/* Joriy tarif nomi: eski sinov do'konida «Sinov», aks holda tarif nomi */
 function planStateName() {
+  const s = subInfo();
+  if (s.live && s.plan === "none") return t("planname.none");
   return isOnTrial() ? t("plan.trial_name") : t("planname." + currentPlan().id);
 }
-/* Sinov tugamagan bo'lsa — joriy holat «15 kunlik bepul sinov» (Free emas) */
+/* Eski sinov do'koni (meros) — muddati tugamagan bo'lsa «Sinov» ko'rinadi */
 function isOnTrial() {
   const s = subInfo();
   return !!(s.live && s.trial && !s.expired);
@@ -19014,7 +18930,7 @@ function trialBannerHTML() {
       "<div class=\"tb-tx\"><b>" + esc(t("trial.ended")) + "</b><span>" + esc(t("paywall.text")) + "</span></div>" +
       '<button type="button" class="btn btn-primary btn-sm" data-act="set_sec" data-sec="billing">' + esc(t("trial.cta")) + "</button></div>";
   }
-  const label = s.days != null && s.days <= 0 ? t("trial.banner_today") : t("trial.banner", { n: s.days == null ? 15 : s.days });
+  const label = s.days != null && s.days <= 0 ? t("trial.banner_today") : t("trial.banner", { n: s.days == null ? 0 : s.days });
   /* 5 kun qolganda sariq ogohlantirish (Macho: 5 / 3 / 1 / 0 kun) */
   return '<div class="trial-bar' + (s.days != null && s.days <= 5 ? " warn" : "") + '" role="status">' + icon("clock", 15) +
     "<div class=\"tb-tx\"><b>" + esc(label) + "</b>" +
@@ -22822,8 +22738,8 @@ function settingsIndex() {
   const s = curStore() || {};
   const cur = currentPlan();
   const initials = (s.name || state.business.name || "M").split(" ").map((x) => x.charAt(0)).slice(0, 2).join("");
-  /* 09-audit: sinov paytida «Free · 0 so'm/oy / 0-150» emas — «15 kunlik bepul
-     sinov» va serverdagi haqiqiy limit (3 000 AI javob) ko'rinadi. */
+  /* eski sinov do'konida (meros) tarif kartasi «Sinov» va qolgan kunni
+     ko'rsatadi — serverdagi haqiqiy limit bilan. */
   const trialNow = isOnTrial();
   const trialDays = subInfo().days;
   const liveQ = state.aiQuota && state.aiQuota.live ? state.aiQuota : null;
@@ -23223,22 +23139,6 @@ function planBankModal() {
     "</div></div>";
 }
 
-/* Free tarifiga o'tish — bepul va darhol (Macho #45295): oyiga 100 AI javob,
-   20 ta mahsulot. Pullik imkoniyatlar yopiladi, shuning uchun tasdiq so'raladi. */
-function freePlanModal() {
-  return '<div class="modal" role="dialog" aria-modal="true" aria-label="' + esc(t("free.switch_title")) + '">' +
-    '<div class="modal-h"><div><h3>' + esc(t("free.switch_title")) + "</h3><p>" + esc(t("free.switch_sub")) + "</p></div>" +
-      '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
-    '<div class="modal-b"><ul class="free-plan-list">' +
-      "<li>" + icon("ai", 14) + "<span>" + esc(t("plan.ai_per", { n: fmtNum(150), period: t("plan.word.month") })) + "</span></li>" +
-      "<li>" + icon("check", 14) + "<span>" + esc(t("plan.free.f2")) + "</span></li>" +
-      "<li>" + icon("check", 14) + "<span>" + esc(t("plan.free.f3")) + "</span></li>" +
-      "<li>" + icon("check", 14) + "<span>" + esc(t("plan.free.f4")) + "</span></li>" +
-    "</ul><p class=\"tiny muted\">" + esc(t("free.switch_note")) + "</p></div>" +
-    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.cancel")) + "</button>" +
-      '<button class="btn btn-primary" data-act="plan_free_go">' + icon("check", 15) + esc(t("free.switch_go")) + "</button></div></div>";
-}
-
 /* Platforma kartasi hali kiritilmagan bo'lsa (409 platform_card_missing):
    qizil toast o'rniga to'lovni qo'lda tugatish oynasi (Macho #45323) —
    tarif/paket, summa, do'kon kodi va ikkita tayyor tugma. */
@@ -23294,7 +23194,6 @@ function planLimitModal(e) {
    Macho #45744: har bir tarif kartasining yuqori o'ng burchagida kichik tugma;
    bosilganda shu tarif nima berishini oddiy do'kon egasi tilida tushuntiradi. */
 const PLAN_INFO = {
-  free: { stores: 1, products: 20, channels: ["telegram"], voice: false, staff: true, web: false, igTarget: 0 },
   start: { stores: 2, products: 200, channels: ["telegram", "instagram"], voice: false, staff: true, web: false, igTarget: 0 },
   business: { stores: 3, products: 700, channels: ["telegram", "instagram", "telegram_business"], voice: true, staff: true, web: false, igTarget: 0 },
   pro: { stores: 5, products: null, channels: ["telegram", "instagram", "telegram_business", "web"], voice: true, staff: true, web: true, igTarget: 4 }
@@ -23308,7 +23207,7 @@ function planInfoModal(pid) {
     (soon ? ' <span class="chip amber" style="font-size:9.5px">' + esc(t("plan.soon")) + "</span>" : "") + "</span></div>";
   return '<div class="modal plan-info-modal" role="dialog" aria-modal="true" aria-label="' + esc(t("plan.info_title", { plan: name })) + '">' +
     '<div class="modal-h"><div><h3>' + esc(t("plan.info_title", { plan: name })) + "</h3>" +
-      "<p>" + esc(t("plan.info.per_month", { n: fmtNum(plan.aiLimit || 0) })) + " · " + esc(pid === "free" ? t("plan.free.year_note") : fmtMoney(plan.price || 0) + t("plan.per_month")) + "</p></div>" +
+      "<p>" + esc(t("plan.info.per_month", { n: fmtNum(plan.aiLimit || 0) })) + " · " + esc(fmtMoney(plan.price || 0) + t("plan.per_month")) + "</p></div>" +
       '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
     '<div class="modal-b">' +
       row("pin", t("plan.info.stores." + pid)) +
@@ -23320,7 +23219,6 @@ function planInfoModal(pid) {
       (info.web ? row("globe", t("plan.info.web"), true) : "") +
       (info.igTarget ? row("star", t("plan.info.ig_target", { n: info.igTarget }), true) : "") +
       '<p class="tiny muted mt12" style="display:flex;gap:6px;align-items:flex-start">' + icon("alert", 12) + "<span>" + esc(t("plan.info.note")) + "</span></p>" +
-      (pid === "free" ? '<p class="tiny muted" style="display:flex;gap:6px;align-items:flex-start">' + icon("check", 12) + "<span>" + esc(t("plan.info.free_note")) + "</span></p>" : "") +
     "</div>" +
     '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.close")) + "</button>" +
       (authedNow()
@@ -23377,7 +23275,7 @@ function demoPayIntent(opts) {
 
 function settingsBilling() {
   const cur = currentPlan();
-  /* Sinov paytida joriy holat — «15 kunlik bepul sinov» (Free emas) */
+  /* eski sinov do'koni (meros) — joriy holat «Sinov» */
   const onTrial = isOnTrial();
   /* serverdagi joriy do'kon qatori: sinov huquqi maydonlari shu yerda */
   const liveRow = (typeof svxActiveStore === "function") ? svxActiveStore() : null;
@@ -23396,11 +23294,11 @@ function settingsBilling() {
 
   /* Faqat joriy tarifda ishlatilgan javob ko'rinadi; boshqa kartalarda soxta
      begona tarifda ishlatilgan javob qatori umuman chiqmaydi (#42981). */
-  const plans = state.plans.filter((p) => p.id !== "balance" && !p.payg).map((p) => {
+  const plans = state.plans.filter((p) => p.id !== "balance" && p.id !== "free" && !p.payg).map((p) => {
     const periodLimit = p.aiLimit || 0;
     const total = usedTotal(p);
     const pct = Math.min(100, Math.round(((p.used || 0) / Math.max(1, total)) * 100));
-    /* sinov paytida hech bir tarif «joriy» emas — aks holda Free belgilanib qoladi */
+    /* eski sinov do'konida hech bir tarif «joriy» emas */
     const isCur = !onTrial && !!p.current;
     const usage = isCur
       ? '<div class="plan-usage"><div class="pu-top"><span>' + esc(t("plan.used_month")) + "</span><b>" + esc(fmtNum(p.used || 0)) + " / " + esc(fmtNum(total)) + "</b></div>" +
@@ -23431,7 +23329,7 @@ function settingsBilling() {
           ? (p.payg && !(typeof SVX !== "undefined" && SVX.live)
               ? '<button class="btn btn-soft" data-act="wallet_topup">' + icon("plus", 14) + esc(t("plan.topup", { sum: fmtMoney(30000) })) + "</button>"
               : "") +
-            (canTryPlan && !isCur && p.id !== "free"
+            (canTryPlan && !isCur
               ? '<button class="btn btn-soft btn-sm plan-try3" data-act="plan_trial" data-id="' + p.id + '">' + icon("clock", 14) + esc(t("plan.try3")) + "</button>"
               : "") +
             '<button class="btn ' + (isCur ? "btn-ghost" : "btn-primary") + '" data-act="plan" data-id="' + p.id + '">' + esc(isCur ? t("set.current") : t("set.choose")) + "</button>"
@@ -23440,16 +23338,17 @@ function settingsBilling() {
   }).join("");
 
   const curTotal = usedTotal(cur);
-  /* sinov limiti serverdan keladi (Start: 3 000) — Free kartasining 100 emas */
+  /* eski sinov do'konida limit serverdan keladi (state.aiQuota) */
   const shownTotal = onTrial && liveQ ? (liveQ.limit || curTotal) : curTotal;
   const shownUsed = onTrial && liveQ ? (liveQ.used || 0) : (cur.used || 0);
   const curPct = Math.min(100, Math.round((shownUsed / Math.max(1, shownTotal)) * 100));
-  /* joriy holat: 15 kunlik sinov / 3 kunlik tarif sinovi / tarif nomi */
+  /* joriy holat: eski sinov / 3 kunlik tarif sinovi / tarif nomi / tanlanmagan */
   const planChip = onTrial
     ? t("plan.trial_name")
     : onPlanTrial
       ? t("plan.trial3_name") + " · " + t("ss.trial_short", { n: liveRow.days_left == null ? 3 : liveRow.days_left })
-      : t("planname." + cur.id) + (cur.payg ? "" : " · " + fmtMoney(cur.price) + t("plan.per_month"));
+      : liveRow && liveRow.plan === "none" ? t("planname.none")
+        : t("planname." + cur.id) + (cur.payg ? "" : " · " + fmtMoney(cur.price) + t("plan.per_month"));
 
   const limitCard = '<div class="limit-top">' +
     '<div class="lt-main"><div class="lt-top"><span class="lt-k">' + icon("ai", 12) + esc(t("plan.cur_limit")) + "</span>" +
@@ -23470,7 +23369,7 @@ function settingsBilling() {
     trialBannerHTML() +
     (isStoreOwner() ? "" : '<div class="staff-plan-note">' + icon("shield", 13) + "<span>" + esc(t("plan.staff_note")) + "</span></div>") +
     '<div class="card plans-card"><div class="card-b">' + limitCard +
-      '<div class="grid g4 plan-grid" style="gap:14px">' + plans + "</div>" +
+      '<div class="grid g3 plan-grid" style="gap:14px">' + plans + "</div>" +
       '<p class="land-plans-common" style="margin-top:14px">' + icon("check", 12) + "<span>" + esc(t("plan.common")) + "</span></p></div></div>" +
     (canTryPlan ? '<p class="tiny muted plan-try3-note" style="display:flex;gap:6px;align-items:flex-start;margin:8px 2px 0">' + icon("clock", 12) + "<span>" + esc(t("plan.try3_note")) + "</span></p>" : "");
 }
@@ -23686,11 +23585,11 @@ PAGES.more = function () {
   const dlvActive = state.orders.filter((o) => o.deliveryInfo && ["courier_assigned", "picked_up"].includes(o.status)).length;
   const connected = state.connectors.filter((c) => c.connected).length;
   const openTickets = (state.tickets || []).filter((tk) => tk.status !== "done").length;
-  /* tarif nomi va javoblar soni: sinovda «15 kunlik bepul sinov», jonli hisobda
-     serverdagi haqiqiy limit (state.aiQuota) — «Free · 0 / 100» qolmaydi */
+  /* tarif nomi va javoblar soni: eski sinovda «Sinov», jonli hisobda
+     serverdagi haqiqiy limit (state.aiQuota) */
   const planName = planStateName();
   const planPrice = isOnTrial()
-    ? (subInfo().days == null ? t("plan.trial_badge") : t("ss.trial_short", { n: subInfo().days }))
+    ? (subInfo().days == null ? t("plan.trial_name") : t("ss.trial_short", { n: subInfo().days }))
     : plan.payg ? t("plan.payg_short") : fmtMoney(plan.price) + t("plan.per_month");
   const liveQ = state.aiQuota && state.aiQuota.live ? state.aiQuota : null;
   const planTotal = liveQ ? (liveQ.limit || 0) : (plan.aiLimit || 0) + (plan.extra || 0);
@@ -24635,13 +24534,15 @@ function submitTicket() {
    Faqat serverdan `is_superadmin: true` kelganda ochiladi. Do'kon egasining
    qobig'i (yon menyu, Panel/Chat/Buyurtma/Boshqa) bu hisobga umuman chizilmaydi.
    ============================================================ */
-/* Admin panelida beriladigan tariflar (Free = sinov, pullik: Start/Biznes/Pro) */
-const ADMIN_PLANS = ["trial", "free", "start", "business", "pro"];
+/* Admin panelida beriladigan tariflar: Free (qo'lda, muddatsiz) va pullik uchta.
+   bepul sinov (trial) 2026-12-04 da olib tashlandi — eski do'konlar faqat
+   filtrda ko'rinadi, yangi sinov berish yo'li yo'q. */
+const ADMIN_PLANS = ["free", "start", "business", "pro"];
 const ADMIN_PLAN_FILTERS = ["all", "trial", "free", "start", "business", "pro"];
 const ADMIN_STATUS_FILTERS = ["all", "active", "blocked", "dormant"];
 /* Oylik narxlar — Sozlamalar bo'limidagi ma'lumot kartasi uchun (serverdagi bilan bir xil) */
 const ADMIN_PLAN_PRICES = { trial: 0, free: 0, start: 49900, business: 149900, pro: 299900 };
-const ADMIN_PLAN_REPLIES = { trial: 3000, free: 150, start: 1500, business: 7000, pro: 20000 };
+const ADMIN_PLAN_REPLIES = { trial: 3000, free: 150, start: 1500, business: 4000, pro: 12000 };
 const ADMIN_FIN_CATS = ["subscription", "server", "api", "ai", "refund", "salary", "other"];
 
 function admNum(v) { return Number(v || 0); }
@@ -25200,7 +25101,6 @@ function adminSettingsHTML() {
     "</section>" +
     '<section class="adm-card"><header><b>' + esc(t("adm.set_prices")) + "</b></header>" +
       '<p class="adm-card-note">' + esc(t("adm.set_prices_d")) + "</p>" + rows +
-      '<div class="adm-price-row muted"><b>' + esc(t("adm.plan_trial")) + "</b><span>" + esc(t("adm.trial_price_note")) + "</span><em>" + esc(t("adm.fin_replies", { n: fmtNum(ADMIN_PLAN_REPLIES.trial) })) + "</em></div>" +
       '<div class="adm-price-row muted"><b>' + esc(t("adm.plan_free_name")) + "</b><span>" + esc(t("adm.free_price_note")) + "</span><em>" + esc(t("adm.fin_replies", { n: fmtNum(ADMIN_PLAN_REPLIES.free) })) + "</em></div>" +
     "</section>" +
     adminCardSectionHTML() +
@@ -30301,15 +30201,14 @@ function onClick(e) {
     case "plan": {
       const id = el.getAttribute("data-id");
       if (!isStoreOwner()) { toast(t("plan.staff_locked"), "warn"); break; }
-      /* Free — to'lovsiz va darhol (Macho #45295), tasdiq oynasi bilan */
-      if (id === "free") { openModal(freePlanModal()); break; }
+      /* Free — faqat Super-Admin beradi; egasi o'zi yoqolmaydi (2026-12-04) */
+      if (id === "free") break;
       ui.payPlanId = id; ui.payMethod = ui.payMethod || "card";
       /* haqiqiy hisob: karta + noyob summa ko'rsatmasi (HumoCard / Card Xabar) */
       if (isLiveAccount()) { startPlanBankPayment(id); break; }
       openModal(planPayModal(id));
       break;
     }
-    case "plan_free_go": switchToFreePlan(); break;
     case "plan_trial": {
       const id = el.getAttribute("data-id");
       if (!isStoreOwner()) { toast(t("plan.staff_locked"), "warn"); break; }
@@ -31054,32 +30953,6 @@ async function startRepliesBankPayment(n) {
   }
 }
 
-/* Free tarifiga o'tish: serverda bepul va darhol; demo'da qurilmada. */
-async function switchToFreePlan() {
-  const btn = document.querySelector('[data-act="plan_free_go"]');
-  if (btn) { btn.classList.add("busy"); btn.setAttribute("aria-busy", "true"); }
-  try {
-    if (isLiveAccount()) {
-      const row = await svxSwitchToFree(SVX.storeCode);
-      const list = SVX.stores || [];
-      const i = list.findIndex((s) => s.store_code === (row && row.store_code));
-      if (i >= 0) list[i] = Object.assign({}, list[i], row);
-      else if (row) list.push(row);
-      SVX.stores = list;
-      await svxLoadData({ render: true, silent: true });
-    } else {
-      choosePlan("free");
-    }
-    closeModal();
-    render();
-    toast(t("free.switched"));
-  } catch (e) {
-    closeModal();
-    render();
-    toast(e && e.message ? e.message : t("ob.err_net"), "err");
-  }
-}
-
 /* 3 kunlik tarif sinovi — serverda bir marta (demo rejimda tarif shu qurilmada). */
 async function startPlanTrial(planId) {
   if (!planId) return;
@@ -31721,13 +31594,13 @@ if (document.readyState === "complete" || document.readyState === "interactive")
    SAVRIX — majburiy birinchi zanjir (Macho #47364)
 
    sign up → email kod → 1) do'kon ma'lumoti + Telegram bot (MAJBURIY)
-   → 2) tarif (15 kun bepul yoki pullik) → 3) to'lov → Panel.
+   → 2) tarif (faqat pullik) → 3) to'lov → Panel.
 
    * 1-qadam: nom (ro'yxatdan o'tgandagi nom bilan to'ldirilgan), yo'nalish va
      @Savrixuzbot ni ulash. Telegram bog'lanmasa «Davom etish» o'tmaydi va
      qizil ogohlantirish chiqadi.
-   * 2-qadam: sinov tanlansa Panel darhol ochiladi; pullik tarif tanlansa
-     to'lov qadami ochiladi (yopib ketib bo'lmaydi).
+   * 2-qadam: tarif tanlanadi (bepul sinov 2026-12-04 da olib
+     tashlandi — faqat pullik tarif); to'lov qadami yopib ketib bo'lmaydi.
    * 3-qadam: platforma kartasi, noyob summa, «Telegram'da to'lash» havolasi;
      holat har 3 soniyada tekshiriladi. Pul tasdiqlangach Panel ochiladi.
 
@@ -31770,9 +31643,6 @@ let OB_TIMER_STEP = "";
 Object.assign(I18N.uz, {
   "ob.head": "SAVRIX bilan biznesingizni rivojlantiring!",
   "ob.sub": "Boshlash uchun yo'lni tanlang — imkoniyatlardan bugunoq foydalaning.",
-  "ob.trial": "15 kun bepul sinash",
-  "ob.trial_note": "Karta talab qilinmaydi",
-  "ob.trial_cta": "15 kun bepul boshlash",
   "ob.paid": "Pullik tarif sotib olish",
   "ob.paid_note": "Barcha imkoniyatlar darhol ochiladi",
   "ob.paid_cta": "Tariflarni ko'rish",
@@ -31793,7 +31663,8 @@ Object.assign(I18N.uz, {
   "ob.pay_note": "To'lov tasdiqlangach tarif darhol faollashadi.",
   "ob.back": "Orqaga",
   "ob.busy": "Yuklanmoqda…",
-  "ob.trial_started": "15 kunlik bepul sinov boshlandi",
+  /* eski sinov do'konlari (meros) uchun holat nomi */
+  "plan.trial_name": "Sinov",
   "ob.err_net": "Serverga ulanib bo'lmadi — qayta urinib ko'ring.",
   "ob.err_done": "Tarif allaqachon tanlangan.",
   "ob.continue": "Davom etish",
@@ -31843,18 +31714,10 @@ Object.assign(I18N.uz, {
   "tg.link_copy": "Nusxalash",
   "tg.link_copied": "Havola nusxalandi",
   "tg.link_bio": "Instagram Bio uchun",
-  "plan.trial_name": "15 kunlik bepul sinov",
-  /* sinov 15 kun — ro'yxatdan o'tish nishoni va tarif kartalaridagi belgi */
-  "auth.trial": "15 kun bepul",
-  "plan.trial_badge": "15 kun bepul",
-  "plan.trial_line": "15 kun bepul"
 });
 Object.assign(I18N.en, {
   "ob.head": "Grow your business with SAVRIX!",
   "ob.sub": "Choose how to start — use the platform today.",
-  "ob.trial": "Try free for 15 days",
-  "ob.trial_note": "No card required",
-  "ob.trial_cta": "Start free for 15 days",
   "ob.paid": "Buy a paid plan",
   "ob.paid_note": "Every feature opens right away",
   "ob.paid_cta": "See plans",
@@ -31875,7 +31738,7 @@ Object.assign(I18N.en, {
   "ob.pay_note": "The plan activates as soon as the payment is confirmed.",
   "ob.back": "Back",
   "ob.busy": "Loading…",
-  "ob.trial_started": "Your 15-day free trial has started",
+  "plan.trial_name": "Trial",
   "ob.err_net": "Could not reach the server — please try again.",
   "ob.err_done": "The plan has already been chosen.",
   "ob.continue": "Continue",
@@ -31923,17 +31786,10 @@ Object.assign(I18N.en, {
   "tg.link_copy": "Copy",
   "tg.link_copied": "Link copied",
   "tg.link_bio": "For your Instagram bio",
-  "plan.trial_name": "15-day free trial",
-  "auth.trial": "15 days free",
-  "plan.trial_badge": "15-day free trial",
-  "plan.trial_line": "15-day free trial"
 });
 Object.assign(I18N.ru, {
   "ob.head": "Развивайте бизнес вместе с SAVRIX!",
   "ob.sub": "Выберите, как начать — пользуйтесь платформой уже сегодня.",
-  "ob.trial": "15 дней бесплатно",
-  "ob.trial_note": "Карта не нужна",
-  "ob.trial_cta": "Начать 15 дней бесплатно",
   "ob.paid": "Купить платный тариф",
   "ob.paid_note": "Все возможности открываются сразу",
   "ob.paid_cta": "Смотреть тарифы",
@@ -31954,7 +31810,7 @@ Object.assign(I18N.ru, {
   "ob.pay_note": "Тариф включается сразу после подтверждения оплаты.",
   "ob.back": "Назад",
   "ob.busy": "Загрузка…",
-  "ob.trial_started": "Пробный период на 15 дней начался",
+  "plan.trial_name": "Пробный период",
   "ob.err_net": "Нет связи с сервером — попробуйте ещё раз.",
   "ob.err_done": "Тариф уже выбран.",
   "ob.continue": "Продолжить",
@@ -32002,10 +31858,6 @@ Object.assign(I18N.ru, {
   "tg.link_copy": "Копировать",
   "tg.link_copied": "Ссылка скопирована",
   "tg.link_bio": "Для Instagram Bio",
-  "plan.trial_name": "15 дней бесплатно",
-  "auth.trial": "15 дней бесплатно",
-  "plan.trial_badge": "15 дней бесплатно",
-  "plan.trial_line": "15 дней бесплатно"
 });
 
 /* ---------------- holat ---------------- */
@@ -32072,7 +31924,8 @@ function obInit() {
     OB.planId = ob.plan || "start";
     OB.period = ob.period === "yearly" ? "yearly" : "monthly";
   } else if (info.done) {
-    OB.step = "choose";
+    /* 2026-12-04: «sinov yoki pullik» tanlovi yo'q — to'g'ridan-to'g'ri tariflar */
+    OB.step = "plans";
   } else {
     OB.step = "store_tg";
   }
@@ -32212,40 +32065,6 @@ function obStoreHTML() {
     '<p class="ob-err" id="ob-err" role="alert"' + (OB.err ? "" : " hidden") + ">" + esc(OB.err) + "</p>" +
     '<button type="button" class="btn btn-primary btn-block ob-cta' + (OB.busy ? " is-busy" : "") + '" data-act="ob_store_next"' +
       (OB.busy ? ' disabled aria-busy="true"' : "") + ">" + esc(OB.busy ? t("ob.busy") : t("ob.continue")) + "</button>";
-}
-
-/* ---------------- 2-qadam: yo'l tanlash ---------------- */
-function obChooseHTML() {
-  const start = obPlan("start");
-  const fromPrice = start ? fmtNum(start.price) : "49 900";
-  /* 15 kunlik bepul sinov butun akkauntda bir marta (Macho #45146):
-     allaqachon ishlatilgan bo'lsa, tanlov faqat pullik tarif bilan qoladi. */
-  const row = obRow();
-  const trialOk = !row || row.trial_available !== false;
-  const trialBtn = trialOk
-    ? '<button type="button" class="ob-opt ob-opt-trial" data-act="ob_trial"' + (OB.busy ? ' aria-busy="true" disabled' : "") + ">" +
-        '<span class="ob-opt-top"><b>' + esc(t("ob.trial")) + '</b><span class="ob-chip">' + esc(t("ob.rec")) + "</span></span>" +
-        '<span class="ob-price"><b>0</b><span>' + esc(CUR[state.lang] || "so'm") + "</span></span>" +
-        '<span class="ob-opt-note">' + icon("check", 13) + esc(t("ob.trial_note")) + "</span>" +
-        '<span class="ob-opt-cta">' + esc(OB.busy ? t("ob.busy") : t("ob.trial_cta")) + icon("chevright", 15) + "</span>" +
-      "</button>"
-    : '<div class="ob-opt ob-opt-trial is-off" aria-disabled="true">' +
-        '<span class="ob-opt-top"><b>' + esc(t("ob.trial")) + "</b></span>" +
-        '<span class="ob-opt-note ob-used">' + icon("clock", 13) + esc(t("ob.trial_used")) + "</span>" +
-      "</div>";
-  const paidChip = trialOk ? "" : '<span class="ob-chip">' + esc(t("ob.rec")) + "</span>";
-  return '<h1 class="ob-h1">' + esc(t("ob.head")) + "</h1>" +
-    '<p class="ob-sub">' + esc(t("ob.sub")) + "</p>" +
-    '<div class="ob-opts">' +
-      trialBtn +
-      '<button type="button" class="ob-opt" data-act="ob_plans"' + (OB.busy ? ' aria-busy="true" disabled' : "") + ">" +
-        '<span class="ob-opt-top"><b>' + esc(t("ob.paid")) + "</b>" + paidChip + "</span>" +
-        '<span class="ob-price"><b>' + esc(fromPrice) + '</b><span>' + esc(CUR[state.lang] || "so'm") + " / " + esc(t("plan.word.month")) + "</span></span>" +
-        '<span class="ob-opt-note">' + icon("check", 13) + esc(t("ob.paid_note")) + "</span>" +
-        '<span class="ob-opt-cta ghost">' + esc(t("ob.paid_cta")) + icon("chevright", 15) + "</span>" +
-      "</button>" +
-    "</div>" +
-    (OB.err ? '<p class="ob-err" role="alert">' + esc(OB.err) + "</p>" : "");
 }
 
 /* ---------------- 2-qadam: tariflar (Grok tab mexanizmi) ---------------- */
@@ -32400,9 +32219,8 @@ function onboardHTML() {
   obInit();
   let inner = "";
   if (OB.step === "store_tg") inner = obStoreHTML();
-  else if (OB.step === "plans") inner = obPlansHTML();
   else if (OB.step === "payment") inner = obPayHTML();
-  else inner = obChooseHTML();
+  else inner = obPlansHTML();
   return obShell(inner);
 }
 
@@ -32469,7 +32287,7 @@ async function obSaveStore() {
     const row = await obPost({ step: "store", name: name, niche: OB.niche });
     obApplyRow(row);
     OB.busy = false;
-    OB.step = "choose";
+    OB.step = "plans";
     obDraftClear();
     obStopTimer();
     render();
@@ -32493,21 +32311,6 @@ async function obSaveStore() {
 }
 
 /* --- 2-qadam --- */
-async function obStartTrial() {
-  if (OB.busy) return;
-  OB.busy = true;
-  OB.err = "";
-  render();
-  try {
-    const row = await obPost({ step: "choice", choice: "trial" });
-    obFinish(row, t("ob.trial_started"));
-  } catch (e) {
-    OB.busy = false;
-    if (e && e.code === "onboarding_done") { obFinish(null); return; }
-    OB.err = (e && e.message) || t("ob.err_net");
-    render();
-  }
-}
 async function obBuyPlan(planId) {
   if (OB.busy) return;
   if (OB_PLANS.indexOf(planId) < 0 || planId === "enterprise") return;
@@ -32874,9 +32677,7 @@ document.addEventListener("click", (e) => {
     return;
   }
   if (act === "ob_store_next") { obSaveStore(); return; }
-  if (act === "ob_trial") { obStartTrial(); return; }
-  if (act === "ob_plans") { OB.step = "plans"; OB.err = ""; render(); return; }
-  if (act === "ob_back") { OB.step = "choose"; OB.err = ""; render(); return; }
+  if (act === "ob_back") { OB.step = "store_tg"; OB.err = ""; render(); return; }
   if (act === "ob_plan") { OB.planId = el.getAttribute("data-id") || "start"; OB.err = ""; render(); return; }
   if (act === "ob_period") { OB.period = el.getAttribute("data-p") === "yearly" ? "yearly" : "monthly"; render(); return; }
   if (act === "ob_buy") { obBuyPlan(el.getAttribute("data-id") || OB.planId); return; }

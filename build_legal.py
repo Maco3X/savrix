@@ -22,7 +22,7 @@ from string import Template
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 
-UPDATED = "2026-12-02"
+UPDATED = "2026-12-04"
 SUPPORT = "support@savrix.uz"
 TELEGRAM = "@Savrixuzbot"
 
@@ -239,16 +239,15 @@ TERMS = {
         ("3. Tariflar, narxlar va limitlar", [
             "Tariflar so'mda, oyiga hisoblanadi; yillik to'lovda −20%. Narxlar Platforma sahifasida ko'rsatilgan va o'zgarsa, kamida 10 kun oldin xabar beriladi.",
             "Har bir tarifning limitlari:",
-            "• Free — 0 so'm: oyiga 100 AI javob, 20 mahsulot, 1 do'kon, 1 kanal (Telegram), xodim yo'q.",
-            "• Start — 49 900 so'm: oyiga 1 500 AI javob, cheksiz mahsulot, 1 do'kon, Telegram + Instagram (Telegram Business va veb-sayt yopiq), xodim yo'q.",
-            "• Biznes — 149 900 so'm: oyiga 7 000 AI javob, cheksiz mahsulot, bir nechta do'kon, barcha kanallar, xodim va rollar.",
-            "• Pro — 299 900 so'm: oyiga 20 000 AI javob, cheksiz mahsulot, bir nechta do'kon, barcha kanallar, xodim va rollar, ustuvor navbat.",
+            "• Start — 49 900 so'm: oyiga 1 500 AI javob, 200 mahsulot, 2 do'kon, Telegram + Instagram (Telegram Business va veb-sayt yopiq), xodim va rollar.",
+            "• Biznes — 149 900 so'm: oyiga 4 000 AI javob, 700 mahsulot, 3 do'kon, Telegram + Instagram + Telegram Business, ovozli AI (oyiga 60 daqiqa), xodim va rollar.",
+            "• Pro — 299 900 so'm: oyiga 12 000 AI javob, cheksiz mahsulot, 5 do'kon, barcha kanallar va veb-sayt (tez kunda), ovozli AI (oyiga 150 daqiqa), xodim va rollar.",
             "AI javoblar oyning 1-sanasida tiklanadi; ishlatilmagan javob keyingi oyga o'tmaydi. Limit tugasa AI to'xtaydi va mijoz operatorga uzatiladi — bu nosozlik emas, tarif sharti.",
             "Qo'shimcha AI javob paketlari alohida sotiladi. Paketlar shu oy uchun amal qiladi.",
         ]),
-        ("4. Bepul sinov", [
-            "Yangi akkauntga 15 kunlik bepul sinov beriladi — butun akkaunt tarixida bir marta, karta talab qilinmaydi. Sinov Start imkoniyatlari bilan ishlaydi.",
-            "Har bir tarifni 3 kun bepul sinab ko'rish imkoniyati ham akkauntda bir marta beriladi. Sinov tugagach faqat to'lov bilan davom etiladi.",
+        ("4. Tarifni sinab ko'rish", [
+            "Yangi akkaunt bepul muddat olmaydi: tarif tanlanmaguncha do'kon to'lov oynasida turadi va savdo amallari ochilmaydi.",
+            "Har bir tarifni 3 kun bepul sinab ko'rish imkoniyati akkauntda bir marta beriladi. Sinov tugagach faqat to'lov bilan davom etiladi.",
             "Sinovni qayta olish uchun yangi akkaunt yoki boshqa telefon/email ishlatish taqiqlanadi; bunday holat aniqlansa, hisob to'xtatiladi.",
         ]),
         ("5. To'lov va faollashtirish", [
@@ -276,7 +275,7 @@ TERMS = {
             "Qoidabuzarlik aniqlansa, Platforma ogohlantirishsiz hisobni to'xtatishga haqli; to'lov qaytarilmaydi.",
         ]),
         ("10. Xizmat ko'rsatish darajasi", [
-            "Platforma mavjudlikni 99% darajada ushlab turishga harakat qiladi. Rejali texnik ishlar oldindan e'lon qilinadi. Bepul tarifda uzilishlar uchun kafolat berilmaydi.",
+            "Platforma mavjudlikni 99% darajada ushlab turishga harakat qiladi. Rejali texnik ishlar oldindan e'lon qilinadi.",
             "Internet, uyali aloqa, Telegram yoki uchinchi tomon xizmatlaridagi uzilishlar Platforma nazoratida emas.",
         ]),
         ("11. Javobgarlik chegarasi", [
@@ -310,16 +309,15 @@ TERMS = {
         ("3. Тарифы, цены и лимиты", [
             "Тарифы указаны в сумах за месяц; при годовой оплате −20%. Цены опубликованы на сайте; об изменении сообщается минимум за 10 дней.",
             "Лимиты тарифов:",
-            "• Free — 0 сум: 100 ответов AI в месяц, 20 товаров, 1 магазин, 1 канал (Telegram), без сотрудников.",
-            "• Start — 49 900 сум: 1 500 ответов AI в месяц, неограниченно товаров, 1 магазин, Telegram + Instagram (Telegram Business и сайт закрыты), без сотрудников.",
-            "• Бизнес — 149 900 сум: 7 000 ответов AI, неограниченно товаров, несколько магазинов, все каналы, сотрудники и роли.",
-            "• Про — 299 900 сум: 20 000 ответов AI, неограниченно товаров, несколько магазинов, все каналы, сотрудники и роли, приоритетная очередь.",
+            "• Start — 49 900 сум: 1 500 ответов AI в месяц, 200 товаров, 2 магазина, Telegram + Instagram (Telegram Business и сайт закрыты), сотрудники и роли.",
+            "• Бизнес — 149 900 сум: 4 000 ответов AI, 700 товаров, 3 магазина, Telegram + Instagram + Telegram Business, голосовой AI (60 минут в месяц), сотрудники и роли.",
+            "• Про — 299 900 сум: 12 000 ответов AI, неограниченно товаров, 5 магазинов, все каналы и сайт (скоро), голосовой AI (150 минут в месяц), сотрудники и роли.",
             "Ответы AI обновляются 1-го числа; неиспользованные не переносятся. При исчерпании лимита AI останавливается и клиент переходит к оператору — это условие тарифа, а не сбой.",
             "Дополнительные пакеты ответов AI продаются отдельно и действуют только в текущем месяце.",
         ]),
-        ("4. Бесплатный период", [
-            "Новому аккаунту даётся 15 дней бесплатно — один раз за всю историю аккаунта, карта не требуется. Период работает с возможностями Start.",
-            "Попробовать каждый тариф 3 дня бесплатно можно также один раз на аккаунт. После окончания — только платное продолжение.",
+        ("4. Пробный период", [
+            "Новый аккаунт не получает бесплатного срока: пока тариф не выбран, магазин остаётся на шаге оплаты и торговые операции закрыты.",
+            "Попробовать каждый тариф 3 дня бесплатно можно один раз на аккаунт. После окончания — только платное продолжение.",
             "Для повторного получения пробного периода запрещено создавать новый аккаунт или использовать другой телефон/email; при выявлении аккаунт блокируется.",
         ]),
         ("5. Оплата и активация", [
@@ -381,16 +379,15 @@ TERMS = {
         ("3. Plans, prices and limits", [
             "Prices are in UZS per month; yearly payment is −20%. Prices are published on the site and changes are announced at least 10 days in advance.",
             "Plan limits:",
-            "• Free — 0 UZS: 100 AI replies a month, 20 products, 1 store, 1 channel (Telegram), no staff.",
-            "• Start — 49,900 UZS: 1,500 AI replies a month, unlimited products, 1 store, Telegram + Instagram (Telegram Business and web closed), no staff.",
-            "• Biznes — 149,900 UZS: 7,000 AI replies a month, unlimited products, several stores, all channels, staff and roles.",
-            "• Pro — 299,900 UZS: 20,000 AI replies a month, unlimited products, several stores, all channels, staff and roles, priority queue.",
+            "• Start — 49,900 UZS: 1,500 AI replies a month, 200 products, 2 stores, Telegram + Instagram (Telegram Business and web closed), staff and roles.",
+            "• Biznes — 149,900 UZS: 4,000 AI replies a month, 700 products, 3 stores, Telegram + Instagram + Telegram Business, voice AI (60 minutes a month), staff and roles.",
+            "• Pro — 299,900 UZS: 12,000 AI replies a month, unlimited products, 5 stores, all channels and website (coming soon), voice AI (150 minutes a month), staff and roles.",
             "AI replies reset on the 1st of each month; unused replies do not roll over. When the limit is reached the AI stops and the customer is handed to the operator — that is the plan, not a fault.",
             "Extra AI reply packs are sold separately and apply to the current month only.",
         ]),
-        ("4. Free trial", [
-            "A new account gets 15 days free — once in the account's lifetime, no card required. The trial runs with Start capabilities.",
-            "Each plan can also be tried for 3 days, once per account. After the trial only paid continuation is possible.",
+        ("4. Trying a plan", [
+            "A new account gets no free period: until a plan is chosen the store stays on the payment step and trading operations stay closed.",
+            "Each plan can be tried for 3 days, once per account. After the trial only paid continuation is possible.",
             "To prevent abuse, creating another account or using another phone/email to obtain a second trial is forbidden; the account is suspended if detected.",
         ]),
         ("5. Payment and activation", [
@@ -418,7 +415,7 @@ TERMS = {
             "On a violation the Platform may suspend the account without warning; payment is not refunded.",
         ]),
         ("10. Service level", [
-            "The Platform aims to keep availability at 99%. Planned maintenance is announced in advance. The Free plan has no uptime guarantee.",
+            "The Platform aims to keep availability at 99%. Planned maintenance is announced in advance.",
             "Internet, mobile network, Telegram or third-party outages are outside the Platform's control.",
         ]),
         ("11. Limitation of liability", [
