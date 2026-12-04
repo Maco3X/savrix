@@ -6696,6 +6696,90 @@ html[data-theme] .modal.store-sheet,
 .cust-row>.cm-tx b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cust-row>.cm-tx span{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
+/* ============ Ommaviy bozor (#/market) — 18/33-topshiriq, 2026-12-04 ============ */
+.mkt-wrap{max-width:1080px}
+/* ambient fon (`position:fixed;z-index:0`) oddiy oqimdagi matnni bosib qolmasin —
+   ommaviy sahifalar (bozor va do'kon) o'z qatlamida turadi */
+.shop-wrap{position:relative;z-index:1}
+.mkt-hero{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line);border-radius:20px;
+  background:radial-gradient(120% 140% at 12% 0%,var(--accent-soft),transparent 60%),var(--surface-3)}
+.mkt-hero-kicker{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:10.5px;font-weight:700;
+  letter-spacing:.04em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft-2);
+  border:1px solid var(--accent-line);border-radius:999px;padding:4px 10px}
+.mkt-hero h1{margin:0;font-size:clamp(22px,3vw,30px);letter-spacing:-.03em}
+.mkt-hero p{margin:0;font-size:13px;line-height:1.6;color:var(--ink-3);max-width:62ch}
+.mkt-search{display:flex;gap:8px;margin-top:4px}
+.mkt-search .input{flex:1;min-width:0}
+.mkt-search-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mkt-photo{cursor:pointer}
+.mkt-card{margin-top:16px;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:16px}
+.mkt-card-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.mkt-card-h h2{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.02em}
+.mkt-card-h p{margin:2px 0 0;font-size:11.5px;color:var(--ink-3)}
+.mkt-step{width:24px;height:24px;flex:0 0 24px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800;
+  color:var(--accent);background:var(--accent-soft-2);border:1px solid var(--accent-line)}
+.mkt-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.mkt-cat{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;cursor:pointer;
+  padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);
+  transition:border-color .18s,background .18s,transform .18s}
+.mkt-cat:hover{border-color:var(--accent-line);background:var(--accent-soft);transform:translateY(-1px)}
+.mkt-cat b{font-size:13.5px}
+.mkt-cat-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--surface-3);color:var(--accent)}
+.mkt-cat-all .mkt-cat-ic{color:var(--info)}
+.mkt-chips{display:flex;gap:7px;flex-wrap:wrap}
+.mkt-chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);
+  color:var(--ink-2);font-size:12px;font-weight:600;cursor:pointer;transition:all .16s}
+.mkt-chip:hover{border-color:var(--accent-line);color:var(--ink)}
+.mkt-chip.on{background:var(--accent-soft-2);border-color:var(--accent);color:var(--accent-deep)}
+.mkt-q{margin-top:14px}
+.mkt-q>b{display:block;font-size:12.5px;margin-bottom:7px}
+.mkt-go{margin-top:18px}
+.mkt-summary{margin-bottom:12px}
+.mkt-prod{cursor:pointer}
+.mkt-store{display:flex;align-items:center;gap:4px}
+.mkt-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mkt-stars{display:inline-flex;gap:1px;color:var(--amber-line)}
+.mkt-stars i{display:inline-flex;color:color-mix(in srgb,var(--ink-4) 45%,transparent)}
+.mkt-stars i.on,.mkt-stars i.half{color:#F5B301}
+.mkt-drop-price{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mkt-old{text-decoration:line-through;color:var(--ink-4);font-size:12px}
+.mkt-drop{font-size:10.5px;font-weight:700;color:var(--accent);background:var(--accent-soft-2);
+  border:1px solid var(--accent-line);border-radius:999px;padding:2px 7px}
+.mkt-open{margin-top:6px}
+.mkt-foot{display:flex;align-items:center;gap:6px;margin-top:18px}
+.mkt-detail .modal-b{display:flex;flex-direction:column;gap:14px;max-height:70vh;overflow:auto}
+.mkt-d-top{display:flex;gap:14px}
+.mkt-d-img{width:132px;height:132px;border-radius:14px;object-fit:cover;background:var(--surface-2);flex:0 0 132px}
+.mkt-d-ph{display:grid;place-items:center;color:var(--ink-3)}
+.mkt-d-info{display:flex;flex-direction:column;gap:7px;min-width:0}
+.mkt-d-desc{margin:2px 0 0;line-height:1.55}
+.mkt-d-rev-h{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line-soft);padding-top:12px}
+.mkt-rev{border:1px solid var(--line-soft);border-radius:12px;padding:10px 12px;background:var(--surface-2)}
+.mkt-rev + .mkt-rev{margin-top:8px}
+.mkt-rev-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mkt-rev-h b{font-size:12.5px}
+.mkt-rev-t{margin:6px 0 0;font-size:12.5px;line-height:1.55}
+.mkt-rev-reply{margin-top:7px;padding:8px 10px;border-radius:10px;background:var(--surface-3);font-size:12px;
+  display:flex;flex-direction:column;gap:2px}
+.mkt-rev-reply b{font-size:11px;color:var(--accent)}
+.mkt-rev-f{display:flex;align-items:center;gap:8px;margin-top:7px}
+.mkt-form{border:1px dashed var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.mkt-form>b{font-size:13px}
+.mkt-rating{display:flex;gap:4px}
+.mkt-rate{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);
+  color:var(--ink-4);display:grid;place-items:center;cursor:pointer}
+.mkt-rate.on{color:#F5B301;border-color:var(--amber-line);background:var(--amber-soft)}
+.mkt-ok{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;
+  background:var(--emerald-soft);border:1px solid var(--emerald-line);color:var(--emerald-dark);font-size:12.5px}
+@media (max-width:640px){
+  .mkt-hero{padding:15px;border-radius:16px}
+  .mkt-search{flex-direction:column}
+  .mkt-cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .mkt-cat{padding:11px 12px}
+  .mkt-d-top{flex-direction:column}
+  .mkt-d-img{width:100%;height:180px;flex:0 0 auto}
+}
+
 
 /* ============================================================
    Birinchi ekran (onboarding) — Macho #44609 / #44620
@@ -11918,6 +12002,322 @@ Object.assign(I18N.ru, {
   "plan.adv": "Расширенная аналитика (по товарам, Excel)",
   "plan.info.adv": "Расширенная аналитика: разбор по каждому товару, полная таблица продаж и Excel-отчёт"
 });
+
+/* ============ 18 va 33-topshiriqlar: ommaviy bozor (#/market) ============ */
+Object.assign(I18N.uz, {
+  "mkt.kicker": "Barcha hamkor do'konlar bir joyda",
+  "mkt.title": "Xohlagan mahsulotingizni toping",
+  "mkt.sub": "Kategoriyani tanlang yoki yozib qidiring — SAVRIX barcha do'konlardan mos mahsulotni topib, narxini taqqoslab beradi.",
+  "mkt.ph": "Nima qidirayapsiz? (masalan: qora krossovka)",
+  "mkt.search": "Qidirish",
+  "mkt.photo": "Rasm bilan qidirish",
+  "mkt.photo_note": "Mahsulot rasmini yuboring — o'xshashini topamiz",
+  "mkt.photo_big": "Rasm juda katta (6 MB gacha).",
+  "mkt.foot": "Narx va mavjudlik do'konning o'zidan olinadi; SAVRIX faqat ko'rsatadi.",
+  "mkt.all_hint": "Barcha bo'limlar",
+  "mkt.need_q": "Qidiruv so'zini yozing yoki kategoriyani tanlang.",
+  "mkt.working": "Qidirilmoqda…",
+  "mkt.empty": "Mos mahsulot topilmadi. Filtrlarni yengillashtirib ko'ring.",
+  "mkt.back": "Savollarga qaytish",
+  "mkt.reset": "Boshidan",
+  "mkt.show": "Mahsulotlarni ko'rsatish",
+  "mkt.dropped": "Narx pasaydi",
+  "mkt.no_rating": "Hali baholanmagan",
+  "mkt.sold": "{{n}} dona sotilgan",
+  "mkt.in_stock": "Mavjud",
+  "mkt.out": "Hozircha yo'q",
+  "mkt.open": "Batafsil",
+  "mkt.reviews_n": "{{n}} sharh",
+  "mkt.reviews_title": "Sharhlar",
+  "mkt.reviews_empty": "Hali sharh yo'q.",
+  "mkt.verified": "Xarid tasdiqlangan",
+  "mkt.owner_reply": "Do'kon javobi:",
+  "mkt.report": "Shikoyat",
+  "mkt.reported": "Shikoyat yuborildi",
+  "mkt.report_err": "Shikoyat yuborilmadi",
+  "mkt.review_form": "Sharh qoldirish",
+  "mkt.review_hint": "Sharhni faqat shu mahsulotni xarid qilgan mijoz qoldira oladi — buyurtma kodi kerak.",
+  "mkt.rating": "Baho",
+  "mkt.rev_name": "Ismingiz",
+  "mkt.rev_order": "Buyurtma kodi (masalan SVX-…)",
+  "mkt.rev_text": "Fikringiz",
+  "mkt.rev_send": "Sharhni yuborish",
+  "mkt.review_ok": "Rahmat! Sharhingiz qabul qilindi.",
+  "mkt.need_order": "Buyurtma kodini kiriting.",
+  "mkt.need_rating": "Yulduzcha bilan baho bering.",
+  "mkt.s1.title": "Qaysi bo'limdan boshlaymiz?",
+  "mkt.s1.sub": "Kategoriyani tanlang — keyin bir necha savol beraman.",
+  "mkt.s1.picked": "Kategoriya tanlandi — endi bir necha savol",
+  "mkt.s2.title": "Bir necha savol",
+  "mkt.s2.sub": "Javobni bir bosishda tanlang — AI mos mahsulotlarni topadi.",
+  "mkt.s2.count": "{{n}} / {{total}} javob",
+  "mkt.s3.title": "Mos mahsulotlar",
+  "mkt.s3.sub": "{{n}} ta mahsulot turli do'konlardan",
+  "mkt.cat.clothing": "Kiyim",
+  "mkt.cat.electronics": "Texnika",
+  "mkt.cat.beauty": "Kosmetika",
+  "mkt.cat.home": "Uy-ro'zg'or",
+  "mkt.cat.sport": "Sport",
+  "mkt.cat.other": "Boshqa",
+  "mkt.cat.all": "Barchasi",
+  "mkt.sub.women": "Ayollar kiyimi",
+  "mkt.sub.men": "Erkaklar kiyimi",
+  "mkt.sub.kids": "Bolalar kiyimi",
+  "mkt.sub.shoes": "Oyoq kiyimlari",
+  "mkt.sub.phones": "Telefonlar",
+  "mkt.sub.computers": "Kompyuterlar",
+  "mkt.sub.appliances": "Maishiy texnika",
+  "mkt.sub.accessories": "Aksessuarlar",
+  "mkt.sub.cosmetics": "Kosmetika",
+  "mkt.sub.perfume": "Atirlar",
+  "mkt.sub.furniture": "Mebel",
+  "mkt.sub.kitchen": "Oshxona",
+  "mkt.sub.fitness": "Fitnes",
+  "mkt.sub.outdoor": "Turizm",
+  "mkt.q.for_whom": "Kim uchun?",
+  "mkt.q.style": "Qaysi uslub?",
+  "mkt.q.size": "Qaysi o'lcham?",
+  "mkt.q.color": "Qaysi rang?",
+  "mkt.q.budget": "Qancha budjet?",
+  "mkt.q.kind": "Qaysi tur?",
+  "mkt.q.brand": "Qaysi brend?",
+  "mkt.a.for_whom.men": "Erkaklar uchun",
+  "mkt.a.for_whom.women": "Ayollar uchun",
+  "mkt.a.for_whom.kids": "Bolalar uchun",
+  "mkt.a.style.sport": "Sport",
+  "mkt.a.style.classic": "Klassik",
+  "mkt.a.style.casual": "Casual",
+  "mkt.a.style.street": "Streetwear",
+  "mkt.a.kind.phone": "Telefon",
+  "mkt.a.kind.laptop": "Noutbuk",
+  "mkt.a.kind.appliance": "Maishiy texnika",
+  "mkt.a.kind.accessory": "Aksessuar",
+  "mkt.a.brand.samsung": "Samsung",
+  "mkt.a.brand.apple": "Apple",
+  "mkt.a.brand.xiaomi": "Xiaomi",
+  "mkt.a.brand.artel": "Artel",
+  "mkt.a.brand.other": "Boshqa",
+  "mkt.a.color.black": "Qora",
+  "mkt.a.color.white": "Oq",
+  "mkt.a.color.blue": "Ko'k",
+  "mkt.a.color.red": "Qizil",
+  "mkt.budget.0": "300 minggacha",
+  "mkt.budget.1": "300–700 ming",
+  "mkt.budget.2": "700 ming – 1,5 mln",
+  "mkt.budget.3": "1,5 mln va yuqori",
+  "mkt.budget.any": "Farqi yo'q"
+});
+Object.assign(I18N.en, {
+  "mkt.kicker": "Every partner store in one place",
+  "mkt.title": "Find anything you want",
+  "mkt.sub": "Pick a category or type a search — SAVRIX finds matching products across all stores and compares the prices.",
+  "mkt.ph": "What are you looking for? (e.g. black sneakers)",
+  "mkt.search": "Search",
+  "mkt.photo": "Search by photo",
+  "mkt.photo_note": "Send a product photo — we find similar items",
+  "mkt.photo_big": "The photo is too large (up to 6 MB).",
+  "mkt.foot": "Price and availability come from the store itself; SAVRIX only shows them.",
+  "mkt.all_hint": "All categories",
+  "mkt.need_q": "Type a search word or pick a category.",
+  "mkt.working": "Searching…",
+  "mkt.empty": "No matching products. Try fewer filters.",
+  "mkt.back": "Back to questions",
+  "mkt.reset": "Start over",
+  "mkt.show": "Show products",
+  "mkt.dropped": "Price dropped",
+  "mkt.no_rating": "Not rated yet",
+  "mkt.sold": "{{n}} sold",
+  "mkt.in_stock": "In stock",
+  "mkt.out": "Out of stock",
+  "mkt.open": "Details",
+  "mkt.reviews_n": "{{n}} reviews",
+  "mkt.reviews_title": "Reviews",
+  "mkt.reviews_empty": "No reviews yet.",
+  "mkt.verified": "Verified purchase",
+  "mkt.owner_reply": "Store reply:",
+  "mkt.report": "Report",
+  "mkt.reported": "Report sent",
+  "mkt.report_err": "Report not sent",
+  "mkt.review_form": "Leave a review",
+  "mkt.review_hint": "Only a customer who bought this product can review it — you need the order code.",
+  "mkt.rating": "Rating",
+  "mkt.rev_name": "Your name",
+  "mkt.rev_order": "Order code (e.g. SVX-…)",
+  "mkt.rev_text": "Your opinion",
+  "mkt.rev_send": "Send review",
+  "mkt.review_ok": "Thank you! Your review was received.",
+  "mkt.need_order": "Enter the order code.",
+  "mkt.need_rating": "Choose a star rating.",
+  "mkt.s1.title": "Where shall we start?",
+  "mkt.s1.sub": "Pick a category — then I ask a few questions.",
+  "mkt.s1.picked": "Category selected — a few questions now",
+  "mkt.s2.title": "A few questions",
+  "mkt.s2.sub": "Tap your answers — the AI finds matching products.",
+  "mkt.s2.count": "{{n}} / {{total}} answered",
+  "mkt.s3.title": "Matching products",
+  "mkt.s3.sub": "{{n}} products from different stores",
+  "mkt.cat.clothing": "Clothing",
+  "mkt.cat.electronics": "Electronics",
+  "mkt.cat.beauty": "Cosmetics",
+  "mkt.cat.home": "Home",
+  "mkt.cat.sport": "Sport",
+  "mkt.cat.other": "Other",
+  "mkt.cat.all": "Everything",
+  "mkt.sub.women": "Women's clothing",
+  "mkt.sub.men": "Men's clothing",
+  "mkt.sub.kids": "Kids' clothing",
+  "mkt.sub.shoes": "Shoes",
+  "mkt.sub.phones": "Phones",
+  "mkt.sub.computers": "Computers",
+  "mkt.sub.appliances": "Appliances",
+  "mkt.sub.accessories": "Accessories",
+  "mkt.sub.cosmetics": "Cosmetics",
+  "mkt.sub.perfume": "Perfume",
+  "mkt.sub.furniture": "Furniture",
+  "mkt.sub.kitchen": "Kitchen",
+  "mkt.sub.fitness": "Fitness",
+  "mkt.sub.outdoor": "Outdoor",
+  "mkt.q.for_whom": "For whom?",
+  "mkt.q.style": "Which style?",
+  "mkt.q.size": "Which size?",
+  "mkt.q.color": "Which colour?",
+  "mkt.q.budget": "What budget?",
+  "mkt.q.kind": "Which type?",
+  "mkt.q.brand": "Which brand?",
+  "mkt.a.for_whom.men": "For men",
+  "mkt.a.for_whom.women": "For women",
+  "mkt.a.for_whom.kids": "For kids",
+  "mkt.a.style.sport": "Sport",
+  "mkt.a.style.classic": "Classic",
+  "mkt.a.style.casual": "Casual",
+  "mkt.a.style.street": "Streetwear",
+  "mkt.a.kind.phone": "Phone",
+  "mkt.a.kind.laptop": "Laptop",
+  "mkt.a.kind.appliance": "Appliance",
+  "mkt.a.kind.accessory": "Accessory",
+  "mkt.a.brand.samsung": "Samsung",
+  "mkt.a.brand.apple": "Apple",
+  "mkt.a.brand.xiaomi": "Xiaomi",
+  "mkt.a.brand.artel": "Artel",
+  "mkt.a.brand.other": "Other",
+  "mkt.a.color.black": "Black",
+  "mkt.a.color.white": "White",
+  "mkt.a.color.blue": "Blue",
+  "mkt.a.color.red": "Red",
+  "mkt.budget.0": "Up to 300k",
+  "mkt.budget.1": "300–700k",
+  "mkt.budget.2": "700k – 1.5m",
+  "mkt.budget.3": "1.5m and up",
+  "mkt.budget.any": "Any"
+});
+Object.assign(I18N.ru, {
+  "mkt.kicker": "Все магазины-партнёры в одном месте",
+  "mkt.title": "Найдите что угодно",
+  "mkt.sub": "Выберите категорию или напишите запрос — SAVRIX найдёт товары во всех магазинах и сравнит цены.",
+  "mkt.ph": "Что ищете? (например: чёрные кроссовки)",
+  "mkt.search": "Искать",
+  "mkt.photo": "Поиск по фото",
+  "mkt.photo_note": "Отправьте фото товара — найдём похожие",
+  "mkt.photo_big": "Фото слишком большое (до 6 МБ).",
+  "mkt.foot": "Цена и наличие берутся из самого магазина; SAVRIX только показывает их.",
+  "mkt.all_hint": "Все разделы",
+  "mkt.need_q": "Введите запрос или выберите категорию.",
+  "mkt.working": "Ищем…",
+  "mkt.empty": "Подходящих товаров нет. Попробуйте меньше фильтров.",
+  "mkt.back": "Вернуться к вопросам",
+  "mkt.reset": "Сначала",
+  "mkt.show": "Показать товары",
+  "mkt.dropped": "Цена снижена",
+  "mkt.no_rating": "Пока нет оценок",
+  "mkt.sold": "продано: {{n}}",
+  "mkt.in_stock": "В наличии",
+  "mkt.out": "Нет в наличии",
+  "mkt.open": "Подробнее",
+  "mkt.reviews_n": "{{n}} отзывов",
+  "mkt.reviews_title": "Отзывы",
+  "mkt.reviews_empty": "Отзывов пока нет.",
+  "mkt.verified": "Покупка подтверждена",
+  "mkt.owner_reply": "Ответ магазина:",
+  "mkt.report": "Пожаловаться",
+  "mkt.reported": "Жалоба отправлена",
+  "mkt.report_err": "Жалоба не отправлена",
+  "mkt.review_form": "Оставить отзыв",
+  "mkt.review_hint": "Отзыв может оставить только покупатель этого товара — нужен код заказа.",
+  "mkt.rating": "Оценка",
+  "mkt.rev_name": "Ваше имя",
+  "mkt.rev_order": "Код заказа (например SVX-…)",
+  "mkt.rev_text": "Ваше мнение",
+  "mkt.rev_send": "Отправить отзыв",
+  "mkt.review_ok": "Спасибо! Отзыв получен.",
+  "mkt.need_order": "Введите код заказа.",
+  "mkt.need_rating": "Поставьте оценку звёздами.",
+  "mkt.s1.title": "С чего начнём?",
+  "mkt.s1.sub": "Выберите категорию — потом задам несколько вопросов.",
+  "mkt.s1.picked": "Категория выбрана — несколько вопросов",
+  "mkt.s2.title": "Несколько вопросов",
+  "mkt.s2.sub": "Выберите ответы в один тап — AI найдёт подходящие товары.",
+  "mkt.s2.count": "{{n}} / {{total}} ответов",
+  "mkt.s3.title": "Подходящие товары",
+  "mkt.s3.sub": "{{n}} товаров из разных магазинов",
+  "mkt.cat.clothing": "Одежда",
+  "mkt.cat.electronics": "Техника",
+  "mkt.cat.beauty": "Косметика",
+  "mkt.cat.home": "Дом",
+  "mkt.cat.sport": "Спорт",
+  "mkt.cat.other": "Другое",
+  "mkt.cat.all": "Все",
+  "mkt.sub.women": "Женская одежда",
+  "mkt.sub.men": "Мужская одежда",
+  "mkt.sub.kids": "Детская одежда",
+  "mkt.sub.shoes": "Обувь",
+  "mkt.sub.phones": "Телефоны",
+  "mkt.sub.computers": "Компьютеры",
+  "mkt.sub.appliances": "Бытовая техника",
+  "mkt.sub.accessories": "Аксессуары",
+  "mkt.sub.cosmetics": "Косметика",
+  "mkt.sub.perfume": "Парфюмерия",
+  "mkt.sub.furniture": "Мебель",
+  "mkt.sub.kitchen": "Кухня",
+  "mkt.sub.fitness": "Фитнес",
+  "mkt.sub.outdoor": "Туризм",
+  "mkt.q.for_whom": "Для кого?",
+  "mkt.q.style": "Какой стиль?",
+  "mkt.q.size": "Какой размер?",
+  "mkt.q.color": "Какой цвет?",
+  "mkt.q.budget": "Какой бюджет?",
+  "mkt.q.kind": "Какой тип?",
+  "mkt.q.brand": "Какой бренд?",
+  "mkt.a.for_whom.men": "Для мужчин",
+  "mkt.a.for_whom.women": "Для женщин",
+  "mkt.a.for_whom.kids": "Для детей",
+  "mkt.a.style.sport": "Спорт",
+  "mkt.a.style.classic": "Классика",
+  "mkt.a.style.casual": "Casual",
+  "mkt.a.style.street": "Streetwear",
+  "mkt.a.kind.phone": "Телефон",
+  "mkt.a.kind.laptop": "Ноутбук",
+  "mkt.a.kind.appliance": "Бытовая техника",
+  "mkt.a.kind.accessory": "Аксессуар",
+  "mkt.a.brand.samsung": "Samsung",
+  "mkt.a.brand.apple": "Apple",
+  "mkt.a.brand.xiaomi": "Xiaomi",
+  "mkt.a.brand.artel": "Artel",
+  "mkt.a.brand.other": "Другой",
+  "mkt.a.color.black": "Чёрный",
+  "mkt.a.color.white": "Белый",
+  "mkt.a.color.blue": "Синий",
+  "mkt.a.color.red": "Красный",
+  "mkt.budget.0": "До 300 тыс.",
+  "mkt.budget.1": "300–700 тыс.",
+  "mkt.budget.2": "700 тыс. – 1,5 млн",
+  "mkt.budget.3": "1,5 млн и выше",
+  "mkt.budget.any": "Не важно"
+});
+
+/* Bozor savollari: o'lcham javoblari */
+Object.assign(I18N.uz, { "mkt.a.size.S": "S", "mkt.a.size.M": "M", "mkt.a.size.L": "L", "mkt.a.size.XL": "XL", "mkt.a.size.42": "42", "mkt.a.size.43": "43" });
+Object.assign(I18N.en, { "mkt.a.size.S": "S", "mkt.a.size.M": "M", "mkt.a.size.L": "L", "mkt.a.size.XL": "XL", "mkt.a.size.42": "42", "mkt.a.size.43": "43" });
+Object.assign(I18N.ru, { "mkt.a.size.S": "S", "mkt.a.size.M": "M", "mkt.a.size.L": "L", "mkt.a.size.XL": "XL", "mkt.a.size.42": "42", "mkt.a.size.43": "43" });
 
 /* ============ SAVRIX — jonli API bilan aloqa ============
    Demo rejim o'zgarishsiz qoladi: bu qatlam faqat haqiqiy hisob bilan ishlaganda
@@ -17145,6 +17545,11 @@ function render(softForce) {
      ham ochiladi; login qilgan egasi ham katalogini shu ko'rinishda ko'radi. */
   if (typeof ecoShopSlug === "function" && ecoShopSlug()) {
     if (ecoPaintShop()) return;
+  }
+  /* Ommaviy bozor (#/market) — Telegram Mini App va havola orqali kirishsiz
+     ochiladi (18/33-topshiriq). Do'kon egasi uchun panel sahifasi o'z holida. */
+  if (!ui.authed && typeof ecoPubMarketRoute === "function" && ecoPubMarketRoute()) {
+    if (ecoPaintPubMarket()) return;
   }
   /* Telefon/planshetda chap yon menyu ochiq bo'lsa, pastki kapsula pastga surilib yashiriladi (#32756) */
   document.body.classList.toggle("drawer-open", !!(ui.authed && ui.menuOpen));
@@ -24931,6 +25336,559 @@ async function ecoAct(act, el) {
   }
 }
 
+/* ============================================================================
+   Ommaviy bozor — `#/market` (18 va 33-topshiriqlar, Macho #54742)
+
+   Mijoz Telegram Mini App'dan (yoki to'g'ridan-to'g'ri havoladan) kiradi va
+   kirishsiz: kategoriyani tanlaydi -> AI savollariga bir bosishda javob beradi
+   -> barcha hamkor do'konlardan mos mahsulotlar chiqadi. Kartada narx, do'kon,
+   mavjudlik, «nechta sotilgan», 5 yulduzli reyting va sharhlar ko'rinadi;
+   narx pasaygan bo'lsa «Narx pasaydi» belgisi chiqadi (ko'tarilganda — yo'q).
+
+   Hamma ma'lumot `/api/v1/public/...` dan: server faqat ommaviy maydonlarni
+   beradi (tannarx, qoldiq soni va boshqa do'kon ma'lumoti chiqmaydi).
+   ============================================================================ */
+
+const MKT = {
+  ready: false,
+  loading: false,
+  cats: [],
+  step: 1,
+  cat: null,
+  sub: null,
+  answers: {},
+  items: [],
+  total: 0,
+  q: "",
+  error: "",
+  detail: null,
+  detailLoading: false,
+  reviewSent: "",
+  reviewDraft: { rating: 5, name: "", order: "", text: "" },
+  reportSent: {}
+};
+
+const MKT_BUDGETS = [300000, 700000, 1500000, 0];
+
+/* Qidiruv so'zi — server `q` ni bitta matn sifatida qidiradi (ILIKE '%...%'),
+   shuning uchun bir vaqtda bitta eng aniq so'z yuboriladi; rang/o'lcham/budjet
+   esa alohida filtr bo'lib ketadi. So'zlar o'zbekcha: do'konlar katalogi
+   o'zbekcha yoziladi (UZ/EN/RU interfeysda ham). */
+const MKT_WORDS = {
+  sub: {
+    women: "ayollar", men: "erkaklar", kids: "bolalar", shoes: "oyoq kiyim",
+    phones: "telefon", computers: "kompyuter", appliances: "maishiy texnika", accessories: "aksessuar",
+    cosmetics: "kosmetika", perfume: "atir", furniture: "mebel", kitchen: "oshxona",
+    fitness: "fitnes", outdoor: "outdoor"
+  },
+  for_whom: { men: "erkaklar", women: "ayollar", kids: "bolalar" },
+  style: { sport: "sport", classic: "klassik", casual: "casual", street: "street" },
+  kind: { phone: "telefon", laptop: "noutbuk", appliance: "texnika", accessory: "aksessuar" },
+  brand: { samsung: "samsung", apple: "apple", xiaomi: "xiaomi", artel: "artel", other: "" },
+  color: { black: "qora", white: "oq", blue: "ko'k", red: "qizil" }
+};
+
+function mktPrimaryWord() {
+  const a = MKT.answers || {};
+  const order = [
+    MKT.sub ? MKT_WORDS.sub[MKT.sub] : "",
+    a.kind ? MKT_WORDS.kind[a.kind] : "",
+    a.brand ? MKT_WORDS.brand[a.brand] : "",
+    a.for_whom ? MKT_WORDS.for_whom[a.for_whom] : "",
+    a.style ? MKT_WORDS.style[a.style] : ""
+  ];
+  return order.find(Boolean) || "";
+}
+
+function ecoPubMarketRoute() {
+  const raw = (location.hash || "").replace(/^#\/?/, "");
+  return /^market(\?|$|\/)/.test(raw);
+}
+
+function mktApi(path) {
+  return fetch(API_BASE + path, { cache: "no-store" }).then((res) =>
+    res.json().then((data) => {
+      if (!res.ok) throw new Error((data && data.error && data.error.message) || "network");
+      return data;
+    })
+  );
+}
+
+function ecoPaintPubMarket() {
+  if (!ecoPubMarketRoute()) return false;
+  const host = document.getElementById("app");
+  if (!host) return true;
+  host.innerHTML = mktHTML();
+  document.body.setAttribute("data-page", "market");
+  document.body.setAttribute("data-admin", "0");
+  document.documentElement.lang = (state && state.lang) || "uz";
+  document.title = "SAVRIX — " + t("mkt.title");
+  if (!MKT.ready && !MKT.loading) mktBoot();
+  const photo = document.getElementById("mkt-photo");
+  if (photo && !photo.dataset.bound) {
+    photo.dataset.bound = "1";
+    photo.addEventListener("change", mktPhotoPicked);
+  }
+  return true;
+}
+
+/* Rasm orqali qidiruv — mijoz telefonidagi rasmni yuboradi (25-topshiriq) */
+function mktPhotoPicked(e) {
+  const file = e.target && e.target.files && e.target.files[0];
+  if (!file) return;
+  if (file.size > 6 * 1024 * 1024) { toast(t("mkt.photo_big"), "err"); return; }
+  const reader = new FileReader();
+  reader.onload = async () => {
+    MKT.step = 3;
+    MKT.loading = true;
+    MKT.error = "";
+    MKT.items = [];
+    MKT.total = 0;
+    mktRepaint();
+    try {
+      const res = await fetch(API_BASE + "/api/v1/public/market/image-search", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image: reader.result, mime: file.type || "image/jpeg" })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error((data && data.error && data.error.message) || "error");
+      MKT.items = data.items || [];
+      MKT.total = Number(data.total || MKT.items.length);
+      MKT.photoReply = data.reply || "";
+    } catch (err) {
+      MKT.error = err.message || String(err);
+    }
+    MKT.loading = false;
+    mktRepaint();
+  };
+  reader.readAsDataURL(file);
+}
+
+async function mktBoot() {
+  MKT.loading = true;
+  try {
+    const data = await mktApi("/api/v1/public/market/categories?lang=" + encodeURIComponent(mktLang()));
+    MKT.cats = data.items || [];
+    MKT.ready = true;
+  } catch (e) {
+    MKT.error = e.message || String(e);
+  } finally {
+    MKT.loading = false;
+  }
+  mktRepaint();
+}
+
+function mktLang() { return (state && state.lang) || "uz"; }
+
+function mktRepaint() {
+  if (!ecoPubMarketRoute()) return;
+  const host = document.getElementById("app");
+  if (!host) return;
+  host.innerHTML = mktHTML();
+}
+
+/* ---------------- ko'rinish ---------------- */
+function mktHead() {
+  const lang = mktLang();
+  return '<header class="shop-top"><div class="shop-brand">SAVRIX</div>' +
+    '<div class="lang-seg">' + [["uz", "O'zb"], ["en", "EN"], ["ru", "РУС"]].map((l) =>
+      '<button data-act="lang" data-lang="' + l[0] + '" class="' + (lang === l[0] ? "on" : "") + '">' + l[1] + "</button>").join("") +
+    "</div></header>";
+}
+
+function mktHTML() {
+  return '<div class="shop-wrap mkt-wrap">' + mktHead() +
+    '<section class="mkt-hero">' +
+      '<span class="mkt-hero-kicker">' + icon("search", 12) + esc(t("mkt.kicker")) + "</span>" +
+      "<h1>" + esc(t("mkt.title")) + "</h1>" +
+      "<p>" + esc(t("mkt.sub")) + "</p>" +
+      '<div class="mkt-search">' +
+        '<input class="input" id="mkt-q" maxlength="100" value="' + esc(MKT.q) + '" placeholder="' + esc(t("mkt.ph")) + '" aria-label="' + esc(t("mkt.ph")) + '">' +
+        '<button class="btn btn-primary" data-act="mkt_search">' + icon("search", 15) + esc(t("mkt.search")) + "</button>" +
+      "</div>" +
+      '<div class="mkt-search-foot">' +
+        '<label class="btn btn-ghost btn-sm mkt-photo">' + icon("image", 14) + esc(t("mkt.photo")) +
+          '<input type="file" id="mkt-photo" accept="image/*" hidden></label>' +
+        '<span class="tiny muted">' + esc(t("mkt.photo_note")) + "</span>" +
+      "</div>" +
+    "</section>" +
+    mktWizardHTML() +
+    mktResultsHTML() +
+    '<p class="tiny muted mkt-foot">' + icon("shield", 12) + " " + esc(t("mkt.foot")) + "</p>" +
+  "</div>";
+}
+
+function mktCatLabel(id) { return t("mkt.cat." + id); }
+function mktSubLabel(id) { return t("mkt.sub." + id); }
+function mktAnswerLabel(qid, val) { return t("mkt.a." + qid + "." + val); }
+
+function mktQuestions(cat) {
+  if (cat === "clothing") {
+    return [
+      { id: "for_whom", chips: ["men", "women", "kids"] },
+      { id: "style", chips: ["sport", "classic", "casual", "street"] },
+      { id: "size", chips: ["S", "M", "L", "XL", "42", "43"] },
+      { id: "color", chips: ["black", "white", "blue", "red"] },
+      { id: "budget", chips: [0, 1, 2, 3] }
+    ];
+  }
+  if (cat === "electronics") {
+    return [
+      { id: "kind", chips: ["phone", "laptop", "appliance", "accessory"] },
+      { id: "brand", chips: ["samsung", "apple", "xiaomi", "artel", "other"] },
+      { id: "budget", chips: [0, 1, 2, 3] }
+    ];
+  }
+  return [
+    { id: "budget", chips: [0, 1, 2, 3] },
+    { id: "color", chips: ["black", "white", "blue", "red"] }
+  ];
+}
+
+function mktChip(lab, on, attrs) {
+  return '<button type="button" class="mkt-chip' + (on ? " on" : "") + '" ' + attrs + ' aria-pressed="' + (on ? "true" : "false") + '">' + esc(lab) + "</button>";
+}
+
+function mktWizardHTML() {
+  if (!MKT.cat) {
+    const cats = MKT.cats.length ? MKT.cats : [];
+    let body;
+    if (!MKT.ready && MKT.loading) body = '<div class="eco-empty">…</div>';
+    else if (MKT.error && !MKT.ready) body = '<div class="eco-empty">⚠️ ' + esc(MKT.error) + "</div>";
+    else {
+      body = '<div class="mkt-cats">' + cats.map((c) =>
+        '<button type="button" class="mkt-cat" data-act="mkt_cat" data-id="' + esc(c.id) + '">' +
+          '<span class="mkt-cat-ic">' + icon(mktCatIcon(c.id), 18) + "</span>" +
+          "<b>" + esc(c.label) + "</b>" +
+          '<span class="tiny muted">' + esc((c.children || []).slice(0, 4).map((x) => x.label).join(" · ") || t("mkt.all_hint")) + "</span>" +
+        "</button>").join("") +
+        '<button type="button" class="mkt-cat mkt-cat-all" data-act="mkt_cat" data-id="all">' +
+          '<span class="mkt-cat-ic">' + icon("grid", 18) + "</span><b>" + esc(t("mkt.cat.all")) + "</b>" +
+          '<span class="tiny muted">' + esc(t("mkt.all_hint")) + "</span></button>" +
+      "</div>";
+    }
+    return '<section class="mkt-card"><div class="mkt-card-h"><span class="mkt-step">1</span><div>' +
+      "<h2>" + esc(t("mkt.s1.title")) + "</h2><p>" + esc(t("mkt.s1.sub")) + "</p></div></div>" + body + "</section>";
+  }
+
+  const questions = mktQuestions(MKT.cat);
+  const answered = questions.filter((q) => MKT.answers[q.id] != null && MKT.answers[q.id] !== "").length;
+  return '<section class="mkt-card"><div class="mkt-card-h"><span class="mkt-step">1</span><div>' +
+      "<h2>" + esc(mktCatLabel(MKT.cat)) + "</h2><p>" + esc(t("mkt.s1.picked")) + "</p></div>" +
+      '<span class="spacer"></span><button class="btn btn-ghost btn-sm" data-act="mkt_reset">' + icon("refresh", 13) + esc(t("mkt.reset")) + "</button></div>" +
+      '<div class="mkt-chips">' + ((MKT.cats.find((c) => c.id === MKT.cat) || {}).children || []).map((x) =>
+        mktChip(x.label, MKT.sub === x.id, 'data-act="mkt_sub" data-id="' + esc(x.id) + '"')).join("") +
+        mktChip(t("mkt.cat.all"), !MKT.sub, 'data-act="mkt_sub" data-id=""') + "</div></section>" +
+    '<section class="mkt-card"><div class="mkt-card-h"><span class="mkt-step">2</span><div>' +
+      "<h2>" + esc(t("mkt.s2.title")) + "</h2><p>" + esc(t("mkt.s2.sub")) + "</p></div>" +
+      '<span class="spacer"></span><span class="chip slate">' + esc(t("mkt.s2.count", { n: answered, total: questions.length })) + "</span></div>" +
+      questions.map((q) => {
+        const val = MKT.answers[q.id];
+        return '<div class="mkt-q"><b>' + esc(t("mkt.q." + q.id)) + "</b><div class=\"mkt-chips\">" +
+          q.chips.map((chip) => {
+            const label = q.id === "budget" ? (MKT_BUDGETS[chip] ? t("mkt.budget." + chip) : t("mkt.budget.any")) : mktAnswerLabel(q.id, chip);
+            const on = q.id === "budget" ? (val === chip) : (val === String(chip));
+            return mktChip(label, on, 'data-act="mkt_answer" data-q="' + q.id + '" data-v="' + esc(String(chip)) + '"');
+          }).join("") + "</div></div>";
+      }).join("") +
+      '<div class="mkt-go"><button class="btn btn-primary btn-block" data-act="mkt_show">' + icon("search", 15) + esc(t("mkt.show")) + "</button></div>" +
+    "</section>";
+}
+
+function mktCatIcon(id) {
+  return id === "clothing" ? "products" : id === "electronics" ? "phone" : id === "beauty" ? "star"
+    : id === "home" ? "home" : id === "sport" ? "trend" : "grid";
+}
+
+function mktStars(avg) {
+  const value = Math.round(Number(avg || 0) * 2) / 2;
+  let out = '<span class="mkt-stars" aria-label="' + esc(String(avg || 0)) + ' / 5">';
+  for (let i = 1; i <= 5; i += 1) {
+    out += '<i class="' + (value >= i ? "on" : value >= i - 0.5 ? "half" : "") + '">' + icon("star", 11) + "</i>";
+  }
+  return out + "</span>";
+}
+
+function mktPriceHTML(item) {
+  if (!item.price_dropped || !item.previous_price) {
+    /* narx ko'tarilganda ham, o'zgarmaganda ham — faqat joriy narx */
+    return '<div class="eco-price">' + ecoMoney(item.price) + "</div>";
+  }
+  return '<div class="eco-price mkt-drop-price">' +
+    '<span class="mkt-old">' + ecoMoney(item.previous_price) + "</span> → <b>" + ecoMoney(item.price) + "</b>" +
+    (item.price_drop_percent ? '<span class="mkt-drop">↓ ' + esc(t("mkt.dropped")) + " · −" + esc(String(Math.round(Number(item.price_drop_percent)))) + "%</span>" : '<span class="mkt-drop">↓ ' + esc(t("mkt.dropped")) + "</span>") +
+    "</div>";
+}
+
+function mktCard(item) {
+  const img = item.image
+    ? '<img class="eco-pimg" src="' + esc(item.image) + '" alt="" loading="lazy">'
+    : '<div class="eco-pimg eco-pimg-ph">' + icon("image", 26) + "</div>";
+  const rating = Number(item.rating_avg || 0);
+  return '<article class="eco-prod mkt-prod" data-act="mkt_open" data-id="' + item.id + '" data-slug="' + esc(item.store && item.store.slug || "") + '" role="button" tabindex="0">' + img +
+    '<div class="eco-pbody"><b>' + esc(item.name) + "</b>" +
+      '<div class="tiny muted mkt-store">' + icon("pin", 10) + " " + esc((item.store && item.store.name) || "") + "</div>" +
+      mktPriceHTML(item) +
+      '<div class="mkt-meta">' +
+        (rating > 0 ? mktStars(rating) + '<span class="tiny">' + esc(String(rating).replace(".0", "")) + " (" + item.rating_count + ")</span>" : '<span class="tiny muted">' + esc(t("mkt.no_rating")) + "</span>") +
+      "</div>" +
+      '<div class="mkt-meta"><span class="tiny muted">' + icon("check", 10) + " " + esc(t("mkt.sold", { n: fmtNum(item.sold_count || 0) })) + "</span>" +
+        '<span class="spacer"></span><span class="chip ' + (item.available ? "green" : "slate") + '"><i></i>' + esc(item.available ? t("mkt.in_stock") : t("mkt.out")) + "</span></div>" +
+      '<button class="btn btn-soft btn-sm mkt-open" data-act="mkt_open" data-id="' + item.id + '" data-slug="' + esc(item.store && item.store.slug || "") + '">' + esc(t("mkt.open")) + "</button>" +
+    "</div></article>";
+}
+
+function mktResultsHTML() {
+  if (MKT.step < 3) return "";
+  if (MKT.loading) return '<section class="mkt-card"><div class="eco-empty">' + esc(t("mkt.working")) + "</div></section>";
+  const summary = Object.keys(MKT.answers)
+    .filter((k) => MKT.answers[k] != null && MKT.answers[k] !== "")
+    .map((k) => (k === "budget" ? (MKT_BUDGETS[MKT.answers[k]] ? t("mkt.budget." + MKT.answers[k]) : "") : mktAnswerLabel(k, MKT.answers[k])))
+    .filter(Boolean);
+  return '<section class="mkt-card"><div class="mkt-card-h"><span class="mkt-step">3</span><div>' +
+      "<h2>" + esc(t("mkt.s3.title")) + "</h2>" +
+      "<p>" + esc(t("mkt.s3.sub", { n: fmtNum(MKT.total) })) + "</p></div>" +
+      '<span class="spacer"></span><button class="btn btn-ghost btn-sm" data-act="mkt_back">' + icon("chevleft", 13) + esc(t("mkt.back")) + "</button></div>" +
+    (summary.length ? '<div class="mkt-chips mkt-summary">' + summary.map((x) => '<span class="chip slate">' + esc(x) + "</span>").join("") + "</div>" : "") +
+    (MKT.error ? '<div class="eco-empty">⚠️ ' + esc(MKT.error) + "</div>" : "") +
+    (MKT.items.length
+      ? '<div class="eco-grid">' + MKT.items.map(mktCard).join("") + "</div>"
+      : '<div class="eco-empty">' + esc(t("mkt.empty")) + "</div>") +
+    "</section>";
+}
+
+/* ---------------- mahsulot oynasi: reyting, sharhlar, narx ---------------- */
+function mktDetailHTML() {
+  const item = MKT.detail;
+  if (!item) return '<div class="modal" role="dialog" aria-modal="true"><div class="modal-b">' + (MKT.detailLoading ? "…" : "⚠️") + "</div></div>";
+  const img = item.image
+    ? '<img class="mkt-d-img" src="' + esc(item.image) + '" alt="">'
+    : '<div class="mkt-d-img mkt-d-ph">' + icon("image", 34) + "</div>";
+  const reviews = item.reviews || [];
+  const rating = Number(item.rating_avg || 0);
+  return '<div class="modal mkt-detail" role="dialog" aria-modal="true" aria-label="' + esc(item.name) + '">' +
+    '<div class="modal-h"><div><h3>' + esc(item.name) + "</h3><p>" + esc((item.store && item.store.name) || "") + "</p></div>" +
+      '<button class="modal-x" data-act="mkt_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b">' +
+      '<div class="mkt-d-top">' + img + '<div class="mkt-d-info">' +
+        mktPriceHTML(item) +
+        '<div class="mkt-meta">' + (rating > 0 ? mktStars(rating) + '<span class="tiny">' + esc(String(rating).replace(".0", "")) + " · " + esc(t("mkt.reviews_n", { n: item.rating_count || 0 })) + "</span>" : '<span class="tiny muted">' + esc(t("mkt.no_rating")) + "</span>") + "</div>" +
+        '<div class="mkt-meta"><span class="chip ' + (item.available ? "green" : "slate") + '"><i></i>' + esc(item.available ? t("mkt.in_stock") : t("mkt.out")) + "</span>" +
+          '<span class="chip slate">' + esc(t("mkt.sold", { n: fmtNum(item.sold_count || 0) })) + "</span></div>" +
+        (item.description ? '<p class="tiny muted mkt-d-desc">' + esc(String(item.description).slice(0, 400)) + "</p>" : "") +
+      "</div></div>" +
+      '<div class="mkt-d-rev-h"><b>' + esc(t("mkt.reviews_title")) + "</b><span class=\"chip slate\">" + esc(fmtNum(reviews.length)) + "</span></div>" +
+      (reviews.length ? reviews.map(mktReviewHTML).join("") : '<div class="eco-empty">' + esc(t("mkt.reviews_empty")) + "</div>") +
+      mktReviewFormHTML(item) +
+    "</div>" +
+    '<div class="modal-f"><button class="btn btn-ghost" data-act="mkt_close">' + esc(t("c.close")) + "</button></div></div>";
+}
+
+function mktReviewHTML(r) {
+  return '<div class="mkt-rev">' +
+    '<div class="mkt-rev-h"><b>' + esc(r.author || "Mijoz") + "</b>" +
+      (r.verified_purchase ? '<span class="chip green"><i></i>' + esc(t("mkt.verified")) + "</span>" : "") +
+      '<span class="spacer"></span>' + mktStars(r.rating) + "</div>" +
+    (r.text ? '<p class="mkt-rev-t">' + esc(r.text) + "</p>" : "") +
+    (r.reply ? '<div class="mkt-rev-reply"><b>' + esc(t("mkt.owner_reply")) + "</b><span>" + esc(r.reply) + "</span></div>" : "") +
+    '<div class="mkt-rev-f"><span class="tiny muted">' + esc(String(r.created_at || "").slice(0, 10)) + "</span>" +
+      '<span class="spacer"></span><button class="btn btn-ghost btn-sm" data-act="mkt_report" data-id="' + r.id + '">' + icon("alert", 12) + esc(MKT.reportSent[r.id] ? t("mkt.reported") : t("mkt.report")) + "</button></div>" +
+    "</div>";
+}
+
+function mktReviewFormHTML(item) {
+  if (MKT.reviewSent === "ok") return '<div class="mkt-ok">' + icon("check", 14) + " " + esc(t("mkt.review_ok")) + "</div>";
+  return '<div class="mkt-form" id="mkt-review-form"><b>' + esc(t("mkt.review_form")) + "</b>" +
+    '<p class="tiny muted">' + esc(t("mkt.review_hint")) + "</p>" +
+    (MKT.reviewSent ? '<div class="eco-empty">⚠️ ' + esc(MKT.reviewSent) + "</div>" : "") +
+    '<div class="mkt-rating" role="group" aria-label="' + esc(t("mkt.rating")) + '">' +
+      [5, 4, 3, 2, 1].map((n) => '<button type="button" data-act="mkt_rate" data-v="' + n + '" class="mkt-rate' + ((MKT.reviewDraft || {}).rating === n ? " on" : "") + '" aria-label="' + n + '★">' + icon("star", 16) + "</button>").join("") +
+    "</div>" +
+    '<input class="input" id="mkt-rev-name" maxlength="120" placeholder="' + esc(t("mkt.rev_name")) + '" value="' + esc((MKT.reviewDraft || {}).name || "") + '">' +
+    '<input class="input" id="mkt-rev-order" maxlength="24" placeholder="' + esc(t("mkt.rev_order")) + '" value="' + esc((MKT.reviewDraft || {}).order || "") + '">' +
+    '<textarea class="input" id="mkt-rev-text" rows="3" maxlength="2000" placeholder="' + esc(t("mkt.rev_text")) + '">' + esc((MKT.reviewDraft || {}).text || "") + "</textarea>" +
+    '<button class="btn btn-primary btn-block" data-act="mkt_review_send" data-pid="' + item.id + '" data-slug="' + esc(item.store && item.store.slug || "") + '">' + esc(t("mkt.rev_send")) + "</button>" +
+  "</div>";
+}
+
+function mktOpenDetail(id, slug) {
+  MKT.detailLoading = true;
+  MKT.detail = null;
+  MKT.reviewSent = "";
+  MKT.reviewDraft = { rating: 5, name: "", order: "", text: "" };
+  openModal('<div class="modal" role="dialog" aria-modal="true"><div class="modal-b"><div class="eco-empty">…</div></div></div>');
+  (async () => {
+    try {
+      const data = await mktApi("/api/v1/public/stores/" + encodeURIComponent(slug) + "/products/" + encodeURIComponent(id));
+      MKT.detail = data;
+    } catch (e) {
+      MKT.detail = { error: e.message || String(e), reviews: [] };
+    }
+    MKT.detailLoading = false;
+    refreshModal(mktDetailHTML());
+  })();
+}
+
+/* ---------------- amallar ---------------- */
+async function mktLoadResults() {
+  const params = new URLSearchParams();
+  const answers = MKT.answers || {};
+  const cat = MKT.cat === "all" ? "" : (MKT.cat || "");
+  if (cat) params.set("category", cat);
+  const word = mktPrimaryWord();
+  if (word) params.set("q", word);
+  if (answers.color) params.set("color", MKT_WORDS.color[answers.color] || "");
+  if (answers.size) params.set("size", String(answers.size));
+  if (answers.budget != null && MKT_BUDGETS[answers.budget]) params.set("max_price", String(MKT_BUDGETS[answers.budget]));
+  params.set("limit", "30");
+  MKT.loading = true;
+  MKT.step = 3;
+  MKT.error = "";
+  mktRepaint();
+  let data = null;
+  try {
+    data = await mktApi("/api/v1/public/market/search?" + params.toString());
+    /* Mos mahsulot chiqmasa — filtrlarni birma-bir yengillashtiramiz (avval
+       qidiruv so'zi, keyin o'lcham/rang), mijoz bo'sh ekran ko'rmasin. */
+    for (const drop of ["q", "size", "color"]) {
+      if (data.items.length || !params.get(drop)) continue;
+      params.delete(drop);
+      data = await mktApi("/api/v1/public/market/search?" + params.toString());
+    }
+  } catch (e) {
+    MKT.error = e.message || String(e);
+    data = { items: [], total: 0 };
+  }
+  MKT.items = data.items || [];
+  MKT.total = Number(data.total || MKT.items.length);
+  MKT.loading = false;
+  mktRepaint();
+  const box = document.querySelector(".mkt-results-anchor");
+  if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function mktAct(act, el) {
+  if (act === "mkt_cat") {
+    MKT.cat = el.getAttribute("data-id");
+    MKT.sub = null;
+    MKT.answers = {};
+    MKT.step = 2;
+    MKT.items = [];
+    MKT.total = 0;
+    mktRepaint();
+    return;
+  }
+  if (act === "mkt_sub") {
+    MKT.sub = el.getAttribute("data-id") || null;
+    mktRepaint();
+    return;
+  }
+  if (act === "mkt_answer") {
+    const qid = el.getAttribute("data-q");
+    const raw = el.getAttribute("data-v");
+    const value = qid === "budget" ? Number(raw) : raw;
+    MKT.answers[qid] = MKT.answers[qid] === value ? null : value;
+    mktRepaint();
+    return;
+  }
+  if (act === "mkt_reset") {
+    MKT.cat = null; MKT.sub = null; MKT.answers = {}; MKT.step = 1; MKT.items = []; MKT.total = 0; MKT.error = "";
+    mktRepaint();
+    return;
+  }
+  if (act === "mkt_back") {
+    MKT.step = 2;
+    mktRepaint();
+    return;
+  }
+  if (act === "mkt_show") {
+    await mktLoadResults();
+    return;
+  }
+  if (act === "mkt_search") {
+    const q = ((document.getElementById("mkt-q") || {}).value || "").trim();
+    MKT.q = q;
+    if (!q) { toast(t("mkt.need_q"), "warn"); return; }
+    MKT.cat = null; MKT.sub = null; MKT.answers = {}; MKT.step = 3;
+    MKT.loading = true; MKT.error = "";
+    mktRepaint();
+    try {
+      const data = await mktApi("/api/v1/public/market/search?q=" + encodeURIComponent(q) + "&limit=30");
+      MKT.items = data.items || [];
+      MKT.total = Number(data.total || MKT.items.length);
+    } catch (e) {
+      MKT.error = e.message || String(e);
+      MKT.items = [];
+      MKT.total = 0;
+    }
+    MKT.loading = false;
+    mktRepaint();
+    return;
+  }
+  if (act === "mkt_open") {
+    mktOpenDetail(el.getAttribute("data-id"), el.getAttribute("data-slug") || "");
+    return;
+  }
+  if (act === "mkt_close") { closeModal(); return; }
+  if (act === "mkt_rate") {
+    MKT.reviewDraft = MKT.reviewDraft || {};
+    MKT.reviewDraft.rating = Number(el.getAttribute("data-v")) || 5;
+    MKT.reviewDraft.name = ((document.getElementById("mkt-rev-name") || {}).value || "").trim();
+    MKT.reviewDraft.order = ((document.getElementById("mkt-rev-order") || {}).value || "").trim();
+    MKT.reviewDraft.text = ((document.getElementById("mkt-rev-text") || {}).value || "").trim();
+    refreshModal(mktDetailHTML());
+    return;
+  }
+  if (act === "mkt_review_send") {
+    const draft = MKT.reviewDraft || {};
+    const name = ((document.getElementById("mkt-rev-name") || {}).value || draft.name || "").trim();
+    const order = ((document.getElementById("mkt-rev-order") || {}).value || draft.order || "").trim().toUpperCase();
+    const text = ((document.getElementById("mkt-rev-text") || {}).value || draft.text || "").trim();
+    if (!order) { MKT.reviewSent = t("mkt.need_order"); refreshModal(mktDetailHTML()); return; }
+    if (!draft.rating) { MKT.reviewSent = t("mkt.need_rating"); refreshModal(mktDetailHTML()); return; }
+    try {
+      const res = await fetch(API_BASE + "/api/v1/public/stores/" + encodeURIComponent(el.getAttribute("data-slug")) + "/reviews", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          product_id: Number(el.getAttribute("data-pid")),
+          order_code: order,
+          rating: Number(draft.rating),
+          text: text || null,
+          name: name || null
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error((data && data.error && data.error.message) || "error");
+      MKT.reviewSent = "ok";
+      const detail = await mktApi("/api/v1/public/stores/" + encodeURIComponent(el.getAttribute("data-slug")) + "/products/" + encodeURIComponent(el.getAttribute("data-pid")));
+      MKT.detail = detail;
+      refreshModal(mktDetailHTML());
+    } catch (e) {
+      MKT.reviewSent = e.message || String(e);
+      refreshModal(mktDetailHTML());
+    }
+    return;
+  }
+  if (act === "mkt_report") {
+    const rid = el.getAttribute("data-id");
+    if (MKT.reportSent[rid]) return;
+    try {
+      const res = await fetch(API_BASE + "/api/v1/public/reviews/" + encodeURIComponent(rid) + "/report", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reason: "shikoyat" })
+      });
+      if (!res.ok) throw new Error("error");
+      MKT.reportSent[rid] = true;
+      toast(t("mkt.reported"));
+      refreshModal(mktDetailHTML());
+    } catch (e) {
+      toast(t("mkt.report_err"), "err");
+    }
+    return;
+  }
+}
+
 /* ============================================================
    ✨ SAVRIX AI — bitta umumiy AI paneli (Macho #42142)
    Panel sarlavhasidagi AI belgisi ham, Ombor'dagi «AI orqali qo'shish»
@@ -27744,6 +28702,7 @@ function setLang(code, clicked) {
   /* butun ekran qayta chizilsa ham til tugmasi DOM'da qoladi: matn almashadi, kadr bo'shab qolmaydi */
   const paint = () => {
     if (typeof ecoShopSlug === "function" && ecoShopSlug()) { render(true); return; }
+    if (typeof ecoPubMarketRoute === "function" && ecoPubMarketRoute() && !ui.authed) { render(true); return; }
     if (ui.authed) render(true); else renderAuth(true);
   };
   paint();
@@ -28565,6 +29524,12 @@ function onClick(e) {
   if (act && act.indexOf("eco_") === 0 && typeof ecoAct === "function") {
     e.preventDefault();
     ecoAct(act, el, e);
+    return;
+  }
+  /* Ommaviy bozor (18/33-topshiriq) — kirishsiz sahifa o'z ishlovchisiga ega */
+  if (act && act.indexOf("mkt_") === 0 && typeof mktAct === "function") {
+    e.preventDefault();
+    mktAct(act, el, e);
     return;
   }
 
