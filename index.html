@@ -2181,6 +2181,73 @@ html[data-theme] .tg-card .btn-primary[disabled]{opacity:1;cursor:not-allowed;bo
   .tg-card .card-b{padding:13px}
 }
 
+/* ---- Ekotizim: O'sish / Bozor / Buxgalter / ommaviy do'kon ---- */
+.eco-wrap{display:flex;flex-direction:column;gap:14px}
+.eco-card .card-b{display:flex;flex-direction:column;gap:10px}
+.eco-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.eco-row:last-child{border-bottom:0}
+.eco-row.eco-col{align-items:flex-start;flex-direction:column}
+.eco-row b{font-size:13px}
+.eco-text{margin:4px 0 0;font-size:12.5px;color:var(--ink-2)}
+.eco-reply{margin:2px 0 0;font-size:12px;color:var(--accent)}
+.eco-note{margin:0;font-size:11.5px;color:var(--ink-3);line-height:1.5}
+.eco-note.red{color:#F87171}
+.eco-empty{padding:14px;border:1px dashed var(--line-strong);border-radius:12px;color:var(--ink-3);font-size:12.5px;text-align:center}
+.eco-sub{margin-top:6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.eco-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.eco-form input{flex:1;min-width:140px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:9px 11px;font-size:13px}
+.eco-form label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--ink-3);flex:1;min-width:120px}
+.eco-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.eco-check{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--ink-2)}
+.eco-actions{display:flex;gap:8px;flex-wrap:wrap}
+.eco-ic{background:transparent;border:1px solid var(--line);border-radius:9px;color:var(--ink-2);padding:6px;display:inline-flex;cursor:pointer}
+.eco-ic:hover{color:var(--accent);border-color:var(--accent-line)}
+.eco-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.eco-kpis-4{grid-template-columns:repeat(4,1fr)}
+.eco-kpi{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.eco-kpi b{font-size:15px}
+.eco-kpi span{font-size:11px;color:var(--ink-3)}
+.eco-kpi.green b{color:var(--accent)}
+.eco-kpi.amber b{color:#FBBF24}
+.eco-kpi.red b{color:#F87171}
+.eco-qr{display:flex;justify-content:center;padding:6px 0}
+.eco-qr img{background:#fff;border-radius:12px;padding:8px}
+.eco-break{word-break:break-all}
+.eco-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.eco-prod{background:var(--surface-3);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.eco-pimg{width:100%;height:128px;object-fit:cover;display:block;background:var(--surface-2)}
+.eco-pimg-ph{display:flex;align-items:center;justify-content:center;color:var(--ink-3)}
+.eco-pbody{padding:9px 10px 11px;display:flex;flex-direction:column;gap:4px}
+.eco-pbody b{font-size:12.5px;line-height:1.35}
+.eco-price{font-size:13px;font-weight:650}
+.eco-drop{font-size:10.5px;color:var(--accent);font-weight:500}
+.eco-buy{margin-top:6px;padding:7px;font-size:12px}
+.eco-chips{display:flex;gap:6px;flex-wrap:wrap}
+.eco-answer{margin-top:6px;padding:11px 12px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--accent-line);font-size:13px;line-height:1.6}
+.eco-rank{width:20px;font-size:11px;color:var(--ink-3)}
+.eco-num{font-size:12.5px}
+.eco-num.green{color:var(--accent)}
+.eco-num.red{color:#F87171}
+.eco-finding{padding:9px 11px;border-radius:11px;border:1px solid var(--line);background:var(--surface-2);margin-bottom:7px}
+.eco-finding b{font-size:12.5px}
+.eco-finding p{margin:3px 0 0;font-size:11.5px;color:var(--ink-3);line-height:1.5}
+.eco-finding.critical{border-color:rgba(248,113,113,.45)}
+.eco-finding.warn{border-color:rgba(251,191,36,.4)}
+.eco-offline{padding:22px;text-align:center;color:var(--ink-3)}
+.eco-admin{max-width:760px}
+.shop-wrap{max-width:1040px;margin:0 auto;padding:18px 16px 60px;display:flex;flex-direction:column;gap:18px}
+.shop-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.shop-brand{font-weight:800;letter-spacing:.08em;color:var(--accent);font-size:15px}
+.shop-hero h1{margin:0 0 4px;font-size:22px}
+.shop-cart{background:var(--surface-3);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.shop-cart h2{margin:0;font-size:15px;display:flex;gap:8px;align-items:center}
+@media (max-width:640px){
+  .eco-kpis,.eco-kpis-4{grid-template-columns:repeat(2,1fr)}
+  .eco-grid{grid-template-columns:repeat(2,1fr);gap:9px}
+  .eco-pimg{height:110px}
+  .eco-grid2{grid-template-columns:1fr}
+}
+
 
 /* ============================================================
    ✨ FROSTED GLASSMORPHISM + AMBIENT ORBS  (yangi qatlam)
@@ -6650,6 +6717,53 @@ html[data-theme] .modal.store-sheet,
   .adm-payacts{width:100%;margin-left:0;justify-content:flex-end}
 }
 
+/* --- P&L (foyda va zarar) — Super-Admin Moliya kartasi (06–07) --- */
+.adm-pnl .adm-pnl-month{max-width:170px;height:30px;font-size:11px}
+.adm-pnl header .chip{background:var(--surface-3);border-color:var(--line-soft);
+  color:var(--ink-3);font-weight:550;font-size:10px}
+.adm-pnl-kpis{margin-top:10px}
+.adm-pnl-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.adm-pnl-col{min-width:0}
+.adm-pnl-h{margin:14px 13px 4px;font-size:10px;font-weight:600;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-4)}
+.adm-pnl-cols .adm-pnl-h{margin:2px 13px 4px}
+.adm-pnl .adm-flist{border:1px solid var(--line-soft);border-radius:10px;overflow:hidden}
+.adm-pnl-stores{border:1px solid var(--line-soft);border-radius:10px;overflow:hidden;margin:0 13px}
+.adm-pnl .adm-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9.5px;
+  color:var(--ink-4);flex:0 0 auto;min-width:66px}
+.adm-pnl-notes{display:flex;flex-direction:column;gap:3px;font-size:10px;line-height:1.45}
+@media (max-width:720px){
+  .adm-pnl-cols{grid-template-columns:1fr}
+  .adm-pnl header{flex-wrap:wrap;row-gap:6px}
+  .adm-pnl header>b{flex:1 1 100%}
+  .adm-pnl header .adm-pnl-month{flex:1 1 100%;max-width:none;width:100%}
+  .adm-pnl-stores{margin:0 10px}
+}
+
+/* ================= 09-audit: Mijozlar CRM qatorlari ================= */
+/* Mijoz qatori: nom/telefon chapda, xarid summasi va buyurtma soni o'ngda.
+   Mobil ekranda ham ustma-ust tushmaydi — matn qisqaradi, raqam joyida qoladi. */
+.cust-row{display:flex;align-items:center;gap:4px;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.cust-row:last-child{border-bottom:0}
+.cust-main{display:flex;align-items:center;gap:10px;flex:1;min-width:0;border:0;background:transparent;
+  text-align:left;padding:4px 2px;cursor:pointer;border-radius:10px;color:inherit;font:inherit}
+.cust-main:hover{background:var(--surface-2)}
+.cust-main .cm-tx{flex:1;min-width:0}
+.cust-main .cm-tx b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cust-main .cm-tx span{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cust-main .cm-num{flex:0 0 auto;text-align:right;min-width:88px}
+.cust-main .cm-num b{display:block;font-size:12.5px;font-weight:700;white-space:nowrap}
+.cust-main .cm-num span{display:block;font-size:10.5px;color:var(--muted);white-space:nowrap}
+@media (max-width:640px){
+  .cust-main .cm-num{min-width:74px}
+  .cust-main .cm-num b{font-size:11.5px}
+  .cust-main .cm-num span{font-size:9.5px}
+  .cust-row .icon-btn.sm{width:30px;height:30px;flex:0 0 30px}
+}
+.cust-row>.cm-tx{flex:1;min-width:0}
+.cust-row>.cm-tx b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cust-row>.cm-tx span{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 
 /* ============================================================
    Birinchi ekran (onboarding) — Macho #44609 / #44620
@@ -6983,13 +7097,41 @@ const I18N = {
     "app.plan_left": "oyiga 3 kanal · {{n}} / {{limit}} xabar",
     "app.plan_btn": "Tarifni ko'rish",
     "nav.main": "Asosiy", "nav.catalog": "Katalog", "nav.system": "Tizim",
-    "short.dashboard": "Panel", "short.inbox": "Chat", "short.products": "Mahsulotlar",
+    "short.dashboard": "Panel", "short.inbox": "Chat", "short.customers": "Mijoz", "short.products": "Mahsulotlar",
     "short.inventory": "Ombor", "short.orders": "Buyurtma", "short.payments": "To'lov",
     "short.delivery": "Yetkazish", "short.ai": "AI", "short.connectors": "Integratsiya", "short.settings": "Sozlama",
     "nav.dashboard": "Boshqaruv paneli", "nav.inbox": "Chat Inbox", "nav.products": "Mahsulotlar va Ombor",
     "nav.inventory": "Ombor", "nav.orders": "Buyurtmalar", "nav.payments": "To'lovlar",
     "nav.delivery": "Yetkazib berish", "nav.ai": "AI sozlamalari", "nav.connectors": "Integratsiyalar",
     "nav.settings": "Sozlamalar",
+    "nav.customers": "Mijozlar",
+    "page.customers.title": "Mijozlar", "page.customers.sub": "Xaridorlar, aloqa va xarid tarixi",
+    "cust.search": "Ism yoki telefon bo'yicha qidirish...", "cust.add": "Mijoz qo'shish",
+    "cust.empty": "Hozircha mijoz yo'q. Birinchi mijozni qo'shing yoki buyurtmadan yarating.",
+    "cust.form_sub": "Ism majburiy; telefon bo'lsa buyurtmalar avtomatik bog'lanadi.",
+    "cust.notes": "Izoh", "cust.notes_ph": "Masalan: doimiy xaridor, o'lchamlari...",
+    "cust.phone_hint": "Telefonsiz ham saqlanadi — keyin buyurtmadan to'ldirish mumkin.",
+    "cust.orders_n": "{{n}} buyurtma", "cust.saved": "Mijoz saqlandi", "cust.deleted": "Mijoz o'chirildi",
+    "cust.err": "Mijozni saqlab bo'lmadi", "cust.need_name": "Mijoz ismini kiriting",
+    "cust.del_title": "Mijozni o'chirish", "cust.del_confirm": "{{name}} o'chiriladi. Bu amalni qaytarib bo'lmaydi.",
+    "cust.anon": "Mijoz", "cust.no_phone": "Telefon yo'q",
+    "cust.kpi_total": "Jami mijozlar", "cust.kpi_total_foot": "CRM bazasidagi yozuvlar",
+    "cust.kpi_repeat": "Qayta xaridorlar", "cust.kpi_repeat_foot": "1 tadan ko'p buyurtma",
+    "cust.kpi_spent": "Jami xarid", "cust.kpi_spent_foot": "Barcha buyurtmalar summasi",
+    "cust.list_title": "Mijozlar ro'yxati", "cust.list_sub": "Xarid summasi bo'yicha tartiblangan",
+    "more.customers_d": "{{n}} mijoz · aloqa va xarid tarixi",
+    "branch.title": "Filiallar", "branch.sub": "Har bir filialning o'z manzili va aloqasi",
+    "branch.add": "Filial qo'shish", "branch.empty": "Hozircha filial yo'q", "branch.no_addr": "Manzil kiritilmagan",
+    "branch.name": "Filial nomi", "branch.address": "Manzil", "branch.phone": "Telefon", "branch.manager": "Menejer",
+    "branch.main": "Asosiy filial", "branch.main_d": "Olib ketish va qoldiq shu filialdan hisoblanadi",
+    "branch.edit": "Filialni o'zgartirish", "branch.form_sub": "Nom majburiy; manzil va telefon ixtiyoriy.",
+    "branch.saved": "Filial saqlandi", "branch.deleted": "Filial o'chirildi", "branch.err": "Filialni saqlab bo'lmadi",
+    "branch.need_name": "Filial nomini kiriting",
+    "branch.del_title": "Filialni o'chirish", "branch.del_confirm": "{{name}} o'chiriladi. Bu amalni qaytarib bo'lmaydi.",
+    "dlv.api_off": "API ulanmagan", "dlv.yandex_soon": "Yandex Delivery hali ulanmagan — tez kunda", "dlv.copy_addr": "Manzilni nusxalash", "dlv.live_hint": "Yandex API hali ulanmagan: tugma manzilni nusxalaydi — Yandex Go'da o'zingiz chaqiring.",
+    "dlv.live_manual": "Manzil nusxalandi. Yandex Go'da chaqiring (taxminiy {{sum}}).",
+    "con.telegram_manage": "Telegram sozlamalariga o'ting — bot u yerda bog'lanadi",
+    "con.live_unavailable": "{{name}} hali ulanmagan — tez kunda", "con.custom_soon": "Maxsus ulanish hali ishlamaydi — tez kunda",
     "nav.platform": "Platforma", "nav.admin": "Admin panel", "short.admin": "Admin",
     "page.admin.title": "Platforma boshqaruvi", "page.admin.sub": "Do'konlar, obuna, moliya va sozlamalar",
     "planname.trial": "Trial",
@@ -7111,7 +7253,7 @@ const I18N = {
     "adm.card_note": "To'liq karta raqami faqat to'lov oynasida ko'rinadi; boshqa joyda o'rtasi yopiladi.",
 
     "adm.set_prices": "Platforma tariflari",
-    "adm.set_prices_d": "Do'konlarga taklif qilinadigan oylik narxlar (yillik — 20% chegirma bilan).",
+    "adm.set_prices_d": "Do'konlarga taklif qilinadigan oylik narxlar (yillik — 7% chegirma bilan).",
     "adm.set_actions": "Harakatlar",
     "adm.set_logout": "Chiqish",
 
@@ -7121,8 +7263,8 @@ const I18N = {
     "page.products.title": "Mahsulotlar va Ombor", "page.products.sub": "Katalog, variantlar, qoldiq va rezerv",
     "page.inventory.title": "Ombor", "page.inventory.sub": "Qoldiq, rezerv va kirim-chiqim tarixi",
     "page.orders.title": "Buyurtmalar", "page.orders.sub": "To'liq buyurtma holati va tarix",
-    "page.payments.title": "To'lovlar", "page.payments.sub": "Payme, Click, Uzum Bank tranzaksiyalari",
-    "page.delivery.title": "Yetkazib berish", "page.delivery.sub": "Yandex Delivery va taksi orqali yetkazish",
+    "page.payments.title": "To'lovlar", "page.payments.sub": "Karta, naqd va P2P to'lovlari tarixi",
+    "page.delivery.title": "Yetkazib berish", "page.delivery.sub": "Yandex Go (taksi) orqali; Yandex Delivery — tez kunda",
     "page.ai.title": "AI markazi", "page.ai.sub": "Buyruq, ruxsatlar va harakatlar tarixi",
     "page.connectors.title": "Integratsiyalar", "page.connectors.sub": "Kanallar, AI modellari va to'lov provayderlari",
     "page.settings.title": "Sozlamalar", "page.settings.sub": "Biznes profili, jamoa, rollar va tarif",
@@ -7607,7 +7749,7 @@ const I18N = {
     "hc.tg.auto_note": "Faqat shu ikki botning xabari o'qiladi; boshqa chatlarga tegmaydi.",
     "hc.tg.privacy": "Sessiya serverda shifrlangan holda saqlanadi va faqat bank xabarlarini o'qish uchun ishlatiladi.",
     "hc.tg.switch_hint": "«Avtomatik» rejimini saqlasangiz, pastda Telegram ulash kartasi chiqadi — to'lov forward'siz tasdiqlanadi.",
-    "hc.ready": "Forward tayyor",
+    "hc.ready": "Forward tayyor", "hc.no_card": "Karta kiritilmagan",
     "hc.auto_soon": "100% avtomatik rejim (qo'shimcha Telegram raqamini ulash) keyingi yangilanishda yonadi. Hozir Forward ishlaydi.",
     "hc.step1": "Pastdagi karta bilan birga Telegram raqamingizni bir marta ulang — xabarnoma serverda o'qiladi.",
     "hc.step2": "SAVRIX summani va karta oxirgi 4 raqamini solishtirib buyurtmani darhol «To'landi» qiladi.",
@@ -8016,9 +8158,9 @@ const I18N = {
     "set.role.operator_d": "Chat va mijozlarga javob",
     "set.role.warehouse_d": "Mahsulot va buyurtma tayyorlash",
     "set.role.courier_d": "Faqat biriktirilgan jo'natmalar",
-    "store.title": "Do'konlar va filiallar", "store.sub": "Har bir do'kon va filialning statistikasi alohida",
+    "store.title": "Do'konlar", "store.sub": "Har bir do'konning statistikasi alohida",
     "store.current": "Joriy", "store.switch": "O'tish", "store.kind.store": "Yangi do'kon", "store.kind.branch": "Filial",
-    "store.add": "Yangi do'kon / filial qo'shish", "store.new_title": "Yangi do'kon / filial",
+    "store.add": "Yangi do'kon qo'shish", "store.new_title": "Yangi do'kon",
     "store.new_sub": "Nomi, turi, shahri va manzilini kiriting", "store.name": "Nomi", "store.kind": "Turi",
     "store.city": "Viloyat / shahar", "store.address": "Manzil", "store.create": "Qo'shish",
     "store.switched": "{{name}} · {{city}} tanlandi", "store.created": "{{name}} qo'shildi",
@@ -8037,7 +8179,7 @@ const I18N = {
     "store.delete_current": "Bu joriy do'kon — o'chirilgach birinchi qolgan do'konga o'tiladi.",
     "store.delete_min": "Kamida bitta do'kon qolishi kerak",
     "store.deleted": "{{name}} o'chirildi", "store.deleted_switch": "{{name}} o'chirildi · {{next}} tanlandi",
-    "store.need_name": "Do'kon nomini kiriting", "store.mine": "Do'konlarim", "store.mine_sub": "Almashtirish uchun do'kon yoki filialni tanlang",
+    "store.need_name": "Do'kon nomini kiriting", "store.mine": "Do'konlarim", "store.mine_sub": "Almashtirish uchun do'konni tanlang; filiallar alohida kartada",
     "set.upgrade_title": "Tarif va balans", "set.upgrade_sub": "Ko'proq AI javob, kanallar va imkoniyatlar",
     "set.upgrade_btn": "Tarifni yangilash / Balans to'ldirish", "set.group.account": "Hisob va ilova",
     "set.group.system": "Jamoa va tizim", "set.row.profile": "Biznes profili", "set.row.profile_d": "Do'kon nomi, shahar, manzil, operator kontakti",
@@ -8056,7 +8198,7 @@ const I18N = {
     "tg.note": "Hisobingiz bog'lansa, botdagi «SAVRIX'ni ochish» tugmasi bilan login/parolsiz kirasiz, yangi buyurtma va to'lov xabarlari shu Telegram'ga keladi.",
     "tg.need_live": "Bu bo'lim haqiqiy hisob bilan ishlaydi — avval hisobingizga kiring.",
     "tg.waiting": "Telegram'da botni ochib «Start» bosing — bu oyna o'zi yangilanadi.",
-    "tg.opened": "Telegram ochildi — botda «Start» ni bosing", "tg.open_again": "Telegram'ni ochish",
+    "tg.opened": "Telegram ochildi — botda «Start» ni bosing", "tg.open_again": "Telegram'ni ochish", "tg.link_ready": "Havola tayyor — «Telegram'ni ochish» tugmasini bosing",
     "tg.ok_toast": "Telegram hisobingizga bog'landi ✓",
     "tg.unlink_done": "Telegram uzildi",
     "tg.err": "Telegram bilan bog'lanishda xatolik. Keyinroq urinib ko'ring.",
@@ -8099,7 +8241,7 @@ const I18N = {
     "plan.money": "so'm", "plan.month": "oy", "plan.per_month": "/oy",
     "plan.p.week": "Haftalik", "plan.p.month": "Oylik", "plan.p.year": "Yillik",
     "plan.word.week": "hafta", "plan.word.month": "oy",
-    "plan.year_save": "-20%", "plan.year_total": "Yiliga {{sum}}", "plan.week_total": "Yiliga {{sum}} (haftalab)", "plan.trial_badge": "15 kun bepul", "plan.try3": "3 kun bepul sinab ko'rish", "plan.try3_note": "Tarifni 3 kun bepul sinab ko'rish — butun hisobingizda bir marta. Sinov tugagach faqat to'lov bilan davom etadi.", "plan.try3_title": "{{plan}} tarifini sinab ko'rish", "plan.try3_text": "{{plan}} tarifi 3 kunga ochiladi. Bu imkoniyat butun hisobingizda faqat bir marta beriladi — 3 kundan keyin davom etish uchun tarifni to'laysiz.", "plan.try3_go": "3 kun bepul boshlash", "plan.try3_started": "{{plan}} tarifi 3 kunga ochildi", "plan.trial3_name": "3 kunlik tarif sinovi", "ob.trial_used": "Sinov allaqachon ishlatilgan — pullik tarifni tanlang",
+    "plan.year_save": "-7%", "plan.year_total": "Yiliga {{sum}}", "plan.week_total": "Yiliga {{sum}} (haftalab)", "plan.trial_badge": "15 kun bepul", "plan.try3": "3 kun bepul sinab ko'rish", "plan.try3_note": "Tarifni 3 kun bepul sinab ko'rish — butun hisobingizda bir marta. Sinov tugagach faqat to'lov bilan davom etadi.", "plan.try3_title": "{{plan}} tarifini sinab ko'rish", "plan.try3_text": "{{plan}} tarifi 3 kunga ochiladi. Bu imkoniyat butun hisobingizda faqat bir marta beriladi — 3 kundan keyin davom etish uchun tarifni to'laysiz.", "plan.try3_go": "3 kun bepul boshlash", "plan.try3_started": "{{plan}} tarifi 3 kunga ochildi", "plan.trial3_name": "3 kunlik tarif sinovi", "ob.trial_used": "Sinov allaqachon ishlatilgan — pullik tarifni tanlang",
     "plan.ai_per": "{{n}} ta AI javob / {{period}}", "plan.used_month": "Bu oy ishlatilgan",
     "plan.cur_limit": "Joriy limit", "plan.ai_used_short": "AI javob ishlatildi",
     "plan.rollover": "O'tgan oydan o'tgan: +{{n}} ta javob", "plan.f.rollover": "Ishlatilmagan javoblar keyingi oyga o'tadi",
@@ -8116,11 +8258,11 @@ const I18N = {
     "plan.start.f1": "Oyiga 1 500 ta AI javob", "plan.start.f2": "Telegram + Instagram (Meta ruxsatidan keyin)",
     "plan.start.f3": "Qo'shimcha paket bilan davom etadi",
     "plan.common": "Barcha tariflarda: katalog, ombor, kassa (POS), chek nazorati, hisobotlar va Telegram bot",
-    "plan.biz.f1": "Oyiga 7 000 ta AI javob", "plan.biz.f2": "Barcha kanallar: TG, IG, TG Business, veb",
+    "plan.biz.f1": "Oyiga 4 000 ta AI javob", "plan.biz.f2": "Barcha kanallar: TG, IG, TG Business, veb",
     "plan.biz.f3": "Bir nechta xodim va rollar",
-    "plan.biz.f4": "Bir nechta xodim va rollar",
-    "plan.pro.f1": "Oyiga 20 000 ta AI javob", "plan.pro.f2": "Bir nechta do'kon va ombor",
-    "plan.pro.f3": "Barcha kanallar + ustuvor navbat", "plan.pro.f4": "Barcha kanallar + ustuvor navbat",
+    "plan.biz.f4": "Oyiga 60 daqiqa ovozli AI",
+    "plan.pro.f1": "Oyiga 12 000 ta AI javob", "plan.pro.f2": "Bir nechta do'kon va ombor",
+    "plan.pro.f3": "Barcha kanallar + ustuvor navbat", "plan.pro.f4": "Oyiga 150 daqiqa ovozli AI",
     "plan.bal.f1": "Yangi do'konlar uchun — oylik to'lovsiz", "plan.bal.f2": "Hisobga pul tashlanadi, har javobdan yechiladi",
     "plan.bal.f3": "Balans tugasa bir bosishda to'ldirish",
     "free.switch_title": "Free tarifiga o'tish",
@@ -8233,7 +8375,7 @@ const I18N = {
     "land.try_t": "Ko'rish bilan boshlang", "land.try_d": "Bir bosishda demo do'kon ochiladi — karta ham, ro'yxatdan o'tish ham shart emas.",
     "land.plans_kicker": "Tariflar", "land.plans_title": "O'zingizga mos tarifni tanlang",
     "land.plans_sub": "Free — oyiga 150 javob, karta talab qilinmaydi. Har bir yangi akkauntga 15 kun bepul sinov — faqat bir marta.",
-    "land.per_month": "so'm / oy", "land.year_note": "Yillik to'lovda −20%",
+    "land.per_month": "so'm / oy", "land.year_note": "Yillik to'lovda −7%",
     "land.trust_kicker": "Ishonch va xavfsizlik", "land.trust_title": "Ishonchli infratuzilma va tezkor ulanish",
     "land.trust_sub": "Do'koningiz ma'lumotlari himoyalangan, Telegram bot esa bir necha daqiqada ulanadi.",
     "land.t1t": "Telegram bot — bugundan faol", "land.t1d": "Mijozlar bilan suhbat, AI javoblar va buyurtma qabul qilish hozirdanoq ishlaydi.",
@@ -8442,13 +8584,41 @@ const I18N = {
     "app.plan_left": "3 channels · {{n}} / {{limit}} messages this month",
     "app.plan_btn": "View plans",
     "nav.main": "Main", "nav.catalog": "Catalog", "nav.system": "System",
-    "short.dashboard": "Panel", "short.inbox": "Chat", "short.products": "Products",
+    "short.dashboard": "Panel", "short.inbox": "Chat", "short.customers": "Customer", "short.products": "Products",
     "short.inventory": "Inventory", "short.orders": "Orders", "short.payments": "Payments",
     "short.delivery": "Delivery", "short.ai": "AI", "short.connectors": "Integrations", "short.settings": "Settings",
     "nav.dashboard": "Dashboard", "nav.inbox": "Chat Inbox", "nav.products": "Products & Stock",
     "nav.inventory": "Inventory", "nav.orders": "Orders", "nav.payments": "Payments",
     "nav.delivery": "Delivery", "nav.ai": "AI Settings", "nav.connectors": "Integrations",
     "nav.settings": "Settings",
+    "nav.customers": "Customers",
+    "page.customers.title": "Customers", "page.customers.sub": "Buyers, contacts and purchase history",
+    "cust.search": "Search by name or phone...", "cust.add": "Add customer",
+    "cust.empty": "No customers yet. Add the first one or create it from an order.",
+    "cust.form_sub": "Name is required; with a phone, orders link automatically.",
+    "cust.notes": "Note", "cust.notes_ph": "For example: regular buyer, sizes...",
+    "cust.phone_hint": "Saved without a phone too — fill it in later from an order.",
+    "cust.orders_n": "{{n}} orders", "cust.saved": "Customer saved", "cust.deleted": "Customer deleted",
+    "cust.err": "Could not save the customer", "cust.need_name": "Enter the customer's name",
+    "cust.del_title": "Delete customer", "cust.del_confirm": "{{name}} will be deleted. This cannot be undone.",
+    "cust.anon": "Customer", "cust.no_phone": "No phone",
+    "cust.kpi_total": "Total customers", "cust.kpi_total_foot": "Records in the CRM",
+    "cust.kpi_repeat": "Repeat buyers", "cust.kpi_repeat_foot": "More than one order",
+    "cust.kpi_spent": "Total spent", "cust.kpi_spent_foot": "Sum of all orders",
+    "cust.list_title": "Customer list", "cust.list_sub": "Sorted by total spent",
+    "more.customers_d": "{{n}} customers · contacts and history",
+    "branch.title": "Branches", "branch.sub": "Each branch keeps its own address and contact",
+    "branch.add": "Add branch", "branch.empty": "No branches yet", "branch.no_addr": "No address yet",
+    "branch.name": "Branch name", "branch.address": "Address", "branch.phone": "Phone", "branch.manager": "Manager",
+    "branch.main": "Main branch", "branch.main_d": "Pickup and stock are calculated from this branch",
+    "branch.edit": "Edit branch", "branch.form_sub": "Name is required; address and phone are optional.",
+    "branch.saved": "Branch saved", "branch.deleted": "Branch deleted", "branch.err": "Could not save the branch",
+    "branch.need_name": "Enter the branch name",
+    "branch.del_title": "Delete branch", "branch.del_confirm": "{{name}} will be deleted. This cannot be undone.",
+    "dlv.api_off": "API not connected", "dlv.yandex_soon": "Yandex Delivery is not connected yet — coming soon", "dlv.copy_addr": "Copy address", "dlv.live_hint": "Yandex API is not connected yet: the button copies the address — order in Yandex Go yourself.",
+    "dlv.live_manual": "Address copied. Order in Yandex Go (approx. {{sum}}).",
+    "con.telegram_manage": "Opening Telegram settings — the bot is linked there",
+    "con.live_unavailable": "{{name}} is not connected yet — coming soon", "con.custom_soon": "Custom connections do not work yet — coming soon",
     "nav.platform": "Platform", "nav.admin": "Admin panel", "short.admin": "Admin",
     "page.admin.title": "Platform administration", "page.admin.sub": "Stores, subscriptions, finance and settings",
     "planname.trial": "Trial",
@@ -8570,7 +8740,7 @@ const I18N = {
     "adm.card_note": "The full card number appears only in the payment window; everywhere else it stays masked.",
 
     "adm.set_prices": "Platform prices",
-    "adm.set_prices_d": "Monthly prices offered to stores (yearly — with a 20% discount).",
+    "adm.set_prices_d": "Monthly prices offered to stores (yearly — with a 7% discount).",
     "adm.set_actions": "Actions",
     "adm.set_logout": "Sign out",
 
@@ -8580,8 +8750,8 @@ const I18N = {
     "page.products.title": "Products & Stock", "page.products.sub": "Catalogue, variants, stock and reservations",
     "page.inventory.title": "Inventory", "page.inventory.sub": "Stock, reservations and movement log",
     "page.orders.title": "Orders", "page.orders.sub": "Full order lifecycle and history",
-    "page.payments.title": "Payments", "page.payments.sub": "Payme, Click and Uzum Bank transactions",
-    "page.delivery.title": "Delivery", "page.delivery.sub": "Delivery with Yandex Delivery and taxi",
+    "page.payments.title": "Payments", "page.payments.sub": "Card, cash and P2P payment history",
+    "page.delivery.title": "Delivery", "page.delivery.sub": "Via Yandex Go (taxi); Yandex Delivery — coming soon",
     "page.ai.title": "AI Center", "page.ai.sub": "Commands, permissions and action history",
     "page.connectors.title": "Integrations", "page.connectors.sub": "Channels, AI models and payment providers",
     "page.settings.title": "Settings", "page.settings.sub": "Business profile, team, roles and plan",
@@ -9066,7 +9236,7 @@ const I18N = {
     "hc.tg.auto_note": "Only these two bots are read; no other chat is touched.",
     "hc.tg.privacy": "The session is stored encrypted on the server and used only to read bank messages.",
     "hc.tg.switch_hint": "Save the “Automatic” mode and the Telegram link card appears below — payments confirm without forwarding.",
-    "hc.ready": "Forward is ready",
+    "hc.ready": "Forward is ready", "hc.no_card": "No card yet",
     "hc.auto_soon": "The fully automatic route (linking an extra Telegram number) arrives in the next update. Forward works today.",
     "hc.step1": "Link your Telegram number once next to the card below — the notification is read on the server.",
     "hc.step2": "SAVRIX matches the amount and the last 4 digits of the card and marks the order Paid instantly.",
@@ -9473,9 +9643,9 @@ const I18N = {
     "set.role.operator_d": "Chats and customer replies",
     "set.role.warehouse_d": "Products and order preparation",
     "set.role.courier_d": "Only assigned dispatches",
-    "store.title": "Stores and branches", "store.sub": "Every store and branch keeps its own statistics",
+    "store.title": "Stores", "store.sub": "Every store keeps its own statistics",
     "store.current": "Current", "store.switch": "Switch", "store.kind.store": "New store", "store.kind.branch": "Branch",
-    "store.add": "Add store / branch", "store.new_title": "New store / branch",
+    "store.add": "Add store", "store.new_title": "New store",
     "store.new_sub": "Enter the name, type, city and address", "store.name": "Name", "store.kind": "Type",
     "store.city": "Region / city", "store.address": "Address", "store.create": "Add",
     "store.switched": "{{name}} · {{city}} selected", "store.created": "{{name}} added",
@@ -9493,7 +9663,7 @@ const I18N = {
     "store.delete_current": "This is the current store — after deleting, the first remaining store is selected.",
     "store.delete_min": "At least one store must remain",
     "store.deleted": "{{name}} deleted", "store.deleted_switch": "{{name}} deleted · {{next}} selected",
-    "store.need_name": "Enter the store name", "store.mine": "My stores", "store.mine_sub": "Pick a store or branch to switch",
+    "store.need_name": "Enter the store name", "store.mine": "My stores", "store.mine_sub": "Pick a store to switch; branches have their own card",
     "set.upgrade_title": "Plan & balance", "set.upgrade_sub": "More AI replies, channels and capabilities",
     "set.upgrade_btn": "Upgrade plan / Top up balance", "set.group.account": "Account and app",
     "set.group.system": "Team and system", "set.row.profile": "Business profile", "set.row.profile_d": "Store name, city, address, operator contact",
@@ -9512,7 +9682,7 @@ const I18N = {
     "tg.note": "Once linked, the bot's «Open SAVRIX» button signs you in without a password, and new order and payment alerts arrive in this Telegram chat.",
     "tg.need_live": "This section works with a real account — sign in first.",
     "tg.waiting": "Open the bot in Telegram and press Start — this screen refreshes itself.",
-    "tg.opened": "Telegram opened — press Start in the bot", "tg.open_again": "Open Telegram",
+    "tg.opened": "Telegram opened — press Start in the bot", "tg.open_again": "Open Telegram", "tg.link_ready": "Link ready — press «Open Telegram»",
     "tg.ok_toast": "Telegram is linked to your account ✓",
     "tg.unlink_done": "Telegram unlinked",
     "tg.err": "Could not reach Telegram. Try again later.",
@@ -9555,7 +9725,7 @@ const I18N = {
     "plan.money": "UZS", "plan.month": "mo", "plan.per_month": "/mo",
     "plan.p.week": "Weekly", "plan.p.month": "Monthly", "plan.p.year": "Yearly",
     "plan.word.week": "week", "plan.word.month": "mo",
-    "plan.year_save": "-20%", "plan.year_total": "{{sum}} per year", "plan.week_total": "{{sum}} per year (weekly)", "plan.trial_badge": "15-day free trial", "plan.try3": "Try free for 3 days", "plan.try3_note": "Try a plan free for 3 days — once per account. After it ends, only a paid plan continues.", "plan.try3_title": "Try the {{plan}} plan", "plan.try3_text": "The {{plan}} plan opens for 3 days. This chance is given once per account — after 3 days you pay to continue.", "plan.try3_go": "Start 3 free days", "plan.try3_started": "{{plan}} is open for 3 days", "plan.trial3_name": "3-day plan trial", "ob.trial_used": "The trial has already been used — choose a paid plan",
+    "plan.year_save": "-7%", "plan.year_total": "{{sum}} per year", "plan.week_total": "{{sum}} per year (weekly)", "plan.trial_badge": "15-day free trial", "plan.try3": "Try free for 3 days", "plan.try3_note": "Try a plan free for 3 days — once per account. After it ends, only a paid plan continues.", "plan.try3_title": "Try the {{plan}} plan", "plan.try3_text": "The {{plan}} plan opens for 3 days. This chance is given once per account — after 3 days you pay to continue.", "plan.try3_go": "Start 3 free days", "plan.try3_started": "{{plan}} is open for 3 days", "plan.trial3_name": "3-day plan trial", "ob.trial_used": "The trial has already been used — choose a paid plan",
     "plan.ai_per": "{{n}} AI replies / {{period}}", "plan.used_month": "Used this month",
     "plan.cur_limit": "Current limit", "plan.ai_used_short": "AI replies used",
     "plan.rollover": "Rolled over from last month: +{{n}} replies", "plan.f.rollover": "Unused replies roll over to the next month",
@@ -9572,11 +9742,11 @@ const I18N = {
     "plan.start.f1": "1 500 AI replies a month", "plan.start.f2": "Telegram + Instagram (after Meta approval)",
     "plan.start.f3": "Continues with add-on packs",
     "plan.common": "In every plan: catalogue, stock, POS, receipt control, reports and the Telegram bot",
-    "plan.biz.f1": "7 000 AI replies a month", "plan.biz.f2": "All channels: TG, IG, TG Business, web",
+    "plan.biz.f1": "4 000 AI replies a month", "plan.biz.f2": "All channels: TG, IG, TG Business, web",
     "plan.biz.f3": "Several staff members and roles",
-    "plan.biz.f4": "Several staff members and roles",
-    "plan.pro.f1": "20 000 AI replies a month", "plan.pro.f2": "Several stores and warehouses",
-    "plan.pro.f3": "All channels + a priority queue", "plan.pro.f4": "All channels + a priority queue",
+    "plan.biz.f4": "60 minutes of AI voice a month",
+    "plan.pro.f1": "12 000 AI replies a month", "plan.pro.f2": "Several stores and warehouses",
+    "plan.pro.f3": "All channels + a priority queue", "plan.pro.f4": "150 minutes of AI voice a month",
     "plan.bal.f1": "For new shops — no monthly fee", "plan.bal.f2": "Top up the account, charged per reply",
     "plan.bal.f3": "One-tap top up when the balance runs low",
     "free.switch_title": "Switch to Free",
@@ -9689,7 +9859,7 @@ const I18N = {
     "land.try_t": "Start by looking", "land.try_d": "A demo shop opens in one tap — no card and no sign-up needed.",
     "land.plans_kicker": "Pricing", "land.plans_title": "Pick the plan that fits you",
     "land.plans_sub": "Free — 150 replies a month, no card required. Every new account gets a 15-day free trial, once.",
-    "land.per_month": "UZS / mo", "land.year_note": "Yearly billing −20%",
+    "land.per_month": "UZS / mo", "land.year_note": "Yearly billing −7%",
     "land.trust_kicker": "Trust & security", "land.trust_title": "Reliable infrastructure and fast setup",
     "land.trust_sub": "Your store data stays protected, and your Telegram bot connects in minutes.",
     "land.t1t": "Telegram bot — live today", "land.t1d": "Customer chats, AI replies, and order capture work right away.",
@@ -9898,13 +10068,41 @@ const I18N = {
     "app.plan_left": "3 канала · {{n}} / {{limit}} сообщений за месяц",
     "app.plan_btn": "Посмотреть тарифы",
     "nav.main": "Основное", "nav.catalog": "Каталог", "nav.system": "Система",
-    "short.dashboard": "Панель", "short.inbox": "Чат", "short.products": "Товары",
+    "short.dashboard": "Панель", "short.inbox": "Чат", "short.customers": "Клиент", "short.products": "Товары",
     "short.inventory": "Склад", "short.orders": "Заказы", "short.payments": "Платежи",
     "short.delivery": "Доставка", "short.ai": "AI", "short.connectors": "Интеграции", "short.settings": "Настройки",
     "nav.dashboard": "Панель управления", "nav.inbox": "Chat Inbox", "nav.products": "Товары и склад",
     "nav.inventory": "Склад", "nav.orders": "Заказы", "nav.payments": "Платежи",
     "nav.delivery": "Доставка", "nav.ai": "Настройки AI", "nav.connectors": "Интеграции",
     "nav.settings": "Настройки",
+    "nav.customers": "Клиенты",
+    "page.customers.title": "Клиенты", "page.customers.sub": "Покупатели, контакты и история покупок",
+    "cust.search": "Поиск по имени или телефону...", "cust.add": "Добавить клиента",
+    "cust.empty": "Клиентов пока нет. Добавьте первого или создайте из заказа.",
+    "cust.form_sub": "Имя обязательно; с телефоном заказы связываются автоматически.",
+    "cust.notes": "Заметка", "cust.notes_ph": "Например: постоянный покупатель, размеры...",
+    "cust.phone_hint": "Сохраняется и без телефона — можно заполнить позже из заказа.",
+    "cust.orders_n": "{{n}} заказов", "cust.saved": "Клиент сохранён", "cust.deleted": "Клиент удалён",
+    "cust.err": "Не удалось сохранить клиента", "cust.need_name": "Введите имя клиента",
+    "cust.del_title": "Удалить клиента", "cust.del_confirm": "{{name}} будет удалён. Это действие нельзя отменить.",
+    "cust.anon": "Клиент", "cust.no_phone": "Без телефона",
+    "cust.kpi_total": "Всего клиентов", "cust.kpi_total_foot": "Записей в CRM",
+    "cust.kpi_repeat": "Повторные покупатели", "cust.kpi_repeat_foot": "Больше одного заказа",
+    "cust.kpi_spent": "Всего покупок", "cust.kpi_spent_foot": "Сумма всех заказов",
+    "cust.list_title": "Список клиентов", "cust.list_sub": "Сортировка по сумме покупок",
+    "more.customers_d": "{{n}} клиентов · контакты и история",
+    "branch.title": "Филиалы", "branch.sub": "У каждого филиала свой адрес и контакт",
+    "branch.add": "Добавить филиал", "branch.empty": "Филиалов пока нет", "branch.no_addr": "Адрес не указан",
+    "branch.name": "Название филиала", "branch.address": "Адрес", "branch.phone": "Телефон", "branch.manager": "Менеджер",
+    "branch.main": "Основной филиал", "branch.main_d": "Самовывоз и остаток считаются по этому филиалу",
+    "branch.edit": "Изменить филиал", "branch.form_sub": "Название обязательно; адрес и телефон — по желанию.",
+    "branch.saved": "Филиал сохранён", "branch.deleted": "Филиал удалён", "branch.err": "Не удалось сохранить филиал",
+    "branch.need_name": "Введите название филиала",
+    "branch.del_title": "Удалить филиал", "branch.del_confirm": "{{name}} будет удалён. Это действие нельзя отменить.",
+    "dlv.api_off": "API не подключён", "dlv.yandex_soon": "Yandex Delivery пока не подключён — скоро", "dlv.copy_addr": "Скопировать адрес", "dlv.live_hint": "API Yandex пока не подключён: кнопка копирует адрес — закажите в Yandex Go сами.",
+    "dlv.live_manual": "Адрес скопирован. Закажите в Yandex Go (примерно {{sum}}).",
+    "con.telegram_manage": "Открываем настройки Telegram — бот подключается там",
+    "con.live_unavailable": "{{name}} пока не подключён — скоро", "con.custom_soon": "Свои подключения пока не работают — скоро",
     "nav.platform": "Платформа", "nav.admin": "Админ-панель", "short.admin": "Админ",
     "page.admin.title": "Управление платформой", "page.admin.sub": "Магазины, подписки, финансы и настройки",
     "planname.trial": "Trial",
@@ -10036,8 +10234,8 @@ const I18N = {
     "page.products.title": "Товары и склад", "page.products.sub": "Каталог, варианты, остаток и резерв",
     "page.inventory.title": "Склад", "page.inventory.sub": "Остатки, резервы и журнал движений",
     "page.orders.title": "Заказы", "page.orders.sub": "Полный жизненный цикл заказа",
-    "page.payments.title": "Платежи", "page.payments.sub": "Транзакции Payme, Click и Uzum Bank",
-    "page.delivery.title": "Доставка", "page.delivery.sub": "Доставка через Yandex Delivery и такси",
+    "page.payments.title": "Платежи", "page.payments.sub": "История оплат картой, наличными и P2P",
+    "page.delivery.title": "Доставка", "page.delivery.sub": "Через Yandex Go (такси); Yandex Delivery — скоро",
     "page.ai.title": "Центр AI", "page.ai.sub": "Команды, права и история действий",
     "page.connectors.title": "Интеграции", "page.connectors.sub": "Каналы, AI-модели и платёжные провайдеры",
     "page.settings.title": "Настройки", "page.settings.sub": "Профиль бизнеса, команда, роли и тариф",
@@ -10522,7 +10720,7 @@ const I18N = {
     "hc.tg.auto_note": "Читаются только эти два бота; другие чаты не затрагиваются.",
     "hc.tg.privacy": "Сессия хранится на сервере в зашифрованном виде и используется только для чтения банк-сообщений.",
     "hc.tg.switch_hint": "Сохраните режим «Автоматически», и ниже появится карточка привязки Telegram — оплата подтверждается без пересылки.",
-    "hc.ready": "Пересылка готова",
+    "hc.ready": "Пересылка готова", "hc.no_card": "Карта не добавлена",
     "hc.auto_soon": "Полностью автоматический режим (привязка второго номера Telegram) появится в следующем обновлении. Пересылка работает уже сейчас.",
     "hc.step1": "Привяжите номер Telegram рядом с картой ниже — уведомление банка читается на сервере.",
     "hc.step2": "SAVRIX сверит сумму и последние 4 цифры карты и сразу поставит заказу «Оплачен».",
@@ -10930,9 +11128,9 @@ const I18N = {
     "set.role.operator_d": "Чаты и ответы клиентам",
     "set.role.warehouse_d": "Товары и сборка заказов",
     "set.role.courier_d": "Только назначенные отправления",
-    "store.title": "Магазины и филиалы", "store.sub": "У каждого магазина и филиала своя статистика",
+    "store.title": "Магазины", "store.sub": "У каждого магазина своя статистика",
     "store.current": "Текущий", "store.switch": "Перейти", "store.kind.store": "Новый магазин", "store.kind.branch": "Филиал",
-    "store.add": "Добавить магазин / филиал", "store.new_title": "Новый магазин / филиал",
+    "store.add": "Добавить магазин", "store.new_title": "Новый магазин",
     "store.new_sub": "Укажите название, тип, город и адрес", "store.name": "Название", "store.kind": "Тип",
     "store.city": "Область / город", "store.address": "Адрес", "store.create": "Добавить",
     "store.switched": "Выбран {{name}} · {{city}}", "store.created": "{{name}} добавлен",
@@ -10950,7 +11148,7 @@ const I18N = {
     "store.delete_current": "Это текущий магазин — после удаления будет выбран первый оставшийся.",
     "store.delete_min": "Должен остаться хотя бы один магазин",
     "store.deleted": "{{name}} удалён", "store.deleted_switch": "{{name}} удалён · выбран {{next}}",
-    "store.need_name": "Введите название магазина", "store.mine": "Мои магазины", "store.mine_sub": "Выберите магазин или филиал",
+    "store.need_name": "Введите название магазина", "store.mine": "Мои магазины", "store.mine_sub": "Выберите магазин для переключения; филиалы — отдельной карточкой",
     "set.upgrade_title": "Тариф и баланс", "set.upgrade_sub": "Больше AI-ответов, каналов и возможностей",
     "set.upgrade_btn": "Сменить тариф / Пополнить баланс", "set.group.account": "Аккаунт и приложение",
     "set.group.system": "Команда и система", "set.row.profile": "Профиль бизнеса", "set.row.profile_d": "Название, город, адрес, контакт оператора",
@@ -10969,7 +11167,7 @@ const I18N = {
     "tg.note": "После подключения кнопка «Открыть SAVRIX» в боте входит без пароля, а уведомления о новых заказах и оплатах приходят в этот чат.",
     "tg.need_live": "Этот раздел работает с реальным аккаунтом — сначала войдите.",
     "tg.waiting": "Откройте бота в Telegram и нажмите Start — экран обновится сам.",
-    "tg.opened": "Telegram открыт — нажмите Start в боте", "tg.open_again": "Открыть Telegram",
+    "tg.opened": "Telegram открыт — нажмите Start в боте", "tg.open_again": "Открыть Telegram", "tg.link_ready": "Ссылка готова — нажмите «Открыть Telegram»",
     "tg.ok_toast": "Telegram подключён к аккаунту ✓",
     "tg.unlink_done": "Telegram отключён",
     "tg.err": "Не удалось связаться с Telegram. Попробуйте позже.",
@@ -11012,7 +11210,7 @@ const I18N = {
     "plan.money": "сум", "plan.month": "мес", "plan.per_month": "/мес",
     "plan.p.week": "Недельный", "plan.p.month": "Месячный", "plan.p.year": "Годовой",
     "plan.word.week": "нед", "plan.word.month": "мес",
-    "plan.year_save": "-20%", "plan.year_total": "{{sum}} в год", "plan.week_total": "{{sum}} в год (по неделям)", "plan.trial_badge": "15 дней бесплатно", "plan.try3": "3 дня бесплатно", "plan.try3_note": "Попробуйте тариф 3 дня бесплатно — один раз на аккаунт. После окончания — только оплата.", "plan.try3_title": "Попробовать тариф {{plan}}", "plan.try3_text": "Тариф {{plan}} открывается на 3 дня. Эта возможность даётся один раз на аккаунт — через 3 дня для продолжения нужна оплата.", "plan.try3_go": "Начать 3 дня бесплатно", "plan.try3_started": "Тариф {{plan}} открыт на 3 дня", "plan.trial3_name": "3-дневный триал тарифа", "ob.trial_used": "Пробный период уже использован — выберите платный тариф",
+    "plan.year_save": "-7%", "plan.year_total": "{{sum}} в год", "plan.week_total": "{{sum}} в год (по неделям)", "plan.trial_badge": "15 дней бесплатно", "plan.try3": "3 дня бесплатно", "plan.try3_note": "Попробуйте тариф 3 дня бесплатно — один раз на аккаунт. После окончания — только оплата.", "plan.try3_title": "Попробовать тариф {{plan}}", "plan.try3_text": "Тариф {{plan}} открывается на 3 дня. Эта возможность даётся один раз на аккаунт — через 3 дня для продолжения нужна оплата.", "plan.try3_go": "Начать 3 дня бесплатно", "plan.try3_started": "Тариф {{plan}} открыт на 3 дня", "plan.trial3_name": "3-дневный триал тарифа", "ob.trial_used": "Пробный период уже использован — выберите платный тариф",
     "plan.ai_per": "{{n}} AI-ответов / {{period}}", "plan.used_month": "Использовано за месяц",
     "plan.cur_limit": "Текущий лимит", "plan.ai_used_short": "AI-ответов использовано",
     "plan.rollover": "Перенос с прошлого месяца: +{{n}} ответов", "plan.f.rollover": "Неиспользованные ответы переносятся на следующий месяц",
@@ -11029,11 +11227,11 @@ const I18N = {
     "plan.start.f1": "1 500 AI-ответов в месяц", "plan.start.f2": "Telegram + Instagram (после разрешения Meta)",
     "plan.start.f3": "Продолжение с пакетами ответов",
     "plan.common": "Во всех тарифах: каталог, склад, касса (POS), контроль чеков, отчёты и Telegram-бот",
-    "plan.biz.f1": "7 000 AI-ответов в месяц", "plan.biz.f2": "Все каналы: TG, IG, TG Business, сайт",
+    "plan.biz.f1": "4 000 AI-ответов в месяц", "plan.biz.f2": "Все каналы: TG, IG, TG Business, сайт",
     "plan.biz.f3": "Несколько сотрудников и ролей",
-    "plan.biz.f4": "Несколько сотрудников и ролей",
-    "plan.pro.f1": "20 000 AI-ответов в месяц", "plan.pro.f2": "Несколько магазинов и складов",
-    "plan.pro.f3": "Все каналы + приоритетная очередь", "plan.pro.f4": "Все каналы + приоритетная очередь",
+    "plan.biz.f4": "60 минут AI-голоса в месяц",
+    "plan.pro.f1": "12 000 AI-ответов в месяц", "plan.pro.f2": "Несколько магазинов и складов",
+    "plan.pro.f3": "Все каналы + приоритетная очередь", "plan.pro.f4": "150 минут AI-голоса в месяц",
     "plan.bal.f1": "Для новых магазинов — без месячной платы", "plan.bal.f2": "Пополняете счёт, с каждого ответа списывается",
     "free.switch_title": "Перейти на Free",
     "free.switch_sub": "Бесплатный тариф — без оплаты, включается сразу",
@@ -11146,7 +11344,7 @@ const I18N = {
     "land.try_t": "Начните с просмотра", "land.try_d": "Демо-магазин открывается одним нажатием — без карты и регистрации.",
     "land.plans_kicker": "Тарифы", "land.plans_title": "Выберите подходящий тариф",
     "land.plans_sub": "Free — 150 ответов в месяц, карта не нужна. Каждому новому аккаунту — 15 дней бесплатно, один раз.",
-    "land.per_month": "сум / мес", "land.year_note": "При годовой оплате −20%",
+    "land.per_month": "сум / мес", "land.year_note": "При годовой оплате −7%",
     "land.trust_kicker": "Надёжность и безопасность", "land.trust_title": "Надёжная инфраструктура и быстрый запуск",
     "land.trust_sub": "Данные магазина защищены, а Telegram-бот подключается за несколько минут.",
     "land.t1t": "Telegram-бот — работает сегодня", "land.t1d": "Диалоги с клиентами, AI-ответы и приём заказов доступны уже сейчас.",
@@ -11749,6 +11947,306 @@ Object.assign(I18N.ru, {
   "limit.modal_note": "Повысьте тариф, чтобы снять лимит — он откроется сразу."
 });
 
+/* ============ 2026-12-04: P&L — foyda va zarar (06–07 vazifalari) ============ */
+Object.assign(I18N.uz, {
+  "adm.pnl_title": "Foyda va zarar (P&L)",
+  "adm.pnl_derived_chip": "Komissiya va soliq — hisobiy",
+  "adm.pnl_month": "Hisobot oyi",
+  "adm.pnl_cur_month": "Joriy oy",
+  "adm.pnl_all": "Butun davr",
+  "adm.pnl_revenue": "Daromad",
+  "adm.pnl_revenue_sub": "{{n}} to'lovchi do'kon · {{sum}}",
+  "adm.pnl_ai_voice": "AI + ovoz xarajati",
+  "adm.pnl_ai_voice_sub": "AI {{ai}} · ovoz {{voice}}",
+  "adm.pnl_cost": "Jami xarajat",
+  "adm.pnl_cost_sub": "komissiya {{c}} · soliq {{t}}",
+  "adm.pnl_net": "Sof foyda",
+  "adm.pnl_net_sub": "marja {{p}}",
+  "adm.pnl_costs": "Xarajat tarkibi",
+  "adm.pnl_plans": "Tarif bo'yicha",
+  "adm.pnl_top_stores": "Do'konlar bo'yicha (top 8)",
+  "adm.pnl_stores_n": "{{n}} do'kon",
+  "adm.pnl_row_sub": "daromad {{rev}} · xarajat {{cost}}",
+  "adm.pnl_none": "Bu davrda yozuv yo'q",
+  "adm.pnl_no_revenue": "Bu davrda obuna to'lovi kelmagan — hozircha faqat xarajat ko'rinadi.",
+  "adm.pnl_derived_note": "Komissiya va aylanma solig'i tarif foizidan hisoblanadi; qolgan qatorlar bazadagi real yozuvlardan olinadi.",
+  "adm.pnl_c_ai": "AI (chat, qabul, chek)",
+  "adm.pnl_c_voice": "Ovoz (Realtime)",
+  "adm.pnl_c_commission": "To'lov komissiyasi (hisobiy)",
+  "adm.pnl_c_tax": "Aylanma solig'i (hisobiy)",
+  "adm.pnl_c_server": "Server",
+  "adm.pnl_c_api": "API",
+  "adm.pnl_c_ai_manual": "AI (qo'lda kiritilgan)",
+  "adm.pnl_c_refund": "Qaytarilgan to'lov",
+  "adm.pnl_c_salary": "Ish haqi",
+  "adm.pnl_c_other": "Boshqa",
+  "adm.pnl_unattached": "Do'konlarga bog'lanmagan",
+  "adm.pnl_unattached_val": "daromad {{rev}} · xarajat {{cost}} · foyda {{net}}"
+});
+Object.assign(I18N.en, {
+  "adm.pnl_title": "Profit and loss (P&L)",
+  "adm.pnl_derived_chip": "Commission and tax — estimated",
+  "adm.pnl_month": "Report month",
+  "adm.pnl_cur_month": "Current month",
+  "adm.pnl_all": "All time",
+  "adm.pnl_revenue": "Revenue",
+  "adm.pnl_revenue_sub": "{{n}} paying stores · {{sum}}",
+  "adm.pnl_ai_voice": "AI + voice cost",
+  "adm.pnl_ai_voice_sub": "AI {{ai}} · voice {{voice}}",
+  "adm.pnl_cost": "Total cost",
+  "adm.pnl_cost_sub": "commission {{c}} · tax {{t}}",
+  "adm.pnl_net": "Net profit",
+  "adm.pnl_net_sub": "margin {{p}}",
+  "adm.pnl_costs": "Cost breakdown",
+  "adm.pnl_plans": "By plan",
+  "adm.pnl_top_stores": "By store (top 8)",
+  "adm.pnl_stores_n": "{{n}} stores",
+  "adm.pnl_row_sub": "revenue {{rev}} · cost {{cost}}",
+  "adm.pnl_none": "No entries in this period",
+  "adm.pnl_no_revenue": "No subscription payment arrived in this period — only costs are shown.",
+  "adm.pnl_derived_note": "Commission and turnover tax are derived from the configured rates; every other line comes from real records.",
+  "adm.pnl_c_ai": "AI (chat, intake, receipt)",
+  "adm.pnl_c_voice": "Voice (Realtime)",
+  "adm.pnl_c_commission": "Payment commission (estimated)",
+  "adm.pnl_c_tax": "Turnover tax (estimated)",
+  "adm.pnl_c_server": "Server",
+  "adm.pnl_c_api": "API",
+  "adm.pnl_c_ai_manual": "AI (manual entry)",
+  "adm.pnl_c_refund": "Refund",
+  "adm.pnl_c_salary": "Salary",
+  "adm.pnl_c_other": "Other",
+  "adm.pnl_unattached": "Not linked to a store",
+  "adm.pnl_unattached_val": "revenue {{rev}} · cost {{cost}} · net {{net}}"
+});
+Object.assign(I18N.ru, {
+  "adm.pnl_title": "Прибыль и убыток (P&L)",
+  "adm.pnl_derived_chip": "Комиссия и налог — расчётные",
+  "adm.pnl_month": "Месяц отчёта",
+  "adm.pnl_cur_month": "Текущий месяц",
+  "adm.pnl_all": "Всё время",
+  "adm.pnl_revenue": "Выручка",
+  "adm.pnl_revenue_sub": "{{n}} платящих магазинов · {{sum}}",
+  "adm.pnl_ai_voice": "Затраты AI + голос",
+  "adm.pnl_ai_voice_sub": "AI {{ai}} · голос {{voice}}",
+  "adm.pnl_cost": "Всего затрат",
+  "adm.pnl_cost_sub": "комиссия {{c}} · налог {{t}}",
+  "adm.pnl_net": "Чистая прибыль",
+  "adm.pnl_net_sub": "маржа {{p}}",
+  "adm.pnl_costs": "Структура затрат",
+  "adm.pnl_plans": "По тарифам",
+  "adm.pnl_top_stores": "По магазинам (топ 8)",
+  "adm.pnl_stores_n": "{{n}} магазинов",
+  "adm.pnl_row_sub": "выручка {{rev}} · затраты {{cost}}",
+  "adm.pnl_none": "За этот период записей нет",
+  "adm.pnl_no_revenue": "За этот период оплаты подписки не поступало — показаны только затраты.",
+  "adm.pnl_derived_note": "Комиссия и налог с оборота считаются по заданным ставкам; остальные строки — из реальных записей базы.",
+  "adm.pnl_c_ai": "AI (чат, приём, чек)",
+  "adm.pnl_c_voice": "Голос (Realtime)",
+  "adm.pnl_c_commission": "Комиссия платежей (расчёт)",
+  "adm.pnl_c_tax": "Налог с оборота (расчёт)",
+  "adm.pnl_c_server": "Сервер",
+  "adm.pnl_c_api": "API",
+  "adm.pnl_c_ai_manual": "AI (ручной ввод)",
+  "adm.pnl_c_refund": "Возврат",
+  "adm.pnl_c_salary": "Зарплата",
+  "adm.pnl_c_other": "Прочее",
+  "adm.pnl_unattached": "Без привязки к магазину",
+  "adm.pnl_unattached_val": "выручка {{rev}} · затраты {{cost}} · прибыль {{net}}"
+});
+
+/* ---- Ekotizim sahifalari (10–36-topshiriqlar) ---- */
+Object.assign(I18N.uz, {
+  "nav.growth_sec": "O'sish", "nav.growth": "O'sish", "nav.market": "Bozor", "nav.accountant": "Buxgalter",
+  "page.growth.title": "O'sish", "page.growth.sub": "Instagram, Telegram, katalog, moderatsiya, ball va taklif",
+  "page.market.title": "Bozor", "page.market.sub": "Barcha do'konlardan qidiruv va xaridor rejimi",
+  "page.accountant.title": "AI Buxgalter", "page.accountant.sub": "Real buyurtma va xarajatlardan hisoblangan moliya",
+  "eco.loading": "Yuklanmoqda…", "eco.offline": "Bu bo'lim faqat jonli hisobda ishlaydi.",
+  "eco.add": "Qo'shish", "eco.save": "Saqlash", "eco.saved": "Saqlandi", "eco.copy": "Nusxalash",
+  "eco.copied": "Nusxalandi", "eco.open": "Ochish", "eco.search": "Qidirish", "eco.send": "Yuborish",
+  "eco.st.not_connected": "Ulanmagan", "eco.st.connected": "Ulangan", "eco.st.active": "Faol",
+  "eco.st.published": "Joylandi", "eco.st.updated": "Yangilandi", "eco.st.archived": "Arxiv",
+  "eco.st.failed": "Xato", "eco.st.error": "Xato", "eco.st.expired": "Muddati tugagan",
+  "eco.st.pending": "Kutilmoqda", "eco.st.review": "Ko'rikda", "eco.st.blocked": "Bloklangan",
+  "eco.st.ok": "Toza", "eco.st.unverified": "Tekshirilmagan", "eco.st.verified": "Tasdiqlangan",
+  "eco.st.rejected": "Rad etilgan", "eco.st.open": "Ochiq", "eco.st.appealed": "Apellyatsiya",
+  "eco.st.void": "Bekor", "eco.st.rewarded": "Mukofotlangan",
+  "eco.ig.title": "Instagram", "eco.ig.sub": "Meta rasmiy login — parol saqlanmaydi",
+  "eco.ig.not_connected": "Instagram ulanmagan", "eco.ig.ready": "Ulashga tayyor",
+  "eco.ig.not_configured": "Meta App ID hali kiritilmagan", "eco.ig.connect": "Instagram ulash",
+  "eco.ig.config_note": "Meta Developers'da App ID va App Secret kiritilgach tugma ishlaydi. Soxta «ulandi» ko'rsatilmaydi.",
+  "eco.ig.refresh": "Tokenni yangilash", "eco.ig.disconnect": "Uzish", "eco.ig.expires": "Token muddati: {{d}}",
+  "eco.tg.title": "Telegram avto-post", "eco.tg.sub": "Yangi mahsulot kanalga o'zi joylanadi",
+  "eco.tg.auto_on": "avto-post yoniq", "eco.tg.auto_off": "avto-post o'chiq", "eco.tg.verify": "Tekshirish",
+  "eco.tg.remove": "O'chirish", "eco.tg.empty": "Kanal ulanmagan", "eco.tg.posts": "Oxirgi postlar",
+  "eco.tg.no_posts": "Hozircha post yo'q",
+  "eco.cat.title": "Katalog va QR", "eco.cat.sub": "Instagram bio va do'kon peshtaxtasi uchun",
+  "eco.cat.link": "Do'kon havolasi", "eco.cat.scans": "{{n}} marta skanerlangan", "eco.cat.qr": "QR kodni yuklab olish",
+  "eco.mod.title": "Moderatsiya", "eco.mod.sub": "Mahsulot va do'kon tekshiruvi",
+  "eco.mod.ok": "Toza", "eco.mod.review": "Ko'rikda", "eco.mod.blocked": "Bloklangan",
+  "eco.mod.store_status": "Do'kon holati", "eco.mod.legal": "Yuridik nom", "eco.mod.submit": "Tekshiruvga yuborish",
+  "eco.mod.cases": "Shubhali mahsulotlar", "eco.mod.appeal": "Apellyatsiya", "eco.mod.appeal_ph": "Sababini yozing",
+  "eco.loy.title": "Ball tizimi", "eco.loy.sub": "Har xariddan ball — keyingi xaridga chegirma",
+  "eco.loy.earn": "1 000 so'mga ball", "eco.loy.value": "1 ball = so'm", "eco.loy.min": "Eng kam ishlatish",
+  "eco.loy.percent": "Buyurtmaning maks. %", "eco.loy.enabled": "Ball tizimi yoniq",
+  "eco.loy.note": "Ball faqat shu do'konda ishlaydi; qaytarilgan buyurtma ballni qaytaradi.",
+  "eco.rev.title": "Sharhlar va reyting", "eco.rev.sub": "Faqat haqiqiy xaridor sharhi tasdiqlanadi",
+  "eco.rev.empty": "Hozircha sharh yo'q", "eco.rev.verified": "tasdiqlangan xarid",
+  "eco.rev.reply": "Javob", "eco.rev.reply_ph": "Javob yozing",
+  "eco.ref.title": "Do'stni taklif qilish", "eco.ref.sub": "Do'stingiz birinchi xarid qilsa — ball",
+  "eco.ref.invited": "Taklif qilingan", "eco.ref.qualified": "Xarid qilgan", "eco.ref.points": "Ball",
+  "eco.ref.note": "Mukofot faqat do'stning birinchi to'langan xarididan keyin beriladi.",
+  "eco.market.title": "Mahsulot qidirish", "eco.market.sub": "Barcha hamkor do'konlardan",
+  "eco.market.ph": "Masalan: 500 minggacha qora krossovka", "eco.market.empty": "Mos mahsulot topilmadi",
+  "eco.market.in_stock": "Omborda mavjud", "eco.market.out": "Tugagan", "eco.market.add": "Savatga",
+  "eco.market.dropped": "Narx pasaydi",
+  "eco.image.title": "Rasm orqali qidirish", "eco.image.sub": "Mahsulot nomini bilmasangiz — rasmini yuboring",
+  "eco.image.note": "Rasm 6 MB gacha", "eco.image.working": "Rasm tahlil qilinmoqda…", "eco.image.big": "Rasm juda katta (6 MB)",
+  "eco.buyer.title": "Mening xaridlarim", "eco.buyer.sub": "Xaridor rejimidagi buyurtmalar",
+  "eco.buyer.empty": "Hozircha xarid yo'q",
+  "eco.acc.revenue": "Tushum", "eco.acc.cogs": "Tannarx", "eco.acc.expenses": "Xarajat", "eco.acc.net": "Sof foyda",
+  "eco.acc.ask": "Buxgalterdan so'rash", "eco.acc.ph": "Bu oy qancha foyda qildim?",
+  "eco.acc.ask_note": "Raqamlar bazadagi buyurtma va xarajatlardan hisoblanadi.",
+  "eco.acc.exp": "Xarajatlar", "eco.acc.no_exp": "Xarajat kiritilmagan", "eco.acc.amount": "Summa",
+  "eco.acc.note": "Izoh", "eco.acc.top": "Top mahsulotlar", "eco.acc.no_sales": "To'langan buyurtma yo'q",
+  "eco.exp.rent": "Ijara", "eco.exp.salary": "Ish haqi", "eco.exp.delivery": "Yetkazish",
+  "eco.exp.packaging": "Qadoq", "eco.exp.ads": "Reklama", "eco.exp.utilities": "Kommunal",
+  "eco.exp.tax": "Soliq", "eco.exp.other": "Boshqa",
+  "eco.adm.pnl": "Funksiya bo'yicha foyda", "eco.adm.pnl_sub": "Oxirgi 30 kun: xarajat va daromad",
+  "eco.adm.top": "TOP do'konlar", "eco.adm.top_sub": "Oxirgi 30 kun tushumi bo'yicha",
+  "eco.adm.adv": "AI maslahatchi", "eco.adm.adv_sub": "Tizim holati va tavsiyalar",
+  "eco.adm.adv_action": "Xavfsiz amalni tasdiqlash",
+  "eco.cart.title": "Savat", "eco.cart.name": "Ismingiz", "eco.cart.address": "Manzil",
+  "eco.cart.order": "Buyurtma berish", "eco.cart.note": "To'lov yetkazib berishda naqd yoki karta orqali.",
+  "eco.cart.add": "Savatga", "eco.cart.added": "Savatga qo'shildi", "eco.cart.empty": "Savat bo'sh",
+  "eco.cart.need": "Ism va telefon kerak", "eco.cart.done": "Buyurtma qabul qilindi: {{code}}"
+});
+Object.assign(I18N.en, {
+  "nav.growth_sec": "Growth", "nav.growth": "Growth", "nav.market": "Market", "nav.accountant": "Accountant",
+  "page.growth.title": "Growth", "page.growth.sub": "Instagram, Telegram, catalogue, moderation, points and referrals",
+  "page.market.title": "Market", "page.market.sub": "Search every shop and buyer mode",
+  "page.accountant.title": "AI Accountant", "page.accountant.sub": "Finances computed from real orders and expenses",
+  "eco.loading": "Loading…", "eco.offline": "This section works on a live account only.",
+  "eco.add": "Add", "eco.save": "Save", "eco.saved": "Saved", "eco.copy": "Copy", "eco.copied": "Copied",
+  "eco.open": "Open", "eco.search": "Search", "eco.send": "Send",
+  "eco.st.not_connected": "Not connected", "eco.st.connected": "Connected", "eco.st.active": "Active",
+  "eco.st.published": "Published", "eco.st.updated": "Updated", "eco.st.archived": "Archived",
+  "eco.st.failed": "Failed", "eco.st.error": "Error", "eco.st.expired": "Expired", "eco.st.pending": "Pending",
+  "eco.st.review": "In review", "eco.st.blocked": "Blocked", "eco.st.ok": "Clean", "eco.st.unverified": "Unverified",
+  "eco.st.verified": "Verified", "eco.st.rejected": "Rejected", "eco.st.open": "Open", "eco.st.appealed": "Appealed",
+  "eco.st.void": "Void", "eco.st.rewarded": "Rewarded",
+  "eco.ig.title": "Instagram", "eco.ig.sub": "Official Meta login — no password stored",
+  "eco.ig.not_connected": "Instagram is not connected", "eco.ig.ready": "Ready to connect",
+  "eco.ig.not_configured": "Meta App ID is not set", "eco.ig.connect": "Connect Instagram",
+  "eco.ig.config_note": "The button works once App ID and App Secret are set in Meta Developers. No fake “connected” state.",
+  "eco.ig.refresh": "Refresh token", "eco.ig.disconnect": "Disconnect", "eco.ig.expires": "Token expires: {{d}}",
+  "eco.tg.title": "Telegram auto-post", "eco.tg.sub": "A new product is announced automatically",
+  "eco.tg.auto_on": "auto-post on", "eco.tg.auto_off": "auto-post off", "eco.tg.verify": "Check",
+  "eco.tg.remove": "Remove", "eco.tg.empty": "No channel connected", "eco.tg.posts": "Latest posts",
+  "eco.tg.no_posts": "No posts yet",
+  "eco.cat.title": "Catalogue and QR", "eco.cat.sub": "For the Instagram bio and the shop counter",
+  "eco.cat.link": "Store link", "eco.cat.scans": "Scanned {{n}} times", "eco.cat.qr": "Download the QR code",
+  "eco.mod.title": "Moderation", "eco.mod.sub": "Product and store verification",
+  "eco.mod.ok": "Clean", "eco.mod.review": "In review", "eco.mod.blocked": "Blocked", "eco.mod.store_status": "Store status",
+  "eco.mod.legal": "Legal name", "eco.mod.submit": "Submit for verification", "eco.mod.cases": "Suspicious products",
+  "eco.mod.appeal": "Appeal", "eco.mod.appeal_ph": "Explain why",
+  "eco.loy.title": "Points", "eco.loy.sub": "Points from each purchase — a discount next time",
+  "eco.loy.earn": "Points per 1 000", "eco.loy.value": "1 point = UZS", "eco.loy.min": "Minimum to redeem",
+  "eco.loy.percent": "Max % of an order", "eco.loy.enabled": "Points are on",
+  "eco.loy.note": "Points work in this store only; a returned order gives the points back.",
+  "eco.rev.title": "Reviews and rating", "eco.rev.sub": "Only a real buyer's review is verified",
+  "eco.rev.empty": "No reviews yet", "eco.rev.verified": "verified purchase", "eco.rev.reply": "Reply",
+  "eco.rev.reply_ph": "Write a reply",
+  "eco.ref.title": "Refer a friend", "eco.ref.sub": "Points when your friend makes a first purchase",
+  "eco.ref.invited": "Invited", "eco.ref.qualified": "Purchased", "eco.ref.points": "Points",
+  "eco.ref.note": "The reward is paid only after the friend's first paid order.",
+  "eco.market.title": "Product search", "eco.market.sub": "Across all partner shops",
+  "eco.market.ph": "e.g. black sneakers under 500 000", "eco.market.empty": "No matching product",
+  "eco.market.in_stock": "In stock", "eco.market.out": "Out of stock", "eco.market.add": "Add to cart",
+  "eco.market.dropped": "Price dropped",
+  "eco.image.title": "Search by photo", "eco.image.sub": "Do not know the name — send a picture",
+  "eco.image.note": "Up to 6 MB", "eco.image.working": "Analysing the photo…", "eco.image.big": "Photo is too large (6 MB)",
+  "eco.buyer.title": "My purchases", "eco.buyer.sub": "Orders placed in buyer mode", "eco.buyer.empty": "No purchases yet",
+  "eco.acc.revenue": "Revenue", "eco.acc.cogs": "Cost of goods", "eco.acc.expenses": "Expenses", "eco.acc.net": "Net profit",
+  "eco.acc.ask": "Ask the accountant", "eco.acc.ph": "How much profit did I make this month?",
+  "eco.acc.ask_note": "Numbers come from real orders and expenses.",
+  "eco.acc.exp": "Expenses", "eco.acc.no_exp": "No expenses entered", "eco.acc.amount": "Amount",
+  "eco.acc.note": "Note", "eco.acc.top": "Top products", "eco.acc.no_sales": "No paid orders",
+  "eco.exp.rent": "Rent", "eco.exp.salary": "Salary", "eco.exp.delivery": "Delivery", "eco.exp.packaging": "Packaging",
+  "eco.exp.ads": "Ads", "eco.exp.utilities": "Utilities", "eco.exp.tax": "Tax", "eco.exp.other": "Other",
+  "eco.adm.pnl": "Profit by function", "eco.adm.pnl_sub": "Last 30 days: cost and revenue",
+  "eco.adm.top": "TOP stores", "eco.adm.top_sub": "By revenue over 30 days",
+  "eco.adm.adv": "AI advisor", "eco.adm.adv_sub": "System health and recommendations",
+  "eco.adm.adv_action": "Confirm a safe action",
+  "eco.cart.title": "Cart", "eco.cart.name": "Your name", "eco.cart.address": "Address",
+  "eco.cart.order": "Place the order", "eco.cart.note": "Pay cash or by card on delivery.",
+  "eco.cart.add": "Add to cart", "eco.cart.added": "Added to cart", "eco.cart.empty": "The cart is empty",
+  "eco.cart.need": "Name and phone are required", "eco.cart.done": "Order placed: {{code}}"
+});
+Object.assign(I18N.ru, {
+  "nav.growth_sec": "Рост", "nav.growth": "Рост", "nav.market": "Рынок", "nav.accountant": "Бухгалтер",
+  "page.growth.title": "Рост", "page.growth.sub": "Instagram, Telegram, каталог, модерация, баллы и приглашения",
+  "page.market.title": "Рынок", "page.market.sub": "Поиск по всем магазинам и режим покупателя",
+  "page.accountant.title": "AI Бухгалтер", "page.accountant.sub": "Финансы по реальным заказам и расходам",
+  "eco.loading": "Загрузка…", "eco.offline": "Этот раздел работает только на живом аккаунте.",
+  "eco.add": "Добавить", "eco.save": "Сохранить", "eco.saved": "Сохранено", "eco.copy": "Копировать",
+  "eco.copied": "Скопировано", "eco.open": "Открыть", "eco.search": "Поиск", "eco.send": "Отправить",
+  "eco.st.not_connected": "Не подключён", "eco.st.connected": "Подключён", "eco.st.active": "Активен",
+  "eco.st.published": "Опубликован", "eco.st.updated": "Обновлён", "eco.st.archived": "Архив",
+  "eco.st.failed": "Ошибка", "eco.st.error": "Ошибка", "eco.st.expired": "Истёк", "eco.st.pending": "Ожидает",
+  "eco.st.review": "На проверке", "eco.st.blocked": "Заблокирован", "eco.st.ok": "Чисто",
+  "eco.st.unverified": "Не проверен", "eco.st.verified": "Подтверждён", "eco.st.rejected": "Отклонён",
+  "eco.st.open": "Открыт", "eco.st.appealed": "Апелляция", "eco.st.void": "Отменён", "eco.st.rewarded": "Награждён",
+  "eco.ig.title": "Instagram", "eco.ig.sub": "Официальный вход Meta — пароль не хранится",
+  "eco.ig.not_connected": "Instagram не подключён", "eco.ig.ready": "Готов к подключению",
+  "eco.ig.not_configured": "Meta App ID не задан", "eco.ig.connect": "Подключить Instagram",
+  "eco.ig.config_note": "Кнопка работает после указания App ID и App Secret в Meta Developers. Фальшивого «подключено» нет.",
+  "eco.ig.refresh": "Обновить токен", "eco.ig.disconnect": "Отключить", "eco.ig.expires": "Токен до: {{d}}",
+  "eco.tg.title": "Автопосты в Telegram", "eco.tg.sub": "Новый товар публикуется сам",
+  "eco.tg.auto_on": "автопост вкл", "eco.tg.auto_off": "автопост выкл", "eco.tg.verify": "Проверить",
+  "eco.tg.remove": "Удалить", "eco.tg.empty": "Канал не подключён", "eco.tg.posts": "Последние посты",
+  "eco.tg.no_posts": "Постов пока нет",
+  "eco.cat.title": "Каталог и QR", "eco.cat.sub": "Для ссылки в Instagram и витрины магазина",
+  "eco.cat.link": "Ссылка магазина", "eco.cat.scans": "Сканировали {{n}} раз", "eco.cat.qr": "Скачать QR-код",
+  "eco.mod.title": "Модерация", "eco.mod.sub": "Проверка товаров и магазина",
+  "eco.mod.ok": "Чисто", "eco.mod.review": "На проверке", "eco.mod.blocked": "Заблокировано",
+  "eco.mod.store_status": "Статус магазина", "eco.mod.legal": "Юридическое название",
+  "eco.mod.submit": "Отправить на проверку", "eco.mod.cases": "Подозрительные товары",
+  "eco.mod.appeal": "Апелляция", "eco.mod.appeal_ph": "Укажите причину",
+  "eco.loy.title": "Баллы", "eco.loy.sub": "Баллы за покупки — скидка в следующий раз",
+  "eco.loy.earn": "Баллов за 1 000", "eco.loy.value": "1 балл = сум", "eco.loy.min": "Минимум для списания",
+  "eco.loy.percent": "Макс. % заказа", "eco.loy.enabled": "Баллы включены",
+  "eco.loy.note": "Баллы действуют только в этом магазине; возврат заказа возвращает баллы.",
+  "eco.rev.title": "Отзывы и рейтинг", "eco.rev.sub": "Подтверждается только отзыв реального покупателя",
+  "eco.rev.empty": "Отзывов пока нет", "eco.rev.verified": "подтверждённая покупка",
+  "eco.rev.reply": "Ответ", "eco.rev.reply_ph": "Напишите ответ",
+  "eco.ref.title": "Пригласи друга", "eco.ref.sub": "Баллы, когда друг сделает первую покупку",
+  "eco.ref.invited": "Приглашено", "eco.ref.qualified": "Купили", "eco.ref.points": "Баллы",
+  "eco.ref.note": "Награда выплачивается только после первого оплаченного заказа друга.",
+  "eco.market.title": "Поиск товаров", "eco.market.sub": "По всем магазинам-партнёрам",
+  "eco.market.ph": "например: чёрные кроссовки до 500 000", "eco.market.empty": "Ничего не найдено",
+  "eco.market.in_stock": "В наличии", "eco.market.out": "Нет в наличии", "eco.market.add": "В корзину",
+  "eco.market.dropped": "Цена снизилась",
+  "eco.image.title": "Поиск по фото", "eco.image.sub": "Не знаете название — отправьте фото",
+  "eco.image.note": "До 6 МБ", "eco.image.working": "Анализируем фото…", "eco.image.big": "Фото слишком большое (6 МБ)",
+  "eco.buyer.title": "Мои покупки", "eco.buyer.sub": "Заказы в режиме покупателя", "eco.buyer.empty": "Покупок пока нет",
+  "eco.acc.revenue": "Выручка", "eco.acc.cogs": "Себестоимость", "eco.acc.expenses": "Расходы", "eco.acc.net": "Чистая прибыль",
+  "eco.acc.ask": "Спросить бухгалтера", "eco.acc.ph": "Сколько прибыли я получил в этом месяце?",
+  "eco.acc.ask_note": "Цифры берутся из реальных заказов и расходов.",
+  "eco.acc.exp": "Расходы", "eco.acc.no_exp": "Расходы не введены", "eco.acc.amount": "Сумма",
+  "eco.acc.note": "Примечание", "eco.acc.top": "Топ товаров", "eco.acc.no_sales": "Нет оплаченных заказов",
+  "eco.exp.rent": "Аренда", "eco.exp.salary": "Зарплата", "eco.exp.delivery": "Доставка",
+  "eco.exp.packaging": "Упаковка", "eco.exp.ads": "Реклама", "eco.exp.utilities": "Коммунальные",
+  "eco.exp.tax": "Налог", "eco.exp.other": "Прочее",
+  "eco.adm.pnl": "Прибыль по функциям", "eco.adm.pnl_sub": "Последние 30 дней: затраты и выручка",
+  "eco.adm.top": "TOP магазинов", "eco.adm.top_sub": "По выручке за 30 дней",
+  "eco.adm.adv": "AI советник", "eco.adm.adv_sub": "Состояние системы и рекомендации",
+  "eco.adm.adv_action": "Подтвердить безопасное действие",
+  "eco.cart.title": "Корзина", "eco.cart.name": "Ваше имя", "eco.cart.address": "Адрес",
+  "eco.cart.order": "Оформить заказ", "eco.cart.note": "Оплата наличными или картой при доставке.",
+  "eco.cart.add": "В корзину", "eco.cart.added": "Добавлено в корзину", "eco.cart.empty": "Корзина пуста",
+  "eco.cart.need": "Нужны имя и телефон", "eco.cart.done": "Заказ принят: {{code}}"
+});
+
 /* ============ SAVRIX — jonli API bilan aloqa ============
    Demo rejim o'zgarishsiz qoladi: bu qatlam faqat haqiqiy hisob bilan ishlaganda
    yoqiladi (SVX.live). Auth (ro'yxatdan o'tish / kirish), mahsulotlar, ombor va
@@ -12346,6 +12844,30 @@ function svxAdminFinanceAdd(body) {
 function svxAdminFinanceVoid(id) {
   return apiFetch(API_V1 + "/admin/finance/" + encodeURIComponent(id), { method: "DELETE", store: false });
 }
+/* Foyda va zarar (P&L) — real yozuvlardan: daromad, AI/ovoz, komissiya, soliq */
+function svxAdminPnl(month) {
+  const qs = month ? "?month=" + encodeURIComponent(month) : "";
+  return apiFetch(API_V1 + "/admin/pnl" + qs, { store: false, timeout: 90000 });
+}
+async function svxAdminPnlReload(month) {
+  const adm = ui && ui.admin;
+  if (!adm || !svxIsSuperadmin()) return false;
+  const p = adm.pnl = adm.pnl || { data: null, month: "", loading: false, loaded: false, err: "" };
+  if (p.loading) return false;
+  p.loading = true;
+  p.err = "";
+  if (month !== undefined) p.month = month || "";
+  try {
+    p.data = await svxAdminPnl(p.month);
+    p.loaded = true;
+  } catch (e) {
+    p.err = e.message || String(e);
+  } finally {
+    p.loading = false;
+  }
+  if (ui.page === "admin") render();
+  return !p.err;
+}
 /* Sahifa ma'lumotini bir marta yuklaydi: KPI, do'konlar, jurnal va moliya parallel. */
 async function svxAdminLoad(opts) {
   opts = opts || {};
@@ -12356,13 +12878,15 @@ async function svxAdminLoad(opts) {
   adm.err = "";
   if (!opts.keepData) { adm.stores = adm.stores || []; }
   try {
-    const [overview, storeList, journal, finance, card] = await Promise.all([
+    const [overview, storeList, journal, finance, card, pnlData] = await Promise.all([
       svxAdminOverview(),
       svxAdminStores({ limit: 200 }),
       svxAdminMovements({ limit: 20 }),
       svxAdminFinanceList({ limit: 100, kind: (adm.finance && adm.finance.kind) || "all" }),
-      svxAdminPaymentCard().catch(() => null)
+      svxAdminPaymentCard().catch(() => null),
+      svxAdminPnl((adm.pnl && adm.pnl.month) || "").catch(() => null)
     ]);
+    if (pnlData) adm.pnl = Object.assign({}, adm.pnl, { data: pnlData, loaded: true, err: "" });
     if (card) adm.card = card;
     adm.overview = overview || null;
     adm.stores = (storeList && storeList.items) || [];
@@ -12523,8 +13047,51 @@ const SVX_TRANSITIONS = {
 const SVX_DLV = { pickup: "pickup", courier: "courier", taxi: "taxi", yandex: "courier", post: "post" };
 const SVX_PAY_STATUS = { unpaid: "none", paid: "paid", partially_paid: "pending", refunded: "refunded" };
 
-function svxSkuIndex() {
-  const idx = {};
+/* CRM qatorlari: server javobi → ilova holati (09-audit) */
+function svxMapCustomer(c) {
+  return {
+    id: c.id,
+    name: c.name || "Mijoz",
+    phone: c.phone || "",
+    handle: c.telegram_id ? ("tg:" + c.telegram_id) : "",
+    points: c.points || 0,
+    notes: c.notes || "",
+    orderCount: c.order_count || 0,
+    totalSpent: c.total_spent || 0
+  };
+}
+function svxMapBranch(b) {
+  return {
+    id: b.id,
+    name: b.name,
+    address: b.address || "",
+    phone: b.phone || "",
+    manager: b.manager_name || "",
+    main: !!b.is_main,
+    active: b.active !== false
+  };
+}
+/* Mijoz/filial o'zgargandan keyin faqat o'sha ro'yxatni serverdan yangilaydi */
+async function svxLoadCustomers() {
+  if (!(SVX.live && SVX.token)) return [];
+  try {
+    const page = await apiFetch(API_V1 + "/customers?limit=200");
+    if (page && Array.isArray(page.items)) state.customers = page.items.map(svxMapCustomer);
+    if (typeof render === "function") render();
+    return state.customers || [];
+  } catch (e) { return state.customers || []; }
+}
+async function svxLoadBranches() {
+  if (!(SVX.live && SVX.token)) return [];
+  try {
+    const page = await apiFetch(API_V1 + "/branches");
+    if (page && Array.isArray(page.items)) state.branches = page.items.map(svxMapBranch);
+    if (typeof render === "function") render();
+    return state.branches || [];
+  } catch (e) { return state.branches || []; }
+}
+
+function svxSkuIndex() {  const idx = {};
   (state.products || []).forEach((p) => (p.variants || []).forEach((v) => {
     if (v.sku) idx[String(v.sku).toUpperCase()] = { pid: p.id, vid: v.id };
   }));
@@ -12541,7 +13108,15 @@ function svxMapOrder(o, skuIdx) {
       price: Number(it.unit_price) || 0
     };
   });
-  const local = SVX_STATUS_LOCAL[o.status] || "draft";
+  const local0 = SVX_STATUS_LOCAL[o.status] || "pending_payment";
+  /* 09-audit: to'lov holati bilan bajarilish holati bir-biriga aralashmasin.
+     Serverda buyurtma NEW bo'lsa ham to'lovi `paid` bo'lishi mumkin — bunday
+     buyurtma «Qoralama» emas, «To'langan» bo'lib ko'rinadi va tushumga kiradi.
+     Aksincha, CONFIRMED bo'lsa-u pul tushmagan bo'lsa — «To'lov kutilmoqda». */
+  const payPaid = o.payment_status === "paid";
+  let local = local0;
+  if (local0 === "draft") local = payPaid ? "paid" : "pending_payment";
+  if ((local0 === "paid" || local0 === "preparing") && !payPaid) local = "pending_payment";
   const cust = o.customer || {};
   const dlv = SVX_DLV[o.delivery_method] || "taxi";
   return {
@@ -12806,7 +13381,18 @@ function svxAiSettingsPayload() {
   if (Array.isArray(state.tools)) {
     out.tools = state.tools.map((tool) => ({ name: tool.name, on: !!tool.on }));
   }
+  /* Agentning amal ruxsatlari (ALLOW/ASK/NEVER) — faqat qurilmada qolmasin */
+  if (state.agentPerms && typeof state.agentPerms === "object") out.agentPerms = state.agentPerms;
   return out;
+}
+
+/* AI sozlamalari yoki ruxsatlar o'zgarganda darhol serverga yozish (09-audit).
+   AI sozlamalari sahifasi ochiq bo'lmasa ham ishlaydi — faqat joriy holat yuboriladi. */
+function svxPersistAiSettings() {
+  if (!(SVX.live && SVX.token && SVX.storeCode)) return Promise.resolve(null);
+  const payload = svxAiSettingsPayload();
+  if (!payload) return Promise.resolve(null);
+  return svxSaveStoreSettings({ ai_settings: payload }).catch(() => null);
 }
 
 function svxSaveStoreSettings(body) {
@@ -12845,11 +13431,14 @@ function svxApplyStoreProfile(s, store) {
       const keepKey = s.aiSettings.apiKey || "";
       const keepOk = !!s.aiSettings.keyVerified;
       const remoteTools = remote.tools;
+      const remotePerms = remote.agentPerms;
       const remoteRest = Object.assign({}, remote);
       delete remoteRest.tools;
+      delete remoteRest.agentPerms;
       s.aiSettings = Object.assign({}, s.aiSettings, remoteRest, {
         apiKey: keepKey, keyVerified: keepOk, storeName: s.business.name
       });
+      if (remotePerms && typeof remotePerms === "object") s.agentPerms = Object.assign({}, s.agentPerms || {}, remotePerms);
       if (Array.isArray(remoteTools) && Array.isArray(s.tools)) {
         remoteTools.forEach((rt) => {
           const tool = s.tools.find((x) => x.name === rt.name);
@@ -13001,6 +13590,8 @@ async function svxLoadData(opts) {
       apiFetch(API_V1 + "/inbox?limit=50").catch(() => null)
     ]);
     SVX.telegram = tgStatus || SVX.telegram;
+    /* telegram holati ma'lum bo'lgach yana bir marta: «Ulangan» faqat haqiqiy bog'lanishda */
+    if (typeof svxNormalizeConnectors === "function") svxNormalizeConnectors();
     svxPatchState(prods.items || [], ords.items || [], moves || []);
     if (receiptPage) state.receipts = receiptPage.items || [];
     if (quota) {
@@ -13036,31 +13627,10 @@ async function svxLoadData(opts) {
     }
     if (teamPage && Array.isArray(teamPage.items)) state.team = teamPage.items;
     if (custPage && Array.isArray(custPage.items)) {
-      state.customers = custPage.items.map(function (c) {
-        return {
-          id: c.id,
-          name: c.name || "Mijoz",
-          phone: c.phone || "",
-          handle: c.telegram_id ? ("tg:" + c.telegram_id) : "",
-          points: c.points || 0,
-          notes: c.notes || "",
-          orderCount: c.order_count || 0,
-          totalSpent: c.total_spent || 0
-        };
-      });
+      state.customers = custPage.items.map(svxMapCustomer);
     }
     if (branchPage && Array.isArray(branchPage.items)) {
-      state.branches = branchPage.items.map(function (b) {
-        return {
-          id: b.id,
-          name: b.name,
-          address: b.address || "",
-          phone: b.phone || "",
-          manager: b.manager_name || "",
-          main: !!b.is_main,
-          active: b.active !== false
-        };
-      });
+      state.branches = branchPage.items.map(svxMapBranch);
     }
     if (analyticsData && typeof analyticsData.total_revenue === "number") {
       state.analyticsLive = analyticsData;
@@ -14120,17 +14690,17 @@ const SEED = {
   ],
 
   /* Tariflar (so'mda) — Macho #42499: Free · Start · Biznes · Pro.
-     price = oylik, weekly = haftalik, yearly = yillik to'lovdagi oylik narx (−20%).
+     price = oylik, weekly = haftalik, yearly = yillik to'lovdagi oylik narx (−7%, 2026-12-04 #53652).
      aiLimit = oylik AI javob; har oy 1-sanada tiklanadi, ishlatilmagan javob
      keyingi oyga o'tmaydi (#42467). Qo'shimcha paket: 500 · 1 000 · 5 000 · 10 000. */
   plans: [
-    { id: "free", name: "Free", price: 0, weekly: 0, yearly: 0, aiLimit: 150, weeklyLimit: 37, used: 0, rollover: 0, extra: 0,
+    { id: "free", name: "Free", price: 0, weekly: 0, yearly: 0, aiLimit: 150, voiceMin: 0, weeklyLimit: 37, used: 0, rollover: 0, extra: 0,
       features: ["plan.free.f2", "plan.free.f3", "plan.free.f4"], current: false },
-    { id: "start", name: "Start", price: 49900, weekly: 14970, yearly: 39920, aiLimit: 1500, weeklyLimit: 375, used: 0, rollover: 0, extra: 0,
+    { id: "start", name: "Start", price: 49900, weekly: 14970, yearly: 46407, aiLimit: 1500, voiceMin: 0, weeklyLimit: 375, used: 0, rollover: 0, extra: 0,
       features: ["plan.start.f2", "plan.start.f3", "plan.start.f4"], current: false },
-    { id: "business", name: "Biznes", price: 149900, weekly: 44970, yearly: 119920, aiLimit: 7000, weeklyLimit: 1750, used: 0, rollover: 0, extra: 0,
+    { id: "business", name: "Biznes", price: 149900, weekly: 44970, yearly: 139407, aiLimit: 4000, voiceMin: 60, weeklyLimit: 1750, used: 0, rollover: 0, extra: 0,
       features: ["plan.biz.f2", "plan.biz.f3", "plan.biz.f4"], current: true },
-    { id: "pro", name: "Pro", price: 299900, weekly: 89970, yearly: 239920, aiLimit: 20000, weeklyLimit: 5000, used: 0, rollover: 0, extra: 0,
+    { id: "pro", name: "Pro", price: 299900, weekly: 89970, yearly: 278907, aiLimit: 12000, voiceMin: 150, weeklyLimit: 5000, used: 0, rollover: 0, extra: 0,
       features: ["plan.pro.f2", "plan.pro.f3", "plan.pro.f4", "plan.pro.f5"], current: false }
   ],
 
@@ -14776,6 +15346,7 @@ const ui = {
   orderFilter: "all",
   conFilter: "all",
   conQuery: "",
+  custQuery: "",
   convFilter: "all",
   activeConv: "cv0",
   expanded: {},
@@ -14844,7 +15415,9 @@ const ui = {
       items: [], total: 0, totals: null, kind: "all", loading: false, loaded: false,
       err: "", formOpen: false, busy: false, del: null,
       form: { kind: "inflow", category: "subscription", amount: "", note: "" }
-    }
+    },
+    /* Foyda va zarar (P&L): real yozuvlardan, oy bo'yicha */
+    pnl: { data: null, month: "", loading: false, loaded: false, err: "" }
   },
   user: (() => { try { return JSON.parse(store.get(LS_USER) || "null") || { name: "Macho", email: "maco@abcshop.uz" }; } catch (e) { return { name: "Macho", email: "maco@abcshop.uz" }; } })()
 };
@@ -15221,9 +15794,9 @@ function migrateCouriers(s) {
 
 /* avvalgi localStorage holatiga yangi tariflarni, balans hamyonini va limit sozlamalarini qo'shadi */
 /* Tariflar bir marta yangilanadi: 2026-12-01 dagi yagona ro'yxat
-   (Free 0 / Start 49 900 / Biznes 149 900 / Pro 299 000).  Eski brauzerda
+   (Free 0 / Start 49 900 / Biznes 149 900 / Pro 299 900).  Eski brauzerda
    saqlanib qolgan eski narxlar yoki «Balans» qatori shu yerda yo'qoladi. */
-const PLANS_VERSION = 20261201;
+const PLANS_VERSION = 20261204;
 function canonicalPlans(keepId) {
   const list = clone(SEED.plans).map((p) => Object.assign({}, p, { used: 0, extra: 0, rollover: 0 }));
   const keep = list.find((p) => p.id === keepId) || list.find((p) => p.id === "free") || list[0];
@@ -15234,7 +15807,8 @@ function migratePlans(s) {
   const badPrice = !Array.isArray(s.plans) || s.plans.length !== 4 || !s.plans.some((p) => p.id === "balance") ||
     s.plans.some((p) => typeof p.price === "number" && p.price > 0 && p.price < 1000);
   const stale = s.plansVersion !== PLANS_VERSION || badPrice ||
-    !Array.isArray(s.plans) || s.plans.some((p) => [0, 49900, 149900, 299900].indexOf(p.price) < 0);
+    !Array.isArray(s.plans) || s.plans.some((p) => [0, 49900, 149900, 299900].indexOf(p.price) < 0) ||
+    s.plans.some((p) => [150, 1500, 4000, 12000].indexOf(p.aiLimit) < 0);
   if (stale) {
     const keep = (s.business && s.business.plan) ||
       ((s.plans || []).find((p) => p && p.current) || {}).id || "free";
@@ -15493,6 +16067,22 @@ function bookDelivery(id, kind) {
   const yandex = kind !== "taxi";
   const km = jobDistanceKm(o);
   const fee = deliveryQuote(o, yandex ? "yandex" : "taxi");
+  /* 09-audit: Yandex API hali ulanmagan. Haqiqiy hisobda soxta haydovchi,
+     mashina va trek raqami to'qilmaydi — manzil nusxalanadi, egasi Yandex
+     Go'da o'zi chaqiradi va holatni qo'lda belgilaydi. */
+  if (typeof SVX !== "undefined" && SVX && SVX.live) {
+    /* Yandex Delivery API'si hali yo'q — uni «chaqirib» qo'ymaymiz */
+    if (yandex) { toast(t("dlv.yandex_soon"), "warn", true); return null; }
+    const addr = orderAddress(o) || o.deliveryAddress || "";
+    o.deliveryType = "taxi";
+    o.delivery = fee;
+    save();
+    render();
+    if (document.querySelector("#modal-root .modal")) refreshModal(orderModal(o.id));
+    if (addr && typeof copyText === "function") copyText(addr);
+    toast(t("dlv.live_manual", { sum: fmtMoney(fee) }), "warn", true);
+    return null;
+  }
   const pool = yandex
     ? { provider: "Yandex Delivery", eta: "60–90 daq",
         names: ["Aziz Karimov", "Sardor Aliyev", "Bekzod Tursunov"],
@@ -16108,9 +16698,9 @@ const ROLES = [
 const STORE_ROLE_IDS = ["owner", "manager", "operator", "cashier", "warehouse"];
 /* Har rol uchun ochiq sahifalar (Do'kon egasi — hammasi) */
 const ROLE_PAGES = {
-  owner: ["dashboard", "inbox", "products", "orders", "pos", "payments", "delivery", "analytics", "ai", "connectors", "admin", "settings", "support", "more"],
-  manager: ["dashboard", "inbox", "products", "orders", "pos", "payments", "delivery", "analytics", "settings", "support", "more"],
-  operator: ["dashboard", "inbox", "orders", "products", "settings", "support", "more"],
+  owner: ["dashboard", "inbox", "customers", "products", "orders", "pos", "payments", "delivery", "analytics", "growth", "market", "accountant", "ai", "connectors", "admin", "settings", "support", "more"],
+  manager: ["dashboard", "inbox", "customers", "products", "orders", "pos", "payments", "delivery", "analytics", "growth", "market", "accountant", "settings", "support", "more"],
+  operator: ["dashboard", "inbox", "customers", "orders", "products", "settings", "support", "more"],
   cashier: ["dashboard", "pos", "orders", "products", "settings", "support", "more"],
   /* omborchi pul ko'rsatkichlarini ko'rmaydi — bosh sahifasi Mahsulotlar (Ombor) */
   warehouse: ["products", "orders", "settings", "support", "more"]
@@ -16184,7 +16774,8 @@ function myOrders() {
 const NAV = [
   { sec: "nav.main", items: [
     { id: "dashboard", icon: "dashboard", label: "nav.dashboard" },
-    { id: "inbox", icon: "inbox", label: "nav.inbox" }
+    { id: "inbox", icon: "inbox", label: "nav.inbox" },
+    { id: "customers", icon: "users", label: "nav.customers" }
   ] },
   { sec: "nav.catalog", items: [
     /* Mahsulotlar va Ombor — bitta bo'lim: katalog, qoldiq, rezerv va variantlar */
@@ -16195,6 +16786,11 @@ const NAV = [
     { id: "payments", icon: "payments", label: "nav.payments" },
     { id: "delivery", icon: "delivery", label: "nav.delivery" },
     { id: "analytics", icon: "chart", label: "nav.analytics" }
+  ] },
+  { sec: "nav.growth_sec", items: [
+    { id: "growth", icon: "trend", label: "nav.growth" },
+    { id: "market", icon: "grid", label: "nav.market" },
+    { id: "accountant", icon: "cash", label: "nav.accountant" }
   ] },
   { sec: "nav.system", items: [
     { id: "ai", icon: "ai", label: "nav.ai" },
@@ -16231,6 +16827,11 @@ function sidebarHTML() {
      o'sha raqamni ko'rsatadi, aks holda demo qiymat qoladi */
   const liveQ = state.aiQuota && state.aiQuota.live ? state.aiQuota : null;
   const sidePrice = curPlan.payg ? t("plan.payg_short") : fmtMoney(curPlan.price) + t("plan.per_month");
+  /* 09-audit: sinov davrida yon kartada «Free · 0 so'm/oy» emas, «15 kunlik
+     bepul sinov» va qolgan kun ko'rinadi (Free faqat haqiqiy Free tarifda). */
+  const trialNow = isOnTrial();
+  const trialDays = subInfo().days;
+  const planPriceChip = trialNow ? (trialDays == null ? t("plan.trial_badge") : t("ss.trial_short", { n: trialDays })) : sidePrice;
   const sideTotal = liveQ ? (liveQ.limit || 0) : (curPlan.aiLimit || 0) + (curPlan.extra || 0);
   const sideUsed = liveQ ? (liveQ.used || 0) : curPlan.used;
   const sidePct = curPlan.payg ? walletPct() : Math.min(100, Math.round((sideUsed / Math.max(1, sideTotal)) * 100));
@@ -16266,7 +16867,7 @@ function sidebarHTML() {
         '<button class="user-out" data-act="profile" title="' + esc(t("auth.profile")) + '" aria-label="' + esc(t("auth.profile")) + '">' + icon("user", 15) + "</button>" +
         '<button class="user-out" data-act="logout" title="' + esc(t("auth.logout")) + '" aria-label="' + esc(t("auth.logout")) + '">' + icon("logout", 15) + "</button></div>" +
       '<div class="plan-card">' +
-      '<div class="pc-top"><b>' + esc(t("planname." + curPlan.id)) + '</b><span class="chip" style="background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line);font-size:9.5px">' + esc(sidePrice) + '</span></div>' +
+      '<div class="pc-top"><b>' + esc(trialNow ? t("plan.trial_name") : t("planname." + curPlan.id)) + '</b><span class="chip" style="background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line);font-size:9.5px">' + esc(planPriceChip) + '</span></div>' +
       "<p>" + esc(sideUsage) + "</p>" +
       '<div class="pc-bar"><i style="width:' + sidePct + '%"></i></div>' +
       '<button data-act="nav" data-page="settings">' + esc(t("app.plan_btn")) + "</button>" +
@@ -16563,7 +17164,7 @@ function landPreviewHTML() {
 }
 function landPlanCard(pid, hot) {
   const pl = (state.plans || []).find((x) => x.id === pid) || { price: 0 };
-  const year = pl.yearly || Math.round((pl.price || 0) * 0.8);
+  const year = pl.yearly || Math.round((pl.price || 0) * 0.93);
   const feats = pl.features || [];
   /* Sinov nishoni har bir kartada emas: 15 kunlik bepul sinov butun akkauntda bir marta
      (Masho #45134/#45596) — tarif kartasi faqat tarifning o'zini ko'rsatadi. */
@@ -16574,7 +17175,7 @@ function landPlanCard(pid, hot) {
       (hot ? '<span class="chip green">' + esc(t("plan.business.note")) + "</span>" : '<span class="chip slate">' + esc(t("plan." + (pid === "start" ? "start" : pid) + ".note")) + "</span>") +
     "</div>" +
     '<div class="lp-price"><b>' + esc(fmtNum(pl.price || 0)) + '</b><span>' + esc(t("land.per_month")) + "</span></div>" +
-    /* yillik to'lovda oylik ekvivalent aniq ko'rinadi: «84 900 so'm / oy · Yillik to'lovda −20%» */
+    /* yillik to'lovda oylik ekvivalent aniq ko'rinadi: «46 407 so'm / oy · Yillik to'lovda −7%» */
     (pl.price ? '<div class="lp-year"><b>' + esc(fmtNum(year)) + " " + esc(CUR[state.lang] || "so'm") + " / " + esc(t("plan.word.month")) + "</b> · " + esc(t("land.year_note")) + "</div>" : '<div class="lp-year">' + esc(t("plan.free.year_note")) + "</div>") +
     '<ul><li class="lp-ai-line">' + icon("ai", 15) + "<span>" + esc(t("plan.ai_per", { n: fmtNum(pl.aiLimit || 0), period: t("plan.word.month") })) + "</span></li>" +
     feats.slice(0, 4).map((f) => "<li>" + icon("check", 13) + "<span>" + esc(t(f)) + "</span></li>").join("") + "</ul>" +
@@ -16905,6 +17506,11 @@ let __lastSec = null;
 function render(softForce) {
   applyTheme();
   if (ui.authed) document.documentElement.classList.remove("auth-soft");
+  /* Ommaviy do'kon sahifasi (#/shop/<slug>) — Instagram bio havolasi. Kirishsiz
+     ham ochiladi; login qilgan egasi ham katalogini shu ko'rinishda ko'radi. */
+  if (typeof ecoShopSlug === "function" && ecoShopSlug()) {
+    if (ecoPaintShop()) return;
+  }
   /* Telefon/planshetda chap yon menyu ochiq bo'lsa, pastki kapsula pastga surilib yashiriladi (#32756) */
   document.body.classList.toggle("drawer-open", !!(ui.authed && ui.menuOpen));
   if (!ui.authed) { __lastPage = null; __lastSec = null; renderAuth(softForce === true); return; }
@@ -17049,6 +17655,10 @@ function syncInboxTopHeight() {
 }
 
 function afterRender() {
+  /* Ekotizim sahifalari (O'sish / Bozor / Buxgalter / admin bloklari) ma'lumotini yuklaydi */
+  if (typeof ecoAfterRender === "function") {
+    try { ecoAfterRender(); } catch (e) {}
+  }
   /* AI Markazi: suhbat oynasi doim oxirgi buyruqda turadi va Enter bilan yuboriladi */
   const aicThread = document.getElementById("aimc-thread");
   /* column-reverse: scrollTop 0 — eng yangi xabar ko'rinadigan pastki chekka */
@@ -17258,7 +17868,8 @@ function resetAdminState() {
       items: [], total: 0, totals: null, kind: "all", loading: false, loaded: false,
       err: "", formOpen: false, busy: false, del: null,
       form: { kind: "inflow", category: "subscription", amount: "", note: "" }
-    }
+    },
+    pnl: { data: null, month: "", loading: false, loaded: false, err: "" }
   };
 }
 
@@ -20208,6 +20819,77 @@ PAGES.orders = function () {
 };
 
 
+/* ---------------- Mijozlar CRM (09-audit) ----------------
+   Serverda /customers CRUD allaqachon bor edi (create/list/update/delete), lekin
+   ilovada alohida bo'lim yo'q edi: mijoz faqat kassa oynasi, global qidiruv yoki
+   buyurtma orqali ko'rinardi. Endi 5-bo'lim — o'z sahifasi bilan. */
+function crmStat(ic, label, value, foot) {
+  return '<div class="card" style="padding:14px 16px"><div class="row" style="gap:10px">' +
+    '<div class="kpi-ic" style="background:var(--surface-4);color:var(--accent)">' + icon(ic, 17) + "</div>" +
+    '<div style="min-width:0"><div class="kpi-label">' + esc(label) + '</div>' +
+    '<div style="font-size:20px;font-weight:700;letter-spacing:-.02em">' + value + "</div>" +
+    '<div class="tiny muted">' + esc(foot || "") + "</div></div></div></div>";
+}
+function customerRowHTML(c) {
+  const nm = c.name || t("cust.anon");
+  const sub = [c.phone, c.handle].filter(Boolean).join(" · ") || t("cust.no_phone");
+  const canEdit = ["owner", "manager", "operator", "cashier"].indexOf(roleId()) >= 0;
+  const canDel = ["owner", "manager"].indexOf(roleId()) >= 0;
+  return '<div class="cust-row">' +
+    '<button type="button" class="cust-main" data-act="customer_open" data-name="' + esc(nm) + '">' +
+      '<span class="srow-ic">' + icon("user", 17) + "</span>" +
+      '<span class="cm-tx"><b>' + esc(nm) + "</b><span>" + esc(sub) + "</span></span>" +
+      '<span class="cm-num"><b>' + esc(fmtMoney(c.totalSpent || 0)) + "</b><span>" + esc(t("cust.orders_n", { n: c.orderCount || 0 })) + "</span></span>" +
+    "</button>" +
+    (canEdit ? '<button type="button" class="icon-btn sm" data-act="cust_edit" data-id="' + esc(String(c.id)) + '" aria-label="' + esc(t("c.edit")) + '" title="' + esc(t("c.edit")) + '">' + icon("edit", 14) + "</button>" : "") +
+    (canDel ? '<button type="button" class="icon-btn sm danger" data-act="cust_del" data-id="' + esc(String(c.id)) + '" aria-label="' + esc(t("c.delete")) + '" title="' + esc(t("c.delete")) + '">' + icon("trash", 14) + "</button>" : "") +
+    "</div>";
+}
+PAGES.customers = function () {
+  const q = norm(ui.custQuery || "");
+  const all = (state.customers || []).filter((c) => !q || norm((c.name || "") + " " + (c.phone || "") + " " + (c.handle || "")).indexOf(q) >= 0);
+  const list = all.slice().sort((a, b) => (b.totalSpent || 0) - (a.totalSpent || 0) || String(a.name).localeCompare(String(b.name)));
+  const spent = (state.customers || []).reduce((a, c) => a + (c.totalSpent || 0), 0);
+  const repeat = (state.customers || []).filter((c) => (c.orderCount || 0) > 1).length;
+  const canAdd = ["owner", "manager", "operator", "cashier"].indexOf(roleId()) >= 0;
+  return pageHead(
+    '<div class="searchbox" style="width:250px">' + icon("search", 15) +
+      '<input id="cust-search" placeholder="' + esc(t("cust.search")) + '" value="' + esc(ui.custQuery || "") + '"></div>',
+    canAdd ? '<button class="btn btn-primary" data-act="cust_new">' + icon("plus", 16) + esc(t("cust.add")) + "</button>" : ""
+  ) +
+  '<div class="inv-kpis">' +
+    crmStat("user", t("cust.kpi_total"), fmtNum((state.customers || []).length), t("cust.kpi_total_foot")) +
+    crmStat("refresh", t("cust.kpi_repeat"), fmtNum(repeat), t("cust.kpi_repeat_foot")) +
+    crmStat("cash", t("cust.kpi_spent"), fmtMoney(spent), t("cust.kpi_spent_foot")) +
+  "</div>" +
+  '<div class="card mt16"><div class="card-h"><div><h2>' + esc(t("cust.list_title")) + "</h2><p>" + esc(t("cust.list_sub")) + "</p></div>" +
+    '<div class="spacer"></div><span class="chip slate">' + fmtNum(list.length) + " / " + fmtNum((state.customers || []).length) + "</span></div>" +
+    '<div class="card-b">' + (list.length ? list.map(customerRowHTML).join("") : '<div class="empty">' + esc(t("cust.empty")) + "</div>") + "</div></div>";
+};
+function customerEditModal(id) {
+  const c = id ? (state.customers || []).find((x) => String(x.id) === String(id)) : null;
+  return '<div class="modal" role="dialog" aria-modal="true" aria-label="' + esc(t(id ? "c.edit" : "cust.add")) + '">' +
+    '<div class="modal-h"><div><h3>' + esc(t(id ? "c.edit" : "cust.add")) + "</h3><p>" + esc(t("cust.form_sub")) + "</p></div>" +
+      '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b">' +
+      '<label class="field"><span>' + esc(t("c.name")) + '</span><input class="input" id="ce-name" maxlength="120" value="' + esc(c ? c.name : "") + '" placeholder="Dilnoza Karimova"></label>' +
+      '<label class="field"><span>' + esc(t("profile.phone")) + '</span><input class="input" id="ce-phone" type="tel" maxlength="20" value="' + esc(c ? c.phone : "") + '" placeholder="+998 90 123 45 67"></label>' +
+      '<label class="field"><span>' + esc(t("cust.notes")) + '</span><textarea class="input" id="ce-notes" rows="3" maxlength="2000" placeholder="' + esc(t("cust.notes_ph")) + '">' + esc(c ? c.notes : "") + "</textarea></label>" +
+      '<div class="tiny muted">' + icon("alert", 12) + " " + esc(t("cust.phone_hint")) + "</div>" +
+    "</div>" +
+    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.cancel")) + "</button>" +
+      '<button class="btn btn-primary" data-act="cust_save" data-id="' + esc(id ? String(id) : "") + '">' + icon("check", 15) + esc(t("c.save")) + "</button></div></div>";
+}
+function confirmCustomerDeleteModal(id) {
+  const c = (state.customers || []).find((x) => String(x.id) === String(id)) || {};
+  return '<div class="modal" role="dialog" aria-modal="true">' +
+    '<div class="modal-h"><div><h3>' + esc(t("cust.del_title")) + "</h3><p>" + esc(c.name || "") + "</p></div>" +
+      '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b"><div class="del-warn">' + icon("alert", 16) + "<span>" + esc(t("cust.del_confirm", { name: c.name || "" })) + "</span></div></div>" +
+    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.cancel")) + "</button>" +
+      '<button class="btn btn-danger" data-act="cust_del_do" data-id="' + esc(String(id)) + '">' + icon("trash", 15) + esc(t("c.delete")) + "</button></div></div>";
+}
+
 /* ---------------- P2P chek nazorati (anti-fraud) ---------------- */
 function fraudById(id) {
   if (!state.fraud || !state.fraud.checks) return null;
@@ -20762,7 +21444,9 @@ function humoCardHTML() {
     ? '<span class="chip green saved-badge"><i></i>' + esc(t("hc.saved")) + "</span>"
     : c.mode === "auto"
       ? '<span class="chip amber"><i></i>' + esc(t("hc.mode_auto_chip")) + "</span>"
-      : '<span class="chip green"><i></i>' + esc(t("hc.ready")) + "</span>";
+      : !saved
+        ? '<span class="chip slate"><i></i>' + esc(t("hc.no_card")) + "</span>"
+        : '<span class="chip green"><i></i>' + esc(t("hc.ready")) + "</span>";
 
   const summary = saved && !editing
     ? '<div class="cs-list">' +
@@ -21210,8 +21894,11 @@ function dlvJobCard(o) {
     '<div class="row wrap job-actions"><div><div class="tiny muted">' + esc(t("dlv.quote")) + '</div><b>' + fmtMoney(deliveryQuote(o, type)) + "</b></div>" +
       '<div class="spacer"></div>' + (done
         ? '<span class="chip green"><i></i>' + esc(t("dlv.done")) + "</span>"
-        : '<button class="btn btn-primary btn-sm" data-act="dlv_book" data-kind="yandex" data-id="' + o.id + '">' + icon("delivery", 14) + "Yandex Delivery</button>" +
-          '<button class="btn btn-soft btn-sm" data-act="dlv_book" data-kind="taxi" data-id="' + o.id + '">' + icon("pin", 14) + esc(t("dlv.taxi_call")) + "</button>" +
+        : (isLiveAccount()
+            ? '<span class="chip amber" title="' + esc(t("dlv.yandex_soon")) + '"><i></i>' + esc(t("con.soon")) + "</span>" +
+              '<button class="btn btn-primary btn-sm" data-act="dlv_book" data-kind="taxi" data-id="' + o.id + '">' + icon("pin", 14) + esc(t("dlv.copy_addr")) + "</button>"
+            : '<button class="btn btn-primary btn-sm" data-act="dlv_book" data-kind="yandex" data-id="' + o.id + '">' + icon("delivery", 14) + "Yandex Delivery</button>" +
+              '<button class="btn btn-soft btn-sm" data-act="dlv_book" data-kind="taxi" data-id="' + o.id + '">' + icon("pin", 14) + esc(t("dlv.taxi_call")) + "</button>") +
           '<button class="btn btn-ghost btn-sm" data-act="dlv_delivered" data-id="' + o.id + '">' + icon("check", 14) + esc(t("dlv.delivered_btn")) + "</button>") + "</div>" +
     "</div>";
 }
@@ -21544,6 +22231,8 @@ function setAgentPerm(id, mode) {
   const perms = agentPerms();
   perms[id] = mode;
   save();
+  /* 09-audit: ruxsat faqat qurilmada qolmasin — serverdagi ai_settings ga yoziladi */
+  if (typeof svxPersistAiSettings === "function") svxPersistAiSettings();
   render();
   toast(t("aic.perm_saved", { name: t("aic.p." + id), mode: mode.toUpperCase() }));
 }
@@ -21948,6 +22637,10 @@ function aiSettingsBody() {
   const lim = a.limits || { perCustomerDaily: 15, stayOnTopic: true, handoffOnLimit: true };
   const toneOpts = [["friendly", "ai.tone.friendly"], ["pro", "ai.tone.pro"], ["brief", "ai.tone.brief"]];
   const langs = [["uz", "O'zbekcha"], ["ru", "Русский"], ["en", "English"]];
+  /* serverdan kelgan `ai_settings` har qanday JSON bo'lishi mumkin — sahifa
+     yiqilmasin va qiymat HTML ga tushmasin (5-topshiriq auditi) */
+  const chosenLangs = Array.isArray(a.langs) ? a.langs : [];
+  const handoffOn = a.handoff && typeof a.handoff === "object" ? a.handoff : {};
   const handoffs = [["angry", "ai.handoff.angry"], ["price", "ai.handoff.price"], ["refund", "ai.handoff.refund"], ["unknown", "ai.handoff.unknown"]];
   return '<div class="ai-settings-body' + (aiIsEditing() ? " is-editing" : " is-locked") + '">' + aiQuotaCard() + aiPromptCard() + aiMemoryCard() +
     '<div class="dash-split" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">' +
@@ -21960,11 +22653,11 @@ function aiSettingsBody() {
             toneOpts.map((o) => '<option value="' + o[0] + '"' + (a.tone === o[0] ? " selected" : "") + ">" + esc(t(o[1])) + "</option>").join("") + "</select></label>" +
         "</div>" +
         '<div class="field"><label>' + esc(t("ai.languages")) + '</label><div class="row wrap">' +
-          langs.map((l) => '<label class="pill" style="display:inline-flex;gap:7px;cursor:pointer"><input type="checkbox" id="ai-lang-' + l[0] + '"' + (a.langs.includes(l[0]) ? " checked" : "") + " style='accent-color:#059669'> " + esc(l[1]) + "</label>").join("") +
+          langs.map((l) => '<label class="pill" style="display:inline-flex;gap:7px;cursor:pointer"><input type="checkbox" id="ai-lang-' + l[0] + '"' + (chosenLangs.includes(l[0]) ? " checked" : "") + " style='accent-color:#059669'> " + esc(l[1]) + "</label>").join("") +
         "</div></div>" +
         '<div class="form-grid">' +
-          '<label class="field"><span>' + esc(t("ai.hours")) + '</span><div class="row"><input type="time" class="input" id="ai-open" value="' + a.open + '"' + LK + '><input type="time" class="input" id="ai-close" value="' + a.close + '"' + LK + '></div></label>' +
-          '<div class="field"><label>' + esc(t("ai.discount")) + '</label><div class="range-row"><input type="range" id="ai-disc" min="0" max="30" value="' + a.discount + '"><span class="range-val" id="ai-disc-val">' + a.discount + '%</span></div></div>' +
+          '<label class="field"><span>' + esc(t("ai.hours")) + '</span><div class="row"><input type="time" class="input" id="ai-open" value="' + esc(a.open) + '"' + LK + '><input type="time" class="input" id="ai-close" value="' + esc(a.close) + '"' + LK + '></div></label>' +
+          '<div class="field"><label>' + esc(t("ai.discount")) + '</label><div class="range-row"><input type="range" id="ai-disc" min="0" max="30" value="' + esc(a.discount) + '"><span class="range-val" id="ai-disc-val">' + esc(a.discount) + '%</span></div></div>' +
         "</div>" +
         '<div class="divider"></div>' +
         '<div class="field" style="margin-bottom:6px"><label>' + esc(t("ai.notify")) + "</label></div>" +
@@ -21977,7 +22670,7 @@ function aiSettingsBody() {
         '<div class="divider"></div>' +
         '<div class="field"><label>' + esc(t("ai.handoff")) + "</label>" +
           handoffs.map((h) => '<div class="switch-row"><div class="sw-txt"><b>' + esc(t(h[1])) + "</b></div>" +
-            '<label class="switch"><input type="checkbox" id="ai-h-' + h[0] + '"' + (a.handoff[h[0]] ? " checked" : "") + "><span></span></label></div>").join("") +
+            '<label class="switch"><input type="checkbox" id="ai-h-' + h[0] + '"' + (handoffOn[h[0]] ? " checked" : "") + "><span></span></label></div>").join("") +
         "</div>" +
         '<div class="divider"></div>' +
         '<div class="row wrap" style="gap:6px"><span class="chip slate">' + icon("lock", 11) + esc(t("ai.rule.noprice")) + "</span>" +
@@ -22025,8 +22718,8 @@ function aiSettingsBody() {
     '<div class="card-b"><div class="grid g4" style="gap:14px">' +
       '<div><div class="kpi-label">' + esc(t("ai.store_name")) + '</div><div style="font-size:16px;font-weight:650;margin-top:3px">' + esc(a.storeName) + "</div></div>" +
       '<div><div class="kpi-label">' + esc(t("ai.tone")) + '</div><div style="font-size:16px;font-weight:650;margin-top:3px">' + esc(t("ai.tone." + a.tone)) + "</div></div>" +
-      '<div><div class="kpi-label">' + esc(t("ai.hours")) + '</div><div style="font-size:16px;font-weight:650;margin-top:3px">' + a.open + " – " + a.close + "</div></div>" +
-      '<div><div class="kpi-label">' + esc(t("ai.discount")) + '</div><div style="font-size:16px;font-weight:650;margin-top:3px">' + a.discount + "%</div></div>" +
+      '<div><div class="kpi-label">' + esc(t("ai.hours")) + '</div><div style="font-size:16px;font-weight:650;margin-top:3px">' + esc(a.open) + " – " + esc(a.close) + "</div></div>" +
+      '<div><div class="kpi-label">' + esc(t("ai.discount")) + '</div><div style="font-size:16px;font-weight:650;margin-top:3px">' + esc(a.discount) + "%</div></div>" +
     "</div><div class=\"divider\"></div>" +
     '<div class="row wrap" style="gap:8px"><span class="chip slate">' + esc(t("ai.rule.noprice")) + "</span>" +
       '<span class="chip slate">' + esc(t("ai.rule.stock")) + "</span>" +
@@ -22053,9 +22746,21 @@ function connectorOn(c) {
 /* eski saqlangan holatni tozalaydi: telegramdan boshqa hech narsa «ulangan» emas */
 function svxNormalizeConnectors() {
   if (!state || !state.connectors) return;
+  const live = typeof SVX !== "undefined" && !!(SVX && SVX.live);
+  /* 09-audit: haqiqiy hisobda qurilmada qolgan «maxsus» kartalar va Telegram'ning
+     soxta «Ulangan» holati ko'rinmasin — bot faqat egasi haqiqatan bog'laganda on. */
+  if (live) {
+    const before = state.connectors.length;
+    state.connectors = state.connectors.filter((c) => !c.custom);
+    if (state.connectors.length !== before && typeof save === "function") save();
+  }
   let changed = false;
   state.connectors.forEach((c) => {
     if (connectorSoon(c) && c.connected) { c.connected = false; changed = true; }
+    if (c.id === "telegram") {
+      const on = live ? !!(SVX.telegram && SVX.telegram.linked) : !!c.connected;
+      if (!!c.connected !== on) { c.connected = on; c.sync = on ? "hozir" : "—"; changed = true; }
+    }
     if (c.id === "telegram" && /^Bot API · webhook$/.test(String(c.meta || ""))) {
       c.meta = "Bot API · @Savrixuzbot";
       changed = true;
@@ -22117,17 +22822,26 @@ function settingsIndex() {
   const s = curStore() || {};
   const cur = currentPlan();
   const initials = (s.name || state.business.name || "M").split(" ").map((x) => x.charAt(0)).slice(0, 2).join("");
-  const planLine = t("planname." + cur.id) + (cur.payg ? "" : " · " + fmtMoney(cur.price) + t("plan.per_month"));
+  /* 09-audit: sinov paytida «Free · 0 so'm/oy / 0-150» emas — «15 kunlik bepul
+     sinov» va serverdagi haqiqiy limit (3 000 AI javob) ko'rinadi. */
+  const trialNow = isOnTrial();
+  const trialDays = subInfo().days;
+  const liveQ = state.aiQuota && state.aiQuota.live ? state.aiQuota : null;
+  const planUsed = liveQ ? (liveQ.used || 0) : (cur.used || 0);
+  const planTotal = liveQ ? (liveQ.limit || 0) : (cur.aiLimit || 0) + (cur.extra || 0);
+  const planLine = trialNow
+    ? t("plan.trial_name") + (trialDays == null ? "" : " · " + t("ss.trial_short", { n: trialDays }))
+    : t("planname." + cur.id) + (cur.payg ? "" : " · " + fmtMoney(cur.price) + t("plan.per_month"));
   return pageHead('<span class="chip slate">' + icon("settings", 12) + esc(t("set.timezone")) + ": " + esc(state.business.timezone) + "</span>", "") +
     '<div class="set-hero">' +
       '<div class="set-account">' +
         '<div class="sa-av">' + esc(initials) + "</div>" +
         '<div class="sa-txt"><b>' + esc(s.name || state.business.name) + "</b>" +
-          "<span>" + esc(ui.user.email) + " · " + esc(s.city || "") + " · " + esc(t("planname." + cur.id)) + "</span></div>" +
+          "<span>" + esc(ui.user.email) + " · " + esc(s.city || "") + " · " + esc(planStateName()) + "</span></div>" +
         '<span class="chip ' + (cur.payg ? "slate" : "green") + '"><i></i>' + esc(planLine) + "</span>" +
       "</div>" +
       '<div class="set-promo"><div class="sp-head"><b>' + esc(t("set.upgrade_title")) + "</b><p>" + esc(t("set.upgrade_sub")) + "</p></div>" +
-        '<div class="sp-meta"><span>' + icon("ai", 12) + esc(t("plan.used_month")) + ": <b>" + esc(fmtNum(cur.used || 0)) + " / " + esc(fmtNum((cur.aiLimit || 0) + (cur.extra || 0))) + "</b></span>" +
+        '<div class="sp-meta"><span>' + icon("ai", 12) + esc(t("plan.used_month")) + ": <b>" + esc(fmtNum(planUsed)) + " / " + esc(fmtNum(planTotal)) + "</b></span>" +
           (cur.payg ? '<span>' + icon("cash", 12) + esc(t("plan.wallet")) + ": <b>" + esc(fmtMoney(state.wallet.balance)) + "</b></span>" : "") + "</div>" +
         '<button class="btn btn-primary btn-sm" data-act="set_sec" data-sec="billing">' + icon("cash", 14) + esc(t("set.upgrade_btn")) + "</button></div>" +
     "</div>" +
@@ -22324,7 +23038,53 @@ function settingsStores() {
   return settingsSectionHead("stores", t("store.mine"), t("store.mine_sub"),
       '<button class="btn btn-soft btn-sm" data-act="store_new_open">' + icon("plus", 14) + esc(t("store.add")) + "</button>") +
     '<div class="card"><div class="card-h"><div><h2>' + esc(t("store.title")) + "</h2><p>" + esc(t("store.sub")) + "</p></div></div>" +
-      '<div class="card-b"><div class="store-list">' + (state.stores || []).map((s) => storeRowHTML(s)).join("") + "</div></div></div>";
+      '<div class="card-b"><div class="store-list">' + (state.stores || []).map((s) => storeRowHTML(s)).join("") + "</div></div></div>" +
+    branchesCardHTML();
+}
+
+/* ---------------- Filiallar (09-audit) ----------------
+   Serverda /branches CRUD bor, lekin UI faqat do'konlarni ko'rsatardi: filial
+   qo'shilsa ham ko'rinmasdi, «Yangi do'kon / filial» esa har doim YANGI DO'KON
+   yaratardi. Endi filial alohida karta: nom, manzil, telefon, asosiy belgisi. */
+function branchesCardHTML() {
+  const list = state.branches || [];
+  const canEdit = ["owner", "manager"].indexOf(roleId()) >= 0;
+  const rows = list.map((b) => '<div class="cust-row">' +
+      '<span class="srow-ic">' + icon("pin", 16) + "</span>" +
+      '<span class="cm-tx"><b>' + esc(b.name) + (b.main ? ' <span class="chip green" style="font-size:9.5px">' + esc(t("branch.main")) + "</span>" : "") + "</b>" +
+        "<span>" + esc([b.address, b.phone, b.manager].filter(Boolean).join(" · ") || t("branch.no_addr")) + "</span></span>" +
+      (canEdit ? '<button type="button" class="icon-btn sm" data-act="branch_edit" data-id="' + esc(String(b.id)) + '" aria-label="' + esc(t("c.edit")) + '" title="' + esc(t("c.edit")) + '">' + icon("edit", 14) + "</button>" +
+        '<button type="button" class="icon-btn sm danger" data-act="branch_del" data-id="' + esc(String(b.id)) + '" aria-label="' + esc(t("c.delete")) + '" title="' + esc(t("c.delete")) + '">' + icon("trash", 14) + "</button>" : "") +
+      "</div>").join("");
+  return '<div class="card mt16"><div class="card-h"><div><h2>' + esc(t("branch.title")) + "</h2><p>" + esc(t("branch.sub")) + "</p></div>" +
+    '<div class="spacer"></div><span class="chip slate">' + fmtNum(list.length) + "</span>" +
+    (canEdit ? '<button class="btn btn-soft btn-sm" data-act="branch_add_open">' + icon("plus", 14) + esc(t("branch.add")) + "</button>" : "") +
+    '</div><div class="card-b">' + (rows || '<div class="empty">' + esc(t("branch.empty")) + "</div>") + "</div></div>";
+}
+function branchEditModal(id) {
+  const b = id ? (state.branches || []).find((x) => String(x.id) === String(id)) : null;
+  const f = (fid, label, val, ph) => '<label class="field"><span>' + esc(label) + '</span><input class="input" id="' + fid + '" maxlength="240" value="' + esc(val || "") + '" placeholder="' + esc(ph || "") + '"></label>';
+  return '<div class="modal" role="dialog" aria-modal="true" aria-label="' + esc(t(id ? "branch.edit" : "branch.add")) + '">' +
+    '<div class="modal-h"><div><h3>' + esc(t(id ? "branch.edit" : "branch.add")) + "</h3><p>" + esc(t("branch.form_sub")) + "</p></div>" +
+      '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b">' +
+      '<label class="field"><span>' + esc(t("branch.name")) + '</span><input class="input" id="br-name" maxlength="120" value="' + esc(b ? b.name : "") + '" placeholder="Chilonzor filiali"></label>' +
+      f("br-address", t("branch.address"), b ? b.address : "", t("profile.addr_ph")) +
+      f("br-phone", t("branch.phone"), b ? b.phone : "", "+998 90 123 45 67") +
+      f("br-manager", t("branch.manager"), b ? b.manager : "", "Aziza A.") +
+      '<label class="switch-row" style="padding:8px 0"><div class="sw-txt"><b>' + esc(t("branch.main")) + "</b><p>" + esc(t("branch.main_d")) + '</p></div><label class="switch"><input type="checkbox" id="br-main"' + (b && b.main ? " checked" : "") + "><span></span></label></label>" +
+    "</div>" +
+    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.cancel")) + "</button>" +
+      '<button class="btn btn-primary" data-act="branch_save" data-id="' + esc(id ? String(id) : "") + '">' + icon("check", 15) + esc(t("c.save")) + "</button></div></div>";
+}
+function confirmBranchDeleteModal(id) {
+  const b = (state.branches || []).find((x) => String(x.id) === String(id)) || {};
+  return '<div class="modal" role="dialog" aria-modal="true">' +
+    '<div class="modal-h"><div><h3>' + esc(t("branch.del_title")) + "</h3><p>" + esc(b.name || "") + "</p></div>" +
+      '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b"><div class="del-warn">' + icon("alert", 16) + "<span>" + esc(t("branch.del_confirm", { name: b.name || "" })) + "</span></div></div>" +
+    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.cancel")) + "</button>" +
+      '<button class="btn btn-danger" data-act="branch_del_do" data-id="' + esc(String(id)) + '">' + icon("trash", 15) + esc(t("c.delete")) + "</button></div></div>";
 }
 
 /* ================= Tarifni to'lash: to'lov usullari =================
@@ -22629,7 +23389,7 @@ function settingsBilling() {
   /* oylik limit — ishlatilmagan javoblar keyingi oyga o'tmaydi (#42467) */
   const usedTotal = (p) => (p.aiLimit || 0) + (p.extra || 0);
   const totalLeft = (p) => Math.max(0, usedTotal(p) - (p.used || 0));
-  /* haftalik to'lov yo'q — faqat oylik va yillik (−20%) (#42981) */
+  /* haftalik to'lov yo'q — faqat oylik va yillik (−7%) (#42981, #53652) */
   const periodPills = [["monthly", "plan.p.month"], ["yearly", "plan.p.year"]].map((x) =>
     '<button class="pill' + (period === x[0] ? " on" : "") + '" data-act="plan_period" data-p="' + x[0] + '">' + esc(t(x[1])) +
       (x[0] === "yearly" ? '<span class="pill-tag">' + esc(t("plan.year_save")) + "</span>" : "") + "</button>").join("");
@@ -22815,6 +23575,22 @@ function confirmStaffDeleteModal(id) {
       '<button class="btn btn-danger" data-act="staff_del_do" data-id="' + esc(st.id) + '">' + icon("trash", 15) + esc(t("c.delete")) + "</button></div></div>";
 }
 
+/* Haqiqiy jamoa a'zosini o'chirishdan oldin tasdiq (09-audit): avval bir bosishda
+   serverdan o'chib ketardi. `state.team` — serverdan kelgan ro'yxat. */
+function confirmTeamDeleteModal(id, code) {
+  const m = (state.team || []).find((x) => String(x.id) === String(id)) || {};
+  const name = m.name || "";
+  return '<div class="modal" role="dialog" aria-modal="true">' +
+    '<div class="modal-h"><div><h3>' + esc(t("staff.del_title")) + "</h3><p>" + esc(name) + " · " + esc(t("set.role." + (m.role || "operator"))) + "</p></div>" +
+      '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b"><div class="del-warn">' + icon("alert", 16) + "<span>" + esc(t("staff.del_confirm", { name: name })) + "</span></div>" +
+      '<div class="staff-row plain"><span class="sr-av">' + esc(String(name).split(" ").map((x) => x[0]).slice(0, 2).join("")) + "</span>" +
+        '<span class="sr-tx"><b>' + esc(name) + "</b><span>" + esc(m.email || "") + "</span></span>" +
+        '<span class="chip ' + roleChipCls(m.role) + '">' + esc(t("set.role." + (m.role || "operator"))) + "</span></div></div>" +
+    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.cancel")) + "</button>" +
+      '<button class="btn btn-danger" data-act="team_del_do" data-id="' + esc(String(id)) + '" data-code="' + esc(code || "") + '">' + icon("trash", 15) + esc(t("c.delete")) + "</button></div></div>";
+}
+
 /* Yangi xodim: ism, rol, email, parol — egasidan boshqa 4 ta rol (ruxsat jadvali bilan bir xil) */
 function staffAddModal() {
   const roles = assignableRoleIds();
@@ -22913,7 +23689,9 @@ PAGES.more = function () {
   /* tarif nomi va javoblar soni: sinovda «15 kunlik bepul sinov», jonli hisobda
      serverdagi haqiqiy limit (state.aiQuota) — «Free · 0 / 100» qolmaydi */
   const planName = planStateName();
-  const planPrice = plan.payg ? t("plan.payg_short") : fmtMoney(plan.price) + t("plan.per_month");
+  const planPrice = isOnTrial()
+    ? (subInfo().days == null ? t("plan.trial_badge") : t("ss.trial_short", { n: subInfo().days }))
+    : plan.payg ? t("plan.payg_short") : fmtMoney(plan.price) + t("plan.per_month");
   const liveQ = state.aiQuota && state.aiQuota.live ? state.aiQuota : null;
   const planTotal = liveQ ? (liveQ.limit || 0) : (plan.aiLimit || 0) + (plan.extra || 0);
   const planUsed = liveQ ? (liveQ.used || 0) : (plan.used || 0);
@@ -22964,6 +23742,7 @@ PAGES.more = function () {
       "</div>" +
     "</div>" +
     group("more-catalog", "more.group.catalog", [
+      row("customers", "nav.customers", t("more.customers_d", { n: (state.customers || []).length }), "users", String((state.customers || []).length)),
       row("products", "nav.products", t("more.products_d", { n: state.products.length, v: variants }), "products", String(state.products.length)),
       row("pos", "nav.pos", t("more.pos_d"), "cash", ""),
       row("payments", "nav.payments", t("more.payments_d", { n: pendingPay }), "payments", pendingPay ? String(pendingPay) : "", !!pendingPay),
@@ -22984,7 +23763,7 @@ PAGES.more = function () {
 };
 
 /* ---------------- telefon: tezkor qidiruv oynasi (yuqori paneldagi 🔍) ---------------- */
-const QS_PAGES = ["products", "orders", "inbox", "payments", "delivery", "analytics", "pos", "ai", "connectors", "settings", "support"];
+const QS_PAGES = ["customers", "products", "orders", "inbox", "payments", "delivery", "analytics", "pos", "ai", "connectors", "settings", "support"];
 function pageIcon(id) {
   for (let i = 0; i < NAV.length; i++) {
     const it = NAV[i].items.filter((x) => x.id === id)[0];
@@ -23182,10 +23961,15 @@ function intakeModal() {
 /* buyurtma oynasidagi yetkazish xizmati: Yandex Delivery yoki taksi chaqirish */
 function orderCourierBlock(o) {
   if (deliveryTypeOf(o) === "pickup") return "";
+  const live = typeof SVX !== "undefined" && SVX && SVX.live;
   const info = o.deliveryInfo || null;
   const type = deliveryTypeOf(o);
   const booked = info && (type === "yandex" || type === "taxi");
-  const rows = '<div class="yd-pick"><button type="button" class="yd-btn" data-act="dlv_book" data-kind="yandex" data-id="' + o.id + '">' +
+  const rows = live
+    ? '<div class="yd-pick"><span class="yd-btn" style="cursor:default;opacity:.55;background:transparent;border-style:dashed"><span class="yd-ic">' + icon("delivery", 15) + "</span><span><b>Yandex Delivery</b><i>" + esc(t("dlv.yandex_soon")) + "</i></span></span>" +
+      '<button type="button" class="yd-btn" data-act="dlv_book" data-kind="taxi" data-id="' + o.id + '">' +
+        '<span class="yd-ic taxi">' + icon("pin", 15) + "</span><span><b>" + esc(t("dlv.copy_addr")) + "</b><i>Yandex Go · " + esc(t("dlv.eta_taxi")) + " · " + fmtMoney(deliveryQuote(o, "taxi")) + "</i></span></button></div>"
+    : '<div class="yd-pick"><button type="button" class="yd-btn" data-act="dlv_book" data-kind="yandex" data-id="' + o.id + '">' +
       '<span class="yd-ic">' + icon("delivery", 15) + "</span><span><b>Yandex Delivery</b><i>" + esc(t("dlv.eta_yandex")) + " · " + fmtMoney(deliveryQuote(o, "yandex")) + "</i></span></button>" +
     '<button type="button" class="yd-btn" data-act="dlv_book" data-kind="taxi" data-id="' + o.id + '">' +
       '<span class="yd-ic taxi">' + icon("pin", 15) + "</span><span><b>Yandex Go · " + esc(t("dlv.taxi_call")) + "</b><i>" + esc(t("dlv.eta_taxi")) + " · " + fmtMoney(deliveryQuote(o, "taxi")) + "</i></span></button></div>";
@@ -23195,7 +23979,9 @@ function orderCourierBlock(o) {
       '<div class="yd-t"><span class="mono">' + esc(info.track) + "</span><span>" + esc(t("dlv.fee")) + ": <b>" + fmtMoney(info.fee) + "</b></span></div></div>"
     : "";
   return '<div class="yd-block"><div class="dlv-head" style="margin-bottom:8px">' + icon("delivery", 14) + "<b>" + esc(t("dlv.services")) + "</b><span class=\"spacer\"></span>" +
-    '<span class="chip green"><i></i>' + esc(t("dlv.connected")) + "</span></div>" + rows + card + "</div>";
+    (live ? '<span class="chip amber"><i></i>' + esc(t("dlv.api_off")) + "</span>"
+      : '<span class="chip green"><i></i>' + esc(t("dlv.connected")) + "</span>") + "</div>" + rows + card +
+    (live ? '<div class="tiny muted" style="display:flex;gap:6px;margin-top:8px">' + icon("alert", 11) + "<span>" + esc(t("dlv.live_hint")) + "</span></div>" : "") + "</div>";
 }
 
 /* buyurtma oynasidagi yetkazish bo'limi: turi, manzil va taksi/kuryer yoki olib ketish ma'lumoti */
@@ -23270,7 +24056,9 @@ function orderModal(id) {
   const payRec = state.payments.find((p) => p.orderNum === o.num);
 
   return '<div class="modal wide ord-modal" role="dialog" aria-modal="true">' +
-    '<div class="modal-h"><div><h3>' + esc(t("ord.detail.title")) + " · " + esc(o.num) + "</h3><p>" + esc(o.customer) + " · " + esc(fmtDate(o.createdAt)) + "</p></div>" +
+    '<div class="modal-h"><div><h3>' + esc(t("ord.detail.title")) + " · " + esc(o.num) + "</h3><p>" +
+      (o.customer ? '<button type="button" class="link-ref" data-act="customer_open" data-name="' + esc(o.customer) + '">' + esc(o.customer) + "</button>" : "—") +
+      " · " + esc(fmtDate(o.createdAt)) + "</p></div>" +
       '<button class="modal-x" data-act="modal_close">' + icon("x", 18) + "</button></div>" +
     '<div class="modal-b">' +
       '<div class="row wrap mb12">' + statusChip(o.status) + channelTag(o.channel, { label: true }) +
@@ -23325,7 +24113,8 @@ function newOrderModal() {
   return '<div class="modal" role="dialog"><div class="modal-h"><div><h3>' + esc(t("ord.new")) + "</h3><p>" + esc(t("ord.update_hint")) + "</p></div>" +
     '<button class="modal-x" data-act="modal_close">' + icon("x", 18) + "</button></div>" +
     '<div class="modal-b">' +
-      '<label class="field"><span>' + esc(t("c.customer")) + '</span><input class="input" id="no-customer" placeholder="Dilnoza A."></label>' +
+      '<div class="form-grid"><label class="field"><span>' + esc(t("c.customer")) + '</span><input class="input" id="no-customer" placeholder="Dilnoza A."></label>' +
+      '<label class="field"><span>' + esc(t("profile.phone")) + '</span><input class="input" id="no-phone" type="tel" placeholder="+998 90 123 45 67"></label></div>' +
       '<label class="field"><span>' + esc(t("prod.col.product")) + '</span><select class="select" id="no-variant">' + opts.join("") + "</select></label>" +
       '<div class="form-grid"><label class="field"><span>' + esc(t("c.qty")) + '</span><input class="input" id="no-qty" type="number" min="1" value="1"></label>' +
       '<label class="field"><span>' + esc(t("dlv.fee")) + '</span><input class="input" id="no-fee" type="number" min="0" step="1000" value="25000"></label></div>' +
@@ -24112,6 +24901,128 @@ function adminStoreModalHTML() {
     '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.close")) + "</button>" + statusBtn + "</div></div>";
 }
 
+/* ---------------- 3a) Foyda va zarar (P&L) --------------
+   Manba — server: platform_finance kirimi, ai_usage, realtime_usage.
+   Komissiya va aylanma solig'i foizdan hisoblanadi — «hisobiy» nishoni bilan. */
+function admPnlMonths() {
+  const now = new Date();
+  const lang = (state && state.lang) || "uz";
+  const list = [{ v: "", label: t("adm.pnl_cur_month") }];
+  for (let i = 1; i < 6; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const v = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+    list.push({ v: v, label: MONTHS[lang][d.getMonth()] + " " + d.getFullYear() });
+  }
+  list.push({ v: "all", label: t("adm.pnl_all") });
+  return list;
+}
+function admPnlPct(value) {
+  const n = admNum(value);
+  return (Math.round(n * 10) / 10).toString().replace(".", state && state.lang === "ru" ? "," : ".") + "%";
+}
+function admPnlMoneyRow(label, value, cls, sub) {
+  return '<div class="adm-frow"><div class="adm-ftx"><b>' + esc(label) + "</b>" +
+    (sub ? "<span>" + esc(sub) + "</span>" : "") + "</div>" +
+    '<span class="adm-famount ' + (cls || "") + '">' + esc(fmtNum(admNum(value))) + "</span></div>";
+}
+function adminPnlHTML() {
+  const p = (ui.admin && ui.admin.pnl) || {};
+  if (!p.loaded && !p.loading) setTimeout(() => { if (ui.page === "admin" && svxIsSuperadmin()) svxAdminPnlReload(); }, 30);
+  const months = admPnlMonths();
+  const opts = months.map((m) => '<option value="' + esc(m.v) + '"' +
+    ((p.month || "") === m.v ? " selected" : "") + ">" + esc(m.label) + "</option>").join("");
+  const head = '<header><b>' + esc(t("adm.pnl_title")) + "</b>" +
+    '<span class="chip" title="' + esc(t("adm.pnl_derived_note")) + '">' + esc(t("adm.pnl_derived_chip")) + "</span>" +
+    '<div class="spacer"></div>' +
+    '<select class="select adm-pnl-month" data-act="adm_pnl_month" aria-label="' + esc(t("adm.pnl_month")) + '">' + opts + "</select></header>";
+
+  if (!p.data) {
+    return '<section class="adm-card adm-pnl">' + head +
+      (p.err
+        ? '<div class="adm-err" role="alert">' + icon("alert", 16) + "<span>" + esc(t("adm.err", { msg: p.err })) + "</span>" +
+          '<button type="button" class="btn btn-soft btn-sm" data-act="adm_pnl_reload">' + esc(t("adm.retry")) + "</button></div>"
+        : '<div class="adm-load" role="status">' + icon("refresh", 16) + "<span>" + esc(t("adm.loading")) + "</span></div>") +
+      "</section>";
+  }
+
+  const d = p.data;
+  const to = d.totals || {};
+  const cat = to.cost_by_category || {};
+  const counts = d.counts || {};
+  const revenue = admNum(to.revenue_uzs);
+  const cost = admNum(to.cost_total_uzs);
+  const net = admNum(to.net_uzs);
+  const ai = admNum(cat.ai) + admNum(cat.voice);
+  const cards =
+    '<div class="adm-kpi adm-kpi-money in"><span class="adm-kpi-lb">' + esc(t("adm.pnl_revenue")) + "</span>" +
+      '<b class="adm-kpi-v">' + esc(fmtCompact(revenue)) + '</b>' +
+      '<span class="adm-kpi-s">' + esc(t("adm.pnl_revenue_sub", { n: fmtNum(counts.paid_stores || 0), sum: fmtMoney(revenue) })) + "</span></div>" +
+    '<div class="adm-kpi"><span class="adm-kpi-lb">' + esc(t("adm.pnl_ai_voice")) + "</span>" +
+      '<b class="adm-kpi-v">' + esc(fmtCompact(ai)) + '</b>' +
+      '<span class="adm-kpi-s">' + esc(t("adm.pnl_ai_voice_sub", { ai: fmtCompact(admNum(cat.ai)), voice: fmtCompact(admNum(cat.voice)) })) + "</span></div>" +
+    '<div class="adm-kpi adm-kpi-money out"><span class="adm-kpi-lb">' + esc(t("adm.pnl_cost")) + "</span>" +
+      '<b class="adm-kpi-v">' + esc(fmtCompact(cost)) + '</b>' +
+      '<span class="adm-kpi-s">' + esc(t("adm.pnl_cost_sub", { c: fmtCompact(admNum(cat.commission)), t: fmtCompact(admNum(cat.tax)) })) + "</span></div>" +
+    '<div class="adm-kpi adm-kpi-money ' + (net < 0 ? "out" : "in") + '"><span class="adm-kpi-lb">' + esc(t("adm.pnl_net")) + "</span>" +
+      '<b class="adm-kpi-v">' + esc(fmtCompact(net)) + '</b>' +
+      '<span class="adm-kpi-s">' + esc(t("adm.pnl_net_sub", { p: admPnlPct(to.margin_percent) })) + "</span></div>";
+
+  const costRows = [
+    [t("adm.pnl_c_ai"), cat.ai],
+    [t("adm.pnl_c_voice"), cat.voice],
+    [t("adm.pnl_c_commission"), cat.commission],
+    [t("adm.pnl_c_tax"), cat.tax],
+    [t("adm.pnl_c_server"), cat.server],
+    [t("adm.pnl_c_api"), cat.api],
+    [t("adm.pnl_c_ai_manual"), cat.ai_manual],
+    [t("adm.pnl_c_refund"), cat.refund],
+    [t("adm.pnl_c_salary"), cat.salary],
+    [t("adm.pnl_c_other"), cat.other]
+  ].filter((r) => admNum(r[1]) > 0)
+    .map((r) => admPnlMoneyRow(r[0], r[1], "out")).join("");
+
+  const planRows = (d.plans || []).map((row) =>
+    '<div class="adm-frow"><span class="chip adm-plan-chip">' + esc(admPlanName(row.plan)) + "</span>" +
+      '<div class="adm-ftx"><b>' + esc(t("adm.pnl_stores_n", { n: fmtNum(row.stores || 0) })) + "</b>" +
+        "<span>" + esc(t("adm.pnl_row_sub", { rev: fmtCompact(admNum(row.revenue_uzs)), cost: fmtCompact(admNum(row.cost_total_uzs)) })) + "</span></div>" +
+      '<span class="adm-famount ' + (admNum(row.net_uzs) < 0 ? "out" : "in") + '">' +
+        (admNum(row.net_uzs) < 0 ? "−" : "+") + esc(fmtNum(Math.abs(admNum(row.net_uzs)))) + "</span>" +
+      '<span class="adm-fdate">' + esc(admPnlPct(row.margin_percent)) + "</span></div>").join("");
+
+  const topRows = (d.stores || []).slice(0, 8).map((row) =>
+    '<div class="adm-frow"><span class="adm-code">' + esc(row.code || "—") + "</span>" +
+      '<div class="adm-ftx"><b>' + esc(row.name || "—") + "</b>" +
+        "<span>" + esc(t("adm.pnl_row_sub", { rev: fmtCompact(admNum(row.revenue_uzs)), cost: fmtCompact(admNum(row.cost_total_uzs)) })) + "</span></div>" +
+      '<span class="adm-famount ' + (admNum(row.net_uzs) < 0 ? "out" : "in") + '">' +
+        (admNum(row.net_uzs) < 0 ? "−" : "+") + esc(fmtNum(Math.abs(admNum(row.net_uzs)))) + "</span>" +
+      '<span class="adm-fdate">' + esc(admPnlPct(row.margin_percent)) + "</span></div>").join("");
+
+  const notes = (d.notes || []).map((note) => "<span>" + esc(note) + "</span>").join("");
+  const un = d.unattached || {};
+  const unattachedLine = (admNum(un.revenue_uzs) || admNum(un.cost_total_uzs))
+    ? '<div class="adm-set-row"><span>' + esc(t("adm.pnl_unattached")) + "</span><b>" +
+        esc(t("adm.pnl_unattached_val", { rev: fmtNum(admNum(un.revenue_uzs)), cost: fmtNum(admNum(un.cost_total_uzs)), net: fmtNum(admNum(un.net_uzs)) })) +
+      "</b></div>"
+    : "";
+  return '<section class="adm-card adm-pnl">' + head +
+    '<div class="adm-kpis adm-kpis-4 adm-pnl-kpis">' + cards + "</div>" +
+    (revenue <= 0
+      ? '<p class="adm-card-note">' + icon("info", 11) + " " + esc(t("adm.pnl_no_revenue")) + "</p>"
+      : "") +
+    '<div class="adm-cols adm-pnl-cols">' +
+      '<div class="adm-pnl-col"><h4 class="adm-pnl-h">' + esc(t("adm.pnl_costs")) + "</h4>" +
+        (costRows ? '<div class="adm-flist">' + costRows + "</div>" : admEmpty("list", t("adm.pnl_none"))) + "</div>" +
+      '<div class="adm-pnl-col"><h4 class="adm-pnl-h">' + esc(t("adm.pnl_plans")) + "</h4>" +
+        (planRows ? '<div class="adm-flist">' + planRows + "</div>" : admEmpty("list", t("adm.pnl_none"))) + "</div>" +
+    "</div>" +
+    '<h4 class="adm-pnl-h">' + esc(t("adm.pnl_top_stores")) + "</h4>" +
+    (topRows ? '<div class="adm-flist adm-pnl-stores">' + topRows + "</div>" : admEmpty("box", t("adm.pnl_none"))) +
+    unattachedLine +
+    (p.err ? '<div class="adm-err" role="alert">' + icon("alert", 16) + "<span>" + esc(t("adm.err", { msg: p.err })) + "</span></div>" : "") +
+    (notes ? '<p class="adm-card-note adm-pnl-notes">' + notes + "</p>" : "") +
+    "</section>";
+}
+
 /* ---------------- 3) Moliya (kirim-chiqim) ---------------- */
 function adminFinanceTotalsHTML() {
   const t0 = (ui.admin.finance || {}).totals || (ui.admin.overview || {}).finance || {};
@@ -24197,7 +25108,7 @@ function adminFinanceHTML() {
         : '<button type="button" class="adm-fx" data-act="adm_fin_del" data-id="' + row.id + '" title="' + esc(t("adm.fin_void")) + '" aria-label="' + esc(t("adm.fin_void")) + '">' + icon("x", 14) + "</button>") +
       "</div>";
   }).join("");
-  return adminPendingHTML() + adminFinanceTotalsHTML() +
+  return adminPnlHTML() + adminPendingHTML() + adminFinanceTotalsHTML() +
     '<div class="adm-fin-bar"><div class="adm-chips">' + chips + "</div><div class=\"spacer\"></div>" +
       '<button type="button" class="btn btn-ghost btn-sm" data-act="adm_fin_csv">' + icon("download", 14) + esc(t("adm.fin_export")) + "</button>" +
       '<button type="button" class="btn btn-primary btn-sm" data-act="adm_fin_form">' + icon("plus", 14) + esc(t("adm.fin_add")) + "</button></div>" +
@@ -24315,11 +25226,570 @@ PAGES.admin = function () {
   const tab = admTabOf();
   let body;
   if (tab === "stores") body = adminStateHTML(adminStoresHTML());
-  else if (tab === "finance") body = adminStateHTML(adminFinanceHTML());
+  else if (tab === "finance") body = adminStateHTML(adminFinanceHTML() + (typeof ecoAdminHTML === "function" ? ecoAdminHTML() : ""));
   else if (tab === "settings") body = adminStateHTML(adminSettingsHTML());
   else body = adminStateHTML(adminOverviewHTML());
   return '<div class="adm">' + adminHeadHTML() + body + "</div>";
 };
+
+/* ============ SAVRIX — ekotizim sahifalari (10–36-topshiriqlar) ============
+   O'sish: Instagram, Telegram avto-post, katalog/QR, moderatsiya, ball,
+   sharhlar va taklif dasturi.  Bozor: xaridor rejimi, marketplace qidiruvi,
+   rasm orqali qidiruv.  Buxgalter: real raqamlardan hisoblangan moliya.
+   Ommaviy do'kon sahifasi (`#/shop/<slug>`) kirishsiz ham ishlaydi. */
+
+const ECO = {
+  ready: {},
+  busy: {},
+  ig: null,
+  channels: null,
+  posts: null,
+  moderation: null,
+  loyalty: null,
+  reviews: null,
+  referral: null,
+  links: null,
+  market: null,
+  buyer: null,
+  accountant: null,
+  answer: null,
+  adminPnl: null,
+  adminTop: null,
+  advisor: null,
+  shop: null,
+  shopSlug: null,
+  cart: {},
+  imageResult: null
+};
+
+function ecoLive() { return typeof SVX !== "undefined" && SVX.live && SVX.token; }
+function ecoMoney(v) { return fmtMoney(Number(v || 0)); }
+
+function ecoSet(key, value) { ECO[key] = value; }
+
+async function ecoLoad(key, path, opts) {
+  try {
+    const data = await apiFetch(path, opts || {});
+    ECO[key] = data;
+    return data;
+  } catch (e) {
+    ECO[key] = { error: e && e.message ? e.message : String(e), code: e && e.code };
+    return ECO[key];
+  }
+}
+
+function ecoErr(box) {
+  if (box && box.error) return '<div class="eco-empty">⚠️ ' + esc(box.error) + "</div>";
+  return '<div class="eco-empty">' + esc(t("eco.loading")) + "</div>";
+}
+
+function ecoBadge(status) {
+  const map = {
+    connected: "green", active: "green", published: "green", verified: "green", rewarded: "green",
+    pending: "amber", review: "amber", unverified: "slate", open: "amber", appealed: "violet",
+    blocked: "red", error: "red", expired: "red", failed: "red", rejected: "red", void: "slate"
+  };
+  return '<span class="chip ' + (map[status] || "slate") + '"><i></i>' + esc(t("eco.st." + status) === "eco.st." + status ? status : t("eco.st." + status)) + "</span>";
+}
+
+async function ecoFetchPage(page) {
+  if (!ecoLive() || ECO.busy[page]) return;
+  ECO.busy[page] = true;
+  try {
+    if (page === "growth") {
+      await Promise.all([
+        ecoLoad("ig", "/api/v1/instagram/status"),
+        ecoLoad("channels", "/api/v1/telegram/channels"),
+        ecoLoad("posts", "/api/v1/telegram/posts"),
+        ecoLoad("moderation", "/api/v1/moderation/summary"),
+        ecoLoad("loyalty", "/api/v1/loyalty/settings"),
+        ecoLoad("reviews", "/api/v1/reviews"),
+        ecoLoad("referral", "/api/v1/referrals/me"),
+        ecoLoad("links", "/api/v1/catalog/links")
+      ]);
+      ECO.ready.growth = true;
+    } else if (page === "market") {
+      await Promise.all([
+        ecoLoad("market", "/api/v1/public/market/search?limit=24"),
+        ecoLoad("buyer", "/api/v1/buyer/orders")
+      ]);
+      ECO.ready.market = true;
+    } else if (page === "accountant") {
+      await ecoLoad("accountant", "/api/v1/accountant/summary?period=month");
+      ECO.ready.accountant = true;
+    }
+  } finally {
+    ECO.busy[page] = false;
+    if (ui.page === page) render();
+  }
+}
+
+function ecoAfterRender() {
+  if (!ui.authed || !ecoLive()) return;
+  if (["growth", "market", "accountant"].indexOf(ui.page) >= 0 && !ECO.ready[ui.page]) {
+    ecoFetchPage(ui.page);
+    return;
+  }
+  const img = document.getElementById("eco-image-file");
+  if (img && !img.dataset.bound) {
+    img.dataset.bound = "1";
+    img.addEventListener("change", ecoImagePicked);
+  }
+  if (ui.page === "admin" && isSuperadmin() && !ECO.ready.admin) {
+    ECO.ready.admin = true;
+    Promise.all([
+      ecoLoad("adminPnl", "/api/v1/admin/ecosystem/features?days=30"),
+      ecoLoad("adminTop", "/api/v1/admin/ecosystem/top-stores?metric=revenue&limit=10"),
+      ecoLoad("advisor", "/api/v1/admin/ecosystem/advisor")
+    ]).then(() => { if (ui.page === "admin") render(); });
+  }
+  if (typeof ecoPaintShop === "function") ecoPaintShop();
+}
+
+/* ------------------------------------------------------------------ */
+/* O'sish (Growth)                                                     */
+/* ------------------------------------------------------------------ */
+function ecoCard(title, body, sub) {
+  return '<section class="card eco-card"><div class="card-h"><div><h2>' + esc(title) + "</h2>" +
+    (sub ? "<p>" + esc(sub) + "</p>" : "") + "</div></div><div class=\"card-b\">" + body + "</div></section>";
+}
+
+function ecoIgHTML() {
+  const ig = ECO.ig || {};
+  if (ig.error) return ecoErr(ig);
+  const connected = ig.status === "connected";
+  let body = '<div class="eco-row"><div><b>' + (connected ? esc(ig.username || "") : esc(t("eco.ig.not_connected"))) + "</b>" +
+    '<div class="tiny muted">' + esc(connected ? (ig.account_type || "") : (ig.configured ? t("eco.ig.ready") : t("eco.ig.not_configured"))) + "</div></div>" +
+    '<div class="spacer"></div>' + ecoBadge(ig.status || "not_connected") + "</div>";
+  if (!connected) {
+    body += '<button class="btn btn-primary btn-block" data-act="eco_ig_connect"' + (ig.configured ? "" : " disabled") + ">" +
+      icon("link", 15) + esc(t("eco.ig.connect")) + "</button>";
+    if (!ig.configured) body += '<p class="eco-note">' + esc(t("eco.ig.config_note")) + "</p>";
+  } else {
+    body += '<div class="eco-actions"><button class="btn btn-ghost" data-act="eco_ig_refresh">' + icon("refresh", 15) + esc(t("eco.ig.refresh")) + "</button>" +
+      '<button class="btn btn-ghost" data-act="eco_ig_disconnect">' + icon("x", 15) + esc(t("eco.ig.disconnect")) + "</button></div>";
+    if (ig.token_expires_at) body += '<p class="eco-note">' + esc(t("eco.ig.expires", { d: String(ig.token_expires_at).slice(0, 10) })) + "</p>";
+  }
+  if (ig.last_error) body += '<p class="eco-note red">' + esc(ig.last_error) + "</p>";
+  return body;
+}
+
+function ecoChannelsHTML() {
+  const box = ECO.channels;
+  if (!box || box.error) return "";
+  const rows = (box.items || []).map((c) =>
+    '<div class="eco-row"><div><b>' + esc(c.title || c.chat_id) + '</b><div class="tiny muted">' + esc(c.chat_id) + " · " +
+      esc(c.auto_publish ? t("eco.tg.auto_on") : t("eco.tg.auto_off")) + "</div></div><div class=\"spacer\"></div>" +
+      ecoBadge(c.status) +
+      '<button class="eco-ic" data-act="eco_channel_verify" data-id="' + c.id + '" title="' + esc(t("eco.tg.verify")) + '">' + icon("refresh", 15) + "</button>" +
+      '<button class="eco-ic" data-act="eco_channel_del" data-id="' + c.id + '" title="' + esc(t("eco.tg.remove")) + '">' + icon("trash", 15) + "</button></div>"
+  ).join("");
+  return (rows || '<div class="eco-empty">' + esc(t("eco.tg.empty")) + "</div>") +
+    '<div class="eco-form"><input id="eco-chat" placeholder="@kanal yoki -100…" maxlength="64"><button class="btn btn-primary" data-act="eco_channel_add">' + esc(t("eco.add")) + "</button></div>";
+}
+
+function ecoPostsHTML() {
+  const box = ECO.posts;
+  if (!box || box.error) return "";
+  const items = (box.items || []).slice(0, 8);
+  if (!items.length) return '<div class="eco-empty">' + esc(t("eco.tg.no_posts")) + "</div>";
+  return items.map((p) => '<div class="eco-row"><div><b>' + esc(p.product_name || ("#" + p.product_id)) + '</b><div class="tiny muted">' +
+    esc(String(p.published_at || "").slice(0, 16).replace("T", " ")) + "</div></div><div class=\"spacer\"></div>" + ecoBadge(p.status) + "</div>").join("");
+}
+
+function ecoCatalogHTML() {
+  const links = ECO.links;
+  if (!links || links.error) return ecoErr(links);
+  return '<div class="eco-row"><div><b>' + esc(t("eco.cat.link")) + '</b><div class="tiny muted eco-break">' + esc(links.store_url) + "</div></div></div>" +
+    '<div class="eco-row"><div><b>Telegram</b><div class="tiny muted eco-break">' + esc(links.telegram_url) + "</div></div></div>" +
+    '<div class="eco-row"><span class="tiny muted">' + esc(t("eco.cat.scans", { n: links.scans || 0 })) + "</span><div class=\"spacer\"></div>" +
+    '<button class="btn btn-ghost" data-act="eco_copy" data-copy="' + esc(links.store_url) + '">' + icon("copy", 14) + esc(t("eco.copy")) + "</button>" +
+    '<a class="btn btn-ghost" href="' + esc(links.store_url) + '" target="_blank" rel="noopener">' + icon("external", 14) + esc(t("eco.open")) + "</a></div>" +
+    '<div class="eco-qr"><img id="eco-qr" alt="QR" width="148" height="148"></div>' +
+    '<button class="btn btn-ghost btn-block" data-act="eco_qr_download">' + icon("download", 15) + esc(t("eco.cat.qr")) + "</button>";
+}
+
+function ecoModerationHTML() {
+  const box = ECO.moderation;
+  if (!box || box.error) return ecoErr(box);
+  const v = box.store_verification || {};
+  const counts = box.counts || {};
+  let body = '<div class="eco-kpis"><div class="eco-kpi"><b>' + (counts.ok || 0) + "</b><span>" + esc(t("eco.mod.ok")) + "</span></div>" +
+    '<div class="eco-kpi amber"><b>' + (counts.review || 0) + "</b><span>" + esc(t("eco.mod.review")) + "</span></div>" +
+    '<div class="eco-kpi red"><b>' + (counts.blocked || 0) + "</b><span>" + esc(t("eco.mod.blocked")) + "</span></div></div>";
+  body += '<div class="eco-row"><span>' + esc(t("eco.mod.store_status")) + "</span><div class=\"spacer\"></div>" + ecoBadge(v.status || "unverified") + "</div>";
+  if (v.status !== "verified") {
+    body += '<div class="eco-form"><input id="eco-legal" placeholder="' + esc(t("eco.mod.legal")) + '" maxlength="200">' +
+      '<input id="eco-stir" placeholder="STIR" maxlength="20"><button class="btn btn-primary" data-act="eco_verify_store">' + esc(t("eco.mod.submit")) + "</button></div>";
+  }
+  const cases = (box.cases || []).filter((c) => c.status === "open" || c.status === "appealed").slice(0, 6);
+  if (cases.length) {
+    body += '<div class="eco-sub">' + esc(t("eco.mod.cases")) + "</div>" + cases.map((c) =>
+      '<div class="eco-row eco-col"><div><b>' + esc(c.product_name || "#" + c.product_id) + '</b><div class="tiny muted">' + esc((c.reasons || []).join(", ")) + "</div></div>" +
+      '<div class="eco-form"><input id="eco-appeal-' + c.id + '" placeholder="' + esc(t("eco.mod.appeal_ph")) + '" maxlength="500">' +
+      '<button class="btn btn-ghost" data-act="eco_appeal" data-id="' + c.id + '">' + esc(t("eco.mod.appeal")) + "</button></div></div>"
+    ).join("");
+  }
+  return body;
+}
+
+function ecoLoyaltyHTML() {
+  const box = ECO.loyalty;
+  if (!box || box.error) return ecoErr(box);
+  return '<div class="eco-form eco-grid2">' +
+    '<label>' + esc(t("eco.loy.earn")) + '<input id="eco-loy-earn" type="number" min="0" value="' + Number(box.earn_points_per_1000 || 0) + '"></label>' +
+    '<label>' + esc(t("eco.loy.value")) + '<input id="eco-loy-value" type="number" min="0" step="0.5" value="' + Number(box.point_value_uzs || 0) + '"></label>' +
+    '<label>' + esc(t("eco.loy.min")) + '<input id="eco-loy-min" type="number" min="0" value="' + Number(box.min_redeem_points || 0) + '"></label>' +
+    '<label>' + esc(t("eco.loy.percent")) + '<input id="eco-loy-pct" type="number" min="0" max="100" value="' + Number(box.max_redeem_percent || 0) + '"></label>' +
+    "</div>" +
+    '<label class="eco-check"><input id="eco-loy-on" type="checkbox"' + (box.enabled ? " checked" : "") + "> " + esc(t("eco.loy.enabled")) + "</label>" +
+    '<button class="btn btn-primary btn-block" data-act="eco_loyalty_save">' + esc(t("eco.save")) + "</button>" +
+    '<p class="eco-note">' + esc(t("eco.loy.note")) + "</p>";
+}
+
+function ecoReviewsHTML() {
+  const box = ECO.reviews;
+  if (!box || box.error) return ecoErr(box);
+  const items = (box.items || []).slice(0, 8);
+  if (!items.length) return '<div class="eco-empty">' + esc(t("eco.rev.empty")) + "</div>";
+  return items.map((r) =>
+    '<div class="eco-row eco-col"><div><b>' + esc(r.product_name || "") + " · " + "★".repeat(r.rating) + '</b><div class="tiny muted">' + esc(r.author || "") +
+      (r.verified_purchase ? " ✓ " + esc(t("eco.rev.verified")) : "") + "</div><p class=\"eco-text\">" + esc(r.text || "") + "</p>" +
+      (r.reply ? '<p class="eco-reply">↳ ' + esc(r.reply) + "</p>" : "") + "</div>" +
+      (r.reply ? "" : '<div class="eco-form"><input id="eco-reply-' + r.id + '" placeholder="' + esc(t("eco.rev.reply_ph")) + '" maxlength="500">' +
+        '<button class="btn btn-ghost" data-act="eco_review_reply" data-id="' + r.id + '">' + esc(t("eco.rev.reply")) + "</button></div>") + "</div>"
+  ).join("");
+}
+
+function ecoReferralHTML() {
+  const box = ECO.referral;
+  if (!box || box.error) return ecoErr(box);
+  return '<div class="eco-row"><div><b>' + esc(box.code || "") + '</b><div class="tiny muted eco-break">' + esc(box.link || "") + "</div></div>" +
+    '<button class="eco-ic" data-act="eco_copy" data-copy="' + esc(box.link || "") + '">' + icon("copy", 15) + "</button></div>" +
+    '<div class="eco-kpis"><div class="eco-kpi"><b>' + (box.invited || 0) + "</b><span>" + esc(t("eco.ref.invited")) + "</span></div>" +
+    '<div class="eco-kpi"><b>' + (box.qualified || 0) + "</b><span>" + esc(t("eco.ref.qualified")) + "</span></div>" +
+    '<div class="eco-kpi green"><b>' + (box.rewarded_points || 0) + "</b><span>" + esc(t("eco.ref.points")) + "</span></div></div>" +
+    '<p class="eco-note">' + esc(t("eco.ref.note")) + "</p>";
+}
+
+PAGES.growth = function () {
+  if (!ecoLive()) return ecoOfflineHTML();
+  return pageHead('<div class="crumb"><h1>' + esc(t("page.growth.title")) + '</h1><p>' + esc(t("page.growth.sub")) + "</p></div>", "") +
+    '<div class="eco-wrap">' +
+      ecoCard(t("eco.ig.title"), ecoIgHTML(), t("eco.ig.sub")) +
+      ecoCard(t("eco.tg.title"), ecoChannelsHTML() + '<div class="eco-sub">' + esc(t("eco.tg.posts")) + "</div>" + ecoPostsHTML(), t("eco.tg.sub")) +
+      ecoCard(t("eco.cat.title"), ECO.links ? ecoCatalogHTML() : ecoErr(null), t("eco.cat.sub")) +
+      ecoCard(t("eco.mod.title"), ecoModerationHTML(), t("eco.mod.sub")) +
+      ecoCard(t("eco.loy.title"), ecoLoyaltyHTML(), t("eco.loy.sub")) +
+      ecoCard(t("eco.rev.title"), ecoReviewsHTML(), t("eco.rev.sub")) +
+      ecoCard(t("eco.ref.title"), ecoReferralHTML(), t("eco.ref.sub")) +
+    "</div>";
+};
+
+/* ------------------------------------------------------------------ */
+/* Bozor (Marketplace + buyer mode)                                    */
+/* ------------------------------------------------------------------ */
+function ecoProductCard(item, buyable) {
+  const img = item.image ? '<img class="eco-pimg" src="' + esc(item.image) + '" alt="" loading="lazy">' : '<div class="eco-pimg eco-pimg-ph">' + icon("image", 26) + "</div>";
+  return '<article class="eco-prod">' + img +
+    '<div class="eco-pbody"><b>' + esc(item.name) + "</b>" +
+    '<div class="tiny muted">' + esc((item.store && item.store.name) || "") + "</div>" +
+    '<div class="eco-price">' + ecoMoney(item.price) +
+    (item.price_dropped ? ' <span class="eco-drop">↓ ' + esc(t("eco.market.dropped")) + "</span>" : "") + "</div>" +
+    '<div class="tiny muted">' + (item.rating ? "★ " + item.rating + " (" + item.review_count + ")" : esc(item.availability === "out" ? t("eco.market.out") : t("eco.market.in_stock"))) + "</div>" +
+    (buyable && item.available ? '<button class="btn btn-primary btn-block eco-buy" data-act="eco_cart_add" data-id="' + item.id + '" data-slug="' + esc(item.store.slug) + '">' + esc(t("eco.market.add")) + "</button>" : "") +
+    "</div></article>";
+}
+
+function ecoMarketGrid(box, buyable) {
+  if (!box || box.error) return ecoErr(box);
+  const items = box.items || [];
+  if (!items.length) return '<div class="eco-empty">' + esc(t("eco.market.empty")) + "</div>";
+  return '<div class="eco-grid">' + items.map((item) => ecoProductCard(item, buyable)).join("") + "</div>";
+}
+
+PAGES.market = function () {
+  if (!ecoLive()) return ecoOfflineHTML();
+  const box = ECO.market || {};
+  const buyer = ECO.buyer || {};
+  const orders = (buyer.items || []).slice(0, 6);
+  return pageHead('<div class="crumb"><h1>' + esc(t("page.market.title")) + '</h1><p>' + esc(t("page.market.sub")) + "</p></div>", "") +
+    '<div class="eco-wrap">' +
+      ecoCard(t("eco.market.title"), '<div class="eco-form"><input id="eco-q" placeholder="' + esc(t("eco.market.ph")) + '" maxlength="100">' +
+        '<button class="btn btn-primary" data-act="eco_market_search">' + icon("search", 15) + esc(t("eco.search")) + "</button></div>" +
+        '<div class="eco-chips">' + ((box.categories || []).slice(0, 6).map((c) =>
+          '<button class="chip" data-act="eco_market_cat" data-id="' + esc(c.id) + '">' + esc(c.label) + "</button>").join("")) + "</div>" +
+        ecoMarketGrid(box, true), t("eco.market.sub")) +
+      ecoCard(t("eco.image.title"), '<div class="eco-form"><input id="eco-image-file" type="file" accept="image/*"><span class="tiny muted">' + esc(t("eco.image.note")) + "</span></div>" +
+        (ECO.imageResult ? '<p class="eco-text">' + esc(ECO.imageResult.reply || "") + "</p>" + ecoMarketGrid(ECO.imageResult, true) : ""), t("eco.image.sub")) +
+      ecoCard(t("eco.buyer.title"), (orders.length ? orders.map((o) =>
+        '<div class="eco-row"><div><b>' + esc(o.order_code) + '</b><div class="tiny muted">' + esc(o.store && o.store.name) + " · " + esc(String(o.created_at || "").slice(0, 10)) + "</div></div>" +
+        '<div class="spacer"></div><b>' + ecoMoney(o.total) + "</b>" + ecoBadge(o.payment_status === "paid" ? "published" : "pending") + "</div>").join("")
+        : '<div class="eco-empty">' + esc(t("eco.buyer.empty")) + "</div>") , t("eco.buyer.sub")) +
+    "</div>";
+};
+
+/* ------------------------------------------------------------------ */
+/* Buxgalter                                                           */
+/* ------------------------------------------------------------------ */
+PAGES.accountant = function () {
+  if (!ecoLive()) return ecoOfflineHTML();
+  const box = ECO.accountant || {};
+  if (box.error) return pageHead('<div class="crumb"><h1>' + esc(t("page.accountant.title")) + "</h1></div>", "") + ecoErr(box);
+  const loading = !ECO.ready.accountant;
+  const d = box || {};
+  const expenses = (d.expenses_list || []).slice(0, 8);
+  return pageHead('<div class="crumb"><h1>' + esc(t("page.accountant.title")) + '</h1><p>' + esc(t("page.accountant.sub")) + "</p></div>", "") +
+    '<div class="eco-wrap">' +
+      '<div class="eco-kpis eco-kpis-4">' +
+        '<div class="eco-kpi"><b>' + (loading ? "…" : ecoMoney(d.revenue)) + "</b><span>" + esc(t("eco.acc.revenue")) + "</span></div>" +
+        '<div class="eco-kpi"><b>' + (loading ? "…" : ecoMoney(d.cogs)) + "</b><span>" + esc(t("eco.acc.cogs")) + "</span></div>" +
+        '<div class="eco-kpi amber"><b>' + (loading ? "…" : ecoMoney(d.expenses)) + "</b><span>" + esc(t("eco.acc.expenses")) + "</span></div>" +
+        '<div class="eco-kpi green"><b>' + (loading ? "…" : ecoMoney(d.net_profit)) + "</b><span>" + esc(t("eco.acc.net")) + "</span></div>" +
+      "</div>" +
+      ecoCard(t("eco.acc.ask"), '<div class="eco-form"><input id="eco-question" placeholder="' + esc(t("eco.acc.ph")) + '" maxlength="300">' +
+        '<button class="btn btn-primary" data-act="eco_acc_ask">' + icon("send", 15) + esc(t("eco.send")) + "</button></div>" +
+        (ECO.answer ? '<div class="eco-answer">' + esc(ECO.answer.answer) + "</div>" : '<p class="eco-note">' + esc(t("eco.acc.ask_note")) + "</p>"), "") +
+      ecoCard(t("eco.acc.exp"), (expenses.length ? expenses.map((x) =>
+        '<div class="eco-row"><div><b>' + ecoMoney(x.amount) + '</b> · ' + esc(t("eco.exp." + x.category) === "eco.exp." + x.category ? x.category : t("eco.exp." + x.category)) +
+        '<div class="tiny muted">' + esc(x.note || "") + " · " + esc(String(x.spent_on || "").slice(0, 10)) + "</div></div>" +
+        '<button class="eco-ic" data-act="eco_exp_del" data-id="' + x.id + '">' + icon("trash", 15) + "</button></div>").join("")
+        : '<div class="eco-empty">' + esc(t("eco.acc.no_exp")) + "</div>") +
+        '<div class="eco-form"><input id="eco-exp-amount" type="number" min="1" placeholder="' + esc(t("eco.acc.amount")) + '">' +
+        '<input id="eco-exp-note" placeholder="' + esc(t("eco.acc.note")) + '" maxlength="200">' +
+        '<button class="btn btn-primary" data-act="eco_exp_add">' + esc(t("eco.add")) + "</button></div>", "") +
+      ecoCard(t("eco.acc.top"), (d.top_products && d.top_products.length ? d.top_products.map((p) =>
+        '<div class="eco-row"><span>' + esc(p.name) + '</span><div class="spacer"></div><b>' + ecoMoney(p.revenue) + "</b></div>").join("")
+        : '<div class="eco-empty">' + esc(t("eco.acc.no_sales")) + "</div>"), "") +
+    "</div>";
+};
+
+function ecoOfflineHTML() {
+  return '<div class="eco-offline"><b>' + esc(t("eco.offline")) + "</b></div>";
+}
+
+/* ------------------------------------------------------------------ */
+/* Admin: funksiya P&L, TOP do'konlar, maslahatchi                     */
+/* ------------------------------------------------------------------ */
+function ecoAdminHTML() {
+  if (!isSuperadmin()) return "";
+  const pnl = ECO.adminPnl || {};
+  const top = ECO.adminTop || {};
+  const adv = ECO.advisor || {};
+  const pnlRows = (pnl.items || []).map((x) =>
+    '<div class="eco-row"><span>' + esc(x.label) + '</span><div class="spacer"></div><span class="tiny muted">' + (x.uses || 0) + "×</span>" +
+    '<b class="eco-num ' + (x.profit_uzs >= 0 ? "green" : "red") + '">' + ecoMoney(x.profit_uzs) + "</b></div>").join("");
+  const topRows = (top.items || []).slice(0, 10).map((s, i) =>
+    '<div class="eco-row"><span class="eco-rank">' + (i + 1) + "</span><div><b>" + esc(s.name) + '</b><div class="tiny muted">' + esc(s.plan) + " · " + esc(String(s.registered_at || "").slice(0, 10)) + "</div></div>" +
+    '<div class="spacer"></div><b>' + ecoMoney(s.revenue_uzs) + "</b></div>").join("");
+  const findings = (adv.findings || []).map((f) =>
+    '<div class="eco-finding ' + esc(f.severity) + '"><b>' + esc(f.title) + "</b><p>" + esc(f.detail) + "</p></div>").join("");
+  return '<div class="eco-wrap eco-admin">' +
+    ecoCard(t("eco.adm.pnl"), pnlRows || '<div class="eco-empty">…</div>', t("eco.adm.pnl_sub")) +
+    ecoCard(t("eco.adm.top"), topRows || '<div class="eco-empty">…</div>', t("eco.adm.top_sub")) +
+    ecoCard(t("eco.adm.adv"), (findings || '<div class="eco-empty">…</div>') +
+      '<button class="btn btn-ghost btn-block" data-act="eco_adv_confirm">' + icon("refresh", 15) + esc(t("eco.adm.adv_action")) + "</button>", t("eco.adm.adv_sub")) +
+    "</div>";
+}
+
+/* ------------------------------------------------------------------ */
+/* Ommaviy do'kon (Instagram bio havolasi), kirishsiz                  */
+/* ------------------------------------------------------------------ */
+function ecoShopSlug() {
+  const raw = (location.hash || "").replace(/^#\/?/, "");
+  const match = raw.match(/^shop\/([^?/]+)/);
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+async function ecoLoadShop(slug) {
+  ECO.shopSlug = slug;
+  try {
+    const res = await fetch(API_BASE + "/api/v1/public/stores/" + encodeURIComponent(slug), { cache: "no-store" });
+    const data = await res.json();
+    if (!res.ok) throw new Error((data && data.error && data.error.message) || "404");
+    ECO.shop = data;
+    try { fetch(API_BASE + "/api/v1/public/stores/" + encodeURIComponent(slug) + "/scan?source=qr", { method: "POST" }); } catch (e) {}
+  } catch (e) {
+    ECO.shop = { error: e.message || String(e) };
+  }
+  ecoPaintShop();
+}
+
+function ecoPaintShop() {
+  const slug = ecoShopSlug();
+  if (!slug) return false;
+  if (!ECO.shop || ECO.shopSlug !== slug) { ecoLoadShop(slug); }
+  const host = document.getElementById("app");
+  if (!host) return true;
+  host.innerHTML = ecoShopHTML();
+  document.body.setAttribute("data-page", "shop");
+  return true;
+}
+
+function ecoShopHTML() {
+  const shop = ECO.shop;
+  const lang = (state && state.lang) || "uz";
+  const head = '<header class="shop-top"><div class="shop-brand">SAVRIX</div>' +
+    '<div class="lang-seg">' + [["uz", "O'zb"], ["en", "EN"], ["ru", "РУС"]].map((l) =>
+      '<button data-act="lang" data-lang="' + l[0] + '" class="' + (lang === l[0] ? "on" : "") + '">' + l[1] + "</button>").join("") + "</div></header>";
+  if (!shop) return '<div class="shop-wrap">' + head + '<div class="eco-empty">…</div></div>';
+  if (shop.error) return '<div class="shop-wrap">' + head + '<div class="eco-empty">⚠️ ' + esc(shop.error) + "</div></div>";
+  const items = shop.items || [];
+  const cartCount = Object.values(ECO.cart || {}).reduce((a, b) => a + b, 0);
+  return '<div class="shop-wrap">' + head +
+    '<section class="shop-hero"><h1>' + esc(shop.store.name) + "</h1>" +
+    '<p class="tiny muted">' + esc(shop.store.address || "") + (shop.store.phone ? " · " + esc(shop.store.phone) : "") + "</p></section>" +
+    '<div class="eco-grid">' + (items.length ? items.map((item) => ecoProductCard(item, true)).join("") : '<div class="eco-empty">' + esc(t("eco.market.empty")) + "</div>") + "</div>" +
+    '<section class="shop-cart"><h2>' + esc(t("eco.cart.title")) + ' <span class="chip green">' + cartCount + "</span></h2>" +
+      '<div class="eco-form"><input id="shop-name" placeholder="' + esc(t("eco.cart.name")) + '" maxlength="80">' +
+      '<input id="shop-phone" placeholder="+998 __ ___ __ __" maxlength="20"></div>' +
+      '<div class="eco-form"><input id="shop-address" placeholder="' + esc(t("eco.cart.address")) + '" maxlength="200"></div>' +
+      '<button class="btn btn-primary btn-block" data-act="eco_shop_order">' + esc(t("eco.cart.order")) + "</button>" +
+      '<p class="eco-note">' + esc(t("eco.cart.note")) + "</p></section>" +
+    "</div>";
+}
+
+/* ------------------------------------------------------------------ */
+/* Actions                                                             */
+/* ------------------------------------------------------------------ */
+function ecoFileToDataURL(file, cb) {
+  const reader = new FileReader();
+  reader.onload = () => cb(reader.result);
+  reader.readAsDataURL(file);
+}
+
+function ecoImagePicked(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  if (file.size > 6 * 1024 * 1024) { toast(t("eco.image.big"), "err"); return; }
+  ecoFileToDataURL(file, async (dataUrl) => {
+    ECO.imageResult = { reply: t("eco.image.working") };
+    render();
+    try {
+      const res = await apiFetch("/api/v1/public/market/image-search", { body: { image: dataUrl, mime: file.type || "image/jpeg" }, timeout: 45000 });
+      ECO.imageResult = res;
+    } catch (err) {
+      ECO.imageResult = { reply: "⚠️ " + (err.message || ""), items: [] };
+    }
+    render();
+  });
+}
+
+async function ecoAct(act, el) {
+  const id = el && el.getAttribute("data-id");
+  try {
+    if (act === "eco_ig_connect") {
+      const res = await apiFetch("/api/v1/instagram/connect", { body: {} });
+      if (res && res.authorize_url) location.href = res.authorize_url;
+      return;
+    }
+    if (act === "eco_ig_disconnect") { await apiFetch("/api/v1/instagram/disconnect", { body: {} }); ECO.ig = null; ECO.ready.growth = false; toast(t("eco.saved")); render(); return; }
+    if (act === "eco_ig_refresh") { await apiFetch("/api/v1/instagram/refresh", { body: {} }); ECO.ready.growth = false; render(); return; }
+    if (act === "eco_channel_add") {
+      const val = (document.getElementById("eco-chat") || {}).value || "";
+      if (!val.trim()) return;
+      await apiFetch("/api/v1/telegram/channels", { body: { chat_id: val.trim(), auto_publish: true } });
+      ECO.ready.growth = false; toast(t("eco.saved")); render(); return;
+    }
+    if (act === "eco_channel_del") { await apiFetch("/api/v1/telegram/channels/" + id, { method: "DELETE" }); ECO.ready.growth = false; render(); return; }
+    if (act === "eco_channel_verify") { await apiFetch("/api/v1/telegram/channels/" + id + "/verify", { body: {} }); ECO.ready.growth = false; render(); return; }
+    if (act === "eco_copy") {
+      const text = el.getAttribute("data-copy") || "";
+      try { await navigator.clipboard.writeText(text); toast(t("eco.copied")); } catch (e) { toast(text); }
+      return;
+    }
+    if (act === "eco_qr_download") {
+      const res = await fetch(API_BASE + "/api/v1/catalog/qr.png", { headers: { Authorization: "Bearer " + SVX.token, "X-Store-Code": SVX.storeCode || "" } });
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "savrix-qr.png"; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      return;
+    }
+    if (act === "eco_verify_store") {
+      const legal = ((document.getElementById("eco-legal") || {}).value || "").trim();
+      const stir = ((document.getElementById("eco-stir") || {}).value || "").trim();
+      if (legal.length < 2) { toast(t("eco.mod.legal"), "warn"); return; }
+      await apiFetch("/api/v1/moderation/store", { body: { legal_name: legal, stir: stir || null } });
+      ECO.ready.growth = false; toast(t("eco.saved")); render(); return;
+    }
+    if (act === "eco_appeal") {
+      const text = ((document.getElementById("eco-appeal-" + id) || {}).value || "").trim();
+      if (text.length < 5) { toast(t("eco.mod.appeal_ph"), "warn"); return; }
+      await apiFetch("/api/v1/moderation/cases/" + id + "/appeal", { body: { text } });
+      ECO.ready.growth = false; toast(t("eco.saved")); render(); return;
+    }
+    if (act === "eco_loyalty_save") {
+      const body = {
+        enabled: !!(document.getElementById("eco-loy-on") || {}).checked,
+        earn_points_per_1000: Number((document.getElementById("eco-loy-earn") || {}).value || 0),
+        point_value_uzs: Number((document.getElementById("eco-loy-value") || {}).value || 0),
+        min_redeem_points: Number((document.getElementById("eco-loy-min") || {}).value || 0),
+        max_redeem_percent: Number((document.getElementById("eco-loy-pct") || {}).value || 0)
+      };
+      await apiFetch("/api/v1/loyalty/settings", { method: "PUT", body });
+      ECO.ready.growth = false; toast(t("eco.saved")); render(); return;
+    }
+    if (act === "eco_review_reply") {
+      const text = ((document.getElementById("eco-reply-" + id) || {}).value || "").trim();
+      if (!text) return;
+      await apiFetch("/api/v1/reviews/" + id + "/reply", { body: { text } });
+      ECO.ready.growth = false; toast(t("eco.saved")); render(); return;
+    }
+    if (act === "eco_market_search") {
+      const q = ((document.getElementById("eco-q") || {}).value || "").trim();
+      ECO.market = null;
+      await ecoLoad("market", "/api/v1/public/market/search?q=" + encodeURIComponent(q) + "&limit=30");
+      render(); return;
+    }
+    if (act === "eco_market_cat") {
+      ECO.market = null;
+      await ecoLoad("market", "/api/v1/public/market/search?category=" + encodeURIComponent(id) + "&limit=30");
+      render(); return;
+    }
+    if (act === "eco_cart_add") {
+      ECO.cart[id] = (ECO.cart[id] || 0) + 1;
+      toast(t("eco.cart.added"));
+      return;
+    }
+    if (act === "eco_acc_ask") {
+      const q = ((document.getElementById("eco-question") || {}).value || "").trim();
+      if (q.length < 2) return;
+      ECO.answer = { answer: "…" }; render();
+      try { ECO.answer = await apiFetch("/api/v1/accountant/ask", { body: { question: q, period: "month" } }); }
+      catch (e) { ECO.answer = { answer: "⚠️ " + e.message }; }
+      render(); return;
+    }
+    if (act === "eco_exp_add") {
+      const amount = Number((document.getElementById("eco-exp-amount") || {}).value || 0);
+      const note = ((document.getElementById("eco-exp-note") || {}).value || "").trim();
+      if (!amount) return;
+      await apiFetch("/api/v1/accountant/expenses", { body: { amount, category: "other", note: note || null } });
+      ECO.ready.accountant = false; ECO.answer = null; render(); return;
+    }
+    if (act === "eco_exp_del") { await apiFetch("/api/v1/accountant/expenses/" + id, { method: "DELETE" }); ECO.ready.accountant = false; render(); return; }
+    if (act === "eco_shop_order") {
+      const cart = Object.keys(ECO.cart || {}).filter((k) => ECO.cart[k] > 0);
+      if (!cart.length) { toast(t("eco.cart.empty"), "warn"); return; }
+      const name = ((document.getElementById("shop-name") || {}).value || "").trim();
+      const phone = ((document.getElementById("shop-phone") || {}).value || "").trim();
+      const address = ((document.getElementById("shop-address") || {}).value || "").trim();
+      if (name.length < 2 || phone.length < 5) { toast(t("eco.cart.need"), "warn"); return; }
+      const res = await fetch(API_BASE + "/api/v1/public/stores/" + encodeURIComponent(ECO.shopSlug) + "/orders", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items: cart.map((pid) => ({ product_id: Number(pid), qty: ECO.cart[pid] })), name, phone, address: address || null, payment_method: "cash", delivery_method: "courier" })
+      });
+      const data = await res.json();
+      if (!res.ok) { toast((data.error && data.error.message) || "xato", "err"); return; }
+      ECO.cart = {};
+      toast(t("eco.cart.done", { code: data.order_code }));
+      render(); return;
+    }
+  } catch (e) {
+    toast((e && e.message) || "xato", "err");
+  }
+}
 
 /* ============================================================
    ✨ SAVRIX AI — bitta umumiy AI paneli (Macho #42142)
@@ -27085,6 +28555,7 @@ function setLang(code, clicked) {
   if (typeof __forceFull !== "undefined") __forceFull = true;
   /* butun ekran qayta chizilsa ham til tugmasi DOM'da qoladi: matn almashadi, kadr bo'shab qolmaydi */
   const paint = () => {
+    if (typeof ecoShopSlug === "function" && ecoShopSlug()) { render(true); return; }
     if (ui.authed) render(true); else renderAuth(true);
   };
   paint();
@@ -27169,6 +28640,18 @@ function toggleConnector(id) {
   if (!c) return;
   /* hali yozilmagan integratsiya «ulab» qo'yilmaydi — soxta holat chiqmasin */
   if (typeof connectorSoon === "function" && connectorSoon(c)) { toast(t("con.soon_toast", { name: c.name }), "warn"); return; }
+  /* 09-audit: haqiqiy hisobda «ulash/uzish» faqat qurilmada almashmaydi.
+     Telegram — haqiqiy bog'lanish oqimiga o'tadi, qolganlari hali API'siz. */
+  if (isLiveAccount()) {
+    if (id === "telegram") {
+      ui.setSection = "telegram";
+      if (typeof go === "function") go("settings"); else render();
+      toast(t("con.telegram_manage"));
+      return;
+    }
+    toast(t("con.live_unavailable", { name: c.name }), "warn");
+    return;
+  }
   c.connected = !c.connected;
   c.sync = c.connected ? "hozir" : "—";
   save();
@@ -27183,6 +28666,9 @@ function addConnector() {
   const key = (document.getElementById("cc-key") || {}).value || "";
   const note = (document.getElementById("cc-note") || {}).value || "";
   if (!name.trim() || !key.trim()) { toast(t("con.required"), "err"); return; }
+  /* 09-audit: haqiqiy hisobda URL+kalit hech narsaga ulanmaydi — soxta
+     «Ulangan» kartasi yaratmaymiz (avval faqat brauzerda qolardi). */
+  if (isLiveAccount()) { toast(t("con.custom_soon"), "warn"); return; }
   state.connectors.unshift({
     id: "custom_" + Date.now(), cat: cat, name: name.trim(),
     short: name.trim().slice(0, 2).toUpperCase(), color: "#0F766E",
@@ -27415,6 +28901,105 @@ function payPlan(id) {
 
 /* Yangi xodim: haqiqiy hisobda serverga yoziladi (u o'zi shu email bilan kiradi),
    demo rejimda qurilmadagi ro'yxatga qo'shiladi. */
+/* Mijoz kartasi: serverda /customers CRUD bor — 09-auditdan keyin UI ham shunga yozadi */
+async function saveCustomerDraft(el) {
+  const val = (id) => String((document.getElementById(id) || {}).value || "").trim();
+  const name = val("ce-name"), phone = val("ce-phone"), notes = val("ce-notes");
+  const id = (el && el.getAttribute("data-id")) || "";
+  if (!name) { toast(t("cust.need_name"), "err"); return; }
+  if (isLiveAccount()) {
+    try {
+      const body = { name: name, phone: phone || null, notes: notes || null };
+      if (id) await svxUpdateCustomer(id, body);
+      else await svxCreateCustomer(body);
+      closeModal();
+      await svxLoadCustomers();
+      toast(t("cust.saved"));
+    } catch (e) {
+      toast(e && e.message ? e.message : t("cust.err"), "err");
+    }
+    return;
+  }
+  state.customers = state.customers || [];
+  const found = id ? state.customers.find((c) => String(c.id) === String(id)) : null;
+  if (found) Object.assign(found, { name: name, phone: phone, notes: notes });
+  else state.customers.unshift({ id: "c" + Date.now(), name: name, phone: phone, notes: notes, points: 0, orderCount: 0, totalSpent: 0 });
+  save(); closeModal(); render();
+  toast(t("cust.saved"));
+}
+
+async function deleteCustomerById(el) {  const id = (el && el.getAttribute("data-id")) || "";
+  if (!id) { closeModal(); return; }
+  if (isLiveAccount()) {
+    try {
+      await svxDeleteCustomer(id);
+      closeModal();
+      await svxLoadCustomers();
+      toast(t("cust.deleted"));
+    } catch (e) {
+      toast(e && e.message ? e.message : t("cust.err"), "err");
+    }
+    return;
+  }
+  state.customers = (state.customers || []).filter((c) => String(c.id) !== String(id));
+  save(); closeModal(); render();
+  toast(t("cust.deleted"));
+}
+
+/* Filial kartasi: serverdagi /branches CRUD (09-audit) */
+async function saveBranchDraft(el) {
+  const val = (id) => String((document.getElementById(id) || {}).value || "").trim();
+  const name = val("br-name");
+  const id = (el && el.getAttribute("data-id")) || "";
+  if (!name) { toast(t("branch.need_name"), "err"); return; }
+  const mainEl = document.getElementById("br-main");
+  const body = {
+    name: name,
+    address: val("br-address") || null,
+    phone: val("br-phone") || null,
+    manager_name: val("br-manager") || null,
+    is_main: !!(mainEl && mainEl.checked)
+  };
+  if (isLiveAccount()) {
+    try {
+      if (id) await svxUpdateBranch(id, body);
+      else await svxCreateBranch(body);
+      closeModal();
+      await svxLoadBranches();
+      toast(t("branch.saved"));
+    } catch (e) {
+      toast(e && e.message ? e.message : t("branch.err"), "err");
+    }
+    return;
+  }
+  state.branches = state.branches || [];
+  const found = id ? state.branches.find((b) => String(b.id) === String(id)) : null;
+  const row = { id: found ? found.id : "br" + Date.now(), name: name, address: body.address || "", phone: body.phone || "", manager: body.manager_name || "", main: body.is_main, active: true };
+  if (body.is_main) state.branches.forEach((b) => { b.main = false; });
+  if (found) Object.assign(found, row); else state.branches.push(row);
+  save(); closeModal(); render();
+  toast(t("branch.saved"));
+}
+
+async function deleteBranchById(el) {
+  const id = (el && el.getAttribute("data-id")) || "";
+  if (!id) { closeModal(); return; }
+  if (isLiveAccount()) {
+    try {
+      await svxDeleteBranch(id);
+      closeModal();
+      await svxLoadBranches();
+      toast(t("branch.deleted"));
+    } catch (e) {
+      toast(e && e.message ? e.message : t("branch.err"), "err");
+    }
+    return;
+  }
+  state.branches = (state.branches || []).filter((b) => String(b.id) !== String(id));
+  save(); closeModal(); render();
+  toast(t("branch.deleted"));
+}
+
 async function addStaff() {
   if (!isStoreOwner()) { toast(t("plan.staff_locked"), "warn"); return; /* faqat do'kon egasi xodim qo'shadi */ }
   const val = (id) => String((document.getElementById(id) || {}).value || "").trim();
@@ -27545,6 +29130,8 @@ function saveNotifSettings() {
   if (cl) a.close = hhmm(cl.value, a.close || "20:00");
   a.nightDemo = on("ntf-night", !!a.nightDemo);
   save();
+  /* 09-audit: kam qoldiq chegarasi va signal kanallari serverda saqlanadi */
+  if (typeof svxPersistAiSettings === "function") svxPersistAiSettings();
   const closing = (ui.page === "settings" && !!ui.setSection);
   if (closing) ui.setSection = null;
   render();
@@ -27840,6 +29427,12 @@ function onClick(e) {
   if (act && act.indexOf("ob_") === 0) return;
   if (act === "modal_close" && el.classList.contains("modal-back") && e.target.closest(".modal")) return;
   if (el.tagName === "A") e.preventDefault();
+  /* 10–36-topshiriq sahifalari (O'sish / Bozor / Buxgalter / ommaviy do'kon) */
+  if (act && act.indexOf("eco_") === 0 && typeof ecoAct === "function") {
+    e.preventDefault();
+    ecoAct(act, el, e);
+    return;
+  }
 
   switch (act) {
     case "nav": {
@@ -28073,6 +29666,11 @@ function onClick(e) {
     case "stock_manage": closeModal(); go("products"); break;
     case "kpi_open": openModal(kpiModal(el.getAttribute("data-k"))); break;
     case "customer_open": openModal(customerModal(el.getAttribute("data-name"))); break;
+    case "cust_new": openModal(customerEditModal(null)); break;
+    case "cust_edit": openModal(customerEditModal(el.getAttribute("data-id"))); break;
+    case "cust_save": saveCustomerDraft(el); break;
+    case "cust_del": openModal(confirmCustomerDeleteModal(el.getAttribute("data-id"))); break;
+    case "cust_del_do": deleteCustomerById(el); break;
     case "cust_addr_edit":
       ui.addrEdit = el.getAttribute("data-name") || null;
       openModal(customerModal(ui.addrEdit));
@@ -28551,6 +30149,7 @@ function onClick(e) {
       const fee = parseInt((document.getElementById("no-fee") || {}).value || "0", 10);
       const status = (document.getElementById("no-status") || {}).value || "pending_payment";
       const customer = (document.getElementById("no-customer") || {}).value || "Mijoz";
+      const customerPhone = ((document.getElementById("no-phone") || {}).value || "").trim();
       const dlvType = (document.getElementById("no-dlvtype") || {}).value || "taxi";
       const addr = ((document.getElementById("no-address") || {}).value || "").trim();
       const found = variantById(vid);
@@ -28558,9 +30157,11 @@ function onClick(e) {
       if (typeof SVX !== "undefined" && SVX.live) {
         closeModal();
         svxCreateOrder({
-          customer: customer, customerPhone: "", channel: "instagram",
+          customer: customer, customerPhone: customerPhone, channel: "instagram",
           items: [{ pid: found.product.id, vid: vid, qty: qty }],
-          delivery: fee, discount: 0, paidNow: status !== "pending_payment",
+          /* 09-audit: «Qoralama» ham, «To'lov kutilmoqda» ham to'lanmagan boshlanadi;
+             ilgari draft tanlansa buyurtma darhol «to'langan» bo'lib qolardi. */
+          delivery: fee, discount: 0, paidNow: false,
           payMethod: "cash", deliveryType: dlvType, deliveryAddress: addr,
           note: "", wantStatus: status
         });
@@ -28745,6 +30346,11 @@ function onClick(e) {
     case "store_pick": applyStore(el.getAttribute("data-id")); break;
     case "store_del": ui.storeDelFrom = el.getAttribute("data-from") || "page"; openModal(confirmStoreDeleteModal(el.getAttribute("data-id"))); break;
     case "store_del_do": { const fid = el.getAttribute("data-id"); const from = ui.storeDelFrom || "page"; ui.storeDelFrom = null; deleteStore(fid, from); break; }
+    case "branch_add_open": openModal(branchEditModal(null)); break;
+    case "branch_edit": openModal(branchEditModal(el.getAttribute("data-id"))); break;
+    case "branch_save": saveBranchDraft(el); break;
+    case "branch_del": openModal(confirmBranchDeleteModal(el.getAttribute("data-id"))); break;
+    case "branch_del_do": deleteBranchById(el); break;
     case "store_new_open": openModal(storeNewModal()); break;
     case "store_new_submit": createStoreFromForm(); break;
     case "reset_demo": resetDemo(); break;
@@ -28752,10 +30358,16 @@ function onClick(e) {
     case "invite": openModal(inviteModal()); break;
     case "invite_submit": addMember(); break;
     /* xodimlar: qo'shish va o'chirish (faqat do'kon egasi) */
-    case "staff_add_open": ui.teamStore = null; openModal(staffAddModal()); break;
-    case "staff_add_submit": addStaff(); break;
+    case "staff_add_open": ui.teamStore = null; openModal(staffAddModal()); break;    case "staff_add_submit": addStaff(); break;
     case "staff_del": openModal(confirmStaffDeleteModal(el.getAttribute("data-id"))); break;
-    case "team_del": removeTeamMember(el.getAttribute("data-id")); break;
+    case "team_del": openModal(confirmTeamDeleteModal(el.getAttribute("data-id"), el.getAttribute("data-code"))); break;
+    case "team_del_do": {
+      const tid = el.getAttribute("data-id");
+      const tcode = el.getAttribute("data-code") || "";
+      closeModal();
+      removeTeamMember(tid, tcode || undefined);
+      break;
+    }
     /* tarif kartasidagi ℹ️ «Batafsil» (Macho #45744) */
     case "plan_info": openModal(planInfoModal(el.getAttribute("data-id"))); break;
     case "voice_info": openModal(voiceSoonModal(el.getAttribute("data-why"))); break;
@@ -28770,7 +30382,7 @@ function onClick(e) {
     /* shu do'kon xodimlari — do'kon kartasidan (Macho #45730) */
     case "store_team": openStoreTeam(el.getAttribute("data-code")); break;
     case "store_team_add": ui.teamStore = el.getAttribute("data-code"); openModal(staffAddModal()); break;
-    case "store_team_del": removeTeamMember(el.getAttribute("data-id"), el.getAttribute("data-code")); break;
+    case "store_team_del": openModal(confirmTeamDeleteModal(el.getAttribute("data-id"), el.getAttribute("data-code"))); break;
     case "staff_del_do": deleteStaff(el.getAttribute("data-id")); break;
     /* tarif to'lovi: karta, Payme, Click, Uzum Bank, Apple Pay, Google Pay */
     case "plan_pay": payPlan(el.getAttribute("data-id")); break;
@@ -28933,6 +30545,18 @@ function onClick(e) {
     case "store_link_copy": {
       copyText(el.getAttribute("data-copy") || "");
       toast(t("tg.link_copied"));
+      break;
+    }
+    /* Foyda va zarar (P&L): oy almashtirish yoki qayta o'qish */
+    case "adm_pnl_month": {
+      const p = ui.admin.pnl = ui.admin.pnl || {};
+      p.month = el.value || "";
+      p.loaded = false;
+      if (typeof svxAdminPnlReload === "function") svxAdminPnlReload(p.month);
+      break;
+    }
+    case "adm_pnl_reload": {
+      if (typeof svxAdminPnlReload === "function") svxAdminPnlReload();
       break;
     }
     /* ---------------- moliya (platforma kirim-chiqimi) ---------------- */
@@ -29842,6 +31466,13 @@ function onInput(e) {
     if (again) { again.focus(); try { again.setSelectionRange(el.value.length, el.value.length); } catch (err) {} }
     return;
   }
+  if (el.id === "cust-search") {
+    ui.custQuery = el.value;
+    render();
+    const again = document.getElementById("cust-search");
+    if (again) { again.focus(); try { again.setSelectionRange(el.value.length, el.value.length); } catch (err) {} }
+    return;
+  }
   if (el.id === "stock-search") {
     ui.stockQuery = el.value;
     refreshStock();
@@ -29950,7 +31581,9 @@ async function tgStartLink() {
     ui.tgWaiting = true;
     ui.tgLink = res.link;
     render();
-    toast(t("tg.opened"));
+    /* 09-audit: joriy oynani t.me ga olib ketmaymiz — havola kartada chiqadi,
+       foydalanuvchi uni bosadi va SAVRIX oynasi joyida qoladi. */
+    toast(t("tg.link_ready"), "", true);
     tgStopPoll();
     let tries = 0;
     TG_POLL = setInterval(async () => {
@@ -29967,7 +31600,7 @@ async function tgStartLink() {
         if (done) toast(t("tg.ok_toast"));
       }
     }, 3000);
-    try { window.location.href = res.link; } catch (e) { /* havola kartada qoladi */ }
+    /* havola `ui.tgLink` orqali kartada ko'rinadi (target=_blank) */
   } catch (e) {
     ui.tgWaiting = false;
     ui.tgLink = null;
@@ -30040,6 +31673,8 @@ function boot() {
   /* Tungi rejim qat'iy: qurilma mavzusi o'zgarsa ham ilova qorong'i qoladi */
   window.addEventListener("hashchange", () => {
     const raw = (location.hash || "").replace(/^#\/?/, "");
+    /* ommaviy do'kon sahifasi — login talab qilmaydi */
+    if (typeof ecoShopSlug === "function" && ecoShopSlug()) { ECO.shop = null; render(); return; }
     const adminTab = adminTabFromHash(raw);
     const p = canonPage(adminTab ? "admin" : raw);
     /* admin bo'limi manzil orqali o'zgardi: #/admin/stores → do'konlar */
