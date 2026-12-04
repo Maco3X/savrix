@@ -3713,6 +3713,19 @@ html[data-theme="dark"] .mini-tag.pos{background:var(--accent-soft);color:var(--
 .ana-table tbody tr:hover{background:var(--surface-2)}
 .ana-more{padding:var(--space-3) var(--space-4);font-size:10.5px;color:var(--ink-3);border-top:1px solid var(--line-soft)}
 
+/* ---- kengaytirilgan analitika qulfi (Biznes/Pro, 2026-12-04) ---- */
+.adv-lock .card-b{padding:var(--space-4)}
+.adv-lock-head{display:flex;gap:var(--space-3);align-items:flex-start;margin-bottom:var(--space-3)}
+.adv-lock-ic{width:42px;height:42px;flex:0 0 42px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--accent-soft),var(--surface-3));color:var(--accent-deep)}
+.adv-lock-head h2{font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin:0 0 3px}
+.adv-lock-head p{font-size:12px;line-height:1.55;color:var(--ink-3);margin:0;max-width:64ch}
+.adv-lock .pinfo-row{border:1px solid var(--line-soft);border-radius:12px;background:var(--surface-2)}
+.adv-lock .pinfo-row + .pinfo-row{margin-top:8px}
+.adv-lock-foot{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;
+  margin-top:var(--space-4);padding-top:var(--space-3);border-top:1px solid var(--line-soft)}
+.adv-lock-foot .tiny{flex:1;min-width:200px}
+
 /* ---- moslashuv: planshet va telefon ---- */
 @media (max-width:1180px){
   .pos-grid{grid-template-columns:minmax(0,1fr) 344px}
@@ -5112,51 +5125,14 @@ html.no-anim .page.anim-in,html.no-anim .page.anim-in *{animation:none!important
 .aimc-hero-t{min-width:0;flex:1 1 240px}
 .aimc-hero-t b{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.01em}
 .aimc-hero-t span{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px;line-height:1.4}
-.aimc-stats{display:flex;gap:16px;flex-wrap:wrap}
-.aimc-stats>div{min-width:58px}
-.aimc-stats em{display:block;font-style:normal;font-size:10.5px;color:var(--ink-3);font-weight:600}
-.aimc-stats b{display:block;font-size:17px;font-weight:750;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
-.aimc-stats b.amber{color:var(--warn)}
-.aimc-stats b.red{color:var(--danger)}
 
 .aimc-card{margin-top:0}
 .aimc-h{display:flex;align-items:center;gap:9px;min-width:0}
 .aimc-h h2{white-space:nowrap}
-.aimc-step{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-variant-numeric:tabular-nums;font-weight:750;flex:0 0 auto}
-
-.aimc-thread{max-height:290px;overflow-y:auto;overflow-x:hidden;padding:2px 2px 4px;display:flex;flex-direction:column-reverse;gap:12px;scrollbar-width:thin;overscroll-behavior:contain}
-.aimc-entry{display:flex;flex-direction:column;gap:10px;min-width:0}
-.aimc-msg{display:flex;gap:8px;align-items:flex-start;min-width:0}
-.aimc-msg.user{justify-content:flex-end;align-items:center}
-.aimc-av{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-4);color:var(--accent);flex:0 0 auto;margin-top:1px}
-.aimc-body{min-width:0;flex:0 1 auto;max-width:min(88%,620px);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.aimc-bub{font-size:12.5px;line-height:1.45;padding:8px 11px;border-radius:12px 12px 12px 4px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);word-break:break-word;max-width:100%}
-.aimc-msg.user .aimc-bub{background:var(--accent-soft);border-color:var(--accent-line);border-radius:12px 12px 4px 12px;max-width:min(80%,520px)}
-.aimc-bub.bad{border-color:var(--danger-line);background:var(--danger-soft)}
-.aimc-res{border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden;width:100%;max-width:100%}
-.aimc-row{display:flex;align-items:center;gap:10px;padding:6px 10px;font-size:11.5px;border-top:1px solid var(--line-soft);min-width:0}
-.aimc-row:first-child{border-top:0}
-.aimc-row>span{color:var(--ink-3);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.aimc-row>b{font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
-.aimc-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.aimc-time{font-size:10.5px;color:var(--ink-4);font-variant-numeric:tabular-nums;flex:0 0 auto}
-.aimc-ask{display:flex;gap:8px;flex-wrap:wrap}
-.aimc-ask .btn{flex:0 0 auto}
-.aimc-note{display:flex;gap:8px;flex-wrap:wrap}
-.aimc-note .btn{flex:0 0 auto}
-
-.aimc-quick{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0 9px}
-.aimc-chip{border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);font-size:11.5px;font-weight:600;
-  padding:6px 10px;border-radius:999px;cursor:pointer;transition:border-color .2s,color .2s,background .2s;max-width:100%;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.aimc-chip:hover{border-color:var(--accent-line);color:var(--ink);background:var(--accent-soft)}
-.aimc-compose{display:flex;gap:8px;align-items:center;min-width:0}
-.aimc-compose .input{flex:1 1 auto;min-width:0}
-.aimc-compose .btn{flex:0 0 auto;gap:6px}
-.aimc-hint{display:flex;gap:6px;align-items:flex-start;margin-top:8px;font-size:11px;color:var(--ink-4);line-height:1.4}
-.aimc-hint svg{flex:0 0 auto;margin-top:1px}
 
 .aimc-split{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:var(--space-4);margin-top:var(--space-4);align-items:start}
+/* «Harakatlar tarixi» olib tashlangach ruxsatlar kartasi butun kenglikda turadi (2026-12-04) */
+.aimc-split.single{grid-template-columns:minmax(0,1fr)}
 .aimc-legend{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .aimc-legend>span{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:var(--ink-3);
   padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2)}
@@ -5179,50 +5155,22 @@ html.no-anim .page.anim-in,html.no-anim .page.anim-in *{animation:none!important
 .aimc-pseg button.on.ask{background:var(--warn-soft);color:var(--warn)}
 .aimc-pseg button.on.never{background:var(--danger-soft);color:var(--danger)}
 
-.aimc-log{display:flex;flex-direction:column;max-height:330px;overflow-y:auto;scrollbar-width:thin}
-.aimc-lrow{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid var(--line-soft);min-width:0}
-.aimc-lrow:first-child{border-top:0;padding-top:2px}
-.aimc-ltime{font-size:10.5px;color:var(--ink-4);font-variant-numeric:tabular-nums;flex:0 0 auto;width:32px}
-.aimc-lcmd{flex:1 1 auto;min-width:0}
-.aimc-lcmd b{display:block;font-size:11.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.aimc-lcmd em{display:block;font-style:normal;font-size:10px;color:var(--ink-4);margin-top:1px}
-.aimc-lacts{display:flex;gap:4px;flex:0 0 auto}
-.aimc-ib{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;border:1px solid var(--line);
-  background:var(--surface-2);color:var(--ink-2);cursor:pointer;padding:0;transition:border-color .2s,color .2s,background .2s}
-.aimc-ib.ok{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft)}
-.aimc-ib.no{color:var(--danger);border-color:var(--danger-line);background:var(--danger-soft)}
 
 @media (max-width:900px){
   .aimc-split{grid-template-columns:minmax(0,1fr)}
-  .aimc-log{max-height:none}
 }
 @media (max-width:600px){
   .aimc-tabs{flex:1 1 100%;display:flex}
   .aimc-card > .card-h .chip{display:none}
   .aimc-tabs button{flex:1 1 0;padding:7px 4px;font-size:11.5px}
   .aimc-hero{padding:12px 13px;gap:11px}
-  .aimc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
-  .aimc-stats>div{min-width:0}
-  .aimc-stats em{font-size:10px;line-height:1.25}
-  .aimc-stats b{font-size:16px}
   .aimc-h h2{white-space:normal}
-  /* telefonda suhbat oynasi sahifani cho'zib yubormasin: oxirgi 2 buyruq ko'rinadi,
-     to'liq tarix quyida «Harakatlar tarixi»da */
-  .aimc-thread{max-height:none}
-  .aimc-thread > .aimc-entry:nth-child(n+3){display:none}
-  .aimc-body{max-width:calc(100% - 34px)}
-  .aimc-msg.user .aimc-bub{max-width:88%}
+  /* ruxsatlar kartasi telefonda: nom va tavsif to'liq qator, rejim tugmalari ostida */
   .aimc-prow{flex-wrap:wrap}
   .aimc-ptxt{flex:1 1 calc(100% - 36px)}
   .aimc-pseg{margin-left:36px}
   .aimc-pseg button{padding:6px 10px;font-size:10px}
-  .aimc-compose .btn span{display:none}
-  .aimc-compose .btn{padding:0 12px}
   .aimc-legend>span{font-size:10px;padding:3px 7px}
-  /* tasdiq kutayotgan qator: buyruq matni to'liq ko'rinadi, nishon va tugmalar pastki qatorga tushadi */
-  .aimc-lrow.act{flex-wrap:wrap;row-gap:6px}
-  .aimc-lrow.act .aimc-lcmd{flex:1 1 calc(100% - 42px)}
-  .aimc-lrow.act .chip{margin-left:41px}
 }
 
 /* ============================================================
@@ -7102,14 +7050,6 @@ const I18N = {
     "cust.kpi_spent": "Jami xarid", "cust.kpi_spent_foot": "Barcha buyurtmalar summasi",
     "cust.list_title": "Mijozlar ro'yxati", "cust.list_sub": "Xarid summasi bo'yicha tartiblangan",
     "more.customers_d": "{{n}} mijoz · aloqa va xarid tarixi",
-    "branch.title": "Filiallar", "branch.sub": "Har bir filialning o'z manzili va aloqasi",
-    "branch.add": "Filial qo'shish", "branch.empty": "Hozircha filial yo'q", "branch.no_addr": "Manzil kiritilmagan",
-    "branch.name": "Filial nomi", "branch.address": "Manzil", "branch.phone": "Telefon", "branch.manager": "Menejer",
-    "branch.main": "Asosiy filial", "branch.main_d": "Olib ketish va qoldiq shu filialdan hisoblanadi",
-    "branch.edit": "Filialni o'zgartirish", "branch.form_sub": "Nom majburiy; manzil va telefon ixtiyoriy.",
-    "branch.saved": "Filial saqlandi", "branch.deleted": "Filial o'chirildi", "branch.err": "Filialni saqlab bo'lmadi",
-    "branch.need_name": "Filial nomini kiriting",
-    "branch.del_title": "Filialni o'chirish", "branch.del_confirm": "{{name}} o'chiriladi. Bu amalni qaytarib bo'lmaydi.",
     "dlv.api_off": "API ulanmagan", "dlv.yandex_soon": "Yandex Delivery hali ulanmagan — tez kunda", "dlv.copy_addr": "Manzilni nusxalash", "dlv.live_hint": "Yandex API hali ulanmagan: tugma manzilni nusxalaydi — Yandex Go'da o'zingiz chaqiring.",
     "dlv.live_manual": "Manzil nusxalandi. Yandex Go'da chaqiring (taxminiy {{sum}}).",
     "con.telegram_manage": "Telegram sozlamalariga o'ting — bot u yerda bog'lanadi",
@@ -7247,7 +7187,7 @@ const I18N = {
     "page.orders.title": "Buyurtmalar", "page.orders.sub": "To'liq buyurtma holati va tarix",
     "page.payments.title": "To'lovlar", "page.payments.sub": "Karta, naqd va P2P to'lovlari tarixi",
     "page.delivery.title": "Yetkazib berish", "page.delivery.sub": "Yandex Go (taksi) orqali; Yandex Delivery — tez kunda",
-    "page.ai.title": "AI markazi", "page.ai.sub": "Buyruq, ruxsatlar va harakatlar tarixi",
+    "page.ai.title": "AI markazi", "page.ai.sub": "Ruxsatlar va agent sozlamalari",
     "page.connectors.title": "Integratsiyalar", "page.connectors.sub": "Kanallar, AI modellari va to'lov provayderlari",
     "page.settings.title": "Sozlamalar", "page.settings.sub": "Biznes profili, jamoa, rollar va tarif",
 
@@ -7907,7 +7847,7 @@ const I18N = {
     "dlv.done": "Yetkazildi",
     "dlv.section": "Yetkazib berish", "dlv.change_type": "Yetkazish turi",
     "dlv.pickup_point": "Olib ketish punkti", "dlv.self_pickup": "Xaridor do'kondan o'zi kelib olib ketadi",
-    "dlv.branch": "Filial", "dlv.ready_time": "Tayyor vaqti", "dlv.service": "Xizmat",
+    "dlv.pickup_at": "Olib ketish joyi", "dlv.ready_time": "Tayyor vaqti", "dlv.service": "Xizmat",
     "dlv.driver": "Haydovchi", "dlv.phone": "Telefon", "dlv.car": "Mashina", "dlv.plate": "Davlat raqami",
     "dlv.to": "Qayerga", "dlv.from": "Qayerdan", "dlv.save": "Yetkazishni saqlash",
     "dlv.saved": "Yetkazish ma'lumoti saqlandi", "dlv.pickup_line": "{{branch}} · {{time}} da olib ketadi",
@@ -8002,19 +7942,10 @@ const I18N = {
     "aic.tab.settings": "Agent sozlamalari",
     "aic.settings.sub": "Agent uslubi, tillari, bildirishnomalar va vositalari",
     "aic.hero.title": "AI Boshqaruv Markazi",
-    "aic.hero.sub": "Buyruq bering — AI darhol bajaradi yoki tasdiq so'raydi. Pul, qoldiq va hisobot backend hisob-kitobidan olinadi.",
-    "aic.stat.total": "Jami amallar",
-    "aic.stat.pending": "Tasdiq kutayotgan",
-    "aic.stat.blocked": "Bloklangan",
-    "aic.s1.title": "Buyruq va suhbat",
-    "aic.s1.sub": "Tabiiy tilda yozing — AI tushunadi va bajaradi",
-    "aic.s1.chip": "Command Center",
+    "aic.hero.sub": "AI agent qaysi amallarni o'zi bajarishini, qaysinisida sizdan ruxsat so'rashini shu yerda belgilaysiz. Har bir o'zgarish serverga darhol yoziladi.",
     "aic.s2.title": "Ruxsatlar",
     "aic.s2.sub": "Har bir amal turi uchun rejim — darhol kuchga kiradi",
     "aic.s2.chip": "ALLOW · ASK · NEVER",
-    "aic.s3.title": "Harakatlar tarixi",
-    "aic.s3.sub": "Bajarilgan, tasdiq kutayotgan va bloklangan amallar",
-    "aic.s3.chip": "Action Log",
     "aic.legend.allow": "ALLOW — avtomatik",
     "aic.legend.ask": "ASK — so'rab bajaradi",
     "aic.legend.never": "NEVER — taqiqlangan",
@@ -8033,70 +7964,7 @@ const I18N = {
     "aic.p.order_d": "Buyurtmani tasdiqlash va yetkazishni chaqirish",
     "aic.p.danger": "To'lov qaytarish / tovarni o'chirish",
     "aic.p.danger_d": "Pul qaytarish va tovarni o'chirish — eng xavfli amallar",
-    "aic.ph": "Buyruq yozing — masalan: «Bugungi savdo qancha?»",
-    "aic.send": "Yuborish",
-    "aic.hint": "AI faqat ruxsat berilgan amallarni bajaradi; har bir amal tarixga yoziladi.",
-    "aic.q.report": "Bugungi savdo qancha?",
-    "aic.q.low": "Kam qolgan tovarlar",
-    "aic.q.orders": "Oxirgi buyurtmalar",
-    "aic.q.stock": "iPhone 15 128GB ga +5 ta qo'sh",
-    "aic.q.disc": "iPhone 15 128GB ga 10% chegirma",
-    "aic.q.del": "AirPods Pro 2 ni o'chir",
-    "aic.confirm": "Tasdiqlash",
-    "aic.reject": "Bekor qilish",
-    "aic.open_delivery": "Yetkazish sahifasini ochish",
-    "aic.st.done": "Bajarildi",
-    "aic.st.confirmed": "Tasdiqlandi",
-    "aic.st.pending": "Tasdiq kutilyapti",
-    "aic.st.blocked": "Bloklandi",
-    "aic.st.cancelled": "Bekor qilindi",
-    "aic.cat.view": "Hisobot",
-    "aic.cat.reply": "Javob",
-    "aic.cat.stockin": "Kirim",
-    "aic.cat.price": "Narx",
-    "aic.cat.order": "Buyurtma",
-    "aic.cat.danger": "Xavfli",
-    "aic.k.rev": "Bugungi oborot",
-    "aic.k.orders": "Buyurtmalar",
-    "aic.k.pending": "To'lov kutilmoqda",
-    "aic.k.price": "Narxi",
-    "aic.k.avail": "Mavjud",
-    "aic.k.stock": "Qoldiq",
-    "aic.k.old": "Avvalgi narx",
-    "aic.k.new": "Yangi narx",
-    "aic.k.pct": "Chegirma",
-    "aic.k.num": "Buyurtma",
-    "aic.k.customer": "Mijoz",
-    "aic.k.total": "Jami",
-    "aic.pcs": "dona",
-    "aic.r.report": "Bugungi savdo — {{rev}}. {{orders}} ta buyurtma, {{pending}} ta to'lov kutilmoqda.",
-    "aic.r.low": "{{n}} ta variantda qoldiq kam yoki tugagan — ro'yxati quyida.",
-    "aic.r.low0": "Hozircha kam qolgan variant yo'q — barcha qoldiq yetarli.",
-    "aic.r.orders": "Oxirgi {{n}} ta buyurtma.",
-    "aic.r.product": "{{name}} — narxi {{price}}, mavjud {{avail}} dona.",
-    "aic.r.stockin_ask": "{{name}} · {{variant}}: {{from}} → {{to}} dona. Kirim qo'shilsinmi?",
-    "aic.r.stockin_done": "{{name}} · {{variant}}: {{from}} → {{to}} dona. Kirim jurnaliga yozildi.",
-    "aic.r.price_ask": "{{name}}: {{from}} → {{to}} ({{pct}}% chegirma). Tasdiqlasangiz qo'llayman.",
-    "aic.r.price_done": "{{name}} yangi narxi — {{to}}.",
-    "aic.r.order_ask": "{{num}} · {{customer}} — {{total}}. Tasdiqlasangiz buyurtma «To'langan» holatiga o'tadi.",
-    "aic.r.order_done": "{{num}} buyurtmasi tasdiqlandi.",
-    "aic.r.order_already": "{{num}} allaqachon «{{status}}» holatida — o'zgartirish kerak emas.",
-    "aic.r.cancel_ask": "{{num}} · {{customer}} — bekor qilinsinmi? Band qilingan qoldiq bo'shaydi.",
-    "aic.r.cancel_done": "{{num}} bekor qilindi, qoldiq qaytarildi.",
-    "aic.r.courier": "{{num}} uchun yetkazish tayyorlandi — sahifada Yandex Delivery yoki taksi tanlanadi.",
-    "aic.r.deleted": "{{name}} o'chirildi.",
-    "aic.r.refunded": "{{num}} bo'yicha {{amount}} qaytarildi.",
-    "aic.r.blocked": "Bu amal «NEVER» rejimida — AI bajarmaydi: {{what}}. Ruxsatlar bo'limida o'zgartirishingiz mumkin.",
-    "aic.r.gone": "Amalni bajarib bo'lmadi — yozuv topilmadi yoki allaqachon o'zgargan.",
-    "aic.r.help": "Buyruqni tushunmadim. Masalan: «Bugungi savdo qancha?», «Kam qolgan tovarlar», «iPhone 15 128GB ga +5 ta qo'sh».",
-    "aic.empty": "Hali amal yo'q — yuqorida buyruq yozib ko'ring.",
-    "aic.done_toast": "AI amalni bajardi",
-    "aic.pending_toast": "Tasdiq so'ralmoqda",
-    "aic.confirm_toast": "Amal tasdiqlandi",
-    "aic.cancel_toast": "Amal bekor qilindi",
-    "aic.block_toast": "Amal bloklandi — NEVER",
     "aic.perm_saved": "{{name}} — {{mode}}",
-    "aic.w.refund": "to'lovni qaytarish",
 
     "con.title": "Ulanishlar", "con.sub": "Messenjer kanallari — buyurtmalar shu yerdan keladi",
     "con.search": "Integratsiya qidirish...", "con.add": "Maxsus qo'shish",
@@ -8141,7 +8009,7 @@ const I18N = {
     "set.role.warehouse_d": "Mahsulot va buyurtma tayyorlash",
     "set.role.courier_d": "Faqat biriktirilgan jo'natmalar",
     "store.title": "Do'konlar", "store.sub": "Har bir do'konning statistikasi alohida",
-    "store.current": "Joriy", "store.switch": "O'tish", "store.kind.store": "Yangi do'kon", "store.kind.branch": "Filial",
+    "store.current": "Joriy", "store.switch": "O'tish", "store.kind.store": "Do'kon",
     "store.add": "Yangi do'kon qo'shish", "store.new_title": "Yangi do'kon",
     "store.new_sub": "Nomi, turi, shahri va manzilini kiriting", "store.name": "Nomi", "store.kind": "Turi",
     "store.city": "Viloyat / shahar", "store.address": "Manzil", "store.create": "Qo'shish",
@@ -8161,11 +8029,11 @@ const I18N = {
     "store.delete_current": "Bu joriy do'kon — o'chirilgach birinchi qolgan do'konga o'tiladi.",
     "store.delete_min": "Kamida bitta do'kon qolishi kerak",
     "store.deleted": "{{name}} o'chirildi", "store.deleted_switch": "{{name}} o'chirildi · {{next}} tanlandi",
-    "store.need_name": "Do'kon nomini kiriting", "store.mine": "Do'konlarim", "store.mine_sub": "Almashtirish uchun do'konni tanlang; filiallar alohida kartada",
+    "store.need_name": "Do'kon nomini kiriting", "store.mine": "Do'konlarim", "store.mine_sub": "Almashtirish uchun do'konni tanlang",
     "set.upgrade_title": "Tarif va balans", "set.upgrade_sub": "Ko'proq AI javob, kanallar va imkoniyatlar",
     "set.upgrade_btn": "Tarifni yangilash / Balans to'ldirish", "set.group.account": "Hisob va ilova",
     "set.group.system": "Jamoa va tizim", "set.row.profile": "Biznes profili", "set.row.profile_d": "Do'kon nomi, shahar, manzil, operator kontakti",
-    "set.row.stores": "Do'konlar va filiallar", "set.row.stores_d": "Ro'yxat, almashtirish, yangi filial",
+    "set.row.stores": "Do'konlar", "set.row.stores_d": "Ro'yxat, almashtirish, yangi do'kon",
     "set.row.billing": "Tarif va balans", "set.row.billing_d": "Oylik limit, qo'shimcha paketlar va tariflar",
     "set.row.notif": "Bildirishnomalar", "set.row.notif_d": "Limit, soxta chek va yangi buyurtma signallari",
     "set.row.telegram": "Telegram", "set.row.telegram_d": "Mini App, bildirishnomalar va botda to'lov",
@@ -8580,14 +8448,6 @@ const I18N = {
     "cust.kpi_spent": "Total spent", "cust.kpi_spent_foot": "Sum of all orders",
     "cust.list_title": "Customer list", "cust.list_sub": "Sorted by total spent",
     "more.customers_d": "{{n}} customers · contacts and history",
-    "branch.title": "Branches", "branch.sub": "Each branch keeps its own address and contact",
-    "branch.add": "Add branch", "branch.empty": "No branches yet", "branch.no_addr": "No address yet",
-    "branch.name": "Branch name", "branch.address": "Address", "branch.phone": "Phone", "branch.manager": "Manager",
-    "branch.main": "Main branch", "branch.main_d": "Pickup and stock are calculated from this branch",
-    "branch.edit": "Edit branch", "branch.form_sub": "Name is required; address and phone are optional.",
-    "branch.saved": "Branch saved", "branch.deleted": "Branch deleted", "branch.err": "Could not save the branch",
-    "branch.need_name": "Enter the branch name",
-    "branch.del_title": "Delete branch", "branch.del_confirm": "{{name}} will be deleted. This cannot be undone.",
     "dlv.api_off": "API not connected", "dlv.yandex_soon": "Yandex Delivery is not connected yet — coming soon", "dlv.copy_addr": "Copy address", "dlv.live_hint": "Yandex API is not connected yet: the button copies the address — order in Yandex Go yourself.",
     "dlv.live_manual": "Address copied. Order in Yandex Go (approx. {{sum}}).",
     "con.telegram_manage": "Opening Telegram settings — the bot is linked there",
@@ -8725,7 +8585,7 @@ const I18N = {
     "page.orders.title": "Orders", "page.orders.sub": "Full order lifecycle and history",
     "page.payments.title": "Payments", "page.payments.sub": "Card, cash and P2P payment history",
     "page.delivery.title": "Delivery", "page.delivery.sub": "Via Yandex Go (taxi); Yandex Delivery — coming soon",
-    "page.ai.title": "AI Center", "page.ai.sub": "Commands, permissions and action history",
+    "page.ai.title": "AI Center", "page.ai.sub": "Permissions and agent settings",
     "page.connectors.title": "Integrations", "page.connectors.sub": "Channels, AI models and payment providers",
     "page.settings.title": "Settings", "page.settings.sub": "Business profile, team, roles and plan",
 
@@ -9384,7 +9244,7 @@ const I18N = {
     "dlv.done": "Delivered",
     "dlv.section": "Delivery", "dlv.change_type": "Delivery method",
     "dlv.pickup_point": "Pickup point", "dlv.self_pickup": "The customer picks the order up at the store",
-    "dlv.branch": "Branch", "dlv.ready_time": "Ready at", "dlv.service": "Service",
+    "dlv.pickup_at": "Pickup point", "dlv.ready_time": "Ready at", "dlv.service": "Service",
     "dlv.driver": "Driver", "dlv.phone": "Phone", "dlv.car": "Car", "dlv.plate": "Plate",
     "dlv.to": "To", "dlv.from": "From", "dlv.save": "Save delivery",
     "dlv.saved": "Delivery details saved", "dlv.pickup_line": "{{branch}} · picks up at {{time}}",
@@ -9478,19 +9338,10 @@ const I18N = {
     "aic.tab.settings": "Agent settings",
     "aic.settings.sub": "Agent tone, languages, notifications and tools",
     "aic.hero.title": "AI Control Center",
-    "aic.hero.sub": "Give a command — the AI runs it at once or asks for approval. Money, stock and reports come from backend calculations.",
-    "aic.stat.total": "Total actions",
-    "aic.stat.pending": "Awaiting approval",
-    "aic.stat.blocked": "Blocked",
-    "aic.s1.title": "Command and chat",
-    "aic.s1.sub": "Type in plain language — the AI understands and acts",
-    "aic.s1.chip": "Command Center",
+    "aic.hero.sub": "Here you decide which actions the AI agent performs on its own and which need your approval. Every change is saved to the server at once.",
     "aic.s2.title": "Permissions",
     "aic.s2.sub": "A mode for every kind of action — takes effect at once",
     "aic.s2.chip": "ALLOW · ASK · NEVER",
-    "aic.s3.title": "Action history",
-    "aic.s3.sub": "Actions performed, awaiting approval and blocked",
-    "aic.s3.chip": "Action Log",
     "aic.legend.allow": "ALLOW — automatic",
     "aic.legend.ask": "ASK — asks first",
     "aic.legend.never": "NEVER — forbidden",
@@ -9509,70 +9360,7 @@ const I18N = {
     "aic.p.order_d": "Confirm an order and call delivery",
     "aic.p.danger": "Refunds / deleting products",
     "aic.p.danger_d": "Returning money and deleting a product — the riskiest actions",
-    "aic.ph": "Type a command — e.g. “How much did I sell today?”",
-    "aic.send": "Send",
-    "aic.hint": "The AI only performs permitted actions; every action is written to the history.",
-    "aic.q.report": "How much did I sell today?",
-    "aic.q.low": "Low stock items",
-    "aic.q.orders": "Recent orders",
-    "aic.q.stock": "Add 5 to iPhone 15 128GB",
-    "aic.q.disc": "Give 10% discount on iPhone 15 128GB",
-    "aic.q.del": "Delete AirPods Pro 2",
-    "aic.confirm": "Approve",
-    "aic.reject": "Cancel",
-    "aic.open_delivery": "Open the delivery page",
-    "aic.st.done": "Done",
-    "aic.st.confirmed": "Approved",
-    "aic.st.pending": "Awaiting approval",
-    "aic.st.blocked": "Blocked",
-    "aic.st.cancelled": "Cancelled",
-    "aic.cat.view": "Report",
-    "aic.cat.reply": "Reply",
-    "aic.cat.stockin": "Stock in",
-    "aic.cat.price": "Price",
-    "aic.cat.order": "Order",
-    "aic.cat.danger": "Risky",
-    "aic.k.rev": "Revenue today",
-    "aic.k.orders": "Orders",
-    "aic.k.pending": "Awaiting payment",
-    "aic.k.price": "Price",
-    "aic.k.avail": "Available",
-    "aic.k.stock": "On hand",
-    "aic.k.old": "Previous price",
-    "aic.k.new": "New price",
-    "aic.k.pct": "Discount",
-    "aic.k.num": "Order",
-    "aic.k.customer": "Customer",
-    "aic.k.total": "Total",
-    "aic.pcs": "pcs",
-    "aic.r.report": "Sales today — {{rev}}. {{orders}} orders, {{pending}} awaiting payment.",
-    "aic.r.low": "{{n}} variants are low or out of stock — listed below.",
-    "aic.r.low0": "No low-stock variants right now — every quantity is sufficient.",
-    "aic.r.orders": "The last {{n}} orders.",
-    "aic.r.product": "{{name}} — price {{price}}, {{avail}} pcs available.",
-    "aic.r.stockin_ask": "{{name}} · {{variant}}: {{from}} → {{to}} pcs. Receive this stock?",
-    "aic.r.stockin_done": "{{name}} · {{variant}}: {{from}} → {{to}} pcs. Written to the stock journal.",
-    "aic.r.price_ask": "{{name}}: {{from}} → {{to}} ({{pct}}% off). I'll apply it once you approve.",
-    "aic.r.price_done": "{{name}} new price — {{to}}.",
-    "aic.r.order_ask": "{{num}} · {{customer}} — {{total}}. Approving moves the order to Paid.",
-    "aic.r.order_done": "Order {{num}} approved.",
-    "aic.r.order_already": "{{num}} is already “{{status}}” — nothing to change.",
-    "aic.r.cancel_ask": "{{num}} · {{customer}} — cancel it? The reserved stock is released.",
-    "aic.r.cancel_done": "{{num}} cancelled, stock returned.",
-    "aic.r.courier": "Delivery prepared for {{num}} — choose Yandex Delivery or a taxi on the page.",
-    "aic.r.deleted": "{{name}} deleted.",
-    "aic.r.refunded": "{{amount}} refunded for {{num}}.",
-    "aic.r.blocked": "This action is set to NEVER — the AI will not do it: {{what}}. You can change it in Permissions.",
-    "aic.r.gone": "The action could not be completed — the record was not found or has already changed.",
-    "aic.r.help": "I didn't catch that. For example: “Sales today”, “Low stock items”, “Add 5 to iPhone 15 128GB”.",
-    "aic.empty": "No actions yet — type a command above.",
-    "aic.done_toast": "The AI performed the action",
-    "aic.pending_toast": "Approval requested",
-    "aic.confirm_toast": "Action approved",
-    "aic.cancel_toast": "Action cancelled",
-    "aic.block_toast": "Action blocked — NEVER",
     "aic.perm_saved": "{{name}} — {{mode}}",
-    "aic.w.refund": "a refund",
 
     "con.title": "Connections", "con.sub": "Messaging channels — where your orders come from",
     "con.search": "Search integrations...", "con.add": "Add custom",
@@ -9617,7 +9405,7 @@ const I18N = {
     "set.role.warehouse_d": "Products and order preparation",
     "set.role.courier_d": "Only assigned dispatches",
     "store.title": "Stores", "store.sub": "Every store keeps its own statistics",
-    "store.current": "Current", "store.switch": "Switch", "store.kind.store": "New store", "store.kind.branch": "Branch",
+    "store.current": "Current", "store.switch": "Switch", "store.kind.store": "Store",
     "store.add": "Add store", "store.new_title": "New store",
     "store.new_sub": "Enter the name, type, city and address", "store.name": "Name", "store.kind": "Type",
     "store.city": "Region / city", "store.address": "Address", "store.create": "Add",
@@ -9636,11 +9424,11 @@ const I18N = {
     "store.delete_current": "This is the current store — after deleting, the first remaining store is selected.",
     "store.delete_min": "At least one store must remain",
     "store.deleted": "{{name}} deleted", "store.deleted_switch": "{{name}} deleted · {{next}} selected",
-    "store.need_name": "Enter the store name", "store.mine": "My stores", "store.mine_sub": "Pick a store to switch; branches have their own card",
+    "store.need_name": "Enter the store name", "store.mine": "My stores", "store.mine_sub": "Pick a store to switch",
     "set.upgrade_title": "Plan & balance", "set.upgrade_sub": "More AI replies, channels and capabilities",
     "set.upgrade_btn": "Upgrade plan / Top up balance", "set.group.account": "Account and app",
     "set.group.system": "Team and system", "set.row.profile": "Business profile", "set.row.profile_d": "Store name, city, address, operator contact",
-    "set.row.stores": "Stores and branches", "set.row.stores_d": "List, switch, add a branch",
+    "set.row.stores": "Stores", "set.row.stores_d": "List, switch, add a store",
     "set.row.billing": "Plan and balance", "set.row.billing_d": "Monthly limit, add-on packs and plans",
     "set.row.notif": "Notifications", "set.row.notif_d": "Limit, fake receipt and new order alerts",
     "set.row.telegram": "Telegram", "set.row.telegram_d": "Mini App, notifications and payment in the bot",
@@ -10055,14 +9843,6 @@ const I18N = {
     "cust.kpi_spent": "Всего покупок", "cust.kpi_spent_foot": "Сумма всех заказов",
     "cust.list_title": "Список клиентов", "cust.list_sub": "Сортировка по сумме покупок",
     "more.customers_d": "{{n}} клиентов · контакты и история",
-    "branch.title": "Филиалы", "branch.sub": "У каждого филиала свой адрес и контакт",
-    "branch.add": "Добавить филиал", "branch.empty": "Филиалов пока нет", "branch.no_addr": "Адрес не указан",
-    "branch.name": "Название филиала", "branch.address": "Адрес", "branch.phone": "Телефон", "branch.manager": "Менеджер",
-    "branch.main": "Основной филиал", "branch.main_d": "Самовывоз и остаток считаются по этому филиалу",
-    "branch.edit": "Изменить филиал", "branch.form_sub": "Название обязательно; адрес и телефон — по желанию.",
-    "branch.saved": "Филиал сохранён", "branch.deleted": "Филиал удалён", "branch.err": "Не удалось сохранить филиал",
-    "branch.need_name": "Введите название филиала",
-    "branch.del_title": "Удалить филиал", "branch.del_confirm": "{{name}} будет удалён. Это действие нельзя отменить.",
     "dlv.api_off": "API не подключён", "dlv.yandex_soon": "Yandex Delivery пока не подключён — скоро", "dlv.copy_addr": "Скопировать адрес", "dlv.live_hint": "API Yandex пока не подключён: кнопка копирует адрес — закажите в Yandex Go сами.",
     "dlv.live_manual": "Адрес скопирован. Закажите в Yandex Go (примерно {{sum}}).",
     "con.telegram_manage": "Открываем настройки Telegram — бот подключается там",
@@ -10200,7 +9980,7 @@ const I18N = {
     "page.orders.title": "Заказы", "page.orders.sub": "Полный жизненный цикл заказа",
     "page.payments.title": "Платежи", "page.payments.sub": "История оплат картой, наличными и P2P",
     "page.delivery.title": "Доставка", "page.delivery.sub": "Через Yandex Go (такси); Yandex Delivery — скоро",
-    "page.ai.title": "Центр AI", "page.ai.sub": "Команды, права и история действий",
+    "page.ai.title": "Центр AI", "page.ai.sub": "Права и настройки агента",
     "page.connectors.title": "Интеграции", "page.connectors.sub": "Каналы, AI-модели и платёжные провайдеры",
     "page.settings.title": "Настройки", "page.settings.sub": "Профиль бизнеса, команда, роли и тариф",
 
@@ -10860,7 +10640,7 @@ const I18N = {
     "dlv.done": "Доставлено",
     "dlv.section": "Доставка", "dlv.change_type": "Способ доставки",
     "dlv.pickup_point": "Пункт самовывоза", "dlv.self_pickup": "Клиент сам забирает заказ из магазина",
-    "dlv.branch": "Филиал", "dlv.ready_time": "Готово к", "dlv.service": "Служба",
+    "dlv.pickup_at": "Место самовывоза", "dlv.ready_time": "Готово к", "dlv.service": "Служба",
     "dlv.driver": "Водитель", "dlv.phone": "Телефон", "dlv.car": "Машина", "dlv.plate": "Госномер",
     "dlv.to": "Куда", "dlv.from": "Откуда", "dlv.save": "Сохранить доставку",
     "dlv.saved": "Данные доставки сохранены", "dlv.pickup_line": "{{branch}} · заберёт в {{time}}",
@@ -10954,19 +10734,10 @@ const I18N = {
     "aic.tab.settings": "Настройки агента",
     "aic.settings.sub": "Стиль агента, языки, уведомления и инструменты",
     "aic.hero.title": "Центр управления AI",
-    "aic.hero.sub": "Дайте команду — AI выполнит её сразу или спросит подтверждение. Деньги, остатки и отчёты берутся из расчётов бэкенда.",
-    "aic.stat.total": "Всего действий",
-    "aic.stat.pending": "Ждут подтверждения",
-    "aic.stat.blocked": "Заблокировано",
-    "aic.s1.title": "Команда и диалог",
-    "aic.s1.sub": "Пишите обычным языком — AI поймёт и выполнит",
-    "aic.s1.chip": "Command Center",
+    "aic.hero.sub": "Здесь вы решаете, какие действия AI-агент выполняет сам, а для каких спрашивает разрешение. Каждое изменение сразу сохраняется на сервере.",
     "aic.s2.title": "Права",
     "aic.s2.sub": "Режим для каждого типа действий — действует сразу",
     "aic.s2.chip": "ALLOW · ASK · NEVER",
-    "aic.s3.title": "История действий",
-    "aic.s3.sub": "Выполненные, ожидающие подтверждения и заблокированные",
-    "aic.s3.chip": "Action Log",
     "aic.legend.allow": "ALLOW — автоматически",
     "aic.legend.ask": "ASK — спросит",
     "aic.legend.never": "NEVER — запрещено",
@@ -10985,70 +10756,7 @@ const I18N = {
     "aic.p.order_d": "Подтвердить заказ и вызвать доставку",
     "aic.p.danger": "Возврат денег / удаление товара",
     "aic.p.danger_d": "Возврат денег и удаление товара — самые рискованные действия",
-    "aic.ph": "Напишите команду — например: «Сколько я продал сегодня?»",
-    "aic.send": "Отправить",
-    "aic.hint": "AI выполняет только разрешённые действия; каждое действие пишется в историю.",
-    "aic.q.report": "Сколько я продал сегодня?",
-    "aic.q.low": "Товары на исходе",
-    "aic.q.orders": "Последние заказы",
-    "aic.q.stock": "Добавить 5 к iPhone 15 128GB",
-    "aic.q.disc": "Скидка 10% на iPhone 15 128GB",
-    "aic.q.del": "Удалить AirPods Pro 2",
-    "aic.confirm": "Подтвердить",
-    "aic.reject": "Отменить",
-    "aic.open_delivery": "Открыть страницу доставки",
-    "aic.st.done": "Выполнено",
-    "aic.st.confirmed": "Подтверждено",
-    "aic.st.pending": "Ждёт подтверждения",
-    "aic.st.blocked": "Заблокировано",
-    "aic.st.cancelled": "Отменено",
-    "aic.cat.view": "Отчёт",
-    "aic.cat.reply": "Ответ",
-    "aic.cat.stockin": "Приход",
-    "aic.cat.price": "Цена",
-    "aic.cat.order": "Заказ",
-    "aic.cat.danger": "Риск",
-    "aic.k.rev": "Оборот за сегодня",
-    "aic.k.orders": "Заказы",
-    "aic.k.pending": "Ожидают оплаты",
-    "aic.k.price": "Цена",
-    "aic.k.avail": "Доступно",
-    "aic.k.stock": "Остаток",
-    "aic.k.old": "Прежняя цена",
-    "aic.k.new": "Новая цена",
-    "aic.k.pct": "Скидка",
-    "aic.k.num": "Заказ",
-    "aic.k.customer": "Клиент",
-    "aic.k.total": "Итого",
-    "aic.pcs": "шт",
-    "aic.r.report": "Продажи сегодня — {{rev}}. Заказов: {{orders}}, ожидают оплаты: {{pending}}.",
-    "aic.r.low": "Мало или нет в наличии у {{n}} вариантов — список ниже.",
-    "aic.r.low0": "Сейчас нет вариантов с малым остатком — запасов достаточно.",
-    "aic.r.orders": "Последние заказы: {{n}}.",
-    "aic.r.product": "{{name}} — цена {{price}}, доступно {{avail}} шт.",
-    "aic.r.stockin_ask": "{{name}} · {{variant}}: {{from}} → {{to}} шт. Добавить приход?",
-    "aic.r.stockin_done": "{{name}} · {{variant}}: {{from}} → {{to}} шт. Записано в журнал прихода.",
-    "aic.r.price_ask": "{{name}}: {{from}} → {{to}} (скидка {{pct}}%). Применю после подтверждения.",
-    "aic.r.price_done": "{{name}} новая цена — {{to}}.",
-    "aic.r.order_ask": "{{num}} · {{customer}} — {{total}}. После подтверждения заказ перейдёт в «Оплачен».",
-    "aic.r.order_done": "Заказ {{num}} подтверждён.",
-    "aic.r.order_already": "{{num}} уже в статусе «{{status}}» — менять нечего.",
-    "aic.r.cancel_ask": "{{num}} · {{customer}} — отменить? Резерв остатка освободится.",
-    "aic.r.cancel_done": "{{num}} отменён, остаток возвращён.",
-    "aic.r.courier": "Доставка для {{num}} подготовлена — выберите Yandex Delivery или такси на странице.",
-    "aic.r.deleted": "{{name}} удалён.",
-    "aic.r.refunded": "По {{num}} возвращено {{amount}}.",
-    "aic.r.blocked": "Это действие в режиме NEVER — AI его не выполнит: {{what}}. Изменить можно в разделе «Права».",
-    "aic.r.gone": "Действие не выполнено — запись не найдена или уже изменилась.",
-    "aic.r.help": "Не понял команду. Например: «Продажи сегодня», «Товары на исходе», «Добавить 5 к iPhone 15 128GB».",
-    "aic.empty": "Действий пока нет — введите команду выше.",
-    "aic.done_toast": "AI выполнил действие",
-    "aic.pending_toast": "Запрошено подтверждение",
-    "aic.confirm_toast": "Действие подтверждено",
-    "aic.cancel_toast": "Действие отменено",
-    "aic.block_toast": "Действие заблокировано — NEVER",
     "aic.perm_saved": "{{name}} — {{mode}}",
-    "aic.w.refund": "возврат платежа",
 
     "con.title": "Подключения", "con.sub": "Каналы сообщений — откуда приходят заказы",
     "con.search": "Поиск интеграций...", "con.add": "Добавить своё",
@@ -11093,7 +10801,7 @@ const I18N = {
     "set.role.warehouse_d": "Товары и сборка заказов",
     "set.role.courier_d": "Только назначенные отправления",
     "store.title": "Магазины", "store.sub": "У каждого магазина своя статистика",
-    "store.current": "Текущий", "store.switch": "Перейти", "store.kind.store": "Новый магазин", "store.kind.branch": "Филиал",
+    "store.current": "Текущий", "store.switch": "Перейти", "store.kind.store": "Магазин",
     "store.add": "Добавить магазин", "store.new_title": "Новый магазин",
     "store.new_sub": "Укажите название, тип, город и адрес", "store.name": "Название", "store.kind": "Тип",
     "store.city": "Область / город", "store.address": "Адрес", "store.create": "Добавить",
@@ -11695,9 +11403,9 @@ Object.assign(I18N.uz, {
   "plan.info_btn": "Batafsil",
   "plan.info_title": "{{plan}} tarifi — sodda tilda",
   "plan.info.per_month": "Oyiga {{n}} ta AI javob",
-  "plan.info.stores.start": "2 tagacha filial yoki do'konni bitta hisobdan boshqarasiz",
-  "plan.info.stores.business": "3 tagacha filial yoki do'konni bitta hisobdan boshqarasiz",
-  "plan.info.stores.pro": "5 tagacha filial yoki do'konni bitta hisobdan boshqarasiz",
+  "plan.info.stores.start": "2 tagacha do'konni bitta hisobdan boshqarasiz",
+  "plan.info.stores.business": "3 tagacha do'konni bitta hisobdan boshqarasiz",
+  "plan.info.stores.pro": "5 tagacha do'konni bitta hisobdan boshqarasiz",
   "plan.info.products.start": "Omborga 200 tagacha mahsulot joylab, qoldiqni jonli kuzatasiz",
   "plan.info.products.business": "Omborga 700 tagacha mahsulot joylab, qoldiqni jonli kuzatasiz",
   "plan.info.products.pro": "Cheksiz mahsulot va variantlar — o'lcham, rang va model cheklovisiz",
@@ -11756,9 +11464,9 @@ Object.assign(I18N.en, {
   "plan.info_btn": "Details",
   "plan.info_title": "The {{plan}} plan, in plain words",
   "plan.info.per_month": "{{n}} AI replies a month",
-  "plan.info.stores.start": "Up to 2 branches or stores from one account",
-  "plan.info.stores.business": "Up to 3 branches or stores from one account",
-  "plan.info.stores.pro": "Up to 5 branches or stores from one account",
+  "plan.info.stores.start": "Up to 2 stores from one account",
+  "plan.info.stores.business": "Up to 3 stores from one account",
+  "plan.info.stores.pro": "Up to 5 stores from one account",
   "plan.info.products.start": "Up to 200 products in stock, with live stock tracking",
   "plan.info.products.business": "Up to 700 products in stock, with live stock tracking",
   "plan.info.products.pro": "Unlimited products and variants — any sizes, colours and models",
@@ -12170,6 +11878,45 @@ Object.assign(I18N.ru, {
   "eco.cart.order": "Оформить заказ", "eco.cart.note": "Оплата наличными или картой при доставке.",
   "eco.cart.add": "В корзину", "eco.cart.added": "Добавлено в корзину", "eco.cart.empty": "Корзина пуста",
   "eco.cart.need": "Нужны имя и телефон", "eco.cart.done": "Заказ принят: {{code}}"
+});
+
+/* ============ 2026-12-04 (Macho): kengaytirilgan analitika Biznes va Pro'da,
+   do'kon ichidagi «Filiallar» butunlay olib tashlandi ============ */
+Object.assign(I18N.uz, {
+  "ana.adv_chip": "Biznes va Pro",
+  "ana.adv_title": "Kengaytirilgan analitika — Biznes va Pro tarifida",
+  "ana.adv_text": "Asosiy ko'rsatkichlaringiz ochiq: tushum, o'rtacha chek, eng katta savdo va kunlik grafik. Mahsulot bo'yicha chuqur tahlil, to'liq savdo jadvali va Excel hisoboti Biznes hamda Pro tarifida ochiladi.",
+  "ana.adv_f1": "Har mahsulot bo'yicha tahlil: ko'rish, yozishma, sotuv va konversiya",
+  "ana.adv_f2": "To'liq savdo jadvali — kanal, mijoz, to'lov va summa bilan",
+  "ana.adv_f3": "Excel (CSV) hisoboti — bir bosishda yuklab olish",
+  "ana.adv_note": "Start tarifida asosiy analitika ham to'liq ishlaydi; kengaytirilgani faqat Biznes va Pro'da.",
+  "ana.adv_cta": "Tariflarni ko'rish",
+  "plan.adv": "Kengaytirilgan analitika (mahsulot tahlili, Excel)",
+  "plan.info.adv": "Kengaytirilgan analitika: har mahsulot bo'yicha tahlil, to'liq savdo jadvali va Excel hisoboti"
+});
+Object.assign(I18N.en, {
+  "ana.adv_chip": "Business & Pro",
+  "ana.adv_title": "Advanced analytics — on Business and Pro",
+  "ana.adv_text": "Your basics stay open: revenue, average check, biggest sale and the daily chart. Deep per-product analytics, the full sales table and the Excel report open on Business and Pro.",
+  "ana.adv_f1": "Per-product analytics: views, chats, sales and conversion",
+  "ana.adv_f2": "Full sales table — channel, customer, payment and total",
+  "ana.adv_f3": "Excel (CSV) report — download in one tap",
+  "ana.adv_note": "Basic analytics works fully on Start too; the advanced part is Business and Pro only.",
+  "ana.adv_cta": "See plans",
+  "plan.adv": "Advanced analytics (per product, Excel)",
+  "plan.info.adv": "Advanced analytics: per-product breakdown, the full sales table and the Excel report"
+});
+Object.assign(I18N.ru, {
+  "ana.adv_chip": "Бизнес и Pro",
+  "ana.adv_title": "Расширенная аналитика — на Бизнес и Pro",
+  "ana.adv_text": "Основные показатели открыты: выручка, средний чек, крупнейшая продажа и график по дням. Глубокая аналитика по товарам, полная таблица продаж и Excel-отчёт открываются на Бизнес и Pro.",
+  "ana.adv_f1": "Аналитика по каждому товару: просмотры, переписки, продажи и конверсия",
+  "ana.adv_f2": "Полная таблица продаж — канал, клиент, оплата и сумма",
+  "ana.adv_f3": "Excel (CSV) отчёт — скачивание в один клик",
+  "ana.adv_note": "На Start базовая аналитика тоже работает полностью; расширенная — только на Бизнес и Pro.",
+  "ana.adv_cta": "Посмотреть тарифы",
+  "plan.adv": "Расширенная аналитика (по товарам, Excel)",
+  "plan.info.adv": "Расширенная аналитика: разбор по каждому товару, полная таблица продаж и Excel-отчёт"
 });
 
 /* ============ SAVRIX — jonli API bilan aloqa ============
@@ -12656,15 +12403,6 @@ function svxUpdateCustomer(id, body) {
 function svxDeleteCustomer(id) {
   return apiFetch(API_V1 + "/customers/" + encodeURIComponent(id), { method: "DELETE" });
 }
-function svxCreateBranch(body) {
-  return apiFetch(API_V1 + "/branches", { method: "POST", body: body });
-}
-function svxUpdateBranch(id, body) {
-  return apiFetch(API_V1 + "/branches/" + encodeURIComponent(id), { method: "PATCH", body: body });
-}
-function svxDeleteBranch(id) {
-  return apiFetch(API_V1 + "/branches/" + encodeURIComponent(id), { method: "DELETE" });
-}
 function svxAnalytics(days) {
   return apiFetch(API_V1 + "/analytics/overview?days=" + encodeURIComponent(days || 7));
 }
@@ -12980,18 +12718,7 @@ function svxMapCustomer(c) {
     totalSpent: c.total_spent || 0
   };
 }
-function svxMapBranch(b) {
-  return {
-    id: b.id,
-    name: b.name,
-    address: b.address || "",
-    phone: b.phone || "",
-    manager: b.manager_name || "",
-    main: !!b.is_main,
-    active: b.active !== false
-  };
-}
-/* Mijoz/filial o'zgargandan keyin faqat o'sha ro'yxatni serverdan yangilaydi */
+/* Mijoz ro'yxati o'zgargandan keyin faqat shu ro'yxatni serverdan yangilaydi */
 async function svxLoadCustomers() {
   if (!(SVX.live && SVX.token)) return [];
   try {
@@ -13000,15 +12727,6 @@ async function svxLoadCustomers() {
     if (typeof render === "function") render();
     return state.customers || [];
   } catch (e) { return state.customers || []; }
-}
-async function svxLoadBranches() {
-  if (!(SVX.live && SVX.token)) return [];
-  try {
-    const page = await apiFetch(API_V1 + "/branches");
-    if (page && Array.isArray(page.items)) state.branches = page.items.map(svxMapBranch);
-    if (typeof render === "function") render();
-    return state.branches || [];
-  } catch (e) { return state.branches || []; }
 }
 
 function svxSkuIndex() {  const idx = {};
@@ -13179,7 +12897,6 @@ function svxBuildState() {
   /* anti-fraud bloki demo holat bilan bir xil shaklda bo'lishi kerak: {checks, sms, seq}.
      Massiv bo'lsa To'lovlar sahifasi `f.checks.slice` da yiqilib, sahifa ochilmay qoladi. */
   s.fraud = { checks: [], sms: [], seq: 1 };
-  s.branches = [];
   s.accepted = {};
   s.seq = 1;
   s.codeSeq = 1;
@@ -13493,7 +13210,7 @@ async function svxLoadData(opts) {
        eski qurilmada saqlanib qolgan «Ulangan» belgilari tozalanadi */
     if (typeof svxNormalizeConnectors === "function") svxNormalizeConnectors();
     if (!SVX.storeCode) SVX.storeCode = me.active_store || (SVX.stores[0] && SVX.stores[0].store_code) || null;
-    const [prods, ords, moves, receiptPage, quota, secrets, teamPage, tgStatus, custPage, branchPage, analyticsData, inboxPage] = await Promise.all([
+    const [prods, ords, moves, receiptPage, quota, secrets, teamPage, tgStatus, custPage, analyticsData, inboxPage] = await Promise.all([
       apiFetch(API_V1 + "/products?limit=200"),
       apiFetch(API_V1 + "/orders?limit=200"),
       apiFetch(API_V1 + "/inventory/movements?limit=100").catch(() => []),
@@ -13504,7 +13221,6 @@ async function svxLoadData(opts) {
       apiFetch(API_V1 + "/stores/" + encodeURIComponent(SVX.storeCode || "") + "/team", { store: false }).catch(() => null),
       svxTelegramStatus(),
       apiFetch(API_V1 + "/customers?limit=200").catch(() => null),
-      apiFetch(API_V1 + "/branches").catch(() => null),
       apiFetch(API_V1 + "/analytics/overview?days=7").catch(() => null),
       apiFetch(API_V1 + "/inbox?limit=50").catch(() => null)
     ]);
@@ -13543,9 +13259,6 @@ async function svxLoadData(opts) {
     if (teamPage && Array.isArray(teamPage.items)) state.team = teamPage.items;
     if (custPage && Array.isArray(custPage.items)) {
       state.customers = custPage.items.map(svxMapCustomer);
-    }
-    if (branchPage && Array.isArray(branchPage.items)) {
-      state.branches = branchPage.items.map(svxMapBranch);
     }
     if (analyticsData && typeof analyticsData.total_revenue === "number") {
       state.analyticsLive = analyticsData;
@@ -14148,14 +13861,10 @@ const PHOTO_SAMPLES = [
 function taxiInfo(service, driver, phone, car, plate, from, to) {
   return { service: service, driver: driver, phone: phone, car: car, plate: plate, from: from, to: to };
 }
-function pickupNote(branch, address, when) {
-  return { branch: branch, address: address, when: when };
+/* Olib ketish izohi: joy nomi (2026-12-04 dan — do'konning o'zi, filiallar yo'q) */
+function pickupNote(place, address, when) {
+  return { branch: place, address: address, when: when };
 }
-
-const BRANCHES = [
-  { id: "chorsu", name: "Chorsu filiali", address: "Toshkent, Chilonzor tumani, Bunyodkor ko'chasi 12" },
-  { id: "yunusobod", name: "Yunusobod filiali", address: "Toshkent, Yunusobod 4-mavze, 21-uy" }
-];
 
 const SEED = {
   business: {
@@ -14171,7 +13880,7 @@ const SEED = {
     /* Oylik sotuv maqsadi — Sozlamalar → Biznes profili'dan tahrirlanadi (so'm) */
     monthlyGoal: 200000000
   },
-  /* Do'konlar va filiallar: har birida o'z statistikasi (scale), shahri va manzili bor */
+  /* Do'konlar: har birida o'z statistikasi (scale), shahri va manzili bor */
   currentStore: "wear-tsh",
   stores: [
     { id: "wear-tsh", name: "MACO Wear", kind: "store", cat: "apparel", city: "Toshkent", region: "Chilonzor",
@@ -14180,14 +13889,13 @@ const SEED = {
     { id: "tech-smr", name: "MACO Tech", kind: "store", cat: "electronics", city: "Samarqand", region: "Registon",
       address: "Samarqand, Registon ko'chasi 8", phone: "+998 93 660 25 17", color: "var(--info-strong)",
       scale: 0.62, orderScale: 0.55, aiScale: 0.7, mix: { instagram: 0.32, telegram: 0.44, web: 0.24 }, goal: 120000000 },
-    { id: "wear-urg", name: "MACO Wear", kind: "branch", cat: "apparel", city: "Urganch", region: "Xorazm filiali",
+    { id: "wear-urg", name: "MACO Wear Urganch", kind: "store", cat: "apparel", city: "Urganch", region: "Xorazm",
       address: "Urganch, Al-Xorazmiy ko'chasi 24", phone: "+998 97 615 88 23", color: "var(--warn-strong)",
       scale: 0.31, orderScale: 0.36, aiScale: 0.28, mix: { instagram: 0.40, telegram: 0.28, web: 0.32 }, goal: 60000000 },
     { id: "home-tsh", name: "MACO Home", kind: "store", cat: "home", city: "Toshkent", region: "Yunusobod",
       address: "Toshkent, Yunusobod 4-mavze, 21-uy", phone: "+998 91 204 77 36", color: "var(--ch-tgb)",
       scale: 0.44, orderScale: 0.48, aiScale: 0.4, mix: { instagram: 0.38, telegram: 0.30, web: 0.32 }, goal: 90000000 }
   ],
-  branches: BRANCHES,
   planUsage: { channels: 3, channelsMax: 3, messages: 4800, messagesMax: 10000 },
   /* Balans hamyoni (Ishlatganingizcha to'lang): har AI javobi uchun ~175 so'm yechiladi */
   wallet: { balance: 30000, perReply: 175, spent: 0 },
@@ -14306,7 +14014,7 @@ const SEED = {
       items: [{ pid: "p6", vid: "p6v1", qty: 2 }], delivery: 0, discount: 0,
       mins: 132, aiClosed: false, payment: { provider: "uzum", status: "paid" },
       deliveryType: "pickup", deliveryAddress: "Toshkent, Chilonzor tumani, Bunyodkor ko'chasi 12",
-      pickupNote: pickupNote("Chorsu filiali", "Toshkent, Chilonzor tumani, Bunyodkor ko'chasi 12", "15:00") },
+      pickupNote: pickupNote("MACO Wear", "Toshkent, Chilonzor tumani, Bunyodkor ko'chasi 12", "15:00") },
     { id: "o5", num: "#1046", customer: "Nodira Y.", channel: "instagram", status: "delivered",
       items: [{ pid: "p3", vid: "p3v1", qty: 1 }], delivery: 25000, discount: 100000,
       mins: 1520, aiClosed: true, payment: { provider: "payme", status: "paid" },
@@ -14358,12 +14066,12 @@ const SEED = {
       items: [{ pid: "p7", vid: "p7v1", qty: 1 }], delivery: 0, discount: 0,
       mins: 9200, aiClosed: true, payment: { provider: "uzum", status: "paid" },
       deliveryType: "pickup", deliveryAddress: "Toshkent, Chilonzor tumani, Bunyodkor ko'chasi 12",
-      pickupNote: pickupNote("Chorsu filiali", "Toshkent, Chilonzor tumani, Bunyodkor ko'chasi 12", "18:30") },
+      pickupNote: pickupNote("MACO Wear", "Toshkent, Chilonzor tumani, Bunyodkor ko'chasi 12", "18:30") },
     { id: "o19", num: "#1036", customer: "Nodira Y.", channel: "web", status: "delivered",
       items: [{ pid: "p10", vid: "p10v2", qty: 1 }], delivery: 0, discount: 0,
       mins: 11000, aiClosed: true, payment: { provider: "uzum", status: "paid" },
       deliveryType: "pickup", deliveryAddress: "Toshkent, Yunusobod 4-mavze, 21-uy",
-      pickupNote: pickupNote("Yunusobod filiali", "Toshkent, Yunusobod 4-mavze, 21-uy", "12:00") },
+      pickupNote: pickupNote("MACO Home", "Toshkent, Yunusobod 4-mavze, 21-uy", "12:00") },
     /* avvalgi kunlarning yetkazilgan zakazlari — har provayder hisobotida tarix bo'lishi uchun */
     { id: "o14", num: "#1037", customer: "Kamola N.", channel: "telegram", status: "delivered",
       items: [{ pid: "p9", vid: "p9v1", qty: 1 }], delivery: 25000, discount: 0,
@@ -14379,7 +14087,7 @@ const SEED = {
       items: [{ pid: "p4", vid: "p4v1", qty: 1 }], delivery: 0, discount: 0,
       mins: 6100, aiClosed: true, payment: { provider: "payme", status: "paid" },
       deliveryType: "pickup", deliveryAddress: "Toshkent, Chilonzor tumani, Bunyodkor ko'chasi 12",
-      pickupNote: pickupNote("Chorsu filiali", "Toshkent, Chilonzor tumani, Bunyodkor ko'chasi 12", "17:00") },
+      pickupNote: pickupNote("MACO Wear", "Toshkent, Chilonzor tumani, Bunyodkor ko'chasi 12", "17:00") },
     { id: "o17", num: "#1040", customer: "Ilhom R.", channel: "telegrambiz", status: "delivered",
       items: [{ pid: "p6", vid: "p6v3", qty: 1 }], delivery: 25000, discount: 0,
       mins: 7000, aiClosed: false, payment: { provider: "click", status: "paid" },
@@ -14615,9 +14323,9 @@ const SEED = {
     { id: "start", name: "Start", price: 49900, weekly: 14970, yearly: 46407, aiLimit: 1500, voiceMin: 0, weeklyLimit: 375, used: 0, rollover: 0, extra: 0,
       features: ["plan.start.f2", "plan.start.f3", "plan.start.f4"], current: false },
     { id: "business", name: "Biznes", price: 149900, weekly: 44970, yearly: 139407, aiLimit: 4000, voiceMin: 30, weeklyLimit: 1750, used: 0, rollover: 0, extra: 0,
-      features: ["plan.biz.f2", "plan.biz.f3", "plan.biz.f4"], current: true },
+      features: ["plan.biz.f2", "plan.biz.f3", "plan.biz.f4", "plan.adv"], current: true },
     { id: "pro", name: "Pro", price: 299900, weekly: 89970, yearly: 278907, aiLimit: 8000, voiceMin: 60, weeklyLimit: 5000, used: 0, rollover: 0, extra: 0,
-      features: ["plan.pro.f2", "plan.pro.f3", "plan.pro.f4", "plan.pro.f5"], current: false }
+      features: ["plan.pro.f2", "plan.pro.f3", "plan.pro.f4", "plan.pro.f5", "plan.adv"], current: false }
   ],
 
   /* Yordam sahifasi: aloqa kanallari + seed qilingan murojaatlar */
@@ -15548,7 +15256,6 @@ function createInitialState() {
   const s = {
     lang: store.get(LS_LANG) || "uz",
     business: clone(SEED.business),
-    branches: clone(SEED.branches || []),
     stores: clone(SEED.stores || []),
     currentStore: SEED.currentStore || "wear-tsh",
     planUsage: clone(SEED.planUsage),
@@ -15622,6 +15329,7 @@ function load() {
         migratePlans(s);
         migrateCouriers(s);
         migrateStores(s);
+        migrateBranchesRemoved(s);
         migrateStaff(s);
         if (s.conversations) migrateReels(s);
         migrateFraud(s);
@@ -15668,6 +15376,21 @@ function migrateStores(s) {
   if (!s.business.monthlyGoal) s.business.monthlyGoal = (cur && cur.goal) || DASH_MONTH_GOAL;
   /* Do'kon sohasi (yangi maydon) — eski holatda yo'q bo'lsa, joriy do'kon turidan olinadi */
   if (!s.business.niche) s.business.niche = NICHE_OF_CAT[cur && cur.cat] || "apparel";
+}
+
+/* 2026-12-04 (Macho): do'kon ichidagi «Filiallar» butunlay olib tashlandi.
+   Eski saqlangan holatdagi `branches` ro'yxati va olib ketish izohidagi filial
+   nomi bir marta tozalanadi — panelda tirik «filial» yozuvi qolmasin. */
+function migrateBranchesRemoved(s) {
+  if (s.branchReset === 1) return s;
+  delete s.branches;
+  (s.orders || []).forEach((o) => {
+    if (o && o.pickupNote && typeof o.pickupNote === "object" && o.pickupNote.branch) {
+      o.pickupNote.branch = s.business && s.business.name ? s.business.name : "";
+    }
+  });
+  s.branchReset = 1;
+  return s;
 }
 
 /* Mahsulot xususiyatlari: sohaga mos maydonlar bo'sh bo'lsa, mavjud ma'lumotdan to'ldiriladi
@@ -15842,7 +15565,7 @@ function pickupOf(o) {
 function defaultTaxiInfo() {
   return { service: "", driver: "", phone: "", car: "", plate: "", from: state.business.name + " · " + t("inv.wh"), to: "" };
 }
-/* Buyurtma qatoridagi ixcham izoh: mashina + raqam + manzil yoki filial + vaqt */
+/* Buyurtma qatoridagi ixcham izoh: mashina + raqam + manzil yoki olib ketish + vaqt */
 function dlvSummary(o) {
   /* kassa (oflayn) sotuvida yetkazish yo'q — chek do'konda yopilgan */
   if (o && o.channel === "pos") return t("pos.counter");
@@ -15866,10 +15589,9 @@ function applyDeliveryType(id, type) {
     /* manzil yo'qolmasin: o'zi olib ketishga o'tishdan oldingi manzil eslab qolinadi */
     if (prevType !== "pickup") o.addressBeforePickup = orderAddress(o);
     const had = !!(o.pickupNote && typeof o.pickupNote === "object" && o.pickupNote.branch);
-    const br = state.branches.find((b) => b.name === (had ? o.pickupNote.branch : "")) || state.branches[0] || null;
     o.pickupNote = {
-      branch: br ? br.name : (had ? o.pickupNote.branch : state.business.name),
-      address: (had && o.pickupNote.address) || (br ? br.address : orderAddress(o)),
+      branch: state.business.name,
+      address: (had && o.pickupNote.address) || orderAddress(o),
       when: had ? (o.pickupNote.when || "") : ""
     };
     o.deliveryAddress = o.pickupNote.address;
@@ -15888,11 +15610,9 @@ function saveOrderDelivery(id) {
   if (type && DLV_TYPES.includes(type)) o.deliveryType = type;
   const addr = v(document.getElementById("odl-address"));
   if (deliveryTypeOf(o) === "pickup") {
-    const branchId = v(document.getElementById("odl-branch"));
-    const br = state.branches.find((b) => b.id === branchId) || state.branches.find((b) => b.name === branchId) || null;
     o.pickupNote = {
-      branch: br ? br.name : (o.pickupNote && o.pickupNote.branch) || state.business.name,
-      address: addr || (br ? br.address : (o.pickupNote && o.pickupNote.address) || ""),
+      branch: state.business.name,
+      address: addr || (o.pickupNote && o.pickupNote.address) || "",
       when: v(document.getElementById("odl-when"))
     };
     o.deliveryAddress = o.pickupNote.address;
@@ -17096,7 +16816,7 @@ function landPlanCard(pid, hot) {
     /* yillik to'lovda oylik ekvivalent aniq ko'rinadi: «46 407 so'm / oy · Yillik to'lovda −7%» */
     '<div class="lp-year"><b>' + esc(fmtNum(year)) + " " + esc(CUR[state.lang] || "so'm") + " / " + esc(t("plan.word.month")) + "</b> · " + esc(t("land.year_note")) + "</div>" +
     '<ul><li class="lp-ai-line">' + icon("ai", 15) + "<span>" + esc(t("plan.ai_per", { n: fmtNum(pl.aiLimit || 0), period: t("plan.word.month") })) + "</span></li>" +
-    feats.slice(0, 4).map((f) => "<li>" + icon("check", 13) + "<span>" + esc(t(f)) + "</span></li>").join("") + "</ul>" +
+    feats.slice(0, 5).map((f) => "<li>" + icon("check", 13) + "<span>" + esc(t(f)) + "</span></li>").join("") + "</ul>" +
     '<button type="button" class="btn ' + (hot ? "btn-primary" : "btn-ghost") + ' btn-block" data-act="auth_start">' + esc(t("land.start")) + "</button>" +
   "</article>";
 }
@@ -17574,20 +17294,6 @@ function afterRender() {
   if (typeof ecoAfterRender === "function") {
     try { ecoAfterRender(); } catch (e) {}
   }
-  /* AI Markazi: suhbat oynasi doim oxirgi buyruqda turadi va Enter bilan yuboriladi */
-  const aicThread = document.getElementById("aimc-thread");
-  /* column-reverse: scrollTop 0 — eng yangi xabar ko'rinadigan pastki chekka */
-  if (aicThread) aicThread.scrollTop = 0;
-  const aicInput = document.getElementById("aimc-cmd");
-  if (aicInput && !aicInput.dataset.bound) {
-    aicInput.dataset.bound = "1";
-    aicInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && !e.shiftKey) {
-        e.preventDefault();
-        sendAgentCommand(aicInput.value);
-      }
-    });
-  }
   const thread = document.getElementById("thread");
   if (thread) {
     thread.scrollTop = thread.scrollHeight;
@@ -17817,7 +17523,7 @@ function computeKPIs() {
     });
   });
   const yest = state.dailyRevenue.find((d) => d.d === 1) || { revenue: 0 };
-  /* do'kon/filial statistikasi: har bir do'kon o'z ko'rsatkichlari bilan */
+  /* do'kon statistikasi: har bir do'kon o'z ko'rsatkichlari bilan */
   const f = storeF();
   return {
     revenue: sc(revenue, f.rev), orders: sc(todays.length, f.ord), aiClosed: sc(aiClosed, f.ai),
@@ -17826,7 +17532,7 @@ function computeKPIs() {
   };
 }
 
-/* ---------------- do'konlar va filiallar ---------------- */
+/* ---------------- do'konlar ---------------- */
 function curStore() {
   const list = state.stores || [];
   return list.find((s) => s.id === state.currentStore) || list[0] || null;
@@ -17881,7 +17587,7 @@ function addStore(name, kind, city, address) {
   applyStore(s.id);
 }
 
-/* Do'kon/filialni o'chirish (#32779): kamida bitta do'kon qoladi; joriy do'kon o'chirilsa
+/* Do'konni o'chirish (#32779): kamida bitta do'kon qoladi; joriy do'kon o'chirilsa
    birinchi qolgan do'konga avtomatik o'tiladi. Tasdiq oynasi app-pages'dagi confirmStoreDeleteModal. */
 function deleteStore(id, from) {
   const list = state.stores || [];
@@ -18064,7 +17770,7 @@ function goalSegments() {
     const key = o.channel === "instagram" ? "instagram" : (o.channel === "telegram" || o.channel === "telegrambiz") ? "telegram" : "web";
     out[key] += orderTotal(o);
   });
-  /* boshqa do'kon/filiallar: o'z ulushi (mix) va masshtabi bilan */
+  /* boshqa do'konlar: o'z ulushi (mix) va masshtabi bilan */
   const s = curStore();
   const f = storeF();
   if (s && s.mix && f.rev !== 1) {
@@ -19229,6 +18935,24 @@ function notifyChannels() {
 /* ---------------- Mijozga kunlik AI limiti (spam himoyasi) ---------------- */
 function currentPlan() {
   return state.plans.find((p) => p.current) || state.plans[0];
+}
+/* Joriy tarif kaliti: jonli hisobda serverdan (`features.plan`), demo rejimda
+   `state.plans` dagi «joriy» kartadan. */
+function currentPlanId() {
+  const f = state.planFeatures || {};
+  if (typeof SVX !== "undefined" && SVX.live && SVX.token && f.plan) return String(f.plan).toLowerCase();
+  return String((currentPlan() || {}).id || "").toLowerCase();
+}
+/* Kengaytirilgan analitika — faqat Biznes va Pro (Macho, 2026-12-04).
+   Server bayrog'i (`features.advanced_analytics`) bo'lsa — o'sha hal qiladi;
+   aks holda tarif nomi bo'yicha (eski server / demo rejim). */
+const ADVANCED_ANALYTICS_PLANS = ["business", "pro"];
+function advancedAnalyticsOn() {
+  const f = state.planFeatures || {};
+  if (typeof SVX !== "undefined" && SVX.live && SVX.token && typeof f.advanced_analytics === "boolean") {
+    return f.advanced_analytics;
+  }
+  return ADVANCED_ANALYTICS_PLANS.indexOf(currentPlanId()) >= 0;
 }
 function customerLimit() {
   const L = (state.aiSettings && state.aiSettings.limits) || {};
@@ -21845,9 +21569,10 @@ PAGES.delivery = function () {
 };
 
 /* ================= AI Boshqaruv Markazi =================
-   Do'kon egasi tabiiy tilda buyruq beradi (buyruq oynasi STATE bilan haqiqiy ishlaydi);
-   har bir amal turi uchun ruxsat rejimi (ALLOW / ASK / NEVER) tanlanadi;
-   bajarilgan, tasdiq kutayotgan va bloklangan amallar tarixga yoziladi. */
+   2026-12-04 (Macho #54469 / #54498): «Buyruq va suhbat» va «Harakatlar tarixi»
+   kartalari butunlay olib tashlandi — AI agent yuqori paneldagi ✨ tugmasida.
+   Boshqaruv markazida faqat **Ruxsatlar** qoldi: har bir amal turi uchun
+   ALLOW / ASK / NEVER rejimi tanlanadi va serverga yoziladi. */
 
 const AI_PERM_MODES = ["allow", "ask", "never"];
 const AI_PERM_DEFAULTS = { view: "allow", reply: "allow", stockin: "allow", price: "ask", order: "ask", danger: "never" };
@@ -21859,8 +21584,6 @@ const AI_PERMS = [
   { id: "order", icon: "orders", title: "aic.p.order", desc: "aic.p.order_d" },
   { id: "danger", icon: "alert", title: "aic.p.danger", desc: "aic.p.danger_d" }
 ];
-const AI_QUICK = ["aic.q.report", "aic.q.low", "aic.q.orders", "aic.q.stock", "aic.q.disc", "aic.q.del"];
-const AIC_ST_CLS = { done: "green", confirmed: "blue", pending: "amber", blocked: "red", cancelled: "slate" };
 
 /* ruxsatlar: saqlanmagan yoki buzuq qiymat — standart rejimga tushadi */
 function agentPerms() {
@@ -21869,279 +21592,6 @@ function agentPerms() {
     if (AI_PERM_MODES.indexOf(state.agentPerms[p.id]) < 0) state.agentPerms[p.id] = AI_PERM_DEFAULTS[p.id];
   });
   return state.agentPerms;
-}
-/* tarix: birinchi ochilishda namuna yozuvlar (faqat bir marta) */
-function agentLog() {
-  if (!Array.isArray(state.agentLog)) state.agentLog = [];
-  if (!state.agentLog.length && !state.agentSeeded) seedAgentLog();
-  return state.agentLog;
-}
-function seedAgentLog() {
-  state.agentSeeded = true;
-  const k = computeKPIs();
-  const now = ts();
-  const p1 = productById("p1");
-  const air = productById("p4");
-  const list = [];
-  list.push({ id: "alg1", cmdKey: "aic.q.report", cat: "view", intent: "report", status: "done",
-    ts: now - 42 * MIN, payload: { rev: k.revenue, orders: k.todays.length, pending: k.pending } });
-  if (p1) list.push({ id: "alg2", cmdKey: "aic.q.disc", cat: "price", intent: "price", status: "confirmed",
-    ts: now - 96 * MIN, payload: { pid: p1.id, old: p1.price, to: aiDiscountPrice(p1.price, 10), pct: 10 } });
-  if (air) list.push({ id: "alg3", cmdKey: "aic.q.del", cat: "danger", intent: "delete", status: "blocked",
-    ts: now - 154 * MIN, payload: { pid: air.id, name: air.name } });
-  state.agentLog = list;
-  try { save(); } catch (e) { /* saqlash imkoni bo'lmasa ham tarix ko'rinadi */ }
-}
-function aiDiscountPrice(price, pct) {
-  const p = clamp(parseInt(pct, 10) || 0, 0, 90);
-  return Math.round((price * (100 - p)) / 100 / 1000) * 1000;
-}
-
-/* ---------------- buyruqni tushunish ---------------- */
-function normCmd(s) {
-  return String(s || "").toLowerCase()
-    .replace(/[\u2019\u2018\u02bc`\u00b4]/g, "'")
-    .replace(/[^0-9a-z\u0430-\u044f\u0451'#+%.\- ]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-function aicProduct(n) {
-  let best = null, score = 0;
-  (state.products || []).forEach((p) => {
-    const nm = normCmd(p.name);
-    let s = 0;
-    if (nm && n.indexOf(nm) >= 0) s = 100 + nm.length;
-    else {
-      const toks = nm.split(" ").filter((x) => x.length > 1);
-      const hit = toks.filter((tk) => n.indexOf(tk) >= 0).length;
-      if (hit && toks.length && hit >= Math.ceil(toks.length / 2)) s = 20 * hit;
-    }
-    (p.kw || []).forEach((k) => {
-      const kk = normCmd(k);
-      if (kk.length > 2 && n.indexOf(kk) >= 0) s = Math.max(s, 10 + kk.length);
-    });
-    if (s > score) { score = s; best = p; }
-  });
-  return score >= 10 ? best : null;
-}
-function aicRest(n, p) {
-  if (!p) return n;
-  const nm = normCmd(p.name);
-  return normCmd(n.split(nm).join(" "));
-}
-function aicOrder(n) {
-  const m = n.match(/#?\s*(\d{3,5})/);
-  if (m) {
-    const d = m[1];
-    const hit = (state.orders || []).find((o) => {
-      const num = String(o.num).replace("#", "");
-      return num === d || num.slice(-4) === d;
-    });
-    if (hit) return hit;
-  }
-  return (state.orders || []).find((o) => {
-    const c = normCmd(o.customer);
-    return c.length > 3 && n.indexOf(c) >= 0;
-  }) || null;
-}
-function aicQty(rest, def) {
-  const m = rest.match(/([+\-]?\d+)\s*(?:ta|dona|pcs|шт|ед|unit|units)?/);
-  if (!m) return def;
-  const v = parseInt(m[1], 10);
-  return isNaN(v) || v === 0 ? def : v;
-}
-function aicPct(n) {
-  const m = n.match(/(\d{1,2})\s*%/);
-  if (m) return clamp(parseInt(m[1], 10), 1, 90);
-  const m2 = n.match(/(?:chegirma|скидк|discount)[^\d]{0,14}(\d{1,2})/);
-  if (m2) return clamp(parseInt(m2[1], 10), 1, 90);
-  return 0;
-}
-/* buyruqdagi rang yoki o'lchamga mos variant (topilmasa — birinchi variant) */
-function aicVariant(p, rest) {
-  const vs = (p && p.variants) || [];
-  if (!vs.length) return null;
-  const colorHit = vs.find((v) => {
-    const c = COLORS[v.color];
-    const words = c ? [c.uz, c.en, c.ru].map(normCmd).join(" ").split(" ").filter((x) => x.length > 2) : [];
-    return words.some((w) => rest.indexOf(w) >= 0);
-  });
-  const sizeHit = vs.find((v) => v.size && rest.indexOf(normCmd(v.size)) >= 0);
-  if (sizeHit && colorHit && sizeHit.id === colorHit.id) return sizeHit;
-  if (sizeHit) return sizeHit;
-  if (colorHit) return colorHit;
-  return vs[0];
-}
-function agentIntent(text) {
-  const n = normCmd(text);
-  const has = function () {
-    for (let i = 0; i < arguments.length; i++) if (n.indexOf(arguments[i]) >= 0) return true;
-    return false;
-  };
-  const prod = aicProduct(n);
-  const rest = aicRest(n, prod);
-  const ordHit = aicOrder(n);
-  const open = ordHit || (state.orders || []).find((o) => o.status === "draft" || o.status === "pending_payment") || null;
-  const ordPayload = () => ({
-    oid: open ? open.id : null, num: open ? open.num : "",
-    customer: open ? open.customer : "", total: open ? orderTotal(open) : 0
-  });
-
-  /* 1) xavfli amallar — standart rejim NEVER */
-  if (has("o'chir", "ochir", "delete", "remove", "удал", "olib tashla")) {
-    return { cat: "danger", intent: "delete", payload: { pid: prod ? prod.id : null, name: prod ? prod.name : "" } };
-  }
-  if (has("qaytar", "refund", "возврат", "верни", "возмещ")) {
-    return { cat: "danger", intent: "refund", payload: ordPayload() };
-  }
-  /* 2) buyurtma amallari */
-  if (has("kuryer", "courier", "курьер", "dostavka", "доставка")) {
-    return { cat: "order", intent: "courier", payload: ordPayload() };
-  }
-  if (has("bekor", "отмен", "cancel")) {
-    return { cat: "order", intent: "order_cancel", payload: ordPayload() };
-  }
-  if (has("tasdiqla", "confirm", "подтверд")) {
-    return { cat: "order", intent: "order_confirm", payload: ordPayload() };
-  }
-  /* 3) narx va chegirma */
-  const pct = aicPct(n);
-  if (has("chegirma", "скидк", "discount")) {
-    const to = prod && pct ? aiDiscountPrice(prod.price, pct) : (prod ? prod.price : 0);
-    return { cat: "price", intent: "price", payload: { pid: prod ? prod.id : null, pct: pct || 10, old: prod ? prod.price : 0, to: to } };
-  }
-  if (has("narx", "цена", "price") && has("o'zgartir", "ozgartir", "yangila", "change", "измен", "обнов")) {
-    const num = (rest.match(/(\d[\d ]{3,})/) || [])[1];
-    const to = pct && prod ? aiDiscountPrice(prod.price, pct) : (num ? parseInt(num.replace(/ /g, ""), 10) : (prod ? prod.price : 0));
-    return { cat: "price", intent: "price", payload: { pid: prod ? prod.id : null, pct: pct || 0, old: prod ? prod.price : 0, to: to } };
-  }
-  /* 4) omborga kirim */
-  if (has("qo'sh", "qosh", "добав", "add", "kirim", "поступл", "приход", "завоз")) {
-    if (!prod) return { cat: "stockin", intent: "help", payload: { q: String(text).slice(0, 40) } };
-    const qty = Math.abs(aicQty(rest, 5)) || 5;
-    const v = aicVariant(prod, rest);
-    const from = v ? parseInt(v.on_hand, 10) || 0 : 0;
-    return { cat: "stockin", intent: "stockin", payload: { pid: prod.id, vid: v ? v.id : null, qty: qty, from: from, to: from + qty } };
-  }
-  /* 5) hisobot, qoldiq, buyurtmalar ro'yxati, mahsulot javobi */
-  if (has("kam qolgan", "kam qoldi", "tugagan", "tugay", "low stock", "остат", "мало", "заканч", "qoldiq")) {
-    const k = computeKPIs();
-    return { cat: "view", intent: "lowstock", payload: {
-      n: k.low.length,
-      rows: k.low.slice(0, 6).map((x) => ({ pid: x.p.id, vid: x.v.id, avail: x.avail }))
-    } };
-  }
-  if (has("savdo", "hisobot", "oborot", "tushum", "sales", "sell", "sold", "revenue", "report", "продаж", "продал", "оборот", "отчет", "выручк")) {
-    const k = computeKPIs();
-    return { cat: "view", intent: "report", payload: { rev: k.revenue, orders: k.todays.length, pending: k.pending } };
-  }
-  if (has("buyurtma", "order", "заказ")) {
-    const list = (state.orders || []).slice().sort((a, b) => b.createdAt - a.createdAt).slice(0, 5)
-      .map((o) => ({ num: o.num, customer: o.customer, status: o.status, total: orderTotal(o) }));
-    return { cat: "view", intent: "orders", payload: { list: list } };
-  }
-  if (prod && has("narx", "qancha", "bormi", "цена", "сколько", "есть", "price", "how much", "stock")) {
-    const avail = productAvailable(prod);
-    return { cat: "reply", intent: "product", payload: { pid: prod.id, price: prod.price, avail: avail } };
-  }
-  return { cat: "view", intent: "help", payload: { q: String(text).slice(0, 40) } };
-}
-
-/* ---------------- bajarish ---------------- */
-function agentApply(e) {
-  const p = e.payload || {};
-  if (e.intent === "stockin") {
-    const f = p.vid ? variantById(p.vid) : null;
-    if (!f) { e.status = "blocked"; p.err = "gone"; return; }
-    const before = parseInt(f.variant.on_hand, 10) || 0;
-    f.variant.on_hand = Math.max(0, before + (p.qty || 0));
-    p.from = before; p.to = f.variant.on_hand; p.name = f.product.name;
-    pushMove("in", f.variant.id, p.qty || 0, "AI · " + String(e.cmd || "").slice(0, 32));
-    return;
-  }
-  if (e.intent === "price") {
-    const pr = p.pid ? productById(p.pid) : null;
-    if (!pr) { e.status = "blocked"; p.err = "gone"; return; }
-    p.old = pr.price;
-    if (p.to > 0) pr.price = p.to;
-    return;
-  }
-  if (e.intent === "order_confirm") {
-    const o = p.oid ? orderById(p.oid) : null;
-    if (!o) { e.status = "blocked"; p.err = "gone"; return; }
-    p.num = o.num; p.customer = o.customer; p.total = orderTotal(o); p.status = o.status;
-    if (o.status === "draft" || o.status === "pending_payment") changeStatus(o.id, "paid");
-    else p.already = true;
-    return;
-  }
-  if (e.intent === "order_cancel") {
-    const o = p.oid ? orderById(p.oid) : null;
-    if (!o || o.status === "cancelled") { e.status = "blocked"; p.err = "gone"; return; }
-    p.num = o.num; p.customer = o.customer;
-    cancelOrder(o.id);
-    return;
-  }
-  if (e.intent === "delete") {
-    const pr = p.pid ? productById(p.pid) : null;
-    if (!pr) { e.status = "blocked"; p.err = "gone"; return; }
-    p.name = pr.name;
-    state.products = state.products.filter((x) => x.id !== pr.id);
-    return;
-  }
-  if (e.intent === "refund") {
-    const o = p.oid ? orderById(p.oid) : null;
-    if (!o || o.status === "cancelled") { e.status = "blocked"; p.err = "gone"; return; }
-    p.num = o.num; p.amount = orderTotal(o);
-    cancelOrder(o.id);
-    return;
-  }
-}
-
-function sendAgentCommand(raw) {
-  const text = String(raw || "").trim();
-  if (!text) return;
-  const inp = document.getElementById("aimc-cmd");
-  if (inp) inp.value = "";
-  runAgentCommand(text);
-}
-function runAgentCommand(text) {
-  const raw = String(text || "").trim();
-  if (!raw) return;
-  if (!state.agentLog) state.agentLog = [];
-  const perms = agentPerms();
-  const it = agentIntent(raw);
-  const e = {
-    id: "al" + ts().toString(36) + Math.floor(Math.random() * 900),
-    ts: ts(), cmd: raw, cat: it.cat, intent: it.intent, payload: it.payload || {}, status: "done"
-  };
-  const mode = perms[it.cat] || "allow";
-  if (mode === "never") e.status = "blocked";
-  else if (mode === "ask") e.status = "pending";
-  else agentApply(e);
-  state.agentLog.unshift(e);
-  if (state.agentLog.length > 40) state.agentLog = state.agentLog.slice(0, 40);
-  save();
-  render();
-  if (e.status === "blocked") toast(t("aic.block_toast"), "warn");
-  else if (e.status === "pending") toast(t("aic.pending_toast"));
-  else toast(t("aic.done_toast"));
-}
-function confirmAgentEntry(id) {
-  const e = (state.agentLog || []).find((x) => x.id === id);
-  if (!e || e.status !== "pending") return;
-  agentApply(e);
-  if (e.status !== "blocked") e.status = "confirmed";
-  save();
-  render();
-  toast(e.status === "blocked" ? t("aic.block_toast") : t("aic.confirm_toast"), e.status === "blocked" ? "warn" : "");
-}
-function rejectAgentEntry(id) {
-  const e = (state.agentLog || []).find((x) => x.id === id);
-  if (!e || e.status !== "pending") return;
-  e.status = "cancelled";
-  save();
-  render();
-  toast(t("aic.cancel_toast"), "warn");
 }
 function setAgentPerm(id, mode) {
   if (!AI_PERM_DEFAULTS[id] || AI_PERM_MODES.indexOf(mode) < 0) return;
@@ -22154,156 +21604,10 @@ function setAgentPerm(id, mode) {
   toast(t("aic.perm_saved", { name: t("aic.p." + id), mode: mode.toUpperCase() }));
 }
 
-/* ---------------- javob matni va natija kartasi ---------------- */
-function aicCmdText(e) {
-  return e.cmdKey ? t(e.cmdKey) : String(e.cmd || "");
-}
-function agentReplyParts(e) {
-  const p = e.payload || {};
-  const rows = [];
-  let text = "", note = "";
-  const prodName = () => {
-    const pr = p.pid ? productById(p.pid) : null;
-    return pr ? pr.name : (p.name || "—");
-  };
-  if (e.status === "blocked" && !p.err) {
-    /* ruxsat rejimi amalni to'sdi — sabab ko'rsatiladi */
-    const what = e.intent === "delete" ? (p.name || t("aic.p.danger")) : e.intent === "refund" ? t("aic.w.refund") : t("aic.p." + e.cat);
-    return { text: t("aic.r.blocked", { what: what }), rows: [], note: "" };
-  }
-  if (p.err === "gone") return { text: t("aic.r.gone"), rows: [], note: "" };
-
-  switch (e.intent) {
-    case "report":
-      text = t("aic.r.report", { rev: fmtMoney(p.rev || 0), orders: fmtNum(p.orders || 0), pending: fmtNum(p.pending || 0) });
-      rows.push([t("aic.k.rev"), fmtMoney(p.rev || 0)]);
-      rows.push([t("aic.k.orders"), fmtNum(p.orders || 0)]);
-      rows.push([t("aic.k.pending"), fmtNum(p.pending || 0)]);
-      break;
-    case "lowstock":
-      text = p.n ? t("aic.r.low", { n: fmtNum(p.n) }) : t("aic.r.low0");
-      (p.rows || []).forEach((r) => {
-        const pr = r.pid ? productById(r.pid) : null;
-        const f = r.vid ? variantById(r.vid) : null;
-        const nm = pr ? pr.name : "—";
-        const vl = f ? variantLabel(f.variant) : "";
-        rows.push([nm + (vl ? " · " + vl : ""), fmtNum(r.avail) + " " + t("aic.pcs")]);
-      });
-      break;
-    case "orders":
-      text = t("aic.r.orders", { n: fmtNum((p.list || []).length) });
-      (p.list || []).forEach((o) => {
-        rows.push([o.num + " · " + o.customer, t("st." + o.status) + " · " + fmtMoney(o.total)]);
-      });
-      break;
-    case "product":
-      text = t("aic.r.product", { name: prodName(), price: fmtMoney(p.price || 0), avail: fmtNum(p.avail || 0) });
-      rows.push([t("aic.k.price"), fmtMoney(p.price || 0)]);
-      rows.push([t("aic.k.avail"), fmtNum(p.avail || 0) + " " + t("aic.pcs")]);
-      break;
-    case "stockin": {
-      const f = p.vid ? variantById(p.vid) : null;
-      const vl = f ? variantLabel(f.variant) : "";
-      text = e.status === "pending"
-        ? t("aic.r.stockin_ask", { name: prodName(), variant: vl || "—", qty: fmtNum(p.qty || 0), from: fmtNum(p.from || 0), to: fmtNum(p.to || 0) })
-        : t("aic.r.stockin_done", { name: prodName(), variant: vl || "—", from: fmtNum(p.from || 0), to: fmtNum(p.to || 0) });
-      rows.push([t("aic.k.stock"), fmtNum(p.from || 0) + " → " + fmtNum(p.to || 0) + " " + t("aic.pcs")]);
-      break;
-    }
-    case "price": {
-      const pct = p.pct || 0;
-      text = e.status === "pending"
-        ? t("aic.r.price_ask", { name: prodName(), from: fmtMoney(p.old || 0), to: fmtMoney(p.to || 0), pct: fmtNum(pct) })
-        : t("aic.r.price_done", { name: prodName(), from: fmtMoney(p.old || 0), to: fmtMoney(p.to || 0) });
-      rows.push([t("aic.k.old"), fmtMoney(p.old || 0)]);
-      rows.push([t("aic.k.new"), fmtMoney(p.to || 0)]);
-      if (pct) rows.push([t("aic.k.pct"), fmtNum(pct) + "%"]);
-      break;
-    }
-    case "order_confirm":
-      text = e.status === "pending"
-        ? t("aic.r.order_ask", { num: p.num || "—", customer: p.customer || "—", total: fmtMoney(p.total || 0) })
-        : p.already
-          ? t("aic.r.order_already", { num: p.num || "—", status: t("st." + (p.status || "paid")) })
-          : t("aic.r.order_done", { num: p.num || "—" });
-      rows.push([t("aic.k.num"), p.num || "—"]);
-      rows.push([t("aic.k.customer"), p.customer || "—"]);
-      rows.push([t("aic.k.total"), fmtMoney(p.total || 0)]);
-      break;
-    case "order_cancel":
-      text = e.status === "pending"
-        ? t("aic.r.cancel_ask", { num: p.num || "—", customer: p.customer || "—" })
-        : t("aic.r.cancel_done", { num: p.num || "—" });
-      rows.push([t("aic.k.num"), p.num || "—"]);
-      rows.push([t("aic.k.customer"), p.customer || "—"]);
-      break;
-    case "courier":
-      text = t("aic.r.courier", { num: p.num || "—" });
-      rows.push([t("aic.k.num"), p.num || "—"]);
-      rows.push([t("aic.k.customer"), p.customer || "—"]);
-      note = '<div class="aimc-note"><button class="btn btn-soft btn-sm" data-act="nav" data-page="delivery">' +
-        icon("delivery", 14) + esc(t("aic.open_delivery")) + "</button></div>";
-      break;
-    case "delete":
-      text = t("aic.r.deleted", { name: prodName() });
-      break;
-    case "refund":
-      text = t("aic.r.refunded", { num: p.num || "—", amount: fmtMoney(p.amount || 0) });
-      break;
-    default:
-      text = t("aic.r.help");
-      break;
-  }
-  return { text: text, rows: rows, note: note };
-}
-
-/* ---------------- ko'rinish ---------------- */
-function aicStatusChip(st) {
-  const k = AIC_ST_CLS[st] ? st : "done";
-  return '<span class="chip ' + AIC_ST_CLS[k] + '"><i></i>' + esc(t("aic.st." + k)) + "</span>";
-}
-function aicMsgHTML(e) {
-  const r = agentReplyParts(e);
-  return '<div class="aimc-entry"><div class="aimc-msg user"><div class="aimc-bub">' + esc(aicCmdText(e)) + "</div>" +
-      '<span class="aimc-time">' + fmtTime(e.ts) + "</span></div>" +
-    '<div class="aimc-msg ai"><span class="aimc-av">' + icon("ai", 14) + "</span>" +
-      '<div class="aimc-body">' +
-        '<div class="aimc-bub' + (e.status === "blocked" ? " bad" : "") + '">' + esc(r.text) + "</div>" +
-        (r.rows.length ? '<div class="aimc-res">' + r.rows.map((row) =>
-          '<div class="aimc-row"><span>' + esc(row[0]) + "</span><b>" + esc(row[1]) + "</b></div>").join("") + "</div>" : "") +
-        (r.note || "") +
-        (e.status === "pending"
-          ? '<div class="aimc-ask"><button class="btn btn-primary btn-sm" data-act="ai_yes" data-id="' + esc(e.id) + '">' +
-              icon("check", 14) + esc(t("aic.confirm")) + "</button>" +
-            '<button class="btn btn-ghost btn-sm" data-act="ai_no" data-id="' + esc(e.id) + '">' +
-              icon("x", 14) + esc(t("aic.reject")) + "</button></div>"
-          : "") +
-        '<div class="aimc-foot">' + aicStatusChip(e.status) + '<span class="aimc-time">' + fmtTime(e.ts) + "</span></div>" +
-      "</div></div></div>";
-}
-function aicCmdCard() {
-  const log = agentLog();
-  /* thread `column-reverse`: eng yangi buyruq pastda turadi va oyna doim pastga yopishgan bo'ladi */
-  const feed = log;
-  return '<div class="card aimc-card"><div class="card-h"><div class="aimc-h"><span class="aimc-step">1</span>' +
-      "<div><h2>" + esc(t("aic.s1.title")) + "</h2><p>" + esc(t("aic.s1.sub")) + "</p></div></div>" +
-      '<div class="spacer"></div><span class="chip green"><i></i>' + esc(t("aic.s1.chip")) + "</span></div>" +
-    '<div class="card-b">' +
-      '<div class="aimc-thread" id="aimc-thread">' +
-        (feed.length ? feed.map(aicMsgHTML).join("") : '<div class="empty">' + esc(t("aic.empty")) + "</div>") +
-      "</div>" +
-      '<div class="aimc-quick">' + AI_QUICK.map((q) =>
-        '<button type="button" class="aimc-chip" data-act="ai_quick" data-q="' + q + '">' + esc(t(q)) + "</button>").join("") + "</div>" +
-      '<div class="aimc-compose">' +
-        '<input class="input" id="aimc-cmd" autocomplete="off" placeholder="' + esc(t("aic.ph")) + '" aria-label="' + esc(t("aic.ph")) + '">' +
-        '<button type="button" class="btn btn-primary" data-act="ai_cmd">' + icon("send", 16) + "<span>" + esc(t("aic.send")) + "</span></button>" +
-      "</div>" +
-      '<div class="hint aimc-hint">' + icon("lock", 12) + "<span>" + esc(t("aic.hint")) + "</span></div>" +
-    "</div></div>";
-}
 function aicPermCard() {
   const perms = agentPerms();
-  return '<div class="card aimc-card"><div class="card-h"><div class="aimc-h"><span class="aimc-step">2</span>' +
+  /* 2026-12-04: 1 va 3-qadamlar olib tashlandi — qadam raqami ham kerak emas */
+  return '<div class="card aimc-card"><div class="card-h"><div class="aimc-h">' +
       "<div><h2>" + esc(t("aic.s2.title")) + "</h2><p>" + esc(t("aic.s2.sub")) + "</p></div></div>" +
       '<div class="spacer"></div><span class="chip slate">' + esc(t("aic.s2.chip")) + "</span></div>" +
     '<div class="card-b">' +
@@ -22320,40 +21624,19 @@ function aicPermCard() {
         "</span></div>").join("") +
     "</div></div>";
 }
-function aicLogRow(e) {
-  const st = AIC_ST_CLS[e.status] ? e.status : "done";
-  return '<div class="aimc-lrow' + (st === "pending" ? " act" : "") + '"><span class="aimc-ltime">' + fmtTime(e.ts) + "</span>" +
-    '<span class="aimc-lcmd"><b>' + esc(aicCmdText(e)) + "</b><em>" + esc(t("aic.cat." + e.cat)) + "</em></span>" +
-    aicStatusChip(st) +
-    (st === "pending"
-      ? '<span class="aimc-lacts"><button type="button" class="aimc-ib ok" data-act="ai_yes" data-id="' + esc(e.id) + '" aria-label="' + esc(t("aic.confirm")) + '">' + icon("check", 13) + "</button>" +
-        '<button type="button" class="aimc-ib no" data-act="ai_no" data-id="' + esc(e.id) + '" aria-label="' + esc(t("aic.reject")) + '">' + icon("x", 13) + "</button></span>"
-      : "") + "</div>";
-}
-function aicLogCard() {
-  const log = agentLog();
-  return '<div class="card aimc-card"><div class="card-h"><div class="aimc-h"><span class="aimc-step">3</span>' +
-      "<div><h2>" + esc(t("aic.s3.title")) + "</h2><p>" + esc(t("aic.s3.sub")) + "</p></div></div>" +
-      '<div class="spacer"></div><span class="chip slate">' + esc(t("aic.s3.chip")) + "</span></div>" +
-    '<div class="card-b"><div class="aimc-log">' +
-      (log.length ? log.map(aicLogRow).join("") : '<div class="empty">' + esc(t("aic.empty")) + "</div>") +
-    "</div></div></div>";
-}
 function aicHero() {
-  const log = agentLog();
-  const pend = log.filter((e) => e.status === "pending").length;
-  const blocked = log.filter((e) => e.status === "blocked").length;
+  /* sarlavha saqlanadi; «Jami amallar / Tasdiq kutayotgan / Bloklangan»
+     hisoblagichlari faqat olib tashlangan suhbat va tarixga ishora qilardi — olib tashlandi */
   return '<div class="aimc-hero"><span class="aimc-hero-ic">' + icon("ai", 19) + "</span>" +
     '<div class="aimc-hero-t"><b>' + esc(t("aic.hero.title")) + "</b><span>" + esc(t("aic.hero.sub")) + "</span></div>" +
-    '<div class="aimc-stats">' +
-      "<div><em>" + esc(t("aic.stat.total")) + "</em><b>" + fmtNum(log.length) + "</b></div>" +
-      '<div><em>' + esc(t("aic.stat.pending")) + '</em><b class="amber">' + fmtNum(pend) + "</b></div>" +
-      '<div><em>' + esc(t("aic.stat.blocked")) + '</em><b class="red">' + fmtNum(blocked) + "</b></div>" +
-    "</div></div>";
+    "</div>";
 }
 function aiCenter() {
-  return aicHero() + aicCmdCard() +
-    '<div class="aimc-split">' + aicPermCard() + aicLogCard() + "</div>";
+  /* 2026-12-04 (Macho #54469 / #54498): «Buyruq va suhbat» va «Harakatlar tarixi»
+     kartalari butunlay olib tashlandi — AI agent yuqori paneldagi ✨ tugmasida
+     ishlaydi. Boshqaruv markazida faqat Ruxsatlar qoladi. */
+  return aicHero() +
+    '<div class="aimc-split single">' + aicPermCard() + "</div>";
 }
 /* mavjud AI sozlamalari — avvalgi mazmun o'zgarishsiz, alohida tab ichida */
 function aiSettingsTabs(tab) {
@@ -22955,53 +22238,7 @@ function settingsStores() {
   return settingsSectionHead("stores", t("store.mine"), t("store.mine_sub"),
       '<button class="btn btn-soft btn-sm" data-act="store_new_open">' + icon("plus", 14) + esc(t("store.add")) + "</button>") +
     '<div class="card"><div class="card-h"><div><h2>' + esc(t("store.title")) + "</h2><p>" + esc(t("store.sub")) + "</p></div></div>" +
-      '<div class="card-b"><div class="store-list">' + (state.stores || []).map((s) => storeRowHTML(s)).join("") + "</div></div></div>" +
-    branchesCardHTML();
-}
-
-/* ---------------- Filiallar (09-audit) ----------------
-   Serverda /branches CRUD bor, lekin UI faqat do'konlarni ko'rsatardi: filial
-   qo'shilsa ham ko'rinmasdi, «Yangi do'kon / filial» esa har doim YANGI DO'KON
-   yaratardi. Endi filial alohida karta: nom, manzil, telefon, asosiy belgisi. */
-function branchesCardHTML() {
-  const list = state.branches || [];
-  const canEdit = ["owner", "manager"].indexOf(roleId()) >= 0;
-  const rows = list.map((b) => '<div class="cust-row">' +
-      '<span class="srow-ic">' + icon("pin", 16) + "</span>" +
-      '<span class="cm-tx"><b>' + esc(b.name) + (b.main ? ' <span class="chip green" style="font-size:9.5px">' + esc(t("branch.main")) + "</span>" : "") + "</b>" +
-        "<span>" + esc([b.address, b.phone, b.manager].filter(Boolean).join(" · ") || t("branch.no_addr")) + "</span></span>" +
-      (canEdit ? '<button type="button" class="icon-btn sm" data-act="branch_edit" data-id="' + esc(String(b.id)) + '" aria-label="' + esc(t("c.edit")) + '" title="' + esc(t("c.edit")) + '">' + icon("edit", 14) + "</button>" +
-        '<button type="button" class="icon-btn sm danger" data-act="branch_del" data-id="' + esc(String(b.id)) + '" aria-label="' + esc(t("c.delete")) + '" title="' + esc(t("c.delete")) + '">' + icon("trash", 14) + "</button>" : "") +
-      "</div>").join("");
-  return '<div class="card mt16"><div class="card-h"><div><h2>' + esc(t("branch.title")) + "</h2><p>" + esc(t("branch.sub")) + "</p></div>" +
-    '<div class="spacer"></div><span class="chip slate">' + fmtNum(list.length) + "</span>" +
-    (canEdit ? '<button class="btn btn-soft btn-sm" data-act="branch_add_open">' + icon("plus", 14) + esc(t("branch.add")) + "</button>" : "") +
-    '</div><div class="card-b">' + (rows || '<div class="empty">' + esc(t("branch.empty")) + "</div>") + "</div></div>";
-}
-function branchEditModal(id) {
-  const b = id ? (state.branches || []).find((x) => String(x.id) === String(id)) : null;
-  const f = (fid, label, val, ph) => '<label class="field"><span>' + esc(label) + '</span><input class="input" id="' + fid + '" maxlength="240" value="' + esc(val || "") + '" placeholder="' + esc(ph || "") + '"></label>';
-  return '<div class="modal" role="dialog" aria-modal="true" aria-label="' + esc(t(id ? "branch.edit" : "branch.add")) + '">' +
-    '<div class="modal-h"><div><h3>' + esc(t(id ? "branch.edit" : "branch.add")) + "</h3><p>" + esc(t("branch.form_sub")) + "</p></div>" +
-      '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
-    '<div class="modal-b">' +
-      '<label class="field"><span>' + esc(t("branch.name")) + '</span><input class="input" id="br-name" maxlength="120" value="' + esc(b ? b.name : "") + '" placeholder="Chilonzor filiali"></label>' +
-      f("br-address", t("branch.address"), b ? b.address : "", t("profile.addr_ph")) +
-      f("br-phone", t("branch.phone"), b ? b.phone : "", "+998 90 123 45 67") +
-      f("br-manager", t("branch.manager"), b ? b.manager : "", "Aziza A.") +
-      '<label class="switch-row" style="padding:8px 0"><div class="sw-txt"><b>' + esc(t("branch.main")) + "</b><p>" + esc(t("branch.main_d")) + '</p></div><label class="switch"><input type="checkbox" id="br-main"' + (b && b.main ? " checked" : "") + "><span></span></label></label>" +
-    "</div>" +
-    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.cancel")) + "</button>" +
-      '<button class="btn btn-primary" data-act="branch_save" data-id="' + esc(id ? String(id) : "") + '">' + icon("check", 15) + esc(t("c.save")) + "</button></div></div>";
-}
-function confirmBranchDeleteModal(id) {
-  const b = (state.branches || []).find((x) => String(x.id) === String(id)) || {};
-  return '<div class="modal" role="dialog" aria-modal="true">' +
-    '<div class="modal-h"><div><h3>' + esc(t("branch.del_title")) + "</h3><p>" + esc(b.name || "") + "</p></div>" +
-      '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
-    '<div class="modal-b"><div class="del-warn">' + icon("alert", 16) + "<span>" + esc(t("branch.del_confirm", { name: b.name || "" })) + "</span></div></div>" +
-    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.cancel")) + "</button>" +
-      '<button class="btn btn-danger" data-act="branch_del_do" data-id="' + esc(String(id)) + '">' + icon("trash", 15) + esc(t("c.delete")) + "</button></div></div>";
+      '<div class="card-b"><div class="store-list">' + (state.stores || []).map((s) => storeRowHTML(s)).join("") + "</div></div></div>";
 }
 
 /* ================= Tarifni to'lash: to'lov usullari =================
@@ -23195,9 +22432,9 @@ function planLimitModal(e) {
    Macho #45744: har bir tarif kartasining yuqori o'ng burchagida kichik tugma;
    bosilganda shu tarif nima berishini oddiy do'kon egasi tilida tushuntiradi. */
 const PLAN_INFO = {
-  start: { stores: 2, products: 200, channels: ["telegram", "instagram"], voice: false, staff: true, web: false, igTarget: 0 },
-  business: { stores: 3, products: 700, channels: ["telegram", "instagram", "telegram_business"], voice: true, staff: true, web: false, igTarget: 0 },
-  pro: { stores: 5, products: null, channels: ["telegram", "instagram", "telegram_business", "web"], voice: true, staff: true, web: true, igTarget: 4 }
+  start: { stores: 2, products: 200, channels: ["telegram", "instagram"], voice: false, staff: true, web: false, igTarget: 0, adv: false },
+  business: { stores: 3, products: 700, channels: ["telegram", "instagram", "telegram_business"], voice: true, staff: true, web: false, igTarget: 0, adv: true },
+  pro: { stores: 5, products: null, channels: ["telegram", "instagram", "telegram_business", "web"], voice: true, staff: true, web: true, igTarget: 4, adv: true }
 };
 function planInfoModal(pid) {
   const info = PLAN_INFO[pid];
@@ -23216,6 +22453,7 @@ function planInfoModal(pid) {
       row("send", t("plan.info.channels." + pid)) +
       row("ai", t("plan.info.ai_text")) +
       '<div class="pinfo-row"><span class="pinfo-ic">' + icon("mic", 15) + "</span><span>" + esc(t("plan.info.voice." + pid)) + "</span></div>" +
+      (info.adv ? row("chart", t("plan.info.adv")) : "") +
       row("users", t("plan.info.staff")) +
       (info.web ? row("globe", t("plan.info.web"), true) : "") +
       (info.igTarget ? row("star", t("plan.info.ig_target", { n: info.igTarget }), true) : "") +
@@ -23889,7 +23127,6 @@ function orderDeliveryBlock(o) {
   const type = deliveryTypeOf(o);
   const tx = o.taxiInfo || {};
   const pk = pickupOf(o);
-  const branches = state.branches || [];
   const typeBtns = DLV_TYPES.map((k) =>
     '<button type="button" class="' + (type === k ? "on" : "") + '" data-act="dlv_type" data-id="' + o.id + '" data-type="' + k + '" aria-pressed="' + (type === k ? "true" : "false") + '">' +
     DLV_ICON[k] + " " + esc(t("dlv.type." + k)) + "</button>").join("");
@@ -23905,12 +23142,11 @@ function orderDeliveryBlock(o) {
       field("odl-to", t("dlv.to"), tx.to, shortAddress(orderAddress(o))) +
     "</div>" +
     '<label class="field" style="margin-bottom:9px"><span>' + esc(t("dlv.from")) + '</span><input class="input" id="odl-from" value="' + esc(tx.from || "") + '" placeholder="' + esc(state.business.name + " · " + t("inv.wh")) + '"></label>';
-  const options = branches.map((b) =>
-    '<option value="' + esc(b.id) + '"' + (b.name === pk.branch ? " selected" : "") + ">" + esc(b.name) + "</option>").join("");
+  /* 2026-12-04: filiallar yo'q — olib ketish joyi do'konning o'zi */
   const pickupFields =
     '<div class="form-grid" style="gap:0 12px">' +
-      '<label class="field" style="margin-bottom:9px"><span>' + esc(t("dlv.branch")) + '</span><select class="select" id="odl-branch">' +
-        (options || '<option value="">' + esc(state.business.name) + "</option>") + "</select></label>" +
+      '<label class="field" style="margin-bottom:9px"><span>' + esc(t("dlv.pickup_at")) + '</span>' +
+        '<input class="input" value="' + esc(state.business.name) + '" disabled></label>' +
       field("odl-when", t("dlv.ready_time"), pk.when, "15:00") +
     "</div>" +
     '<div class="dlv-note">' + icon("pin", 12) + " " + esc(t("dlv.self_pickup")) + "</div>";
@@ -24027,7 +23263,7 @@ function newOrderModal() {
     '<button class="btn btn-primary" data-act="new_order_submit">' + icon("check", 16) + esc(t("c.confirm")) + "</button></div></div>";
 }
 
-/* ---------------- do'konlar va filiallar ---------------- */
+/* ---------------- do'konlar ---------------- */
 function storeRowHTML(s, compact, from) {
   const mine = s.id === state.currentStore;
   /* jonli rejimda do'konni serverdan o'chirish hali yo'q — tugma ko'rsatilmaydi */
@@ -24037,7 +23273,7 @@ function storeRowHTML(s, compact, from) {
   return '<div class="store-row' + (mine ? " on" : "") + '">' +
     '<button type="button" class="sr-pick" data-act="store_pick" data-id="' + esc(s.id) + '">' +
     '<span class="sr-badge" style="background:' + esc(s.color || "#0E7490") + '">' + esc(initial) + "</span>" +
-    '<span class="sr-main"><b>' + esc(s.name) + (s.kind === "branch" ? ' <span class="chip slate sr-kind">' + esc(t("store.kind.branch")) + "</span>" : "") + "</b>" +
+    '<span class="sr-main"><b>' + esc(s.name) + "</b>" +
       "<span>" + icon("pin", 11) + esc(place) + (s.region ? " · " + esc(s.region) : "") + "</span>" +
       (compact ? "" : '<span class="tiny muted sr-addr">' + esc(s.address || "") + "</span>") + "</span>" +
     '<span class="sr-right">' + (mine ? '<span class="chip green"><i></i>' + esc(t("store.current")) + "</span>" : '<span class="sr-go">' + esc(t("store.switch")) + icon("chevright", 12) + "</span>") + "</span></button>" +
@@ -24155,7 +23391,7 @@ function storeModal() {
 }
 
 function storeNewModal() {
-  /* jonli rejimda serverda «filial» tushunchasi yo'q — faqat nom va manzil */
+  /* filiallar 2026-12-04 da olib tashlandi — yangi do'kon faqat nom va manzil */
   const live = typeof SVX !== "undefined" && SVX.live && !!SVX.token;
   return '<div class="modal store-new" role="dialog" aria-modal="true">' +
     '<div class="modal-h"><div><h3>' + esc(t("store.new_title")) + "</h3><p>" + esc(t("ss.new_sub")) + "</p></div>" +
@@ -24163,12 +23399,7 @@ function storeNewModal() {
     '<div class="modal-b">' +
       '<label class="field"><span>' + esc(t("store.name")) + '</span><input class="input" id="st-name" placeholder="MACO Kids" autocomplete="off"></label>' +
       (live ? "" :
-      '<div class="form-grid">' +
-        '<label class="field"><span>' + esc(t("store.kind")) + '</span><select class="select" id="st-kind">' +
-          '<option value="store">' + esc(t("store.kind.store")) + "</option>" +
-          '<option value="branch">' + esc(t("store.kind.branch")) + "</option></select></label>" +
-        '<label class="field"><span>' + esc(t("store.city")) + '</span><input class="input" id="st-city" placeholder="Toshkent / Samarqand / Urganch"></label>' +
-      "</div>") +
+      '<label class="field"><span>' + esc(t("store.city")) + '</span><input class="input" id="st-city" placeholder="Toshkent / Samarqand / Urganch"></label>') +
       '<label class="field"><span>' + esc(t("store.address")) + '</span><input class="input" id="st-address" placeholder="' + esc(t("profile.addr_ph")) + '"></label>' +
       (live ? '<p class="tiny muted ss-new-hint">' + icon("check", 12) + "<span>" + esc(t("ss.new_trial")) + "</span></p>" : "") +
     "</div>" +
@@ -28347,20 +27578,62 @@ function productStatsModal(pid) {
 
 PAGES.analytics = function () {
   const s = reportStats();
-  return pageHead(
+  const adv = advancedAnalyticsOn();
+  /* Kengaytirilgan analitika — Biznes va Pro (Macho, 2026-12-04).
+     Start va undan pastda: asosiy kartalar (tushum, o'rtacha chek, eng katta
+     savdo, kunlik grafik) ochiq qoladi, mahsulot tahlili, to'liq savdo jadvali
+     va Excel hisoboti o'rniga yagona tushunarli upgrade kartasi chiziladi.
+     Jonli havola qolmasin: CSV tugmasi ham faqat ochiq tarifda ko'rinadi. */
+  const head = pageHead(
     '<div class="pos-kicker"><span class="chip slate">' + icon("clock", 11) + esc(t("ana.all_time")) + "</span>" +
       '<span class="chip green"><i></i>' + esc(t("ana.online")) + ": " + fmtNum(s.onlineCount) + "</span>" +
-      '<span class="chip blue"><i></i>' + esc(t("ana.pos")) + ": " + fmtNum(s.posCount) + "</span></div>",
-    '<button class="btn btn-primary" data-act="report_csv" title="' + esc(t("ana.csv_tip")) + '">' + icon("download", 16) + esc(t("ana.csv")) + "</button>"
-  ) + anaTilesHTML() +
-  /* har mahsulot alohida statistikasi — YouTube uslubidagi tahlil */
-  '<div class="card mt16"><div class="card-h"><div><h2>' + esc(t("ps.title")) + "</h2><p>" + esc(t("ps.sub")) + "</p></div>" +
-    '<span class="spacer"></span><span class="chip slate">' + state.products.length + " " + esc(t("c.items")) + "</span></div>" +
-    '<div class="card-b ps-cardb">' + psRowsHTML() + "</div></div>" +
-  '<div class="card mt16"><div class="card-h"><div><h2>' + esc(t("ana.table")) + "</h2><p>" + esc(t("ana.table_sub")) + "</p></div>" +
-    '<span class="spacer"></span><span class="chip slate">' + esc(t("ana.count", { n: fmtNum(s.count) })) + "</span></div>" +
-    '<div class="card-b" style="padding:0">' + anaTableHTML() + "</div></div>";
+      '<span class="chip blue"><i></i>' + esc(t("ana.pos")) + ": " + fmtNum(s.posCount) + "</span>" +
+      (adv ? "" : '<span class="chip amber">' + icon("lock", 10) + esc(t("ana.adv_chip")) + "</span>") + "</div>",
+    adv
+      ? '<button class="btn btn-primary" data-act="report_csv" title="' + esc(t("ana.csv_tip")) + '">' + icon("download", 16) + esc(t("ana.csv")) + "</button>"
+      : ""
+  );
+  if (!adv) return head + anaTilesHTML() + advAnalyticsLockHTML();
+  return head + anaTilesHTML() +
+    /* har mahsulot alohida statistikasi — YouTube uslubidagi tahlil */
+    '<div class="card mt16"><div class="card-h"><div><h2>' + esc(t("ps.title")) + "</h2><p>" + esc(t("ps.sub")) + "</p></div>" +
+      '<span class="spacer"></span><span class="chip slate">' + state.products.length + " " + esc(t("c.items")) + "</span></div>" +
+      '<div class="card-b ps-cardb">' + psRowsHTML() + "</div></div>" +
+    '<div class="card mt16"><div class="card-h"><div><h2>' + esc(t("ana.table")) + "</h2><p>" + esc(t("ana.table_sub")) + "</p></div>" +
+      '<span class="spacer"></span><span class="chip slate">' + esc(t("ana.count", { n: fmtNum(s.count) })) + "</span></div>" +
+      '<div class="card-b" style="padding:0">' + anaTableHTML() + "</div></div>";
 };
+
+/* Kengaytirilgan analitika qulfi — nima yopiqligi va qayerdan ochilishi.
+   «Tarifni ko'tarish» tugmasi Sozlamalar → Tarif va balans'ga olib boradi. */
+function advAnalyticsRow(ic, text) {
+  return '<div class="pinfo-row"><span class="pinfo-ic">' + icon(ic, 15) + "</span><span>" + esc(text) +
+    ' <span class="chip slate" style="font-size:9.5px">' + icon("lock", 10) + "</span></span></div>";
+}
+function advAnalyticsLockHTML() {
+  return '<div class="card mt16 adv-lock"><div class="card-b">' +
+    '<div class="adv-lock-head"><span class="adv-lock-ic">' + icon("lock", 20) + "</span>" +
+      '<div><h2>' + esc(t("ana.adv_title")) + "</h2><p>" + esc(t("ana.adv_text")) + "</p></div></div>" +
+    advAnalyticsRow("box", t("ana.adv_f1")) +
+    advAnalyticsRow("orders", t("ana.adv_f2")) +
+    advAnalyticsRow("download", t("ana.adv_f3")) +
+    '<div class="adv-lock-foot"><span class="tiny muted">' + esc(t("ana.adv_note")) + "</span>" +
+      '<button class="btn btn-primary" data-act="set_sec" data-sec="billing">' + icon("trend", 15) + esc(t("ana.adv_cta")) + "</button></div>" +
+    "</div></div>";
+}
+/* Dashboarddagi Excel tugmasi ham shu qulfga tayanadi (jonli havola qolmasin) */
+function advAnalyticsLockModal() {
+  return '<div class="modal" role="dialog" aria-modal="true" aria-label="' + esc(t("ana.adv_title")) + '">' +
+    '<div class="modal-h"><div><h3>' + esc(t("ana.adv_title")) + "</h3><p>" + esc(t("ana.adv_text")) + "</p></div>" +
+      '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b">' +
+      advAnalyticsRow("box", t("ana.adv_f1")) +
+      advAnalyticsRow("orders", t("ana.adv_f2")) +
+      advAnalyticsRow("download", t("ana.adv_f3")) +
+      '<p class="tiny muted mt12" style="display:flex;gap:6px;align-items:flex-start">' + icon("alert", 12) + "<span>" + esc(t("ana.adv_note")) + "</span></p></div>" +
+    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.close")) + "</button>" +
+      '<button class="btn btn-primary" data-act="set_sec" data-sec="billing">' + icon("trend", 15) + esc(t("ana.adv_cta")) + "</button></div></div>";
+}
 
 /* ---------------- Excel (UTF-8 BOM CSV) hisoboti ---------------- */
 function csvCell(v) {
@@ -28398,6 +27671,12 @@ function reportCSVText() {
   return "\uFEFF" + lines.join("\r\n");
 }
 function exportReportCSV() {
+  /* Excel hisoboti — kengaytirilgan analitika (Biznes/Pro). Start'da qulf oynasi. */
+  if (!advancedAnalyticsOn()) {
+    if (typeof openModal === "function") openModal(advAnalyticsLockModal());
+    else toast(t("ana.adv_title"), "warn");
+    return;
+  }
   const s = reportStats();
   const csv = reportCSVText();
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
@@ -28853,60 +28132,6 @@ async function deleteCustomerById(el) {  const id = (el && el.getAttribute("data
   state.customers = (state.customers || []).filter((c) => String(c.id) !== String(id));
   save(); closeModal(); render();
   toast(t("cust.deleted"));
-}
-
-/* Filial kartasi: serverdagi /branches CRUD (09-audit) */
-async function saveBranchDraft(el) {
-  const val = (id) => String((document.getElementById(id) || {}).value || "").trim();
-  const name = val("br-name");
-  const id = (el && el.getAttribute("data-id")) || "";
-  if (!name) { toast(t("branch.need_name"), "err"); return; }
-  const mainEl = document.getElementById("br-main");
-  const body = {
-    name: name,
-    address: val("br-address") || null,
-    phone: val("br-phone") || null,
-    manager_name: val("br-manager") || null,
-    is_main: !!(mainEl && mainEl.checked)
-  };
-  if (isLiveAccount()) {
-    try {
-      if (id) await svxUpdateBranch(id, body);
-      else await svxCreateBranch(body);
-      closeModal();
-      await svxLoadBranches();
-      toast(t("branch.saved"));
-    } catch (e) {
-      toast(e && e.message ? e.message : t("branch.err"), "err");
-    }
-    return;
-  }
-  state.branches = state.branches || [];
-  const found = id ? state.branches.find((b) => String(b.id) === String(id)) : null;
-  const row = { id: found ? found.id : "br" + Date.now(), name: name, address: body.address || "", phone: body.phone || "", manager: body.manager_name || "", main: body.is_main, active: true };
-  if (body.is_main) state.branches.forEach((b) => { b.main = false; });
-  if (found) Object.assign(found, row); else state.branches.push(row);
-  save(); closeModal(); render();
-  toast(t("branch.saved"));
-}
-
-async function deleteBranchById(el) {
-  const id = (el && el.getAttribute("data-id")) || "";
-  if (!id) { closeModal(); return; }
-  if (isLiveAccount()) {
-    try {
-      await svxDeleteBranch(id);
-      closeModal();
-      await svxLoadBranches();
-      toast(t("branch.deleted"));
-    } catch (e) {
-      toast(e && e.message ? e.message : t("branch.err"), "err");
-    }
-    return;
-  }
-  state.branches = (state.branches || []).filter((b) => String(b.id) !== String(id));
-  save(); closeModal(); render();
-  toast(t("branch.deleted"));
 }
 
 async function addStaff() {
@@ -30078,7 +29303,6 @@ function onClick(e) {
       }
       const avail = found.variant.on_hand - reservedFor(vid);
       if (avail < qty) { toast(t("c.out") + " — " + avail, "err"); break; }
-      const br = (state.branches || [])[0] || null;
       const order = createOrder({
         customer: customer, channel: "instagram", status: status,
         items: [{ pid: found.product.id, vid: vid, qty: qty }],
@@ -30087,7 +29311,7 @@ function onClick(e) {
         deliveryType: dlvType === "pickup" ? "pickup" : dlvType,
         deliveryAddress: addr,
         pickupNote: dlvType === "pickup"
-          ? { branch: br ? br.name : state.business.name, address: addr, when: "" }
+          ? { branch: state.business.name, address: addr, when: "" }
           : null
       });
       closeModal();
@@ -30164,16 +29388,8 @@ function onClick(e) {
     case "ai_cancel": cancelAIEdit(); break;
     /* Tizim ko'rsatmasini tiklash (kalit va model endi egasiga ko'rinmaydi) */
     case "ai_prompt_reset": resetAiPrompt(); break;
-    /* AI Boshqaruv Markazi: tab, tezkor buyruq, tasdiq va ruxsat rejimi */
+    /* AI Boshqaruv Markazi: tab va ruxsat rejimi (suhbat va tarix kartalari 2026-12-04 da olib tashlandi) */
     case "ai_tab": ui.aiTab = el.getAttribute("data-tab") === "settings" ? "settings" : "center"; ui.aiEdit = false; render(); break;
-    case "ai_quick": sendAgentCommand(t(el.getAttribute("data-q") || "")); break;
-    case "ai_cmd": {
-      const inp = document.getElementById("aimc-cmd");
-      sendAgentCommand(inp ? inp.value : "");
-      break;
-    }
-    case "ai_yes": confirmAgentEntry(el.getAttribute("data-id")); break;
-    case "ai_no": rejectAgentEntry(el.getAttribute("data-id")); break;
     case "ai_perm": setAgentPerm(el.getAttribute("data-p"), el.getAttribute("data-m")); break;
     case "settings_save": saveBusiness(); break;
     /* oylik maqsad: tez tanlov, pencildan oyna va saqlash */
@@ -30254,11 +29470,6 @@ function onClick(e) {
     case "store_pick": applyStore(el.getAttribute("data-id")); break;
     case "store_del": ui.storeDelFrom = el.getAttribute("data-from") || "page"; openModal(confirmStoreDeleteModal(el.getAttribute("data-id"))); break;
     case "store_del_do": { const fid = el.getAttribute("data-id"); const from = ui.storeDelFrom || "page"; ui.storeDelFrom = null; deleteStore(fid, from); break; }
-    case "branch_add_open": openModal(branchEditModal(null)); break;
-    case "branch_edit": openModal(branchEditModal(el.getAttribute("data-id"))); break;
-    case "branch_save": saveBranchDraft(el); break;
-    case "branch_del": openModal(confirmBranchDeleteModal(el.getAttribute("data-id"))); break;
-    case "branch_del_do": deleteBranchById(el); break;
     case "store_new_open": openModal(storeNewModal()); break;
     case "store_new_submit": createStoreFromForm(); break;
     case "reset_demo": resetDemo(); break;
@@ -30682,13 +29893,6 @@ function onChange(e) {
     return;
   }
 
-  if (el.id === "odl-branch") {
-    /* filial almashsa, olib ketish manzili shu filial manzili bilan yangilanadi */
-    const br = (state.branches || []).find((b) => b.id === el.value);
-    const addr = document.getElementById("odl-address");
-    if (br && addr) addr.value = br.address;
-    return;
-  }
   if (el.id === "pf-file" && el.files && el.files.length) {
     /* mahsulot rasmlari: FileReader → canvas (640px, JPEG) → galereya (6 tagacha) */
     syncProdDraft();

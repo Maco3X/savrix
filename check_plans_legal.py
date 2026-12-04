@@ -86,8 +86,9 @@ with sync_playwright() as pw:
     page.click(".land-plans .land-plan .plan-info >> nth=0")
     page.wait_for_timeout(420)
     start_txt = page.inner_text(".plan-info-modal")
+    # 2026-12-04: «Filiallar» olib tashlandi — matn «2 tagacha do'kon» deydi
     check("modal: Start says up to 2 stores / 200 products",
-          "2 tagacha filial" in start_txt and "200 tagacha mahsulot" in start_txt, start_txt[:120])
+          "2 tagacha do'kon" in start_txt and "200 tagacha mahsulot" in start_txt, start_txt[:120])
     check("modal: Start keeps the Instagram approval note", "Meta ruxsatidan keyin" in start_txt)
     check("modal: no raw 'Kanallar:' list or old voice-agent wording left",
           "Kanallar:" not in start_txt and "Ovozli AI agent ham bor" not in start_txt, start_txt[:120])
@@ -100,7 +101,7 @@ with sync_playwright() as pw:
     page.wait_for_timeout(420)
     pro_txt = page.inner_text(".plan-info-modal")
     check("modal: Pro shows up to 5 stores and unlimited products",
-          "5 tagacha filial" in pro_txt and "cheksiz" in pro_txt.lower())
+          "5 tagacha do'kon" in pro_txt and "cheksiz" in pro_txt.lower())
     check("modal: Pro lists IG ads 4x and the online store (coming soon)",
           "Target" in pro_txt and "4 martagacha" in pro_txt and "internet-do'kon" in pro_txt.lower()
           and "Tez kunda" in pro_txt)
