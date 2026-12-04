@@ -10,8 +10,12 @@
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="SAVRIX — Do'konlar uchun 24/7 AI savdo platformasi">
 <meta property="og:description" content="AI sotuvchi, ombor, buyurtma, HumoCard to'lovi va Yandex yetkazish — bitta veb-ilovada. O'zbek, rus va ingliz tilida.">
-<!-- Telegram Mini App: window.Telegram.WebApp va initData (async — oddiy brauzerga xalal bermaydi) -->
-<script src="assets/telegram-web-app.js" async></script>
+<!-- Telegram Mini App: window.Telegram.WebApp va initData.
+     `async` YO'Q: skript 44 KB va bir zumda yuklanadi, lekin async bo'lsa
+     api.js undan oldin ishga tushib, `tg.ready()`/`tg.expand()`/
+     `tg.requestFullscreen()` chaqira olmay qolardi — Mini App yarim oynada
+     ochilardi (IMG_3009 -> IMG_3010). -->
+<script src="assets/telegram-web-app.js"></script>
 <link rel="icon" href="favicon.png" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/savrix-mark-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/savrix-mark-192.png">
@@ -7026,6 +7030,345 @@ html[data-theme] .modal.store-sheet,
   .cm-info{padding:8px 9px 10px}
 }
 
+/* ============ SAVRIX Bozor — Coupang 5 tab (2026-12-04) ============
+   Bosh sahifa (banner · kategoriya ikonkalari · gorizontal bo'limlar ·
+   tavsiya to'ri), Bo'limlar (chap/o'ng katalog), Qidiruv (oxirgi qidiruvlar ·
+   saralash), Savat (ko'p do'konli, localStorage) va Kabinet (saqlanganlar ·
+   buyurtmalar · til · do'kon ochish) + pastdagi doimiy 5 tab paneli.
+   Ranglar faqat SAVRIX obsidian + emerald. */
+
+/* --- Telegram Mini App to'liq ekran: suzuvchi «✕ Yopish»/«⋯» ostida qolmasin --- */
+html.tg-full .topbar{height:auto;min-height:calc(64px + var(--svx-tg-top,0px));
+  padding-top:var(--svx-tg-top,0px)}
+html.tg-full .sidebar{padding-top:var(--svx-tg-top,0px)}
+html.tg-full .cm-top{height:auto;min-height:calc(54px + var(--svx-tg-top,0px));
+  padding-top:var(--svx-tg-top,0px)}
+html.tg-full .cm-tabs{top:calc(54px + var(--svx-tg-top,0px))}
+html.tg-full .cm-buybar{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px) + var(--svx-tg-bottom,0px))}
+html.tg-full .cm-nav{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px) + var(--svx-tg-bottom,0px));
+  height:auto}
+@media (max-width:900px){html.tg-full .topbar{min-height:calc(58px + var(--svx-tg-top,0px))}}
+
+/* --- pastki 5 tab --- */
+.cm-nav{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:stretch;
+  gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
+  background:color-mix(in srgb,var(--surface) 94%,transparent);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-top:1px solid var(--line)}
+.cm-nav-btn{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:5px 2px 3px;border:0;border-radius:12px;background:none;color:var(--ink-3);
+  font:inherit;cursor:pointer;transition:color .16s,background .16s}
+.cm-nav-btn:hover{color:var(--ink-2);background:var(--surface-2)}
+.cm-nav-btn.on{color:var(--accent)}
+.cm-nav-btn.on .cm-nav-ic svg{stroke-width:2}
+.cm-nav-ic{position:relative;display:grid;place-items:center;height:22px}
+.cm-nav-lb{font-size:10.5px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cm-nav-btn.on .cm-nav-lb{font-weight:800}
+.cm-nav-badge{position:absolute;top:-4px;right:-9px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;
+  background:var(--accent-strong);color:var(--accent-ink);font-size:9.5px;font-weight:800;font-style:normal;
+  display:grid;place-items:center;line-height:1}
+@media (min-width:900px){
+  .cm-nav{max-width:560px;margin:0 auto;border-radius:16px 16px 0 0;border:1px solid var(--line);border-bottom:0}
+}
+
+/* --- umumiy sarlavha --- */
+.cm-brand{display:flex;align-items:center;gap:7px;min-width:0;padding-left:4px}
+.cm-brand b{font-size:15px;font-weight:900;letter-spacing:.02em;color:var(--ink)}
+.cm-brand span{font-size:11px;font-weight:700;color:var(--accent);border:1px solid var(--accent-line);
+  background:var(--accent-soft);border-radius:999px;padding:2px 7px;letter-spacing:-.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-top>.flex-1{min-width:0}
+
+/* --- bosh sahifa --- */
+.cm-shell.cm-home,.cm-shell.cm-browse,.cm-shell.cm-searchpage,.cm-shell.cm-cartpage,
+.cm-shell.cm-mepage,.cm-shell.cm-list{padding-bottom:calc(86px + var(--svx-tg-bottom,0px))}
+.cm-search-fake{width:100%;text-align:left;cursor:pointer;color:var(--ink-4);gap:8px}
+.cm-search-fake:hover{border-color:var(--accent-line)}
+.cm-fake-ph{flex:1;min-width:0;font-size:13.5px;color:var(--ink-4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-hmain{display:flex;flex-direction:column;gap:16px;padding:10px 12px 4px}
+
+/* banner karuseli */
+.cm-bnwrap{position:relative}
+.cm-bntrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:16px}
+.cm-bntrack::-webkit-scrollbar{display:none}
+.cm-bn{flex:0 0 100%;scroll-snap-align:center;position:relative;display:flex;flex-direction:column;
+  align-items:flex-start;gap:6px;min-height:132px;padding:16px 16px 14px;border-radius:16px;
+  border:1px solid var(--line-strong);text-align:left;cursor:pointer;color:var(--ink);
+  font:inherit;overflow:hidden;transition:border-color .16s,transform .16s}
+.cm-bn:hover{border-color:var(--accent-line);transform:translateY(-1px)}
+.cm-bn::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,var(--accent-soft-2),transparent 70%);pointer-events:none}
+.cm-bn-a{background:linear-gradient(135deg,var(--surface-2),var(--surface-3))}
+.cm-bn-b{background:linear-gradient(135deg,var(--accent-soft),var(--surface-2) 65%)}
+.cm-bn-c{background:linear-gradient(135deg,var(--surface-3),var(--surface-2) 60%)}
+.cm-bn-tag{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;
+  background:var(--accent-soft-2);color:var(--accent);font-size:10.5px;font-weight:800;letter-spacing:.02em}
+.cm-bn b{font-size:17px;line-height:1.28;font-weight:850;letter-spacing:-.03em;color:var(--ink);max-width:86%}
+.cm-bn>span:not(.cm-bn-tag){font-size:12px;line-height:1.45;color:var(--ink-2);max-width:88%}
+.cm-bn-go{display:inline-flex;align-items:center;gap:2px;margin-top:auto;font-style:normal;
+  font-size:11.5px;font-weight:800;color:var(--accent)}
+.cm-bndots{display:flex;justify-content:center;gap:5px;padding-top:9px}
+.cm-bndot{width:6px;height:6px;padding:0;border:0;border-radius:50%;background:var(--line-strong);cursor:pointer;
+  transition:background .16s,width .16s}
+.cm-bndot.on{width:16px;border-radius:3px;background:var(--accent)}
+
+/* kategoriya ikonkalari */
+.cm-catrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 4px;
+  padding:12px 6px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.cm-cattile{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;
+  color:var(--ink-2);font:inherit;cursor:pointer;padding:4px 2px;border-radius:12px;transition:background .16s,color .16s}
+.cm-cattile:hover{background:var(--surface-2);color:var(--ink)}
+.cm-cat-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;
+  border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent)}
+.cm-cat-lb{font-size:11px;font-weight:650;line-height:1.2;text-align:center;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.cm-cat-n{font-style:normal;font-size:9.5px;font-weight:700;color:var(--ink-4);font-variant-numeric:tabular-nums}
+
+/* gorizontal bo'limlar */
+.cm-rail{display:flex;flex-direction:column;gap:9px}
+.cm-rail-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px}
+.cm-rail-h h2{margin:0;font-size:15px;font-weight:800;letter-spacing:-.025em;color:var(--ink)}
+.cm-rail-more{display:inline-flex;align-items:center;gap:1px;border:0;background:none;color:var(--ink-4);
+  font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;padding:2px 4px}
+.cm-rail-more:hover{color:var(--accent)}
+.cm-rail-track{display:flex;gap:9px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch}
+.cm-rail-track::-webkit-scrollbar{display:none}
+.cm-railcard{flex:0 0 118px;display:flex;flex-direction:column;gap:4px;min-width:0;padding:0;
+  border:1px solid var(--line);border-radius:13px;background:var(--surface);overflow:hidden;
+  text-align:left;color:inherit;font:inherit;cursor:pointer;transition:border-color .16s,transform .16s}
+.cm-railcard:hover{border-color:var(--accent-line);transform:translateY(-1px)}
+.cm-rail-photo{position:relative;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(135deg,var(--surface-2),var(--surface-3))}
+.cm-rail-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.cm-rail-photo .cm-photo-badge{position:absolute;top:5px;left:5px}
+.cm-rail-name{font-size:11.5px;line-height:1.3;font-weight:600;color:var(--ink);padding:0 8px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.cm-rail-price{font-size:12.5px;font-weight:800;color:var(--ink);padding:0 8px 9px;
+  font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-rail-price.agree{font-size:11px;font-weight:650;color:var(--ink-2);white-space:normal;line-height:1.25}
+
+/* tavsiya to'ri va qidiruv bloklari */
+.cm-rec-sec{display:flex;flex-direction:column;gap:10px}
+.cm-rec-sec .cm-sec-h{justify-content:space-between}
+.cm-rec-sec .cm-sec-h h2{font-size:15px;font-weight:800}
+.cm-rec-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px}
+.cm-rec-h h2{margin:0;font-size:14px;font-weight:750;letter-spacing:-.02em;color:var(--ink)}
+.cm-recent{display:flex;flex-wrap:wrap;gap:7px}
+.cm-recent-chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;
+  border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--ink-2);
+  font:inherit;font-size:12px;font-weight:600;cursor:pointer;max-width:100%}
+.cm-recent-chip span{max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-recent-chip:hover{border-color:var(--accent-line);color:var(--accent)}
+.cm-catchips{display:flex;flex-wrap:wrap;gap:7px}
+.cm-qcls{opacity:0;pointer-events:none;width:28px}
+.cm-qcls.on{opacity:1;pointer-events:auto}
+
+/* savatga tez tugma (kartada) */
+.cm-card-cart{position:absolute;right:6px;bottom:6px;width:32px;height:32px;display:grid;place-items:center;
+  border-radius:10px;border:1px solid var(--accent-line);background:color-mix(in srgb,var(--surface) 88%,transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--accent);cursor:pointer;padding:0;
+  transition:background .16s,transform .1s}
+.cm-card-cart:hover{background:var(--accent-soft-2)}
+.cm-card-cart:active{transform:scale(.94)}
+.cm-card-cart svg{width:17px;height:17px}
+
+/* --- Bo'limlar: chap asosiy, o'ng kenja --- */
+.cm-brstage{display:grid;grid-template-columns:112px minmax(0,1fr);min-height:calc(100vh - 118px);
+  background:var(--canvas)}
+.cm-brl{display:flex;flex-direction:column;gap:2px;padding:8px 0 16px;overflow-y:auto;
+  background:var(--surface);border-right:1px solid var(--line);scrollbar-width:none}
+.cm-brl::-webkit-scrollbar{display:none}
+.cm-brl-item{display:flex;align-items:center;gap:4px;min-height:46px;padding:9px 10px 9px 12px;
+  border:0;border-left:2.5px solid transparent;background:none;color:var(--ink-3);
+  font:inherit;font-size:12.5px;font-weight:600;text-align:left;cursor:pointer;
+  transition:color .16s,background .16s,border-color .16s}
+.cm-brl-item span{flex:1;min-width:0;line-height:1.25;word-break:break-word}
+.cm-brl-item i{font-style:normal;font-size:10px;font-weight:700;color:var(--ink-4);font-variant-numeric:tabular-nums}
+.cm-brl-item:hover{color:var(--ink);background:var(--surface-2)}
+.cm-brl-item.on{color:var(--ink);font-weight:800;background:var(--canvas);border-left-color:var(--accent)}
+.cm-brl-item.on i{color:var(--accent)}
+.cm-brr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-content:start;
+  padding:12px 12px 20px}
+.cm-subtile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:78px;
+  padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--surface);
+  color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .16s,transform .16s}
+.cm-subtile:hover{border-color:var(--accent-line);transform:translateY(-1px)}
+.cm-subtile.all{border-color:var(--accent-line);background:linear-gradient(180deg,var(--accent-soft),transparent),var(--surface)}
+.cm-subtile-b{font-size:12.5px;font-weight:700;line-height:1.3;word-break:break-word}
+.cm-subtile-n{font-size:10.5px;font-weight:600;color:var(--ink-4);font-variant-numeric:tabular-nums;margin-top:auto}
+
+/* --- Savat --- */
+.cm-cartbody{display:flex;flex-direction:column;gap:11px;padding:12px 12px 0}
+.cm-cgroup{border:1px solid var(--line);border-radius:15px;background:var(--surface);overflow:hidden}
+.cm-cg-h{display:flex;align-items:center;gap:8px;padding:11px 12px;border-bottom:1px solid var(--line-soft);
+  background:var(--surface-2);font-size:12.5px;min-width:0}
+.cm-cg-av{flex:0 0 24px;width:24px;height:24px;display:grid;place-items:center;border-radius:8px;
+  background:var(--accent-soft-2);color:var(--accent);font-size:11px;font-weight:800}
+.cm-cg-h b{font-weight:750;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-cg-h i{margin-left:auto;font-style:normal;font-size:10.5px;font-weight:650;color:var(--ink-4);white-space:nowrap}
+.cm-cline{display:flex;gap:10px;padding:11px 12px;border-bottom:1px solid var(--line-soft);align-items:flex-start}
+.cm-cline:last-of-type{border-bottom:0}
+.cm-cl-photo{flex:0 0 62px;width:62px;height:62px;border-radius:11px;overflow:hidden;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--surface-2),var(--surface-3));color:var(--ink-4)}
+.cm-cl-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.cm-cl-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.cm-cl-name{font-size:12.5px;line-height:1.32;font-weight:650;color:var(--ink);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.cm-cl-var{font-size:11px;color:var(--ink-4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-cl-tx .cm-price{font-size:14px}
+.cm-cl-side{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:8px;min-height:62px}
+.cm-stepper{display:flex;align-items:center;gap:6px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.cm-stepper b{min-width:18px;text-align:center;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.cm-stepper .cm-qbtn{width:24px;height:24px;border:0;background:none;font-size:14px}
+.cm-cl-del{border:0;background:none;color:var(--ink-4);cursor:pointer;padding:3px;border-radius:8px;display:grid;place-items:center}
+.cm-cl-del:hover{color:var(--warn);background:var(--warn-soft)}
+.cm-cg-f{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 12px;
+  border-top:1px solid var(--line-soft);background:var(--surface-2);font-size:12px;color:var(--ink-3)}
+.cm-cg-f b{font-size:14px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.cm-cartbar{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px) + var(--svx-tg-bottom,0px));
+  z-index:44;padding:9px 12px;background:color-mix(in srgb,var(--surface) 94%,transparent);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.cm-cartbar-in{display:flex;align-items:center;gap:10px;max-width:1120px;margin:0 auto}
+.cm-cart-sum{display:flex;flex-direction:column;gap:1px;min-width:0}
+.cm-cart-sum i{font-style:normal;font-size:10.5px;font-weight:650;color:var(--ink-4)}
+.cm-cart-sum b{font-size:16px;font-weight:850;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-cartbar .cm-buy{flex:0 0 auto;min-width:150px;height:44px;font-size:14px}
+html.tg-full .cm-cartbar{bottom:calc(64px + env(safe-area-inset-bottom,0px) + var(--svx-tg-bottom,0px))}
+.cm-shell.cm-cartpage{padding-bottom:calc(150px + var(--svx-tg-bottom,0px))}
+.cm-cart-empty{display:flex;flex-direction:column;align-items:center;gap:9px;padding:48px 20px;
+  border:1px dashed var(--line-strong);border-radius:16px;background:var(--surface);color:var(--ink-3);text-align:center}
+.cm-cart-empty svg{color:var(--accent)}
+.cm-cart-empty h2{margin:2px 0 0;font-size:15px;font-weight:800;color:var(--ink)}
+.cm-cart-empty p{margin:0 0 6px;font-size:12.5px;line-height:1.5;color:var(--ink-3)}
+
+/* --- Kabinet --- */
+.cm-memain{display:flex;flex-direction:column;gap:12px;padding:12px 12px 0}
+.cm-account{display:flex;align-items:center;gap:11px;padding:14px;border:1px solid var(--line);
+  border-radius:16px;background:linear-gradient(135deg,var(--surface-2),var(--surface))}
+.cm-account.guest{border-style:dashed;border-color:var(--line-strong)}
+.cm-acc-av{flex:0 0 46px;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;
+  background:var(--accent-soft-2);color:var(--accent);font-size:17px;font-weight:850}
+.cm-acc-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cm-acc-tx b{font-size:14px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-acc-tx span{font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-merows{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.cm-merow{display:flex;align-items:center;gap:11px;width:100%;padding:13px 14px;border:0;
+  border-bottom:1px solid var(--line-soft);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;
+  transition:background .16s}
+.cm-merow:last-child{border-bottom:0}
+.cm-merow:hover{background:var(--surface-2)}
+.cm-merow.static{cursor:default}
+.cm-merow.static:hover{background:none}
+.cm-me-ic{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;
+  background:var(--surface-2);border:1px solid var(--line);color:var(--accent)}
+.cm-me-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cm-me-tx b{font-size:13px;font-weight:700;color:var(--ink)}
+.cm-me-tx span{font-size:11px;color:var(--ink-4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-me-n{flex:0 0 auto;min-width:22px;text-align:right;font-size:12.5px;font-weight:800;color:var(--accent);
+  font-variant-numeric:tabular-nums}
+.cm-me-go{display:inline-flex;color:var(--ink-4)}
+.cm-me-ok{display:inline-flex;color:var(--accent)}
+.cm-me-panel{padding:10px 12px 12px;border-bottom:1px solid var(--line-soft);background:var(--canvas)}
+.cm-orders{display:flex;flex-direction:column;gap:9px}
+.cm-orderrow{display:flex;flex-direction:column;gap:4px;padding:11px 12px;border:1px solid var(--line);
+  border-radius:12px;background:var(--surface)}
+.cm-or-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cm-or-h b{font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:.01em}
+.cm-or-st{font-size:10.5px;font-weight:750;padding:2px 7px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-2)}
+.cm-or-st.st-new{color:var(--warn);border-color:var(--warn-line);background:var(--warn-soft)}
+.cm-or-st.st-confirmed,.cm-or-st.st-processing,.cm-or-st.st-ready_to_ship{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft)}
+.cm-or-st.st-shipped{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft-2)}
+.cm-or-st.st-delivered{color:var(--accent-ink);border-color:transparent;background:var(--accent-strong)}
+.cm-or-st.st-cancelled,.cm-or-st.st-returned,.cm-or-st.st-refunded{color:var(--ink-4);border-color:var(--line);background:var(--surface-3)}
+.cm-or-store{font-size:11.5px;font-weight:650;color:var(--ink-2)}
+.cm-or-items{font-size:11px;line-height:1.45;color:var(--ink-3);word-break:break-word}
+.cm-or-f{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--ink-4);
+  font-variant-numeric:tabular-nums}
+.cm-or-f b{font-size:12.5px;font-weight:800;color:var(--ink)}
+.cm-langseg{display:flex;gap:6px;padding:10px 14px 12px;border-bottom:1px solid var(--line-soft)}
+.cm-langbtn2{flex:1;height:32px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);
+  color:var(--ink-2);font:inherit;font-size:11.5px;font-weight:750;cursor:pointer;transition:all .16s}
+.cm-langbtn2:hover{color:var(--ink);border-color:var(--line-strong)}
+.cm-langbtn2.on{background:var(--accent-soft-2);border-color:var(--accent-line);color:var(--accent)}
+.cm-storecard{display:flex;flex-direction:column;gap:11px;padding:14px;border:1px solid var(--accent-line);
+  border-radius:16px;background:linear-gradient(180deg,var(--accent-soft),transparent 55%),var(--surface);
+  box-shadow:var(--sh-2)}
+.cm-storecard-h{display:flex;align-items:flex-start;gap:10px;color:var(--accent)}
+.cm-storecard-h svg{flex:0 0 20px;margin-top:1px}
+.cm-storecard-h div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cm-storecard-h b{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.cm-storecard-h span{font-size:11.5px;line-height:1.45;color:var(--ink-3)}
+.cm-storelines{display:flex;flex-direction:column;gap:6px}
+.cm-storeline{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid var(--line);
+  border-radius:11px;background:var(--surface-2)}
+.cm-storeline.cur{border-color:var(--accent-line);background:var(--accent-soft)}
+.cm-storebtns{display:flex;flex-direction:column;gap:7px}
+.cm-storebtns .btn{height:40px}
+.cm-storelist{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.cm-storelist li{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.cm-storelist li svg{flex:0 0 13px;margin-top:3px;color:var(--accent)}
+
+/* --- mahsulot sahifasidagi savat tugmasi --- */
+.cm-cartbtn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--accent-line);
+  background:var(--accent-soft);color:var(--accent);font:inherit;font-size:13px;font-weight:800;cursor:pointer;
+  transition:background .16s,color .16s}
+.cm-cartbtn:hover{background:var(--accent-soft-2)}
+.cm-cartbtn:disabled{opacity:.5;cursor:not-allowed}
+.cm-cartbtn svg{width:18px;height:18px}
+
+/* --- savat buyurtmasi oynasi --- */
+.cm-sheet-store{display:flex;flex-direction:column;gap:5px;padding:10px 11px;border-radius:11px;
+  border:1px solid var(--line);background:var(--surface-2)}
+.cm-sheet-store-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+.cm-sheet-store-h b{font-weight:750;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-sheet-store-h span{font-size:10.5px;color:var(--ink-4);white-space:nowrap}
+.cm-sheet-line{display:flex;align-items:baseline;gap:6px;font-size:11.5px;color:var(--ink-2)}
+.cm-sheet-line span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-sheet-line i{font-style:normal;color:var(--ink-4);font-variant-numeric:tabular-nums}
+.cm-sheet-line b{font-weight:750;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cm-sheet-row.total{margin-top:2px;background:var(--accent-soft);border:1px solid var(--accent-line)}
+.cm-sheet-row.total b{font-size:15px;font-weight:850;color:var(--ink)}
+
+/* planshet / kompyuter */
+@media (min-width:720px){
+  .cm-hmain{padding:14px 16px 4px;gap:18px}
+  .cm-catrow{grid-template-columns:repeat(8,minmax(0,1fr))}
+  .cm-bn{min-height:150px}
+  .cm-bn b{font-size:20px}
+  .cm-railcard{flex:0 0 138px}
+  .cm-brstage{grid-template-columns:176px minmax(0,1fr)}
+  .cm-brr{grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 16px 24px}
+  .cm-cartbody,.cm-memain{padding:14px 16px 0}
+  .cm-rail-h h2,.cm-rec-sec .cm-sec-h h2{font-size:16px}
+}
+@media (min-width:1080px){
+  .cm-catrow{grid-template-columns:repeat(8,minmax(0,1fr))}
+  .cm-hmain{padding:16px 18px 6px}
+  .cm-brr{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:380px){
+  .cm-catrow{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cm-cat-ic{width:42px;height:42px}
+  .cm-nav-lb{font-size:9.5px}
+  .cm-railcard{flex:0 0 108px}
+  .cm-brstage{grid-template-columns:100px minmax(0,1fr)}
+  .cm-cartbar .cm-buy{min-width:120px;font-size:13px}
+}
+
+/* mahsulot sarlavhasidagi savat tugmasi (pastki tab paneli yo'q — shu yerda) */
+.cm-top .cm-dcart{position:relative}
+.cm-top .cm-dcart svg{width:19px;height:19px}
+.cm-top .cm-dcart.on{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft)}
+.cm-top .cm-dcart i{position:absolute;top:-2px;right:-2px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;
+  background:var(--accent-strong);color:var(--accent-ink);font-size:9.5px;font-weight:800;font-style:normal;
+  display:grid;place-items:center;line-height:1}
+.cm-dpage .cm-top{grid-template-columns:auto 1fr auto auto}
+
 
 /* ============================================================
    Birinchi ekran (onboarding) — Macho #44609 / #44620
@@ -12745,6 +13088,190 @@ Object.assign(I18N.uz, { "mkt.no_photo": "Rasm yuklanmagan" });
 Object.assign(I18N.en, { "mkt.no_photo": "No photo" });
 Object.assign(I18N.ru, { "mkt.no_photo": "Нет фото" });
 
+/* ============ Coupang 5 tab: Bosh sahifa · Bo'limlar · Qidiruv · Savat · Kabinet ============ */
+Object.assign(I18N.uz, {
+  "mkt.nav.home": "Bosh sahifa", "mkt.nav.browse": "Bo'limlar", "mkt.nav.search": "Qidiruv",
+  "mkt.nav.cart": "Savat", "mkt.nav.me": "Kabinet", "mkt.nav.menu": "Asosiy menyu",
+  "mkt.bn1_tag": "SAVRIX Bozor",
+  "mkt.bn1_t": "Barcha do'konlar bir joyda",
+  "mkt.bn1_s": "{{n}} mahsulot · {{m}} do'kon. Narx va mavjudlik do'konning o'zidan.",
+  "mkt.bn1_empty": "Do'konlar mahsulot qo'shishi bilan shu yerda ko'rinadi",
+  "mkt.bn1_cta": "Bo'limlarni ko'rish",
+  "mkt.bn2_tag": "Chegirma",
+  "mkt.bn2_t": "Narxi pasaygan mahsulotlar",
+  "mkt.bn2_s": "{{n}} mahsulotda narx tushgan — ko'rib chiqing",
+  "mkt.bn2_cta": "Chegirmalarni ko'rish",
+  "mkt.bn3_tag": "Sotuvchilarga",
+  "mkt.bn3_t": "Do'koningizni SAVRIX'ga qo'shing",
+  "mkt.bn3_s": "Ombor, buyurtma va AI agent — bitta kabinetda",
+  "mkt.bn3_cta": "Do'kon ochish",
+  "mkt.browse_all": "Barchasi", "mkt.browse_title": "Bo'limlar",
+  "mkt.n_products": "{{n}} mahsulot", "mkt.n_items": "{{n}} dona",
+  "mkt.cat_all": "Barchasi", "mkt.all_items": "Barcha mahsulotlar", "mkt.see_all": "Barchasi",
+  "mkt.rec_title": "Tavsiya etilgan mahsulotlar",
+  "mkt.recent_title": "Oxirgi qidiruvlar", "mkt.pop_cats": "Ommabop bo'limlar",
+  "mkt.result_for": "«{{q}}» bo'yicha",
+  "mkt.price_asc": "Arzon → Qimmat", "mkt.price_desc": "Qimmat → Arzon",
+  "mkt.no_cats": "Bo'limlar hali qo'shilmagan",
+  "mkt.cart_add": "Savatga", "mkt.cart_added": "Savatga qo'shildi",
+  "mkt.cart_removed": "Savatdan olib tashlandi", "mkt.cart_remove": "O'chirish",
+  "mkt.cart_empty": "Savat bo'sh",
+  "mkt.cart_empty_sub": "Mahsulotni savatga soling — bir nechta do'kondan ham qo'shsa bo'ladi.",
+  "mkt.cart_go": "Xarid qilish", "mkt.cart_total": "Jami", "mkt.cart_store_total": "Do'kon bo'yicha",
+  "mkt.cart_order": "Buyurtma berish",
+  "mkt.cart_order_sub": "Har bir do'kon buyurtmani alohida qabul qiladi",
+  "mkt.cart_order_note": "Buyurtma do'konga boradi; to'lov va yetkazishni do'kon tasdiqlaydi — naqd yoki karta, qabul qilganda.",
+  "mkt.cart_send": "Buyurtmalarni yuborish",
+  "mkt.cart_ok_line": "{{store}} — buyurtma kodi: {{code}}",
+  "mkt.cart_bad_line": "{{store}} — yuborilmadi: {{msg}}",
+  "mkt.me_guest": "Mehmon",
+  "mkt.me_guest_sub": "Shu qurilmada saqlanadi",
+  "mkt.me_login": "Kirish", "mkt.me_authed": "Hisobim",
+  "mkt.me_saved": "Saqlanganlar", "mkt.me_saved_sub": "{{n}} ta mahsulot",
+  "mkt.me_orders": "Mening buyurtmalarim", "mkt.me_orders_sub": "{{n}} ta buyurtma",
+  "mkt.me_orders_empty": "Hali buyurtma yo'q — savatdan buyurtma bering.",
+  "mkt.me_lang": "Til", "mkt.me_lang_sub": "O'zbek / Русский / English",
+  "mkt.store_open": "Do'kon ochish",
+  "mkt.store_open_sub": "SAVRIX'da sotuvchi bo'ling — ombor, buyurtma va AI agent",
+  "mkt.store_open_cta": "Do'kon ochish",
+  "mkt.store_manage": "Do'konimni boshqarish",
+  "mkt.store_manage_sub": "Do'konlar ro'yxati, yangi do'kon qo'shish va almashtirish",
+  "mkt.store_manage_cta": "Do'konlarni boshqarish",
+  "mkt.store_add": "Yangi do'kon qo'shish", "mkt.store_current": "joriy",
+  "mkt.store_cta": "Kirish / Ro'yxatdan o'tish",
+  "mkt.store_note": "Kirgach darhol do'kon yaratish bosqichi ochiladi — nom va yo'nalish kifoya.",
+  "mkt.store_f1": "Ombor bir joydan: qoldiq va narxlar jonli",
+  "mkt.store_f2": "Buyurtmalar va yetkazish (Yandex) bitta panelda",
+  "mkt.store_f3": "AI agent mijoz bilan 24/7 chatda savdo qiladi",
+  "mkt.ost.new": "Yangi", "mkt.ost.confirmed": "Tasdiqlandi", "mkt.ost.processing": "Tayyorlanmoqda",
+  "mkt.ost.ready_to_ship": "Yetkazishga tayyor", "mkt.ost.shipped": "Yo'lda",
+  "mkt.ost.delivered": "Yetkazildi", "mkt.ost.cancelled": "Bekor qilindi",
+  "mkt.ost.returned": "Qaytarildi", "mkt.ost.refunded": "Pul qaytarildi"
+});
+Object.assign(I18N.en, {
+  "mkt.nav.home": "Home", "mkt.nav.browse": "Categories", "mkt.nav.search": "Search",
+  "mkt.nav.cart": "Cart", "mkt.nav.me": "My SAVRIX", "mkt.nav.menu": "Main menu",
+  "mkt.bn1_tag": "SAVRIX Market",
+  "mkt.bn1_t": "Every store in one place",
+  "mkt.bn1_s": "{{n}} products · {{m}} stores. Price and stock come from the store itself.",
+  "mkt.bn1_empty": "Stores appear here as soon as they add products",
+  "mkt.bn1_cta": "Browse categories",
+  "mkt.bn2_tag": "Deals",
+  "mkt.bn2_t": "Products with a lower price",
+  "mkt.bn2_s": "{{n}} products dropped in price — take a look",
+  "mkt.bn2_cta": "See deals",
+  "mkt.bn3_tag": "For sellers",
+  "mkt.bn3_t": "Add your store to SAVRIX",
+  "mkt.bn3_s": "Stock, orders and an AI agent — one dashboard",
+  "mkt.bn3_cta": "Open a store",
+  "mkt.browse_all": "All", "mkt.browse_title": "Categories",
+  "mkt.n_products": "{{n}} products", "mkt.n_items": "{{n}} pcs",
+  "mkt.cat_all": "All", "mkt.all_items": "All products", "mkt.see_all": "All",
+  "mkt.rec_title": "Recommended products",
+  "mkt.recent_title": "Recent searches", "mkt.pop_cats": "Popular categories",
+  "mkt.result_for": "“{{q}}”",
+  "mkt.price_asc": "Price: low to high", "mkt.price_desc": "Price: high to low",
+  "mkt.no_cats": "No categories yet",
+  "mkt.cart_add": "Add to cart", "mkt.cart_added": "Added to cart",
+  "mkt.cart_removed": "Removed from cart", "mkt.cart_remove": "Remove",
+  "mkt.cart_empty": "Your cart is empty",
+  "mkt.cart_empty_sub": "Add products — items from several stores can sit in one cart.",
+  "mkt.cart_go": "Start shopping", "mkt.cart_total": "Total", "mkt.cart_store_total": "Store subtotal",
+  "mkt.cart_order": "Place order",
+  "mkt.cart_order_sub": "Each store receives its own order",
+  "mkt.cart_order_note": "The order goes to the store; it confirms payment and delivery — cash or card on receipt.",
+  "mkt.cart_send": "Send orders",
+  "mkt.cart_ok_line": "{{store}} — order code: {{code}}",
+  "mkt.cart_bad_line": "{{store}} — not sent: {{msg}}",
+  "mkt.me_guest": "Guest",
+  "mkt.me_guest_sub": "Saved on this device",
+  "mkt.me_login": "Sign in", "mkt.me_authed": "My account",
+  "mkt.me_saved": "Saved", "mkt.me_saved_sub": "{{n}} products",
+  "mkt.me_orders": "My orders", "mkt.me_orders_sub": "{{n}} orders",
+  "mkt.me_orders_empty": "No orders yet — place one from the cart.",
+  "mkt.me_lang": "Language", "mkt.me_lang_sub": "O'zbek / Русский / English",
+  "mkt.store_open": "Open a store",
+  "mkt.store_open_sub": "Sell on SAVRIX — stock, orders and an AI agent",
+  "mkt.store_open_cta": "Open a store",
+  "mkt.store_manage": "Manage my store",
+  "mkt.store_manage_sub": "Your stores, a new store and switching",
+  "mkt.store_manage_cta": "Manage stores",
+  "mkt.store_add": "Add a new store", "mkt.store_current": "current",
+  "mkt.store_cta": "Sign in / Sign up",
+  "mkt.store_note": "After signing in the store step opens right away — a name and a niche are enough.",
+  "mkt.store_f1": "Stock in one place — quantity and prices stay live",
+  "mkt.store_f2": "Orders and delivery (Yandex) in one panel",
+  "mkt.store_f3": "An AI agent sells in chat 24/7",
+  "mkt.ost.new": "New", "mkt.ost.confirmed": "Confirmed", "mkt.ost.processing": "Processing",
+  "mkt.ost.ready_to_ship": "Ready to ship", "mkt.ost.shipped": "On the way",
+  "mkt.ost.delivered": "Delivered", "mkt.ost.cancelled": "Cancelled",
+  "mkt.ost.returned": "Returned", "mkt.ost.refunded": "Refunded"
+});
+Object.assign(I18N.ru, {
+  "mkt.nav.home": "Главная", "mkt.nav.browse": "Категории", "mkt.nav.search": "Поиск",
+  "mkt.nav.cart": "Корзина", "mkt.nav.me": "Кабинет", "mkt.nav.menu": "Главное меню",
+  "mkt.bn1_tag": "SAVRIX Маркет",
+  "mkt.bn1_t": "Все магазины в одном месте",
+  "mkt.bn1_s": "{{n}} товаров · {{m}} магазинов. Цена и наличие — от самого магазина.",
+  "mkt.bn1_empty": "Магазины появятся здесь, как только добавят товары",
+  "mkt.bn1_cta": "Смотреть категории",
+  "mkt.bn2_tag": "Скидки",
+  "mkt.bn2_t": "Товары с новой ценой",
+  "mkt.bn2_s": "У {{n}} товаров цена снизилась — посмотрите",
+  "mkt.bn2_cta": "Смотреть скидки",
+  "mkt.bn3_tag": "Продавцам",
+  "mkt.bn3_t": "Добавьте свой магазин в SAVRIX",
+  "mkt.bn3_s": "Склад, заказы и AI-агент — в одном кабинете",
+  "mkt.bn3_cta": "Открыть магазин",
+  "mkt.browse_all": "Все", "mkt.browse_title": "Категории",
+  "mkt.n_products": "{{n}} товаров", "mkt.n_items": "{{n}} шт",
+  "mkt.cat_all": "Все", "mkt.all_items": "Все товары", "mkt.see_all": "Все",
+  "mkt.rec_title": "Рекомендуемые товары",
+  "mkt.recent_title": "Последние запросы", "mkt.pop_cats": "Популярные категории",
+  "mkt.result_for": "«{{q}}»",
+  "mkt.price_asc": "Сначала дешевле", "mkt.price_desc": "Сначала дороже",
+  "mkt.no_cats": "Категорий пока нет",
+  "mkt.cart_add": "В корзину", "mkt.cart_added": "Добавлено в корзину",
+  "mkt.cart_removed": "Удалено из корзины", "mkt.cart_remove": "Удалить",
+  "mkt.cart_empty": "Корзина пуста",
+  "mkt.cart_empty_sub": "Добавляйте товары — из разных магазинов можно в одну корзину.",
+  "mkt.cart_go": "За покупками", "mkt.cart_total": "Итого", "mkt.cart_store_total": "По магазину",
+  "mkt.cart_order": "Оформить заказ",
+  "mkt.cart_order_sub": "Каждый магазин получает свой заказ",
+  "mkt.cart_order_note": "Заказ уходит в магазин; оплату и доставку подтверждает магазин — наличными или картой при получении.",
+  "mkt.cart_send": "Отправить заказы",
+  "mkt.cart_ok_line": "{{store}} — код заказа: {{code}}",
+  "mkt.cart_bad_line": "{{store}} — не отправлено: {{msg}}",
+  "mkt.me_guest": "Гость",
+  "mkt.me_guest_sub": "Хранится на устройстве",
+  "mkt.me_login": "Войти", "mkt.me_authed": "Мой аккаунт",
+  "mkt.me_saved": "Избранное", "mkt.me_saved_sub": "{{n}} товаров",
+  "mkt.me_orders": "Мои заказы", "mkt.me_orders_sub": "{{n}} заказов",
+  "mkt.me_orders_empty": "Заказов пока нет — оформите из корзины.",
+  "mkt.me_lang": "Язык", "mkt.me_lang_sub": "O'zbek / Русский / English",
+  "mkt.store_open": "Открыть магазин",
+  "mkt.store_open_sub": "Продавайте на SAVRIX — склад, заказы и AI-агент",
+  "mkt.store_open_cta": "Открыть магазин",
+  "mkt.store_manage": "Управление магазином",
+  "mkt.store_manage_sub": "Список магазинов, новый магазин и переключение",
+  "mkt.store_manage_cta": "Управлять магазинами",
+  "mkt.store_add": "Добавить магазин", "mkt.store_current": "текущий",
+  "mkt.store_cta": "Войти / Зарегистрироваться",
+  "mkt.store_note": "После входа сразу откроется шаг создания магазина — достаточно названия и направления.",
+  "mkt.store_f1": "Склад в одном месте — остатки и цены в реальном времени",
+  "mkt.store_f2": "Заказы и доставка (Yandex) в одной панели",
+  "mkt.store_f3": "AI-агент продаёт в чате 24/7",
+  "mkt.ost.new": "Новый", "mkt.ost.confirmed": "Подтверждён", "mkt.ost.processing": "Готовится",
+  "mkt.ost.ready_to_ship": "Готов к отправке", "mkt.ost.shipped": "В пути",
+  "mkt.ost.delivered": "Доставлен", "mkt.ost.cancelled": "Отменён",
+  "mkt.ost.returned": "Возврат", "mkt.ost.refunded": "Деньги возвращены"
+});
+
+/* qisqa brend chipi (bosh sahifa sarlavhasida «SAVRIX Bozor» takrorlanmasin) */
+Object.assign(I18N.uz, { "mkt.brand_short": "Bozor" });
+Object.assign(I18N.en, { "mkt.brand_short": "Market" });
+Object.assign(I18N.ru, { "mkt.brand_short": "Маркет" });
+
 /* ============ SAVRIX — jonli API bilan aloqa ============
    Demo rejim o'zgarishsiz qoladi: bu qatlam faqat haqiqiy hisob bilan ishlaganda
    yoqiladi (SVX.live). Auth (ro'yxatdan o'tish / kirish), mahsulotlar, ombor va
@@ -13253,12 +13780,73 @@ function svxTelegramInitData() {
 function svxInTelegram() {
   return !!svxTelegramInitData();
 }
+/* ---------- Telegram Mini App qobig'i: to'liq ekran ----------
+   Mini App botdagi «SAVRIX'ni ochish» tugmasidan ham, oddiy havoladan ham
+   ochiladi. Shuning uchun initData bor-yo'qligidan qat'i nazar darhol
+   `ready()` + `expand()` va Bot API 8.0 bo'lsa `requestFullscreen()`
+   chaqiriladi — ilova yarim balandlikdagi modal oyna bo'lib qolmaydi.
+   To'liq ekranda Telegram tepada «✕ Yopish» va «⋯» tugmalarini suzib turadi:
+   shu tugmalar balandligi (contentSafeAreaInset / safeAreaInset) CSS'ga
+   `--svx-tg-top` bo'lib beriladi, sarlavha ular ostida qolmaydi. */
+function svxTelegramInsets(tg) {
+  try {
+    const root = document.documentElement;
+    const safe = (tg && tg.safeAreaInset) || {};
+    const content = (tg && tg.contentSafeAreaInset) || {};
+    const top = Math.max(Number(safe.top || 0), Number(content.top || 0), 0);
+    const bottom = Math.max(Number(safe.bottom || 0), Number(content.bottom || 0), 0);
+    root.style.setProperty("--svx-tg-top", top + "px");
+    root.style.setProperty("--svx-tg-bottom", bottom + "px");
+    if (tg) root.classList.toggle("tg-full", tg.isFullscreen === true);
+  } catch (e) { /* eski mijoz */ }
+}
+function svxTelegramShell() {
+  let tg = null;
+  try { tg = window.Telegram && window.Telegram.WebApp; } catch (e) { return false; }
+  if (!tg || !tg.initDataUnsafe && !tg.ready) return false;
+  try { if (tg.ready) tg.ready(); } catch (e) {}
+  try { if (tg.expand) tg.expand(); } catch (e) {}
+  /* Telegram ichida emas (oddiy brauzer): rang va to'liq ekran sozlamalari
+     keraksiz — konsolga «not supported in version 6.0» ovozlari chiqmasin. */
+  const inTg = !!(tg.initData || (tg.initDataUnsafe && tg.initDataUnsafe.user) ||
+    (tg.platform && tg.platform !== "unknown"));
+  if (!inTg) return true;
+  /* Bot API 8.0+: haqiqiy to'liq ekran (BotFather'dagi ko'rinish).
+     Eski Telegram va oddiy brauzerda `requestFullscreen` konsolga xato yozadi —
+     shuning uchun avval versiya tekshiriladi, `expand()` o'zi yetarli bo'ladi. */
+  try {
+    const okVer = !tg.isVersionAtLeast || tg.isVersionAtLeast("8.0");
+    if (okVer && tg.requestFullscreen && tg.isFullscreen !== true) {
+      const p = tg.requestFullscreen();
+      /* ba'zi mijozlarda Promise qaytaradi — rad javobi konsolga chiqmasin */
+      if (p && typeof p.catch === "function") p.catch(function () {});
+    }
+  } catch (e) { /* eski Telegram — expand() yetarli */ }
+  try { if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); } catch (e) {}
+  try { if (tg.setHeaderColor) tg.setHeaderColor("#080A0E"); } catch (e) {}
+  try { if (tg.setBackgroundColor) tg.setBackgroundColor("#080A0E"); } catch (e) {}
+  try { if (tg.setBottomBarColor) tg.setBottomBarColor("#080A0E"); } catch (e) {}
+  svxTelegramInsets(tg);
+  try {
+    if (tg.onEvent) {
+      tg.onEvent("fullscreenChanged", function () { svxTelegramInsets(tg); });
+      tg.onEvent("safeAreaChanged", function () { svxTelegramInsets(tg); });
+      tg.onEvent("contentSafeAreaChanged", function () { svxTelegramInsets(tg); });
+      tg.onEvent("viewportChanged", function () { svxTelegramInsets(tg); });
+    }
+  } catch (e) {}
+  return true;
+}
+svxTelegramShell();
+window.addEventListener("load", function () { svxTelegramShell(); });
 /* Botdagi «SAVRIX'ni ochish» tugmasi bilan ochilganda: parolsiz kirish.
    Bog'lanmagan Telegram akkaunt 403 oladi — oddiy kirish ekrani qoladi. */
 function svxTelegramAutoLogin() {
   const initData = svxTelegramInitData();
+  /* Qobiq (to'liq ekran, ranglar) initData'ga bog'liq emas — har holatda qo'llanadi */
+  svxTelegramShell();
   if (!initData) {
-    /* telegram-web-app.js async yuklanadi: sahifa yuklangach bir marta qayta urinamiz */
+    /* telegram-web-app.js kechikib yuklangan bo'lsa, sahifa yuklangach bir marta qayta urinamiz */
     if (!svxTelegramAutoLogin._retried) {
       svxTelegramAutoLogin._retried = true;
       window.addEventListener("load", function () { svxTelegramAutoLogin(); }, { once: true });
@@ -13266,12 +13854,6 @@ function svxTelegramAutoLogin() {
     }
     return false;
   }
-  try {
-    const tg = window.Telegram.WebApp;
-    if (tg.ready) tg.ready();
-    if (tg.expand) tg.expand();
-    if (tg.setHeaderColor) tg.setHeaderColor("#0B1220");
-  } catch (e) { /* eski Telegram */ }
   if (SVX.live && SVX.token && ui.authed) return false;
   if (svxTelegramAutoLogin._busy) return false;
   svxTelegramAutoLogin._busy = true;
@@ -14178,6 +14760,17 @@ async function svxFinishLive(auth) {
   store.set(LS_USER, JSON.stringify(ui.user));
   resetOtp();
   save();
+  /* Bozordagi Kabinet'dan «Do'kon ochish» bosilgan bo'lsa: kirgandan keyin
+     darhol do'kon yaratish qadamiga tushadi (yangi hisobda birinchi ekran
+     o'zi do'kon nomini so'raydi, mavjud hisobda Sozlamalar -> Do'konlar). */
+  try {
+    if (window.sessionStorage && sessionStorage.getItem("asa.mkt.storeIntent") === "1") {
+      sessionStorage.removeItem("asa.mkt.storeIntent");
+      const waiting = (typeof onboardPending === "function") && onboardPending();
+      if (!waiting) { ui.page = "settings"; ui.setSection = "stores"; }
+      try { history.replaceState(null, "", "#/settings"); } catch (e) { location.hash = "#/settings"; }
+    }
+  } catch (e) {}
   render();
   await svxLoadData({ render: true });
 }
@@ -25812,7 +26405,21 @@ const MKT = {
   reviewDraft: { rating: 5, name: "", order: "", text: "" },
   reviewSent: "",
   reportSent: {},
-  order: { open: false, name: "", phone: "", address: "", qty: 1, busy: false, code: "", err: "" }
+  order: { open: false, name: "", phone: "", address: "", qty: 1, busy: false, code: "", err: "" },
+  /* Coupang 5 tab (2026-12-04) */
+  counts: {},        // bo'lim -> mahsulot soni
+  subCounts: {},     // kenja bo'lim -> mahsulot soni (Bo'limlar ekrani)
+  browseCat: "",     // Bo'limlar ekranida tanlangan asosiy bo'lim
+  subKey: "",        // kenja bo'lim sonlari kaliti (qayta so'rov bo'lmasin)
+  listKey: "",       // joriy natija kaliti (qayta yuklanmasin)
+  cart: null,        // localStorage savat
+  recent: null,      // oxirgi qidiruvlar
+  myOrders: null,    // localStorage buyurtma kodlari
+  buyer: null,       // oxirgi ism/telefon/manzil
+  buyerMap: null,    // /buyer/orders dan tirik holat
+  buyerBusy: false,
+  ordersOpen: false,
+  cartOrder: { name: "", phone: "", address: "", busy: false, err: "", done: null }
 };
 
 const LS_MKT_FAVS = "asa.mkt.favs";
@@ -25970,7 +26577,30 @@ async function mktBoot() {
   mktPaintTabs();
   mktPaintChips();
   mktPaintGrid();
+  /* Bosh sahifa va Bo'limlar katalogdan chiziladi — ma'lumot kelgach qayta bo'yaladi */
+  mktPaintHome();
+  mktPaintBrowse();
   if (MKT.booted) mktLoadCounts();
+}
+
+/* Bosh sahifa joyida bo'yaladi (butun ekran qayta chizilmaydi — lipillash yo'q) */
+function mktPaintHome() {
+  const home = document.querySelector(".cm-home");
+  if (!home) return;
+  const fresh = document.createElement("div");
+  fresh.innerHTML = mktHomePage();
+  const next = fresh.firstElementChild;
+  if (next) home.replaceWith(next);
+}
+function mktPaintBrowse() {
+  const stage = document.querySelector(".cm-brstage");
+  if (!stage) return;
+  const wrap = document.createElement("div");
+  wrap.innerHTML = mktBrowsePage();
+  const next = wrap.querySelector(".cm-brstage");
+  if (!next) return;
+  stage.replaceWith(next);
+  mktBindBrowse();
 }
 
 /* Bo'limlar darhol ko'rinadi (sonisiz), hisoblar kelgach bo'shlari yashiriladi */
@@ -25989,6 +26619,7 @@ async function mktLoadCounts() {
     const cached = JSON.parse(store.get(key) || "null");
     if (cached && cached.stamp === stamp && cached.at > Date.now() - MKT_CNT_TTL && Array.isArray(cached.tabs)) {
       MKT.tabs = cached.tabs;
+      mktApplyCounts();
       mktPaintTabs();
       mktPaintChips();
       return;
@@ -26003,9 +26634,53 @@ async function mktLoadCounts() {
   MKT.tabs = [{ id: "all", label: t("mkt.cat.all"), count: mktNum(MKT.total) }].concat(
     cats.map((c, i) => ({ id: c.id, label: c.label, count: totals[i] })).filter((c) => c.count !== 0)
   );
+  mktApplyCounts();
   mktPaintTabs();
   mktPaintChips();
   try { store.set(key, JSON.stringify({ stamp: stamp, at: Date.now(), tabs: MKT.tabs })); } catch (e) {}
+}
+
+/* tabs -> {bo'lim: son}; Bosh sahifa va Bo'limlar ekrani shundan chiziladi */
+function mktApplyCounts() {
+  const map = {};
+  (MKT.tabs || []).forEach(function (x) { if (x.id !== "all") map[x.id] = mktNum(x.count); });
+  MKT.counts = map;
+  mktPaintCatTiles();
+  mktPaintBrowse();
+}
+function mktPaintCatTiles() {
+  const row = document.querySelector(".cm-catrow");
+  if (!row) return;
+  const tmp = document.createElement("div");
+  tmp.innerHTML = mktCatTiles();
+  const fresh = tmp.firstElementChild;
+  if (fresh) row.replaceWith(fresh);
+}
+
+/* Bo'limlar ekrani: tanlangan bo'lim kenja bo'limlari soni bilan */
+async function mktLoadSubCounts(catId) {
+  const meta = (MKT.meta || []).filter(function (c) { return c.id === catId; })[0];
+  const kids = (meta && meta.children) || [];
+  if (!kids.length) return;
+  const key = "asa.mkt.subcounts." + mktLang() + "." + catId;
+  try {
+    const cached = JSON.parse(store.get(key) || "null");
+    if (cached && cached.at > Date.now() - MKT_CNT_TTL && cached.map) {
+      MKT.subCounts = cached.map;
+      mktPaintBrowse();
+      return;
+    }
+  } catch (e) {}
+  const counts = await Promise.all(kids.map(function (k) {
+    return mktApi("/api/v1/public/market/search?category=" + encodeURIComponent(k.id) + "&limit=1")
+      .then(function (d) { return Number(d.total || 0); })
+      .catch(function () { return 0; });
+  }));
+  const map = {};
+  kids.forEach(function (k, i) { map[k.id] = counts[i]; });
+  MKT.subCounts = map;
+  mktPaintBrowse();
+  try { store.set(key, JSON.stringify({ at: Date.now(), map: map })); } catch (e) {}
 }
 
 async function mktLoadKids() {
@@ -26054,6 +26729,8 @@ async function mktLoadGrid() {
   if (cat) params.set("category", cat);
   if (MKT.q) params.set("q", MKT.q);
   if (MKT.sort === "new") params.set("sort", "new");
+  if (MKT.sort === "price_asc") params.set("sort", "price_asc");
+  if (MKT.sort === "price_desc") params.set("sort", "price_desc");
   if (MKT.sort === "popular") params.set("sort", "relevance");
   params.set("limit", "100");
   MKT.gridLoading = true;
@@ -26072,73 +26749,456 @@ async function mktLoadGrid() {
   mktPaintGrid();
 }
 
-/* ---------------- ro'yxat ko'rinishi ---------------- */
-function mktTopBar(saved) {
+/* ---------------- ekranlar: Coupang 5 tab (2026-12-04) ----------------
+   Bosh sahifa · Bo'limlar · Qidiruv · Savat · Kabinet.
+   Manzillar: `#/market` · `#/market/browse` · `#/market/search` ·
+   `#/market/cart` · `#/market/me` · `#/market/list?cat=..` ·
+   `#/market/p/<slug>/<id>`.  `?public=1` har ekranda saqlanadi.            */
+const MKT_TABS = ["home", "browse", "search", "cart", "me"];
+
+function mktScreen() {
+  const raw = (location.hash || "").replace(/^#\/?/, "");
+  const parts = raw.split("?")[0].split("/").filter(Boolean);
+  if (parts[0] !== "market") return "home";
+  const p1 = parts[1] || "";
+  if (p1 === "p") return "product";
+  if (p1 === "list") return "list";
+  return MKT_TABS.indexOf(p1) >= 0 ? p1 : "home";
+}
+
+function mktHashQuery() {
+  const raw = (location.hash || "").replace(/^#\/?/, "");
+  const at = raw.indexOf("?");
+  const out = {};
+  if (at < 0) return out;
+  raw.slice(at + 1).split("&").forEach(function (pair) {
+    if (!pair) return;
+    const eq = pair.indexOf("=");
+    const key = eq < 0 ? pair : pair.slice(0, eq);
+    const val = eq < 0 ? "" : pair.slice(eq + 1);
+    try { out[decodeURIComponent(key)] = decodeURIComponent(val.replace(/\+/g, " ")); } catch (e) { out[key] = val; }
+  });
+  return out;
+}
+
+/* manzil qurish — do'kon egasi `?public=1` ko'rinishida qoladi */
+function mktScreenHash(screen, params) {
+  let path = "#/market" + (screen && screen !== "home" ? "/" + screen : "");
+  const pairs = [];
+  Object.keys(params || {}).forEach(function (k) {
+    const v = params[k];
+    if (v === "" || v == null || v === false) return;
+    pairs.push(encodeURIComponent(k) + "=" + encodeURIComponent(String(v)));
+  });
+  if (ecoPubMarketForce()) pairs.unshift("public=1");
+  return path + (pairs.length ? "?" + pairs.join("&") : "");
+}
+
+function mktNav(hash) {
+  if (!hash) return;
+  if (location.hash === hash) { ecoPaintPubMarket(); return; }
+  try { history.pushState(null, "", hash); } catch (e) { location.hash = hash; }
+  MKT.savedOpen = /(^|[?&])saved=1/.test(hash);
+  ecoPaintPubMarket();
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+
+function mktAuthed() {
+  return typeof SVX !== "undefined" && !!SVX.live && !!SVX.token && !!(ui && ui.authed);
+}
+function mktUserRow() {
+  return (typeof SVX !== "undefined" && SVX.user) || (ui && ui.user) || null;
+}
+function mktMyStores() {
+  return (typeof SVX !== "undefined" && Array.isArray(SVX.stores)) ? SVX.stores : [];
+}
+
+/* ---------------- savat (localStorage, ko'p do'konli) ---------------- */
+const LS_MKT_CART = "asa.mkt.cart";
+const LS_MKT_ORDERS = "asa.mkt.orders";
+const LS_MKT_RECENT = "asa.mkt.recent";
+const MKT_CART_MAX = 99;
+
+function mktCart() {
+  if (MKT.cart) return MKT.cart;
+  try {
+    const raw = JSON.parse(store.get(LS_MKT_CART) || "[]");
+    MKT.cart = Array.isArray(raw)
+      ? raw.filter(function (x) { return x && x.slug && x.pid && mktNum(x.qty) > 0; })
+      : [];
+  } catch (e) { MKT.cart = []; }
+  return MKT.cart;
+}
+function mktCartSave() { try { store.set(LS_MKT_CART, JSON.stringify(mktCart())); } catch (e) {} }
+function mktCartCount() {
+  return mktCart().reduce(function (sum, x) { return sum + mktNum(x.qty); }, 0);
+}
+function mktCartKey(slug, pid, vid) {
+  return String(slug) + "|" + Number(pid) + "|" + (vid == null || vid === "" ? "0" : Number(vid));
+}
+function mktCartIndex(key) {
+  const list = mktCart();
+  for (let i = 0; i < list.length; i += 1) {
+    if (mktCartKey(list[i].slug, list[i].pid, list[i].vid) === key) return i;
+  }
+  return -1;
+}
+function mktCartAdd(line) {
+  const list = mktCart();
+  const key = mktCartKey(line.slug, line.pid, line.vid);
+  const at = mktCartIndex(key);
+  if (at >= 0) {
+    list[at].qty = Math.min(MKT_CART_MAX, mktNum(list[at].qty) + mktNum(line.qty || 1));
+  } else {
+    list.push({
+      slug: String(line.slug),
+      store: String(line.store || ""),
+      pid: Number(line.pid),
+      vid: line.vid == null || line.vid === "" ? null : Number(line.vid),
+      name: String(line.name || ""),
+      variant: String(line.variant || ""),
+      price: mktNum(line.price),
+      image: line.image ? String(line.image) : "",
+      qty: Math.max(1, Math.min(MKT_CART_MAX, mktNum(line.qty || 1)))
+    });
+  }
+  MKT.cart = list;
+  mktCartSave();
+  return mktCartCount();
+}
+function mktCartSetQty(key, qty) {
+  const list = mktCart();
+  const at = mktCartIndex(key);
+  if (at < 0) return;
+  const q = Math.max(0, Math.min(MKT_CART_MAX, mktNum(qty)));
+  if (q <= 0) list.splice(at, 1); else list[at].qty = q;
+  MKT.cart = list;
+  mktCartSave();
+}
+function mktCartRemove(key) { mktCartSetQty(key, 0); }
+function mktCartTotal() {
+  return mktCart().reduce(function (s, x) { return s + mktNum(x.price) * mktNum(x.qty); }, 0);
+}
+/* do'kon bo'yicha guruh: har do'kon uchun alohida buyurtma yuboriladi */
+function mktCartGroups() {
+  const groups = [];
+  mktCart().forEach(function (line) {
+    let g = null;
+    for (let i = 0; i < groups.length; i += 1) if (groups[i].slug === line.slug) g = groups[i];
+    if (!g) {
+      g = { slug: line.slug, name: line.store || line.slug, lines: [] };
+      groups.push(g);
+    }
+    g.lines.push(line);
+  });
+  groups.forEach(function (g) {
+    g.total = g.lines.reduce(function (s, x) { return s + mktNum(x.price) * mktNum(x.qty); }, 0);
+    g.qty = g.lines.reduce(function (s, x) { return s + mktNum(x.qty); }, 0);
+  });
+  return groups;
+}
+
+/* ---------------- oxirgi qidiruvlar va mening buyurtmalarim ---------------- */
+function mktRecent() {
+  if (MKT.recent) return MKT.recent;
+  try {
+    const raw = JSON.parse(store.get(LS_MKT_RECENT) || "[]");
+    MKT.recent = Array.isArray(raw) ? raw.map(String).filter(Boolean).slice(0, 8) : [];
+  } catch (e) { MKT.recent = []; }
+  return MKT.recent;
+}
+function mktRecentAdd(q) {
+  const term = String(q || "").trim();
+  if (!term) return;
+  const list = mktRecent().filter(function (x) { return x.toLowerCase() !== term.toLowerCase(); });
+  list.unshift(term);
+  MKT.recent = list.slice(0, 8);
+  try { store.set(LS_MKT_RECENT, JSON.stringify(MKT.recent)); } catch (e) {}
+}
+function mktRecentClear() {
+  MKT.recent = [];
+  try { store.del(LS_MKT_RECENT); } catch (e) {}
+}
+
+function mktOrders() {
+  if (MKT.myOrders) return MKT.myOrders;
+  try {
+    const raw = JSON.parse(store.get(LS_MKT_ORDERS) || "[]");
+    MKT.myOrders = Array.isArray(raw) ? raw.filter(function (x) { return x && x.code; }) : [];
+  } catch (e) { MKT.myOrders = []; }
+  return MKT.myOrders;
+}
+function mktOrdersSave() { try { store.set(LS_MKT_ORDERS, JSON.stringify(mktOrders())); } catch (e) {} }
+function mktOrderRemember(rec) {
+  if (!rec || !rec.code) return;
+  const list = mktOrders().filter(function (x) { return x.code !== rec.code; });
+  list.unshift(rec);
+  MKT.myOrders = list.slice(0, 30);
+  mktOrdersSave();
+}
+/* tirik holat: kirgan foydalanuvchida `/buyer/orders` kodlari bo'yicha */
+async function mktLoadBuyerStatus() {
+  if (!mktAuthed() || MKT.buyerBusy) return;
+  MKT.buyerBusy = true;
+  try {
+    const data = await apiFetch(API_V1 + "/buyer/orders?limit=50", { store: false });
+    const map = {};
+    ((data && data.items) || []).forEach(function (o) { map[o.order_code] = o.status; });
+    MKT.buyerMap = map;
+    mktPaintMe();
+  } catch (e) { /* kirish huquqi yo'q — localStorage holati qoladi */ }
+  MKT.buyerBusy = false;
+}
+function mktOrderStatus(code, saved) {
+  const live = (MKT.buyerMap || {})[code];
+  const st = live || saved || "NEW";
+  return { key: st, label: t("mkt.ost." + String(st).toLowerCase()) };
+}
+
+/* ---------------- pastki 5 tab ---------------- */
+function mktNavIcon(id) {
+  const d = {
+    home: '<path d="M3.3 10.6 12 3.7l8.7 6.9"/><path d="M5.5 9.4V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.4"/>',
+    browse: '<rect x="3.4" y="3.4" width="7.2" height="7.2" rx="1.9"/><rect x="13.4" y="3.4" width="7.2" height="7.2" rx="1.9"/><rect x="3.4" y="13.4" width="7.2" height="7.2" rx="1.9"/><rect x="13.4" y="13.4" width="7.2" height="7.2" rx="1.9"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>',
+    cart: '<path d="M3 4h2.2l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.5a1.6 1.6 0 0 0 1.6-1.2L21 7.4H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/>',
+    me: '<circle cx="12" cy="8.2" r="3.7"/><path d="M4.6 20.2a7.6 7.6 0 0 1 14.8 0"/>'
+  };
+  return '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (d[id] || "") + "</svg>";
+}
+
+function mktBottomBar(active) {
+  const cart = mktCartCount();
+  const items = MKT_TABS.map(function (id) {
+    const on = active === id;
+    const badge = id === "cart" && cart ? '<i class="cm-nav-badge">' + esc(cart > 99 ? "99+" : String(cart)) + "</i>" : "";
+    return '<button type="button" class="cm-nav-btn' + (on ? " on" : "") + '" data-act="mkt_nav" data-id="' + id + '"' +
+      ' aria-current="' + (on ? "page" : "false") + '">' +
+      '<span class="cm-nav-ic">' + mktNavIcon(id) + badge + "</span>" +
+      '<span class="cm-nav-lb">' + esc(t("mkt.nav." + id)) + "</span></button>";
+  }).join("");
+  return '<nav class="cm-nav" aria-label="' + esc(t("mkt.nav.menu")) + '">' + items + "</nav>";
+}
+
+/* ---------------- umumiy sarlavha ---------------- */
+function mktHead(title, withLang) {
   const count = mktFavs().length;
-  const lang = mktLang();
   return '<header class="cm-top">' +
-    '<button type="button" class="cm-icon" data-act="mkt_home" aria-label="' + esc(t("mkt.home")) + '">' + icon("chevleft", 18) + "</button>" +
-    '<div class="cm-title">' + esc(saved ? t("mkt.saved") : t("mkt.brand")) + "</div>" +
-    '<button type="button" class="cm-icon cm-langbtn" data-act="mkt_lang" aria-label="' + esc(t("mkt.lang")) + '">' + esc(lang.toUpperCase()) + "</button>" +
+    '<div class="cm-brand"><b>SAVRIX</b>' + (title ? '<span>' + esc(title) + "</span>" : "") + "</div>" +
+    '<span class="flex-1"></span>' +
+    (withLang ? '<button type="button" class="cm-icon cm-langbtn" data-act="mkt_lang" aria-label="' + esc(t("mkt.lang")) + '">' +
+      esc(mktLang().toUpperCase()) + "</button>" : "") +
     '<button type="button" class="cm-icon cm-heart' + (count ? " on" : "") + '" data-act="mkt_saved" aria-label="' + esc(t("mkt.saved")) + '">' +
-      cmIcon("heart", 18) + (count ? "<i>" + esc(String(count)) + "</i>" : "") +
-    "</button>" +
+      cmIcon("heart", 18) + (count ? "<i>" + esc(String(count)) + "</i>" : "") + "</button>" +
   "</header>";
 }
 
+/* ---------------- BOSH SAHIFA ---------------- */
+function mktFakeSearch() {
+  return '<button type="button" class="cm-search cm-search-fake" data-act="mkt_nav" data-id="search">' +
+    icon("search", 17) +
+    '<span class="cm-fake-ph">' + esc(t("mkt.search_hint")) + "</span>" +
+    '<span class="cm-cam">' + icon("image", 17) + "</span>" +
+  "</button>";
+}
+
+const MKT_CAT_ICONS = {
+  clothing: '<path d="M8.6 3.4 4 6.1l1.5 3 2.1-.9V20.6h8.8V8.2l2.1.9L20 6.1 15.4 3.4"/><path d="M9.4 3.6a2.6 2.6 0 0 0 5.2 0"/>',
+  electronics: '<rect x="6.6" y="2.6" width="10.8" height="18.8" rx="2.6"/><path d="M10.6 5.3h2.8"/><path d="M11 18.4h2"/>',
+  beauty: '<path d="M12 2.8v3.4"/><path d="M8.8 9.4a3.2 3.2 0 0 1 6.4 0v9.2a2 2 0 0 1-2 2h-2.4a2 2 0 0 1-2-2z"/><path d="M9.4 13.6h5.2"/>',
+  home: '<path d="M4 10.6 12 4l8 6.6V19a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 19z"/><path d="M9.6 20.6v-5.4h4.8v5.4"/>',
+  sport: '<circle cx="12" cy="12" r="8.6"/><path d="M12 3.4v5.2"/><path d="M12 15.4v5.2"/><path d="M3.4 12h5.2"/><path d="M15.4 12h5.2"/>',
+  food: '<path d="M6.4 3v6.2a2 2 0 0 0 4 0V3"/><path d="M8.4 9.2v11.8"/><path d="M17 3c1.4 1.3 2.2 3.2 2.2 5.4V20.8"/>',
+  kids: '<circle cx="12" cy="8" r="3.4"/><path d="M5.4 20.4a6.7 6.7 0 0 1 13.2 0"/><path d="M8.6 4.4 7 2.8"/><path d="M15.4 4.4 17 2.8"/>',
+  other: '<circle cx="12" cy="12" r="8.6"/><path d="M8.4 9.4h.01"/><path d="M15.6 9.4h.01"/><path d="M8.6 14.6a4.4 4.4 0 0 0 6.8 0"/>',
+  __all: '<rect x="3.6" y="3.6" width="7" height="7" rx="1.8"/><rect x="13.4" y="3.6" width="7" height="7" rx="1.8"/><rect x="3.6" y="13.4" width="7" height="7" rx="1.8"/><rect x="13.4" y="13.4" width="7" height="7" rx="1.8"/>'
+};
+function mktCatIcon(id) {
+  const d = MKT_CAT_ICONS[id] || MKT_CAT_ICONS.other;
+  return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>";
+}
+
+/* banner karuseli — faqat haqiqiy raqamlar (soxta aksiya yo'q) */
+function mktBanners() {
+  const all = MKT.all || [];
+  const total = mktNum(MKT.total) || all.length;
+  const slugs = all.map(function (x) { return (x.store && x.store.slug) || ""; }).filter(Boolean);
+  const stores = slugs.filter(function (s, i) { return slugs.indexOf(s) === i; }).length;
+  const deals = all.filter(function (x) { return x.price_dropped; }).length;
+  const slides = [];
+  slides.push('<button type="button" class="cm-bn cm-bn-a" data-act="mkt_nav" data-id="browse">' +
+    '<span class="cm-bn-tag">' + esc(t("mkt.bn1_tag")) + "</span>" +
+    '<b>' + esc(t("mkt.bn1_t")) + "</b>" +
+    '<span>' + esc(total ? t("mkt.bn1_s", { n: fmtNum(total), m: fmtNum(stores) }) : t("mkt.bn1_empty")) + "</span>" +
+    '<i class="cm-bn-go">' + esc(t("mkt.bn1_cta")) + icon("chevright", 13) + "</i></button>");
+  if (deals) {
+    slides.push('<button type="button" class="cm-bn cm-bn-b" data-act="mkt_deals_open">' +
+      '<span class="cm-bn-tag">' + esc(t("mkt.bn2_tag")) + "</span>" +
+      '<b>' + esc(t("mkt.bn2_t")) + "</b>" +
+      '<span>' + esc(t("mkt.bn2_s", { n: fmtNum(deals) })) + "</span>" +
+      '<i class="cm-bn-go">' + esc(t("mkt.bn2_cta")) + icon("chevright", 13) + "</i></button>");
+  }
+  slides.push('<button type="button" class="cm-bn cm-bn-c" data-act="mkt_store_open">' +
+    '<span class="cm-bn-tag">' + esc(t("mkt.bn3_tag")) + "</span>" +
+    '<b>' + esc(t("mkt.bn3_t")) + "</b>" +
+    '<span>' + esc(t("mkt.bn3_s")) + "</span>" +
+    '<i class="cm-bn-go">' + esc(t("mkt.bn3_cta")) + icon("chevright", 13) + "</i></button>");
+  const dots = slides.map(function (_, i) {
+    return '<button type="button" class="cm-bndot' + (i === 0 ? " on" : "") + '" data-act="mkt_bn_dot" data-v="' + i + '" aria-label="' + (i + 1) + '"></button>';
+  }).join("");
+  return '<div class="cm-bnwrap"><div class="cm-bntrack" id="cm-bntrack">' + slides.join("") + "</div>" +
+    (slides.length > 1 ? '<div class="cm-bndots">' + dots + "</div>" : "") + "</div>";
+}
+
+function mktCatTiles() {
+  const cats = MKT.meta || [];
+  const counts = MKT.counts || {};
+  const tiles = cats.slice(0, 7).map(function (c) {
+    return '<button type="button" class="cm-cattile" data-act="mkt_goto" data-href="' +
+      esc(mktScreenHash("list", { cat: c.id })) + '">' +
+      '<span class="cm-cat-ic">' + mktCatIcon(c.id) + "</span>" +
+      '<span class="cm-cat-lb">' + esc(c.label) + "</span>" +
+      (mktNum(counts[c.id]) > 0 ? '<i class="cm-cat-n">' + esc(fmtNum(counts[c.id])) + "</i>" : "") +
+    "</button>";
+  }).join("");
+  return '<div class="cm-catrow">' + tiles +
+    '<button type="button" class="cm-cattile" data-act="mkt_nav" data-id="browse">' +
+      '<span class="cm-cat-ic">' + mktCatIcon("__all") + "</span>" +
+      '<span class="cm-cat-lb">' + esc(t("mkt.browse_all")) + "</span>" +
+    "</button></div>";
+}
+
+function mktRailCard(item) {
+  const pct = item.price_dropped ? mktPct(item) : 0;
+  const photo = item.image
+    ? '<img src="' + esc(item.image) + '" alt="" loading="lazy">'
+    : '<span class="cm-photo-ph">' + icon("image", 22) + "</span>";
+  return '<button type="button" class="cm-railcard" data-act="mkt_open" data-id="' + esc(String(item.id)) + '"' +
+    ' data-slug="' + esc((item.store && item.store.slug) || "") + '">' +
+    '<span class="cm-rail-photo">' + photo + (pct ? '<i class="cm-photo-badge">−' + pct + "%</i>" : "") + "</span>" +
+    '<b class="cm-rail-name">' + esc(item.name) + "</b>" +
+    '<span class="cm-rail-price' + mktPriceCls(item.price) + '">' + esc(mktPrice(item.price)) + "</span>" +
+  "</button>";
+}
+
+function mktRail(title, items, moreId) {
+  if (!items.length) return "";
+  return '<section class="cm-rail"><div class="cm-rail-h"><h2>' + esc(title) + "</h2>" +
+    (moreId ? '<button type="button" class="cm-rail-more" data-act="mkt_nav" data-id="' + moreId + '">' +
+      esc(t("mkt.see_all")) + icon("chevright", 12) + "</button>" : "") +
+    '</div><div class="cm-rail-track">' + items.map(mktRailCard).join("") + "</div></section>";
+}
+
+function mktHomePage() {
+  const all = (MKT.all || []).slice();
+  const deals = all.filter(function (x) { return x.price_dropped; }).slice(0, 10);
+  const popular = all.slice().sort(function (a, b) {
+    return (mktNum(b.sold_count) - mktNum(a.sold_count)) || (mktNum(b.rating_avg) - mktNum(a.rating_avg)) || (Number(b.id) - Number(a.id));
+  }).slice(0, 10);
+  const fresh = all.slice().sort(function (a, b) { return Number(b.id) - Number(a.id); }).slice(0, 10);
+  const rec = all.slice(0, 24);
+  return '<div class="cm-shell cm-home">' +
+    mktHead(t("mkt.brand_short"), true) +
+    '<div class="cm-searchwrap">' + mktFakeSearch() + "</div>" +
+    '<main class="cm-hmain">' +
+      mktBanners() +
+      mktCatTiles() +
+      mktRail(t("mkt.deals"), deals, "search") +
+      mktRail(t("mkt.popular"), popular, "search") +
+      mktRail(t("mkt.new"), fresh, "search") +
+      '<section class="cm-rec-sec"><div class="cm-sec-h"><h2>' + esc(t("mkt.rec_title")) + "</h2>" +
+        '<span class="cm-muted">' + esc(t("mkt.count", { n: fmtNum(mktNum(MKT.total) || all.length) })) + "</span></div>" +
+        (rec.length ? mktGridHTML(rec) : (MKT.booting
+          ? '<div class="cm-grid">' + [0, 1, 2, 3].map(function () { return '<div class="cm-skcard"><span></span></div>'; }).join("") + "</div>"
+          : '<div class="cm-empty">' + esc(MKT.error && !MKT.booted ? "⚠️ " + MKT.error : t("mkt.no_products")) + "</div>")) +
+      "</section>" +
+      '<p class="cm-note">' + icon("shield", 12) + " " + esc(t("mkt.foot")) + "</p>" +
+    "</main>" +
+    mktBottomBar("home") +
+  "</div>";
+}
+
+/* ---------------- BO'LIMLAR (chap: asosiy, o'ng: kenja) ---------------- */
+function mktBrowseCatBtn(c, on) {
+  const n = mktNum((MKT.counts || {})[c.id]);
+  return '<button type="button" class="cm-brl-item' + (on ? " on" : "") + '" data-act="mkt_browse_cat" data-id="' + esc(c.id) + '"' +
+    ' aria-pressed="' + (on ? "true" : "false") + '">' +
+    '<span>' + esc(c.label) + "</span>" + (n > 0 ? "<i>" + esc(fmtNum(n)) + "</i>" : "") +
+  "</button>";
+}
+
+function mktSubTiles(catId) {
+  const meta = (MKT.meta || []).filter(function (c) { return c.id === catId; })[0];
+  const kids = (meta && meta.children) || [];
+  const counts = MKT.subCounts || {};
+  const total = mktNum((MKT.counts || {})[catId]);
+  let out = '<button type="button" class="cm-subtile all" data-act="mkt_goto" data-href="' +
+    esc(mktScreenHash("list", { cat: catId })) + '">' +
+    '<span class="cm-subtile-b">' + esc(t("mkt.cat_all")) + "</span>" +
+    '<span class="cm-subtile-n">' + esc(t("mkt.n_products", { n: fmtNum(total) })) + "</span></button>";
+  out += kids.map(function (k) {
+    const n = mktNum(counts[k.id]);
+    return '<button type="button" class="cm-subtile" data-act="mkt_goto" data-href="' +
+      esc(mktScreenHash("list", { cat: catId, sub: k.id })) + '">' +
+      '<span class="cm-subtile-b">' + esc(k.label) + "</span>" +
+      '<span class="cm-subtile-n">' + esc(t("mkt.n_products", { n: fmtNum(n) })) + "</span></button>";
+  }).join("");
+  return out;
+}
+
+function mktBrowsePage() {
+  const cats = MKT.meta || [];
+  const sel = MKT.browseCat && cats.some(function (c) { return c.id === MKT.browseCat; })
+    ? MKT.browseCat : ((cats[0] && cats[0].id) || "");
+  return '<div class="cm-shell cm-browse">' +
+    mktHead(t("mkt.browse_title"), true) +
+    '<div class="cm-brstage">' +
+      '<div class="cm-brl" role="tablist" aria-label="' + esc(t("mkt.browse_title")) + '">' +
+        cats.map(function (c) { return mktBrowseCatBtn(c, c.id === sel); }).join("") +
+      "</div>" +
+      '<div class="cm-brr" id="cm-brr">' + (sel ? mktSubTiles(sel) : '<div class="cm-empty">' + esc(t("mkt.no_cats")) + "</div>") + "</div>" +
+    "</div>" +
+    mktBottomBar("browse") +
+  "</div>";
+}
+
+/* ---------------- natijalar ro'yxati (qidiruv, bo'lim, chegirma, saqlangan) ---------------- */
 function mktTabsInner() {
   const tabs = MKT.tabs;
   if (!tabs) {
     return '<span class="cm-tab-sk"></span><span class="cm-tab-sk"></span><span class="cm-tab-sk"></span>';
   }
-  return tabs.map((x) =>
-    '<button type="button" class="cm-tab' + (MKT.cat === x.id ? " on" : "") + '" data-act="mkt_tab" data-id="' + esc(x.id) + '"' +
+  return tabs.map(function (x) {
+    return '<button type="button" class="cm-tab' + (MKT.cat === x.id ? " on" : "") + '" data-act="mkt_tab" data-id="' + esc(x.id) + '"' +
       ' aria-pressed="' + (MKT.cat === x.id ? "true" : "false") + '">' + esc(x.label) +
       (x.count > 0 && x.id !== "all" ? "<i>" + esc(fmtNum(x.count)) + "</i>" : "") +
-    "</button>").join("");
-}
-
-function mktSearchInner() {
-  return '<div class="cm-search">' +
-    '<button type="button" class="cm-sgo" data-act="mkt_search" aria-label="' + esc(t("mkt.search")) + '">' + icon("search", 16) + "</button>" +
-    '<input id="cm-q" type="search" enterkeyhint="search" maxlength="100" value="' + esc(MKT.q) + '" placeholder="' + esc(t("mkt.search_hint")) + '" aria-label="' + esc(t("mkt.search_hint")) + '">' +
-    '<label class="cm-cam" title="' + esc(t("mkt.photo")) + '">' + icon("image", 16) +
-      '<input type="file" id="mkt-photo" accept="image/*" hidden aria-label="' + esc(t("mkt.photo")) + '"></label>' +
-  "</div>";
+    "</button>";
+  }).join("");
 }
 
 function mktChipsInner() {
-  const chip = (label, on, act, extra) =>
-    '<button type="button" class="cm-chip' + (on ? " on" : "") + '" data-act="' + act + '"' + (extra || "") +
+  const chip = function (label, on, act, extra) {
+    return '<button type="button" class="cm-chip' + (on ? " on" : "") + '" data-act="' + act + '"' + (extra || "") +
       ' aria-pressed="' + (on ? "true" : "false") + '">' + esc(label) + "</button>";
+  };
   let out = "";
   out += chip(t("mkt.deals"), MKT.deals, "mkt_deals");
   out += chip(t("mkt.popular"), MKT.sort === "popular", "mkt_sort", ' data-v="popular"');
   out += chip(t("mkt.new"), MKT.sort === "new", "mkt_sort", ' data-v="new"');
+  out += chip(t("mkt.price_asc"), MKT.sort === "price_asc", "mkt_sort", ' data-v="price_asc"');
+  out += chip(t("mkt.price_desc"), MKT.sort === "price_desc", "mkt_sort", ' data-v="price_desc"');
   return out;
 }
 
 function mktKidsInner() {
-  const kids = (MKT.kids || []).filter((k) => k.count !== 0);
+  const kids = (MKT.kids || []).filter(function (k) { return k.count !== 0; });
   if (!kids.length) return "";
-  return '<span class="cm-chip-sep" aria-hidden="true"></span>' + kids.map((k) =>
-    '<button type="button" class="cm-chip' + (MKT.sub === k.id ? " on" : "") + '" data-act="mkt_sub" data-id="' + esc(k.id) + '"' +
+  return '<span class="cm-chip-sep" aria-hidden="true"></span>' + kids.map(function (k) {
+    return '<button type="button" class="cm-chip' + (MKT.sub === k.id ? " on" : "") + '" data-act="mkt_sub" data-id="' + esc(k.id) + '"' +
       ' aria-pressed="' + (MKT.sub === k.id ? "true" : "false") + '">' + esc(k.label) +
       (k.count > 0 ? "<i>" + esc(fmtNum(k.count)) + "</i>" : "") +
-    "</button>").join("");
-}
-
-function mktListPage() {
-  const saved = !!MKT.savedOpen;
-  return '<div class="cm-shell">' +
-    mktTopBar(saved) +
-    (saved ? "" :
-      '<nav class="cm-tabs" id="cm-tabs" aria-label="' + esc(t("mkt.cat.all")) + '">' + mktTabsInner() + "</nav>" +
-      '<div class="cm-searchwrap">' + mktSearchInner() + "</div>" +
-      '<div class="cm-chipsbar" id="cm-chips">' + mktChipsInner() + mktKidsInner() + "</div>") +
-    '<main class="cm-main"><div id="cm-grid">' + mktGridInner() + "</div></main>" +
-    '<p class="cm-note">' + icon("shield", 12) + " " + esc(t("mkt.foot")) + "</p>" +
-  "</div>";
+    "</button>";
+  }).join("");
 }
 
 function mktCard(item) {
@@ -26147,22 +27207,28 @@ function mktCard(item) {
   const rate = mktNum(item.rating_avg);
   const rc = mktNum(item.rating_count);
   const sold = mktNum(item.sold_count);
+  const slug = (item.store && item.store.slug) || "";
   const photo = item.image
     ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy">'
     : '<span class="cm-photo-ph">' + icon("image", 28) + "</span>";
   return '<article class="cm-card" role="button" tabindex="0" data-act="mkt_open" data-id="' + esc(String(item.id)) + '"' +
-      ' data-slug="' + esc((item.store && item.store.slug) || "") + '" aria-label="' + esc(item.name) + '">' +
-    '<div class="cm-photo">' + photo + "</div>" +
+      ' data-slug="' + esc(slug) + '" aria-label="' + esc(item.name) + '">' +
+    '<div class="cm-photo">' + photo +
+      (pct ? '<i class="cm-photo-badge">−' + pct + "%</i>" : "") +
+      (item.available && item.availability !== "out"
+        ? '<button type="button" class="cm-card-cart" data-act="mkt_card_cart" data-id="' + esc(String(item.id)) + '"' +
+          ' data-slug="' + esc(slug) + '" aria-label="' + esc(t("mkt.cart_add")) + '">' + mktNavIcon("cart") + "</button>"
+        : "") +
+    "</div>" +
     '<div class="cm-info">' +
       '<h3 class="cm-name">' + esc(item.name) + "</h3>" +
-      '<div class="cm-prices">' + (pct ? '<span class="cm-pct">−' + pct + "%</span>" : "") +
-        '<b class="cm-price' + mktPriceCls(item.price) + '">' + esc(mktPrice(item.price)) + "</b></div>" +
+      '<div class="cm-prices">' + '<b class="cm-price' + mktPriceCls(item.price) + '">' + esc(mktPrice(item.price)) + "</b></div>" +
       (item.price_dropped && item.previous_price ? '<div class="cm-old">' + esc(mktPrice(item.previous_price)) + "</div>" : "") +
       '<div class="cm-store">' + icon("pin", 11) + " " + esc((item.store && item.store.name) || "") + "</div>" +
       '<div class="cm-deliv ' + av.cls + '"><i></i>' + esc(av.label) + "</div>" +
       '<div class="cm-rate">' +
         (rc > 0
-          ? mktStars(rate) + '<b>' + esc(mktRatingText(rate)) + "</b>" + '<span class="cm-muted">(' + esc(fmtNum(rc)) + ")</span>"
+          ? mktStars(rate) + '<b>' + esc(mktRatingText(rate)) + '</b><span class="cm-muted">(' + esc(fmtNum(rc)) + ")</span>"
           : '<span class="cm-muted">' + esc(t("mkt.no_rating")) + "</span>") +
         (sold > 0 ? '<span class="cm-muted">· ' + esc(t("mkt.sold_short", { n: fmtNum(sold) })) + "</span>" : "") +
       "</div>" +
@@ -26171,9 +27237,13 @@ function mktCard(item) {
 
 function mktVisibleItems() {
   let list = (MKT.items || []).slice();
-  if (MKT.deals) list = list.filter((x) => x.price_dropped);
+  if (MKT.deals) list = list.filter(function (x) { return x.price_dropped; });
   if (MKT.sort === "popular") {
-    list.sort((a, b) => (mktNum(b.sold_count) - mktNum(a.sold_count)) || (mktNum(b.rating_avg) - mktNum(a.rating_avg)));
+    list.sort(function (a, b) { return (mktNum(b.sold_count) - mktNum(a.sold_count)) || (mktNum(b.rating_avg) - mktNum(a.rating_avg)); });
+  } else if (MKT.sort === "price_asc") {
+    list.sort(function (a, b) { return mktNum(a.price) - mktNum(b.price); });
+  } else if (MKT.sort === "price_desc") {
+    list.sort(function (a, b) { return mktNum(b.price) - mktNum(a.price); });
   }
   return list;
 }
@@ -26186,7 +27256,7 @@ function mktGridHTML(list) {
 function mktGridInner() {
   if (MKT.savedOpen) {
     const ids = mktFavs();
-    const list = (MKT.all || []).filter((x) => ids.indexOf(Number(x.id)) >= 0);
+    const list = (MKT.all || []).filter(function (x) { return ids.indexOf(Number(x.id)) >= 0; });
     const missing = ids.length - list.length;
     if (!ids.length) return '<div class="cm-empty">' + esc(t("mkt.saved_empty")) + "</div>";
     if (!list.length) return '<div class="cm-empty">' + esc(t("mkt.saved_empty")) + "</div>" +
@@ -26198,14 +27268,17 @@ function mktGridInner() {
       '<div class="cm-empty-actions"><button class="btn btn-soft btn-sm" data-act="mkt_retry">' + esc(t("mkt.retry")) + "</button></div>";
   }
   if (!MKT.booted && MKT.booting) {
-    return '<div class="cm-grid">' + [0, 1, 2, 3].map(() => '<div class="cm-skcard"><span></span></div>').join("") + "</div>";
+    return '<div class="cm-grid">' + [0, 1, 2, 3].map(function () { return '<div class="cm-skcard"><span></span></div>'; }).join("") + "</div>";
   }
-  if (MKT.booted && !MKT.q && MKT.cat === "all" && !mktNum(MKT.total)) {
+  if (MKT.booted && !MKT.q && MKT.cat === "all" && !MKT.deals && !mktNum(MKT.total)) {
     return '<div class="cm-empty">' + esc(t("mkt.no_products")) + "</div>";
   }
   if (MKT.gridErr && !MKT.items.length) {
     return '<div class="cm-empty">⚠️ ' + esc(MKT.gridErr) + "</div>" +
       '<div class="cm-empty-actions"><button class="btn btn-soft btn-sm" data-act="mkt_retry">' + esc(t("mkt.retry")) + "</button></div>";
+  }
+  if (MKT.gridLoading && !(MKT.items || []).length) {
+    return '<div class="cm-grid">' + [0, 1, 2, 3].map(function () { return '<div class="cm-skcard"><span></span></div>'; }).join("") + "</div>";
   }
   const visible = mktVisibleItems();
   const head = MKT.imgNote
@@ -26215,7 +27288,9 @@ function mktGridInner() {
   if (!visible.length) {
     const filtered = MKT.deals && (MKT.items || []).length;
     const msg = filtered ? t("mkt.deals_none") : (MKT.q ? t("mkt.no_result_q", { q: MKT.q }) : t("mkt.empty_tab"));
-    const others = (MKT.all || []).filter((x) => !(MKT.items || []).some((y) => Number(y.id) === Number(x.id)));
+    const others = (MKT.all || []).filter(function (x) {
+      return !(MKT.items || []).some(function (y) { return Number(y.id) === Number(x.id); });
+    });
     const fallback = others.length
       ? '<div class="cm-sub-h">' + esc(t("mkt.others")) + "</div>" + mktGridHTML(others.slice(0, 8))
       : "";
@@ -26224,6 +27299,540 @@ function mktGridInner() {
   return head + mktGridHTML(visible);
 }
 
+function mktCatLabel(catId, subId) {
+  const cat = (MKT.meta || []).filter(function (c) { return c.id === catId; })[0];
+  if (!cat) return t("mkt.all_items");
+  if (subId) {
+    const kid = (cat.children || []).filter(function (k) { return k.id === subId; })[0];
+    if (kid) return cat.label + " · " + kid.label;
+  }
+  return cat.label;
+}
+
+function mktListPage() {
+  const q = mktHashQuery();
+  const saved = q.saved === "1";
+  MKT.savedOpen = !!saved;
+  if (!saved) {
+    MKT.cat = q.cat || "all";
+    MKT.sub = q.sub || "";
+    MKT.deals = q.deals === "1" || q.deals === "true";
+    MKT.sort = q.sort || "relevance";
+    MKT.q = q.q || "";
+  }
+  const title = saved
+    ? t("mkt.saved")
+    : (MKT.q ? t("mkt.result_for", { q: MKT.q }) : mktCatLabel(MKT.cat, MKT.sub));
+  const back = saved ? mktScreenHash("me") : (MKT.q ? mktScreenHash("search") : mktScreenHash("browse"));
+  return '<div class="cm-shell cm-list">' +
+    '<header class="cm-top">' +
+      '<button type="button" class="cm-icon" data-act="mkt_goto" data-href="' + esc(back) + '" aria-label="' + esc(t("mkt.goback")) + '">' + icon("chevleft", 18) + "</button>" +
+      '<div class="cm-title">' + esc(title) + "</div>" +
+      '<button type="button" class="cm-icon cm-langbtn" data-act="mkt_lang" aria-label="' + esc(t("mkt.lang")) + '">' + esc(mktLang().toUpperCase()) + "</button>" +
+      '<button type="button" class="cm-icon cm-heart' + (mktFavs().length ? " on" : "") + '" data-act="mkt_saved" aria-label="' + esc(t("mkt.saved")) + '">' +
+        cmIcon("heart", 18) + (mktFavs().length ? "<i>" + esc(String(mktFavs().length)) + "</i>" : "") + "</button>" +
+    "</header>" +
+    (saved ? "" : '<div class="cm-chipsbar" id="cm-chips">' + mktChipsInner() + mktKidsInner() + "</div>") +
+    '<main class="cm-main"><div id="cm-grid">' + mktGridInner() + "</div></main>" +
+    '<p class="cm-note">' + icon("shield", 12) + " " + esc(t("mkt.foot")) + "</p>" +
+    mktBottomBar(saved ? "me" : (MKT.q ? "search" : "browse")) +
+  "</div>";
+}
+
+/* bo'lim/qidiruv natijalari: bir marta yuklanadi, keyin joyida bo'yaladi */
+function mktEnsureList() {
+  if (MKT.savedOpen) { mktPaintGrid(); return; }
+  const key = [MKT.cat, MKT.sub, MKT.q, MKT.sort, MKT.deals ? "1" : ""].join("|");
+  if (MKT.listKey === key) return;
+  MKT.listKey = key;
+  if (MKT.cat !== "all" && !MKT.kids.length) mktLoadKids();
+  mktLoadGrid();
+}
+
+/* ---------------- QIDIRUV (3-tab) ---------------- */
+function mktRecentHTML() {
+  const list = mktRecent();
+  if (!list.length) return "";
+  return '<section class="cm-rec-sec"><div class="cm-rec-h"><h2>' + esc(t("mkt.recent_title")) + "</h2>" +
+    '<button type="button" class="cm-clear" data-act="mkt_recent_clear">' + esc(t("mkt.clear")) + "</button></div>" +
+    '<div class="cm-recent">' + list.map(function (q) {
+      return '<button type="button" class="cm-recent-chip" data-act="mkt_recent" data-q="' + esc(q) + '">' +
+        icon("clock", 12) + "<span>" + esc(q) + "</span></button>";
+    }).join("") + "</div></section>";
+}
+
+function mktSearchPage() {
+  return '<div class="cm-shell cm-searchpage">' +
+    mktHead(t("mkt.nav.search"), false) +
+    '<div class="cm-searchwrap"><div class="cm-search">' +
+      '<button type="button" class="cm-sgo" data-act="mkt_search" aria-label="' + esc(t("mkt.search")) + '">' + icon("search", 16) + "</button>" +
+      '<input id="cm-q" type="search" enterkeyhint="search" maxlength="100" autocomplete="off" value="' + esc(MKT.q) + '"' +
+        ' placeholder="' + esc(t("mkt.search_hint")) + '" aria-label="' + esc(t("mkt.search_hint")) + '">' +
+      '<button type="button" class="cm-clear cm-qcls' + (MKT.q ? " on" : "") + '" data-act="mkt_q_clear" aria-label="' + esc(t("mkt.clear")) + '">' + icon("x", 14) + "</button>" +
+      '<label class="cm-cam" title="' + esc(t("mkt.photo")) + '">' + icon("image", 16) +
+        '<input type="file" id="mkt-photo" accept="image/*" hidden aria-label="' + esc(t("mkt.photo")) + '"></label>' +
+    "</div></div>" +
+    (MKT.q
+      ? '<div class="cm-chipsbar" id="cm-chips">' + mktChipsInner() + "</div>" +
+        '<main class="cm-main"><div id="cm-grid">' + mktGridInner() + "</div></main>"
+      : mktRecentHTML() +
+        '<section class="cm-rec-sec"><div class="cm-sec-h"><h2>' + esc(t("mkt.pop_cats")) + "</h2></div>" +
+          '<div class="cm-catchips">' + (MKT.meta || []).map(function (c) {
+            return '<button type="button" class="cm-chip" data-act="mkt_goto" data-href="' + esc(mktScreenHash("list", { cat: c.id })) + '">' + esc(c.label) + "</button>";
+          }).join("") + "</div></section>" +
+        mktBanners()) +
+    '<p class="cm-note">' + icon("shield", 12) + " " + esc(t("mkt.foot")) + "</p>" +
+    mktBottomBar("search") +
+  "</div>";
+}
+
+/* ---------------- SAVAT (4-tab) ---------------- */
+function mktCartLineHTML(line) {
+  const key = mktCartKey(line.slug, line.pid, line.vid);
+  const photo = line.image
+    ? '<img src="' + esc(line.image) + '" alt="" loading="lazy">'
+    : icon("image", 20);
+  return '<div class="cm-cline">' +
+    '<span class="cm-cl-photo">' + photo + "</span>" +
+    '<div class="cm-cl-tx">' +
+      '<b class="cm-cl-name">' + esc(line.name) + "</b>" +
+      (line.variant ? '<span class="cm-cl-var">' + esc(line.variant) + "</span>" : "") +
+      '<span class="cm-price' + mktPriceCls(line.price) + '">' + esc(mktPrice(line.price)) + "</span>" +
+    "</div>" +
+    '<div class="cm-cl-side">' +
+      '<div class="cm-stepper">' +
+        '<button type="button" class="cm-qbtn" data-act="mkt_cart_qty" data-key="' + esc(key) + '" data-v="-1" aria-label="−">−</button>' +
+        "<b>" + esc(String(mktNum(line.qty))) + "</b>" +
+        '<button type="button" class="cm-qbtn" data-act="mkt_cart_qty" data-key="' + esc(key) + '" data-v="1" aria-label="+">+</button>' +
+      "</div>" +
+      '<button type="button" class="cm-cl-del" data-act="mkt_cart_del" data-key="' + esc(key) + '" aria-label="' + esc(t("mkt.cart_remove")) + '">' + icon("trash", 15) + "</button>" +
+    "</div></div>";
+}
+
+function mktCartBody() {
+  const groups = mktCartGroups();
+  if (!groups.length) {
+    return '<div class="cm-cart-empty">' + icon("cart", 34) +
+      "<h2>" + esc(t("mkt.cart_empty")) + "</h2>" +
+      "<p>" + esc(t("mkt.cart_empty_sub")) + "</p>" +
+      '<button type="button" class="btn btn-primary" data-act="mkt_nav" data-id="home">' + esc(t("mkt.cart_go")) + "</button></div>";
+  }
+  return groups.map(function (g) {
+    return '<section class="cm-cgroup">' +
+      '<div class="cm-cg-h"><span class="cm-cg-av">' + esc(String(g.name || "S").charAt(0).toUpperCase()) + "</span>" +
+        "<b>" + esc(g.name) + "</b><i>" + esc(t("mkt.n_items", { n: fmtNum(g.qty) })) + "</i></div>" +
+      g.lines.map(mktCartLineHTML).join("") +
+      '<div class="cm-cg-f"><span>' + esc(t("mkt.cart_store_total")) + "</span><b>" + esc(mktPrice(g.total)) + "</b></div>" +
+    "</section>";
+  }).join("");
+}
+
+function mktCartBar() {
+  const total = mktCartTotal();
+  const n = mktCartCount();
+  return '<div class="cm-cartbar"><div class="cm-cartbar-in">' +
+    '<span class="cm-cart-sum"><i>' + esc(t("mkt.cart_total")) + "</i><b>" + esc(mktPrice(total)) + "</b></span>" +
+    '<button type="button" class="cm-buy" data-act="mkt_cart_order"' + (n ? "" : " disabled") + ">" + esc(t("mkt.cart_order")) + "</button>" +
+  "</div></div>";
+}
+
+function mktCartPage() {
+  return '<div class="cm-shell cm-cartpage">' +
+    mktHead(t("mkt.nav.cart"), true) +
+    '<main class="cm-cartbody" id="cm-cart-body">' + mktCartBody() + "</main>" +
+    (mktCartCount() ? mktCartBar() : "") +
+    mktBottomBar("cart") +
+  "</div>";
+}
+
+function mktPaintCart() {
+  const body = document.getElementById("cm-cart-body");
+  if (body) body.innerHTML = mktCartBody();
+  const bar = document.querySelector(".cm-cartbar");
+  if (bar) {
+    const tmp = document.createElement("div");
+    tmp.innerHTML = mktCartBar();
+    const fresh = tmp.firstElementChild;
+    if (fresh && mktCartCount()) bar.replaceWith(fresh);
+    else if (mktCartCount()) bar.parentElement.insertBefore(fresh, bar.nextSibling);
+    else bar.remove();
+  } else if (mktCartCount() && body && body.parentElement) {
+    const tmp = document.createElement("div");
+    tmp.innerHTML = mktCartBar();
+    if (tmp.firstElementChild) body.parentElement.insertBefore(tmp.firstElementChild, body.nextSibling);
+  }
+  mktPaintCartBadges();
+}
+
+/* ---------------- KABINET (5-tab) ---------------- */
+function mktMeRow(act, iconName, title, sub, extra) {
+  return '<button type="button" class="cm-merow" data-act="' + act + '">' +
+    '<span class="cm-me-ic">' + icon(iconName, 18) + "</span>" +
+    '<span class="cm-me-tx"><b>' + esc(title) + "</b><span>" + esc(sub) + "</span></span>" +
+    (extra || '<span class="cm-me-go">' + icon("chevright", 16) + "</span>") +
+  "</button>";
+}
+
+function mktStoreBlock() {
+  const authed = mktAuthed();
+  const stores = mktMyStores();
+  if (!authed) {
+    return '<section class="cm-storecard">' +
+      '<div class="cm-storecard-h">' + icon("dashboard", 20) + "<div><b>" + esc(t("mkt.store_open")) + "</b>" +
+        "<span>" + esc(t("mkt.store_open_sub")) + "</span></div></div>" +
+      '<button type="button" class="btn btn-primary btn-block" data-act="mkt_store_open">' + esc(t("mkt.store_open_cta")) + "</button>" +
+    "</section>";
+  }
+  const rows = stores.map(function (s) {
+    const cur = s.store_code && typeof SVX !== "undefined" && SVX.storeCode === s.store_code;
+    return '<div class="cm-storeline' + (cur ? " cur" : "") + '">' +
+      '<span class="cm-cg-av">' + esc(String(s.name || "S").charAt(0).toUpperCase()) + "</span>" +
+      '<span class="cm-me-tx"><b>' + esc(s.name || "") + "</b><span>" + esc(s.store_code || "") +
+        (cur ? " · " + esc(t("mkt.store_current")) : "") + "</span></span>" +
+      (cur ? '<span class="cm-me-ok">' + icon("check", 17) + "</span>" : "") +
+    "</div>";
+  }).join("");
+  return '<section class="cm-storecard">' +
+    '<div class="cm-storecard-h">' + icon("dashboard", 20) + "<div><b>" + esc(t("mkt.store_manage")) + "</b>" +
+      "<span>" + esc(t("mkt.store_manage_sub")) + "</span></div></div>" +
+    (rows ? '<div class="cm-storelines">' + rows + "</div>" : "") +
+    '<div class="cm-storebtns">' +
+      '<button type="button" class="btn btn-primary" data-act="mkt_store_manage">' + esc(t("mkt.store_manage_cta")) + "</button>" +
+      '<button type="button" class="btn btn-ghost" data-act="mkt_store_new">' + icon("plus", 14) + esc(t("mkt.store_add")) + "</button>" +
+    "</div>" +
+  "</section>";
+}
+
+/* sana: ISO -> mahalliy vaqt «2026-12-04 15:27» */
+function mktDate(iso) {
+  if (!iso) return "";
+  try {
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso).slice(0, 16).replace("T", " ");
+    const pad = function (n) { return n < 10 ? "0" + n : String(n); };
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " +
+      pad(d.getHours()) + ":" + pad(d.getMinutes());
+  } catch (e) { return String(iso).slice(0, 16).replace("T", " "); }
+}
+
+function mktOrderRowHTML(o) {
+  const st = mktOrderStatus(o.code, o.status);
+  const items = (o.items || []).map(function (x) {
+    return (x.name || "") + (x.qty ? " ×" + x.qty : "");
+  }).filter(Boolean).join(", ");
+  return '<div class="cm-orderrow">' +
+    '<div class="cm-or-h"><b>' + esc(o.code) + '</b><span class="cm-or-st st-' + esc(String(st.key).toLowerCase()) + '">' + esc(st.label) + "</span></div>" +
+    '<div class="cm-or-store">' + esc(o.storeName || o.store || "") + "</div>" +
+    (items ? '<div class="cm-or-items">' + esc(items) + "</div>" : "") +
+    '<div class="cm-or-f"><span>' + esc(mktDate(o.at)) + "</span>" +
+      (mktNum(o.total) > 0 ? "<b>" + esc(mktPrice(o.total)) + "</b>" : "") + "</div>" +
+  "</div>";
+}
+
+function mktMeOrdersHTML() {
+  const list = mktOrders();
+  if (!list.length) return '<div class="cm-empty-sm">' + esc(t("mkt.me_orders_empty")) + "</div>";
+  return '<div class="cm-orders">' + list.map(mktOrderRowHTML).join("") + "</div>";
+}
+
+function mktMePage() {
+  const authed = mktAuthed();
+  const user = mktUserRow();
+  const name = (user && (user.full_name || user.name)) || "";
+  const contact = (user && (user.email || user.phone)) || "";
+  const favN = mktFavs().length;
+  const ordN = mktOrders().length;
+  const lang = mktLang();
+  return '<div class="cm-shell cm-mepage">' +
+    mktHead(t("mkt.nav.me"), false) +
+    '<main class="cm-memain">' +
+      '<section class="cm-account' + (authed ? "" : " guest") + '">' +
+        '<span class="cm-acc-av">' + esc(authed ? String(name || "S").trim().charAt(0).toUpperCase() : "?") + "</span>" +
+        '<div class="cm-acc-tx"><b>' + esc(authed ? (name || t("mkt.me_authed")) : t("mkt.me_guest")) + "</b>" +
+          "<span>" + esc(authed ? contact : t("mkt.me_guest_sub")) + "</span></div>" +
+        (authed ? "" : '<button type="button" class="btn btn-primary btn-sm" data-act="mkt_login">' + esc(t("mkt.me_login")) + "</button>") +
+      "</section>" +
+
+      '<div class="cm-merows">' +
+        mktMeRow("mkt_saved_open", "star", t("mkt.me_saved"), t("mkt.me_saved_sub", { n: fmtNum(favN) }),
+          '<span class="cm-me-n">' + esc(fmtNum(favN)) + "</span>") +
+        '<button type="button" class="cm-merow" data-act="mkt_orders_toggle">' +
+          '<span class="cm-me-ic">' + icon("box", 18) + "</span>" +
+          '<span class="cm-me-tx"><b>' + esc(t("mkt.me_orders")) + "</b><span>" + esc(t("mkt.me_orders_sub", { n: fmtNum(ordN) })) + "</span></span>" +
+          '<span class="cm-me-n">' + esc(fmtNum(ordN)) + "</span>" +
+          '<span class="cm-me-go">' + icon(MKT.ordersOpen ? "chevup" : "chevdown", 16) + "</span>" +
+        "</button>" +
+        (MKT.ordersOpen ? '<div class="cm-me-panel">' + mktMeOrdersHTML() + "</div>" : "") +
+        '<div class="cm-merow static"><span class="cm-me-ic">' + icon("globe", 18) + "</span>" +
+          '<span class="cm-me-tx"><b>' + esc(t("mkt.me_lang")) + "</b><span>" + esc(t("mkt.me_lang_sub")) + "</span></span></div>" +
+        '<div class="cm-langseg" role="group" aria-label="' + esc(t("mkt.me_lang")) + '">' +
+          ["uz", "ru", "en"].map(function (l) {
+            return '<button type="button" class="cm-langbtn2' + (lang === l ? " on" : "") + '" data-act="mkt_setlang" data-v="' + l + '">' +
+              esc(l.toUpperCase()) + "</button>";
+          }).join("") +
+        "</div>" +
+      "</div>" +
+
+      mktStoreBlock() +
+
+      '<p class="cm-note">' + icon("shield", 12) + " " + esc(t("mkt.foot")) + "</p>" +
+    "</main>" +
+    mktBottomBar("me") +
+  "</div>";
+}
+
+function mktPaintMe() {
+  const me = document.querySelector(".cm-mepage");
+  if (!me) return;
+  const ordersBox = me.querySelector(".cm-me-panel");
+  if (ordersBox) ordersBox.innerHTML = mktMeOrdersHTML();
+}
+
+/* do'kon ochish / boshqarish */
+function mktStoreIntentModal() {
+  return '<div class="modal cm-sheet" role="dialog" aria-modal="true" aria-label="' + esc(t("mkt.store_open")) + '">' +
+    '<div class="modal-h"><div><h3>' + esc(t("mkt.store_open")) + "</h3><p>" + esc(t("mkt.store_open_sub")) + "</p></div>" +
+      '<button class="modal-x" data-act="mkt_close" aria-label="' + esc(t("mkt.order.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b"><ul class="cm-storelist">' +
+      [1, 2, 3].map(function (i) { return "<li>" + icon("check", 13) + "<span>" + esc(t("mkt.store_f" + i)) + "</span></li>"; }).join("") +
+      "</ul>" +
+      '<p class="cm-note">' + esc(t("mkt.store_note")) + "</p></div>" +
+    '<div class="modal-f"><button class="btn btn-ghost" data-act="mkt_close">' + esc(t("mkt.order.close")) + "</button>" +
+      '<button class="btn btn-primary" data-act="mkt_store_login">' + esc(t("mkt.store_cta")) + "</button></div></div>";
+}
+
+function mktStoreStart() {
+  if (mktAuthed()) {
+    if (typeof onboardPending === "function" && onboardPending()) {
+      try { location.hash = "#/"; } catch (e) {}
+      if (typeof render === "function") render();
+      return;
+    }
+    if (typeof storeModal === "function") { openModal(storeModal()); return; }
+    mktOpenSettingsStores();
+    return;
+  }
+  openModal(mktStoreIntentModal());
+}
+
+function mktOpenSettingsStores() {
+  try {
+    ui.page = "settings";
+    ui.setSection = "stores";
+    if (typeof markChromeStale === "function") markChromeStale();
+    try { history.pushState(null, "", "#/settings"); } catch (e) { location.hash = "#/settings"; }
+    if (typeof render === "function") render();
+  } catch (e) {}
+}
+
+function mktStoreLoginGo() {
+  try { closeModal(); } catch (e) {}
+  try { sessionStorage.setItem("asa.mkt.storeIntent", "1"); } catch (e) {}
+  try { location.hash = "#/"; } catch (e) {}
+  if (typeof render === "function") render();
+}
+
+/* savatga qo'shish */
+function mktPickVariant(item) {
+  const list = (item && item.variants) || [];
+  if (!list.length) return null;
+  const inStock = list.filter(function (v) { return mktNum(v.stock) > 0; });
+  return inStock[0] || list[0];
+}
+
+function mktAddItem(item, variant, silent) {
+  if (!item) return false;
+  if (!item.available || item.availability === "out") { toast(t("mkt.out"), "warn"); return false; }
+  const slug = (item.store && item.store.slug) || "";
+  if (!slug) { toast(t("mkt.order.err"), "err"); return false; }
+  const v = variant || mktPickVariant(item);
+  mktCartAdd({
+    slug: slug,
+    store: (item.store && item.store.name) || "",
+    pid: item.id,
+    vid: v ? v.id : null,
+    name: item.name,
+    variant: v ? mktVariantLabel(v) : "",
+    price: item.price,
+    image: item.image || "",
+    qty: 1
+  });
+  if (!silent) toast(t("mkt.cart_added"));
+  mktPaintCartBadges();
+  return true;
+}
+
+function mktPaintCartBadges() {
+  const nav = document.querySelector(".cm-nav");
+  if (nav && nav.parentElement && document.contains(nav)) {
+    const scr = mktScreen();
+    const active = nav.querySelector(".cm-nav-btn.on");
+    const id = active ? active.getAttribute("data-id") : (scr === "list" ? "browse" : scr);
+    const tmp = document.createElement("div");
+    tmp.innerHTML = mktBottomBar(id);
+    const fresh = tmp.firstElementChild;
+    if (fresh) nav.replaceWith(fresh);
+  }
+  /* mahsulot sahifasi sarlavhasidagi savat belgisi */
+  const dcart = document.querySelector(".cm-top .cm-dcart");
+  if (dcart) {
+    const n = mktCartCount();
+    dcart.classList.toggle("on", n > 0);
+    const old = dcart.querySelector("i");
+    if (old) old.remove();
+    if (n) {
+      const badge = document.createElement("i");
+      badge.textContent = String(n);
+      dcart.appendChild(badge);
+    }
+  }
+  const detailBar = document.getElementById("cm-buybar-in");
+  if (detailBar && MKT.detail && mktScreen() === "product") detailBar.innerHTML = mktBuyInner(MKT.detail);
+}
+
+/* ---------------- savatni buyurtma qilish: har do'kon alohida ---------------- */
+function mktBuyerInfo() {
+  if (MKT.buyer) return MKT.buyer;
+  try {
+    const raw = JSON.parse(store.get("asa.mkt.buyer") || "null");
+    MKT.buyer = raw && typeof raw === "object" ? raw : {};
+  } catch (e) { MKT.buyer = {}; }
+  return MKT.buyer;
+}
+function mktBuyerSave(info) {
+  MKT.buyer = { name: String((info && info.name) || ""), phone: String((info && info.phone) || ""), address: String((info && info.address) || "") };
+  try { store.set("asa.mkt.buyer", JSON.stringify(MKT.buyer)); } catch (e) {}
+}
+function mktCartOrderOpen() {
+  if (!mktCartCount()) { toast(t("mkt.cart_empty"), "warn"); return; }
+  const saved = mktBuyerInfo();
+  const user = mktUserRow() || {};
+  const prev = MKT.cartOrder || {};
+  MKT.cartOrder = {
+    name: prev.name || saved.name || (ui.user && ui.user.name) || "",
+    phone: prev.phone || saved.phone || (user.phone ? String(user.phone) : ""),
+    address: prev.address || saved.address || "",
+    busy: false,
+    err: "",
+    done: null
+  };
+  openModal(mktCartSheetHTML());
+}
+
+function mktCartSheetHTML() {
+  const o = MKT.cartOrder || {};
+  const groups = mktCartGroups();
+  const total = mktCartTotal();
+  const rows = groups.map(function (g) {
+    return '<div class="cm-sheet-store">' +
+      '<div class="cm-sheet-store-h"><b>' + esc(g.name) + '</b><span>' + esc(t("mkt.n_items", { n: fmtNum(g.qty) })) + "</span></div>" +
+      g.lines.map(function (l) {
+        return '<div class="cm-sheet-line"><span>' + esc(l.name) + (l.variant ? " · " + esc(l.variant) : "") + "</span>" +
+          "<i>×" + esc(String(mktNum(l.qty))) + "</i><b>" + esc(mktPrice(mktNum(l.price) * mktNum(l.qty))) + "</b></div>";
+      }).join("") +
+    "</div>";
+  }).join("");
+  return '<div class="modal cm-sheet" role="dialog" aria-modal="true" aria-label="' + esc(t("mkt.cart_order")) + '">' +
+    '<div class="modal-h"><div><h3>' + esc(t("mkt.cart_order")) + "</h3><p>" + esc(t("mkt.cart_order_sub")) + "</p></div>" +
+      '<button class="modal-x" data-act="mkt_close" aria-label="' + esc(t("mkt.order.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b">' +
+      rows +
+      '<div class="cm-sheet-row total"><span>' + esc(t("mkt.cart_total")) + "</span><b>" + esc(mktPrice(total)) + "</b></div>" +
+      '<label class="cm-field"><span>' + esc(t("mkt.order.name")) + '</span><input class="input" id="cm-cname" maxlength="120" autocomplete="name" value="' + esc(o.name || "") + '"></label>' +
+      '<label class="cm-field"><span>' + esc(t("mkt.order.phone")) + '</span><input class="input" id="cm-cphone" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="+998 __ ___ __ __" value="' + esc(o.phone || "") + '"></label>' +
+      '<label class="cm-field"><span>' + esc(t("mkt.order.addr")) + '</span><input class="input" id="cm-caddr" maxlength="400" autocomplete="street-address" value="' + esc(o.address || "") + '"></label>' +
+      (o.err ? '<div class="cm-empty-sm">⚠️ ' + esc(o.err) + "</div>" : "") +
+      '<p class="cm-note">' + esc(t("mkt.cart_order_note")) + "</p>" +
+    "</div>" +
+    '<div class="modal-f"><button class="btn btn-primary btn-block" data-act="mkt_cart_send"' + (o.busy ? " disabled" : "") + ">" +
+      esc(o.busy ? t("mkt.order.busy") : t("mkt.cart_send")) + "</button></div>" +
+  "</div>";
+}
+
+function mktCartDoneHTML() {
+  const done = (MKT.cartOrder && MKT.cartOrder.done) || [];
+  const ok = done.filter(function (r) { return r.ok; });
+  const bad = done.filter(function (r) { return !r.ok; });
+  return '<div class="modal cm-sheet" role="dialog" aria-modal="true" aria-label="' + esc(t("mkt.order.done")) + '">' +
+    '<div class="modal-h"><div><h3>' + esc(t("mkt.order.done")) + "</h3></div>" +
+      '<button class="modal-x" data-act="mkt_close" aria-label="' + esc(t("mkt.order.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b">' +
+      ok.map(function (r) {
+        return '<div class="cm-okbox">' + icon("check", 20) + "<span>" +
+          esc(t("mkt.cart_ok_line", { store: r.store, code: r.code })) + "</span></div>";
+      }).join("") +
+      bad.map(function (r) {
+        return '<div class="cm-empty-sm">⚠️ ' + esc(t("mkt.cart_bad_line", { store: r.store, msg: r.error })) + "</div>";
+      }).join("") +
+      '<p class="cm-note">' + esc(t("mkt.order.note")) + "</p>" +
+    "</div>" +
+    '<div class="modal-f"><button class="btn btn-ghost btn-block" data-act="mkt_close">' + esc(t("mkt.order.close")) + "</button></div>" +
+  "</div>";
+}
+
+async function mktCartSend() {
+  const groups = mktCartGroups();
+  if (!groups.length) return;
+  const o = MKT.cartOrder || {};
+  const name = mktField("cm-cname", o.name);
+  const phone = mktField("cm-cphone", o.phone);
+  const address = mktField("cm-caddr", o.address);
+  o.name = name;
+  o.phone = phone;
+  o.address = address;
+  if (!name) { o.err = t("mkt.order.need_name"); refreshModal(mktCartSheetHTML()); return; }
+  if (String(phone).replace(/\D/g, "").length < 7) { o.err = t("mkt.order.need_phone"); refreshModal(mktCartSheetHTML()); return; }
+  MKT.cartOrder = o;
+  o.busy = true;
+  o.err = "";
+  refreshModal(mktCartSheetHTML());
+  const results = [];
+  for (let i = 0; i < groups.length; i += 1) {
+    const g = groups[i];
+    const body = {
+      items: g.lines.map(function (l) {
+        const line = { product_id: Number(l.pid), qty: Number(l.qty) };
+        if (l.vid != null) line.variant_id = Number(l.vid);
+        return line;
+      }),
+      name: name,
+      phone: phone,
+      address: address || null,
+      payment_method: "cash",
+      delivery_method: "taxi"
+    };
+    try {
+      const res = await fetch(API_BASE + "/api/v1/public/stores/" + encodeURIComponent(g.slug) + "/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error((data && data.error && data.error.message) || t("mkt.order.err"));
+      results.push({
+        ok: true, slug: g.slug, store: g.name,
+        code: (data && data.order_code) || "",
+        status: (data && data.status) || "NEW",
+        total: Number((data && data.total) || g.total),
+        items: g.lines.map(function (l) { return { name: l.name, qty: Number(l.qty) }; })
+      });
+      g.lines.forEach(function (l) { mktCartSetQty(mktCartKey(l.slug, l.pid, l.vid), 0); });
+    } catch (e) {
+      results.push({ ok: false, slug: g.slug, store: g.name, error: (e && e.message) || t("mkt.order.err") });
+    }
+  }
+  o.busy = false;
+  o.done = results;
+  results.filter(function (r) { return r.ok; }).forEach(function (r) {
+    mktOrderRemember({
+      code: r.code, status: r.status, store: r.slug, storeName: r.store,
+      total: r.total, at: new Date().toISOString(), items: r.items
+    });
+  });
+  mktBuyerSave({ name: name, phone: phone, address: address });
+  refreshModal(mktCartDoneHTML());
+  if (mktScreen() === "cart") mktPaintCart();
+}
 /* ---------------- mahsulot sahifasi ---------------- */
 function mktCurrentDetail(route) {
   if (!MKT.detail) return null;
@@ -26242,6 +27851,8 @@ function mktDetailPage(route) {
     '<header class="cm-top">' +
       '<button type="button" class="cm-icon" data-act="mkt_back" aria-label="' + esc(t("mkt.goback")) + '">' + icon("chevleft", 18) + "</button>" +
       '<div class="cm-title">' + esc(t("mkt.brand")) + "</div>" +
+      '<button type="button" class="cm-icon cm-dcart' + (mktCartCount() ? " on" : "") + '" data-act="mkt_nav" data-id="cart" aria-label="' + esc(t("mkt.nav.cart")) + '">' +
+        mktNavIcon("cart") + (mktCartCount() ? "<i>" + esc(String(mktCartCount())) + "</i>" : "") + "</button>" +
       '<button type="button" class="cm-icon" data-act="mkt_share" aria-label="' + esc(t("mkt.share")) + '">' + cmIcon("share", 17) + "</button>" +
     "</header>" +
     '<div id="cm-gallery" class="cm-gallery">' + (item ? mktGalleryHTML(item) : '<div class="cm-gallery-ph" style="aspect-ratio:1/1"></div>') + "</div>" +
@@ -26409,6 +28020,8 @@ function mktBuyInner(item) {
   const out = !item.available || item.availability === "out";
   return '<button type="button" class="cm-fav' + (fav ? " on" : "") + '" data-act="mkt_fav" data-id="' + esc(String(item.id)) + '"' +
       ' aria-pressed="' + (fav ? "true" : "false") + '" aria-label="' + esc(t("mkt.fav")) + '">' + cmIcon("heart", 21) + "</button>" +
+    '<button type="button" class="cm-cartbtn" data-act="mkt_cart_add" data-id="' + esc(String(item.id)) + '"' + (out ? " disabled" : "") + ">" +
+      mktNavIcon("cart") + "<span>" + esc(t("mkt.cart_add")) + "</span></button>" +
     '<button type="button" class="cm-buy" data-act="mkt_buy" data-id="' + esc(String(item.id)) + '"' + (out ? " disabled" : "") + ">" +
       esc(out ? t("mkt.out") : t("mkt.buy")) + "</button>";
 }
@@ -26484,10 +28097,11 @@ function mktPaintDetail() {
 }
 
 function mktPaintAny() {
-  if (mktRoute()) { ecoPaintPubMarket(); return; }
+  if (mktRoute() || mktScreen() !== "home") { ecoPaintPubMarket(); return; }
   mktPaintTabs();
   mktPaintChips();
   mktPaintGrid();
+  mktPaintHome();
 }
 
 /* ---------------- sahifa chizish ---------------- */
@@ -26500,23 +28114,53 @@ function ecoPaintPubMarket() {
   document.documentElement.lang = mktLang();
   document.title = "SAVRIX — " + t("mkt.brand");
   const route = mktRoute();
+  const screen = mktScreen();
   if (route) {
     host.innerHTML = mktDetailPage(route);
     mktBindDetail();
     mktEnsureDetail(route);
-  } else {
+  } else if (screen === "browse") {
+    MKT.order.open = false;
+    host.innerHTML = mktBrowsePage();
+    mktBindBrowse();
+    if (!MKT.booted && !MKT.booting) mktBoot();
+  } else if (screen === "search") {
+    MKT.order.open = false;
+    host.innerHTML = mktSearchPage();
+    mktBindList();
+    if (!MKT.booted && !MKT.booting) mktBoot();
+    else if (MKT.q) mktLoadGrid();
+  } else if (screen === "cart") {
+    MKT.order.open = false;
+    host.innerHTML = mktCartPage();
+    mktBindList();
+  } else if (screen === "me") {
+    MKT.order.open = false;
+    host.innerHTML = mktMePage();
+    mktBindList();
+    if (MKT.booted) { mktPaintMe(); mktLoadBuyerStatus(); }
+    else if (!MKT.booting) mktBoot();
+  } else if (screen === "list") {
     MKT.order.open = false;
     host.innerHTML = mktListPage();
     mktBindList();
     if (!MKT.booted && !MKT.booting) mktBoot();
+    else mktEnsureList();
+  } else {
+    MKT.order.open = false;
+    host.innerHTML = mktHomePage();
+    mktBindList();
+    mktBindHome();
+    if (!MKT.booted && !MKT.booting) mktBoot();
+    else { mktPaintHome(); mktBindHome(); }
   }
   return true;
 }
 
-/* Manzil o'zgardi (ro'yxat <-> mahsulot, brauzer «orqaga»): sahifani qayta chizamiz */
+/* Manzil o'zgardi (brauzer «orqaga», tab almashdi): ekranni qayta chizamiz */
 function mktOnHash() {
   if (!ecoPubMarketRoute()) return;
-  MKT.savedOpen = false;
+  MKT.savedOpen = /(^|[?&])saved=1/.test(location.hash || "");
   ecoPaintPubMarket();
 }
 
@@ -26536,6 +28180,40 @@ function mktBindList() {
       }
     });
   }
+}
+
+/* Bosh sahifa: banner karuseli nuqtalari va Bo'limlar ekrani boshlanishi */
+function mktBindHome() {
+  const track = document.getElementById("cm-bntrack");
+  if (!track || track.dataset.bound) return;
+  track.dataset.bound = "1";
+  let raf = 0;
+  track.addEventListener("scroll", function () {
+    if (raf) return;
+    raf = requestAnimationFrame(function () {
+      raf = 0;
+      const w = track.clientWidth || 1;
+      const idx = Math.round(track.scrollLeft / w);
+      const dots = track.parentElement ? track.parentElement.querySelectorAll(".cm-bndot") : [];
+      dots.forEach(function (d, i) { d.classList.toggle("on", i === idx); });
+    });
+  }, { passive: true });
+}
+
+function mktBrowseSel() {
+  const cats = MKT.meta || [];
+  if (MKT.browseCat && cats.some(function (c) { return c.id === MKT.browseCat; })) return MKT.browseCat;
+  /* tanlov yo'q: mahsuloti bor birinchi bo'lim (sonlar kelgach o'zgaradi) */
+  const counts = MKT.counts || {};
+  const withItems = cats.filter(function (c) { return mktNum(counts[c.id]) > 0; })[0];
+  return (withItems && withItems.id) || ((cats[0] && cats[0].id) || "");
+}
+function mktBindBrowse() {
+  const sel = mktBrowseSel();
+  const key = sel + ":" + mktLang();
+  if (!sel || MKT.subKey === key) return; /* qayta chizish -> yana so'rov bo'lmaydi */
+  MKT.subKey = key;
+  mktLoadSubCounts(sel);
 }
 
 function mktBindDetail() {
@@ -26593,14 +28271,17 @@ function mktBackToList() {
   MKT.detail = null;
   MKT.detailKey = "";
   MKT.detailErr = "";
-  try { history.replaceState(null, "", "#/market"); } catch (e) { location.hash = "#/market"; }
-  ecoPaintPubMarket();
+  /* qayerga qaytish: mahsulot qaysi ekrandan ochilgan bo'lsa o'sha yerga */
+  const back = MKT.fromHash || mktScreenHash("home");
+  MKT.fromHash = "";
+  mktNav(back);
 }
 
 function mktOpenProduct(slug, id) {
   const hash = mktProductHash(slug, id);
   MKT.savedOpen = false;
   if (location.hash !== hash) {
+    MKT.fromHash = location.hash && /#\/market/.test(location.hash) ? location.hash : mktScreenHash(mktScreen());
     try { history.pushState(null, "", hash); } catch (e) { location.hash = hash; }
   }
   ecoPaintPubMarket();
@@ -26635,8 +28316,16 @@ async function mktDoSearch() {
     MKT.sub = "";
     MKT.kids = [];
     MKT.deals = false;
+    MKT.listKey = "";
+    mktRecentAdd(MKT.q);
     mktPaintTabs();
     mktPaintChips();
+  }
+  const cls = document.querySelector(".cm-qcls");
+  if (cls) cls.classList.toggle("on", !!MKT.q);
+  /* Qidiruv ekranida natija joyi hali chizilmagan bo'lsa (recent ko'rinishi) — qayta chizamiz */
+  if (mktScreen() === "search" && !document.getElementById("cm-grid")) {
+    ecoPaintPubMarket();
   }
   await mktLoadGrid();
   const grid = document.getElementById("cm-grid");
@@ -26710,24 +28399,141 @@ async function mktAct(act, el) {
     MKT.detail = null;
     MKT.detailKey = "";
     MKT.detailErr = "";
+    MKT.counts = {};
+    MKT.subCounts = {};
+    MKT.subKey = "";
+    MKT.listKey = "";
     if (typeof setLang === "function") setLang(next);
     else ecoPaintPubMarket();
     return;
   }
-  if (act === "mkt_saved") { MKT.savedOpen = true; ecoPaintPubMarket(); return; }
+  if (act === "mkt_setlang") {
+    const code = el.getAttribute("data-v") || "uz";
+    if (code !== mktLang() && typeof setLang === "function") setLang(code);
+    return;
+  }
+  if (act === "mkt_nav") { mktNav(mktScreenHash(el.getAttribute("data-id") || "home")); return; }
+  if (act === "mkt_goto") { mktNav(el.getAttribute("data-href") || ""); return; }
+  if (act === "mkt_saved") { mktNav(mktScreenHash("list", { saved: 1 })); return; }
+  if (act === "mkt_saved_open") { mktNav(mktScreenHash("list", { saved: 1 })); return; }
+  if (act === "mkt_deals_open") { mktNav(mktScreenHash("list", { deals: 1 })); return; }
+  if (act === "mkt_browse_cat") {
+    MKT.browseCat = el.getAttribute("data-id") || "";
+    MKT.subKey = "";
+    MKT.subCounts = {};
+    mktPaintBrowse();
+    mktBindBrowse();
+    return;
+  }
+  if (act === "mkt_bn_dot") {
+    const track = document.getElementById("cm-bntrack");
+    const i = Number(el.getAttribute("data-v") || 0);
+    if (track) track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
+    return;
+  }
+  if (act === "mkt_card_cart") {
+    const slug = el.getAttribute("data-slug") || "";
+    const id = Number(el.getAttribute("data-id") || 0);
+    const item = (MKT.all || []).filter(function (x) { return Number(x.id) === id; })[0];
+    if (item && (!slug || (item.store && item.store.slug) === slug)) mktAddItem(item, null);
+    else toast(t("mkt.order.err"), "err");
+    return;
+  }
+  if (act === "mkt_cart_add") {
+    const item = MKT.detail;
+    if (!item) return;
+    mktAddItem(item, mktSelectedVariant(item));
+    return;
+  }
+  if (act === "mkt_cart_qty") {
+    const key = el.getAttribute("data-key") || "";
+    const step = Number(el.getAttribute("data-v") || 0);
+    const at = mktCartIndex(key);
+    if (at < 0) return;
+    const line = mktCart()[at];
+    mktCartSetQty(key, mktNum(line.qty) + step);
+    mktPaintCart();
+    return;
+  }
+  if (act === "mkt_cart_del") {
+    mktCartRemove(el.getAttribute("data-key") || "");
+    mktPaintCart();
+    toast(t("mkt.cart_removed"));
+    return;
+  }
+  if (act === "mkt_cart_order") { mktCartOrderOpen(); return; }
+  if (act === "mkt_cart_send") { await mktCartSend(); return; }
+  if (act === "mkt_orders_toggle") {
+    MKT.ordersOpen = !MKT.ordersOpen;
+    ecoPaintPubMarket();
+    if (MKT.ordersOpen) mktLoadBuyerStatus();
+    return;
+  }
+  if (act === "mkt_recent") {
+    const q = el.getAttribute("data-q") || "";
+    MKT.q = q;
+    MKT.cat = "all";
+    MKT.sub = "";
+    MKT.kids = [];
+    MKT.deals = false;
+    MKT.listKey = "";
+    mktRecentAdd(q);
+    ecoPaintPubMarket();
+    return;
+  }
+  if (act === "mkt_recent_clear") { mktRecentClear(); ecoPaintPubMarket(); return; }
+  if (act === "mkt_q_clear") {
+    MKT.q = "";
+    MKT.items = [];
+    MKT.listKey = "";
+    ecoPaintPubMarket();
+    return;
+  }
+  if (act === "mkt_login") {
+    try { location.hash = "#/"; } catch (e) {}
+    if (typeof render === "function") render();
+    return;
+  }
+  if (act === "mkt_store_open" || act === "mkt_store_manage") { mktStoreStart(); return; }
+  if (act === "mkt_store_new") {
+    if (mktAuthed() && typeof storeNewModal === "function") openModal(storeNewModal());
+    else mktStoreStart();
+    return;
+  }
+  if (act === "mkt_store_login") { mktStoreLoginGo(); return; }
+  if (act === "mkt_settings_stores") { mktOpenSettingsStores(); return; }
   if (act === "mkt_back") { mktBackToList(); return; }
   if (act === "mkt_tab") { await mktSwitchTab(el.getAttribute("data-id") || "all"); return; }
   if (act === "mkt_sub") {
     const id = el.getAttribute("data-id") || "";
-    MKT.sub = MKT.sub === id ? "" : id;
+    const next = MKT.sub === id ? "" : id;
+    if (mktScreen() === "list") {
+      mktNav(mktScreenHash("list", { cat: MKT.cat, sub: next, sort: MKT.sort === "relevance" ? "" : MKT.sort, deals: MKT.deals ? 1 : "", q: MKT.q }));
+      return;
+    }
+    MKT.sub = next;
     mktPaintChips();
     await mktLoadGrid();
     return;
   }
-  if (act === "mkt_deals") { MKT.deals = !MKT.deals; mktPaintChips(); mktPaintGrid(); return; }
+  if (act === "mkt_deals") {
+    if (mktScreen() === "list") {
+      mktNav(mktScreenHash("list", { cat: MKT.cat, sub: MKT.sub, sort: MKT.sort === "relevance" ? "" : MKT.sort, deals: MKT.deals ? "" : 1, q: MKT.q }));
+      return;
+    }
+    MKT.deals = !MKT.deals;
+    mktPaintChips();
+    mktPaintGrid();
+    return;
+  }
   if (act === "mkt_sort") {
     const v = el.getAttribute("data-v") || "relevance";
-    MKT.sort = MKT.sort === v ? "relevance" : v;
+    const next = MKT.sort === v ? "relevance" : v;
+    if (mktScreen() === "list") {
+      mktNav(mktScreenHash("list", { cat: MKT.cat, sub: MKT.sub, sort: next === "relevance" ? "" : next, deals: MKT.deals ? 1 : "", q: MKT.q }));
+      return;
+    }
+    MKT.sort = next;
     mktPaintChips();
     await mktLoadGrid();
     return;
@@ -26843,6 +28649,17 @@ async function mktSendOrder() {
     if (!res.ok) throw new Error((data && data.error && data.error.message) || t("mkt.order.err"));
     o.busy = false;
     o.code = (data && data.order_code) || "";
+    /* Kabinet -> «Mening buyurtmalarim» uchun kod saqlanadi */
+    mktOrderRemember({
+      code: o.code,
+      status: (data && data.status) || "NEW",
+      store: item.store.slug,
+      storeName: item.store.name || item.store.slug,
+      total: Number((data && data.total) || 0),
+      at: new Date().toISOString(),
+      items: [{ name: item.name, qty: mktNum(o.qty || 1) }]
+    });
+    mktBuyerSave({ name: name, phone: phone, address: address });
     refreshModal(mktSheetDoneHTML());
   } catch (e) {
     o.busy = false;

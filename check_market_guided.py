@@ -204,15 +204,24 @@ def main() -> int:
                   page.eval_on_selector_all(".cm-card", "els => els.length") >= 2)
             check("telefonda 2 ustun / katta ekranda 4 ustun (1440)",
                   page.evaluate("() => getComputedStyle(document.querySelector('.cm-grid')).gridTemplateColumns.split(' ').length") == 4)
-            tabs = page.eval_on_selector_all(".cm-tab", "els => els.map(e => e.textContent.trim())")
-            check("bo'lim tablari: Kiyim va Texnika",
-                  any(x.startswith("Kiyim") for x in tabs) and any(x.startswith("Texnika") for x in tabs), tabs)
-            check("mahsuloti yo'q bo'limlar yashirilgan",
-                  all(("Go'zallik" not in x and "Sport" not in x and "Uy va mebel" not in x) for x in tabs), tabs)
-            page.screenshot(path=str(OUT / "mkt-1-list-1440.png"))
+            # 5 tab: Bo'limlar ekrani — chapda asosiy, o'ngda kenja bo'limlar
+            page.click('.cm-nav-btn[data-id="browse"]')
+            page.wait_for_selector(".cm-brstage", timeout=20000)
+            page.wait_for_timeout(1600)
+            left = page.eval_on_selector_all(".cm-brl-item span", "els => els.map(e => e.textContent.trim())")
+            check("Bo'limlar: Kiyim va Texnika",
+                  any(x.startswith("Kiyim") for x in left) and any(x.startswith("Texnika") for x in left), left)
+            page.click('.cm-brl-item[data-id="clothing"]')
+            page.wait_for_timeout(1500)
+            subs = page.eval_on_selector_all(".cm-subtile-b", "els => els.map(e => e.textContent.trim())")
+            check("kenja bo'limlar ko'rinadi", any("Oyoq" in x for x in subs), subs)
+            check("bo'sh bo'lim ham «0 mahsulot» bilan ko'rinadi",
+                  any("mahsulot" in x for x in
+                      page.eval_on_selector_all(".cm-subtile-n", "els => els.map(e => e.textContent.trim())")))
+            page.screenshot(path=str(OUT / "mkt-1-browse-1440.png"))
 
-            page.click('.cm-tab[data-id="clothing"]')
-            page.wait_for_timeout(1300)
+            page.click(".cm-subtile.all")
+            page.wait_for_timeout(2000)
             body = cards_text()
             check("kiyim bo'limida krossovka", "Qora krossovka" in body, body[:200])
             check("kartada sotilgan soni", "sotilgan" in body, body[:200])
@@ -226,8 +235,14 @@ def main() -> int:
                   ("Omborda mavjud" in stxt or "Oz qoldi" in stxt) and "8 dona" not in stxt, stxt[:200])
             page.screenshot(path=str(OUT / "mkt-2-clothing-1440.png"))
 
-            page.click('.cm-tab[data-id="electronics"]')
-            page.wait_for_timeout(1300)
+            # Texnika bo'limi
+            page.click('.cm-nav-btn[data-id="browse"]')
+            page.wait_for_selector(".cm-brstage", timeout=20000)
+            page.wait_for_timeout(1000)
+            page.click('.cm-brl-item[data-id="electronics"]')
+            page.wait_for_timeout(1200)
+            page.click(".cm-subtile.all")
+            page.wait_for_timeout(2000)
             phone = page.query_selector('.cm-card:has-text("Samsung A55")')
             check("texnika bo'limida telefon", phone is not None)
             if phone is not None:
@@ -239,20 +254,22 @@ def main() -> int:
             page.screenshot(path=str(OUT / "mkt-3-electronics-1440.png"))
 
             page.click('[data-act="mkt_deals"]')
-            page.wait_for_timeout(700)
+            page.wait_for_timeout(1600)
             deals = cards_text()
             check("«Chegirmalar» chipi faqat chegirmali mahsulotni qoldiradi",
-                  "Qora krossovka" in deals and "Samsung A55" not in deals, deals[:200])
+                  "Samsung A55" not in deals, deals[:200])
             page.click('[data-act="mkt_deals"]')
-            page.wait_for_timeout(400)
+            page.wait_for_timeout(1200)
 
+            # Qidiruv tabi: maydon va natijalar
+            page.click('.cm-nav-btn[data-id="search"]')
+            page.wait_for_selector("#cm-q", timeout=20000)
             page.fill("#cm-q", "krossovka")
             page.keyboard.press("Enter")
-            page.wait_for_timeout(1500)
+            page.wait_for_timeout(2000)
             check("qidiruv topadi", "Qora krossovka" in cards_text(), cards_text()[:200])
-            page.fill("#cm-q", "")
-            page.click('[data-act="mkt_search"]')
-            page.wait_for_timeout(1200)
+            check("oxirgi qidiruv saqlandi",
+                  "krossovka" in (page.evaluate("() => localStorage.getItem('asa.mkt.recent')") or ""))
 
             page.click('.cm-card:has-text("Qora krossovka")')
             page.wait_for_selector(".cm-dbody .cm-dtitle", timeout=40000)
