@@ -2211,11 +2211,54 @@ function gridCardHTML(p){
       (stockTxt ? '<div class="pstock ' + (p.availability === "out" ? "out" : "low") + '">' + esc(stockTxt) + '</div>' : '') +
     '</div></article>';
 }
+function personalizedForYou(list){
+  const catW = {}, storeW = {}, words = {};
+  const bumpWord = (txt, w) => {
+    String(txt || "").toLowerCase().split(/[\s,.\-_/+()]+/).forEach(tok => {
+      if (tok.length >= 3) words[tok] = (words[tok] || 0) + w;
+    });
+  };
+  const addItem = (slug, id, w) => {
+    const p = findP(slug, id);
+    if (!p) return;
+    const cat = p.category || p.category_id;
+    if (cat) catW[cat] = (catW[cat] || 0) + w;
+    if (p.store && p.store.slug) storeW[p.store.slug] = (storeW[p.store.slug] || 0) + w;
+    bumpWord(p.name, w * 0.5);
+  };
+  (S.fav || []).forEach(x => addItem(x.slug, x.id, 4));
+  (S.cart || []).forEach(x => addItem(x.slug, x.id, 4));
+  (S.seen || []).slice(0, 15).forEach((x, idx) => addItem(x.slug, x.id, Math.max(1, 3 - idx * 0.15)));
+  (S.orders || []).slice(0, 10).forEach(o => (o.items || []).forEach(i => {
+    if (o.slug && i.id) addItem(o.slug, i.id, 3);
+    bumpWord(i.name, 2);
+  }));
+  (S.recent || []).forEach((q, idx) => bumpWord(q, Math.max(1.5, 4 - idx * 0.3)));
+
+  if (!Object.keys(catW).length && !Object.keys(storeW).length && !Object.keys(words).length){
+    return list;
+  }
+  return list.slice().sort((a, b) => {
+    const score = p => {
+      let sc = 0;
+      const cat = p.category || p.category_id;
+      if (cat && catW[cat]) sc += catW[cat] * 2;
+      if (p.store && p.store.slug && storeW[p.store.slug]) sc += storeW[p.store.slug];
+      const hay = (String(p.name || "") + " " + String(p.description || "")).toLowerCase();
+      Object.keys(words).forEach(w => { if (hay.indexOf(w) >= 0) sc += words[w]; });
+      if (p.available) sc += 0.5;
+      if (discountPct(p) > 0) sc += 0.5;
+      return sc;
+    };
+    return score(b) - score(a) || (b.id - a.id);
+  });
+}
 function filteredHome(){
   let list = S.home && S.home.length ? S.home : S.all;
   if (S.homeFilter === "new") list = list.slice().sort((a, b) => b.id - a.id);
   else if (S.homeFilter === "cheap") list = list.filter(p => Number(p.price) > 0).sort((a, b) => a.price - b.price);
   else if (S.homeFilter === "stock") list = list.filter(p => p.available);
+  else list = personalizedForYou(list);
   return list;
 }
 function renderGrid(){
