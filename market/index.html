@@ -6,7 +6,8 @@
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#f3f4f6" />
 <title>SAVRIX Market — Telegram Mini App</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23fff5f8'/%3E%3Cpath d='M76 26 L57 26 C47 26 41 31 41 39 C41 47 47 51 57 51 L64 51 C74 51 80 56 80 64 C80 72 74 76 64 76 L45 76' fill='none' stroke='%23d4527a' stroke-width='13' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/logo-icon.jpg">
+<link rel="apple-touch-icon" href="assets/logo-icon.jpg">
 <style>
 :root{
   --acc:#0f1115; --acc-d:#0f1115; --acc-l:#9ca3af; --mint:#0f1115; --mint-d:#2a2f36;
@@ -908,7 +909,7 @@ img{display:block;max-width:100%}
     <div class="hdr">
       <div class="topbar">
         <div class="brand">
-          <div class="mark"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mkG" x1="0" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#63eda1"/><stop offset=".5" stop-color="#1ec96f"/><stop offset="1" stop-color="#0a9350"/></linearGradient></defs><path d="M78 22 L56 22 C45 22 38 28 38 37 C38 46 45 51 56 51 L64 51 C75 51 82 57 82 66 C82 75 75 79 64 79 L42 79" fill="none" stroke="url(#mkG)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="mark" style="overflow:hidden;padding:0;background:#11151c"><img src="assets/logo-icon.jpg" alt="SAVRIX" style="width:100%;height:100%;object-fit:cover;display:block"></div>
           <div><div class="name">SAVRIX</div><div class="sub">Market</div></div>
         </div>
         <div class="hicons">
@@ -1071,7 +1072,7 @@ img{display:block;max-width:100%}
     <div class="sh-head">
       <button class="round" data-act="close-sheet" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
       <div class="brand" style="flex:1;min-width:0">
-        <div class="mark" style="width:28px;height:28px;border-radius:9px;flex:0 0 28px"><svg viewBox="0 0 64 64" fill="none" style="width:17px;height:17px"><path d="M46 15H24c-6.6 0-11 4.2-11 10 0 6 4.4 9.5 11.5 10.5l13 1.8c3.6.5 5.5 2 5.5 4.7 0 3.2-2.6 5-7 5H18" stroke="#1ec96f" stroke-width="7.5" stroke-linecap="round"/></svg></div>
+        <div class="mark" style="width:28px;height:28px;border-radius:9px;flex:0 0 28px;overflow:hidden;padding:0;background:#11151c"><img src="assets/logo-icon.jpg" alt="SAVRIX" style="width:100%;height:100%;object-fit:cover;display:block"></div>
         <div style="min-width:0"><div class="name" style="font-size:16px">SAVRIX</div><div class="t" id="prod-title" style="display:none">Mahsulot</div></div>
       </div>
       <button class="round" data-act="go-search" aria-label="Qidiruv"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
@@ -3651,10 +3652,10 @@ function openAbout(){
   const stores = {};
   S.all.forEach(p => { if (p.store && p.store.slug) stores[p.store.slug] = 1; });
   let h = '<div style="padding:14px 16px 28px">';
-  h += '<div class="pcard3" style="text-align:center;padding:22px 16px">' +
-    '<div style="width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#4b5563,#0f1115);margin:0 auto 12px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px">S</div>' +
+  h += '<div class="pcard3" style="text-align:center;padding:16px">' +
+    '<img src="assets/logo-wide.jpg" alt="SAVRIX" style="width:100%;border-radius:14px;display:block;margin-bottom:12px">' +
     '<b style="font-size:15px;color:#0f1115">SAVRIX Marketplace</b>' +
-    '<div style="font-size:11.5px;color:#4b5563;margin-top:6px;line-height:1.6">Telegram Mini App · v1.0<br>@savrixuzbot</div></div>';
+    '<div style="font-size:11.5px;color:#4b5563;margin-top:6px;line-height:1.6">Smart Commerce · AI Powered<br>@savrixuzbot</div></div>';
   h += '<div class="pcard3" style="padding:0">' +
     '<div class="prow"><span style="font-size:12.5px;color:#4b5563">Do\'konlar</span><b style="margin-left:auto;font-size:12.5px;color:#0f1115">' + num(Object.keys(stores).length) + '</b></div>' +
     '<div class="prow"><span style="font-size:12.5px;color:#4b5563">Mahsulotlar</span><b style="margin-left:auto;font-size:12.5px;color:#0f1115">' + num(S.all.length) + '</b></div>' +
