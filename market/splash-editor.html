@@ -9,7 +9,8 @@
   html,body{height:100%;background:#0b0d10;overflow:hidden}
   body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
 
-  #stage{position:fixed;inset:0;overflow:hidden;background:#0f1115;touch-action:none}
+  #stage{position:fixed;inset:0;overflow:hidden;background:#06070a;touch-action:none;display:flex;align-items:center;justify-content:center}
+  #phone{position:relative;height:100%;aspect-ratio:390/844;max-width:100%;overflow:hidden;background:#0f1115;border-radius:18px;touch-action:none}
   .frame{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none}
   .cover{position:relative;height:100%;flex:0 0 auto;aspect-ratio:941/1672}
   .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -57,7 +58,7 @@
 </head>
 <body>
 
-<div id="stage">
+<div id="stage"><div id="phone">
   <div class="frame"><div class="cover">
     <img class="bg" src="assets/welcome-bg.jpg" alt="">
     <div class="fade"><img src="assets/welcome-bg.jpg" alt=""></div>
@@ -70,7 +71,7 @@
     <p id="sub">Ortiqça ilovalarsiz<br>1 daqiqada buyurtma bering</p>
     <button id="btn" type="button">Boshlash</button>
   </div>
-</div>
+</div></div>
 
 <button id="toggle" type="button">⚙︎</button>
 <div id="toast"></div>
