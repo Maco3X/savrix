@@ -812,6 +812,13 @@ img{display:block;max-width:100%}
 .wsplash-bg{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;
 }
+.wsplash-fade{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.wsplash-fade img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;
+  filter:blur(15px);transform:scale(1.07);transform-origin:50% 72%;
+  -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,0) 34%, rgba(0,0,0,.45) 48%, rgba(0,0,0,.9) 64%, #000 78%);
+  mask-image:linear-gradient(to bottom, rgba(0,0,0,0) 34%, rgba(0,0,0,.45) 48%, rgba(0,0,0,.9) 64%, #000 78%);
+}
 .wsplash-logo{
   position:absolute;left:49.3%;top:53.6%;width:12%;aspect-ratio:1/1;transform:translate(-50%,-50%);
   border-radius:22%;overflow:hidden;background:#0f1115;
@@ -820,10 +827,7 @@ img{display:block;max-width:100%}
 .wsplash-logo img{width:100%;height:100%;object-fit:cover;display:block}
 .wsplash-inner::after{
   content:"";position:absolute;left:0;right:0;bottom:0;height:58%;pointer-events:none;z-index:1;
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  -webkit-mask-image:linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.55) 38%, rgba(0,0,0,.95) 78%, #000 100%);
-  mask-image:linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.55) 38%, rgba(0,0,0,.95) 78%, #000 100%);
-  background:linear-gradient(to bottom, rgba(15,17,21,0) 0%, rgba(15,17,21,.22) 60%, rgba(15,17,21,.45) 100%);
+  background:linear-gradient(to bottom, rgba(15,17,21,0) 0%, rgba(15,17,21,.18) 55%, rgba(15,17,21,.42) 100%);
 }
 .wsplash-glass{
   position:relative;z-index:2;padding:0 28px calc(164px + var(--sb, 0px));
@@ -1225,6 +1229,7 @@ img{display:block;max-width:100%}
       <div class="wsplash-frame">
         <div class="cover">
           <img class="wsplash-bg" src="assets/welcome-bg.jpg" alt="SAVRIX">
+          <div class="wsplash-fade"><img src="assets/welcome-bg.jpg" alt=""></div>
           <div class="wsplash-logo"><img src="assets/logo-icon.jpg" alt="SAVRIX"></div>
         </div>
       </div>
