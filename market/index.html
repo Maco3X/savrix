@@ -411,6 +411,17 @@ img{display:block;max-width:100%}
 @keyframes puff{0%{opacity:0;transform:scale(.5)}55%{opacity:1}100%{opacity:0;transform:scale(1.5) translateY(-10px)}}
 @keyframes itemOut{0%{opacity:0;transform:translateY(46px) scale(.72)}55%{opacity:1}80%{transform:translateY(-5px) scale(1.03)}100%{opacity:1;transform:none}}
 .box-item{animation:itemOut .62s cubic-bezier(.34,1.4,.64,1) both}
+.boxmine{display:flex;gap:10px;overflow-x:auto;padding:0 16px 6px;margin-bottom:10px;scrollbar-width:none}
+.boxmine::-webkit-scrollbar{display:none}
+.bcard{flex:0 0 128px;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:9px 9px 10px;position:relative;box-shadow:0 6px 16px -14px rgba(15,17,21,.6)}
+.bcard .bn{position:absolute;top:8px;right:9px;width:18px;height:18px;border-radius:50%;background:#0f1115;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center}
+.bcard .bimg{height:78px;border-radius:10px;overflow:hidden;background:#eef0f3;display:grid;place-items:center;margin-bottom:8px}
+.bcard .bimg img{width:100%;height:100%;object-fit:cover}
+.bcard .bicn{width:24px;height:24px;display:block}
+.bcard .bicn svg{width:24px;height:24px;fill:none;stroke:#9ca3af;stroke-width:1.7}
+.bcard .bnm{font-size:11.5px;font-weight:700;color:#0f1115;line-height:1.35;height:31px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bcard .brow{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:7px;font-size:10px;color:#6b7280}
+.bcard .brow b{font-size:11px;color:#0f1115;white-space:nowrap}
 .plist button.prow{background:transparent;border:0;border-bottom:1px solid var(--line2);font-family:inherit}
 .plist button.prow:last-child{border-bottom:none}
 .prow .pv{margin-left:auto;font-size:11px;color:var(--muted);padding-right:6px}
@@ -3484,11 +3495,16 @@ function renderTracking(o, live){
   h += '<div style="margin:0 16px 10px;display:flex;align-items:center;justify-content:space-between;padding:2px 4px 8px">' +
     '<b style="font-size:13.5px;font-weight:800;color:#0f1115">Mahsulotlar <span style="font-weight:600;color:#6b7280">· ' + num(items.length) + ' ta</span></b>' +
     '<button data-act="reorder" data-code="' + esc(o.code) + '" style="font-size:11.5px;font-weight:700;color:var(--acc-d)">Yana buyurtma berish ›</button></div>';
+  h += '<div class="boxmine">' + items.map((i, idx) => {
+      const lsrc = (o.items || [])[idx] ? findP(o.items[idx].slug, o.items[idx].pid) : null;
+      const im = lsrc && lsrc.image ? '<img src="' + esc(lsrc.image) + '" alt="" onerror="this.remove()">' : '<span class="bicn">' + IC.box + '</span>';
+      return '<div class="bcard box-item" style="animation-delay:' + (420 + idx * 150) + 'ms">' +
+        '<span class="bn">' + (idx + 1) + '</span><div class="bimg">' + im + '</div>' +
+        '<div class="bnm">' + esc(i.name) + '</div>' +
+        '<div class="brow"><span>' + Number(i.qty || 0) + ' dona</span><b>' + esc(money(Number(i.price || 0) * Number(i.qty || 0), "UZS")) + '</b></div></div>';
+    }).join("") + '</div>';
   h += '<div class="pcard3" style="margin:0 16px 10px;padding:0">' +
-    items.map((i, idx) => '<div class="prow box-item" style="animation-delay:' + (420 + idx * 120) + 'ms"><span style="min-width:0;flex:1;font-size:12.5px;color:#2a2f36;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' +
-      esc(i.name + (i.variant ? " · " + i.variant : "")) + ' × ' + Number(i.qty || 0) + '</span>' +
-      '<b style="font-size:12.5px;color:#0f1115;white-space:nowrap">' + esc(money(Number(i.price || 0) * Number(i.qty || 0), "UZS")) + '</b></div>').join("") +
-    '<div class="prow tl-item" style="animation-delay:0ms"><span style="font-size:12.5px;color:#4b5563">Jami</span><b style="margin-left:auto;font-size:13px;color:#0f1115">' + esc(money(total, "UZS")) + '</b></div>' +
+    '<div class="prow" style="border-bottom:none"><span style="font-size:12.5px;color:#4b5563">Jami</span><b style="margin-left:auto;font-size:13px;color:#0f1115">' + esc(money(total, "UZS")) + '</b></div>' +
     '</div>';
   const payLabel = { cash: "Naqd pul", transfer: "O'tkazma", online: "Click / Payme", online_card: "Karta (Uzcard/Humo)", click: "Click", payme: "Payme", card: "Karta" }[o.payment] || "—";
   h += '<button class="tl-more-btn tl-item" data-act="tl-toggle" style="animation-delay:' + (200 + items.length * 60) + 'ms">' +
