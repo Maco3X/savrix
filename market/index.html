@@ -4793,59 +4793,39 @@ function initAiFab(){
 }
 
 /* ---------------------------- boot ---------------------------- */
+const WLAY_DEFAULT = { logo:{x:50,y:56,size:14}, title:{x:50,y:62.7,size:24}, sub:{x:50,y:73.7,size:13.5}, btn:{x:50,y:81.6,w:54} };
 function applyWelcomeLayout(){
   const el = $("welcome-splash");
   if (!el) return;
   let L = null;
   try { L = JSON.parse(lsGet("savrix_welcome_layout", "")); } catch(e){}
-  if (!L) return;
+  if (!L || !L.title) return;
   const inner = el.querySelector(".wsplash-inner");
-  const glass = el.querySelector(".wsplash-glass");
   const logo = el.querySelector(".wsplash-logo");
   const t = el.querySelector(".wsplash-title");
   const s = el.querySelector(".wsplash-sub");
   const b = el.querySelector(".wsplash-btn");
-  const perEl = !!(L.title && L.title.x != null);
-  if (perEl){
-    if (glass){
-      glass.style.position = "absolute";
-      glass.style.inset = "0";
-      glass.style.padding = "0";
-    }
-    const place = (node, o, wide) => {
-      if (!node || !o || o.x == null) return;
-      node.style.position = "absolute";
-      node.style.left = o.x + "%";
-      node.style.top = o.y + "%";
-      node.style.transform = "translate(-50%,-50%)";
-      node.style.margin = "0";
-      node.style.textAlign = "center";
-      node.style.maxWidth = wide || "92%";
-    };
-    place(logo, L.logo);
-    place(t, L.title, "92%");
-    place(s, L.sub, "92%");
-    place(b, L.btn);
-    if (logo && L.logo) logo.style.width = L.logo.size + "%";
-    if (t && L.title && L.title.size) t.style.fontSize = L.title.size + "px";
-    if (s && L.sub && L.sub.size) s.style.fontSize = L.sub.size + "px";
-    if (b && L.btn && L.btn.w) b.style.width = L.btn.w + "%";
-    if (t) t.style.whiteSpace = "nowrap";
-    if (s) s.style.whiteSpace = "nowrap";
-    return;
-  }
-  if (logo && L.logoLeft != null){
-    logo.style.left = L.logoLeft + "%";
-    logo.style.top = L.logoTop + "%";
-    logo.style.width = L.logoSize + "%";
-  }
-  if (glass && L.pad != null) glass.style.paddingBottom = "calc(" + L.pad + "px + var(--sb, 0px))";
-  if (t){ if (L.titleSize) t.style.fontSize = L.titleSize + "px"; if (L.gap != null) t.style.marginBottom = L.gap + "px"; }
-  if (s && L.subSize) s.style.fontSize = L.subSize + "px";
-  if (b && L.btnW) b.style.width = L.btnW + "%";
-}
+  const H = inner ? inner.clientHeight : window.innerHeight;
+  const dy = (o, d) => Math.round((o - d) / 100 * H);
 
-const SPLASH_ENABLED = true;
+  if (logo && L.logo){
+    logo.style.left = L.logo.x + "%";
+    logo.style.top = L.logo.y + "%";
+    logo.style.width = L.logo.size + "%";
+  }
+  if (t && L.title){
+    if (L.title.size) t.style.fontSize = L.title.size + "px";
+    t.style.transform = "translateY(" + dy(L.title.y, WLAY_DEFAULT.title.y) + "px)";
+  }
+  if (s && L.sub){
+    if (L.sub.size) s.style.fontSize = L.sub.size + "px";
+    s.style.transform = "translateY(" + dy(L.sub.y, WLAY_DEFAULT.sub.y) + "px)";
+  }
+  if (b && L.btn){
+    if (L.btn.w) b.style.width = L.btn.w + "%";
+    b.style.transform = "translateY(" + dy(L.btn.y, WLAY_DEFAULT.btn.y) + "px)";
+  }
+}
 function initWelcomeSplash(){
   if (!SPLASH_ENABLED) return;
   const el = $("welcome-splash");
