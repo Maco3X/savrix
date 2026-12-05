@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>SAVRIX splash — 4 variants</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#24262b;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-wrap:wrap;gap:28px;padding:28px}
+  .phone{width:390px;height:844px;position:relative;overflow:hidden;border-radius:26px;background:#0f1115;color:#fff}
+  .phone::after{content:"";position:absolute;left:50%;bottom:9px;transform:translateX(-50%);width:130px;height:4px;border-radius:2px;background:rgba(255,255,255,.45)}
+  .tag{position:absolute;top:0;left:0;z-index:9;background:rgba(0,0,0,.55);color:#fff;font-size:11px;letter-spacing:.12em;padding:5px 9px;border-bottom-right-radius:8px}
+
+  /* ---------- 1 RECLO ---------- */
+  .v1 .photo{position:absolute;inset:0 0 auto 0;height:62%;overflow:hidden}
+  .v1 .photo img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+  .v1 .body{position:absolute;left:0;right:0;bottom:0;height:40%;background:#16171a;padding:34px 30px 46px;text-align:center}
+  .v1 h1{font-family:Georgia,"Times New Roman",serif;font-size:31px;line-height:1.18;letter-spacing:-.4px;margin-bottom:14px}
+  .v1 p{font-size:14.5px;line-height:1.5;color:#b7bbc2;padding:0 6px}
+  .v1 .dots{display:flex;gap:7px;justify-content:center;margin:22px 0 20px}
+  .v1 .dots i{width:6px;height:6px;border-radius:99px;background:#4a4d55}
+  .v1 .dots i.on{width:22px;background:#fff}
+  .v1 button{width:100%;height:54px;border:0;border-radius:12px;background:#fff;color:#101114;font-size:16px;font-weight:600}
+
+  /* ---------- 2 CREST ---------- */
+  .v2{background:radial-gradient(120% 70% at 50% 0%,#1a1714 0%,#0c0b0d 60%)}
+  .v2 .top{display:flex;align-items:center;gap:10px;padding:52px 28px 0}
+  .v2 .top img{width:28px;height:28px;border-radius:8px}
+  .v2 .top span{font-size:13px;letter-spacing:.28em;color:#d4b06a}
+  .v2 .mid{padding:0 30px;margin-top:120px}
+  .v2 .kicker{font-size:11px;letter-spacing:.22em;color:#8f8676;margin-bottom:16px}
+  .v2 h1{font-family:Georgia,"Times New Roman",serif;font-size:40px;line-height:1.1;letter-spacing:-.6px}
+  .v2 h1 em{display:block;color:#d4b06a}
+  .v2 p{margin-top:18px;font-size:14px;line-height:1.6;color:#a49b8c;max-width:290px}
+  .v2 .line{height:1px;background:linear-gradient(90deg,#d4b06a,rgba(212,176,106,0));margin:30px 30px 0}
+  .v2 .foot{position:absolute;left:30px;right:30px;bottom:44px}
+  .v2 button{width:100%;height:54px;border:0;border-radius:999px;background:linear-gradient(180deg,#e3c383,#c9a35c);color:#191307;font-size:15.5px;font-weight:700;letter-spacing:.02em}
+  .v2 .signin{text-align:center;font-size:12.5px;color:#8f8676;margin-top:16px}
+  .v2 .signin b{color:#e6dcc6;font-weight:600}
+
+  /* ---------- 3 CIRCUIT ---------- */
+  .v3{background:radial-gradient(90% 55% at 50% 30%,#1d2a26 0%,#0a0f0e 62%)}
+  .v3 .top{display:flex;justify-content:space-between;align-items:center;padding:48px 26px 0;font-size:12px;color:#8b9a95}
+  .v3 .brand{display:flex;align-items:center;gap:8px;color:#eef3f1;font-weight:700;font-size:14px;letter-spacing:.02em}
+  .v3 .brand img{width:24px;height:24px;border-radius:7px}
+  .v3 .hero{position:relative;height:250px;margin-top:34px}
+  .v3 .hero img.main{position:absolute;left:50%;top:0;transform:translateX(-50%);width:150px;height:150px;border-radius:20px;object-fit:cover;border:1px solid rgba(255,255,255,.12);box-shadow:0 22px 44px -18px rgba(0,0,0,.9)}
+  .v3 .chip{position:absolute;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:11.5px;color:#dfe7e4}
+  .v3 .c1{left:26px;top:22px;transform:rotate(-8deg)}
+  .v3 .c2{right:22px;top:64px;transform:rotate(7deg)}
+  .v3 .c3{left:44px;bottom:34px;transform:rotate(5deg)}
+  .v3 .txt{padding:0 28px;margin-top:18px}
+  .v3 h1{font-size:33px;line-height:1.16;letter-spacing:-.5px;font-weight:800}
+  .v3 h1 em{display:block;font-style:normal;background:linear-gradient(90deg,#ff9a52,#ffd0a5);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .v3 p{margin-top:14px;font-size:13.5px;line-height:1.55;color:#8b9a95;max-width:300px}
+  .v3 .foot{position:absolute;left:26px;right:26px;bottom:42px}
+  .v3 button{width:100%;height:56px;border:0;border-radius:14px;background:linear-gradient(180deg,#ffa866,#ff8a3d);color:#1a0d02;font-size:16px;font-weight:800}
+  .v3 .signin{text-align:center;font-size:12px;color:#8b9a95;margin-top:14px}
+
+  /* ---------- 4 NAVARA ---------- */
+  .v4 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.85)}
+  .v4 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 35%,rgba(4,10,12,.55) 72%,rgba(4,10,12,.93) 100%)}
+  .v4 .glass{position:absolute;left:0;right:0;bottom:0;padding:26px 26px 46px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(0,0,0,.35))}
+  .v4 .brand{display:flex;align-items:center;gap:9px;margin-bottom:18px}
+  .v4 .brand img{width:26px;height:26px;border-radius:7px}
+  .v4 .brand span{font-size:12px;letter-spacing:.3em;color:rgba(255,255,255,.85)}
+  .v4 h1{font-size:36px;line-height:1.08;letter-spacing:-1px;font-weight:800;max-width:250px}
+  .v4 h1 em{font-style:normal;color:#cfd6dc}
+  .v4 p{margin-top:14px;font-size:13px;line-height:1.5;color:rgba(255,255,255,.72);max-width:250px}
+  .v4 .start{position:absolute;right:26px;bottom:150px;height:128px;width:44px;border-radius:999px;background:rgba(15,17,21,.72);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;font-size:12px}
+  .v4 .start i{writing-mode:vertical-rl;letter-spacing:.14em;font-style:normal}
+  .v4 .start b{width:26px;height:26px;border-radius:99px;background:#fff;color:#101114;font-size:13px;display:grid;place-items:center}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<div class="phone v1" id="p1">
+  <span class="tag">1 · FOTO + SERIF</span>
+  <div class="photo"><img src="../market/assets/welcome-bg.jpg" alt=""></div>
+  <div class="body">
+    <h1>Telegramdan Çiqmasdan<br>Xarid qiling</h1>
+    <p>Ortiqça ilovalarsiz — bir daqiqada buyurtma bering.</p>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+    <button>Boshlash</button>
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="phone v2" id="p2">
+  <span class="tag">2 · QORA + OLTIYN</span>
+  <div class="top"><img src="../market/assets/logo-icon.jpg" alt=""><span>SAVRIX</span></div>
+  <div class="mid">
+    <div class="kicker">BIR ILOVADA BUTUN BOZOR</div>
+    <h1>Har bir xarid,<em>bitta joyda.</em></h1>
+    <p>O'zbekiston do'konlari, yagona savat va jonli yetkazish kuzatuvi — hammasi Telegram ichida.</p>
+    <div class="line"></div>
+  </div>
+  <div class="foot">
+    <button>Boshlash</button>
+    <div class="signin">Allaqachon a'zomisiz? <b>Kirish</b></div>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="phone v3" id="p3">
+  <span class="tag">3 · DARK + ACCENT</span>
+  <div class="top"><div class="brand"><img src="../market/assets/logo-icon.jpg" alt="">SAVRIX</div><div>Toshkent</div></div>
+  <div class="hero">
+    <img class="main" src="../market/assets/logo-wide.jpg" alt="">
+    <div class="chip c1">Yangi qo'shilganlar</div>
+    <div class="chip c2">Arzon narxlar</div>
+    <div class="chip c3">Jonli kuzatuv</div>
+  </div>
+  <div class="txt">
+    <h1>Xarid, tartibga<em>1 daqiqada tayyor.</em></h1>
+    <p>Do'konlar, savat va to'lov — Telegramdan chiqmasdan. Ortiqcha ilova kerak emas.</p>
+  </div>
+  <div class="foot">
+    <button>Boshlash →</button>
+    <div class="signin">Ro'yxatdan o'tish shart emas</div>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="phone v4" id="p4">
+  <span class="tag">4 · SHISHA PANEL</span>
+  <img class="bg" src="../market/assets/welcome-bg.jpg" alt="">
+  <div class="shade"></div>
+  <div class="start"><i>Boshlash</i><b>↑</b></div>
+  <div class="glass">
+    <div class="brand"><img src="../market/assets/logo-icon.jpg" alt=""><span>SAVRIX</span></div>
+    <h1>Telegramdan Çiqmasdan <em>Xarid qiling</em></h1>
+    <p>Ortiqça ilovalarsiz. 1 daqiqada buyurtma bering.</p>
+  </div>
+</div>
+
+</body>
+</html>
