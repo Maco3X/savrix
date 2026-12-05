@@ -428,14 +428,21 @@ img{display:block;max-width:100%}
 .sh-foot{flex:0 0 auto;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + var(--safe-b))}
 
 /* ---------- product detail ---------- */
-.gal{position:relative;background:#e9ebef;aspect-ratio:1/1}
+.hero-gal{padding:12px 16px 0}
+.hero-gal.multi{display:grid;grid-template-columns:1fr 76px;gap:8px;align-items:stretch}
+.gal{position:relative;background:#e9ebef;aspect-ratio:4/4.2;border-radius:16px;overflow:hidden}
+.hero-gal:not(.multi) .gal{aspect-ratio:4/3.6}
 .gal img{width:100%;height:100%;object-fit:cover}
-.gal .cnt{position:absolute;bottom:10px;right:10px;background:rgba(15,23,42,.62);color:#fff;font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:20px}
-.thumbs{display:flex;gap:8px;padding:10px 16px 0;overflow-x:auto;scrollbar-width:none}
-.thumbs::-webkit-scrollbar{display:none}
-.thumbs .th{width:52px;height:52px;border-radius:11px;overflow:hidden;background:#e9ebef;border:2px solid transparent;flex:0 0 52px}
-.thumbs .th.on{border-color:var(--acc)}
-.thumbs .th img{width:100%;height:100%;object-fit:cover}
+.gal .disc{position:absolute;top:10px;left:10px;background:var(--navy);color:#fff;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:8px;letter-spacing:-.2px}
+.gal .cnt{position:absolute;bottom:10px;left:10px;background:rgba(15,17,21,.68);color:#fff;font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:10px;display:inline-flex;align-items:center;gap:4px}
+.gal .cnt svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}
+.thumbs-col{display:flex;flex-direction:column;gap:8px}
+.thumbs-col .th{flex:1;min-height:0;border-radius:12px;overflow:hidden;background:#e9ebef;border:2px solid transparent}
+.thumbs-col .th.on{border-color:var(--navy)}
+.thumbs-col .th img{width:100%;height:100%;object-fit:cover}
+.cswatch{width:30px;height:30px;border-radius:50%;padding:2px;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center}
+.cswatch span{width:100%;height:100%;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.08)}
+.cswatch.on{border:2px solid var(--navy)}
 .detail{padding:16px}
 .detail .dn{font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1.3;color:var(--navy);margin-bottom:6px}
 .detail .dsub{font-size:12px;color:var(--muted);margin-bottom:11px;line-height:1.55}
@@ -457,7 +464,7 @@ img{display:block;max-width:100%}
 .ochip{display:inline-flex;align-items:center;gap:6px;min-width:44px;justify-content:center;padding:9px 12px;border-radius:10px;
   border:1.5px solid var(--line);font-size:12.5px;font-weight:700;color:#4b5563;background:#fff}
 .ochip .dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
-.ochip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.ochip.on{background:#fff;border-color:var(--navy);color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
 .seller{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin-top:16px;background:#fff}
 .seller .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#4b5563,#0f1115);display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;flex:0 0 34px}
 .seller .si{flex:1;min-width:0}
@@ -481,7 +488,8 @@ img{display:block;max-width:100%}
 .cta .f{width:48px;height:48px;border-radius:13px;border:1.5px solid var(--line);display:grid;place-items:center;flex:0 0 48px}
 .cta .f svg{width:21px;height:21px;fill:none;stroke:#4b5563;stroke-width:2}
 .cta .f.on svg{fill:#dc2626;stroke:#dc2626}
-.cta .b1{flex:1;height:48px;border-radius:13px;background:#e5e7eb;color:var(--navy);font-size:12.5px;font-weight:800;display:grid;place-items:center}
+.cta .b1{flex:1;height:48px;border-radius:13px;background:#2a2f36;color:#fff;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px}
+.cta .b1 svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 17px}
 .cta .b2{flex:1.05;height:48px;border-radius:13px;background:var(--mint);color:#ffffff;font-size:13px;font-weight:800;display:grid;place-items:center;box-shadow:0 8px 20px -10px rgba(15,17,21,.95)}
 .cta .b2:active{background:var(--mint-d)}
 .cta button:disabled{opacity:.5;box-shadow:none}
@@ -764,9 +772,14 @@ img{display:block;max-width:100%}
   <div class="sheet" id="sh-product" aria-hidden="true">
     <div class="sh-head">
       <button class="round" data-act="close-sheet" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
-      <div class="t" id="prod-title">Mahsulot</div>
-      <button class="round" data-act="cart-go" aria-label="Savat">
+      <div class="brand" style="flex:1;min-width:0">
+        <div class="mark" style="width:28px;height:28px;border-radius:9px;flex:0 0 28px"><svg viewBox="0 0 64 64" fill="none" style="width:17px;height:17px"><path d="M46 15H24c-6.6 0-11 4.2-11 10 0 6 4.4 9.5 11.5 10.5l13 1.8c3.6.5 5.5 2 5.5 4.7 0 3.2-2.6 5-7 5H18" stroke="#1ec96f" stroke-width="7.5" stroke-linecap="round"/></svg></div>
+        <div style="min-width:0"><div class="name" style="font-size:16px">SAVRIX</div><div class="t" id="prod-title" style="display:none">Mahsulot</div></div>
+      </div>
+      <button class="round" data-act="go-search" aria-label="Qidiruv"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="round" data-act="cart-go" aria-label="Savat" style="position:relative">
         <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.4 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
+        <span class="badge" id="prod-cart-badge" style="position:absolute;top:-2px;right:-2px;min-width:16px;height:16px;padding:0 4px;background:var(--danger);color:#fff;font-size:9.5px;font-weight:800;border-radius:9px;display:none;place-items:center;border:2px solid #fff"></span>
       </button>
     </div>
     <div class="sh-body" id="prod-body"></div>
@@ -1396,11 +1409,12 @@ function markSeen(p){
 /* ---------------------------- badges ---------------------------- */
 function updateBadges(){
   const qty = cartQty();
-  ["badge-home", "badge-cat", "tb-cart"].forEach(id => {
+  ["badge-home", "badge-cat", "tb-cart", "prod-cart-badge"].forEach(id => {
     const el = $(id);
     if (!el) return;
     el.textContent = qty > 0 ? String(qty) : "";
     el.classList.toggle("on", qty > 0);
+    if (id === "prod-cart-badge") el.style.display = qty > 0 ? "grid" : "none";
   });
   const cc = $("cart-count");
   if (cc) cc.textContent = qty > 0 ? qty + " " + t("common.ta") : "";
@@ -2120,17 +2134,19 @@ function productHTML(p){
   pv.size = pv.size && sizes.indexOf(pv.size) > -1 ? pv.size : (sizes[0] || "");
   const active = matchVariant(p);
   const st = stockText(p, active);
-  let h = "";
+  let h = '<div class="hero-gal' + (images.length > 1 ? ' multi' : '') + '">';
   if (images.length){
     h += '<div class="gal"><img id="gal-img" src="' + esc(images[gi]) + '" alt="' + esc(p.name) + '" onerror="imgFail(this)">' +
-      (images.length > 1 ? '<span class="cnt">' + (gi + 1) + ' / ' + images.length + '</span>' : '') + '</div>';
+      (d ? '<span class="disc">-' + d + '%</span>' : '') +
+      (images.length > 1 ? '<span class="cnt"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3"/></svg>' + (gi + 1) + ' / ' + images.length + '</span>' : '') + '</div>';
     if (images.length > 1){
-      h += '<div class="thumbs">' + images.map((src, i) =>
+      h += '<div class="thumbs-col">' + images.slice(0, 4).map((src, i) =>
         '<button class="th' + (i === gi ? " on" : "") + '" data-gal="' + i + '"><img src="' + esc(src) + '" alt="" onerror="imgFail(this)"></button>').join("") + '</div>';
     }
   } else {
     h += '<div class="gal"><div class="ph"><span>SVX</span></div></div>';
   }
+  h += '</div>';
   h += '<div class="detail">' +
     '<div class="dn">' + esc(p.name) + '</div>' +
     (p.description ? '<div class="dsub">' + esc(p.description) + '</div>' : '') +
@@ -2149,8 +2165,8 @@ function productHTML(p){
     h += '<div class="opt"><div class="ol">' + esc(t("prod.color")) + ': ' + (pv.color ? '<b>' + esc(pv.color) + '</b>' : '') + '</div><div class="opts">' +
       colors.map(c => {
         const dot = colorDot(c);
-        return '<button class="ochip' + (pv.color === c ? " on" : "") + '" data-color="' + esc(c) + '">' +
-          (dot ? '<span class="dot" style="background:' + esc(dot) + '"></span>' : '') + esc(c) + '</button>';
+        if (dot) return '<button class="cswatch' + (pv.color === c ? " on" : "") + '" data-color="' + esc(c) + '" title="' + esc(c) + '"><span style="background:' + esc(dot) + '"></span></button>';
+        return '<button class="ochip' + (pv.color === c ? " on" : "") + '" data-color="' + esc(c) + '">' + esc(c) + '</button>';
       }).join("") + '</div></div>';
   }
   if (sizes.length){
@@ -2183,7 +2199,7 @@ function renderProductCTA(p){
   $("prod-cta").innerHTML =
     '<button class="f' + (fav ? " on" : "") + '" data-act="prod-fav" aria-label="' + esc(t("prof.fav")) + '">' +
       '<svg viewBox="0 0 24 24"><path d="M20.6 13.4 12 22l-8.6-8.6a4.9 4.9 0 0 1 6.9-6.9l1.7 1.7 1.7-1.7a4.9 4.9 0 0 1 6.9 6.9Z"/></svg></button>' +
-    '<button class="b1" data-act="prod-add"' + (out ? " disabled" : "") + '>' + esc(t("prod.add")) + '</button>' +
+    '<button class="b1" data-act="prod-add"' + (out ? " disabled" : "") + '><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.4 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>' + esc(t("prod.add")) + '</button>' +
     '<button class="b2" data-act="prod-buy"' + (out ? " disabled" : "") + '>' + esc(out ? t("prod.out") : t("prod.buy")) + '</button>';
 }
 function renderFavButtons(p){
@@ -2725,6 +2741,7 @@ function handleAction(act, el){
       if (S.often === null) loadOften();
       renderCart();
       break;
+    case "go-search": closeSheet(); showView("search"); break;
     case "cart-go": closeSheet(); S.cartTab = "items"; showView("cart"); renderCart(); break;
     case "scroll-grid":
       try { $("grid").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){}
