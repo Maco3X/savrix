@@ -363,6 +363,21 @@ img{display:block;max-width:100%}
 .dealbanner b{display:block;font-size:15px;font-weight:800;letter-spacing:-.3px}
 .dealbanner .db{background:#fff;color:#0f1115;font-size:11px;font-weight:800;padding:8px 12px;border-radius:18px;flex:0 0 auto}
 .pgrp{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.2px;padding:14px 6px 7px}
+.tl-head{background:linear-gradient(118deg,#0f1115 0%,#232933 62%,#39424e 100%);color:#fff;padding:20px 18px 18px;text-align:center}
+.tl-head b{display:block;font-size:19px;font-weight:800;letter-spacing:-.4px}
+.tl-head span{display:block;font-size:10.5px;color:#c9cdd3;margin-top:6px}
+.tl-head.dead{background:linear-gradient(118deg,#3b2020 0%,#5b2b2b 100%)}
+.tl-steps{display:flex;align-items:flex-start;justify-content:space-between;background:#fff;border-radius:16px;padding:15px 10px 12px;box-shadow:0 2px 10px -6px rgba(15,17,21,.14)}
+.tl-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
+.tl-dot{width:24px;height:24px;border-radius:50%;border:2px solid #d1d5db;background:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;color:#9ca3af}
+.tl-step.on .tl-dot{background:#0f1115;border-color:#0f1115;color:#fff}
+.tl-step.now .tl-dot{background:#fff;border-color:#0f1115}
+.tl-ring{width:10px;height:10px;border-radius:50%;background:#0f1115;animation:tlpulse 1.4s ease-in-out infinite}
+@keyframes tlpulse{0%,100%{transform:scale(.75);opacity:.55}50%{transform:scale(1);opacity:1}}
+.tl-lb{font-size:9.5px;font-weight:700;color:#9ca3af;text-align:center;line-height:1.25}
+.tl-step.on .tl-lb{color:#0f1115}
+.tl-bar{flex:0 0 auto;width:14px;height:2px;background:#d1d5db;margin-top:11px;border-radius:2px}
+.tl-bar.on{background:#0f1115}
 .plist button.prow{background:transparent;border:0;border-bottom:1px solid var(--line2);font-family:inherit}
 .plist button.prow:last-child{border-bottom:none}
 .prow .pv{margin-left:auto;font-size:11px;color:var(--muted);padding-right:6px}
@@ -3359,6 +3374,84 @@ function openAbout(){
   $("list-body").innerHTML = h;
   openSheet("sh-list");
 }
+function openOrderTracking(code){
+  const o = S.orders.find(x => x.code === code);
+  if (!o) return;
+  S.list = "track";
+  $("list-title").textContent = "Buyurtma holati";
+  renderTracking(o, null);
+  openSheet("sh-list");
+  const phone = lsGet("savrix_market_phone", "");
+  if (!o.slug || !phone) return;
+  api("/public/stores/" + encodeURIComponent(o.slug) + "/orders/" + encodeURIComponent(code) + "?phone=" + encodeURIComponent(phone))
+    .then(r => {
+      if (!r || !r.ok) return;
+      renderTracking(o, r);
+      if (r.status && r.status !== o.status){ o.status = r.status; saveOrders(); renderProfile(); }
+    })
+    .catch(() => {});
+}
+function renderTracking(o, live){
+  const status = (live && live.status) || o.status || "NEW";
+  const steps = (live && live.timeline) || [
+    { key: "paid", label: "To'lov qabul qilindi" },
+    { key: "processing", label: "Tayyorlanmoqda" },
+    { key: "shipped", label: "Yo'lga chiqdi" },
+    { key: "delivered", label: "Yetkazildi" }
+  ];
+  const stepOf = { NEW: 0, CONFIRMED: 0, PROCESSING: 1, READY_TO_SHIP: 1, SHIPPED: 2, DELIVERED: 3 };
+  const cur = live && typeof live.current_step === "number" ? live.current_step : (stepOf[status] != null ? stepOf[status] : 0);
+  const dead = status === "CANCELLED" || status === "RETURNED" || status === "REFUNDED";
+  const items = (live && live.items && live.items.length)
+    ? live.items
+    : (o.items || []).map(i => ({ name: i.name, variant: i.variant, qty: i.qty, price: i.price }));
+  const total = live && live.total != null ? live.total : o.total;
+
+  let dots = "";
+  steps.forEach((s, i) => {
+    const on = !dead && i <= cur;
+    const now = !dead && i === cur;
+    dots += '<div class="tl-step' + (on ? " on" : "") + (now ? " now" : "") + '">' +
+      '<span class="tl-dot">' + (on ? (now ? '<i class="tl-ring"></i>' : '') : '') + (on && !now ? "✓" : "") + '</span>' +
+      '<span class="tl-lb">' + esc(s.label) + '</span></div>';
+    if (i < steps.length - 1) dots += '<div class="tl-bar' + (!dead && i < cur ? " on" : "") + '"></div>';
+  });
+
+  let h = '<div style="padding:0 0 26px">';
+  h += '<div class="tl-head' + (dead ? " dead" : "") + '"><b>' + esc(statusLabel(status)) + '</b>' +
+    '<span>' + esc(dead ? "Bu buyurtma yakunlangan" : "Buyurtma holati\u00a0—\u00a0do'kon yangilab turadi") + '</span></div>';
+  h += '<div class="tl-steps" style="margin:14px 16px 16px">' + dots + '</div>';
+  h += '<div class="pcard3" style="margin:0 16px 10px;padding:0">' +
+    '<div class="prow"><span style="font-size:12.5px;color:#4b5563">Buyurtma</span><b style="margin-left:auto;font-size:12.5px;color:#0f1115;letter-spacing:.3px">' + esc(o.code) + '</b></div>' +
+    '<div class="prow"><span style="font-size:12.5px;color:#4b5563">Do\'kon</span><span style="margin-left:auto;font-size:12.5px;color:#0f1115">' + esc(o.store || "") + '</span></div>' +
+    '<div class="prow"><span style="font-size:12.5px;color:#4b5563">Sana</span><span style="margin-left:auto;font-size:12.5px;color:#0f1115">' + dateUz(o.at) + '</span></div>' +
+    (live && live.phone_masked ? '' : '') +
+    '</div>';
+  h += '<div style="margin:0 16px 10px;display:flex;align-items:center;justify-content:space-between;padding:2px 4px 8px">' +
+    '<b style="font-size:13.5px;font-weight:800;color:#0f1115">Mahsulotlar</b>' +
+    '<button data-act="reorder" data-code="' + esc(o.code) + '" style="font-size:11.5px;font-weight:700;color:var(--acc-d)">Yana buyurtma berish ›</button></div>';
+  h += '<div class="pcard3" style="margin:0 16px 10px;padding:0">' +
+    items.map(i => '<div class="prow"><span style="min-width:0;flex:1;font-size:12.5px;color:#2a2f36;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' +
+      esc(i.name + (i.variant ? " · " + i.variant : "")) + ' × ' + Number(i.qty || 0) + '</span>' +
+      '<b style="font-size:12.5px;color:#0f1115;white-space:nowrap">' + esc(money(Number(i.price || 0) * Number(i.qty || 0), "UZS")) + '</b></div>').join("") +
+    '<div class="prow"><span style="font-size:12.5px;color:#4b5563">Jami</span><b style="margin-left:auto;font-size:13px;color:#0f1115">' + esc(money(total, "UZS")) + '</b></div>' +
+    '</div>';
+  h += '<div style="font-size:10.5px;color:#6b7280;line-height:1.6;padding:2px 20px 0">Holat do\'kon tomonidan yangilanadi; ro\'yxatdan o\'tgan telefon raqami bo\'yicha tekshiriladi.</div>';
+  h += '</div>';
+  $("list-body").innerHTML = h;
+}
+function reorder(code){
+  const o = S.orders.find(x => x.code === code);
+  if (!o) return;
+  let n = 0;
+  (o.items || []).forEach(i => {
+    const p = findP(i.slug, i.pid);
+    const item = p || { id: i.pid, slug: i.slug, store: o.store, name: i.name, price: i.price, image: "", currency: "UZS" };
+    if (addToCart(item)) n++;
+  });
+  if (n){ closeSheet(); S.cartTab = "items"; showView("cart"); renderCart(); toast(n + " ta mahsulot savatga qo'shildi"); }
+  else toast("Mahsulot topilmadi");
+}
 function openSeen(){
   S.list = "seen";
   $("list-title").textContent = t("seen.title");
@@ -3590,6 +3683,7 @@ function handleAction(act, el){
     case "payments-go": openPayGuide(); break;
     case "about-go": openAbout(); break;
     case "deals-go": openNotifications("deals"); break;
+    case "reorder": reorder(el.getAttribute("data-code")); break;
     case "save-profile": saveProfile(); break;
     case "open-shop": openExternal("https://savrix.uz"); break;
     case "orders-all": openOrders(); break;
@@ -3755,6 +3849,8 @@ document.addEventListener("click", function(e){
     if (p && addToCart(p)) haptic();
     return;
   }
+  const ordEl = el.closest("[data-order]");
+  if (ordEl){ openOrderTracking(ordEl.getAttribute("data-order")); return; }
   const openEl = el.closest("[data-open]");
   if (openEl){
     const parts = openEl.getAttribute("data-open").split("~");
