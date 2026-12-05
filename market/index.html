@@ -303,6 +303,18 @@ img{display:block;max-width:100%}
   border-radius:20px;padding:6px 12px;font-size:10.5px;font-weight:700;color:#4b5563;margin-bottom:14px}
 .cp-sub.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .cp-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px;margin-top:6px}
+.cp-sec-block{padding-bottom:18px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.cp-sec-block:last-child{border-bottom:none}
+.catbox-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 12px}
+.catbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
+.catbox-h{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:8px;cursor:pointer}
+.catbox-mini{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.catbox-it{text-align:left;display:flex;flex-direction:column;gap:3px}
+.catbox-it .ci{position:relative;aspect-ratio:1/1;border-radius:9px;overflow:hidden;background:#e9ebef}
+.catbox-it .ci img{width:100%;height:100%;object-fit:cover}
+.catbox-it .cn{position:absolute;top:4px;left:4px;min-width:16px;height:16px;padding:0 4px;border-radius:5px;background:rgba(15,17,21,.78);color:#fff;font-size:9.5px;font-weight:800;display:grid;place-items:center}
+.catbox-it b{font-size:10.5px;font-weight:700;color:#2a2f36;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.catbox-it span{font-size:10px;font-weight:800;color:var(--ink)}
 .cp-p{display:flex;flex-direction:column;gap:5px;text-align:left;min-width:0}
 .cp-p .im{width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#e9ebef;position:relative}
 .cp-p .im img{width:100%;height:100%;object-fit:cover}
@@ -702,6 +714,8 @@ img{display:block;max-width:100%}
       <div class="srow-h" style="margin-top:24px"><b id="trend-title">Hozir savdoda</b></div>
       <div class="snote" id="trend-note">Do'konlarda mavjud mahsulotlar asosida</div>
       <div class="bgrid" id="trending"></div>
+      <div class="srow-h" style="margin-top:22px"><b id="kw-title">Ommabop so'rovlar</b></div>
+      <div class="schips" id="kw-chips"></div>
     </div>
     <div class="sbody" id="sresults" style="display:none"></div>
   </section>
@@ -1746,6 +1760,23 @@ function renderHomeRows(){
           '<div class="si"><div class="sn">' + esc(st.name) + '</div><div class="sr">' + esc(t("home.storeCount", { n: num(st.count) })) + '</div></div>' +
         '</button>').join("") + '</div>';
   }
+  if (S.cats.length && S.all.length){
+    const boxes = S.cats.map(c => {
+      const items = S.all.filter(p => p.category === c.id || p.category_id === c.id).slice(0, 4);
+      return { cat: c, items: items };
+    }).filter(x => x.items.length > 0).slice(0, 4);
+    if (boxes.length){
+      h += '<div class="sec"><div class="sech"><h3>' + esc(t("cat.all")) + '</h3></div></div>' +
+        '<div class="catbox-grid">' + boxes.map(b =>
+          '<div class="catbox"><div class="catbox-h" data-cat="' + esc(b.cat.id) + '"><span>' + esc(b.cat.label) + '</span><span>›</span></div>' +
+          '<div class="catbox-mini">' + b.items.map((p, idx) =>
+            '<button class="catbox-it" data-open="' + esc(p.store.slug + "~" + p.id) + '">' +
+              '<div class="ci">' + imgTag(p.image) + '<span class="cn">' + (idx + 1) + '</span></div>' +
+              '<b>' + esc(tiny(p.name, 14)) + '</b><span>' + esc(money(p.price, p.currency)) + '</span>' +
+            '</button>').join("") + '</div></div>'
+        ).join("") + '</div>';
+    }
+  }
   box.innerHTML = h;
 }
 function gridCardHTML(p){
@@ -1849,43 +1880,54 @@ function renderCatRail(){
   ).join("");
 }
 function catById(id){ return S.cats.find(c => c.id === id) || null; }
+let catSpyBound = false;
+function initCatScrollSpy(){
+  if (catSpyBound) return;
+  const pane = $("catpane");
+  if (!pane) return;
+  catSpyBound = true;
+  pane.addEventListener("scroll", () => {
+    const blocks = pane.querySelectorAll(".cp-sec-block[data-catsec]");
+    if (!blocks.length) return;
+    const top = pane.scrollTop + 36;
+    let activeId = "";
+    blocks.forEach(bl => {
+      if (bl.offsetTop <= top) activeId = bl.getAttribute("data-catsec") || "";
+    });
+    const nextSel = activeId || null;
+    if (nextSel !== catSel){
+      catSel = nextSel;
+      renderCatRail();
+      const activeBtn = qs('#catrail button.on');
+      if (activeBtn && activeBtn.scrollIntoView) activeBtn.scrollIntoView({ block: "nearest" });
+    }
+  }, { passive: true });
+}
 async function renderCatPane(){
   const pane = $("catpane");
   if (!pane) return;
   if (!S.cats.length){ pane.innerHTML = '<div class="sk" style="height:180px"></div>'; return; }
-  if (!catSel){
-    pane.innerHTML =
-      '<div class="cp-head"><b>' + esc(t("cat.all")) + '</b><span>' + num(S.cats.length) + ' ' + esc(t("common.ta")) + '</span></div>' +
-      '<div class="cp-grid">' + S.cats.map(c =>
-        '<button class="cp-item" data-rail="' + esc(c.id) + '"><div class="cp-ic">' + (IC[CAT_ICON[c.id]] || IC.bag) + '</div>' +
-        '<span>' + esc(c.label) + '</span></button>').join("") + '</div>' +
-      '<div class="cp-sec">' + esc(t("cat.allProducts")) + ' · ' + num(S.all.length) + '</div>' +
-      '<div class="cp-grid3">' + (S.all.length
-        ? S.all.slice(0, 30).map(cpProductHTML).join("")
-        : '<div class="empty" style="grid-column:1/-1">' + esc(t("home.empty")) + '</div>') + '</div>';
-    return;
-  }
-  const cat = catById(catSel) || { id: catSel, label: catSel, children: [] };
-  pane.innerHTML =
-    '<div class="cp-head"><b>' + esc(cat.label) + '</b><span id="cp-count"></span></div>' +
-    ((cat.children && cat.children.length)
-      ? '<div class="cp-grid">' + cat.children.map(s =>
-          '<button class="cp-item" data-sub="' + esc(s.id) + '"><div class="cp-ic">' + (IC[CAT_ICON[cat.id]] || IC.bag) + '</div>' +
-          '<span>' + esc(s.label) + '</span></button>').join("") + '</div>'
-      : '') +
-    '<div class="cp-sec">' + esc(t("cat.products")) + '</div>' +
-    '<div class="cp-grid3" id="cp-products"><div class="sk" style="grid-column:1/-1;height:120px"></div></div>';
-  try{
-    const r = await searchProducts({ category: catSel, limit: 100 });
-    addIndexAll(r.items || []);
-    $("cp-count").textContent = num(r.total || 0) + " " + t("common.ta");
-    $("cp-products").innerHTML = (r.items || []).length
-      ? r.items.map(cpProductHTML).join("")
-      : '<div class="empty" style="grid-column:1/-1">' + esc(t("cat.empty")) + '</div>';
-  }catch(err){
-    $("cp-products").innerHTML = '<div class="errbox" style="grid-column:1/-1">' + esc(err.message) +
-      '<br><button data-act="retry-pane">' + esc(t("common.retry")) + '</button></div>';
-  }
+  initCatScrollSpy();
+  let h = '<div class="cp-sec-block" id="catsec-all" data-catsec="">' +
+    '<div class="cp-head"><b>' + esc(t("cat.all")) + '</b><span>' + num(S.cats.length) + ' ' + esc(t("common.ta")) + '</span></div>' +
+    '<div class="cp-grid">' + S.cats.map(c =>
+      '<button class="cp-item" data-rail="' + esc(c.id) + '"><div class="cp-ic">' + (IC[CAT_ICON[c.id]] || IC.bag) + '</div>' +
+      '<span>' + esc(c.label) + '</span></button>').join("") + '</div></div>';
+  S.cats.forEach(c => {
+    const items = S.all.filter(p => p.category === c.id || p.category_id === c.id);
+    const subs = c.children || [];
+    h += '<div class="cp-sec-block" id="catsec-' + esc(c.id) + '" data-catsec="' + esc(c.id) + '">' +
+      '<div class="cp-head" data-cat="' + esc(c.id) + '"><b>' + esc(c.label) + ' ›</b><span>' + num(items.length) + ' ' + esc(t("common.ta")) + '</span></div>';
+    if (subs.length){
+      h += '<div class="cp-grid" style="margin-bottom:10px">' + subs.map(s =>
+        '<button class="cp-item" data-sub="' + esc(s.id) + '" data-parent-cat="' + esc(c.id) + '"><div class="cp-ic">' + (IC[CAT_ICON[c.id]] || IC.bag) + '</div>' +
+        '<span>' + esc(s.label) + '</span></button>').join("") + '</div>';
+    }
+    h += '<div class="cp-grid3">' + (items.length
+      ? items.slice(0, 12).map(cpProductHTML).join("")
+      : '<div class="empty" style="grid-column:1/-1;padding:12px 0;font-size:11.5px">' + esc(t("cat.empty")) + '</div>') + '</div></div>';
+  });
+  pane.innerHTML = h;
 }
 function cpProductHTML(p){
   return '<button class="cp-p" data-open="' + esc(p.store.slug + "~" + p.id) + '">' +
@@ -1943,6 +1985,18 @@ function renderTrending(){
       '<div class="bimg">' + imgTag(p.image) + '<span class="bnum">' + (i + 1) + '</span></div>' +
       '<span class="bnm">' + esc(tiny(p.name, 24)) + '</span></button>'
   ).join("");
+  const kwBox = $("kw-chips");
+  if (kwBox){
+    const words = [];
+    S.cats.forEach(c => { if (c.label && words.indexOf(c.label) < 0) words.push(c.label); });
+    S.all.forEach(p => {
+      const w = String(p.name || "").split(/\s+/).slice(0, 2).join(" ").trim();
+      if (w.length >= 3 && words.indexOf(w) < 0) words.push(w);
+    });
+    kwBox.innerHTML = words.slice(0, 10).map(w =>
+      '<button class="schip" data-recent="' + esc(w) + '">' + esc(w) + '</button>'
+    ).join("");
+  }
 }
 function setSearchIdle(){
   const a = $("sbody"), b = $("sresults");
@@ -2796,13 +2850,22 @@ document.addEventListener("click", function(e){
 
   const rail = el.closest("[data-rail]");
   if (rail){
-    catSel = rail.getAttribute("data-rail") || null;
-    renderCatRail(); renderCatPane();
-    const pane = $("catpane"); if (pane) pane.scrollTop = 0;
+    const id = rail.getAttribute("data-rail") || "";
+    catSel = id || null;
+    renderCatRail();
+    const target = id ? $("catsec-" + id) : $("catsec-all");
+    const pane = $("catpane");
+    if (target && pane) pane.scrollTo({ top: Math.max(0, target.offsetTop - 8), behavior: "smooth" });
+    else if (pane) pane.scrollTop = 0;
     return;
   }
   const sub = el.closest("[data-sub]");
-  if (sub){ filterCatSub(sub.getAttribute("data-sub")); return; }
+  if (sub){
+    const pcat = sub.getAttribute("data-parent-cat");
+    if (pcat) catSel = pcat;
+    filterCatSub(sub.getAttribute("data-sub"));
+    return;
+  }
 
   const lang = el.closest("[data-lang]");
   if (lang){ setLang(lang.getAttribute("data-lang")); return; }
