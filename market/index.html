@@ -377,7 +377,40 @@ img{display:block;max-width:100%}
 .tl-lb{font-size:9.5px;font-weight:700;color:#9ca3af;text-align:center;line-height:1.25}
 .tl-step.on .tl-lb{color:#0f1115}
 .tl-bar{flex:0 0 auto;width:14px;height:2px;background:#d1d5db;margin-top:11px;border-radius:2px}
-.tl-bar.on{background:#0f1115}
+.tl-bar.on{background:#0f1115;animation:tlBar .45s ease both}
+@keyframes tlBar{from{background:#d1d5db;transform:scaleX(.2);transform-origin:left}to{background:#0f1115;transform:scaleX(1)}}
+@keyframes tlIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes tlPop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.tl-anim{animation:tlIn .3s ease both}
+.tl-step.tl-anim .tl-dot{animation:tlPop .34s cubic-bezier(.34,1.56,.64,1) both}
+.tl-item{animation:tlIn .3s ease both}
+.tl-more-btn{display:flex;align-items:center;justify-content:space-between;width:calc(100% - 32px);margin:0 16px;padding:14px 15px;background:#fff;border-radius:16px;font-size:13px;font-weight:700;color:#0f1115;box-shadow:0 2px 10px -6px rgba(15,17,21,.14)}
+.tl-more-btn .chev{font-style:normal;color:#9ca3af;transition:transform .25s ease}
+.tl-more-btn.open .chev{transform:rotate(180deg)}
+.tl-more{max-height:0;overflow:hidden;transition:max-height .32s ease;margin:0 16px}
+.tl-more.open{max-height:420px;margin-top:8px}
+.tl-more .pcard3{margin-bottom:0}
+.obcard{transition:transform .12s ease, background .12s ease}
+.obcard:active{transform:scale(.985)}
+.obcard.ob-new{animation:tlIn .3s ease both}
+/* box reveal: buyurtmadagi mahsulotlar karobkadan chiqadi */
+.boxreveal{position:relative;margin:2px 16px 0;height:104px;display:flex;justify-content:center;align-items:flex-end;overflow:visible}
+.boxreveal .carton{position:relative;width:104px;height:74px;animation:cartonIn .42s cubic-bezier(.34,1.4,.64,1) both}
+.boxreveal .carton .body{position:absolute;left:0;right:0;bottom:0;height:56px;border-radius:6px 6px 9px 9px;
+  background:linear-gradient(160deg,#d8dbe0 0%,#b9bec6 45%,#9aa1ab 100%);box-shadow:0 12px 22px -14px rgba(15,17,21,.7), inset 0 -6px 12px rgba(0,0,0,.08)}
+.boxreveal .carton .body::after{content:"";position:absolute;left:50%;top:14px;transform:translateX(-50%);width:32px;height:4px;border-radius:3px;background:rgba(255,255,255,.55)}
+.boxreveal .carton .flap{position:absolute;top:12px;width:52px;height:18px;background:linear-gradient(180deg,#e7e9ec,#c3c8cf);border-radius:4px;transform-origin:bottom center}
+.boxreveal .carton .flap.l{left:0;animation:flapL .75s cubic-bezier(.3,1.2,.5,1) .12s both}
+.boxreveal .carton .flap.r{right:0;animation:flapR .75s cubic-bezier(.3,1.2,.5,1) .12s both}
+.boxreveal .puff{position:absolute;bottom:52px;left:50%;width:74px;height:30px;margin-left:-37px;border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(255,255,255,.95), rgba(255,255,255,0) 70%);
+  animation:puff .7s ease-out .16s both}
+@keyframes cartonIn{from{opacity:0;transform:translateY(12px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes flapL{0%{transform:rotate(0)}100%{transform:rotate(-58deg) translateY(-4px)}}
+@keyframes flapR{0%{transform:rotate(0)}100%{transform:rotate(58deg) translateY(-4px)}}
+@keyframes puff{0%{opacity:0;transform:scale(.5)}55%{opacity:1}100%{opacity:0;transform:scale(1.5) translateY(-10px)}}
+@keyframes itemOut{0%{opacity:0;transform:translateY(46px) scale(.72)}55%{opacity:1}80%{transform:translateY(-5px) scale(1.03)}100%{opacity:1;transform:none}}
+.box-item{animation:itemOut .62s cubic-bezier(.34,1.4,.64,1) both}
 .plist button.prow{background:transparent;border:0;border-bottom:1px solid var(--line2);font-family:inherit}
 .plist button.prow:last-child{border-bottom:none}
 .prow .pv{margin-left:auto;font-size:11px;color:var(--muted);padding-right:6px}
@@ -620,6 +653,20 @@ img{display:block;max-width:100%}
 .failbox{width:100%;background:#fef2f2;border:1px solid #fecaca;border-radius:13px;padding:11px 13px;font-size:11.5px;color:#7f1d1d;line-height:1.55;text-align:left;margin-bottom:9px}
 .done .bb{background:var(--mint);color:#ffffff;font-size:13px;font-weight:800;padding:13px 26px;border-radius:13px;margin-top:14px;width:100%}
 .done .b2b{font-size:12px;font-weight:700;color:var(--acc-d);margin-top:12px}
+/* skaner: buyurtma qabul qilinishida chek skanerdan o'tadi */
+.scanwrap{position:relative;width:150px;height:150px;margin:0 auto 16px;display:grid;place-items:center}
+.scan-doc{position:absolute;inset:14px;border-radius:16px;background:#fff;border:1px solid #e5e7eb;display:flex;flex-direction:column;justify-content:center;gap:9px;padding:0 18px;overflow:hidden;box-shadow:0 10px 26px -18px rgba(15,17,21,.7);animation:docIn .32s ease both}
+.scan-doc .bl{height:6px;border-radius:3px;background:#e9ebef}
+.scan-doc .bl.s{width:58%}
+.scan-doc .bar{height:38px;border-radius:5px;margin-top:2px;background:repeating-linear-gradient(90deg,#0f1115 0 2px,transparent 2px 5px,#0f1115 5px 6px,transparent 6px 11px)}
+.scan-line{position:absolute;left:14px;right:14px;height:2px;top:20%;border-radius:2px;background:linear-gradient(90deg,rgba(15,17,21,0),rgba(15,17,21,.85),rgba(15,17,21,0));box-shadow:0 0 12px rgba(15,17,21,.45);animation:scanSweep 1.05s ease-in-out .25s 2 both}
+.scanwrap .ck{position:absolute;z-index:2;width:76px;height:76px;border-radius:50%;background:#e9ebef;display:grid;place-items:center;opacity:0;transform:scale(.6);animation:ckPop .42s cubic-bezier(.34,1.56,.64,1) 2.35s both}
+.scanwrap .ck svg{width:36px;height:36px;stroke:var(--acc);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.scan-doc.fade{animation:docOut .35s ease 2.3s both}
+@keyframes docIn{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes docOut{to{opacity:0;transform:scale(.9)}}
+@keyframes scanSweep{0%{top:22%}50%{top:76%}100%{top:22%}}
+@keyframes ckPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
 
 /* ---------- settings ---------- */
 .set-user{display:flex;align-items:center;gap:12px;padding:16px}
@@ -2910,7 +2957,13 @@ async function submitCheckout(){
   }
 }
 function showDone(results, failed, notice){
-  let h = '<div class="done"><div class="ck"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></div>' +
+  const scan = results.length
+    ? '<div class="scanwrap">' +
+        '<div class="scan-doc fade"><div class="bl"></div><div class="bl s"></div><div class="bar"></div><div class="bl" style="width:44%"></div></div>' +
+        '<div class="scan-line"></div>' +
+        '<div class="ck"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></div></div>'
+    : '<div class="ck"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></div>';
+  let h = '<div class="done">' + scan +
     '<h3>' + esc(results.length ? t("done.title") : t("done.failTitle")) + '</h3>';
   if (results.length){
     h += '<p>' + esc(t("done.text")) + '</p>' +
@@ -3236,12 +3289,12 @@ function renderProfile(){
     '</div>';
   const list = S.orders.slice(0, 3);
   $("porders").innerHTML = list.length
-    ? list.map(o => {
+    ? list.map((o, oi) => {
         const it = (o.items || [])[0];
         const p = it ? findP(it.slug, it.pid) : null;
         const img = (p && p.image) || "";
         const extra = (o.items || []).length > 1 ? " +" + ((o.items || []).length - 1) : "";
-        return '<button class="obcard' + (o.paid ? " paid" : "") + '" data-order="' + esc(o.code) + '">' +
+        return '<button class="obcard ob-new' + (o.paid ? " paid" : "") + '" data-order="' + esc(o.code) + '" style="animation-delay:' + (oi * 55) + 'ms">' +
           '<div class="obs">' + (img ? '<img src="' + esc(img) + '" alt="" onerror="this.remove()">' : IC.box) + '</div>' +
           '<div class="obt"><div class="obr"><b>' + esc(statusLabel(o.status)) + '</b><em>' + dateUz(o.at) + '</em></div>' +
           '<div class="obn">' + esc(tiny((it ? it.name : o.store) + extra, 30)) + '</div>' +
@@ -3411,10 +3464,10 @@ function renderTracking(o, live){
   steps.forEach((s, i) => {
     const on = !dead && i <= cur;
     const now = !dead && i === cur;
-    dots += '<div class="tl-step' + (on ? " on" : "") + (now ? " now" : "") + '">' +
+    dots += '<div class="tl-step tl-anim' + (on ? " on" : "") + (now ? " now" : "") + '" style="animation-delay:' + (i * 70) + 'ms">' +
       '<span class="tl-dot">' + (on ? (now ? '<i class="tl-ring"></i>' : '') : '') + (on && !now ? "✓" : "") + '</span>' +
       '<span class="tl-lb">' + esc(s.label) + '</span></div>';
-    if (i < steps.length - 1) dots += '<div class="tl-bar' + (!dead && i < cur ? " on" : "") + '"></div>';
+    if (i < steps.length - 1) dots += '<div class="tl-bar' + (!dead && i < cur ? " on" : "") + '" style="animation-delay:' + (i * 70 + 40) + 'ms"></div>';
   });
 
   let h = '<div style="padding:0 0 26px">';
@@ -3427,15 +3480,25 @@ function renderTracking(o, live){
     '<div class="prow"><span style="font-size:12.5px;color:#4b5563">Sana</span><span style="margin-left:auto;font-size:12.5px;color:#0f1115">' + dateUz(o.at) + '</span></div>' +
     (live && live.phone_masked ? '' : '') +
     '</div>';
+  h += '<div class="boxreveal tl-anim" style="animation-delay:40ms"><div class="puff"></div><div class="carton"><div class="body"></div><div class="flap l"></div><div class="flap r"></div></div></div>';
   h += '<div style="margin:0 16px 10px;display:flex;align-items:center;justify-content:space-between;padding:2px 4px 8px">' +
-    '<b style="font-size:13.5px;font-weight:800;color:#0f1115">Mahsulotlar</b>' +
+    '<b style="font-size:13.5px;font-weight:800;color:#0f1115">Mahsulotlar <span style="font-weight:600;color:#6b7280">· ' + num(items.length) + ' ta</span></b>' +
     '<button data-act="reorder" data-code="' + esc(o.code) + '" style="font-size:11.5px;font-weight:700;color:var(--acc-d)">Yana buyurtma berish ›</button></div>';
   h += '<div class="pcard3" style="margin:0 16px 10px;padding:0">' +
-    items.map(i => '<div class="prow"><span style="min-width:0;flex:1;font-size:12.5px;color:#2a2f36;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' +
+    items.map((i, idx) => '<div class="prow box-item" style="animation-delay:' + (420 + idx * 120) + 'ms"><span style="min-width:0;flex:1;font-size:12.5px;color:#2a2f36;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' +
       esc(i.name + (i.variant ? " · " + i.variant : "")) + ' × ' + Number(i.qty || 0) + '</span>' +
       '<b style="font-size:12.5px;color:#0f1115;white-space:nowrap">' + esc(money(Number(i.price || 0) * Number(i.qty || 0), "UZS")) + '</b></div>').join("") +
-    '<div class="prow"><span style="font-size:12.5px;color:#4b5563">Jami</span><b style="margin-left:auto;font-size:13px;color:#0f1115">' + esc(money(total, "UZS")) + '</b></div>' +
+    '<div class="prow tl-item" style="animation-delay:0ms"><span style="font-size:12.5px;color:#4b5563">Jami</span><b style="margin-left:auto;font-size:13px;color:#0f1115">' + esc(money(total, "UZS")) + '</b></div>' +
     '</div>';
+  const payLabel = { cash: "Naqd pul", transfer: "O'tkazma", online: "Click / Payme", online_card: "Karta (Uzcard/Humo)", click: "Click", payme: "Payme", card: "Karta" }[o.payment] || "—";
+  h += '<button class="tl-more-btn tl-item" data-act="tl-toggle" style="animation-delay:' + (200 + items.length * 60) + 'ms">' +
+    '<span>Buyurtma ma\'lumotlari</span><i class="chev">⌄</i></button>';
+  h += '<div class="tl-more" id="tl-more"><div class="pcard3" style="padding:0">' +
+    '<div class="prow"><span style="font-size:12.5px;color:#4b5563">To\'lov usuli</span><span style="margin-left:auto;font-size:12.5px;color:#0f1115">' + esc(payLabel) + '</span></div>' +
+    '<div class="prow"><span style="font-size:12.5px;color:#4b5563">Yetkazish</span><span style="margin-left:auto;font-size:12.5px;color:#0f1115">' + esc(o.delivery === "pickup" ? "Olib ketish" : "Kuryer") + '</span></div>' +
+    '<div class="prow"><span style="font-size:12.5px;color:#4b5563">To\'lov holati</span><span style="margin-left:auto;font-size:12.5px;color:#0f1115">' + esc(o.paid || (live && live.payment_status === "paid") ? "To'langan" : "Kutilmoqda") + '</span></div>' +
+    '<div class="prow"><span style="font-size:12.5px;color:#4b5563">Mahsulot soni</span><span style="margin-left:auto;font-size:12.5px;color:#0f1115">' + num(items.reduce((a, i) => a + Number(i.qty || 0), 0)) + ' ta</span></div>' +
+    '</div></div>';
   h += '<div style="font-size:10.5px;color:#6b7280;line-height:1.6;padding:2px 20px 0">Holat do\'kon tomonidan yangilanadi; ro\'yxatdan o\'tgan telefon raqami bo\'yicha tekshiriladi.</div>';
   h += '</div>';
   $("list-body").innerHTML = h;
