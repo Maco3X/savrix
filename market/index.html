@@ -4845,9 +4845,9 @@ function applyWelcomeLayout(){
   if (b && L.btnW) b.style.width = L.btnW + "%";
 }
 
-const SPLASH_ENABLED = false;   /* Macho: kirish oynasi o'chirildi — market to'g'ridan-to'g'ri ochiladi */
+const SPLASH_ENABLED = true;
 function initWelcomeSplash(){
-  if (!SPLASH_ENABLED) { const w = $("welcome-splash"); if (w) w.style.display = "none"; return; }
+  if (!SPLASH_ENABLED) return;
   const el = $("welcome-splash");
   const btn = $("welcome-start-btn");
   if (!el || !btn) return;
