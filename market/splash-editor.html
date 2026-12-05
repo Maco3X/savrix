@@ -169,9 +169,19 @@ $("copy").onclick = function(){
 };
 $("toggle").onclick = function(){
   $("bar").classList.toggle("hidden");
+  fit();
 };
 
+function fit(){
+  var bar = $("bar");
+  var h = bar.classList.contains("hidden") ? 0 : bar.offsetHeight;
+  $("stage").style.bottom = h + "px";
+}
+window.addEventListener("resize", fit);
+window.addEventListener("orientationchange", fit);
+
 apply();
+fit();
 if (window.Telegram && Telegram.WebApp){
   try { Telegram.WebApp.expand(); Telegram.WebApp.setHeaderColor("#0b0d10"); } catch(e){}
 }
