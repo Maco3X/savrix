@@ -1946,6 +1946,7 @@ function haptic(kind){
 
 /* ---------------------------- icons ---------------------------- */
 const IC = {
+  palette: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.1"/><circle cx="13" cy="8.5" r="1.1"/><circle cx="15.5" cy="12" r="1.1"/><circle cx="10.5" cy="14.5" r="1.1"/></svg>',
   shirt: '<svg viewBox="0 0 24 24"><path d="M8 3 4 5.5 5.5 10 8 9v11h8V9l2.5 1L20 5.5 16 3l-2 2h-4Z"/></svg>',
   phone: '<svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>',
   sparkle: '<svg viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9Z"/><path d="M18 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9Z"/></svg>',
@@ -3379,7 +3380,7 @@ function renderProfile(){
     '<button class="prow" data-act="payments-go"><span class="pi">' + IC.coin + '</span>To\'lov usullari<span class="ch">›</span></button>' +
     '<div class="pgrp" style="padding:0"></div>' +
     '<button class="prow" data-act="notif-go"><span class="pi">' + IC.clock + '</span>Bildirishnomalar<span class="ch">›</span></button>' +
-    '<button class="prow" data-act="settings"><span class="pi">' + IC.spark + '</span>Ilova rangi<span class="pv">' + esc(currentTheme().name) + '</span><span class="ch">›</span></button>' +
+    '<button class="prow" data-act="settings"><span class="pi">' + IC.palette + '</span>Ilova rangi<span class="pv">' + esc(currentTheme().name) + '</span><span class="ch">›</span></button>' +
     '<div class="prow"><span class="pi">' + IC.grid + '</span><div style="flex:1;min-width:0">Mamlakat va til</div>' + langChips() + '</div>' +
     '<div class="pgrp">Yordam</div>' +
     '<a class="prow" href="https://t.me/Savrixuzbot" target="_blank" rel="noopener"><span class="pi">' + IC.telegram + '</span>Yordam markazi<span class="ch">›</span></a>' +
