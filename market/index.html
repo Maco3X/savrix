@@ -795,6 +795,38 @@ img{display:block;max-width:100%}
 .ws-act-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line2);font-size:12px}
 .ws-act-row:first-child{border-top:none}
 
+/* ---------- First-time welcome splash ---------- */
+.wsplash{
+  position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column;
+  opacity:1;transition:opacity .38s ease, transform .38s ease;
+}
+.wsplash.hide{opacity:0;transform:scale(1.03);pointer-events:none}
+.wsplash-hero{
+  position:relative;flex:0 0 48%;overflow:hidden;background:#0f1115;
+}
+.wsplash-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.wsplash-hero::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to bottom, rgba(15,17,21,0) 42%, rgba(255,255,255,.88) 88%, #ffffff 100%);
+}
+.wsplash-body{
+  flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:8px 26px calc(28px + var(--sb, 0px));justify-content:space-between;
+}
+.wsplash-logo{
+  width:48px;height:48px;border-radius:14px;overflow:hidden;background:#0f1115;
+  box-shadow:0 10px 24px -10px rgba(15,17,21,.45);margin-bottom:14px;
+}
+.wsplash-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.wsplash-title{font-size:23px;font-weight:900;color:#0f1115;letter-spacing:-.5px;line-height:1.22;margin:0 0 10px}
+.wsplash-sub{font-size:13.5px;color:#6b7280;line-height:1.5;max-width:290px;margin:0 auto}
+.wsplash-btn{
+  width:100%;max-width:340px;height:52px;border-radius:999px;background:#0f1115;color:#fff;
+  font-size:15px;font-weight:800;letter-spacing:-.2px;box-shadow:0 12px 26px -12px rgba(15,17,21,.55);
+  transition:transform .18s ease;
+}
+.wsplash-btn:active{transform:scale(.97)}
+
 /* ---------- tabbar ---------- */
 .tabbar{
   position:absolute;left:14px;right:14px;bottom:calc(10px + var(--safe-b));height:58px;padding:4px;
@@ -1157,6 +1189,18 @@ img{display:block;max-width:100%}
     <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M5 3v3M3.5 4.5h3M19 17v3M17.5 18.5h3"/></svg>
     <i class="ai-dot"></i>
   </button>
+
+  <div class="wsplash" id="welcome-splash" style="display:none" aria-hidden="true">
+    <div class="wsplash-hero"><img src="assets/logo-wide.jpg" alt="SAVRIX"></div>
+    <div class="wsplash-body">
+      <div>
+        <div class="wsplash-logo"><img src="assets/logo-icon.jpg" alt="SAVRIX"></div>
+        <h1 class="wsplash-title">Barcha do'konlar —<br>bitta joyda</h1>
+        <p class="wsplash-sub">Sevimli mahsulotlaringizni tez toping, 1 daqiqada buyurtma bering va kuzatib boring.</p>
+      </div>
+      <button type="button" class="wsplash-btn" id="welcome-start-btn">Boshlash</button>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status"></div>
   <div class="fav-pop" id="fav-pop" aria-hidden="true">
@@ -4710,9 +4754,25 @@ function initAiFab(){
 }
 
 /* ---------------------------- boot ---------------------------- */
+function initWelcomeSplash(){
+  const el = $("welcome-splash");
+  const btn = $("welcome-start-btn");
+  if (!el || !btn) return;
+  const force = (location.search || "").indexOf("welcome=1") >= 0;
+  if (!force && lsGet("savrix_market_onboarded", "")) return;
+  el.style.display = "flex";
+  el.setAttribute("aria-hidden", "false");
+  btn.addEventListener("click", () => {
+    lsSet("savrix_market_onboarded", "1");
+    el.classList.add("hide");
+    el.setAttribute("aria-hidden", "true");
+    setTimeout(() => { el.style.display = "none"; }, 400);
+  });
+}
 function boot(){
   applyTheme(lsGet("savrix_market_theme", "steel"), true);
   initTelegram();
+  initWelcomeSplash();
   initScrollHeaders();
   initAiFab();
   applyStatic();
