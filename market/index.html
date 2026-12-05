@@ -542,6 +542,29 @@ img{display:block;max-width:100%}
 .paynote{display:flex;gap:6px;font-size:10.5px;color:var(--muted);line-height:1.55;margin-top:10px}
 .paynote svg{width:13px;height:13px;flex:0 0 13px;stroke:currentColor;fill:none;stroke-width:1.9;margin-top:1px}
 
+/* ---------- checkout.uz to'lov qadami ---------- */
+.paywrap{padding:16px}
+.payintro{font-size:11.5px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.paybox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px}
+.paybox.done{border-color:#bbf7d0;background:#f0fdf4}
+.paybox.dead{opacity:.7}
+.payhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.payhead b{font-size:12.5px;font-weight:800;color:var(--navy);display:block}
+.payhead .meta{font-size:10.5px;color:var(--muted);margin-top:3px;display:block;line-height:1.5}
+.payst{font-size:10px;font-weight:800;border-radius:20px;padding:3px 9px;background:var(--line2);color:var(--muted);white-space:nowrap}
+.payst.paid{background:#dcfce7;color:#166534}
+.payst.dead{background:#fee2e2;color:#991b1b}
+.payacts{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.paybtn{flex:1;min-width:118px;height:42px;border-radius:11px;background:var(--navy);color:#fff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px}
+.paybtn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.paybtn:disabled{opacity:.5}
+.paycard{margin-top:11px;border-top:1px solid var(--line2);padding-top:11px}
+.paycard .fld{margin-bottom:9px}
+.paycard .prow{display:flex;gap:8px}
+.paycard .prow .fld{flex:1;margin-bottom:9px}
+.paysms{font-size:10.5px;color:var(--ok);margin:0 0 9px;line-height:1.5}
+.paydead{font-size:10.5px;color:#991b1b;line-height:1.5;margin-top:9px}
+
 /* ---------- success ---------- */
 .done{padding:44px 24px 30px;text-align:center;display:flex;flex-direction:column;align-items:center}
 .done .ck{width:76px;height:76px;border-radius:50%;background:#e5e7eb;display:grid;place-items:center;margin-bottom:16px}
@@ -657,14 +680,15 @@ img{display:block;max-width:100%}
 .ai-it .nm{font-size:12px;font-weight:700;color:var(--navy);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ai-it .pr{font-size:12px;font-weight:800;color:var(--navy);margin-top:3px}
 .ai-foot{
-  display:flex;align-items:center;gap:8px;padding:10px 14px calc(10px + var(--sb));
+  display:flex;align-items:center;gap:8px;padding:10px 14px calc(18px + var(--sb));
   background:#fff;border-top:1px solid var(--line);flex-shrink:0;
 }
+#sh-ai.kb-open .ai-foot{padding-bottom:10px}
 .ai-foot input{
   flex:1;min-width:0;height:40px;border-radius:20px;border:1px solid var(--line);
   background:var(--bg);padding:0 14px;font-size:14px;color:var(--navy);outline:none;
 }
-.ai-foot input:focus{border-color:var(--navy);background:#fff}
+.ai-foot input:focus{border-color:#9ca3af;background:#fff}
 .ai-send{
   width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;
   display:grid;place-items:center;flex:0 0 40px;
@@ -1070,6 +1094,24 @@ const DICT = {
     "co.errAddr": "Yetkazish manzilini kiriting",
     "pay.cash": "Naqd", "pay.card": "Karta", "pay.click": "Click", "pay.payme": "Payme",
     "pay.transfer": "O'tkazma",
+    "pay.online": "Click / Payme", "pay.cardOnline": "Karta · Uzcard/Humo",
+    "pay.title": "To'lov",
+    "pay.intro": "Buyurtma yaratildi. To'lovni shu yerda yakunlang — pul to'g'ridan-to'g'ri do'kon kassasiga tushadi.",
+    "pay.pending": "Kutilmoqda", "pay.paid": "To'landi", "pay.dead": "Muddati tugadi",
+    "pay.openClick": "Click orqali to'lash", "pay.openPayme": "Payme orqali to'lash",
+    "pay.openPage": "To'lov sahifasini ochish", "pay.useCard": "Karta bilan to'lash",
+    "pay.cardNumber": "Karta raqami", "pay.cardExpiry": "Muddat (MM/YY)",
+    "pay.sendSms": "SMS kod yuborish", "pay.smsCode": "SMS kod", "pay.confirm": "Tasdiqlash",
+    "pay.resend": "Kodni qayta yuborish", "pay.smsSent": "SMS kod yuborildi. Kodni kiriting.",
+    "pay.cardHint": "Karta ma'lumoti saqlanmaydi — to'lovni bank tasdiqlaydi.",
+    "pay.errCard": "Karta raqamini to'liq kiriting", "pay.errExp": "Muddatni MM/YY ko'rinishida kiriting",
+    "pay.errCode": "SMS kodni kiriting", "pay.later": "Keyinroq to'layman", "pay.finish": "Tayyor",
+    "pay.allPaid": "To'lovlar qabul qilindi",
+    "pay.startFailed": "Onlayn to'lovni boshlab bo'lmadi",
+    "pay.startFailedNote": "Buyurtma saqlandi — do'kon siz bilan bog'lanadi.",
+    "pay.returnedPaid": "To'lov qabul qilindi: {code}",
+    "pay.notPaid": "To'lov hali tasdiqlanmagan. Keyinroq qayta tekshiring.",
+    "orders.paid": "To'langan",
     "del.courier": "Kuryer", "del.pickup": "Olib ketish", "del.taxi": "Taksi", "del.post": "Pochta",
     "done.order": "Buyurtma", "done.title": "Buyurtma qabul qilindi",
     "done.failTitle": "Buyurtma yuborilmadi",
@@ -1170,6 +1212,24 @@ const DICT = {
     "co.errAddr": "Введите адрес доставки",
     "pay.cash": "Наличные", "pay.card": "Карта", "pay.click": "Click", "pay.payme": "Payme",
     "pay.transfer": "Перевод",
+    "pay.online": "Click / Payme", "pay.cardOnline": "Карта · Uzcard/Humo",
+    "pay.title": "Оплата",
+    "pay.intro": "Заказ создан. Завершите оплату здесь — деньги поступят напрямую в кассу магазина.",
+    "pay.pending": "Ожидание", "pay.paid": "Оплачено", "pay.dead": "Срок истёк",
+    "pay.openClick": "Оплатить через Click", "pay.openPayme": "Оплатить через Payme",
+    "pay.openPage": "Открыть страницу оплаты", "pay.useCard": "Оплатить картой",
+    "pay.cardNumber": "Номер карты", "pay.cardExpiry": "Срок (ММ/ГГ)",
+    "pay.sendSms": "Отправить SMS-код", "pay.smsCode": "SMS-код", "pay.confirm": "Подтвердить",
+    "pay.resend": "Отправить код повторно", "pay.smsSent": "SMS-код отправлен. Введите его.",
+    "pay.cardHint": "Данные карты не сохраняются — платёж подтверждает банк.",
+    "pay.errCard": "Введите полный номер карты", "pay.errExp": "Введите срок в формате ММ/ГГ",
+    "pay.errCode": "Введите SMS-код", "pay.later": "Оплачу позже", "pay.finish": "Готово",
+    "pay.allPaid": "Платежи получены",
+    "pay.startFailed": "Не удалось начать онлайн-оплату",
+    "pay.startFailedNote": "Заказ сохранён — магазин свяжется с вами.",
+    "pay.returnedPaid": "Платёж получен: {code}",
+    "pay.notPaid": "Платёж ещё не подтверждён. Проверьте позже.",
+    "orders.paid": "Оплачен",
     "del.courier": "Курьер", "del.pickup": "Самовывоз", "del.taxi": "Такси", "del.post": "Почта",
     "done.order": "Заказ", "done.title": "Заказ принят",
     "done.failTitle": "Заказ не отправлен",
@@ -1270,6 +1330,24 @@ const DICT = {
     "co.errAddr": "Enter a delivery address",
     "pay.cash": "Cash", "pay.card": "Card", "pay.click": "Click", "pay.payme": "Payme",
     "pay.transfer": "Transfer",
+    "pay.online": "Click / Payme", "pay.cardOnline": "Card · Uzcard/Humo",
+    "pay.title": "Payment",
+    "pay.intro": "Your order is created. Finish the payment here — the money goes straight to the store's cash desk.",
+    "pay.pending": "Waiting", "pay.paid": "Paid", "pay.dead": "Expired",
+    "pay.openClick": "Pay with Click", "pay.openPayme": "Pay with Payme",
+    "pay.openPage": "Open the payment page", "pay.useCard": "Pay by card",
+    "pay.cardNumber": "Card number", "pay.cardExpiry": "Expiry (MM/YY)",
+    "pay.sendSms": "Send SMS code", "pay.smsCode": "SMS code", "pay.confirm": "Confirm",
+    "pay.resend": "Send the code again", "pay.smsSent": "The SMS code was sent. Enter it below.",
+    "pay.cardHint": "Card details are not stored — the bank confirms the payment.",
+    "pay.errCard": "Enter the full card number", "pay.errExp": "Enter the expiry as MM/YY",
+    "pay.errCode": "Enter the SMS code", "pay.later": "I'll pay later", "pay.finish": "Done",
+    "pay.allPaid": "Payments received",
+    "pay.startFailed": "Online payment could not start",
+    "pay.startFailedNote": "The order is saved — the store will contact you.",
+    "pay.returnedPaid": "Payment received: {code}",
+    "pay.notPaid": "The payment is not confirmed yet. Check again later.",
+    "orders.paid": "Paid",
     "del.courier": "Courier", "del.pickup": "Pickup", "del.taxi": "Taxi", "del.post": "Post",
     "done.order": "Order", "done.title": "Order placed",
     "done.failTitle": "Order wasn't sent",
@@ -1590,6 +1668,7 @@ function openSheet(id){
   syncBackButton();
 }
 function closeSheet(){
+  if (S.pay && S.pay.timer){ clearInterval(S.pay.timer); S.pay.timer = null; }
   if (!openSheetId) return;
   const el = $(openSheetId);
   if (el){ el.classList.remove("on"); el.setAttribute("aria-hidden", "true"); }
@@ -2615,6 +2694,23 @@ function openCheckout(){
   };
   const groups = {};
   items.forEach(i => { (groups[i.slug] = groups[i.slug] || []).push(i); });
+  // checkout.uz faqat shu do'kon(lar) uchun kaliti bor bo'lsa ko'rsatiladi.
+  // Kalit yo'q bo'lsa eski oflayn usullar o'z joyida qoladi — soxta «onlayn» yo'q.
+  const slugs = Object.keys(groups);
+  S.chk.co = {};
+  slugs.forEach(s => { S.chk.co[s] = { available: false }; });
+  Promise.all(slugs.map(s => checkoutConfig(s).then(c => { S.chk.co[s] = c; }))).then(() => {
+    if (!S.chk) return;
+    const online = slugs.length > 0 && slugs.every(s => S.chk.co[s] && S.chk.co[s].available);
+    S.chk.online = online;
+    const chip = $("co-pay");
+    if (!chip) return;
+    const opts = online
+      ? [["cash", t("pay.cash")], ["transfer", t("pay.transfer")], ["online", t("pay.online")], ["online_card", t("pay.cardOnline")]]
+      : [["cash", t("pay.cash")], ["card", t("pay.card")], ["click", t("pay.click")], ["payme", t("pay.payme")], ["transfer", t("pay.transfer")]];
+    if (!opts.some(x => x[0] === S.chk.pay)) S.chk.pay = "cash";
+    chip.innerHTML = opts.map(x => '<button class="fchip' + (x[0] === S.chk.pay ? " on" : "") + '" data-pay="' + x[0] + '">' + esc(x[1]) + '</button>').join("");
+  });
   const payOpts = [["cash", t("pay.cash")], ["card", t("pay.card")], ["click", t("pay.click")], ["payme", t("pay.payme")], ["transfer", t("pay.transfer")]];
   const delOpts = [["courier", t("del.courier")], ["pickup", t("del.pickup")], ["taxi", t("del.taxi")], ["post", t("del.post")]];
   const addrs = getAddresses();
@@ -2651,6 +2747,8 @@ function openCheckout(){
   $("co-body").innerHTML = h;
   const btn = $("co-submit");
   btn.disabled = false;
+  btn.style.display = "";
+  $("co-title").textContent = t("co.title");
   btn.textContent = t("co.submit", { sum: money(selectedTotal(), "UZS") });
   openSheet("sh-checkout");
 }
@@ -2682,7 +2780,8 @@ async function submitCheckout(){
       items: list.map(i => ({ product_id: i.pid, variant_id: i.vid || null, qty: i.qty })),
       name: name, phone: phone,
       address: address || null, note: note || null,
-      payment_method: S.chk.pay, delivery_method: S.chk.del,
+      payment_method: (S.chk.pay === "online" ? "click" : S.chk.pay === "online_card" ? "card" : S.chk.pay),
+      delivery_method: S.chk.del,
       idempotency_key: S.chk.idem[slug]
     };
     try{
@@ -2703,6 +2802,7 @@ async function submitCheckout(){
       S.orders.unshift({
         code: x.r.order_code, status: x.r.status || "NEW", total: Number(x.r.total || 0),
         at: now, store: x.items[0].store, slug: x.slug, payment: S.chk.pay, delivery: S.chk.del,
+        paid: false,
         items: x.items.map(i => ({ slug: i.slug, pid: i.pid, name: i.name, qty: i.qty, price: i.price, variant: i.variant }))
       });
       S.cart = S.cart.filter(i => { const del = x.items.some(k => k.key === i.key); if (del) delete S.sel[i.key]; return !del; });
@@ -2715,18 +2815,30 @@ async function submitCheckout(){
     saveCart();
     updateBadges();
     renderCart();
-    closeSheet();
-    showDone(results, failed);
     S.often = null;
     loadOften();
     renderProfile();
-    haptic("ok");
+
+    // Onlayn to'lov: har bir buyurtma uchun checkout.uz invoice'i
+    const onlinePay = S.chk.pay === "online" || S.chk.pay === "online_card";
+    const pay = onlinePay ? await startOnlinePayments(results) : null;
+    if (pay && pay.invoices.length){
+      renderPayStep(pay.invoices, pay.errors);
+      haptic("ok");
+    } else {
+      closeSheet();
+      const note = pay && pay.errors.length
+        ? t("pay.startFailed") + " — " + t("pay.startFailedNote") + " " + pay.errors.map(e => e.error).join(" · ")
+        : "";
+      showDone(results, failed, note);
+      haptic("ok");
+    }
   } else {
     showDone([], failed);
     haptic("err");
   }
 }
-function showDone(results, failed){
+function showDone(results, failed, notice){
   let h = '<div class="done"><div class="ck"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></div>' +
     '<h3>' + esc(results.length ? t("done.title") : t("done.failTitle")) + '</h3>';
   if (results.length){
@@ -2734,6 +2846,7 @@ function showDone(results, failed){
       '<div class="ocodes">' + results.map(x =>
         '<div class="ocode"><span class="sn">' + esc(x.items[0].store) + '</span><span class="cd">' + esc(x.r.order_code) + '</span></div>').join("") + '</div>' +
       (results[0].r.payment_note ? '<p style="font-size:11px">' + esc(results[0].r.payment_note) + '</p>' : '');
+    if (notice) h += '<div class="paynote" style="text-align:left;margin-top:8px">' + IC.info + '<span>' + esc(notice) + '</span></div>';
   }
   if (failed && failed.length){
     h += '<div class="failbox"><b style="display:block;margin-bottom:4px">' + esc(t("done.failed")) + '</b>' +
@@ -2743,6 +2856,265 @@ function showDone(results, failed){
     (results.length ? '<button class="b2b" data-act="orders-all">' + esc(t("done.orders")) + '</button>' : '') + '</div>';
   $("done-body").innerHTML = h;
   openSheet("sh-done");
+}
+
+/* -------------------- checkout.uz: to'lov qadami -------------------- */
+/*
+  Buyurtma yaratilgach (onlayn usul tanlansa) har bir do'kon buyurtmasi uchun
+  checkout.uz invoice'i olinadi. Click/Payme — havola ochiladi; karta — raqam va
+  muddat shu yerda kiritiladi, SMS kod bilan tasdiqlanadi. Holat serverdan
+  (``/public/checkout/status``) so'raladi — sahifa o'zi «to'landi» demaydi.
+*/
+function checkoutConfig(slug){
+  // 4 soniyalik chegara: to'lov sozlanmagan bo'lsa ham savat kutib qolmasin
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 4000);
+  return fetch(API + "/public/checkout/config?store=" + encodeURIComponent(slug), { signal: ctrl.signal })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => (d && typeof d.available === "boolean") ? d : { available: false })
+    .catch(() => ({ available: false }))
+    .then(d => { clearTimeout(timer); return d; });
+}
+async function startOnlinePayments(results){
+  const invoices = [], errors = [];
+  for (const x of results){
+    try{
+      const r = await api("/public/checkout/create", {
+        method: "POST",
+        body: JSON.stringify({ store: x.slug, order_code: x.r.order_code, method: S.chk.pay === "online_card" ? "card" : null })
+      });
+      invoices.push(Object.assign({}, r.invoice, { code: x.r.order_code, store: x.items[0].store, slug: x.slug }));
+    }catch(err){
+      errors.push({ code: x.r.order_code, store: x.items[0].store, error: err.message });
+    }
+  }
+  if (invoices.length) savePendingPayments(invoices);
+  return { invoices: invoices, errors: errors };
+}
+function renderPayStep(invoices, errors){
+  S.pay = { invoices: invoices, errors: errors || [], cards: {}, timer: null, attempts: 0 };
+  $("co-title").textContent = t("pay.title");
+  const btn = $("co-submit");
+  btn.style.display = "none";
+  $("co-body").innerHTML = '<div class="paywrap">' +
+    '<p class="payintro">' + esc(t("pay.intro")) + '</p>' +
+    S.pay.invoices.map(payBoxHTML).join("") +
+    (S.pay.errors.length ? '<div class="failbox">' + esc(t("pay.startFailed")) + ':<br>' +
+      S.pay.errors.map(e => esc(e.store) + " " + esc(e.code) + " — " + esc(e.error)).join("<br>") + '</div>' : '') +
+    '<div class="payacts" style="margin-top:4px"><button class="paybtn ghost" data-act="pay-later">' + esc(t("pay.later")) + '</button></div>' +
+    '</div>';
+  openSheet("sh-checkout");
+  startPayPolling();
+}
+function payBoxHTML(inv){
+  const paid = inv.status === "paid";
+  const dead = inv.status === "expired" || inv.status === "cancelled";
+  const chip = '<span class="payst ' + (paid ? "paid" : dead ? "dead" : "") + '" id="payst-' + esc(inv.uuid) + '">' +
+    (paid ? "✓ " + esc(t("pay.paid")) : esc(dead ? t("pay.dead") : t("pay.pending"))) + '</span>';
+  let bodyHtml = "";
+  if (!paid && !dead){
+    const cardFirst = inv.method === "card" || (inv.method == null && S.chk && S.chk.pay === "online_card");
+    if (cardFirst){
+      bodyHtml = cardFormHTML(inv);
+    }else{
+      const click = inv.pay_via && inv.pay_via.click;
+      const payme = inv.pay_via && inv.pay_via.payme;
+      bodyHtml = '<div class="payacts">' +
+        (click ? '<button class="paybtn" data-act="pay-open" data-url="' + esc(click) + '">' + esc(t("pay.openClick")) + '</button>' : '') +
+        (payme ? '<button class="paybtn ghost" data-act="pay-open" data-url="' + esc(payme) + '">' + esc(t("pay.openPayme")) + '</button>' : '') +
+        (!click && !payme && inv.pay_url ? '<button class="paybtn" data-act="pay-open" data-url="' + esc(inv.pay_url) + '">' + esc(t("pay.openPage")) + '</button>' : '') +
+        '<button class="paybtn ghost" data-act="pay-card-open" data-uuid="' + esc(inv.uuid) + '">' + esc(t("pay.useCard")) + '</button>' +
+        '</div>';
+    }
+  }else if (dead){
+    bodyHtml = '<p class="paydead">' + esc(t("pay.notPaid")) + '</p>';
+  }
+  return '<div class="paybox' + (paid ? " done" : dead ? " dead" : "") + '" id="paybox-' + esc(inv.uuid) + '">' +
+    '<div class="payhead"><div><b>' + esc(inv.store) + '</b>' +
+    '<span class="meta">' + esc(inv.code) + ' · ' + esc(money(inv.amount, "UZS")) + '</span></div>' + chip + '</div>' +
+    bodyHtml + '</div>';
+}
+function cardFormHTML(inv){
+  const u = esc(inv.uuid);
+  return '<div class="paycard" id="pccard-' + u + '">' +
+    '<div class="fld"><label>' + esc(t("pay.cardNumber")) + '</label><div class="inp">' +
+      '<input id="pc-num-' + u + '" inputmode="numeric" maxlength="19" placeholder="8600 0000 0000 0000" autocomplete="cc-number"></div></div>' +
+    '<div class="prow"><div class="fld"><label>' + esc(t("pay.cardExpiry")) + '</label><div class="inp">' +
+      '<input id="pc-exp-' + u + '" inputmode="numeric" maxlength="5" placeholder="MM/YY" autocomplete="cc-exp"></div></div></div>' +
+    '<div class="hint" style="font-size:10px;color:#9ca3af;margin-bottom:9px;line-height:1.5">' + esc(t("pay.cardHint")) + '</div>' +
+    '<button class="paybtn" style="width:100%" data-act="pay-card-send" data-uuid="' + u + '">' + esc(t("pay.sendSms")) + '</button>' +
+    '</div>';
+}
+function smsFormHTML(uuid){
+  const u = esc(uuid);
+  return '<div class="paycard" id="pccard-' + u + '">' +
+    '<p class="paysms">' + esc(t("pay.smsSent")) + '</p>' +
+    '<div class="fld"><label>' + esc(t("pay.smsCode")) + '</label><div class="inp">' +
+      '<input id="pc-otp-' + u + '" inputmode="numeric" maxlength="8" placeholder="000000" autocomplete="one-time-code"></div></div>' +
+    '<button class="paybtn" style="width:100%" data-act="pay-card-confirm" data-uuid="' + u + '">' + esc(t("pay.confirm")) + '</button>' +
+    '<button class="paybtn ghost" style="width:100%;margin-top:8px" data-act="pay-card-resend" data-uuid="' + u + '">' + esc(t("pay.resend")) + '</button>' +
+    '</div>';
+}
+function payInvoice(uuid){
+  if (!S.pay) return null;
+  return S.pay.invoices.find(i => i.uuid === uuid) || null;
+}
+function applyPayState(inv){
+  const box = $("paybox-" + inv.uuid), chip = $("payst-" + inv.uuid);
+  if (!box || !chip) return;
+  const paid = inv.status === "paid";
+  const dead = inv.status === "expired" || inv.status === "cancelled";
+  chip.className = "payst " + (paid ? "paid" : dead ? "dead" : "");
+  chip.textContent = paid ? "✓ " + t("pay.paid") : (dead ? t("pay.dead") : t("pay.pending"));
+  box.classList.toggle("done", paid);
+  box.classList.toggle("dead", dead);
+  if (paid || dead){
+    const form = $("pccard-" + inv.uuid);
+    if (form) form.remove();
+    const acts = box.querySelector(".payacts");
+    if (acts) acts.remove();
+    if (dead && !box.querySelector(".paydead")){
+      box.insertAdjacentHTML("beforeend", '<p class="paydead">' + esc(t("pay.notPaid")) + '</p>');
+    }
+  }
+  if (paid){
+    markOrderPaid(inv.code);
+    dropPendingPayment(inv.uuid);
+  }
+}
+function startPayPolling(){
+  if (!S.pay) return;
+  if (S.pay.timer) clearInterval(S.pay.timer);
+  S.pay.timer = setInterval(pollPayments, 5000);
+  setTimeout(pollPayments, 1500);
+}
+async function pollPayments(){
+  if (!S.pay) return;
+  const pending = S.pay.invoices.filter(i => i.status === "pending");
+  if (!pending.length){ clearInterval(S.pay.timer); S.pay.timer = null; return; }
+  S.pay.attempts++;
+  if (S.pay.attempts > 240){ clearInterval(S.pay.timer); S.pay.timer = null; return; }
+  for (const inv of pending){
+    try{
+      const r = await api("/public/checkout/status/" + encodeURIComponent(inv.uuid));
+      if (r && r.status && r.status !== inv.status){
+        inv.status = r.status;
+        inv.payment_system = r.payment_system || inv.payment_system;
+        applyPayState(inv);
+        if (r.status === "paid") haptic("ok");
+      }
+    }catch(e){ /* tarmoq — keyingi urinishda qayta so'raladi */ }
+  }
+  if (S.pay && !S.pay.invoices.some(i => i.status === "pending")){
+    clearInterval(S.pay.timer); S.pay.timer = null;
+    if (S.pay.invoices.some(i => i.status === "paid")) toast(t("pay.allPaid"));
+  }
+}
+function savePendingPayments(invoices){
+  let list = [];
+  try { list = JSON.parse(lsGet("savrix_market_pending_pay", "[]") || "[]"); } catch(e){ list = []; }
+  if (!Array.isArray(list)) list = [];
+  invoices.forEach(inv => {
+    list = list.filter(p => p && p.uuid !== inv.uuid);
+    list.unshift({ uuid: inv.uuid, code: inv.code, store: inv.store, amount: inv.amount, at: Date.now() });
+  });
+  lsSet("savrix_market_pending_pay", list.slice(0, 10));
+}
+function dropPendingPayment(uuid){
+  let list = [];
+  try { list = JSON.parse(lsGet("savrix_market_pending_pay", "[]") || "[]"); } catch(e){ list = []; }
+  if (!Array.isArray(list)) list = [];
+  lsSet("savrix_market_pending_pay", list.filter(p => p && p.uuid !== uuid));
+}
+function markOrderPaid(code){
+  if (!code) return;
+  let changed = false;
+  S.orders.forEach(o => { if (o.code === code && !o.paid){ o.paid = true; changed = true; } });
+  if (changed){
+    saveOrders();
+    if (openSheetId === "sh-list") openOrders();
+  }
+}
+async function resumePendingPayments(){
+  let list = [];
+  try { list = JSON.parse(lsGet("savrix_market_pending_pay", "[]") || "[]"); } catch(e){ list = []; }
+  if (!Array.isArray(list) || !list.length) return;
+  const keep = [];
+  let paidCode = "";
+  for (const p of list.slice(0, 6)){
+    if (!p || !p.uuid) continue;
+    try{
+      const r = await api("/public/checkout/status/" + encodeURIComponent(p.uuid));
+      if (r.status === "paid"){ markOrderPaid(p.code); paidCode = paidCode || p.code; }
+      else if (r.status === "pending") keep.push(p);
+    }catch(e){ keep.push(p); }
+  }
+  lsSet("savrix_market_pending_pay", keep.concat(list.slice(6)));
+  if (paidCode) toast(t("pay.returnedPaid", { code: paidCode }));
+}
+async function payCardSend(uuid, resend){
+  if (!S.pay || !uuid) return;
+  const inv = payInvoice(uuid);
+  if (!inv || inv.status !== "pending") return;
+  const numEl = $("pc-num-" + uuid), expEl = $("pc-exp-" + uuid);
+  const card = S.pay.cards[uuid] || {};
+  if (numEl) card.number = numEl.value;
+  if (expEl) card.expiry = expEl.value;
+  const digits = String(card.number || "").replace(/\D/g, "");
+  if (digits.length !== 16){ toast(t("pay.errCard")); if (numEl) numEl.focus(); return; }
+  const exp = String(card.expiry || "").replace(/\s/g, "");
+  if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(exp)){ toast(t("pay.errExp")); if (expEl) expEl.focus(); return; }
+  S.pay.cards[uuid] = { number: card.number, expiry: exp };
+  const sel = resend ? 'pay-card-resend' : 'pay-card-send';
+  const btn = document.querySelector('[data-act="' + sel + '"][data-uuid="' + uuid + '"]');
+  if (btn) btn.disabled = true;
+  try{
+    const r = await api("/public/checkout/pay-card", {
+      method: "POST",
+      body: JSON.stringify({ uuid: uuid, card_number: digits, card_expiry: exp })
+    });
+    S.pay.cards[uuid].token = r.payment_token;
+    S.pay.cards[uuid].tokenAt = Date.now();
+    const form = $("pccard-" + uuid);
+    if (form) form.outerHTML = smsFormHTML(uuid);
+    const otp = $("pc-otp-" + uuid);
+    if (otp) otp.focus();
+    toast(r.message || t("pay.smsSent"));
+  }catch(err){
+    toast(err.message || t("pay.startFailed"));
+    if (btn) btn.disabled = false;
+  }
+}
+async function payCardConfirm(uuid){
+  if (!S.pay || !uuid) return;
+  const card = S.pay.cards[uuid] || {};
+  const otpEl = $("pc-otp-" + uuid);
+  const code = String((otpEl && otpEl.value) || "").replace(/\D/g, "");
+  if (code.length < 4){ toast(t("pay.errCode")); if (otpEl) otpEl.focus(); return; }
+  if (!card.token){ toast(t("pay.notPaid")); return; }
+  const btn = document.querySelector('[data-act="pay-card-confirm"][data-uuid="' + uuid + '"]');
+  if (btn) btn.disabled = true;
+  try{
+    const r = await api("/public/checkout/confirm-card", {
+      method: "POST",
+      body: JSON.stringify({ uuid: uuid, payment_token: card.token, sms_code: code })
+    });
+    const inv = payInvoice(uuid);
+    if (inv && r.status){
+      inv.status = r.status;
+      inv.payment_system = r.payment_system || inv.payment_system || "vmcard";
+      applyPayState(inv);
+    }
+    if (r.paid) haptic("ok"); else toast(t("pay.notPaid"));
+  }catch(err){
+    toast(err.message || t("pay.notPaid"));
+    if (btn) btn.disabled = false;
+  }
+}
+function payLater(){
+  if (S.pay){ clearInterval(S.pay.timer); S.pay = null; }
+  closeSheet();
+  showView("home");
 }
 
 /* ---------------------------- profile ---------------------------- */
@@ -2843,7 +3215,10 @@ function openOrders(){
         '<div class="pcard3" style="padding:13px;margin-bottom:10px">' +
           '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center">' +
             '<b style="font-size:13px;color:#0f1115;letter-spacing:.3px">' + esc(o.code) + '</b>' +
-            '<em style="font-style:normal;font-size:9.5px;font-weight:800;color:#0f1115;background:#e5e7eb;border-radius:20px;padding:2px 8px">' + esc(statusLabel(o.status)) + '</em></div>' +
+            '<span style="display:inline-flex;gap:5px;align-items:center">' +
+              (o.paid ? '<em style="font-style:normal;font-size:9.5px;font-weight:800;color:#166534;background:#dcfce7;border-radius:20px;padding:2px 8px">' + esc(t("orders.paid")) + '</em>' : '') +
+              '<em style="font-style:normal;font-size:9.5px;font-weight:800;color:#0f1115;background:#e5e7eb;border-radius:20px;padding:2px 8px">' + esc(statusLabel(o.status)) + '</em>' +
+            '</span></div>' +
           '<div style="font-size:11px;color:#4b5563;margin:5px 0 8px">' + esc(o.store) + ' · ' + dateUz(o.at) + '</div>' +
           (o.items || []).map(i => '<div style="display:flex;justify-content:space-between;font-size:11.5px;color:#4b5563;padding:3px 0"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' +
             esc(i.name) + ' × ' + i.qty + '</span><b style="color:#2a2f36;white-space:nowrap">' + esc(money(Number(i.price) * Number(i.qty), "UZS")) + '</b></div>').join("") +
@@ -3095,6 +3470,26 @@ function handleAction(act, el){
     }
     case "checkout": openCheckout(); break;
     case "co-submit": submitCheckout(); break;
+    case "pay-open": {
+      const url = el.getAttribute("data-url");
+      if (url) openExternal(url);
+      break;
+    }
+    case "pay-card-open": {
+      const u = el.getAttribute("data-uuid");
+      const inv = payInvoice(u);
+      const box = u ? $("paybox-" + u) : null;
+      if (inv && box && !$("pccard-" + u)){
+        box.insertAdjacentHTML("beforeend", cardFormHTML(inv));
+        const inp = $("pc-num-" + u);
+        if (inp) inp.focus();
+      }
+      break;
+    }
+    case "pay-card-send": payCardSend(el.getAttribute("data-uuid")); break;
+    case "pay-card-resend": payCardSend(el.getAttribute("data-uuid"), true); break;
+    case "pay-card-confirm": payCardConfirm(el.getAttribute("data-uuid")); break;
+    case "pay-later": payLater(); break;
     case "done-home": closeSheet(); showView("home"); break;
     case "prod-details": openProductDetails("desc"); break;
     case "prod-share": {
@@ -3410,7 +3805,35 @@ let aiBusy = false;
 function openAiSheet(){
   renderAiChat();
   openSheet("sh-ai");
-  setTimeout(() => { try { $("ai-input").focus(); } catch(e){} }, 120);
+  syncAiViewport();
+}
+
+function syncAiViewport(){
+  const sh = $("sh-ai");
+  if (!sh) return;
+  const vv = window.visualViewport;
+  if (!vv || !sh.classList.contains("on")){
+    sh.style.height = "";
+    sh.style.top = "";
+    sh.classList.remove("kb-open");
+    return;
+  }
+  const kbOpen = (window.innerHeight - vv.height) > 120;
+  sh.classList.toggle("kb-open", kbOpen);
+  if (kbOpen){
+    sh.style.height = vv.height + "px";
+    sh.style.top = vv.offsetTop + "px";
+    try { window.scrollTo(0, 0); } catch(e){}
+    const b = $("ai-body");
+    if (b) setTimeout(() => { b.scrollTop = b.scrollHeight; }, 40);
+  }else{
+    sh.style.height = "";
+    sh.style.top = "";
+  }
+}
+if (window.visualViewport){
+  window.visualViewport.addEventListener("resize", syncAiViewport);
+  window.visualViewport.addEventListener("scroll", syncAiViewport);
 }
 
 function renderAiChat(){
@@ -3548,6 +3971,7 @@ function boot(){
   loadHome(true);
   loadCats();
   if (S.orders.length) loadOften();
+  resumePendingPayments();
   try{
     const qp = new URLSearchParams(location.search).get("p");
     if (qp && qp.indexOf("~") > 0){
