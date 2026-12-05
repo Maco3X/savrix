@@ -665,7 +665,8 @@ img{display:block;max-width:100%}
 .scan-doc .bl{height:6px;border-radius:3px;background:#e9ebef}
 .scan-doc .bl.s{width:58%}
 .scan-doc .bar{height:38px;border-radius:5px;margin-top:2px;background:repeating-linear-gradient(90deg,#0f1115 0 2px,transparent 2px 5px,#0f1115 5px 6px,transparent 6px 11px)}
-.scan-line{position:absolute;left:14px;right:14px;height:2px;top:20%;border-radius:2px;background:linear-gradient(90deg,rgba(15,17,21,0),rgba(15,17,21,.85),rgba(15,17,21,0));box-shadow:0 0 12px rgba(15,17,21,.45);animation:scanSweep 1.05s ease-in-out .25s 2 both}
+.scan-line{position:absolute;left:14px;right:14px;height:2px;top:20%;border-radius:2px;background:linear-gradient(90deg,rgba(15,17,21,0),rgba(15,17,21,.85),rgba(15,17,21,0));box-shadow:0 0 12px rgba(15,17,21,.45);animation:scanSweep 1.05s ease-in-out .25s 2 both,scanOut .32s ease 2.32s both}
+@keyframes scanOut{to{opacity:0;box-shadow:none}}
 .scanwrap .ck{position:absolute;z-index:2;width:76px;height:76px;border-radius:50%;background:#e9ebef;display:grid;place-items:center;opacity:0;transform:scale(.6);animation:ckPop .42s cubic-bezier(.34,1.56,.64,1) 2.35s both}
 .scanwrap .ck svg{width:36px;height:36px;stroke:var(--acc);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .scan-doc.fade{animation:docOut .35s ease 2.3s both}
