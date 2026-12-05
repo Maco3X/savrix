@@ -4793,10 +4793,32 @@ function initAiFab(){
 }
 
 /* ---------------------------- boot ---------------------------- */
+function applyWelcomeLayout(){
+  const el = $("welcome-splash");
+  if (!el) return;
+  let L = null;
+  try { L = JSON.parse(lsGet("savrix_welcome_layout", "")); } catch(e){}
+  if (!L) return;
+  const logo = el.querySelector(".wsplash-logo");
+  const glass = el.querySelector(".wsplash-glass");
+  const t = el.querySelector(".wsplash-title");
+  const s = el.querySelector(".wsplash-sub");
+  const b = el.querySelector(".wsplash-btn");
+  if (logo && L.logoLeft != null){
+    logo.style.left = L.logoLeft + "%";
+    logo.style.top = L.logoTop + "%";
+    logo.style.width = L.logoSize + "%";
+  }
+  if (glass && L.pad != null) glass.style.paddingBottom = "calc(" + L.pad + "px + var(--sb, 0px))";
+  if (t){ if (L.titleSize) t.style.fontSize = L.titleSize + "px"; if (L.gap != null) t.style.marginBottom = L.gap + "px"; }
+  if (s && L.subSize) s.style.fontSize = L.subSize + "px";
+  if (b && L.btnW) b.style.width = L.btnW + "%";
+}
 function initWelcomeSplash(){
   const el = $("welcome-splash");
   const btn = $("welcome-start-btn");
   if (!el || !btn) return;
+  applyWelcomeLayout();
   const force = (location.search || "").indexOf("welcome=1") >= 0;
   if (!force && lsGet("savrix_market_onboarded", "")) return;
   el.style.display = "flex";
