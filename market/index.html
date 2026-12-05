@@ -1476,7 +1476,7 @@ function applySafeArea(){
   const contentObj = tg.contentSafeAreaInset || {};
   const safe = Number(safeObj.top ?? tg.safeAreaInsetTop ?? 0);
   const content = Number(contentObj.top ?? tg.contentSafeAreaInsetTop ?? 0);
-  const isFs = tg.isFullscreen === true;
+  const isFs = tg.isFullscreen === true || S.fsRequested === true;
   const platform = String(tg.platform || "");
   const ios = /ios/i.test(platform) || /iPhone|iPad|iPod/.test(navigator.userAgent);
   let top = 0;
@@ -1504,6 +1504,7 @@ function initTelegram(){
   const atLeast = (v) => { try { return !!(tg.isVersionAtLeast && tg.isVersionAtLeast(v)); } catch(e){ return false; } };
   const inTg = !!(tg.initData || (tg.initDataUnsafe && tg.initDataUnsafe.user) || (tg.platform && tg.platform !== "unknown"));
   if (inTg && atLeast("8.0") && tg.requestFullscreen){
+    S.fsRequested = true;
     try { tg.requestFullscreen(); } catch(e){}
   }
   if (atLeast("6.1")){
@@ -1535,6 +1536,8 @@ function initTelegram(){
     }
   }catch(e){}
   applySafeArea();
+  setTimeout(applySafeArea, 120);
+  setTimeout(applySafeArea, 450);
   syncBackButton();
 }
 function haptic(kind){
