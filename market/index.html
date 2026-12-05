@@ -797,35 +797,39 @@ img{display:block;max-width:100%}
 
 /* ---------- First-time welcome splash ---------- */
 .wsplash{
-  position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column;align-items:center;
+  position:fixed;inset:0;z-index:9999;background:#0f1115;display:flex;flex-direction:column;align-items:center;
   opacity:1;transition:opacity .38s ease, transform .38s ease;
 }
 .wsplash.hide{opacity:0;transform:scale(1.03);pointer-events:none}
 .wsplash-inner{
-  width:100%;max-width:440px;height:100%;display:flex;flex-direction:column;background:#fff;
+  position:relative;width:100%;max-width:440px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;
+  overflow:hidden;background:#0f1115;
 }
-.wsplash-hero{
-  position:relative;flex:0 0 50%;overflow:hidden;background:#e5e7eb;
+.wsplash-bg{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;
 }
-.wsplash-hero img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
-.wsplash-hero::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:110px;pointer-events:none;
-  background:linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,.85) 75%, #ffffff 100%);
+.wsplash-inner::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:55%;pointer-events:none;
+  background:linear-gradient(to bottom, rgba(15,17,21,0) 0%, rgba(15,17,21,.68) 65%, rgba(15,17,21,.92) 100%);
 }
-.wsplash-body{
-  flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;
-  padding:8px 26px calc(24px + var(--sb, 0px));justify-content:center;gap:22px;
+.wsplash-glass{
+  position:relative;z-index:2;margin:0 16px calc(22px + var(--sb, 0px));padding:22px 20px 20px;
+  border-radius:26px;text-align:center;
+  background:rgba(20,24,32,.46);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 20px 44px -16px rgba(0,0,0,.65);
 }
 .wsplash-logo{
-  width:48px;height:48px;border-radius:14px;overflow:hidden;background:#0f1115;
-  box-shadow:0 10px 24px -10px rgba(15,17,21,.45);margin-bottom:14px;
+  width:46px;height:46px;border-radius:13px;overflow:hidden;background:#0f1115;
+  box-shadow:0 8px 20px -8px rgba(0,0,0,.6);margin:0 auto 12px;border:1px solid rgba(255,255,255,.18);
 }
 .wsplash-logo img{width:100%;height:100%;object-fit:cover;display:block}
-.wsplash-title{font-size:23px;font-weight:900;color:#0f1115;letter-spacing:-.5px;line-height:1.22;margin:0 0 10px}
-.wsplash-sub{font-size:13.5px;color:#6b7280;line-height:1.5;max-width:290px;margin:0 auto}
+.wsplash-title{font-size:21px;font-weight:900;color:#ffffff;letter-spacing:-.4px;line-height:1.22;margin:0 0 8px}
+.wsplash-sub{font-size:12.5px;color:rgba(243,244,246,.82);line-height:1.48;max-width:290px;margin:0 auto 18px}
 .wsplash-btn{
-  width:100%;max-width:340px;height:52px;border-radius:999px;background:#0f1115;color:#fff;
-  font-size:15px;font-weight:800;letter-spacing:-.2px;box-shadow:0 12px 26px -12px rgba(15,17,21,.55);
+  width:100%;height:50px;border-radius:999px;background:#ffffff;color:#0f1115;
+  font-size:15px;font-weight:800;letter-spacing:-.2px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);
   transition:transform .18s ease;
 }
 .wsplash-btn:active{transform:scale(.97)}
@@ -1195,13 +1199,11 @@ img{display:block;max-width:100%}
 
   <div class="wsplash" id="welcome-splash" style="display:none" aria-hidden="true">
     <div class="wsplash-inner">
-      <div class="wsplash-hero"><img src="assets/welcome-hero.png" alt="SAVRIX"></div>
-      <div class="wsplash-body">
-        <div>
-          <div class="wsplash-logo" style="margin:0 auto 14px"><img src="assets/logo-icon.jpg" alt="SAVRIX"></div>
-          <h1 class="wsplash-title">Telegramdan chiqmasdan<br>aqlli xarid qiling</h1>
-          <p class="wsplash-sub">Ortiqcha ilovalarsiz — O'zbekiston do'konlari, tezkor to'lov va jonli yetkazish kuzatuvi bitta joyda.</p>
-        </div>
+      <img class="wsplash-bg" src="assets/welcome-bg.jpg" alt="SAVRIX">
+      <div class="wsplash-glass">
+        <div class="wsplash-logo"><img src="assets/logo-icon.jpg" alt="SAVRIX"></div>
+        <h1 class="wsplash-title">Telegramdan chiqmasdan<br>aqlli xarid qiling</h1>
+        <p class="wsplash-sub">Ortiqcha ilovalarsiz — O'zbekiston do'konlari, tezkor to'lov va jonli yetkazish kuzatuvi bitta joyda.</p>
         <button type="button" class="wsplash-btn" id="welcome-start-btn">Boshlash</button>
       </div>
     </div>
