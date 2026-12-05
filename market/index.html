@@ -4822,8 +4822,8 @@ function applyWelcomeLayout(){
   if (b && L.btn.w) b.style.width = L.btn.w + "%";
 
   const place = () => {
-    if (!inner) return;
-    const H = inner.clientHeight || window.innerHeight;
+    if (!inner || !inner.clientHeight) return;
+    const H = inner.clientHeight;
     [[t, L.title], [s, L.sub], [b, L.btn]].forEach(([node, o]) => {
       if (!node || !o) return;
       const r = node.getBoundingClientRect();
@@ -4844,11 +4844,11 @@ function initWelcomeSplash(){
   const el = $("welcome-splash");
   const btn = $("welcome-start-btn");
   if (!el || !btn) return;
-  applyWelcomeLayout();
   const force = (location.search || "").indexOf("welcome=1") >= 0;
   if (!force && lsGet("savrix_market_onboarded", "")) return;
   el.style.display = "flex";
   el.setAttribute("aria-hidden", "false");
+  applyWelcomeLayout();
   btn.addEventListener("click", () => {
     lsSet("savrix_market_onboarded", "1");
     el.classList.add("hide");
