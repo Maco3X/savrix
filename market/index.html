@@ -12,6 +12,7 @@
   --acc:#0f1115; --acc-d:#0f1115; --acc-l:#9ca3af; --mint:#0f1115; --mint-d:#2a2f36;
   --navy:#0f1115; --ink:#2a2f36; --muted:#4b5563; --line:#d1d5db; --line2:#f3f4f6;
   --bg:#f3f4f6; --card:#fff; --danger:#dc2626; --ok:#0e8a4f; --gold:#4b5563;
+  --banner-grad:linear-gradient(120deg,#0f1115 0%,#2a2f36 55%,#4b5563 100%);
   --r:16px; --r-sm:10px;
   --safe-b: env(safe-area-inset-bottom, 0px);
   --tg-top: 0px;
@@ -121,7 +122,7 @@ img{display:block;max-width:100%}
 /* ---------- banner ---------- */
 .banner{
   margin:14px 16px 0;border-radius:18px;overflow:hidden;position:relative;
-  background:linear-gradient(120deg,#0f1115 0%,#2a2f36 55%,#4b5563 100%);
+  background:var(--banner-grad);
   color:#fff;padding:18px;height:168px;display:flex;flex-direction:column;justify-content:center;
   box-shadow:0 14px 30px -16px rgba(15,17,21,.45);
 }
@@ -501,7 +502,7 @@ img{display:block;max-width:100%}
 }
 .checkbar.on{display:block}
 .cbtn{
-  width:100%;height:50px;border-radius:14px;background:#0f1115;color:#fff;font-size:14px;font-weight:800;
+  width:100%;height:50px;border-radius:14px;background:var(--acc);color:#fff;font-size:14px;font-weight:800;
   display:grid;place-items:center;box-shadow:0 10px 22px -12px rgba(15,17,21,.75);letter-spacing:-.2px;
 }
 .cbtn:disabled{background:#e5e7eb;color:#9ca3af;box-shadow:none}
@@ -727,10 +728,22 @@ img{display:block;max-width:100%}
 .shopcard span{display:block;font-size:10.5px;color:#d1d5db;line-height:1.45}
 .shopcard .sc-b{background:#fff;color:#0f1115;font-size:11px;font-weight:800;padding:8px 12px;border-radius:18px;flex:0 0 auto}
 .langs{display:flex;gap:5px;margin-left:auto}
-.langchip{font-size:10.5px;font-weight:800;padding:5px 9px;border-radius:8px;background:#f3f4f6;color:#4b5563;border:1px solid #d1d5db}
-.langchip.on{background:#0f1115;border-color:#0f1115;color:#fff}
-.savebtn{width:100%;height:44px;border-radius:12px;background:#0f1115;color:#fff;font-size:13px;font-weight:800;margin:2px 0 12px}
-.savebtn:active{background:#2a2f36}
+.langchip{font-size:10.5px;font-weight:800;padding:5px 9px;border-radius:8px;background:var(--line2);color:var(--muted);border:1px solid var(--line)}
+.langchip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.savebtn{width:100%;height:44px;border-radius:12px;background:var(--acc);color:#fff;font-size:13px;font-weight:800;margin:2px 0 12px}
+.savebtn:active{background:var(--acc-d)}
+.th-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:4px}
+.th-card{
+  border:1.5px solid var(--line);border-radius:14px;padding:10px;background:#fff;text-align:left;
+  display:flex;flex-direction:column;gap:7px;transition:border-color .2s, transform .15s;
+}
+.th-card:active{transform:scale(.97)}
+.th-card.on{border-color:var(--acc);box-shadow:0 6px 16px -12px rgba(15,17,21,.5)}
+.th-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.th-name{font-size:12px;font-weight:800;color:var(--ink)}
+.th-sub{font-size:10px;font-weight:700;color:var(--muted)}
+.th-swatches{display:flex;gap:4px}
+.th-swatches i{flex:1;height:14px;border-radius:5px;border:1px solid rgba(15,17,21,.08)}
 
 /* ---------- tabbar ---------- */
 .tabbar{
@@ -3366,6 +3379,7 @@ function renderProfile(){
     '<button class="prow" data-act="payments-go"><span class="pi">' + IC.coin + '</span>To\'lov usullari<span class="ch">›</span></button>' +
     '<div class="pgrp" style="padding:0"></div>' +
     '<button class="prow" data-act="notif-go"><span class="pi">' + IC.clock + '</span>Bildirishnomalar<span class="ch">›</span></button>' +
+    '<button class="prow" data-act="settings"><span class="pi">' + IC.spark + '</span>Ilova rangi<span class="pv">' + esc(currentTheme().name) + '</span><span class="ch">›</span></button>' +
     '<div class="prow"><span class="pi">' + IC.grid + '</span><div style="flex:1;min-width:0">Mamlakat va til</div>' + langChips() + '</div>' +
     '<div class="pgrp">Yordam</div>' +
     '<a class="prow" href="https://t.me/Savrixuzbot" target="_blank" rel="noopener"><span class="pi">' + IC.telegram + '</span>Yordam markazi<span class="ch">›</span></a>' +
@@ -3659,6 +3673,92 @@ function openNotifications(tab){
   $("list-body").innerHTML = h;
   openSheet("sh-list");
 }
+const THEMES = {
+  steel: {
+    id: "steel", name: "Steel Grey", sub: "Standart",
+    stops: ["#0F1115", "#2A2F36", "#4B5563", "#F3F4F6"],
+    vars: {
+      "--acc": "#0f1115", "--acc-d": "#2a2f36", "--acc-l": "#9ca3af",
+      "--mint": "#0f1115", "--mint-d": "#2a2f36", "--navy": "#0f1115",
+      "--ink": "#2a2f36", "--muted": "#4b5563", "--line": "#d1d5db", "--line2": "#f3f4f6",
+      "--bg": "#f3f4f6", "--banner-grad": "linear-gradient(120deg,#0f1115 0%,#2a2f36 55%,#4b5563 100%)"
+    }
+  },
+  marble: {
+    id: "marble", name: "Marble", sub: "Slate",
+    stops: ["#374265", "#718698", "#9AB1BE", "#F7F0E6"],
+    vars: {
+      "--acc": "#374265", "--acc-d": "#2b3452", "--acc-l": "#9AB1BE",
+      "--mint": "#374265", "--mint-d": "#718698", "--navy": "#374265",
+      "--ink": "#2b3452", "--muted": "#718698", "--line": "#d8d3c8", "--line2": "#F7F0E6",
+      "--bg": "#F7F0E6", "--banner-grad": "linear-gradient(135deg,#374265 0%,#718698 58%,#9AB1BE 100%)"
+    }
+  },
+  contours: {
+    id: "contours", name: "Contours", sub: "Lagoon",
+    stops: ["#04448C", "#5286B5", "#00B4D8", "#CAF0F8"],
+    vars: {
+      "--acc": "#04448C", "--acc-d": "#03356e", "--acc-l": "#00B4D8",
+      "--mint": "#04448C", "--mint-d": "#5286B5", "--navy": "#04448C",
+      "--ink": "#043368", "--muted": "#5286B5", "--line": "#b2dfec", "--line2": "#e4f7fc",
+      "--bg": "#CAF0F8", "--banner-grad": "linear-gradient(135deg,#04448C 0%,#5286B5 55%,#00B4D8 100%)"
+    }
+  },
+  grid: {
+    id: "grid", name: "Grid", sub: "Mint",
+    stops: ["#10221C", "#4F635C", "#2DD4A3", "#E6FFF7"],
+    vars: {
+      "--acc": "#10221C", "--acc-d": "#0a1713", "--acc-l": "#2DD4A3",
+      "--mint": "#10221C", "--mint-d": "#4F635C", "--navy": "#10221C",
+      "--ink": "#10221C", "--muted": "#4F635C", "--line": "#bfead9", "--line2": "#E6FFF7",
+      "--bg": "#E6FFF7", "--banner-grad": "linear-gradient(135deg,#10221C 0%,#4F635C 55%,#2DD4A3 100%)"
+    }
+  },
+  flame: {
+    id: "flame", name: "Flame", sub: "Ember",
+    stops: ["#5A0104", "#FC0203", "#FD9503", "#FDE9D6"],
+    vars: {
+      "--acc": "#5A0104", "--acc-d": "#420103", "--acc-l": "#FD9503",
+      "--mint": "#FC0203", "--mint-d": "#5A0104", "--navy": "#5A0104",
+      "--ink": "#420506", "--muted": "#8c372b", "--line": "#f0c9ad", "--line2": "#FDE9D6",
+      "--bg": "#FDE9D6", "--banner-grad": "linear-gradient(135deg,#5A0104 0%,#FC0203 55%,#FD9503 100%)"
+    }
+  }
+};
+function currentTheme(){
+  const id = lsGet("savrix_market_theme", "steel");
+  return THEMES[id] || THEMES.steel;
+}
+function applyTheme(id, silent){
+  const th = THEMES[id] || THEMES.steel;
+  lsSet("savrix_market_theme", th.id);
+  const root = document.documentElement;
+  Object.keys(th.vars).forEach(k => root.style.setProperty(k, th.vars[k]));
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", th.vars["--bg"]);
+  try{
+    if (window.Telegram && window.Telegram.WebApp){
+      window.Telegram.WebApp.setHeaderColor(th.vars["--bg"]);
+      window.Telegram.WebApp.setBackgroundColor(th.vars["--bg"]);
+    }
+  }catch(e){}
+  if (!silent){
+    renderProfile();
+    if (openSheetId === "sh-settings") openSettings();
+    toast("Mavzu: " + th.name);
+  }
+}
+function themeCardsHtml(){
+  const cur = currentTheme().id;
+  return '<div class="th-grid">' + Object.keys(THEMES).map(k => {
+    const th = THEMES[k];
+    const on = th.id === cur;
+    return '<button type="button" class="th-card' + (on ? ' on' : '') + '" data-theme="' + th.id + '">' +
+      '<div class="th-top"><span class="th-name">' + esc(th.name) + '</span><span class="th-sub">' + (on ? '✓ Tanlangan' : esc(th.sub)) + '</span></div>' +
+      '<div class="th-swatches">' + th.stops.map(c => '<i style="background:' + c + '"></i>').join("") + '</div>' +
+    '</button>';
+  }).join("") + '</div>';
+}
 function openSettings(){
   const n = profileIdentity();
   const name = lsGet("savrix_market_name", "");
@@ -3694,6 +3794,10 @@ function openSettings(){
       '<div class="fld"><div class="inp"><input id="new-addr-phone" type="tel" inputmode="tel" placeholder="+998 90 000 00 00"></div></div>' +
       '<div class="fld"><div class="inp"><input id="new-addr-note" placeholder="Yetkazish izohi (ixtiyoriy)"></div></div>' +
       '<button class="savebtn" data-act="add-address">+ Manzilni saqlash</button>' +
+    '</div>' +
+
+    '<div class="set-group"><div class="set-gh">Ilova rangi</div>' +
+      themeCardsHtml() +
     '</div>' +
 
     '<div class="set-group"><div class="set-gh">' + esc(t("set.lang")) + '</div>' +
@@ -3901,6 +4005,9 @@ document.addEventListener("click", function(e){
 
   const pdetTab = el.closest("[data-pdet-tab]");
   if (pdetTab){ openProductDetails(pdetTab.getAttribute("data-pdet-tab")); return; }
+
+  const thEl = el.closest("[data-theme]");
+  if (thEl){ applyTheme(thEl.getAttribute("data-theme")); return; }
 
   const addrDef = el.closest("[data-addr-def]");
   if (addrDef){
@@ -4329,6 +4436,7 @@ function initAiFab(){
 
 /* ---------------------------- boot ---------------------------- */
 function boot(){
+  applyTheme(lsGet("savrix_market_theme", "steel"), true);
   initTelegram();
   initScrollHeaders();
   initAiFab();
