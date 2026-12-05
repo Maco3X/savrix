@@ -805,9 +805,19 @@ img{display:block;max-width:100%}
   position:relative;width:100%;max-width:440px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;
   overflow:hidden;background:#0f1115;
 }
+.wsplash-frame{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;
+}
+.wsplash-frame>.cover{position:relative;height:100%;flex:0 0 auto;aspect-ratio:941/1672}
 .wsplash-bg{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;
 }
+.wsplash-logo{
+  position:absolute;left:77.8%;top:50.4%;width:13%;aspect-ratio:1/1;transform:translate(-50%,-50%);
+  border-radius:22%;overflow:hidden;background:#0f1115;
+  box-shadow:0 12px 26px -8px rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.22);
+}
+.wsplash-logo img{width:100%;height:100%;object-fit:cover;display:block}
 .wsplash-inner::after{
   content:"";position:absolute;left:0;right:0;bottom:0;height:58%;pointer-events:none;z-index:1;
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
@@ -819,11 +829,10 @@ img{display:block;max-width:100%}
   position:relative;z-index:2;padding:0 28px calc(128px + var(--sb, 0px));
   text-align:center;
 }
-.wsplash-logo{
-  width:56px;height:56px;border-radius:15px;overflow:hidden;background:#0f1115;
+.wsplash-logo.brand-inline{
+  position:static;width:56px;height:56px;transform:none;border-radius:15px;
   box-shadow:0 14px 30px -10px rgba(0,0,0,.75);margin:0 auto 16px;border:1px solid rgba(255,255,255,.22);
 }
-.wsplash-logo img{width:100%;height:100%;object-fit:cover;display:block}
 .wsplash-title{
   font-size:24px;font-weight:900;color:#ffffff;letter-spacing:-.4px;line-height:1.2;
   margin:0 0 12px;text-shadow:0 2px 18px rgba(0,0,0,.45);
@@ -1206,9 +1215,13 @@ img{display:block;max-width:100%}
 
   <div class="wsplash" id="welcome-splash" style="display:none" aria-hidden="true">
     <div class="wsplash-inner">
-      <img class="wsplash-bg" src="assets/welcome-bg.jpg" alt="SAVRIX">
+      <div class="wsplash-frame">
+        <div class="cover">
+          <img class="wsplash-bg" src="assets/welcome-bg.jpg" alt="SAVRIX">
+          <div class="wsplash-logo"><img src="assets/logo-icon.jpg" alt="SAVRIX"></div>
+        </div>
+      </div>
       <div class="wsplash-glass">
-        <div class="wsplash-logo"><img src="assets/logo-icon.jpg" alt="SAVRIX"></div>
         <h1 class="wsplash-title">Telegramdan Çiqmasdan<br>Xarid qiling</h1>
         <p class="wsplash-sub">Ortiqça ilovalarsiz<br>1 daqiqada buyurtma bering</p>
         <button type="button" class="wsplash-btn" id="welcome-start-btn">Boshlash</button>
