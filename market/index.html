@@ -745,6 +745,47 @@ img{display:block;max-width:100%}
 .th-swatches{display:flex;gap:4px}
 .th-swatches i{flex:1;height:14px;border-radius:5px;border:1px solid rgba(15,17,21,.08)}
 
+/* ---------- Apple Wallet card stack ---------- */
+.wtop{display:flex;align-items:center;justify-content:space-between;padding:4px 16px 10px;gap:8px}
+.wtop .wsub{font-size:11.5px;color:var(--muted);font-weight:600}
+.wadd{background:var(--acc);color:#fff;font-size:11.5px;font-weight:800;padding:7px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:4px}
+.wadd:active{transform:scale(.95)}
+.wdeck{position:relative;margin:4px 16px 14px;transition:height .4s cubic-bezier(.34,1.2,.64,1)}
+.wcard{
+  position:absolute;left:0;right:0;height:158px;border-radius:18px;padding:15px 18px;color:#fff;
+  display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;user-select:none;
+  box-shadow:0 -4px 18px -6px rgba(15,17,21,.28), 0 12px 26px -12px rgba(15,17,21,.45);
+  border:1px solid rgba(255,255,255,.22);
+  transition:top .42s cubic-bezier(.34,1.22,.64,1), transform .42s cubic-bezier(.34,1.22,.64,1), filter .3s ease;
+  overflow:hidden;
+}
+.wcard::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 85% 18%, rgba(255,255,255,.22), transparent 55%);
+}
+.wcard-h{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}
+.wcard-brand{font-size:13px;font-weight:900;letter-spacing:.4px;text-transform:uppercase}
+.wcard-num-pill{font-size:11px;font-weight:800;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);padding:3px 9px;border-radius:999px;letter-spacing:.5px}
+.wcard-mid{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.wchip{width:34px;height:24px;border-radius:6px;background:linear-gradient(135deg,#f3e1a9,#c89d3c);border:1px solid rgba(255,255,255,.35);position:relative;opacity:.92}
+.wcard-f{display:flex;align-items:flex-end;justify-content:space-between;position:relative;z-index:1}
+.wcard-name{font-size:14px;font-weight:800;letter-spacing:-.2px}
+.wcard-meta{font-size:10.5px;opacity:.85;margin-top:2px}
+.wcard-badge{font-size:10px;font-weight:800;background:rgba(255,255,255,.22);padding:3px 8px;border-radius:8px}
+.wsheet{
+  margin:0 16px 16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 15px;
+  box-shadow:0 10px 26px -16px rgba(15,17,21,.25);animation:wsIn .28s ease both;
+}
+@keyframes wsIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ws-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.ws-head b{font-size:14px;color:var(--navy)}
+.ws-acts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.ws-btn{font-size:11px;font-weight:800;padding:6px 11px;border-radius:10px;background:var(--line2);color:var(--ink);border:1px solid var(--line)}
+.ws-btn.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.ws-btn.del{color:var(--danger);background:#fef2f2;border-color:#fecaca}
+.ws-act-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line2);font-size:12px}
+.ws-act-row:first-child{border-top:none}
+
 /* ---------- tabbar ---------- */
 .tabbar{
   position:absolute;left:14px;right:14px;bottom:calc(10px + var(--safe-b));height:58px;padding:4px;
@@ -3447,24 +3488,160 @@ function openOrders(){
     : '<div class="empty"><span class="e">' + IC.box + '</span><b>' + esc(t("orders.none")) + '</b><br>' + esc(t("orders.firstSub")) + '</div>';
   openSheet("sh-list");
 }
+const WALLET_DEFAULTS = [
+  { id: "click", brand: "CLICK", name: "Click Evolution", sub: "Onlayn to'lov · @Savrixuzbot", grad: "linear-gradient(135deg,#0066ff,#00a3ff)", badge: "Onlayn", builtin: true },
+  { id: "payme", brand: "PAYME", name: "Payme", sub: "Onlayn to'lov · Tezkor", grad: "linear-gradient(135deg,#0ea5a4,#0284c7)", badge: "Onlayn", builtin: true },
+  { id: "card", brand: "UZCARD · HUMO", name: "Karta orqali", sub: "checkout.uz · SMS tasdiq", grad: "linear-gradient(135deg,#1f2937,#4b5563)", badge: "Onlayn", builtin: true },
+  { id: "cash", brand: "NAQD", name: "Naqd / O'tkazma", sub: "Yetkazishda yoki do'konda", grad: "linear-gradient(135deg,#0f1115,#2a2f36)", badge: "Mavjud", builtin: true }
+];
+function getSavedCards(){
+  try{ const a = JSON.parse(lsGet("savrix_market_cards", "[]")); return Array.isArray(a) ? a : []; }catch(e){ return []; }
+}
+function saveSavedCards(a){ lsSet("savrix_market_cards", JSON.stringify(a || [])); }
+function cardGrad(brand){
+  const b = (brand || "").toLowerCase();
+  if (b.indexOf("humo") >= 0) return "linear-gradient(135deg,#14532d,#16a34a)";
+  if (b.indexOf("uzcard") >= 0) return "linear-gradient(135deg,#1e3a8a,#2563eb)";
+  if (b.indexOf("visa") >= 0) return "linear-gradient(135deg,#374265,#718698)";
+  return "linear-gradient(135deg,#3f1d2b,#9f1239)";
+}
+let walletSelIdx = 0;
+let walletAddOpen = false;
+function walletCardsList(){
+  const saved = getSavedCards().map((c, idx) => ({
+    id: "saved_" + idx,
+    savedIdx: idx,
+    brand: c.brand || "UZCARD",
+    name: c.label || (c.brand + " •••• " + c.last4),
+    sub: (c.expiry ? "Muddati " + c.expiry : "Saqlangan karta"),
+    last4: c.last4,
+    grad: cardGrad(c.brand),
+    badge: c.isDefault ? "Asosiy" : "Saqlangan",
+    isDefault: !!c.isDefault,
+    builtin: false
+  }));
+  return saved.concat(WALLET_DEFAULTS);
+}
+function walletSheetHtml(cards, active){
+  const orderMatches = (S.orders || []).filter(o => {
+    const pm = (o.payMethod || "").toLowerCase();
+    if (active.id === "click") return pm.indexOf("click") >= 0;
+    if (active.id === "payme") return pm.indexOf("payme") >= 0;
+    if (active.id === "cash") return pm.indexOf("cash") >= 0 || pm.indexOf("naqd") >= 0 || pm.indexOf("transfer") >= 0;
+    return pm.indexOf("card") >= 0 || pm.indexOf("karta") >= 0;
+  }).slice(0, 4);
+  let s = '<div class="ws-head"><b>' + esc(active.name) + '</b><span class="wcard-badge" style="background:var(--line2);color:var(--ink)">' + esc(active.badge) + '</span></div>' +
+    '<div style="font-size:11.5px;color:var(--muted);margin-bottom:10px;line-height:1.5">' + esc(active.sub) + '</div>';
+  if (!active.builtin){
+    s += '<div class="ws-acts">' +
+      (!active.isDefault ? '<button type="button" class="ws-btn pri" data-wallet-def="' + active.savedIdx + '">Asosiy qilish</button>' : '') +
+      '<button type="button" class="ws-btn del" data-wallet-del="' + active.savedIdx + '">O\'chirish</button>' +
+    '</div>';
+  }
+  s += '<div style="font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px">Oxirgi amallar</div>';
+  if (orderMatches.length){
+    s += orderMatches.map(o =>
+      '<div class="ws-act-row" data-order="' + esc(o.code) + '" style="cursor:pointer">' +
+        '<span><b>' + esc(o.code) + '</b> · ' + esc(o.store) + '</span>' +
+        '<b style="color:var(--navy)">' + esc(money(o.total, "UZS")) + '</b>' +
+      '</div>'
+    ).join("");
+  } else {
+    s += '<div style="font-size:11.5px;color:var(--muted);padding:6px 0">Hali bu usulda buyurtma yo\'q.</div>';
+  }
+  return s;
+}
+function selectWalletCard(idx){
+  const cards = walletCardsList();
+  walletSelIdx = Math.max(0, Math.min(cards.length - 1, idx));
+  const step = 42;
+  const deck = $("list-body").querySelector(".wdeck");
+  if (!deck){ openPayGuide(); return; }
+  deck.querySelectorAll(".wcard").forEach((el, i) => {
+    const isSel = i === walletSelIdx;
+    let topPos = 0, scale = 1, z = i + 1, filt = "";
+    if (isSel){
+      topPos = Math.max(0, (cards.length - 1) * step);
+      z = cards.length + 5;
+      scale = 1;
+    } else {
+      const rank = i < walletSelIdx ? i : i - 1;
+      topPos = rank * step;
+      scale = 0.94 + rank * 0.012;
+      z = rank + 1;
+      filt = "brightness(.93)";
+    }
+    el.style.top = topPos + "px";
+    el.style.zIndex = String(z);
+    el.style.transform = "scale(" + scale.toFixed(3) + ")";
+    el.style.filter = filt;
+    const b = el.querySelector(".wcard-badge");
+    if (b) b.textContent = isSel ? "✓ Faol" : "Ochish";
+  });
+  const sh = $("list-body").querySelector("#wallet-detail-sheet");
+  if (sh){
+    sh.innerHTML = walletSheetHtml(cards, cards[walletSelIdx]);
+    sh.style.animation = "none";
+    void sh.offsetWidth;
+    sh.style.animation = "wsIn .28s ease both";
+  }
+}
 function openPayGuide(){
   S.list = "pay";
   $("list-title").textContent = "To'lov usullari";
-  const row = (icon, name, sub, badge, badgeOn) =>
-    '<div class="pcard3" style="padding:13px;margin-bottom:9px;display:flex;gap:11px;align-items:center">' +
-      '<div style="width:38px;height:38px;border-radius:12px;background:#e9ebef;display:grid;place-items:center;flex:0 0 38px">' +
-        '<span style="width:20px;height:20px;display:block">' + icon + '</span></div>' +
-      '<div style="min-width:0;flex:1"><div style="font-size:13px;font-weight:800;color:#0f1115">' + esc(name) + '</div>' +
-        '<div style="font-size:11px;color:#4b5563;margin-top:3px;line-height:1.45">' + esc(sub) + '</div></div>' +
-      '<em style="font-style:normal;font-size:9.5px;font-weight:800;border-radius:20px;padding:3px 9px;white-space:nowrap;' +
-        (badgeOn ? 'color:#166534;background:#e3f5e9' : 'color:#4b5563;background:#eef0f3') + '">' + esc(badge) + '</em></div>';
-  let h = '<div style="padding:6px 16px 26px">';
-  h += row(IC.coin, "Naqd pul", "Do'kondan olib ketishda yoki yetkazishda joyida to'lanadi", "Mavjud", true);
-  h += row(IC.doc, "O'tkazma (karta)", "Do'kon kartasiga o'tkazib, chek yuklaysiz — sotuvchi tasdiqlaydi", "Mavjud", true);
-  h += row(IC.bolt, "Click / Payme", "Buyurtma oynasida — do'kon onlayn to'lovni yoqqan bo'lsa ko'rinadi", "Onlayn", false);
-  h += row(IC.shield, "Karta · Uzcard/Humo", "Karta raqami va SMS kod ilovada kiritiladi, ma'lumot saqlanmaydi", "Onlayn", false);
-  h += '<div style="font-size:10.5px;color:#6b7280;line-height:1.6;padding:6px 4px 0">Onlayn usullar do\'kon tomonidan ulangach paydo bo\'ladi. To\'lov summasi 1 000 – 10 000 000 so\'m oralig\'ida bo\'lishi kerak.</div>';
+  const cards = walletCardsList();
+  if (walletSelIdx >= cards.length) walletSelIdx = 0;
+  const active = cards[walletSelIdx] || cards[0];
+  const step = 42;
+  const deckH = 158 + Math.max(0, cards.length - 1) * step;
+
+  let h = '<div style="padding:4px 0 28px">';
+  h += '<div class="wtop"><span class="wsub">' + num(cards.length) + ' ta usul · Tanlash uchun kartani bosing</span>' +
+    '<button type="button" class="wadd" data-act="wallet-add-toggle">' + (walletAddOpen ? '✕ Yopish' : '+ Karta qo\'shish') + '</button></div>';
+
+  if (walletAddOpen){
+    h += '<div class="wsheet" style="margin-bottom:12px">' +
+      '<div class="ws-head"><b>Yangi karta qo\'shish</b></div>' +
+      '<div class="fld"><label>Karta turi</label><div class="inp"><select id="wc-brand" style="width:100%;background:none;border:none;outline:none;font:inherit"><option>Uzcard</option><option>Humo</option><option>Visa</option><option>Mastercard</option></select></div></div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+        '<div class="fld"><label>Oxirgi 4 raqam</label><div class="inp"><input id="wc-last4" maxlength="4" inputmode="numeric" placeholder="4194"></div></div>' +
+        '<div class="fld"><label>Muddati</label><div class="inp"><input id="wc-exp" maxlength="5" placeholder="12/28"></div></div>' +
+      '</div>' +
+      '<div class="fld"><label>Nomi (ixtiyoriy)</label><div class="inp"><input id="wc-label" placeholder="Masalan: Asosiy Uzcard"></div></div>' +
+      '<button type="button" class="savebtn" data-act="wallet-save-card">Kartani saqlash</button>' +
+      '<div style="font-size:10px;color:var(--muted);line-height:1.45">Xavfsizlik uchun faqat oxirgi 4 raqami saqlanadi; to\'lovda karta raqami va SMS checkout.uz orqali kiritiladi.</div>' +
+    '</div>';
+  }
+
+  h += '<div class="wdeck" style="height:' + deckH + 'px">';
+  cards.forEach((c, i) => {
+    const isSel = i === walletSelIdx;
+    let topPos = i * step;
+    let scale = 1;
+    let z = i + 1;
+    let filt = "";
+    if (isSel){
+      topPos = Math.max(0, (cards.length - 1) * step);
+      z = cards.length + 5;
+      scale = 1;
+    } else {
+      const rank = i < walletSelIdx ? i : i - 1;
+      topPos = rank * step;
+      scale = 0.94 + rank * 0.012;
+      z = rank + 1;
+      filt = "brightness(.93)";
+    }
+    h += '<div class="wcard" data-wallet-idx="' + i + '" style="top:' + topPos + 'px;z-index:' + z + ';transform:scale(' + scale.toFixed(3) + ');background:' + c.grad + ';' + (filt ? 'filter:' + filt : '') + '">' +
+      '<div class="wcard-h"><span class="wcard-brand">' + esc(c.brand) + '</span>' +
+        '<span class="wcard-num-pill">' + (c.last4 ? '•••• ' + esc(c.last4) : esc(c.badge)) + '</span></div>' +
+      '<div class="wcard-mid">' + (c.builtin ? '' : '<div class="wchip"></div>') + '</div>' +
+      '<div class="wcard-f"><div><div class="wcard-name">' + esc(c.name) + '</div><div class="wcard-meta">' + esc(c.sub) + '</div></div>' +
+        '<span class="wcard-badge">' + (isSel ? '✓ Faol' : 'Ochish') + '</span></div>' +
+    '</div>';
+  });
   h += '</div>';
+
+  h += '<div class="wsheet" id="wallet-detail-sheet">' + walletSheetHtml(cards, active) + '</div></div>';
   $("list-body").innerHTML = h;
   openSheet("sh-list");
 }
@@ -3925,6 +4102,22 @@ function handleAction(act, el){
     case "settings": openSettings(); break;
     case "addresses-go": openSettings(); break;
     case "payments-go": openPayGuide(); break;
+    case "wallet-add-toggle": walletAddOpen = !walletAddOpen; openPayGuide(); break;
+    case "wallet-save-card": {
+      const brand = ($("wc-brand") && $("wc-brand").value) || "Uzcard";
+      const last4 = (($("wc-last4") && $("wc-last4").value) || "").replace(/\D/g, "").slice(-4);
+      const expiry = ($("wc-exp") && $("wc-exp").value || "").trim();
+      const label = ($("wc-label") && $("wc-label").value || "").trim();
+      if (last4.length !== 4){ toast("Oxirgi 4 raqamni kiriting"); break; }
+      const list = getSavedCards();
+      list.unshift({ brand, last4, expiry, label, isDefault: list.length === 0 });
+      saveSavedCards(list);
+      walletAddOpen = false;
+      walletSelIdx = 0;
+      openPayGuide();
+      toast("Karta qo'shildi");
+      break;
+    }
     case "about-go": openAbout(); break;
     case "deals-go": openNotifications("deals"); break;
     case "reorder": reorder(el.getAttribute("data-code")); break;
@@ -4009,6 +4202,33 @@ document.addEventListener("click", function(e){
 
   const thEl = el.closest("[data-theme]");
   if (thEl){ applyTheme(thEl.getAttribute("data-theme")); return; }
+
+  const wCard = el.closest("[data-wallet-idx]");
+  if (wCard){
+    selectWalletCard(Number(wCard.getAttribute("data-wallet-idx")) || 0);
+    return;
+  }
+  const wDef = el.closest("[data-wallet-def]");
+  if (wDef){
+    const idx = Number(wDef.getAttribute("data-wallet-def"));
+    const list = getSavedCards().map((c, j) => Object.assign({}, c, { isDefault: j === idx }));
+    saveSavedCards(list);
+    openPayGuide();
+    toast("Asosiy karta belgilandi");
+    return;
+  }
+  const wDel = el.closest("[data-wallet-del]");
+  if (wDel){
+    const idx = Number(wDel.getAttribute("data-wallet-del"));
+    const list = getSavedCards();
+    list.splice(idx, 1);
+    if (list.length && !list.some(c => c.isDefault)) list[0].isDefault = true;
+    saveSavedCards(list);
+    walletSelIdx = 0;
+    openPayGuide();
+    toast("Karta o'chirildi");
+    return;
+  }
 
   const addrDef = el.closest("[data-addr-def]");
   if (addrDef){
