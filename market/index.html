@@ -627,6 +627,9 @@ img{display:block;max-width:100%}
           <div><div class="name">SAVRIX</div><div class="sub">Market</div></div>
         </div>
         <div class="hicons">
+          <button class="ibtn" data-act="notif-go" aria-label="Bildirishnomalar">
+            <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </button>
           <button class="ibtn" data-act="fav-go" aria-label="Sevimlilar">
             <svg viewBox="0 0 24 24"><path d="M20.6 13.4 12 22l-8.6-8.6a4.9 4.9 0 0 1 6.9-6.9l1.7 1.7 1.7-1.7a4.9 4.9 0 0 1 6.9 6.9Z"/></svg>
           </button>
@@ -2459,12 +2462,21 @@ function cartStep(key, delta){
 }
 
 /* ---------------------------- checkout ---------------------------- */
+function getAddresses(){
+  try { const a = JSON.parse(lsGet("savrix_market_addresses", "[]") || "[]"); return Array.isArray(a) ? a : []; } catch(e){ return []; }
+}
+function saveAddresses(arr){ lsSet("savrix_market_addresses", JSON.stringify(arr)); }
+function defaultAddress(){
+  const addrs = getAddresses();
+  return addrs.find(a => a.isDefault) || addrs[0] || null;
+}
 function openCheckout(){
   const items = S.cart.filter(i => S.sel[i.key]);
   if (!items.length){ toast(t("cart.selectItem")); return; }
-  const savedName = lsGet("savrix_market_name", "");
-  const savedPhone = lsGet("savrix_market_phone", "");
-  const savedAddr = lsGet("savrix_market_address", "");
+  const def = defaultAddress();
+  const savedName = (def && def.name) || lsGet("savrix_market_name", "");
+  const savedPhone = (def && def.phone) || lsGet("savrix_market_phone", "");
+  const savedAddr = (def && def.address) || lsGet("savrix_market_address", "");
   S.chk = {
     keys: items.map(i => i.key),
     pay: "cash", del: "courier", busy: false, idem: {},
@@ -2476,7 +2488,14 @@ function openCheckout(){
   items.forEach(i => { (groups[i.slug] = groups[i.slug] || []).push(i); });
   const payOpts = [["cash", t("pay.cash")], ["card", t("pay.card")], ["click", t("pay.click")], ["payme", t("pay.payme")], ["transfer", t("pay.transfer")]];
   const delOpts = [["courier", t("del.courier")], ["pickup", t("del.pickup")], ["taxi", t("del.taxi")], ["post", t("del.post")]];
-  let h = '<div class="form">' +
+  const addrs = getAddresses();
+  let h = '<div class="form">';
+  if (addrs.length){
+    h += '<div class="fld"><label>Saqlangan manzillar</label><div class="fchips">' +
+      addrs.map((a, idx) => '<button type="button" class="fchip' + (a.isDefault ? ' on' : '') + '" data-pick-addr="' + idx + '">' + esc(tiny(a.name + ' · ' + a.address, 26)) + '</button>').join("") +
+    '</div></div>';
+  }
+  h +=
     '<div class="fld"><label>' + esc(t("co.name")) + '</label><div class="inp"><input id="co-name" placeholder="' + esc(t("co.namePh")) + '" value="' + esc(S.chk.name) + '" autocomplete="name"></div></div>' +
     '<div class="fld"><label>' + esc(t("co.phone")) + '</label><div class="inp"><input id="co-phone" type="tel" inputmode="tel" placeholder="+998 90 000 00 00" value="' + esc(S.chk.phone) + '" autocomplete="tel"></div>' +
       '<div class="hint">' + esc(t("co.phoneHint")) + '</div></div>' +
@@ -2690,11 +2709,59 @@ function confirmBtns(key, label){
   }
   return '<span class="two"><button class="no" style="background:#e5e7eb;color:#0f1115" data-confirm="' + key + '">' + esc(label) + '</button></span>';
 }
+function openNotifications(tab){
+  const tMode = tab || "all";
+  S.list = "notif";
+  $("list-title").textContent = t("set.notif");
+  const deals = S.all.filter(p => discountPct(p) > 0).slice(0, 6);
+  let h = '<div style="padding:12px 16px 24px">';
+  h += '<div class="fchips" style="margin-bottom:14px">' +
+    '<button class="fchip' + (tMode === "all" ? " on" : "") + '" data-notif-tab="all">Barchasi</button>' +
+    '<button class="fchip' + (tMode === "orders" ? " on" : "") + '" data-notif-tab="orders">Buyurtmalar</button>' +
+    '<button class="fchip' + (tMode === "deals" ? " on" : "") + '" data-notif-tab="deals">Chegirmalar</button>' +
+  '</div>';
+  let hasAny = false;
+  if ((tMode === "all" || tMode === "orders") && S.orders.length){
+    hasAny = true;
+    h += S.orders.slice(0, 6).map(o =>
+      '<div style="background:#fff;border:1px solid #d1d5db;border-radius:14px;padding:12px;margin-bottom:10px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
+          '<b style="font-size:13px;color:#0f1115">' + esc(o.code) + ' · ' + esc(statusLabel(o.status)) + '</b>' +
+          '<span style="font-size:10.5px;color:#9ca3af">' + dateUz(o.at) + '</span>' +
+        '</div>' +
+        '<div style="font-size:11.5px;color:#4b5563;margin-top:4px">' + esc(o.store) + ' · ' + esc(money(o.total, "UZS")) + '</div>' +
+      '</div>'
+    ).join("");
+  }
+  if ((tMode === "all" || tMode === "deals") && deals.length){
+    hasAny = true;
+    h += '<div style="background:#fff;border:1px solid #d1d5db;border-radius:14px;padding:12px;margin-bottom:10px">' +
+      '<b style="font-size:13px;color:#0f1115">Chegirmadagi mahsulotlar (' + deals.length + ')</b>' +
+      '<div style="display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px">' +
+        deals.map(p =>
+          '<button style="flex:0 0 72px;text-align:left" data-open="' + esc(p.store.slug + "~" + p.id) + '">' +
+            '<div style="width:72px;height:72px;border-radius:10px;overflow:hidden;background:#e9ebef;position:relative">' + imgTag(p.image) +
+              '<span style="position:absolute;top:4px;left:4px;background:#0f1115;color:#fff;font-size:9px;font-weight:800;padding:2px 5px;border-radius:5px">-' + discountPct(p) + '%</span>' +
+            '</div>' +
+            '<div style="font-size:10px;color:#2a2f36;font-weight:700;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(p.name) + '</div>' +
+          '</button>'
+        ).join("") +
+      '</div></div>';
+  }
+  if (!hasAny){
+    h += '<div class="empty" style="padding:30px 16px"><span class="e">' + IC.bell + '</span><b>Hozircha bildirishnoma yo\'q</b><br>Buyurtma holatlari shu yerda va @Savrixuzbot da chiqadi</div>';
+  }
+  h += '<a class="set-link" href="https://t.me/Savrixuzbot" target="_blank" rel="noopener" style="margin-top:8px"><span class="li">' + IC.telegram + '</span>' + esc(t("set.notifBot")) + '<span class="ch">›</span></a>';
+  h += '</div>';
+  $("list-body").innerHTML = h;
+  openSheet("sh-list");
+}
 function openSettings(){
   const n = profileIdentity();
   const name = lsGet("savrix_market_name", "");
   const phone = lsGet("savrix_market_phone", "");
   const addr = lsGet("savrix_market_address", "");
+  const addrs = getAddresses();
   const row = (k, v) => '<div class="set-row"><span class="k">' + esc(k) + '</span><span class="v">' + esc(v) + '</span></div>';
   $("set-body").innerHTML =
     '<div class="set-user"><div class="pav">' + (n.photo ? '<img src="' + esc(n.photo) + '" alt="" onerror="this.remove()">' : esc(n.av)) + '</div>' +
@@ -2705,6 +2772,25 @@ function openSettings(){
       '<div class="fld"><label>' + esc(t("set.phone")) + '</label><div class="inp"><input id="set-phone" type="tel" inputmode="tel" value="' + esc(phone) + '" placeholder="+998 90 000 00 00" autocomplete="tel"></div></div>' +
       '<div class="fld"><label>' + esc(t("set.address")) + '</label><div class="inp"><textarea id="set-addr" rows="2" placeholder="' + esc(t("co.addrPh")) + '">' + esc(addr) + '</textarea></div></div>' +
       '<button class="savebtn" data-act="save-profile">' + esc(t("set.save")) + '</button>' +
+    '</div>' +
+
+    '<div class="set-group"><div class="set-gh">Manzillarim (' + addrs.length + ')</div>' +
+      (addrs.length ? addrs.map((a, idx) =>
+        '<div style="border:1px solid #d1d5db;border-radius:12px;padding:10px;margin-bottom:8px;background:#f9fafb">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px">' +
+            '<b style="font-size:12.5px;color:#0f1115">' + esc(a.name) + '</b>' +
+            (a.isDefault ? '<span style="font-size:9.5px;font-weight:800;background:#0f1115;color:#fff;padding:2px 7px;border-radius:8px">Asosiy</span>' : '<button type="button" style="font-size:10.5px;font-weight:700;color:#4b5563" data-addr-def="' + idx + '">Asosiy qilish</button>') +
+          '</div>' +
+          '<div style="font-size:11.5px;color:#4b5563;margin-top:3px">' + esc(a.address) + '</div>' +
+          '<div style="font-size:11px;color:#9ca3af;margin-top:2px">' + esc(a.phone) + (a.note ? ' · ' + esc(a.note) : '') + '</div>' +
+          '<div style="display:flex;justify-content:flex-end;margin-top:6px"><button type="button" style="font-size:10.5px;font-weight:700;color:#b91c1c" data-addr-del="' + idx + '">O\'chirish</button></div>' +
+        '</div>'
+      ).join("") : '<div class="set-note" style="padding:4px 0 8px">Hali saqlangan manzil yo\'q.</div>') +
+      '<div class="fld"><label>Yangi manzil qo\'shish</label><div class="inp"><input id="new-addr-name" placeholder="Qabul qiluvchi ismi"></div></div>' +
+      '<div class="fld"><div class="inp"><input id="new-addr-line" placeholder="Shahar, tuman, ko\'cha, uy"></div></div>' +
+      '<div class="fld"><div class="inp"><input id="new-addr-phone" type="tel" inputmode="tel" placeholder="+998 90 000 00 00"></div></div>' +
+      '<div class="fld"><div class="inp"><input id="new-addr-note" placeholder="Yetkazish izohi (ixtiyoriy)"></div></div>' +
+      '<button class="savebtn" data-act="add-address">+ Manzilni saqlash</button>' +
     '</div>' +
 
     '<div class="set-group"><div class="set-gh">' + esc(t("set.lang")) + '</div>' +
@@ -2795,6 +2881,20 @@ function handleAction(act, el){
       if (S.often === null) loadOften();
       renderCart();
       break;
+    case "notif-go": openNotifications("all"); break;
+    case "add-address": {
+      const an = ($("new-addr-name").value || "").trim();
+      const al = ($("new-addr-line").value || "").trim();
+      const ap = ($("new-addr-phone").value || "").trim();
+      const ano = ($("new-addr-note").value || "").trim();
+      if (!an || !al){ toast("Ism va manzilni kiriting"); break; }
+      const list = getAddresses();
+      list.push({ name: an, address: al, phone: ap, note: ano, isDefault: list.length === 0 });
+      saveAddresses(list);
+      toast(t("set.saved"));
+      openSettings();
+      break;
+    }
     case "go-search": closeSheet(); showView("search"); break;
     case "cart-go": closeSheet(); S.cartTab = "items"; showView("cart"); renderCart(); break;
     case "scroll-grid":
@@ -2847,6 +2947,41 @@ document.addEventListener("click", function(e){
   }
   const tab = el.closest("[data-tab]");
   if (tab){ showView(tab.getAttribute("data-tab")); return; }
+
+  const notifTab = el.closest("[data-notif-tab]");
+  if (notifTab){ openNotifications(notifTab.getAttribute("data-notif-tab")); return; }
+
+  const addrDef = el.closest("[data-addr-def]");
+  if (addrDef){
+    const idx = Number(addrDef.getAttribute("data-addr-def"));
+    const list = getAddresses().map((a, i) => Object.assign({}, a, { isDefault: i === idx }));
+    saveAddresses(list);
+    openSettings();
+    return;
+  }
+  const addrDel = el.closest("[data-addr-del]");
+  if (addrDel){
+    const idx = Number(addrDel.getAttribute("data-addr-del"));
+    const list = getAddresses().filter((_, i) => i !== idx);
+    if (list.length && !list.some(a => a.isDefault)) list[0].isDefault = true;
+    saveAddresses(list);
+    openSettings();
+    return;
+  }
+  const pickAddr = el.closest("[data-pick-addr]");
+  if (pickAddr){
+    const idx = Number(pickAddr.getAttribute("data-pick-addr"));
+    const a = getAddresses()[idx];
+    if (a){
+      if ($("co-name")) $("co-name").value = a.name || "";
+      if ($("co-phone")) $("co-phone").value = a.phone || "";
+      if ($("co-addr")) $("co-addr").value = a.address || "";
+      if ($("co-note") && a.note) $("co-note").value = a.note;
+      document.querySelectorAll("[data-pick-addr]").forEach(b => b.classList.remove("on"));
+      pickAddr.classList.add("on");
+    }
+    return;
+  }
 
   const rail = el.closest("[data-rail]");
   if (rail){
