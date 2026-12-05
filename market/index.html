@@ -1,0 +1,2947 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#f3f4f6" />
+<title>SAVRIX Market — Telegram Mini App</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23fff5f8'/%3E%3Cpath d='M76 26 L57 26 C47 26 41 31 41 39 C41 47 47 51 57 51 L64 51 C74 51 80 56 80 64 C80 72 74 76 64 76 L45 76' fill='none' stroke='%23d4527a' stroke-width='13' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --acc:#0f1115; --acc-d:#0f1115; --acc-l:#9ca3af; --mint:#0f1115; --mint-d:#2a2f36;
+  --navy:#0f1115; --ink:#2a2f36; --muted:#4b5563; --line:#d1d5db; --line2:#f3f4f6;
+  --bg:#f3f4f6; --card:#fff; --danger:#dc2626; --ok:#0e8a4f; --gold:#4b5563;
+  --r:16px; --r-sm:10px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --tg-top: 0px;
+  --safe-t: max(env(safe-area-inset-top, 0px), var(--tg-top));
+  --tabh: 62px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;
+  background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased;
+  overflow:hidden; -webkit-text-size-adjust:100%;
+}
+button{font-family:inherit;border:none;background:none;cursor:pointer;color:inherit;touch-action:manipulation}
+input,textarea{font-family:inherit;border:none;outline:none;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.app{height:100%;display:flex;flex-direction:column;position:relative;overflow:hidden}
+
+/* ---------- views ---------- */
+.view{
+  position:absolute;inset:0;bottom:calc(var(--tabh) + var(--safe-b));
+  overflow-y:auto;overscroll-behavior:contain;display:none;flex-direction:column;
+  -webkit-overflow-scrolling:touch;
+}
+.view.on{display:flex}
+.view > *{flex:0 0 auto}
+.view::-webkit-scrollbar{width:0}
+.muted-sm{font-size:11.5px;color:var(--muted)}
+
+/* ---------- header ---------- */
+.hdr{
+  position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);
+  backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--line);
+  padding:calc(10px + var(--safe-t)) 16px 10px;
+}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand .mark{
+  width:32px;height:32px;border-radius:10px;background:linear-gradient(150deg,#1a2620,#0b0f0d);
+  display:grid;place-items:center;box-shadow:0 4px 12px -4px rgba(15,17,21,.55);flex:0 0 32px;
+}
+.brand .mark svg{width:20px;height:20px}
+.brand .name{font-size:19px;font-weight:800;letter-spacing:-.6px;color:var(--navy);line-height:1.1}
+.brand .sub{font-size:9.5px;font-weight:700;color:var(--acc);letter-spacing:1.6px;text-transform:uppercase;margin-top:2px}
+.hicons{display:flex;align-items:center;gap:6px}
+.ibtn{
+  width:36px;height:36px;border-radius:11px;display:grid;place-items:center;position:relative;color:#4b5563;
+}
+.ibtn:active{background:#e5e7eb}
+.ibtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ibtn .badge{
+  position:absolute;top:1px;right:1px;min-width:17px;height:17px;padding:0 4px;
+  background:var(--danger);color:#fff;font-size:10px;font-weight:800;border-radius:9px;
+  display:none;place-items:center;border:2px solid #fff;
+}
+.ibtn .badge.on{display:grid}
+.round{
+  width:36px;height:36px;border-radius:50%;background:var(--line2);display:grid;place-items:center;flex:0 0 36px;
+}
+.round svg{width:19px;height:19px;stroke:#4b5563;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.round:active{background:#e9ebef}
+
+/* ---------- search bar ---------- */
+.search{
+  display:flex;align-items:center;gap:8px;background:var(--line2);
+  border-radius:13px;padding:9px 11px;border:1.5px solid transparent;transition:border-color .18s, background .18s;
+}
+.search:focus-within{background:#fff;border-color:var(--acc-l)}
+.search > svg.mag{width:17px;height:17px;flex:0 0 17px;stroke:#9ca3af;fill:none;stroke-width:2.1;stroke-linecap:round}
+.search input{flex:1;font-size:15px;color:var(--ink);min-width:0;line-height:1.25;padding:2px 0}
+.search input::placeholder{color:#9ca3af}
+.search .clr{display:none;width:18px;height:18px;border-radius:50%;background:#d1d5db;color:#fff;font-size:12px;font-weight:800;place-items:center;flex:0 0 18px;line-height:1}
+.search .clr.on{display:grid}
+.search .sibtn{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;flex:0 0 29px;color:#4b5563}
+.search .sibtn:active{background:#e9ebef}
+.search .sibtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.search .sibtn.ai{color:var(--acc-d)}
+
+/* ---------- category chips ---------- */
+.cats{display:flex;gap:9px;padding:12px 16px 4px;overflow-x:auto;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.chip{
+  display:flex;flex-direction:column;align-items:center;gap:5px;min-width:62px;padding:8px 6px;
+  border-radius:13px;background:#fff;border:1.5px solid var(--line);flex:0 0 auto;transition:.16s;
+}
+.chip .ci{font-size:0;line-height:1}
+.chip .ci svg{width:22px;height:22px;fill:none;stroke:#4b5563;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.chip .cl{font-size:10.5px;font-weight:600;color:#4b5563;white-space:nowrap;max-width:72px;overflow:hidden;text-overflow:ellipsis}
+.chip:active{transform:scale(.96)}
+.chip.on{background:var(--acc);border-color:var(--acc);box-shadow:0 6px 16px -8px rgba(15,17,21,.9)}
+.chip.on .cl{color:#fff}
+.chip.on .ci svg{stroke:#fff}
+
+/* ---------- banner ---------- */
+.banner{
+  margin:14px 16px 0;border-radius:18px;overflow:hidden;position:relative;
+  background:linear-gradient(120deg,#0f1115 0%,#2a2f36 55%,#4b5563 100%);
+  color:#fff;padding:18px;min-height:132px;display:flex;flex-direction:column;justify-content:center;
+  box-shadow:0 14px 30px -16px rgba(15,17,21,.45);
+}
+.banner .slide{display:none;flex-direction:column;justify-content:center;flex:1}
+.banner .slide.on{display:flex}
+.banner img{
+  position:absolute;right:-18px;bottom:-14px;width:146px;height:146px;object-fit:cover;border-radius:50%;
+  opacity:.8;mask-image:radial-gradient(circle,#000 55%,transparent 72%);
+  -webkit-mask-image:radial-gradient(circle,#000 55%,transparent 72%);
+}
+.banner h2{font-size:17px;font-weight:800;line-height:1.34;letter-spacing:-.4px;margin-bottom:6px;max-width:64%;position:relative;z-index:2}
+.banner p{font-size:11.5px;color:#d1d5db;margin-bottom:12px;max-width:60%;position:relative;z-index:2;line-height:1.45}
+.banner .bbtn{
+  align-self:flex-start;background:#fff;color:#0f1115;font-size:12px;font-weight:800;
+  padding:8px 15px;border-radius:20px;position:relative;z-index:2;
+}
+.banner .bbtn:active{transform:scale(.97)}
+.banner .dots{display:flex;gap:5px;margin-top:12px;position:relative;z-index:2}
+.banner .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.42);transition:.2s}
+.banner .dots i.on{width:16px;border-radius:3px;background:#fff}
+
+/* ---------- quick bar ---------- */
+.qbar{display:flex;gap:2px;padding:14px 8px 2px;overflow-x:auto;scrollbar-width:none}
+.qbar::-webkit-scrollbar{display:none}
+.qbar button{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:2px 7px;width:68px}
+.qbar .qi{width:46px;height:46px;border-radius:14px;background:#e5e7eb;display:grid;place-items:center;transition:.16s}
+.qbar .qi svg{width:22px;height:22px;fill:none;stroke:#2a2f36;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.qbar button.on .qi{background:var(--acc)}
+.qbar button.on .qi svg{stroke:#fff}
+.qbar button.on span{color:var(--acc-d);font-weight:800}
+.qbar span{font-size:9.5px;font-weight:600;color:#4b5563;text-align:center;line-height:1.2;white-space:nowrap}
+
+/* ---------- sections ---------- */
+.sec{padding:20px 16px 0}
+.sech{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;gap:8px}
+.sech h3{font-size:16px;font-weight:800;letter-spacing:-.35px;color:var(--navy);display:flex;align-items:center;gap:5px;min-width:0}
+.sech .more{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.hicon{display:inline-flex;align-items:center;margin-right:2px}
+.hicon svg{width:17px;height:17px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- stores ---------- */
+.stores{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.stores::-webkit-scrollbar{display:none}
+.store{
+  flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;
+  min-width:150px;display:flex;align-items:center;gap:9px;
+}
+.store .sav{
+  width:34px;height:34px;border-radius:50%;flex:0 0 34px;display:grid;place-items:center;color:#fff;
+  font-weight:800;font-size:13px;background:linear-gradient(135deg,#4b5563,#0f1115);overflow:hidden;
+}
+.store .sav img{width:100%;height:100%;object-fit:cover}
+.store .si{min-width:0}
+.store .sn{font-size:12.5px;font-weight:700;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:128px}
+.store .sr{font-size:10.5px;color:var(--muted);margin-top:3px}
+
+/* ---------- horizontal product row ---------- */
+.hrow{display:flex;gap:10px;overflow-x:auto;padding:0 16px 6px;scrollbar-width:none}
+.hrow::-webkit-scrollbar{display:none}
+.hcard{flex:0 0 130px;background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;text-align:left;position:relative}
+.hcard .himg{height:112px;background:#e9ebef;overflow:hidden;position:relative}
+.hcard .himg img{width:100%;height:100%;object-fit:cover}
+.hcard .hdisc{position:absolute;top:6px;left:6px;background:var(--acc);color:#fff;font-size:9.5px;font-weight:800;padding:2px 5px;border-radius:5px;z-index:2}
+.hcard .hb{padding:8px 9px 10px}
+.hcard .hn{font-size:11px;font-weight:600;color:#2a2f36;line-height:1.3;margin-bottom:5px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:28px}
+.hcard .hs{display:flex;align-items:center;gap:3px;font-size:9px;color:var(--muted);margin-bottom:5px}
+.hcard .hs b{color:var(--gold);font-size:9px}
+.hcard .hpl{display:flex;align-items:baseline;gap:3px;white-space:nowrap;overflow:hidden}
+.hcard .hp{font-size:12px;font-weight:800;color:var(--ink);letter-spacing:-.4px;white-space:nowrap}
+.hcard .ho{font-size:8.5px;color:#9ca3af;text-decoration:line-through;font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.hcard:active{transform:scale(.985)}
+
+/* ---------- product grid ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 16px 28px;align-content:start}
+.pcard{
+  background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line);position:relative;
+  display:flex;flex-direction:column;transition:transform .15s;
+}
+.pcard:active{transform:scale(.985)}
+.pimg{position:relative;aspect-ratio:1/1;background:#e9ebef;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.ph{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(140deg,#e5e7eb,#eef0f3)}
+.ph span{font-size:20px;font-weight:900;letter-spacing:-1px;color:#9ca3af}
+.disc{
+  position:absolute;top:8px;left:8px;background:var(--acc);color:#fff;font-size:10.5px;font-weight:800;
+  padding:3px 7px;border-radius:7px;box-shadow:0 3px 8px -3px rgba(15,17,21,.8);z-index:2;
+}
+.fav{
+  position:absolute;top:7px;right:7px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.92);
+  display:grid;place-items:center;backdrop-filter:blur(4px);z-index:3;transition:.15s;
+}
+.fav svg{width:15px;height:15px;fill:none;stroke:#4b5563;stroke-width:2}
+.fav.on svg{fill:#dc2626;stroke:#dc2626}
+.fav:active{transform:scale(.9)}
+.addbtn{
+  position:absolute;right:8px;background:#fff;border:1.5px solid #fff;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;box-shadow:0 6px 14px -6px rgba(15,17,21,.45);z-index:3;color:var(--acc-d);
+}
+.addbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.addbtn:active{transform:scale(.92);background:#2a2f36;border-color:#2a2f36;color:#fff}
+.pinfo{padding:9px 10px 12px;display:flex;flex-direction:column;flex:1}
+.pname{font-size:12.5px;font-weight:600;line-height:1.32;color:#2a2f36;margin-bottom:6px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:33px}
+.pmeta{display:flex;align-items:center;gap:4px;font-size:10.5px;color:var(--muted);margin-bottom:7px;min-height:14px}
+.pmeta .st{color:var(--gold);font-size:10px}
+.pline{display:flex;align-items:baseline;gap:4px;flex-wrap:nowrap;margin-top:auto;min-width:0}
+.pprice{font-size:14.5px;font-weight:800;letter-spacing:-.5px;color:var(--ink);white-space:nowrap}
+.pold{font-size:9.5px;color:#9ca3af;text-decoration:line-through;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pstock{font-size:9.5px;font-weight:700;color:var(--ok);margin-top:5px}
+.pstock.low{color:#4b5563}
+.pstock.out{color:#b91c1c}
+
+/* ---------- empty / error / skeleton ---------- */
+.empty{padding:56px 28px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+.empty .e{font-size:0;display:block;margin-bottom:12px;line-height:0}
+.empty .e svg{width:38px;height:38px;fill:none;stroke:#9ca3af;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.empty b{color:var(--navy);font-weight:800}
+.errbox{margin:20px 16px;padding:16px;border-radius:14px;background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d;font-size:12.5px;line-height:1.6}
+.errbox b{display:block;font-size:13.5px;margin-bottom:4px;color:#7f1d1d}
+.errbox button{margin-top:10px;background:var(--acc);color:#fff;font-size:12px;font-weight:800;padding:9px 16px;border-radius:10px}
+.sk{border-radius:14px;background:linear-gradient(100deg,#e9ebef 30%,#f9fafb 50%,#e9ebef 70%);background-size:220% 100%;animation:sh 1.2s infinite linear}
+@keyframes sh{0%{background-position:120% 0}100%{background-position:-40% 0}}
+.skelgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 16px 24px}
+.skelgrid .skc{height:214px}
+.skelrow{height:172px;width:130px;border-radius:13px;flex:0 0 130px}
+
+/* ---------- search view ---------- */
+.sbody{padding:16px 16px 28px;background:transparent;flex:1}
+.srow-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
+.srow-h b{font-size:14px;font-weight:800;color:var(--navy);letter-spacing:-.3px}
+.srow-h span{font-size:11px;color:var(--acc-d);font-weight:700}
+.snote{font-size:10px;color:#9ca3af;margin:-5px 0 11px}
+.schips{display:flex;flex-wrap:wrap;gap:7px;min-height:32px}
+.schip{background:#fff;border:1px solid var(--line);border-radius:20px;padding:7px 13px;font-size:11.5px;font-weight:600;color:#2a2f36}
+.schip:active{background:#e9ebef}
+.bgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 6px}
+.bcell{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.bcell .bimg{width:100%;aspect-ratio:1/1;border-radius:10px;background:#f3f4f6;overflow:hidden;display:grid;place-items:center;position:relative}
+.bcell .bimg img{width:100%;height:100%;object-fit:cover}
+.bcell .bnum{position:absolute;top:0;left:0;background:rgba(15,17,21,.78);color:#fff;font-size:8px;font-weight:800;padding:1px 4px;border-radius:8px 0 6px 0;z-index:2}
+.bcell .bnm{font-size:8.5px;color:#4b5563;text-align:center;line-height:1.2;font-weight:600;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%}
+.ai-bubble{display:flex;gap:9px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin-bottom:14px}
+.ai-bubble .ico{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,#4b5563,#0f1115);display:grid;place-items:center;flex:0 0 26px}
+.ai-bubble .ico svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ai-bubble p{font-size:12.5px;line-height:1.55;color:#2a2f36}
+.imgq{display:flex;gap:11px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:14px;align-items:center}
+.imgq .th{width:62px;height:62px;border-radius:11px;overflow:hidden;background:#e9ebef;flex:0 0 62px}
+.imgq .th img{width:100%;height:100%;object-fit:cover}
+.imgq .ib{flex:1;min-width:0}
+.imgq .ib b{display:block;font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.imgq .ib span{font-size:11px;color:var(--muted);line-height:1.45;display:block}
+.imgq .x{width:26px;height:26px;border-radius:50%;background:var(--line2);display:grid;place-items:center;flex:0 0 26px;color:#4b5563;font-size:14px;font-weight:700}
+
+/* ---------- category 2-pane ---------- */
+.catwrap{display:flex;flex:1;min-height:0}
+.catrail{width:100px;flex:0 0 100px;background:#f3f4f6;overflow-y:auto;scrollbar-width:none}
+.catrail::-webkit-scrollbar{width:0}
+.catrail button{
+  display:block;width:100%;padding:15px 8px 15px 11px;text-align:left;font-size:11.5px;font-weight:600;
+  color:#4b5563;line-height:1.3;border-left:3px solid transparent;
+}
+.catrail button.on{background:#fff;color:var(--navy);font-weight:800;border-left-color:var(--acc)}
+.catpane{flex:1;min-width:0;overflow-y:auto;padding:14px 14px 24px;background:#fff}
+.catpane::-webkit-scrollbar{width:0}
+.cp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px}
+.cp-head b{font-size:14.5px;font-weight:800;color:var(--navy);letter-spacing:-.3px}
+.cp-head span{font-size:11px;color:var(--acc-d);font-weight:700;white-space:nowrap}
+.cp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px 8px}
+.cp-item{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;min-width:0}
+.cp-item:active{opacity:.6}
+.cp-ic{width:100%;aspect-ratio:1/1;border-radius:14px;background:#f3f4f6;display:grid;place-items:center;overflow:hidden}
+.cp-ic img{width:100%;height:100%;object-fit:cover}
+.cp-ic svg{width:26px;height:26px;fill:none;stroke:#9ca3af;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cp-item span{font-size:10.5px;font-weight:600;color:#2a2f36;line-height:1.28;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cp-sub{display:inline-flex;align-items:center;gap:5px;background:#f3f4f6;border:1px solid var(--line);
+  border-radius:20px;padding:6px 12px;font-size:10.5px;font-weight:700;color:#4b5563;margin-bottom:14px}
+.cp-sub.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.cp-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px;margin-top:6px}
+.cp-p{display:flex;flex-direction:column;gap:5px;text-align:left;min-width:0}
+.cp-p .im{width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#e9ebef;position:relative}
+.cp-p .im img{width:100%;height:100%;object-fit:cover}
+.cp-p .nm{font-size:9.5px;font-weight:600;color:#2a2f36;line-height:1.25;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cp-p .pr{font-size:10.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp-sec{margin-top:18px;font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+
+/* ---------- profile ---------- */
+.pwho{display:flex;align-items:center;gap:13px;padding:2px 0 16px}
+.pav{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#4b5563,#0f1115);display:grid;place-items:center;
+  color:#fff;font-weight:800;font-size:19px;flex:0 0 58px;box-shadow:0 6px 18px -8px rgba(15,17,21,.8);overflow:hidden}
+.pav img{width:100%;height:100%;object-fit:cover}
+.pwho-t{min-width:0}
+.pwho-t b{display:block;font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.4px;margin-bottom:3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pwho-t span{font-size:12px;color:var(--muted)}
+.pbody2{padding:14px 16px 22px;background:var(--bg);flex:1}
+.pcard3{background:#fff;border-radius:16px;padding:14px;margin-bottom:11px;box-shadow:0 2px 10px -6px rgba(15,17,21,.14)}
+.pstats{display:flex}
+.pstats div{flex:1;text-align:center}
+.pstats div+div{border-left:1px solid var(--line)}
+.pstats span{display:block;font-size:10.5px;color:var(--muted);margin-bottom:4px}
+.pstats b{font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-.4px}
+.picons{display:flex;padding:12px 4px}
+.picon{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
+.picon:active{opacity:.6}
+.pib{width:44px;height:44px;border-radius:14px;background:#e5e7eb;display:grid;place-items:center}
+.pib svg{width:22px;height:22px;fill:none;stroke:#2a2f36;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.picon span{font-size:9px;font-weight:600;color:#4b5563;text-align:center;line-height:1.2;white-space:normal;word-break:break-word;padding:0 2px}
+.psec{margin-bottom:12px}
+.psech{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 9px}
+.psech b{font-size:14.5px;font-weight:800;color:var(--navy);letter-spacing:-.35px}
+.psech span{font-size:11.5px;font-weight:600;color:var(--acc-d)}
+.ocard{background:#fff;border-radius:14px;padding:12px 13px;margin-bottom:9px;border:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ocard:active{background:#fafafa}
+.ocard .lt{min-width:0}
+.ocard .lt b{display:block;font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:.2px}
+.ocard .lt span{font-size:10.5px;color:var(--muted);display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ocard .rt{text-align:right;flex:0 0 auto}
+.ocard .rt b{display:block;font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+.ocard .rt em{display:inline-block;font-style:normal;font-size:9.5px;font-weight:800;color:var(--acc-d);background:#e5e7eb;border-radius:20px;padding:2px 7px;margin-top:4px}
+.plist{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px -6px rgba(15,17,21,.14)}
+.prow{display:flex;align-items:center;gap:12px;padding:14px 15px;font-size:13px;font-weight:600;color:#2a2f36;border-bottom:1px solid var(--line2);width:100%;text-align:left;text-decoration:none}
+.prow:last-child{border-bottom:none}
+.prow:active{background:#fafafa}
+.prow .pi{width:26px;height:26px;display:grid;place-items:center;flex:0 0 26px}
+.prow .pi svg{width:20px;height:20px;fill:none;stroke:var(--acc-d);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.prow .ch{margin-left:auto;color:#9ca3af;font-size:16px}
+.pfoot{text-align:center;font-size:10.5px;color:#9ca3af;line-height:1.6;margin-top:16px;padding-bottom:8px}
+
+/* ---------- cart ---------- */
+.ctabs{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;margin-bottom:-10px;margin-top:2px}
+.ctabs::-webkit-scrollbar{display:none}
+.ctab{flex:0 0 auto;padding:2px 0 10px;font-size:12.5px;font-weight:700;color:var(--muted);border-bottom:2.5px solid transparent;white-space:nowrap}
+.ctab.on{color:var(--navy);border-bottom-color:var(--acc)}
+.cart-body{padding:14px 16px 96px;flex:1}
+.cart-store{display:flex;align-items:center;gap:7px;padding:6px 2px 9px}
+.cart-store svg{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cart-store b{font-size:12.5px;font-weight:800;color:var(--navy)}
+.cart-store span{font-size:10.5px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.selrow{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 12px;gap:10px}
+.selall{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#2a2f36}
+.delsel{font-size:11.5px;font-weight:700;color:#b91c1c}
+.chk{width:21px;height:21px;border-radius:6px;border:1.5px solid #d1d5db;display:grid;place-items:center;flex:0 0 21px;background:#fff;position:relative}
+.chk input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chk.on{background:var(--acc);border-color:var(--acc)}
+.chk.on::after{content:"";width:10px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.cit{display:flex;gap:11px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px}
+.cit .cimg{width:72px;height:72px;border-radius:11px;overflow:hidden;background:#e9ebef;flex:0 0 72px}
+.cit .cimg img{width:100%;height:100%;object-fit:cover}
+.cit .cb{flex:1;min-width:0}
+.cit .cn{font-size:12.5px;font-weight:700;line-height:1.3;color:#2a2f36;margin-bottom:3px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cit .cv{font-size:10.5px;color:var(--muted);margin-bottom:6px}
+.cit .crow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+.qty{display:flex;align-items:center;border:1px solid #d1d5db;border-radius:9px;overflow:hidden;flex:0 0 auto}
+.qty button{width:28px;height:28px;display:grid;place-items:center;font-size:16px;font-weight:600;color:#4b5563;line-height:1}
+.qty button:active{background:#e5e7eb}
+.qty span{min-width:26px;text-align:center;font-size:12px;font-weight:800}
+.cit .cp{font-size:13px;font-weight:800;letter-spacing:-.3px;white-space:nowrap}
+.cx{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#9ca3af;font-size:15px;flex:0 0 24px}
+.cx:active{background:#e5e7eb}
+.cwarn{display:flex;align-items:center;gap:7px;background:#f3f4f6;border:1px solid #d1d5db;color:#4b5563;border-radius:12px;padding:10px 12px;font-size:11px;line-height:1.45;margin-bottom:12px}
+.cwarn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;flex:0 0 15px}
+.checkbar{
+  position:absolute;left:0;right:0;bottom:calc(var(--tabh) + var(--safe-b));background:#fff;
+  border-top:1px solid var(--line);padding:10px 14px;z-index:45;display:none;box-shadow:0 -8px 24px -18px rgba(15,17,21,.45);
+}
+.checkbar.on{display:block}
+.cbtn{
+  width:100%;height:50px;border-radius:14px;background:#0f1115;color:#fff;font-size:14px;font-weight:800;
+  display:grid;place-items:center;box-shadow:0 10px 22px -12px rgba(15,17,21,.75);letter-spacing:-.2px;
+}
+.cbtn:disabled{background:#e5e7eb;color:#9ca3af;box-shadow:none}
+.cbtn:active:not(:disabled){background:var(--mint-d)}
+.cart-note{font-size:10.5px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.5}
+.often-item{display:flex;gap:11px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px;align-items:center}
+.often-item .cimg{width:64px;height:64px;border-radius:11px;overflow:hidden;background:#e9ebef;flex:0 0 64px}
+.often-item .cimg img{width:100%;height:100%;object-fit:cover}
+.often-item .ob{flex:1;min-width:0}
+.often-item .on1{font-size:12px;font-weight:700;color:#2a2f36;line-height:1.3;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.often-item .op{font-size:12.5px;font-weight:800;margin-top:4px;color:var(--ink)}
+.often-item .oadd{background:#e5e7eb;color:var(--acc-d);font-size:11px;font-weight:800;padding:8px 11px;border-radius:10px;flex:0 0 auto}
+
+/* ---------- sheet ---------- */
+.sheet{
+  position:absolute;inset:0;background:var(--bg);z-index:80;display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .26s cubic-bezier(.32,.72,0,1);visibility:hidden;
+}
+.sheet.on{transform:translateX(0);visibility:visible}
+.sh-head{
+  display:flex;align-items:center;gap:10px;padding:calc(10px + var(--safe-t)) 14px 10px;border-bottom:1px solid var(--line);
+  flex:0 0 auto;background:#fff;position:sticky;top:0;z-index:5;
+}
+.sh-head .t{font-size:15px;font-weight:800;letter-spacing:-.3px;color:var(--navy);flex:1;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:18px;background:var(--bg)}
+#prod-body{padding-bottom:100px}
+.sh-body::-webkit-scrollbar{width:0}
+.sh-body.white{background:#fff}
+.sh-foot{flex:0 0 auto;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + var(--safe-b))}
+
+/* ---------- product detail ---------- */
+.gal{position:relative;background:#e9ebef;aspect-ratio:1/1}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal .cnt{position:absolute;bottom:10px;right:10px;background:rgba(15,23,42,.62);color:#fff;font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:20px}
+.thumbs{display:flex;gap:8px;padding:10px 16px 0;overflow-x:auto;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs .th{width:52px;height:52px;border-radius:11px;overflow:hidden;background:#e9ebef;border:2px solid transparent;flex:0 0 52px}
+.thumbs .th.on{border-color:var(--acc)}
+.thumbs .th img{width:100%;height:100%;object-fit:cover}
+.detail{padding:16px}
+.detail .dn{font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1.3;color:var(--navy);margin-bottom:6px}
+.detail .dsub{font-size:12px;color:var(--muted);margin-bottom:11px;line-height:1.55}
+.dmeta{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin-bottom:14px;flex-wrap:wrap}
+.dmeta .st{color:var(--gold);font-weight:700}
+.dmeta .sep{width:1px;height:11px;background:#d1d5db}
+.dprice{display:flex;align-items:baseline;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.dprice .p{font-size:26px;font-weight:800;letter-spacing:-1px;color:var(--ink)}
+.dprice .o{font-size:13px;color:#9ca3af;text-decoration:line-through}
+.dprice .d{margin-left:auto;background:#e5e7eb;color:var(--acc-d);font-size:12px;font-weight:800;padding:4px 9px;border-radius:8px}
+.stock{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--ok)}
+.stock.low{color:#4b5563}
+.stock.out{color:#b91c1c}
+.stock svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.opt{margin-top:16px}
+.opt .ol{font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:9px}
+.opt .ol b{font-weight:600;color:var(--muted);font-size:11.5px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.ochip{display:inline-flex;align-items:center;gap:6px;min-width:44px;justify-content:center;padding:9px 12px;border-radius:10px;
+  border:1.5px solid var(--line);font-size:12.5px;font-weight:700;color:#4b5563;background:#fff}
+.ochip .dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.ochip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.seller{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin-top:16px;background:#fff}
+.seller .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#4b5563,#0f1115);display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;flex:0 0 34px}
+.seller .si{flex:1;min-width:0}
+.seller .si b{display:block;font-size:12.5px;font-weight:800;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seller .si span{font-size:10.5px;color:var(--muted)}
+.row2{display:flex;gap:9px;margin-top:9px}
+.row2 .b{flex:1;border:1px solid var(--line);border-radius:12px;padding:10px 11px;background:#fff}
+.row2 .b .k{font-size:10px;color:var(--muted);margin-bottom:3px}
+.row2 .b .v{font-size:11px;font-weight:700;color:#2a2f36;line-height:1.4}
+.rev{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.rev .rh{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+.rev .rh b{font-size:13.5px;font-weight:800;color:var(--navy)}
+.rev .rh span{font-size:11.5px;color:var(--muted)}
+.rc{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px;background:#fff}
+.rc .rch{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.rc .rch .ra{width:24px;height:24px;border-radius:50%;background:#e5e7eb;display:grid;place-items:center;font-size:10px;font-weight:800;color:#4b5563}
+.rc .rch .rn{font-size:11.5px;font-weight:700;color:#2a2f36}
+.rc .rch .rs{margin-left:auto;font-size:10px;color:var(--gold)}
+.rc p{font-size:11.5px;line-height:1.55;color:#4b5563}
+.cta{display:flex;gap:9px;align-items:center}
+.cta .f{width:48px;height:48px;border-radius:13px;border:1.5px solid var(--line);display:grid;place-items:center;flex:0 0 48px}
+.cta .f svg{width:21px;height:21px;fill:none;stroke:#4b5563;stroke-width:2}
+.cta .f.on svg{fill:#dc2626;stroke:#dc2626}
+.cta .b1{flex:1;height:48px;border-radius:13px;background:#e5e7eb;color:var(--navy);font-size:12.5px;font-weight:800;display:grid;place-items:center}
+.cta .b2{flex:1.05;height:48px;border-radius:13px;background:var(--mint);color:#ffffff;font-size:13px;font-weight:800;display:grid;place-items:center;box-shadow:0 8px 20px -10px rgba(15,17,21,.95)}
+.cta .b2:active{background:var(--mint-d)}
+.cta button:disabled{opacity:.5;box-shadow:none}
+
+/* ---------- checkout form ---------- */
+.form{padding:16px}
+.fld{margin-bottom:13px}
+.fld label{display:block;font-size:11.5px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.fld .inp{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;display:flex;align-items:center;gap:8px}
+.fld .inp:focus-within{border-color:var(--acc-l)}
+.fld input,.fld textarea{width:100%;font-size:15px;color:var(--ink);line-height:1.35;resize:none}
+.fld input::placeholder,.fld textarea::placeholder{color:#9ca3af;font-size:14px}
+.fld .hint{font-size:10px;color:#9ca3af;margin-top:5px;line-height:1.4}
+.fchips{display:flex;gap:7px;flex-wrap:wrap}
+.fchip{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:8px 13px;font-size:11.5px;font-weight:700;color:#4b5563}
+.fchip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.cgroup{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:11px}
+.cgroup .gh{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;gap:8px}
+.cgroup .gh b{font-size:12px;font-weight:800;color:var(--navy)}
+.cgroup .gh span{font-size:11px;color:var(--muted);white-space:nowrap}
+.cline{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:#4b5563;padding:5px 0}
+.cline b{color:var(--ink);font-weight:700;white-space:nowrap}
+.cline .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.totalcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.totalcard .tr{display:flex;justify-content:space-between;font-size:12px;color:#4b5563;margin-bottom:8px}
+.totalcard .tr.total{border-top:1px solid var(--line);padding-top:11px;margin-bottom:0;font-size:13px;font-weight:800;color:var(--ink)}
+.totalcard .tr.total b{font-size:18px;letter-spacing:-.6px}
+.paynote{display:flex;gap:6px;font-size:10.5px;color:var(--muted);line-height:1.55;margin-top:10px}
+.paynote svg{width:13px;height:13px;flex:0 0 13px;stroke:currentColor;fill:none;stroke-width:1.9;margin-top:1px}
+
+/* ---------- success ---------- */
+.done{padding:44px 24px 30px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.done .ck{width:76px;height:76px;border-radius:50%;background:#e5e7eb;display:grid;place-items:center;margin-bottom:16px}
+.done .ck svg{width:36px;height:36px;stroke:var(--acc);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.done h3{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;letter-spacing:-.4px}
+.done p{font-size:12.5px;color:var(--muted);line-height:1.65;margin-bottom:4px}
+.ocodes{width:100%;margin:16px 0 6px}
+.ocode{background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 13px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px}
+.ocode .sn{font-size:11.5px;color:var(--muted);text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ocode .cd{font-size:13px;font-weight:800;color:var(--acc-d);letter-spacing:.4px;white-space:nowrap}
+.failbox{width:100%;background:#fef2f2;border:1px solid #fecaca;border-radius:13px;padding:11px 13px;font-size:11.5px;color:#7f1d1d;line-height:1.55;text-align:left;margin-bottom:9px}
+.done .bb{background:var(--mint);color:#ffffff;font-size:13px;font-weight:800;padding:13px 26px;border-radius:13px;margin-top:14px;width:100%}
+.done .b2b{font-size:12px;font-weight:700;color:var(--acc-d);margin-top:12px}
+
+/* ---------- settings ---------- */
+.set-user{display:flex;align-items:center;gap:12px;padding:16px}
+.set-user .pav{width:52px;height:52px;flex:0 0 52px;font-size:17px}
+.set-user b{display:block;font-size:15px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.set-user span{font-size:11.5px;color:var(--muted)}
+.set-group{border-top:8px solid var(--line2);padding:14px 16px 6px;background:#fff}
+.set-gh{font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:8px;letter-spacing:-.2px}
+.set-row{display:flex;align-items:center;gap:8px;padding:10px 0;font-size:12.5px;border-bottom:1px solid var(--line2)}
+.set-row:last-child{border-bottom:none}
+.set-row .k{color:var(--muted);width:104px;flex:0 0 104px;font-size:12px}
+.set-row .v{color:#2a2f36;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.set-row .v.muted{color:#9ca3af;font-weight:500}
+.set-link{display:flex;align-items:center;gap:11px;padding:13px 0;font-size:13px;font-weight:600;color:#2a2f36;border-bottom:1px solid var(--line2);width:100%;text-align:left;text-decoration:none}
+.set-link:last-child{border-bottom:none}
+.set-link .li{width:24px;height:24px;display:grid;place-items:center;flex:0 0 24px}
+.set-link .li svg{width:19px;height:19px;fill:none;stroke:var(--acc-d);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.set-link .ch{margin-left:auto;color:#9ca3af;font-size:16px}
+.set-link.danger{color:#b91c1c}
+.set-link.danger .li svg{stroke:#b91c1c}
+.set-note{font-size:11px;color:#9ca3af;line-height:1.6;padding:2px 0 14px}
+.two{display:inline-flex;gap:6px;margin-left:auto}
+.two button{font-size:10.5px;font-weight:800;padding:6px 10px;border-radius:8px}
+.two .no{background:#e5e7eb;color:#4b5563}
+.two .yes{background:#fee2e2;color:#991b1b}
+.set-foot{border-top:8px solid var(--line2);padding:14px 16px 26px;background:#fff}
+
+/* ---------- profile extras ---------- */
+.shopcard{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-bottom:11px;
+  background:linear-gradient(115deg,#0f1115 0%,#2a2f36 62%,#4b5563 100%);border-radius:16px;padding:16px;color:#fff;
+  box-shadow:0 14px 28px -20px rgba(15,17,21,.95);
+}
+.shopcard:active{transform:scale(.99)}
+.shopcard .sc-t{flex:1;min-width:0}
+.shopcard b{display:block;font-size:14px;font-weight:800;letter-spacing:-.2px;margin-bottom:4px}
+.shopcard span{display:block;font-size:10.5px;color:#d1d5db;line-height:1.45}
+.shopcard .sc-b{background:#fff;color:#0f1115;font-size:11px;font-weight:800;padding:8px 12px;border-radius:18px;flex:0 0 auto}
+.langs{display:flex;gap:5px;margin-left:auto}
+.langchip{font-size:10.5px;font-weight:800;padding:5px 9px;border-radius:8px;background:#f3f4f6;color:#4b5563;border:1px solid #d1d5db}
+.langchip.on{background:#0f1115;border-color:#0f1115;color:#fff}
+.savebtn{width:100%;height:44px;border-radius:12px;background:#0f1115;color:#fff;font-size:13px;font-weight:800;margin:2px 0 12px}
+.savebtn:active{background:#2a2f36}
+
+/* ---------- tabbar ---------- */
+.tabbar{
+  position:absolute;left:0;right:0;bottom:0;height:calc(var(--tabh) + var(--safe-b));padding-bottom:var(--safe-b);
+  background:rgba(255,255,255,.98);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+  display:flex;z-index:60;
+}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#9ca3af;position:relative}
+.tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.tab span{font-size:9.5px;font-weight:700;letter-spacing:-.1px}
+.tab.on{color:var(--acc)}
+.tab.on::after{content:"";position:absolute;top:0;width:20px;height:3px;border-radius:0 0 3px 3px;background:var(--acc)}
+.tab .tb{position:absolute;top:7px;right:calc(50% - 22px);min-width:16px;height:16px;padding:0 4px;background:var(--danger);color:#fff;
+  font-size:9.5px;font-weight:800;border-radius:8px;display:none;place-items:center;border:2px solid #fff}
+.tab .tb.on{display:grid}
+
+/* ---------- toast ---------- */
+.toast{
+  position:absolute;left:50%;bottom:calc(var(--tabh) + 96px + var(--safe-b));transform:translate(-50%,14px);
+  background:#0f1115;color:#fff;font-size:12.5px;font-weight:600;padding:10px 16px;border-radius:22px;
+  opacity:0;pointer-events:none;transition:.24s;z-index:300;white-space:nowrap;max-width:88%;overflow:hidden;text-overflow:ellipsis;
+  box-shadow:0 12px 30px -12px rgba(15,17,21,.55);
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= HOME ================= -->
+  <section class="view on" id="v-home">
+    <div class="hdr">
+      <div class="topbar">
+        <div class="brand">
+          <div class="mark"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mkG" x1="0" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#63eda1"/><stop offset=".5" stop-color="#1ec96f"/><stop offset="1" stop-color="#0a9350"/></linearGradient></defs><path d="M78 22 L56 22 C45 22 38 28 38 37 C38 46 45 51 56 51 L64 51 C75 51 82 57 82 66 C82 75 75 79 64 79 L42 79" fill="none" stroke="url(#mkG)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><div class="name">SAVRIX</div><div class="sub">Market</div></div>
+        </div>
+        <div class="hicons">
+          <button class="ibtn" data-act="fav-go" aria-label="Sevimlilar">
+            <svg viewBox="0 0 24 24"><path d="M20.6 13.4 12 22l-8.6-8.6a4.9 4.9 0 0 1 6.9-6.9l1.7 1.7 1.7-1.7a4.9 4.9 0 0 1 6.9 6.9Z"/></svg>
+          </button>
+          <button class="ibtn" data-act="cart-go" aria-label="Savat">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.4 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
+            <i class="badge" id="badge-home">0</i>
+          </button>
+        </div>
+      </div>
+      <div class="search" data-act="search-go">
+        <svg class="mag" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q-home" placeholder="Mahsulot yoki do'kon qidiring" readonly tabindex="-1" aria-label="Qidiruv" />
+        <button class="sibtn" data-act="image" aria-label="Rasm orqali qidiruv">
+          <svg viewBox="0 0 24 24"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.2a2 2 0 0 0 1.7-1l.4-.6A2 2 0 0 1 10.5 3h3a2 2 0 0 1 1.7 1l.4.6a2 2 0 0 0 1.7 1h1.2A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5Z"/><circle cx="12" cy="12.5" r="3.2"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="cats" id="chips"></div>
+
+    <div class="banner" id="banner"></div>
+
+    <div class="qbar" id="qbar"></div>
+
+    <div id="home-rows"></div>
+
+    <div class="sec">
+      <div class="sech"><h3 id="grid-title">Siz uchun tanlandi</h3><span class="more" id="grid-count"></span></div>
+    </div>
+    <div class="grid" id="grid">
+      <div class="skc sk" style="height:214px"></div><div class="skc sk" style="height:214px"></div>
+    </div>
+  </section>
+
+  <!-- ================= CATEGORY ================= -->
+  <section class="view" id="v-cat">
+    <div class="hdr">
+      <div class="topbar">
+        <div class="brand"><div class="name" id="cat-title">Kategoriya</div></div>
+        <div class="hicons">
+          <button class="ibtn" data-act="cart-go" aria-label="Savat">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.4 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
+            <i class="badge" id="badge-cat">0</i>
+          </button>
+        </div>
+      </div>
+      <div class="search" data-act="search-go">
+        <svg class="mag" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input placeholder="Mahsulot qidiring" readonly tabindex="-1" aria-label="Qidiruv" />
+        <button class="sibtn" data-act="image" aria-label="Rasm orqali qidiruv">
+          <svg viewBox="0 0 24 24"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.2a2 2 0 0 0 1.7-1l.4-.6A2 2 0 0 1 10.5 3h3a2 2 0 0 1 1.7 1l.4.6a2 2 0 0 0 1.7 1h1.2A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5Z"/><circle cx="12" cy="12.5" r="3.2"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="catwrap">
+      <aside class="catrail" id="catrail"></aside>
+      <div class="catpane" id="catpane">
+        <div class="sk" style="height:120px;margin-bottom:14px"></div>
+        <div class="sk" style="height:180px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SEARCH ================= -->
+  <section class="view" id="v-search">
+    <div class="hdr">
+      <div class="topbar" style="margin-bottom:10px;gap:8px">
+        <button class="round" data-act="back-home" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <div class="search" style="flex:1">
+          <svg class="mag" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q-main" placeholder="Mahsulot qidiring" autocomplete="off" aria-label="Qidiruv" />
+          <button class="clr" id="q-clear" data-act="q-clear" aria-label="Tozalash">×</button>
+          <button class="sibtn" data-act="image" aria-label="Rasm orqali qidiruv">
+            <svg viewBox="0 0 24 24"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.2a2 2 0 0 0 1.7-1l.4-.6A2 2 0 0 1 10.5 3h3a2 2 0 0 1 1.7 1l.4.6a2 2 0 0 0 1.7 1h1.2A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5Z"/><circle cx="12" cy="12.5" r="3.2"/></svg>
+          </button>
+          <button class="sibtn ai" data-act="ai-ask" aria-label="AI bilan qidirish">
+            <svg viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9Z"/><path d="M18 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="sbody" id="sbody">
+      <div class="srow-h"><b id="recent-title">Oxirgi qidiruvlar</b><span data-act="recent-clear" id="recent-clear">Tozalash</span></div>
+      <div class="schips" id="recent"></div>
+      <div class="srow-h" style="margin-top:24px"><b id="trend-title">Hozir savdoda</b></div>
+      <div class="snote" id="trend-note">Do'konlarda mavjud mahsulotlar asosida</div>
+      <div class="bgrid" id="trending"></div>
+    </div>
+    <div class="sbody" id="sresults" style="display:none"></div>
+  </section>
+
+  <!-- ================= PROFILE ================= -->
+  <section class="view" id="v-prof">
+    <div class="hdr">
+      <div class="topbar" style="margin-bottom:6px">
+        <div class="brand"><div class="name" id="prof-title">Profil</div></div>
+        <button class="ibtn" data-act="settings" aria-label="Sozlamalar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/></svg></button>
+      </div>
+      <div class="pwho" id="pwho"></div>
+    </div>
+    <div class="pbody2">
+      <div class="pcard3" id="pstats"></div>
+      <div class="pcard3" style="padding:0" id="picons"></div>
+      <div class="psec">
+        <div class="psech"><b id="p-orders-title">Buyurtmalarim</b><span data-act="orders-all" id="p-orders-all">Barchasi ›</span></div>
+        <div id="porders"></div>
+      </div>
+      <div id="pextra"></div>
+      <div class="plist" id="pmenu"></div>
+      <div class="pfoot" id="pfoot"></div>
+    </div>
+  </section>
+
+  <!-- ================= CART ================= -->
+  <section class="view" id="v-cart">
+    <div class="hdr">
+      <div class="topbar" style="margin-bottom:8px">
+        <div class="brand"><div class="name" id="cart-title">Savat</div></div>
+        <span class="muted-sm" id="cart-count"></span>
+      </div>
+      <div class="ctabs" id="ctabs"></div>
+    </div>
+    <div class="cart-body" id="cart-body"></div>
+  </section>
+
+  <div class="checkbar" id="checkbar">
+    <button class="cbtn" id="checkout-btn" data-act="checkout">Mahsulotni tanlang</button>
+  </div>
+
+  <!-- ================= TABBAR ================= -->
+  <nav class="tabbar" role="tablist">
+    <button class="tab on" data-tab="home" role="tab" aria-label="Bosh sahifa">
+      <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>
+      <span>Bosh sahifa</span>
+    </button>
+    <button class="tab" data-tab="cat" role="tab" aria-label="Kategoriya">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+      <span>Kategoriya</span>
+    </button>
+    <button class="tab" data-tab="search" role="tab" aria-label="Qidiruv">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Qidiruv</span>
+    </button>
+    <button class="tab" data-tab="prof" role="tab" aria-label="Profil">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>
+      <span>Profil</span>
+    </button>
+    <button class="tab" data-tab="cart" role="tab" aria-label="Savat">
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.4 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
+      <span>Savat</span><i class="tb" id="tb-cart">0</i>
+    </button>
+  </nav>
+
+  <!-- ================= PRODUCT SHEET ================= -->
+  <div class="sheet" id="sh-product" aria-hidden="true">
+    <div class="sh-head">
+      <button class="round" data-act="close-sheet" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="t" id="prod-title">Mahsulot</div>
+      <button class="round" data-act="cart-go" aria-label="Savat">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.4 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
+      </button>
+    </div>
+    <div class="sh-body" id="prod-body"></div>
+    <div class="sh-foot cta" id="prod-cta"></div>
+  </div>
+
+  <!-- ================= CHECKOUT SHEET ================= -->
+  <div class="sheet" id="sh-checkout" aria-hidden="true">
+    <div class="sh-head">
+      <button class="round" data-act="close-sheet" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="t" id="co-title">Buyurtma berish</div>
+    </div>
+    <div class="sh-body" id="co-body"></div>
+    <div class="sh-foot">
+      <button class="cbtn" id="co-submit" data-act="co-submit">Buyurtmani yuborish</button>
+    </div>
+  </div>
+
+  <!-- ================= SUCCESS SHEET ================= -->
+  <div class="sheet" id="sh-done" aria-hidden="true">
+    <div class="sh-head">
+      <div class="t" id="done-title">Buyurtma</div>
+      <button class="round" data-act="close-sheet" aria-label="Yopish"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="sh-body white" id="done-body"></div>
+  </div>
+
+  <!-- ================= ORDERS / SEEN SHEET ================= -->
+  <div class="sheet" id="sh-list" aria-hidden="true">
+    <div class="sh-head">
+      <button class="round" data-act="close-sheet" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="t" id="list-title">Buyurtmalarim</div>
+    </div>
+    <div class="sh-body" id="list-body"></div>
+  </div>
+
+  <!-- ================= SETTINGS SHEET ================= -->
+  <div class="sheet" id="sh-settings" aria-hidden="true">
+    <div class="sh-head">
+      <button class="round" data-act="close-sheet" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="t" id="set-title">Sozlamalar</div>
+    </div>
+    <div class="sh-body white" id="set-body"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <input type="file" id="img-file" accept="image/*" hidden />
+</div>
+
+<script src="../assets/telegram-web-app.js"></script>
+<script>
+"use strict";
+/* =====================================================================
+   SAVRIX Market — Telegram Mini App
+   Barcha mahsulot, narx, do'kon va buyurtma ma'lumotlari savrix-api
+   backend'dan olinadi. Demo/soxta ma'lumot yo'q.
+   ===================================================================== */
+
+const API_BASE = (typeof window.SAVRIX_API === "string" && window.SAVRIX_API
+  ? window.SAVRIX_API : "https://savrix-api.onrender.com").replace(/\/+$/, "");
+const API = API_BASE + "/api/v1";
+
+/* ---------------------------- utils ---------------------------- */
+const $ = (id) => document.getElementById(id);
+function qs(sel){ return document.querySelector(sel); }
+function esc(v){
+  return String(v == null ? "" : v)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function lsGet(key, fallback){
+  try { const raw = localStorage.getItem(key); if (!raw) return fallback; const v = JSON.parse(raw); return v == null ? fallback : v; }
+  catch(e){ return fallback; }
+}
+function lsSet(key, val){
+  try { localStorage.setItem(key, JSON.stringify(val)); return true; }
+  catch(e){ return false; }
+}
+function money(n, cur){
+  const v = Number(n || 0);
+  if (!isFinite(v)) return "—";
+  if (v <= 0) return t("common.negotiable");
+  const s = new Intl.NumberFormat("ru-RU").format(Math.round(v)).replace(/\u00A0/g, " ");
+  return cur === "USD" ? ("$" + s) : (s + " " + t("common.sum"));
+}
+function num(n){
+  const v = Number(n || 0);
+  return new Intl.NumberFormat("ru-RU").format(Math.round(v)).replace(/\u00A0/g, " ");
+}
+function dateUz(iso){
+  const d = iso ? new Date(iso) : new Date();
+  if (isNaN(d.getTime())) return "";
+  const p = (x) => (x < 10 ? "0" : "") + x;
+  return p(d.getDate()) + "." + p(d.getMonth() + 1) + "." + d.getFullYear();
+}
+function debounce(fn, ms){
+  let t = 0;
+  return function(){ const a = arguments, self = this; clearTimeout(t); t = setTimeout(() => fn.apply(self, a), ms); };
+}
+function initials(name){
+  const s = String(name || "").trim();
+  if (!s) return "?";
+  return s.split(/\s+/).slice(0, 2).map(p => p.charAt(0).toUpperCase()).join("");
+}
+function stripDataUri(url){
+  const s = String(url || "");
+  return s.length > 400 ? "" : s;
+}
+function tiny(str, n){
+  const s = String(str || "");
+  return s.length > n ? s.slice(0, n - 1) + "…" : s;
+}
+let toastTimer = 0;
+function toast(msg){
+  const el = $("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("on"), 2400);
+}
+
+/* ---------------------------- i18n ---------------------------- */
+const LANGS = ["uz", "ru", "en"];
+const DICT = {
+  uz: {
+    "common.all": "Barchasi", "common.seeAll": "Barchasi ›", "common.retry": "Qayta urinish",
+    "common.clear": "Tozalash", "common.cancel": "Yo'q", "common.delete": "O'chirish",
+    "common.negotiable": "Kelishilgan narx", "common.sum": "so'm", "common.ta": "ta",
+    "nav.home": "Bosh sahifa", "nav.cat": "Kategoriya", "nav.search": "Qidiruv",
+    "nav.prof": "Profil", "nav.cart": "Savat",
+    "home.searchPh": "Mahsulot yoki do'kon qidiring",
+    "search.ph": "Mahsulot qidiring",
+    "home.new": "Yangi", "home.cheap": "Arzon", "home.stock": "Omborda",
+    "home.sectionNew": "Yangi qo'shilganlar", "home.sectionCheap": "Arzon narxlar",
+    "home.sectionStores": "Do'konlar", "home.forYou": "Siz uchun tanlandi",
+    "home.newProducts": "Yangi mahsulotlar", "home.cheapProducts": "Arzon narxlar",
+    "home.stockProducts": "Ombordagi mahsulotlar",
+    "home.heroTitle": "Barcha do'konlar bir joyda",
+    "home.heroSub": "{p} ta mahsulot · {s} ta do'kon · {i} tasi omborda",
+    "home.heroBtn": "Xarid qilish", "home.bannerNew": "Yangi qo'shilgan", "home.view": "Ko'rish",
+    "home.storeCount": "{n} ta mahsulot",
+    "home.empty": "Hozircha mahsulot yo'q",
+    "home.emptySub": "Do'konlar mahsulot qo'shgach shu yerda ko'rinadi.",
+    "home.filterEmpty": "Bu tanlovda mahsulot yo'q.",
+    "home.filterEmptySub": "Boshqa bo'limni tanlab ko'ring.",
+    "home.failed": "Mahsulotlar yuklanmadi",
+    "cat.all": "Barcha bo'limlar", "cat.count": "{n} ta", "cat.products": "Mahsulotlar",
+    "cat.allProducts": "Barcha mahsulotlar",
+    "cat.empty": "Bu bo'limda hozircha mahsulot yo'q.",
+    "cat.failed": "Bo'limlar yuklanmadi",
+    "search.recent": "Oxirgi qidiruvlar", "search.noRecent": "Hozircha qidiruv yo'q",
+    "search.trending": "Hozir savdoda", "search.trendNote": "Do'konlardagi mavjud mahsulotlar asosida",
+    "search.results": "Natijalar", "search.count": "{n} ta",
+    "search.notFound": "Mos mahsulot topilmadi.", "search.notFoundSub": "Boshqa so'z bilan qidirib ko'ring.",
+    "search.byImage": "Rasm bo'yicha qidiruv", "search.sending": "Yuborilmoqda…",
+    "search.analyzing": "Rasm tahlil qilinmoqda…", "search.imageFail": "Rasmni tahlil qilib bo'lmadi",
+    "search.minChars": "Kamida 2 harf yozing",
+    "prod.title": "Mahsulot", "prod.add": "Savatga qo'shish", "prod.buy": "Hozir olish",
+    "prod.out": "Omborda yo'q", "prod.inStock": "Omborda mavjud", "prod.low": "Oz qoldi",
+    "prod.reviews": "{n} ta sharh", "prod.sold": "{n} ta sotilgan", "prod.color": "Rang",
+    "prod.size": "O'lcham", "prod.seller": "Do'kon", "prod.orderInfo": "Buyurtma",
+    "prod.orderInfoV": "Do'kon tasdiqlagach bog'lanadi",
+    "prod.stockInfo": "Narx va qoldiq", "prod.stockInfoV": "Serverda qayta tekshiriladi",
+    "prod.reviewsTitle": "Sharhlar", "prod.buyer": "Xaridor", "prod.failed": "Mahsulot yuklanmadi",
+    "cart.title": "Savat", "cart.items": "Mahsulotlar ({n})", "cart.often": "Tez-tez",
+    "cart.fav": "Sevimlilar ({n})", "cart.selectAll": "Barchasini tanlash",
+    "cart.delSelected": "Tanlanganni o'chirish", "cart.empty": "Savat bo'sh",
+    "cart.emptySub": "Mahsulotni ochib, savatga qo'shing.", "cart.checkout": "Buyurtma berish · {sum}",
+    "cart.selectItem": "Mahsulotni tanlang",
+    "cart.lowWarn": "Ba'zi mahsulotlar oz qoldi yoki tugagan bo'lishi mumkin — buyurtma serverda qayta tekshiriladi.",
+    "cart.serverCheck": "Buyurtma berilganda narx va qoldiq serverda qayta tekshiriladi.",
+    "cart.add": "Savatga", "cart.oftenEmpty": "Hozircha bo'sh",
+    "cart.oftenEmptySub": "Birinchi buyurtmangizdan keyin tez-tez olinadigan mahsulotlar shu yerda chiqadi.",
+    "cart.favEmpty": "Sevimlilar bo'sh", "cart.favEmptySub": "Mahsulotdagi yurakchani bosib saqlang.",
+    "cart.added": "Savatga qo'shildi", "cart.deleted": "{n} ta o'chirildi",
+    "cart.noStock": "Bu mahsulot omborda yo'q", "cart.variantOut": "Bu variant omborda yo'q",
+    "cart.limitStock": "Omborda yetarli emas", "cart.inCart": "Savatda {n} ta",
+    "cart.negotiableNote": "Ba'zi mahsulot narxi do'kon bilan kelishiladi.",
+    "co.title": "Buyurtma berish", "co.name": "Ism", "co.namePh": "Ismingiz",
+    "co.phone": "Telefon", "co.phoneHint": "Do'kon buyurtmani tasdiqlash uchun qo'ng'iroq qiladi",
+    "co.address": "Manzil", "co.addrPh": "Shahar, tuman, ko'cha, uy",
+    "co.note": "Izoh (ixtiyoriy)", "co.notePh": "Qo'shimcha ma'lumot",
+    "co.pay": "To'lov usuli", "co.delivery": "Yetkazish", "co.items": "Buyurtma tarkibi",
+    "co.submit": "Buyurtmani yuborish · {sum}", "co.sending": "Yuborilmoqda…",
+    "co.errName": "Ismingizni kiriting", "co.errPhone": "Telefon raqamni to'g'ri kiriting",
+    "co.errAddr": "Yetkazish manzilini kiriting",
+    "pay.cash": "Naqd", "pay.card": "Karta", "pay.click": "Click", "pay.payme": "Payme",
+    "pay.transfer": "O'tkazma",
+    "del.courier": "Kuryer", "del.pickup": "Olib ketish", "del.taxi": "Taksi", "del.post": "Pochta",
+    "done.order": "Buyurtma", "done.title": "Buyurtma qabul qilindi",
+    "done.failTitle": "Buyurtma yuborilmadi",
+    "done.text": "Buyurtma raqamingiz saqlandi. Do'kon tasdiqlagach siz bilan bog'lanadi.",
+    "done.failed": "Yuborilmadi:", "done.kept": "Savatda qoldi, qayta urinib ko'ring.",
+    "done.home": "Bosh sahifaga qaytish", "done.orders": "Buyurtmalarim ›",
+    "prof.title": "Profil", "prof.guest": "Mehmon",
+    "prof.guestSub": "Telegram orqali ochilmagan", "prof.orders": "Buyurtmalar",
+    "prof.fav": "Sevimlilar", "prof.seen": "Ko'rilgan", "prof.myOrders": "Buyurtmalarim",
+    "prof.noOrders": "Hozircha buyurtma yo'q.", "prof.noOrdersSub": "Xarid qilgach shu yerda ko'rinadi.",
+    "prof.shopOpen": "Do'kon ochish", "prof.shopOpenSub": "Sotuvchi sifatida SAVRIX'da soting — savrix.uz",
+    "prof.disclaimer": "Narx va mavjudlik do'konning o'zidan olinadi; SAVRIX faqat ko'rsatadi.",
+    "prof.menu": "Menyu", "prof.often": "Tez-tez", "prof.lang": "Til",
+    "orders.title": "Buyurtmalarim", "orders.none": "Buyurtma yo'q",
+    "orders.firstSub": "Birinchi buyurtmangiz shu yerda saqlanadi.",
+    "orders.total": "Jami",
+    "orders.statusNote": "Holat do'kon panelida yangilanadi. Savol bo'lsa do'konga qo'ng'iroq qiling.",
+    "seen.title": "Ko'rilgan mahsulotlar", "seen.none": "Hozircha bo'sh",
+    "seen.noneSub": "Mahsulotni ochsangiz shu yerda saqlanadi.",
+    "set.title": "Sozlamalar", "set.myInfo": "Mening ma'lumotlarim",
+    "set.name": "Ism", "set.phone": "Telefon", "set.address": "Manzil",
+    "set.save": "Saqlash", "set.saved": "Saqlandi", "set.lang": "Til",
+    "set.notif": "Bildirishnomalar", "set.notifBot": "@Savrixuzbot — buyurtma va yangiliklar",
+    "set.notifNote": "Xabarlar Telegram bot va do'kon qo'ng'irog'i orqali keladi.",
+    "set.about": "Ilova haqida", "set.version": "Versiya", "set.source": "Manba",
+    "set.tg": "Telegram", "set.tgOn": "ulangan", "set.tgOff": "yo'q",
+    "set.data": "Ma'lumotlar", "set.clearCart": "Savatni tozalash",
+    "set.clearFav": "Sevimlilarni tozalash", "set.clearSeen": "Ko'rilganlarni tozalash",
+    "set.confirm": "Ishonchingiz komilmi?", "set.cleared": "Tozalandi",
+    "set.note": "Barcha narx, qoldiq va buyurtmalar SAVRIX serveridan olinadi. Demo ma'lumot yo'q.",
+    "set.privacy": "Maxfiylik siyosati", "set.terms": "Foydalanish shartlari",
+    "set.mainApp": "SAVRIX asosiy ilovasi",
+    "status.NEW": "Yangi", "status.CONFIRMED": "Tasdiqlangan", "status.PROCESSING": "Tayyorlanmoqda",
+    "status.READY_TO_SHIP": "Tayyor", "status.SHIPPED": "Yo'lda", "status.DELIVERED": "Yetkazilgan",
+    "status.CANCELLED": "Bekor", "status.RETURNED": "Qaytarilgan", "status.REFUNDED": "Pul qaytarilgan"
+  },
+  ru: {
+    "common.all": "Все", "common.seeAll": "Все ›", "common.retry": "Повторить",
+    "common.clear": "Очистить", "common.cancel": "Нет", "common.delete": "Удалить",
+    "common.negotiable": "Цена по договорённости", "common.sum": "сум", "common.ta": "шт.",
+    "nav.home": "Главная", "nav.cat": "Категории", "nav.search": "Поиск",
+    "nav.prof": "Профиль", "nav.cart": "Корзина",
+    "home.searchPh": "Поиск товаров и магазинов",
+    "search.ph": "Поиск товара",
+    "home.new": "Новинки", "home.cheap": "Дешевле", "home.stock": "В наличии",
+    "home.sectionNew": "Новые товары", "home.sectionCheap": "Доступные цены",
+    "home.sectionStores": "Магазины", "home.forYou": "Для вас",
+    "home.newProducts": "Новые товары", "home.cheapProducts": "Доступные цены",
+    "home.stockProducts": "Товары в наличии",
+    "home.heroTitle": "Все магазины в одном месте",
+    "home.heroSub": "{p} товаров · {s} магазинов · {i} в наличии",
+    "home.heroBtn": "За покупками", "home.bannerNew": "Новинка", "home.view": "Смотреть",
+    "home.storeCount": "{n} товаров",
+    "home.empty": "Пока нет товаров",
+    "home.emptySub": "Товары появятся, когда магазины их добавят.",
+    "home.filterEmpty": "В этой подборке нет товаров.",
+    "home.filterEmptySub": "Попробуйте другой раздел.",
+    "home.failed": "Не удалось загрузить товары",
+    "cat.all": "Все категории", "cat.count": "{n} шт.", "cat.products": "Товары",
+    "cat.allProducts": "Все товары",
+    "cat.empty": "В этом разделе пока нет товаров.",
+    "cat.failed": "Не удалось загрузить категории",
+    "search.recent": "Недавние запросы", "search.noRecent": "Запросов пока нет",
+    "search.trending": "Сейчас в продаже", "search.trendNote": "На основе товаров магазинов",
+    "search.results": "Результаты", "search.count": "{n} шт.",
+    "search.notFound": "Ничего не найдено.", "search.notFoundSub": "Попробуйте другие слова.",
+    "search.byImage": "Поиск по фото", "search.sending": "Отправка…",
+    "search.analyzing": "Анализируем фото…", "search.imageFail": "Не удалось распознать фото",
+    "search.minChars": "Введите минимум 2 символа",
+    "prod.title": "Товар", "prod.add": "В корзину", "prod.buy": "Купить сейчас",
+    "prod.out": "Нет в наличии", "prod.inStock": "В наличии", "prod.low": "Мало осталось",
+    "prod.reviews": "{n} отзывов", "prod.sold": "{n} продано", "prod.color": "Цвет",
+    "prod.size": "Размер", "prod.seller": "Магазин", "prod.orderInfo": "Заказ",
+    "prod.orderInfoV": "Магазин свяжется после подтверждения",
+    "prod.stockInfo": "Цена и наличие", "prod.stockInfoV": "Проверяются на сервере",
+    "prod.reviewsTitle": "Отзывы", "prod.buyer": "Покупатель", "prod.failed": "Не удалось загрузить товар",
+    "cart.title": "Корзина", "cart.items": "Товары ({n})", "cart.often": "Часто",
+    "cart.fav": "Избранное ({n})", "cart.selectAll": "Выбрать все",
+    "cart.delSelected": "Удалить выбранные", "cart.empty": "Корзина пуста",
+    "cart.emptySub": "Откройте товар и добавьте в корзину.", "cart.checkout": "Оформить · {sum}",
+    "cart.selectItem": "Выберите товар",
+    "cart.lowWarn": "Некоторые товары заканчиваются или закончились — заказ проверит сервер.",
+    "cart.serverCheck": "Цена и наличие проверяются на сервере при оформлении.",
+    "cart.add": "В корзину", "cart.oftenEmpty": "Пока пусто",
+    "cart.oftenEmptySub": "После первого заказа здесь появятся часто покупаемые товары.",
+    "cart.favEmpty": "Избранное пустое", "cart.favEmptySub": "Нажмите сердечко на товаре, чтобы сохранить.",
+    "cart.added": "Добавлено в корзину", "cart.deleted": "Удалено: {n}",
+    "cart.noStock": "Товара нет в наличии", "cart.variantOut": "Этого варианта нет в наличии",
+    "cart.limitStock": "Недостаточно на складе", "cart.inCart": "В корзине {n}",
+    "cart.negotiableNote": "Цена некоторых товаров согласуется с магазином.",
+    "co.title": "Оформление заказа", "co.name": "Имя", "co.namePh": "Ваше имя",
+    "co.phone": "Телефон", "co.phoneHint": "Магазин позвонит для подтверждения заказа",
+    "co.address": "Адрес", "co.addrPh": "Город, район, улица, дом",
+    "co.note": "Комментарий (необязательно)", "co.notePh": "Дополнительная информация",
+    "co.pay": "Способ оплаты", "co.delivery": "Доставка", "co.items": "Состав заказа",
+    "co.submit": "Отправить заказ · {sum}", "co.sending": "Отправка…",
+    "co.errName": "Введите имя", "co.errPhone": "Введите корректный номер телефона",
+    "co.errAddr": "Введите адрес доставки",
+    "pay.cash": "Наличные", "pay.card": "Карта", "pay.click": "Click", "pay.payme": "Payme",
+    "pay.transfer": "Перевод",
+    "del.courier": "Курьер", "del.pickup": "Самовывоз", "del.taxi": "Такси", "del.post": "Почта",
+    "done.order": "Заказ", "done.title": "Заказ принят",
+    "done.failTitle": "Заказ не отправлен",
+    "done.text": "Номер заказа сохранён. Магазин свяжется после подтверждения.",
+    "done.failed": "Не отправлено:", "done.kept": "Осталось в корзине, попробуйте снова.",
+    "done.home": "На главную", "done.orders": "Мои заказы ›",
+    "prof.title": "Профиль", "prof.guest": "Гость",
+    "prof.guestSub": "Открыто не через Telegram", "prof.orders": "Заказы",
+    "prof.fav": "Избранное", "prof.seen": "Просмотрено", "prof.myOrders": "Мои заказы",
+    "prof.noOrders": "Заказов пока нет.", "prof.noOrdersSub": "Появятся после покупки.",
+    "prof.shopOpen": "Открыть магазин", "prof.shopOpenSub": "Продавайте на SAVRIX — savrix.uz",
+    "prof.disclaimer": "Цены и наличие — от магазина; SAVRIX только показывает их.",
+    "prof.menu": "Меню", "prof.often": "Часто", "prof.lang": "Язык",
+    "orders.title": "Мои заказы", "orders.none": "Заказов нет",
+    "orders.firstSub": "Ваш первый заказ сохранится здесь.",
+    "orders.total": "Итого",
+    "orders.statusNote": "Статус обновляется в панели магазина. Вопросы — магазину.",
+    "seen.title": "Просмотренные товары", "seen.none": "Пока пусто",
+    "seen.noneSub": "Открытые товары сохранятся здесь.",
+    "set.title": "Настройки", "set.myInfo": "Мои данные",
+    "set.name": "Имя", "set.phone": "Телефон", "set.address": "Адрес",
+    "set.save": "Сохранить", "set.saved": "Сохранено", "set.lang": "Язык",
+    "set.notif": "Уведомления", "set.notifBot": "@Savrixuzbot — заказы и новости",
+    "set.notifNote": "Сообщения приходят через Telegram-бот и звонок магазина.",
+    "set.about": "О приложении", "set.version": "Версия", "set.source": "Источник",
+    "set.tg": "Telegram", "set.tgOn": "подключён", "set.tgOff": "нет",
+    "set.data": "Данные", "set.clearCart": "Очистить корзину",
+    "set.clearFav": "Очистить избранное", "set.clearSeen": "Очистить историю",
+    "set.confirm": "Вы уверены?", "set.cleared": "Очищено",
+    "set.note": "Все цены, наличие и заказы — с сервера SAVRIX. Демо-данных нет.",
+    "set.privacy": "Политика конфиденциальности", "set.terms": "Условия использования",
+    "set.mainApp": "Основное приложение SAVRIX",
+    "status.NEW": "Новый", "status.CONFIRMED": "Подтверждён", "status.PROCESSING": "Готовится",
+    "status.READY_TO_SHIP": "Готов", "status.SHIPPED": "В пути", "status.DELIVERED": "Доставлен",
+    "status.CANCELLED": "Отменён", "status.RETURNED": "Возвращён", "status.REFUNDED": "Возврат"
+  },
+  en: {
+    "common.all": "All", "common.seeAll": "See all ›", "common.retry": "Try again",
+    "common.clear": "Clear", "common.cancel": "No", "common.delete": "Delete",
+    "common.negotiable": "Price on request", "common.sum": "UZS", "common.ta": "items",
+    "nav.home": "Home", "nav.cat": "Categories", "nav.search": "Search",
+    "nav.prof": "Profile", "nav.cart": "Cart",
+    "home.searchPh": "Search products or stores",
+    "search.ph": "Search products",
+    "home.new": "New", "home.cheap": "Low price", "home.stock": "In stock",
+    "home.sectionNew": "New arrivals", "home.sectionCheap": "Low prices",
+    "home.sectionStores": "Stores", "home.forYou": "Picked for you",
+    "home.newProducts": "New products", "home.cheapProducts": "Low prices",
+    "home.stockProducts": "In-stock products",
+    "home.heroTitle": "All stores in one place",
+    "home.heroSub": "{p} products · {s} stores · {i} in stock",
+    "home.heroBtn": "Start shopping", "home.bannerNew": "Just added", "home.view": "View",
+    "home.storeCount": "{n} products",
+    "home.empty": "No products yet",
+    "home.emptySub": "Products appear here once stores add them.",
+    "home.filterEmpty": "No products in this selection.",
+    "home.filterEmptySub": "Try another section.",
+    "home.failed": "Couldn't load products",
+    "cat.all": "All categories", "cat.count": "{n} items", "cat.products": "Products",
+    "cat.allProducts": "All products",
+    "cat.empty": "No products in this category yet.",
+    "cat.failed": "Couldn't load categories",
+    "search.recent": "Recent searches", "search.noRecent": "No searches yet",
+    "search.trending": "Selling now", "search.trendNote": "Based on products in stores",
+    "search.results": "Results", "search.count": "{n} found",
+    "search.notFound": "No matching products.", "search.notFoundSub": "Try other keywords.",
+    "search.byImage": "Search by photo", "search.sending": "Sending…",
+    "search.analyzing": "Analyzing photo…", "search.imageFail": "Couldn't analyze the photo",
+    "search.minChars": "Type at least 2 characters",
+    "prod.title": "Product", "prod.add": "Add to cart", "prod.buy": "Buy now",
+    "prod.out": "Out of stock", "prod.inStock": "In stock", "prod.low": "Low stock",
+    "prod.reviews": "{n} reviews", "prod.sold": "{n} sold", "prod.color": "Color",
+    "prod.size": "Size", "prod.seller": "Store", "prod.orderInfo": "Order",
+    "prod.orderInfoV": "The store contacts you after confirming",
+    "prod.stockInfo": "Price & stock", "prod.stockInfoV": "Re-checked on the server",
+    "prod.reviewsTitle": "Reviews", "prod.buyer": "Buyer", "prod.failed": "Couldn't load product",
+    "cart.title": "Cart", "cart.items": "Items ({n})", "cart.often": "Frequent",
+    "cart.fav": "Favorites ({n})", "cart.selectAll": "Select all",
+    "cart.delSelected": "Delete selected", "cart.empty": "Your cart is empty",
+    "cart.emptySub": "Open a product and add it to the cart.", "cart.checkout": "Checkout · {sum}",
+    "cart.selectItem": "Select an item",
+    "cart.lowWarn": "Some items are running low or sold out — the order is re-checked on the server.",
+    "cart.serverCheck": "Price and stock are re-checked on the server at checkout.",
+    "cart.add": "Add", "cart.oftenEmpty": "Nothing yet",
+    "cart.oftenEmptySub": "Frequently bought items appear here after your first order.",
+    "cart.favEmpty": "No favorites yet", "cart.favEmptySub": "Tap the heart on a product to save it.",
+    "cart.added": "Added to cart", "cart.deleted": "{n} deleted",
+    "cart.noStock": "This product is out of stock", "cart.variantOut": "This option is out of stock",
+    "cart.limitStock": "Not enough stock", "cart.inCart": "{n} in cart",
+    "cart.negotiableNote": "Some prices are agreed with the store.",
+    "co.title": "Checkout", "co.name": "Name", "co.namePh": "Your name",
+    "co.phone": "Phone", "co.phoneHint": "The store calls to confirm your order",
+    "co.address": "Address", "co.addrPh": "City, district, street, house",
+    "co.note": "Note (optional)", "co.notePh": "Extra information",
+    "co.pay": "Payment method", "co.delivery": "Delivery", "co.items": "Order summary",
+    "co.submit": "Place order · {sum}", "co.sending": "Sending…",
+    "co.errName": "Enter your name", "co.errPhone": "Enter a valid phone number",
+    "co.errAddr": "Enter a delivery address",
+    "pay.cash": "Cash", "pay.card": "Card", "pay.click": "Click", "pay.payme": "Payme",
+    "pay.transfer": "Transfer",
+    "del.courier": "Courier", "del.pickup": "Pickup", "del.taxi": "Taxi", "del.post": "Post",
+    "done.order": "Order", "done.title": "Order placed",
+    "done.failTitle": "Order wasn't sent",
+    "done.text": "Your order number is saved. The store contacts you after confirming.",
+    "done.failed": "Not sent:", "done.kept": "Kept in your cart, try again.",
+    "done.home": "Back to home", "done.orders": "My orders ›",
+    "prof.title": "Profile", "prof.guest": "Guest",
+    "prof.guestSub": "Not opened in Telegram", "prof.orders": "Orders",
+    "prof.fav": "Favorites", "prof.seen": "Viewed", "prof.myOrders": "My orders",
+    "prof.noOrders": "No orders yet.", "prof.noOrdersSub": "Shown here after you buy.",
+    "prof.shopOpen": "Open a store", "prof.shopOpenSub": "Sell on SAVRIX — savrix.uz",
+    "prof.disclaimer": "Prices and availability come from the store; SAVRIX only displays them.",
+    "prof.menu": "Menu", "prof.often": "Frequent", "prof.lang": "Language",
+    "orders.title": "My orders", "orders.none": "No orders",
+    "orders.firstSub": "Your first order will appear here.",
+    "orders.total": "Total",
+    "orders.statusNote": "Status is updated by the store. Contact the store with questions.",
+    "seen.title": "Viewed products", "seen.none": "Nothing yet",
+    "seen.noneSub": "Products you open are saved here.",
+    "set.title": "Settings", "set.myInfo": "My details",
+    "set.name": "Name", "set.phone": "Phone", "set.address": "Address",
+    "set.save": "Save", "set.saved": "Saved", "set.lang": "Language",
+    "set.notif": "Notifications", "set.notifBot": "@Savrixuzbot — orders and news",
+    "set.notifNote": "Messages come through the Telegram bot and the store's call.",
+    "set.about": "About", "set.version": "Version", "set.source": "Source",
+    "set.tg": "Telegram", "set.tgOn": "connected", "set.tgOff": "not connected",
+    "set.data": "Data", "set.clearCart": "Clear cart",
+    "set.clearFav": "Clear favorites", "set.clearSeen": "Clear viewed",
+    "set.confirm": "Are you sure?", "set.cleared": "Cleared",
+    "set.note": "All prices, stock and orders come from the SAVRIX server. No demo data.",
+    "set.privacy": "Privacy policy", "set.terms": "Terms of use",
+    "set.mainApp": "SAVRIX main app",
+    "status.NEW": "New", "status.CONFIRMED": "Confirmed", "status.PROCESSING": "Processing",
+    "status.READY_TO_SHIP": "Ready", "status.SHIPPED": "Shipped", "status.DELIVERED": "Delivered",
+    "status.CANCELLED": "Cancelled", "status.RETURNED": "Returned", "status.REFUNDED": "Refunded"
+  }
+};
+let LANG = (function(){
+  const saved = lsGet("savrix_market_lang", "");
+  if (LANGS.indexOf(saved) > -1) return saved;
+  const code = String((navigator.language || "uz").slice(0, 2)).toLowerCase();
+  return LANGS.indexOf(code) > -1 ? code : "uz";
+})();
+function t(key, vars){
+  const d = DICT[LANG] || DICT.uz;
+  let s = d[key] != null ? d[key] : (DICT.uz[key] != null ? DICT.uz[key] : key);
+  if (vars) Object.keys(vars).forEach(k => { s = s.split("{" + k + "}").join(String(vars[k])); });
+  return s;
+}
+function applyStatic(){
+  document.documentElement.lang = LANG;
+  const set = (sel, txt) => { const el = qs(sel); if (el) el.textContent = txt; };
+  const ph = (sel, txt) => { const el = qs(sel); if (el) el.setAttribute("placeholder", txt); };
+  set('[data-tab="home"] span', t("nav.home"));
+  set('[data-tab="cat"] span', t("nav.cat"));
+  set('[data-tab="search"] span', t("nav.search"));
+  set('[data-tab="prof"] span', t("nav.prof"));
+  set('[data-tab="cart"] span', t("nav.cart"));
+  ph("#q-home", t("home.searchPh"));
+  ph("#q-main", t("search.ph"));
+  ph("#v-cat .search input", t("search.ph"));
+  set("#recent-title", t("search.recent"));
+  set("#recent-clear", t("common.clear"));
+  set("#trend-title", t("search.trending"));
+  set("#trend-note", t("search.trendNote"));
+  set("#cat-title", t("nav.cat"));
+  set("#prof-title", t("prof.title"));
+  set("#cart-title", t("cart.title"));
+  set("#co-title", t("co.title"));
+  set("#done-title", t("done.order"));
+  set("#set-title", t("set.title"));
+  set("#list-title", S.list === "seen" ? t("seen.title") : t("orders.title"));
+  set("#p-orders-title", t("prof.myOrders"));
+  set("#p-orders-all", t("common.seeAll"));
+  const pf = $("pfoot");
+  if (pf) pf.innerHTML = "SAVRIX Market · @Savrixuzbot<br>" + esc(t("prof.disclaimer"));
+  const cb = $("checkout-btn");
+  if (cb && !S.chk) cb.textContent = t("cart.selectItem");
+}
+
+/* ---------------------------- API ---------------------------- */
+async function api(path, opts){
+  const o = Object.assign({}, opts || {});
+  o.headers = Object.assign({}, o.headers || {});
+  if (o.body != null && !o.headers["Content-Type"]) o.headers["Content-Type"] = "application/json";
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 60000);
+  o.signal = ctrl.signal;
+  let res;
+  try{
+    res = await fetch(API + path, o);
+  }catch(err){
+    clearTimeout(timer);
+    const e = new Error(err && err.name === "AbortError"
+      ? "Server javob bermadi. Qayta urinib ko'ring."
+      : "Serverga ulanib bo'lmadi. Internetni tekshiring.");
+    e.network = true;
+    throw e;
+  }
+  clearTimeout(timer);
+  let data = null;
+  const text = await res.text().catch(() => "");
+  if (text){ try { data = JSON.parse(text); } catch(e){ data = null; } }
+  if (!res.ok){
+    const msg = (data && data.error && data.error.message) || ("Server xatosi (" + res.status + ")");
+    const err = new Error(msg);
+    err.status = res.status;
+    err.code = data && data.error ? data.error.code : null;
+    throw err;
+  }
+  return data || {};
+}
+function searchProducts(params){
+  const p = new URLSearchParams();
+  Object.keys(params || {}).forEach(k => {
+    const v = params[k];
+    if (v !== undefined && v !== null && v !== "") p.set(k, v);
+  });
+  return api("/public/market/search?" + p.toString());
+}
+
+/* ---------------------------- state ---------------------------- */
+const S = {
+  view: "home",
+  cats: [],
+  all: [],
+  index: {},
+  home: [],
+  homeCat: null,
+  homeFilter: "all",
+  loaded: false,
+  loading: false,
+  cart: lsGet("savrix_market_cart", []),
+  fav: lsGet("savrix_market_fav", []),
+  seen: lsGet("savrix_market_seen", []),
+  orders: lsGet("savrix_market_orders", []),
+  recent: lsGet("savrix_market_recent", []),
+  sel: {},
+  cartTab: "items",
+  often: null,
+  q: "",
+  searchReqId: 0,
+  searching: false,
+  results: null,
+  aiReply: "",
+  img: null,
+  pv: null,
+  gal: 0,
+  cur: null,
+  chk: null,
+  list: null,
+  confirm: {},
+  tgUser: null,
+  tg: null
+};
+
+function addIndex(p){ if (p && p.store && p.id != null) S.index[p.store.slug + "~" + p.id] = p; }
+function addIndexAll(list){ (list || []).forEach(addIndex); }
+function findP(slug, id){ return S.index[slug + "~" + id] || null; }
+
+/* ---------------------------- persistence ---------------------------- */
+function saveCart(){ lsSet("savrix_market_cart", S.cart.map(i => Object.assign({}, i, { img: stripDataUri(i.img) }))); }
+function saveFav(){ lsSet("savrix_market_fav", S.fav.map(i => Object.assign({}, i, { img: stripDataUri(i.img) }))); }
+function saveSeen(){ lsSet("savrix_market_seen", S.seen.map(i => Object.assign({}, i, { img: stripDataUri(i.img) })).slice(0, 40)); }
+function saveOrders(){ lsSet("savrix_market_orders", S.orders.slice(0, 40)); }
+function saveRecent(){ lsSet("savrix_market_recent", S.recent.slice(0, 10)); }
+
+/* ---------------------------- cart helpers ---------------------------- */
+function cartQty(){ return S.cart.reduce((s, i) => s + (Number(i.qty) || 0), 0); }
+function cartItem(key){ return S.cart.find(i => i.key === key) || null; }
+function itemKey(slug, pid, vid){ return slug + "~" + pid + "~" + (vid == null ? 0 : vid); }
+
+function addToCart(p, variant, qty){
+  if (!p) return false;
+  if (!p.available && !variant){ toast(t("cart.noStock")); return false; }
+  const variants = p.variants || [];
+  let v = variant || null;
+  if (!v) v = variants.find(x => (x.stock || 0) > 0) || variants[0] || null;
+  if (v && v.stock != null && (v.stock || 0) <= 0){ toast(t("cart.variantOut")); return false; }
+  const key = itemKey(p.store.slug, p.id, v ? v.id : null);
+  const found = cartItem(key);
+  const addQty = Math.max(1, Number(qty) || 1);
+  const cap = v && v.stock ? v.stock : 99;
+  if (found){
+    found.qty = Math.min(cap, found.qty + addQty);
+    toast(t("cart.inCart", { n: found.qty }));
+  } else {
+    S.cart.push({
+      key: key, slug: p.store.slug, pid: p.id, vid: v ? v.id : null,
+      variant: v ? (v.name || "") : "", name: p.name,
+      price: Number(p.price || 0), currency: p.currency || "UZS",
+      img: p.image || "", store: p.store.name || p.store.slug,
+      availability: p.availability || "in_stock", stock: v ? (v.stock || 0) : 0,
+      qty: Math.min(cap, addQty)
+    });
+    if (!(key in S.sel)) S.sel[key] = true;
+    toast(t("cart.added"));
+  }
+  saveCart();
+  updateBadges();
+  if (S.view === "cart") renderCart();
+  return true;
+}
+
+function isFav(slug, pid){
+  const key = slug + "~" + pid;
+  return S.fav.some(f => (f.slug + "~" + f.pid) === key);
+}
+function toggleFavFromProduct(p){
+  const key = p.store.slug + "~" + p.id;
+  const idx = S.fav.findIndex(f => (f.slug + "~" + f.pid) === key);
+  if (idx > -1){ S.fav.splice(idx, 1); }
+  else {
+    S.fav.unshift({
+      slug: p.store.slug, pid: p.id, name: p.name, price: Number(p.price || 0),
+      currency: p.currency || "UZS", img: p.image || "", store: p.store.name || p.store.slug,
+      availability: p.availability || "in_stock", at: new Date().toISOString()
+    });
+  }
+  saveFav();
+  updateBadges();
+  renderFavButtons(p);
+  if (S.view === "home") renderGrid();
+  if (S.cartTab === "fav" && S.view === "cart") renderCart();
+}
+function markSeen(p){
+  const key = p.store.slug + "~" + p.id;
+  S.seen = S.seen.filter(s => (s.slug + "~" + s.pid) !== key);
+  S.seen.unshift({
+    slug: p.store.slug, pid: p.id, name: p.name, price: Number(p.price || 0),
+    currency: p.currency || "UZS", img: p.image || "", store: p.store.name || p.store.slug,
+    at: new Date().toISOString()
+  });
+  S.seen = S.seen.slice(0, 40);
+  saveSeen();
+}
+
+/* ---------------------------- badges ---------------------------- */
+function updateBadges(){
+  const qty = cartQty();
+  ["badge-home", "badge-cat", "tb-cart"].forEach(id => {
+    const el = $(id);
+    if (!el) return;
+    el.textContent = qty > 0 ? String(qty) : "";
+    el.classList.toggle("on", qty > 0);
+  });
+  const cc = $("cart-count");
+  if (cc) cc.textContent = qty > 0 ? qty + " " + t("common.ta") : "";
+  renderCartTabs();
+}
+
+/* ---------------------------- images ---------------------------- */
+window.imgFail = function(el){
+  const box = el.parentNode;
+  el.remove();
+  if (box && !box.querySelector(".ph")){
+    const d = document.createElement("div");
+    d.className = "ph";
+    d.innerHTML = "<span>SVX</span>";
+    box.appendChild(d);
+  }
+};
+function imgTag(src){
+  if (!src) return '<div class="ph"><span>SVX</span></div>';
+  return '<img src="' + esc(src) + '" alt="" loading="lazy" onerror="imgFail(this)">';
+}
+function discountPct(p){
+  if (!p || !p.price_dropped || !p.old_price) return 0;
+  const now = Number(p.price || 0), old = Number(p.old_price || 0);
+  if (!old || old <= now) return 0;
+  return Math.round((1 - now / old) * 100);
+}
+
+/* ---------------------------- views ---------------------------- */
+const VIEWS = { home: "v-home", cat: "v-cat", search: "v-search", prof: "v-prof", cart: "v-cart" };
+function showView(name){
+  if (!VIEWS[name]) name = "home";
+  S.view = name;
+  Object.keys(VIEWS).forEach(k => {
+    const el = $(VIEWS[k]);
+    if (el) el.classList.toggle("on", k === name);
+  });
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.getAttribute("data-tab") === name));
+  $("checkbar").classList.toggle("on", name === "cart" && S.cartTab === "items" && S.cart.length > 0);
+  if (name === "cart") renderCart();
+  if (name === "prof") renderProfile();
+  if (name === "search"){ renderRecent(); renderTrending(); if (S.q || S.img || S.results) renderSearchState(); else setSearchIdle(); }
+  if (name === "cat"){
+    if (!S.cats.length) loadCats();
+    else { renderCatRail(); if (!qs("#catpane .cp-head")) renderCatPane(); }
+  }
+  syncBackButton();
+}
+
+/* ---------------------------- sheets ---------------------------- */
+let openSheetId = null;
+function openSheet(id){
+  const el = $(id);
+  if (!el) return;
+  if (openSheetId && openSheetId !== id){ const prev = $(openSheetId); if (prev) prev.classList.remove("on"); }
+  openSheetId = id;
+  el.classList.add("on");
+  el.setAttribute("aria-hidden", "false");
+  const body = el.querySelector(".sh-body");
+  if (body) body.scrollTop = 0;
+  syncBackButton();
+}
+function closeSheet(){
+  if (!openSheetId) return;
+  const el = $(openSheetId);
+  if (el){ el.classList.remove("on"); el.setAttribute("aria-hidden", "true"); }
+  openSheetId = null;
+  syncBackButton();
+}
+function syncBackButton(){
+  const tg = S.tg;
+  if (!tg || !tg.BackButton) return;
+  try{
+    if (tg.isVersionAtLeast && !tg.isVersionAtLeast("6.1")) return;
+    if (openSheetId || S.view !== "home") tg.BackButton.show(); else tg.BackButton.hide();
+  }catch(e){}
+}
+
+/* ---------------------------- telegram + safe area ---------------------------- */
+function applySafeArea(){
+  const tg = S.tg;
+  const root = document.documentElement;
+  if (!tg || !tg.initData){ root.style.setProperty("--tg-top", "0px"); return; }
+  const safe = Number(tg.safeAreaInsetTop || 0);
+  const content = Number(tg.contentSafeAreaInsetTop || 0);
+  const platform = String(tg.platform || "");
+  const ios = /ios/i.test(platform) || /iPhone|iPad|iPod/.test(navigator.userAgent);
+  let top;
+  if (content > 0) top = Math.max(safe, content) + 4;
+  else if (ios) top = safe + (safe >= 40 ? 8 : 44);
+  else top = safe + 6;
+  root.style.setProperty("--tg-top", Math.min(top, 130) + "px");
+}
+function initTelegram(){
+  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  S.tg = tg;
+  if (!tg) return;
+  try { tg.ready(); } catch(e){}
+  try { tg.expand(); } catch(e){}
+  const atLeast = (v) => { try { return !!(tg.isVersionAtLeast && tg.isVersionAtLeast(v)); } catch(e){ return false; } };
+  if (atLeast("6.1")){
+    try { if (tg.setHeaderColor) tg.setHeaderColor("#f3f4f6"); } catch(e){}
+    try { if (tg.setBackgroundColor) tg.setBackgroundColor("#f3f4f6"); } catch(e){}
+  }
+  if (atLeast("7.7")){
+    try { if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); } catch(e){}
+  }
+  try {
+    const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+    if (u && u.id) S.tgUser = u;
+  } catch(e){}
+  try{
+    if (atLeast("6.1") && tg.BackButton){
+      tg.BackButton.onClick(function(){
+        if (openSheetId){ closeSheet(); return; }
+        if (S.view !== "home"){ showView("home"); return; }
+        try { tg.close(); } catch(e){}
+      });
+    }
+  }catch(e){}
+  try{ if (tg.onEvent) tg.onEvent("viewportChanged", applySafeArea); }catch(e){}
+  applySafeArea();
+  syncBackButton();
+}
+function haptic(kind){
+  const tg = S.tg;
+  if (!tg || !tg.HapticFeedback) return;
+  try { if (tg.isVersionAtLeast && !tg.isVersionAtLeast("6.1")) return; } catch(e){ return; }
+  try{
+    if (kind === "ok") tg.HapticFeedback.notificationOccurred("success");
+    else if (kind === "err") tg.HapticFeedback.notificationOccurred("error");
+    else tg.HapticFeedback.impactOccurred("light");
+  }catch(e){}
+}
+
+/* ---------------------------- icons ---------------------------- */
+const IC = {
+  shirt: '<svg viewBox="0 0 24 24"><path d="M8 3 4 5.5 5.5 10 8 9v11h8V9l2.5 1L20 5.5 16 3l-2 2h-4Z"/></svg>',
+  phone: '<svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>',
+  sparkle: '<svg viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9Z"/><path d="M18 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9Z"/></svg>',
+  home: '<svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>',
+  bag: '<svg viewBox="0 0 24 24"><path d="M4 7h16l-1.3 12.2a2 2 0 0 1-2 1.8H7.3a2 2 0 0 1-2-1.8Z"/><path d="M8.5 7V5.5a3.5 3.5 0 0 1 7 0V7"/></svg>',
+  cart: '<svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.4 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>',
+  heart: '<svg viewBox="0 0 24 24"><path d="M20.6 13.4 12 22l-8.6-8.6a4.9 4.9 0 0 1 6.9-6.9l1.7 1.7 1.7-1.7a4.9 4.9 0 0 1 6.9 6.9Z"/></svg>',
+  clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  box: '<svg viewBox="0 0 24 24"><path d="M6 2h12l2 5H4l2-5Z"/><path d="M4 7v13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V7"/><path d="M9 11h6"/></svg>',
+  grid: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>',
+  new: '<svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>',
+  coin: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M9.5 10h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></svg>',
+  info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>',
+  warn: '<svg viewBox="0 0 24 24"><path d="M12 3 2.5 20h19Z"/><path d="M12 9v5M12 17h.01"/></svg>',
+  check: '<svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>',
+  shop: '<svg viewBox="0 0 24 24"><path d="M4 9h16v11H4Z"/><path d="M3 9l2-5h14l2 5"/><path d="M9 20v-6h6v6"/></svg>',
+  telegram: '<svg viewBox="0 0 24 24"><path d="m21 4-3 16-6-4.5L9 19l.5-5.5L19 6l-8.5 6"/></svg>',
+  doc: '<svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6Z"/><path d="M14 2v5h5"/></svg>',
+  shield: '<svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6Z"/></svg>',
+  gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/></svg>'
+};
+const CAT_ICON = { clothing: "shirt", electronics: "phone", beauty: "sparkle", home: "home", sport: "bolt", other: "bag" };
+
+/* ---------------------------- home ---------------------------- */
+function skeletonGrid(n){
+  let h = "";
+  for (let i = 0; i < (n || 4); i++) h += '<div class="sk" style="height:214px"></div>';
+  return h;
+}
+async function loadHome(force){
+  if (S.loading) return;
+  if (S.loaded && !force) return;
+  S.loading = true;
+  $("grid").innerHTML = skeletonGrid(4);
+  $("home-rows").innerHTML = "";
+  try{
+    const [catsRes, searchRes] = await Promise.all([
+      api("/public/market/categories?lang=" + LANG).catch(() => null),
+      searchProducts({ limit: 100 })
+    ]);
+    if (catsRes && catsRes.items) S.cats = catsRes.items;
+    S.all = searchRes.items || [];
+    S.home = S.all.slice();
+    addIndexAll(S.all);
+    S.loaded = true;
+    renderChips(); renderBanner(); renderQuickBar(); renderHomeRows(); renderGrid(); renderTrending();
+    if (S.view === "cat"){ renderCatRail(); renderCatPane(); }
+  }catch(err){
+    $("grid").innerHTML = '<div class="errbox" style="grid-column:1/-1"><b>' + esc(t("home.failed")) + '</b>' +
+      esc(err.message) + '<br><button data-act="retry-home">' + esc(t("common.retry")) + '</button></div>';
+    $("home-rows").innerHTML = "";
+    $("chips").innerHTML = "";
+    $("banner").innerHTML = '<div class="slide on"><h2>SAVRIX Market</h2><p>' + esc(err.message) + '</p></div>';
+  }finally{
+    S.loading = false;
+  }
+}
+function renderChips(){
+  const box = $("chips");
+  if (!S.cats.length){ box.innerHTML = ""; return; }
+  let h = '<button class="chip' + (S.homeCat ? "" : " on") + '" data-cat=""><span class="ci">' + IC.grid + '</span><span class="cl">' + esc(t("common.all")) + '</span></button>';
+  h += S.cats.map(c =>
+    '<button class="chip' + (S.homeCat === c.id ? " on" : "") + '" data-cat="' + esc(c.id) + '">' +
+      '<span class="ci">' + (IC[CAT_ICON[c.id]] || IC.bag) + '</span>' +
+      '<span class="cl">' + esc(c.label) + '</span></button>'
+  ).join("");
+  box.innerHTML = h;
+}
+function renderBanner(){
+  const box = $("banner");
+  if (!box) return;
+  const inStock = S.all.filter(p => p.available).length;
+  const stores = new Set(S.all.map(p => p.store.slug)).size;
+  const newest = S.all.slice().sort((a, b) => b.id - a.id).find(p => p.image);
+  const slides = [
+    '<div class="slide on">' +
+      '<h2>' + esc(t("home.heroTitle")) + '</h2>' +
+      '<p>' + esc(t("home.heroSub", { p: num(S.all.length), s: num(stores), i: num(inStock) })) + '</p>' +
+      '<button class="bbtn" data-act="scroll-grid">' + esc(t("home.heroBtn")) + '</button>' +
+    '</div>'
+  ];
+  if (newest){
+    slides.push('<div class="slide">' +
+      '<img src="' + esc(newest.image) + '" alt="" onerror="this.remove()">' +
+      '<h2>' + esc(tiny(newest.name, 40)) + '</h2>' +
+      '<p>' + esc(t("home.bannerNew")) + ' · ' + esc(money(newest.price, newest.currency)) + '</p>' +
+      '<button class="bbtn" data-open="' + esc(newest.store.slug + "~" + newest.id) + '">' + esc(t("home.view")) + '</button>' +
+    '</div>');
+  }
+  box.innerHTML = slides.join("") +
+    '<div class="dots">' + slides.map((_, i) => '<i class="' + (i === 0 ? "on" : "") + '" data-bdot="' + i + '"></i>').join("") + '</div>';
+  startBanner();
+}
+let bannerTimer = 0;
+function startBanner(){
+  clearInterval(bannerTimer);
+  const slides = $("banner").querySelectorAll(".slide");
+  if (slides.length < 2) return;
+  let i = 0;
+  bannerTimer = setInterval(() => {
+    if (!document.body.contains(slides[0])){ clearInterval(bannerTimer); return; }
+    slides[i].classList.remove("on");
+    i = (i + 1) % slides.length;
+    slides[i].classList.add("on");
+    $("banner").querySelectorAll(".dots i").forEach((d, k) => d.classList.toggle("on", k === i));
+  }, 5200);
+}
+function renderQuickBar(){
+  const opts = [
+    { k: "all", l: t("common.all"), ic: "grid" },
+    { k: "new", l: t("home.new"), ic: "new" },
+    { k: "cheap", l: t("home.cheap"), ic: "coin" },
+    { k: "stock", l: t("home.stock"), ic: "box" }
+  ];
+  $("qbar").innerHTML = opts.map(o =>
+    '<button data-filter="' + o.k + '" class="' + (S.homeFilter === o.k ? "on" : "") + '">' +
+      '<div class="qi">' + (IC[o.ic] || IC.bag) + '</div><span>' + esc(o.l) + '</span></button>'
+  ).join("");
+}
+function storeList(){
+  const map = {};
+  S.all.forEach(p => {
+    const k = p.store.slug;
+    if (!map[k]) map[k] = { slug: k, name: p.store.name || k, count: 0, img: "" };
+    map[k].count += 1;
+    if (!map[k].img && p.image) map[k].img = p.image;
+  });
+  return Object.keys(map).map(k => map[k]).sort((a, b) => b.count - a.count);
+}
+function hcardHTML(p){
+  const d = discountPct(p);
+  return '<div class="hcard" role="button" tabindex="0" data-open="' + esc(p.store.slug + "~" + p.id) + '">' +
+    '<div class="himg">' + imgTag(p.image) + (d ? '<span class="hdisc">-' + d + '%</span>' : '') +
+      '<button class="addbtn" data-add="' + esc(p.store.slug + "~" + p.id) + '" style="bottom:6px;right:6px;width:30px;height:30px" aria-label="' + esc(t("prod.add")) + '">' + IC.cart + '</button></div>' +
+    '<div class="hb">' +
+      '<div class="hn">' + esc(p.name) + '</div>' +
+      ((p.rating_count > 0)
+        ? '<div class="hs"><b>★</b> ' + Number(p.rating_avg || 0).toFixed(1) + ' <span>(' + num(p.rating_count) + ')</span></div>'
+        : '<div class="hs"><span>' + esc(tiny(p.store.name || "", 16)) + '</span></div>') +
+      '<div class="hpl"><span class="hp">' + esc(money(p.price, p.currency)) + '</span>' +
+      (p.old_price ? '<span class="ho">' + esc(money(p.old_price, p.currency)) + '</span>' : '') + '</div>' +
+    '</div></div>';
+}
+function renderHomeRows(){
+  const box = $("home-rows");
+  const latest = S.all.slice().sort((a, b) => b.id - a.id).slice(0, 8);
+  const cheap = S.all.filter(p => Number(p.price) > 0).sort((a, b) => a.price - b.price).slice(0, 8);
+  const stores = storeList();
+  let h = "";
+  if (latest.length){
+    h += '<div class="sec"><div class="sech"><h3>' + esc(t("home.sectionNew")) + '</h3><span class="more" data-filter="new">' + esc(t("common.seeAll")) + '</span></div></div>' +
+      '<div class="hrow">' + latest.map(hcardHTML).join("") + '</div>';
+  }
+  if (cheap.length){
+    h += '<div class="sec"><div class="sech"><h3>' + esc(t("home.sectionCheap")) + '</h3><span class="more" data-filter="cheap">' + esc(t("common.seeAll")) + '</span></div></div>' +
+      '<div class="hrow">' + cheap.map(hcardHTML).join("") + '</div>';
+  }
+  if (stores.length){
+    h += '<div class="sec"><div class="sech"><h3><span class="hicon">' + IC.shop + '</span>' + esc(t("home.sectionStores")) + '</h3>' +
+      '<span class="more">' + num(stores.length) + ' ' + esc(t("common.ta")) + '</span></div></div>' +
+      '<div class="stores">' + stores.map(st =>
+        '<button class="store" data-store="' + esc(st.slug) + '">' +
+          '<div class="sav">' + (st.img ? '<img src="' + esc(st.img) + '" alt="" onerror="this.remove()">' : esc(initials(st.name))) + '</div>' +
+          '<div class="si"><div class="sn">' + esc(st.name) + '</div><div class="sr">' + esc(t("home.storeCount", { n: num(st.count) })) + '</div></div>' +
+        '</button>').join("") + '</div>';
+  }
+  box.innerHTML = h;
+}
+function gridCardHTML(p){
+  const d = discountPct(p);
+  const key = p.store.slug + "~" + p.id;
+  const fav = isFav(p.store.slug, p.id);
+  const stockTxt = p.availability === "out" ? t("prod.out") : (p.availability === "low" ? t("prod.low") : "");
+  return '<article class="pcard" data-open="' + esc(key) + '">' +
+    '<div class="pimg">' + imgTag(p.image) +
+      (d ? '<span class="disc">-' + d + '%</span>' : '') +
+      '<button class="fav' + (fav ? " on" : "") + '" data-favbtn="' + esc(key) + '" aria-label="' + esc(t("prof.fav")) + '">' +
+        '<svg viewBox="0 0 24 24"><path d="M20.6 13.4 12 22l-8.6-8.6a4.9 4.9 0 0 1 6.9-6.9l1.7 1.7 1.7-1.7a4.9 4.9 0 0 1 6.9 6.9Z"/></svg></button>' +
+      '<button class="addbtn" data-add="' + esc(key) + '" style="bottom:8px" aria-label="' + esc(t("prod.add")) + '">' + IC.cart + '</button>' +
+    '</div>' +
+    '<div class="pinfo">' +
+      '<div class="pname">' + esc(p.name) + '</div>' +
+      '<div class="pmeta">' +
+        ((p.rating_count > 0)
+          ? '<span class="st">★</span><span>' + Number(p.rating_avg || 0).toFixed(1) + '</span><span>(' + num(p.rating_count) + ')</span>'
+          : '<span>' + esc(tiny(p.store.name || "", 18)) + '</span>') +
+      '</div>' +
+      '<div class="pline"><span class="pprice">' + esc(money(p.price, p.currency)) + '</span>' +
+        (p.old_price ? '<span class="pold">' + esc(money(p.old_price, p.currency)) + '</span>' : '') + '</div>' +
+      (stockTxt ? '<div class="pstock ' + (p.availability === "out" ? "out" : "low") + '">' + esc(stockTxt) + '</div>' : '') +
+    '</div></article>';
+}
+function filteredHome(){
+  let list = S.home && S.home.length ? S.home : S.all;
+  if (S.homeFilter === "new") list = list.slice().sort((a, b) => b.id - a.id);
+  else if (S.homeFilter === "cheap") list = list.filter(p => Number(p.price) > 0).sort((a, b) => a.price - b.price);
+  else if (S.homeFilter === "stock") list = list.filter(p => p.available);
+  return list;
+}
+function renderGrid(){
+  if (!S.loaded) return;
+  const list = filteredHome();
+  const title = $("grid-title"), cnt = $("grid-count");
+  const cat = S.homeCat ? S.cats.find(c => c.id === S.homeCat) : null;
+  const names = { new: t("home.newProducts"), cheap: t("home.cheapProducts"), stock: t("home.stockProducts"), all: t("home.forYou") };
+  title.textContent = cat ? cat.label : (names[S.homeFilter] || names.all);
+  cnt.textContent = list.length ? num(list.length) + " " + t("common.ta") : "";
+  $("grid").innerHTML = list.length
+    ? list.map(gridCardHTML).join("")
+    : '<div class="empty" style="grid-column:1/-1"><span class="e">' + IC.bag + '</span>' +
+      (S.all.length
+        ? esc(t("home.filterEmpty")) + '<br>' + esc(t("home.filterEmptySub"))
+        : '<b>' + esc(t("home.empty")) + '</b><br>' + esc(t("home.emptySub"))) + '</div>';
+  document.querySelectorAll(".qbar button").forEach(b => b.classList.toggle("on", b.getAttribute("data-filter") === S.homeFilter));
+}
+async function filterHome(catId){
+  S.homeCat = catId || null;
+  S.homeFilter = "all";
+  renderChips(); renderQuickBar();
+  if (!catId){ S.home = S.all.slice(); renderGrid(); return; }
+  $("grid").innerHTML = skeletonGrid(4);
+  const cat = S.cats.find(c => c.id === catId);
+  $("grid-title").textContent = cat ? cat.label : t("cat.products");
+  try{
+    const r = await searchProducts({ category: catId, limit: 100 });
+    S.home = r.items || [];
+    addIndexAll(S.home);
+    renderGrid();
+  }catch(err){
+    $("grid").innerHTML = '<div class="errbox" style="grid-column:1/-1"><b>' + esc(t("home.failed")) + '</b>' + esc(err.message) +
+      '<br><button data-act="retry-cat" data-cat="' + esc(catId) + '">' + esc(t("common.retry")) + '</button></div>';
+  }
+}
+function filterByStore(slug){
+  const list = S.all.filter(p => p.store.slug === slug);
+  S.home = list; S.homeCat = null; S.homeFilter = "all";
+  $("grid-title").textContent = list.length ? list[0].store.name : slug;
+  $("grid-count").textContent = list.length ? num(list.length) + " " + t("common.ta") : "";
+  renderGrid();
+  try { $("grid").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){}
+}
+
+/* ---------------------------- categories ---------------------------- */
+let catSel = null;
+async function loadCats(){
+  try{
+    if (!S.cats.length){
+      const r = await api("/public/market/categories?lang=" + LANG);
+      S.cats = r.items || [];
+    }
+    renderChips();
+    renderCatRail();
+    if (!S.loaded) await loadHome(true);
+    renderCatRail();
+    renderCatPane();
+  }catch(err){
+    $("catpane").innerHTML = '<div class="errbox"><b>' + esc(t("cat.failed")) + '</b>' + esc(err.message) +
+      '<br><button data-act="retry-cats">' + esc(t("common.retry")) + '</button></div>';
+  }
+}
+function renderCatRail(){
+  const rail = $("catrail");
+  if (!rail) return;
+  const items = [{ id: "", label: t("common.all") }].concat(S.cats);
+  rail.innerHTML = items.map(c =>
+    '<button class="' + (catSel === (c.id || null) ? "on" : "") + '" data-rail="' + esc(c.id) + '">' + esc(c.label) + '</button>'
+  ).join("");
+}
+function catById(id){ return S.cats.find(c => c.id === id) || null; }
+async function renderCatPane(){
+  const pane = $("catpane");
+  if (!pane) return;
+  if (!S.cats.length){ pane.innerHTML = '<div class="sk" style="height:180px"></div>'; return; }
+  if (!catSel){
+    pane.innerHTML =
+      '<div class="cp-head"><b>' + esc(t("cat.all")) + '</b><span>' + num(S.cats.length) + ' ' + esc(t("common.ta")) + '</span></div>' +
+      '<div class="cp-grid">' + S.cats.map(c =>
+        '<button class="cp-item" data-rail="' + esc(c.id) + '"><div class="cp-ic">' + (IC[CAT_ICON[c.id]] || IC.bag) + '</div>' +
+        '<span>' + esc(c.label) + '</span></button>').join("") + '</div>' +
+      '<div class="cp-sec">' + esc(t("cat.allProducts")) + ' · ' + num(S.all.length) + '</div>' +
+      '<div class="cp-grid3">' + (S.all.length
+        ? S.all.slice(0, 30).map(cpProductHTML).join("")
+        : '<div class="empty" style="grid-column:1/-1">' + esc(t("home.empty")) + '</div>') + '</div>';
+    return;
+  }
+  const cat = catById(catSel) || { id: catSel, label: catSel, children: [] };
+  pane.innerHTML =
+    '<div class="cp-head"><b>' + esc(cat.label) + '</b><span id="cp-count"></span></div>' +
+    ((cat.children && cat.children.length)
+      ? '<div class="cp-grid">' + cat.children.map(s =>
+          '<button class="cp-item" data-sub="' + esc(s.id) + '"><div class="cp-ic">' + (IC[CAT_ICON[cat.id]] || IC.bag) + '</div>' +
+          '<span>' + esc(s.label) + '</span></button>').join("") + '</div>'
+      : '') +
+    '<div class="cp-sec">' + esc(t("cat.products")) + '</div>' +
+    '<div class="cp-grid3" id="cp-products"><div class="sk" style="grid-column:1/-1;height:120px"></div></div>';
+  try{
+    const r = await searchProducts({ category: catSel, limit: 100 });
+    addIndexAll(r.items || []);
+    $("cp-count").textContent = num(r.total || 0) + " " + t("common.ta");
+    $("cp-products").innerHTML = (r.items || []).length
+      ? r.items.map(cpProductHTML).join("")
+      : '<div class="empty" style="grid-column:1/-1">' + esc(t("cat.empty")) + '</div>';
+  }catch(err){
+    $("cp-products").innerHTML = '<div class="errbox" style="grid-column:1/-1">' + esc(err.message) +
+      '<br><button data-act="retry-pane">' + esc(t("common.retry")) + '</button></div>';
+  }
+}
+function cpProductHTML(p){
+  return '<button class="cp-p" data-open="' + esc(p.store.slug + "~" + p.id) + '">' +
+    '<div class="im">' + imgTag(p.image) + '</div>' +
+    '<div class="nm">' + esc(p.name) + '</div>' +
+    '<div class="pr">' + esc(money(p.price, p.currency)) + '</div></button>';
+}
+async function filterCatSub(subId){
+  if (!catSel) return;
+  const cat = catById(catSel);
+  const sub = cat && cat.children ? cat.children.find(c => c.id === subId) : null;
+  const pane = $("catpane");
+  pane.innerHTML =
+    '<div class="cp-head"><b>' + esc(sub ? sub.label : (cat ? cat.label : "")) + '</b><span id="cp-count"></span></div>' +
+    '<button class="cp-sub on" data-sub="' + esc(subId) + '">' + esc(sub ? sub.label : subId) + ' ›</button>' +
+    '<div class="cp-grid3" id="cp-products"><div class="sk" style="grid-column:1/-1;height:120px"></div></div>';
+  try{
+    const r = await searchProducts({ category: subId, limit: 100 });
+    addIndexAll(r.items || []);
+    $("cp-count").textContent = num(r.total || 0) + " " + t("common.ta");
+    $("cp-products").innerHTML = (r.items || []).length
+      ? r.items.map(cpProductHTML).join("")
+      : '<div class="empty" style="grid-column:1/-1">' + esc(t("cat.empty")) + '</div>';
+  }catch(err){
+    $("cp-products").innerHTML = '<div class="errbox" style="grid-column:1/-1">' + esc(err.message) + '</div>';
+  }
+}
+
+/* ---------------------------- search ---------------------------- */
+function pushRecent(q){
+  const v = String(q || "").trim();
+  if (!v) return;
+  S.recent = S.recent.filter(x => x.toLowerCase() !== v.toLowerCase());
+  S.recent.unshift(v);
+  S.recent = S.recent.slice(0, 10);
+  saveRecent();
+  renderRecent();
+}
+function renderRecent(){
+  const box = $("recent");
+  if (!box) return;
+  box.innerHTML = S.recent.length
+    ? S.recent.map(x => '<button class="schip" data-recent="' + esc(x) + '">' + esc(x) + '</button>').join("")
+    : '<span style="font-size:11.5px;color:#9ca3af">' + esc(t("search.noRecent")) + '</span>';
+  const clr = $("recent-clear");
+  if (clr) clr.style.visibility = S.recent.length ? "visible" : "hidden";
+}
+function renderTrending(){
+  const box = $("trending");
+  if (!box) return;
+  if (!S.all.length){ box.innerHTML = '<div class="sk" style="grid-column:1/-1;height:90px"></div>'; return; }
+  const list = S.all.slice().sort((a, b) => (b.sold_count || 0) - (a.sold_count || 0) || b.id - a.id).slice(0, 10);
+  box.innerHTML = list.map((p, i) =>
+    '<button class="bcell" data-open="' + esc(p.store.slug + "~" + p.id) + '">' +
+      '<div class="bimg">' + imgTag(p.image) + '<span class="bnum">' + (i + 1) + '</span></div>' +
+      '<span class="bnm">' + esc(tiny(p.name, 24)) + '</span></button>'
+  ).join("");
+}
+function setSearchIdle(){
+  const a = $("sbody"), b = $("sresults");
+  if (a) a.style.display = "";
+  if (b){ b.style.display = "none"; b.innerHTML = ""; }
+}
+function renderSearchState(){
+  const idle = $("sbody"), box = $("sresults");
+  if (!box) return;
+  idle.style.display = "none";
+  box.style.display = "";
+  let h = "";
+  if (S.img){
+    h += '<div class="imgq"><div class="th">' + imgTag(S.img.dataUrl) + '</div>' +
+      '<div class="ib"><b>' + esc(t("search.byImage")) + '</b><span>' +
+      esc(S.img.busy ? (S.img.dataUrl ? t("search.analyzing") : t("search.sending")) : (S.img.text || t("search.imageFail"))) +
+      '</span></div><button class="x" data-act="img-clear" aria-label="' + esc(t("common.clear")) + '">×</button></div>';
+  }
+  if (S.aiReply){
+    h += '<div class="ai-bubble"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9Z"/></svg></div>' +
+      '<p>' + esc(S.aiReply) + '</p></div>';
+  }
+  if (S.searching){
+    h += '<div class="skelgrid" style="padding:0">' + skeletonGrid(4) + '</div>';
+  } else if (S.results){
+    h += '<div class="srow-h"><b>' + (S.q ? "«" + esc(tiny(S.q, 24)) + "»" : esc(t("search.results"))) + '</b>' +
+      '<span>' + esc(t("search.count", { n: num(S.results.total || 0) })) + '</span></div>';
+    h += (S.results.items && S.results.items.length)
+      ? '<div class="grid" style="padding:12px 0 10px">' + S.results.items.map(gridCardHTML).join("") + '</div>'
+      : '<div class="empty"><span class="e">' + IC.bag + '</span>' + esc(t("search.notFound")) + '<br>' + esc(t("search.notFoundSub")) + '</div>';
+  }
+  box.innerHTML = h;
+}
+const runSearch = debounce(async function(val){
+  const query = String(val || "").trim();
+  S.q = query;
+  S.aiReply = "";
+  if (!query){ S.results = null; S.searching = false; setSearchIdle(); return; }
+  const reqId = ++S.searchReqId;
+  S.searching = true;
+  S.results = null;
+  renderSearchState();
+  try{
+    const r = await searchProducts({ q: query, limit: 40 });
+    if (reqId !== S.searchReqId) return;
+    S.results = r;
+    addIndexAll(r.items || []);
+  }catch(err){
+    if (reqId !== S.searchReqId) return;
+    S.results = { items: [], total: 0 };
+    toast(err.message);
+  }finally{
+    if (reqId === S.searchReqId){ S.searching = false; renderSearchState(); }
+  }
+}, 380);
+async function aiAsk(){
+  const query = ($("q-main").value || "").trim();
+  if (query.length < 2){ toast(t("search.minChars")); return; }
+  pushRecent(query);
+  S.q = query; S.img = null; S.aiReply = ""; S.searching = true; S.results = null;
+  renderSearchState();
+  try{
+    const r = await api("/public/market/ask", { method: "POST", body: JSON.stringify({ query: query, lang: LANG }) });
+    addIndexAll(r.items || []);
+    S.results = { items: r.items || [], total: r.total || 0 };
+    S.aiReply = r.reply || "";
+    S.searching = false;
+    renderSearchState();
+    haptic("ok");
+  }catch(err){
+    S.searching = false;
+    toast(err.message);
+    runSearch(query);
+  }
+}
+
+/* ---------------------------- image search ---------------------------- */
+function pickImage(){ $("img-file").click(); }
+function fileToDataUrl(file){
+  return new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onload = () => resolve(String(fr.result || ""));
+    fr.onerror = () => reject(new Error("read_error"));
+    fr.readAsDataURL(file);
+  });
+}
+function shrinkImage(dataUrl){
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      try{
+        const max = 1024;
+        let w = img.width || 800, h = img.height || 800;
+        const k = Math.min(1, max / Math.max(w, h));
+        w = Math.max(1, Math.round(w * k));
+        h = Math.max(1, Math.round(h * k));
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        resolve(c.toDataURL("image/jpeg", 0.82));
+      }catch(e){ resolve(dataUrl); }
+    };
+    img.onerror = () => resolve(dataUrl);
+    img.src = dataUrl;
+  });
+}
+async function onImagePicked(file){
+  if (!file) return;
+  if (!/^image\//.test(file.type || "")){ toast(t("search.imageFail")); return; }
+  if (file.size > 12 * 1024 * 1024){ toast(t("search.imageFail")); return; }
+  showView("search");
+  S.img = { dataUrl: "", busy: true, text: "" };
+  S.results = null; S.aiReply = ""; S.q = "";
+  $("q-main").value = "";
+  $("q-clear").classList.remove("on");
+  renderSearchState();
+  try{
+    const raw = await fileToDataUrl(file);
+    const small = await shrinkImage(raw);
+    S.img.dataUrl = small;
+    renderSearchState();
+    const r = await api("/public/market/image-search", { method: "POST", body: JSON.stringify({ image: small, mime: "image/jpeg" }) });
+    S.img.busy = false;
+    S.img.text = (r.identified && r.identified.description) || r.reply || t("search.byImage");
+    S.results = { items: r.items || [], total: r.total || 0 };
+    addIndexAll(S.results.items);
+    haptic("ok");
+  }catch(err){
+    S.img.busy = false;
+    S.img.text = err.message || t("search.imageFail");
+    S.results = null;
+    haptic("err");
+  }
+  renderSearchState();
+}
+
+/* ---------------------------- product sheet ---------------------------- */
+const COLOR_MAP = {
+  "qora": "#1b1b1b", "oq": "#ffffff", "qizil": "#d13c3c", "ko'k": "#2f6bd8", "kok": "#2f6bd8",
+  "yashil": "#2f7d3a", "sariq": "#e5b500", "pushti": "#e8768f", "kulrang": "#9aa3ab", "kumush": "#c8cdd2",
+  "bej": "#e6d9c3", "jigarrang": "#7b4a2a", "to'q ko'k": "#1b2b3a", "tungi ko'k": "#1b2b3a",
+  "black": "#1b1b1b", "white": "#ffffff", "red": "#d13c3c", "blue": "#2f6bd8", "green": "#2f7d3a",
+  "gray": "#9aa3ab", "grey": "#9aa3ab", "silver": "#c8cdd2", "beige": "#e6d9c3", "brown": "#7b4a2a",
+  "pink": "#e8768f", "yellow": "#e5b500", "navy": "#1b2b3a", "gold": "#c9a227"
+};
+function colorDot(v){
+  const s = String(v || "").trim().toLowerCase();
+  if (/^#[0-9a-f]{3,8}$/.test(s)) return s;
+  return COLOR_MAP[s] || "";
+}
+function variantAttr(v, key, p){
+  const a = (v && v.attributes) || {};
+  if (a[key] != null && String(a[key]).trim() !== "") return String(a[key]).trim();
+  const pa = (p && p.attributes) || {};
+  if (pa[key] != null && String(pa[key]).trim() !== "") return String(pa[key]).trim();
+  return "";
+}
+function stockText(p, v){
+  const av = v ? ((v.stock || 0) > 3 ? "in_stock" : ((v.stock || 0) > 0 ? "low" : "out")) : (p.availability || "in_stock");
+  if (av === "out") return { cls: "out", text: t("prod.out") };
+  if (av === "low") return { cls: "low", text: t("prod.low") };
+  return { cls: "", text: t("prod.inStock") };
+}
+function matchVariant(p){
+  const vs = p.variants || [];
+  if (!vs.length) return null;
+  if (vs.length === 1) return vs[0];
+  const pv = S.pv || {};
+  const found = vs.find(v =>
+    (pv.color ? variantAttr(v, "color", p) === pv.color : true) &&
+    (pv.size ? String(variantAttr(v, "size", p)) === String(pv.size) : true)
+  );
+  return found || vs.find(v => (v.stock || 0) > 0) || vs[0];
+}
+function productHTML(p){
+  const d = discountPct(p);
+  const images = (p.images && p.images.length ? p.images : (p.image ? [p.image] : []));
+  const gi = Math.min(S.gal || 0, Math.max(0, images.length - 1));
+  const vs = p.variants || [];
+  const colors = [], sizes = [];
+  vs.forEach(v => {
+    const c = variantAttr(v, "color", p);
+    const s = variantAttr(v, "size", p);
+    if (c && colors.indexOf(c) < 0) colors.push(c);
+    if (s && sizes.indexOf(s) < 0) sizes.push(s);
+  });
+  const pv = S.pv || (S.pv = { slug: p.store.slug, pid: p.id, color: "", size: "" });
+  pv.color = pv.color && colors.indexOf(pv.color) > -1 ? pv.color : (colors[0] || "");
+  pv.size = pv.size && sizes.indexOf(pv.size) > -1 ? pv.size : (sizes[0] || "");
+  const active = matchVariant(p);
+  const st = stockText(p, active);
+  let h = "";
+  if (images.length){
+    h += '<div class="gal"><img id="gal-img" src="' + esc(images[gi]) + '" alt="' + esc(p.name) + '" onerror="imgFail(this)">' +
+      (images.length > 1 ? '<span class="cnt">' + (gi + 1) + ' / ' + images.length + '</span>' : '') + '</div>';
+    if (images.length > 1){
+      h += '<div class="thumbs">' + images.map((src, i) =>
+        '<button class="th' + (i === gi ? " on" : "") + '" data-gal="' + i + '"><img src="' + esc(src) + '" alt="" onerror="imgFail(this)"></button>').join("") + '</div>';
+    }
+  } else {
+    h += '<div class="gal"><div class="ph"><span>SVX</span></div></div>';
+  }
+  h += '<div class="detail">' +
+    '<div class="dn">' + esc(p.name) + '</div>' +
+    (p.description ? '<div class="dsub">' + esc(p.description) + '</div>' : '') +
+    '<div class="dmeta">' +
+      (p.rating_count > 0 ? '<span class="st">★ ' + Number(p.rating_avg || 0).toFixed(1) + '</span><span>(' + esc(t("prod.reviews", { n: num(p.rating_count) })) + ')</span><span class="sep"></span>' : '') +
+      (p.sold_count > 0 ? '<span>' + esc(t("prod.sold", { n: num(p.sold_count) })) + '</span><span class="sep"></span>' : '') +
+      '<span>' + esc(p.store.name || "") + '</span>' +
+    '</div>' +
+    '<div class="dprice"><span class="p">' + esc(money(p.price, p.currency)) + '</span>' +
+      (p.old_price ? '<span class="o">' + esc(money(p.old_price, p.currency)) + '</span>' : '') +
+      (d ? '<span class="d">-' + d + '%</span>' : '') + '</div>' +
+    '<div class="stock ' + st.cls + '"><svg viewBox="0 0 24 24">' +
+      (st.cls === "out" ? '<path d="M6 6l12 12M18 6 6 18"/>' : '<path d="m5 12 4.5 4.5L19 7"/>') +
+      '</svg>' + esc(st.text) + '</div>';
+  if (colors.length){
+    h += '<div class="opt"><div class="ol">' + esc(t("prod.color")) + ': ' + (pv.color ? '<b>' + esc(pv.color) + '</b>' : '') + '</div><div class="opts">' +
+      colors.map(c => {
+        const dot = colorDot(c);
+        return '<button class="ochip' + (pv.color === c ? " on" : "") + '" data-color="' + esc(c) + '">' +
+          (dot ? '<span class="dot" style="background:' + esc(dot) + '"></span>' : '') + esc(c) + '</button>';
+      }).join("") + '</div></div>';
+  }
+  if (sizes.length){
+    h += '<div class="opt"><div class="ol">' + esc(t("prod.size")) + ': ' + (pv.size ? '<b>' + esc(pv.size) + '</b>' : '') + '</div><div class="opts">' +
+      sizes.map(s => '<button class="ochip' + (pv.size === s ? " on" : "") + '" data-size="' + esc(s) + '">' + esc(s) + '</button>').join("") +
+      '</div></div>';
+  }
+  h += '<div class="seller"><div class="av">' + esc(initials(p.store.name)) + '</div>' +
+    '<div class="si"><b>' + esc(p.store.name || p.store.slug) + '</b><span>' + esc(t("prod.seller")) + ' · ' + esc(p.store.slug) + '</span></div></div>' +
+    '<div class="row2">' +
+      '<div class="b"><div class="k">' + esc(t("prod.orderInfo")) + '</div><div class="v">' + esc(t("prod.orderInfoV")) + '</div></div>' +
+      '<div class="b"><div class="k">' + esc(t("prod.stockInfo")) + '</div><div class="v">' + esc(t("prod.stockInfoV")) + '</div></div>' +
+    '</div>';
+  const revs = p.reviews || [];
+  if (revs.length){
+    h += '<div class="rev"><div class="rh"><b>' + esc(t("prod.reviewsTitle")) + '</b><span>' + num(revs.length) + '</span></div>' +
+      revs.slice(0, 6).map(r =>
+        '<div class="rc"><div class="rch"><div class="ra">' + esc(initials(r.author_name || "M")) + '</div>' +
+        '<div class="rn">' + esc(r.author_name || t("prod.buyer")) + '</div>' +
+        '<div class="rs">' + "★".repeat(Math.max(1, Math.min(5, Number(r.rating) || 5))) + '</div></div>' +
+        (r.text ? '<p>' + esc(r.text) + '</p>' : '') + '</div>').join("") + '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+function renderProductCTA(p){
+  const active = matchVariant(p);
+  const out = active ? (active.stock || 0) <= 0 : !p.available;
+  const fav = isFav(p.store.slug, p.id);
+  $("prod-cta").innerHTML =
+    '<button class="f' + (fav ? " on" : "") + '" data-act="prod-fav" aria-label="' + esc(t("prof.fav")) + '">' +
+      '<svg viewBox="0 0 24 24"><path d="M20.6 13.4 12 22l-8.6-8.6a4.9 4.9 0 0 1 6.9-6.9l1.7 1.7 1.7-1.7a4.9 4.9 0 0 1 6.9 6.9Z"/></svg></button>' +
+    '<button class="b1" data-act="prod-add"' + (out ? " disabled" : "") + '>' + esc(t("prod.add")) + '</button>' +
+    '<button class="b2" data-act="prod-buy"' + (out ? " disabled" : "") + '>' + esc(out ? t("prod.out") : t("prod.buy")) + '</button>';
+}
+function renderFavButtons(p){
+  document.querySelectorAll("[data-favbtn]").forEach(b => {
+    const k = b.getAttribute("data-favbtn").split("~");
+    b.classList.toggle("on", isFav(k[0], k[1]));
+  });
+  if (openSheetId === "sh-product" && p){
+    const f = qs('#prod-cta [data-act="prod-fav"]');
+    if (f) f.classList.toggle("on", isFav(p.store.slug, p.id));
+  }
+}
+function renderProduct(p){
+  S.cur = p;
+  $("prod-title").textContent = p.name ? tiny(p.name, 26) : t("prod.title");
+  $("prod-body").innerHTML = productHTML(p);
+  renderProductCTA(p);
+  markSeen(p);
+}
+async function openProduct(slug, pid){
+  if (!slug || !pid) return;
+  S.gal = 0;
+  const cached = findP(slug, pid);
+  S.pv = cached ? { slug: slug, pid: Number(pid), color: "", size: "" } : null;
+  $("prod-title").textContent = cached ? tiny(cached.name, 26) : t("prod.title");
+  $("prod-body").innerHTML = cached
+    ? productHTML(cached)
+    : '<div style="padding:16px"><div class="sk" style="height:260px;border-radius:16px"></div></div>';
+  $("prod-cta").innerHTML = "";
+  openSheet("sh-product");
+  if (cached){ S.cur = cached; renderProductCTA(cached); }
+  try{
+    const fresh = await api("/public/stores/" + encodeURIComponent(slug) + "/products/" + encodeURIComponent(pid));
+    addIndex(fresh);
+    if (openSheetId === "sh-product") renderProduct(fresh);
+  }catch(err){
+    if (!cached){
+      $("prod-body").innerHTML = '<div class="errbox"><b>' + esc(t("prod.failed")) + '</b>' + esc(err.message) +
+        '<br><button data-act="retry-product" data-slug="' + esc(slug) + '" data-pid="' + esc(pid) + '">' + esc(t("common.retry")) + '</button></div>';
+    }
+  }
+}
+
+/* ---------------------------- cart ---------------------------- */
+function renderCartTabs(){
+  const box = $("ctabs");
+  if (!box) return;
+  box.innerHTML =
+    '<button class="ctab' + (S.cartTab === "items" ? " on" : "") + '" data-ctab="items">' + esc(t("cart.items", { n: cartQty() })) + '</button>' +
+    '<button class="ctab' + (S.cartTab === "often" ? " on" : "") + '" data-ctab="often">' + esc(t("cart.often")) + (S.often && S.often.length ? " (" + S.often.length + ")" : "") + '</button>' +
+    '<button class="ctab' + (S.cartTab === "fav" ? " on" : "") + '" data-ctab="fav">' + esc(t("cart.fav", { n: S.fav.length })) + '</button>';
+}
+function cartImage(i){
+  const p = findP(i.slug, i.pid);
+  return (p && p.image) || i.img || "";
+}
+function selectedTotal(){
+  return S.cart.filter(i => S.sel[i.key]).reduce((s, i) => s + Number(i.price) * Number(i.qty), 0);
+}
+function refreshCheckoutBar(){
+  const keys = S.cart.filter(i => S.sel[i.key]);
+  const btn = $("checkout-btn");
+  if (!btn) return;
+  if (keys.length){
+    btn.disabled = false;
+    btn.textContent = t("cart.checkout", { sum: money(selectedTotal(), "UZS") });
+  } else {
+    btn.disabled = true;
+    btn.textContent = t("cart.selectItem");
+  }
+}
+function renderCart(){
+  renderCartTabs();
+  const body = $("cart-body");
+  const bar = $("checkbar");
+  if (!body) return;
+  if (S.cartTab === "items"){
+    bar.classList.toggle("on", S.view === "cart" && S.cart.length > 0);
+    if (!S.cart.length){
+      body.innerHTML = '<div class="empty"><span class="e">' + IC.cart + '</span><b>' + esc(t("cart.empty")) + '</b><br>' + esc(t("cart.emptySub")) + '</div>';
+      refreshCheckoutBar();
+      return;
+    }
+    const selectedKeys = S.cart.filter(i => S.sel[i.key]).map(i => i.key);
+    const lowWarn = S.cart.some(i => i.availability === "low" || i.availability === "out");
+    const groups = {};
+    S.cart.forEach(i => { (groups[i.slug] = groups[i.slug] || []).push(i); });
+    let h = "";
+    if (lowWarn) h += '<div class="cwarn">' + IC.warn + '<span>' + esc(t("cart.lowWarn")) + '</span></div>';
+    h += '<div class="selrow"><label class="selall"><span class="chk' + (selectedKeys.length === S.cart.length ? " on" : "") + '" id="selall-box">' +
+      '<input type="checkbox" id="selall" ' + (selectedKeys.length === S.cart.length ? "checked" : "") + '></span>' + esc(t("cart.selectAll")) + '</label>' +
+      '<button class="delsel" data-act="del-selected">' + esc(t("cart.delSelected")) + '</button></div>';
+    Object.keys(groups).forEach(slug => {
+      const items = groups[slug];
+      h += '<div class="cart-store">' + IC.shop + '<b>' + esc(items[0].store) + '</b><span>' + num(items.length) + ' ' + esc(t("common.ta")) + '</span></div>';
+      h += items.map(i => {
+        const p = findP(i.slug, i.pid);
+        const avail = p ? p.availability : i.availability;
+        const note = avail === "out" ? '<div class="pstock out" style="margin-top:2px">' + esc(t("prod.out")) + '</div>'
+          : (avail === "low" ? '<div class="pstock low" style="margin-top:2px">' + esc(t("prod.low")) + '</div>' : '');
+        return '<div class="cit">' +
+          '<div class="cimg">' + imgTag(cartImage(i)) + '</div>' +
+          '<div class="cb">' +
+            '<div style="display:flex;gap:6px;align-items:flex-start">' +
+              '<span class="chk' + (S.sel[i.key] ? " on" : "") + '"><input type="checkbox" data-sel="' + esc(i.key) + '" ' + (S.sel[i.key] ? "checked" : "") + '></span>' +
+              '<div class="cn" style="flex:1">' + esc(i.name) + '</div>' +
+              '<button class="cx" data-remove="' + esc(i.key) + '" aria-label="' + esc(t("common.delete")) + '">×</button>' +
+            '</div>' +
+            (i.variant ? '<div class="cv">' + esc(i.variant) + '</div>' : '') + note +
+            '<div class="crow">' +
+              '<div class="qty"><button data-dec="' + esc(i.key) + '">−</button><span>' + i.qty + '</span><button data-inc="' + esc(i.key) + '">+</button></div>' +
+              '<div class="cp">' + esc(money(Number(i.price) * Number(i.qty), i.currency)) + '</div>' +
+            '</div>' +
+          '</div></div>';
+      }).join("");
+    });
+    h += '<div class="cart-note">' + esc(t("cart.serverCheck")) + '</div>';
+    body.innerHTML = h;
+    refreshCheckoutBar();
+    return;
+  }
+  bar.classList.remove("on");
+  if (S.cartTab === "often"){ renderOften(); return; }
+  renderFavTab();
+}
+function renderOften(){
+  const body = $("cart-body");
+  if (S.often === null){ body.innerHTML = '<div class="sk" style="height:80px;border-radius:14px"></div>'; return; }
+  if (!S.often.length){
+    body.innerHTML = '<div class="empty"><span class="e">' + IC.clock + '</span><b>' + esc(t("cart.oftenEmpty")) + '</b><br>' + esc(t("cart.oftenEmptySub")) + '</div>';
+    return;
+  }
+  body.innerHTML = S.often.map(o =>
+    '<div class="often-item">' +
+      '<div class="cimg">' + imgTag(o.p.image) + '</div>' +
+      '<div class="ob"><div class="on1">' + esc(o.p.name) + '</div>' +
+        '<div class="op">' + esc(money(o.p.price, o.p.currency)) + '</div>' +
+        '<div style="font-size:10.5px;color:#4b5563;margin-top:2px">' + esc(tiny(o.p.store.name || "", 22)) + '</div></div>' +
+      '<button class="oadd" data-often-add="' + esc(o.p.store.slug + "~" + o.p.id) + '">' + esc(t("cart.add")) + '</button>' +
+    '</div>').join("");
+}
+async function loadOften(){
+  const refs = [];
+  S.orders.forEach(o => (o.items || []).forEach(it => {
+    const k = it.slug + "~" + it.pid;
+    if (!refs.some(r => r.slug + "~" + r.pid === k)) refs.push({ slug: it.slug, pid: it.pid });
+  }));
+  const out = [];
+  for (const r of refs.slice(0, 12)){
+    const cached = findP(r.slug, r.pid);
+    if (cached){ out.push({ p: cached }); continue; }
+    try{
+      const p = await api("/public/stores/" + encodeURIComponent(r.slug) + "/products/" + encodeURIComponent(r.pid));
+      addIndex(p);
+      out.push({ p: p });
+    }catch(e){ /* mahsulot o'chirilgan bo'lishi mumkin */ }
+  }
+  S.often = out;
+  if (S.cartTab === "often") renderOften();
+  renderCartTabs();
+}
+function renderFavTab(){
+  const body = $("cart-body");
+  if (!S.fav.length){
+    body.innerHTML = '<div class="empty"><span class="e">' + IC.heart + '</span><b>' + esc(t("cart.favEmpty")) + '</b><br>' + esc(t("cart.favEmptySub")) + '</div>';
+    return;
+  }
+  body.innerHTML = S.fav.map(f => {
+    const p = findP(f.slug, f.pid);
+    const img = (p && p.image) || f.img || "";
+    return '<div class="often-item">' +
+      '<div class="cimg">' + imgTag(img) + '</div>' +
+      '<div class="ob"><div class="on1">' + esc(f.name) + '</div>' +
+        '<div class="op">' + esc(money(p ? p.price : f.price, f.currency)) + '</div>' +
+        '<div style="font-size:10.5px;color:#4b5563;margin-top:2px">' + esc(tiny(f.store || "", 24)) + '</div></div>' +
+      '<button class="oadd" data-fav-add="' + esc(f.slug + "~" + f.pid) + '">' + esc(t("cart.add")) + '</button>' +
+    '</div>';
+  }).join("");
+}
+async function addByRef(key){
+  const parts = String(key).split("~");
+  const slug = parts[0], pid = parts[1];
+  let p = findP(slug, pid);
+  if (p){ addToCart(p); haptic(); return; }
+  try{
+    p = await api("/public/stores/" + encodeURIComponent(slug) + "/products/" + encodeURIComponent(pid));
+    addIndex(p);
+    addToCart(p);
+    haptic();
+  }catch(err){ toast(err.message); }
+}
+function cartStep(key, delta){
+  const i = cartItem(key);
+  if (!i) return;
+  const p = findP(i.slug, i.pid);
+  const v = p && p.variants ? p.variants.find(x => x.id === i.vid) : null;
+  const cap = v && v.stock ? v.stock : 99;
+  const next = Number(i.qty) + delta;
+  if (next < 1){ S.cart = S.cart.filter(x => x.key !== key); delete S.sel[key]; }
+  else if (next > cap){ toast(t("cart.limitStock")); return; }
+  else i.qty = next;
+  saveCart(); updateBadges(); renderCart();
+}
+
+/* ---------------------------- checkout ---------------------------- */
+function openCheckout(){
+  const items = S.cart.filter(i => S.sel[i.key]);
+  if (!items.length){ toast(t("cart.selectItem")); return; }
+  const savedName = lsGet("savrix_market_name", "");
+  const savedPhone = lsGet("savrix_market_phone", "");
+  const savedAddr = lsGet("savrix_market_address", "");
+  S.chk = {
+    keys: items.map(i => i.key),
+    pay: "cash", del: "courier", busy: false, idem: {},
+    name: savedName || (S.tgUser ? [S.tgUser.first_name, S.tgUser.last_name].filter(Boolean).join(" ") : ""),
+    phone: savedPhone || "",
+    address: savedAddr || ""
+  };
+  const groups = {};
+  items.forEach(i => { (groups[i.slug] = groups[i.slug] || []).push(i); });
+  const payOpts = [["cash", t("pay.cash")], ["card", t("pay.card")], ["click", t("pay.click")], ["payme", t("pay.payme")], ["transfer", t("pay.transfer")]];
+  const delOpts = [["courier", t("del.courier")], ["pickup", t("del.pickup")], ["taxi", t("del.taxi")], ["post", t("del.post")]];
+  let h = '<div class="form">' +
+    '<div class="fld"><label>' + esc(t("co.name")) + '</label><div class="inp"><input id="co-name" placeholder="' + esc(t("co.namePh")) + '" value="' + esc(S.chk.name) + '" autocomplete="name"></div></div>' +
+    '<div class="fld"><label>' + esc(t("co.phone")) + '</label><div class="inp"><input id="co-phone" type="tel" inputmode="tel" placeholder="+998 90 000 00 00" value="' + esc(S.chk.phone) + '" autocomplete="tel"></div>' +
+      '<div class="hint">' + esc(t("co.phoneHint")) + '</div></div>' +
+    '<div class="fld"><label>' + esc(t("co.address")) + '</label><div class="inp"><textarea id="co-addr" rows="2" placeholder="' + esc(t("co.addrPh")) + '">' + esc(S.chk.address) + '</textarea></div></div>' +
+    '<div class="fld"><label>' + esc(t("co.note")) + '</label><div class="inp"><input id="co-note" placeholder="' + esc(t("co.notePh")) + '" maxlength="300"></div></div>' +
+    '<div class="fld"><label>' + esc(t("co.pay")) + '</label><div class="fchips" id="co-pay">' +
+      payOpts.map(x => '<button class="fchip' + (x[0] === "cash" ? " on" : "") + '" data-pay="' + x[0] + '">' + esc(x[1]) + '</button>').join("") +
+    '</div></div>' +
+    '<div class="fld"><label>' + esc(t("co.delivery")) + '</label><div class="fchips" id="co-del">' +
+      delOpts.map(x => '<button class="fchip' + (x[0] === "courier" ? " on" : "") + '" data-del="' + x[0] + '">' + esc(x[1]) + '</button>').join("") +
+    '</div></div>' +
+    '<div class="set-gh" style="margin:18px 2px 9px">' + esc(t("co.items")) + '</div>';
+  Object.keys(groups).forEach(slug => {
+    const list = groups[slug];
+    const sum = list.reduce((s, i) => s + Number(i.price) * Number(i.qty), 0);
+    h += '<div class="cgroup"><div class="gh"><b>' + esc(list[0].store) + '</b><span>' + esc(money(sum, list[0].currency)) + '</span></div>' +
+      list.map(i => '<div class="cline"><span class="nm">' + esc(i.name) + (i.variant ? " · " + esc(i.variant) : "") + ' × ' + i.qty + '</span>' +
+        '<b>' + esc(money(Number(i.price) * Number(i.qty), i.currency)) + '</b></div>').join("") + '</div>';
+  });
+  if (items.some(i => Number(i.price) <= 0)){
+    h += '<div class="paynote" style="margin-top:8px">' + IC.info + '<span>' + esc(t("cart.negotiableNote")) + '</span></div>';
+  }
+  h += '</div>';
+  $("co-body").innerHTML = h;
+  const btn = $("co-submit");
+  btn.disabled = false;
+  btn.textContent = t("co.submit", { sum: money(selectedTotal(), "UZS") });
+  openSheet("sh-checkout");
+}
+async function submitCheckout(){
+  if (!S.chk || S.chk.busy) return;
+  const name = ($("co-name").value || "").trim();
+  const phone = ($("co-phone").value || "").trim();
+  const address = ($("co-addr").value || "").trim();
+  const note = ($("co-note").value || "").trim();
+  if (name.length < 2){ toast(t("co.errName")); $("co-name").focus(); return; }
+  if (phone.replace(/\D/g, "").length < 7){ toast(t("co.errPhone")); $("co-phone").focus(); return; }
+  if (S.chk.del === "courier" && address.length < 4){ toast(t("co.errAddr")); $("co-addr").focus(); return; }
+  const items = S.cart.filter(i => S.chk.keys.indexOf(i.key) > -1);
+  if (!items.length){ toast(t("cart.empty")); return; }
+
+  const groups = {};
+  items.forEach(i => { (groups[i.slug] = groups[i.slug] || []).push(i); });
+
+  S.chk.busy = true;
+  const btn = $("co-submit");
+  btn.disabled = true;
+  btn.textContent = t("co.sending");
+
+  const results = [], failed = [];
+  for (const slug of Object.keys(groups)){
+    const list = groups[slug];
+    if (!S.chk.idem[slug]) S.chk.idem[slug] = "mkt-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+    const body = {
+      items: list.map(i => ({ product_id: i.pid, variant_id: i.vid || null, qty: i.qty })),
+      name: name, phone: phone,
+      address: address || null, note: note || null,
+      payment_method: S.chk.pay, delivery_method: S.chk.del,
+      idempotency_key: S.chk.idem[slug]
+    };
+    try{
+      const r = await api("/public/stores/" + encodeURIComponent(slug) + "/orders", { method: "POST", body: JSON.stringify(body) });
+      results.push({ r: r, slug: slug, items: list });
+    }catch(err){
+      failed.push({ slug: slug, store: list[0].store, error: err.message });
+    }
+  }
+
+  S.chk.busy = false;
+  btn.disabled = false;
+  btn.textContent = t("co.submit", { sum: money(selectedTotal(), "UZS") });
+
+  if (results.length){
+    const now = new Date().toISOString();
+    results.forEach(x => {
+      S.orders.unshift({
+        code: x.r.order_code, status: x.r.status || "NEW", total: Number(x.r.total || 0),
+        at: now, store: x.items[0].store, slug: x.slug, payment: S.chk.pay, delivery: S.chk.del,
+        items: x.items.map(i => ({ slug: i.slug, pid: i.pid, name: i.name, qty: i.qty, price: i.price, variant: i.variant }))
+      });
+      S.cart = S.cart.filter(i => { const del = x.items.some(k => k.key === i.key); if (del) delete S.sel[i.key]; return !del; });
+    });
+    S.orders = S.orders.slice(0, 40);
+    saveOrders();
+    lsSet("savrix_market_name", name);
+    lsSet("savrix_market_phone", phone);
+    if (address) lsSet("savrix_market_address", address);
+    saveCart();
+    updateBadges();
+    renderCart();
+    closeSheet();
+    showDone(results, failed);
+    S.often = null;
+    loadOften();
+    renderProfile();
+    haptic("ok");
+  } else {
+    showDone([], failed);
+    haptic("err");
+  }
+}
+function showDone(results, failed){
+  let h = '<div class="done"><div class="ck"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></div>' +
+    '<h3>' + esc(results.length ? t("done.title") : t("done.failTitle")) + '</h3>';
+  if (results.length){
+    h += '<p>' + esc(t("done.text")) + '</p>' +
+      '<div class="ocodes">' + results.map(x =>
+        '<div class="ocode"><span class="sn">' + esc(x.items[0].store) + '</span><span class="cd">' + esc(x.r.order_code) + '</span></div>').join("") + '</div>' +
+      (results[0].r.payment_note ? '<p style="font-size:11px">' + esc(results[0].r.payment_note) + '</p>' : '');
+  }
+  if (failed && failed.length){
+    h += '<div class="failbox"><b style="display:block;margin-bottom:4px">' + esc(t("done.failed")) + '</b>' +
+      failed.map(f => esc(f.store) + " — " + esc(f.error)).join("<br>") + '<br>' + esc(t("done.kept")) + '</div>';
+  }
+  h += '<button class="bb" data-act="done-home">' + esc(t("done.home")) + '</button>' +
+    (results.length ? '<button class="b2b" data-act="orders-all">' + esc(t("done.orders")) + '</button>' : '') + '</div>';
+  $("done-body").innerHTML = h;
+  openSheet("sh-done");
+}
+
+/* ---------------------------- profile ---------------------------- */
+function profileIdentity(){
+  const u = S.tgUser;
+  const savedName = lsGet("savrix_market_name", "");
+  if (!u){
+    return { name: savedName || t("prof.guest"), sub: t("prof.guestSub"), av: initials(savedName || "M"), photo: "" };
+  }
+  const nm = [u.first_name, u.last_name].filter(Boolean).join(" ") || (u.username ? "@" + u.username : t("prof.guest"));
+  return { name: nm, sub: u.username ? "@" + u.username : "ID " + u.id, av: initials(nm), photo: u.photo_url || "" };
+}
+function langChips(){
+  return '<span class="langs">' + LANGS.map(l =>
+    '<button class="langchip' + (l === LANG ? " on" : "") + '" data-lang="' + l + '">' + l.toUpperCase() + '</button>').join("") + '</span>';
+}
+function renderProfile(){
+  const who = $("pwho");
+  if (!who) return;
+  const n = profileIdentity();
+  who.innerHTML = '<div class="pav">' + (n.photo ? '<img src="' + esc(n.photo) + '" alt="" onerror="this.remove()">' : esc(n.av)) + '</div>' +
+    '<div class="pwho-t"><b>' + esc(n.name) + '</b><span>' + esc(n.sub) + '</span></div>';
+  $("pstats").innerHTML = '<div class="pstats">' +
+    '<div><span>' + esc(t("prof.orders")) + '</span><b>' + num(S.orders.length) + '</b></div>' +
+    '<div><span>' + esc(t("prof.fav")) + '</span><b>' + num(S.fav.length) + '</b></div>' +
+    '<div><span>' + esc(t("prof.seen")) + '</span><b>' + num(S.seen.length) + '</b></div></div>';
+  $("picons").innerHTML = '<div class="picons">' +
+    '<button class="picon" data-act="orders-all"><div class="pib">' + IC.box + '</div><span>' + esc(t("prof.orders")) + '</span></button>' +
+    '<button class="picon" data-act="fav-go"><div class="pib">' + IC.heart + '</div><span>' + esc(t("prof.fav")) + '</span></button>' +
+    '<button class="picon" data-act="seen-all"><div class="pib">' + IC.clock + '</div><span>' + esc(t("prof.seen")) + '</span></button>' +
+    '<button class="picon" data-act="often-go"><div class="pib">' + IC.bag + '</div><span>' + esc(t("prof.often")) + '</span></button>' +
+    '<button class="picon" data-act="settings"><div class="pib">' + IC.grid + '</div><span>' + esc(t("prof.menu")) + '</span></button>' +
+    '</div>';
+  const list = S.orders.slice(0, 4);
+  $("porders").innerHTML = list.length
+    ? list.map(o =>
+        '<button class="ocard" data-order="' + esc(o.code) + '">' +
+          '<div class="lt"><b>' + esc(o.code) + '</b><span>' + esc(o.store) + ' · ' + dateUz(o.at) + '</span></div>' +
+          '<div class="rt"><b>' + esc(money(o.total, "UZS")) + '</b><em>' + esc(statusLabel(o.status)) + '</em></div>' +
+        '</button>').join("")
+    : '<div class="pcard3" style="text-align:center;color:#4b5563;font-size:12px;line-height:1.6">' + esc(t("prof.noOrders")) + '<br>' + esc(t("prof.noOrdersSub")) + '</div>';
+
+  $("pextra").innerHTML =
+    '<button class="shopcard" data-act="open-shop">' +
+      '<div class="sc-t"><b>' + esc(t("prof.shopOpen")) + '</b><span>' + esc(t("prof.shopOpenSub")) + '</span></div>' +
+      '<span class="sc-b">savrix.uz</span></button>' +
+    '<div class="pcard3" style="padding:0"><div class="prow" style="border-bottom:none">' +
+      '<span class="pi">' + IC.grid + '</span>' + esc(t("prof.lang")) + langChips() + '</div></div>';
+
+  $("pmenu").innerHTML =
+    '<a class="prow" href="../index.html"><span class="pi">' + IC.shop + '</span>' + esc(t("set.mainApp")) + '<span class="ch">›</span></a>' +
+    '<a class="prow" href="https://t.me/Savrixuzbot" target="_blank" rel="noopener"><span class="pi">' + IC.telegram + '</span>@Savrixuzbot<span class="ch">›</span></a>' +
+    '<a class="prow" href="../privacy/"><span class="pi">' + IC.shield + '</span>' + esc(t("set.privacy")) + '<span class="ch">›</span></a>' +
+    '<a class="prow" href="../terms/"><span class="pi">' + IC.doc + '</span>' + esc(t("set.terms")) + '<span class="ch">›</span></a>';
+}
+function statusLabel(s){ return t("status." + (s || "NEW")); }
+function openOrders(){
+  S.list = "orders";
+  $("list-title").textContent = t("orders.title");
+  $("list-body").innerHTML = S.orders.length
+    ? '<div style="padding:14px 16px 24px">' + S.orders.map(o =>
+        '<div class="pcard3" style="padding:13px;margin-bottom:10px">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center">' +
+            '<b style="font-size:13px;color:#0f1115;letter-spacing:.3px">' + esc(o.code) + '</b>' +
+            '<em style="font-style:normal;font-size:9.5px;font-weight:800;color:#0f1115;background:#e5e7eb;border-radius:20px;padding:2px 8px">' + esc(statusLabel(o.status)) + '</em></div>' +
+          '<div style="font-size:11px;color:#4b5563;margin:5px 0 8px">' + esc(o.store) + ' · ' + dateUz(o.at) + '</div>' +
+          (o.items || []).map(i => '<div style="display:flex;justify-content:space-between;font-size:11.5px;color:#4b5563;padding:3px 0"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' +
+            esc(i.name) + ' × ' + i.qty + '</span><b style="color:#2a2f36;white-space:nowrap">' + esc(money(Number(i.price) * Number(i.qty), "UZS")) + '</b></div>').join("") +
+          '<div style="display:flex;justify-content:space-between;border-top:1px solid #d1d5db;margin-top:8px;padding-top:8px;font-size:12.5px;font-weight:800;color:#0f1115"><span>' + esc(t("orders.total")) + '</span><span>' + esc(money(o.total, "UZS")) + '</span></div>' +
+          '<div style="font-size:10px;color:#9ca3af;margin-top:6px;line-height:1.5">' + esc(t("orders.statusNote")) + '</div>' +
+        '</div>').join("") + '</div>'
+    : '<div class="empty"><span class="e">' + IC.box + '</span><b>' + esc(t("orders.none")) + '</b><br>' + esc(t("orders.firstSub")) + '</div>';
+  openSheet("sh-list");
+}
+function openSeen(){
+  S.list = "seen";
+  $("list-title").textContent = t("seen.title");
+  $("list-body").innerHTML = S.seen.length
+    ? '<div style="padding:14px 16px 24px">' + S.seen.map(s => {
+        const p = findP(s.slug, s.pid);
+        return '<button class="often-item" style="width:100%;text-align:left" data-open="' + esc(s.slug + "~" + s.pid) + '">' +
+          '<div class="cimg">' + imgTag((p && p.image) || s.img) + '</div>' +
+          '<div class="ob"><div class="on1">' + esc(s.name) + '</div><div class="op">' + esc(money(p ? p.price : s.price, s.currency)) + '</div>' +
+          '<div style="font-size:10.5px;color:#4b5563;margin-top:2px">' + esc(tiny(s.store || "", 24)) + ' · ' + dateUz(s.at) + '</div></div></button>';
+      }).join("") + '</div>'
+    : '<div class="empty"><span class="e">' + IC.clock + '</span><b>' + esc(t("seen.none")) + '</b><br>' + esc(t("seen.noneSub")) + '</div>';
+  openSheet("sh-list");
+}
+function confirmBtns(key, label){
+  if (S.confirm[key]){
+    return '<span class="two"><button class="no" data-unconfirm="' + key + '">' + esc(t("common.cancel")) + '</button>' +
+      '<button class="yes" data-clear="' + key + '">' + esc(t("common.clear")) + '</button></span>';
+  }
+  return '<span class="two"><button class="no" style="background:#e5e7eb;color:#0f1115" data-confirm="' + key + '">' + esc(label) + '</button></span>';
+}
+function openSettings(){
+  const n = profileIdentity();
+  const name = lsGet("savrix_market_name", "");
+  const phone = lsGet("savrix_market_phone", "");
+  const addr = lsGet("savrix_market_address", "");
+  const row = (k, v) => '<div class="set-row"><span class="k">' + esc(k) + '</span><span class="v">' + esc(v) + '</span></div>';
+  $("set-body").innerHTML =
+    '<div class="set-user"><div class="pav">' + (n.photo ? '<img src="' + esc(n.photo) + '" alt="" onerror="this.remove()">' : esc(n.av)) + '</div>' +
+      '<div><b>' + esc(n.name) + '</b><span>' + esc(n.sub) + '</span></div></div>' +
+
+    '<div class="set-group"><div class="set-gh">' + esc(t("set.myInfo")) + '</div>' +
+      '<div class="fld"><label>' + esc(t("set.name")) + '</label><div class="inp"><input id="set-name" value="' + esc(name) + '" placeholder="' + esc(t("co.namePh")) + '" autocomplete="name"></div></div>' +
+      '<div class="fld"><label>' + esc(t("set.phone")) + '</label><div class="inp"><input id="set-phone" type="tel" inputmode="tel" value="' + esc(phone) + '" placeholder="+998 90 000 00 00" autocomplete="tel"></div></div>' +
+      '<div class="fld"><label>' + esc(t("set.address")) + '</label><div class="inp"><textarea id="set-addr" rows="2" placeholder="' + esc(t("co.addrPh")) + '">' + esc(addr) + '</textarea></div></div>' +
+      '<button class="savebtn" data-act="save-profile">' + esc(t("set.save")) + '</button>' +
+    '</div>' +
+
+    '<div class="set-group"><div class="set-gh">' + esc(t("set.lang")) + '</div>' +
+      '<div class="set-row" style="justify-content:flex-end;padding-top:4px">' + langChips() + '</div>' +
+    '</div>' +
+
+    '<div class="set-group"><div class="set-gh">' + esc(t("set.notif")) + '</div>' +
+      '<a class="set-link" href="https://t.me/Savrixuzbot" target="_blank" rel="noopener"><span class="li">' + IC.telegram + '</span>' + esc(t("set.notifBot")) + '<span class="ch">›</span></a>' +
+      '<div class="set-note" style="padding-top:8px">' + esc(t("set.notifNote")) + '</div>' +
+    '</div>' +
+
+    '<div class="set-group"><div class="set-gh">' + esc(t("set.about")) + '</div>' +
+      row(t("set.tg"), S.tgUser ? t("set.tgOn") : t("set.tgOff")) +
+      row(t("set.version"), "Market 1.0") +
+      row(t("set.source"), "savrix-api.onrender.com") +
+      '<div class="set-row"><span class="k">' + esc(t("set.about")) + '</span><span class="v">SAVRIX Marketplace · @Savrixuzbot</span></div>' +
+    '</div>' +
+
+    '<div class="set-group"><div class="set-gh">' + esc(t("set.data")) + '</div>' +
+      '<div class="set-row"><span class="k" style="width:auto;flex:1">' + esc(t("cart.title")) + ' (' + cartQty() + ')</span>' + confirmBtns("cart", t("set.clearCart")) + '</div>' +
+      '<div class="set-row"><span class="k" style="width:auto;flex:1">' + esc(t("prof.fav")) + ' (' + S.fav.length + ')</span>' + confirmBtns("fav", t("set.clearFav")) + '</div>' +
+      '<div class="set-row"><span class="k" style="width:auto;flex:1">' + esc(t("prof.seen")) + ' (' + S.seen.length + ')</span>' + confirmBtns("seen", t("set.clearSeen")) + '</div>' +
+    '</div>' +
+
+    '<div class="set-group"><div class="set-gh">SAVRIX</div>' +
+      '<a class="set-link" href="../index.html"><span class="li">' + IC.shop + '</span>' + esc(t("set.mainApp")) + '<span class="ch">›</span></a>' +
+      '<a class="set-link" href="../privacy/"><span class="li">' + IC.shield + '</span>' + esc(t("set.privacy")) + '<span class="ch">›</span></a>' +
+      '<a class="set-link" href="../terms/"><span class="li">' + IC.doc + '</span>' + esc(t("set.terms")) + '<span class="ch">›</span></a>' +
+    '</div>' +
+    '<div class="set-foot"><div class="set-note">' + esc(t("set.note")) + '</div></div>';
+  openSheet("sh-settings");
+}
+function saveProfile(){
+  const name = ($("set-name").value || "").trim();
+  const phone = ($("set-phone").value || "").trim();
+  const addr = ($("set-addr").value || "").trim();
+  lsSet("savrix_market_name", name);
+  lsSet("savrix_market_phone", phone);
+  lsSet("savrix_market_address", addr);
+  toast(t("set.saved"));
+  renderProfile();
+  openSettings();
+}
+async function setLang(l){
+  if (LANGS.indexOf(l) < 0 || l === LANG) return;
+  LANG = l;
+  lsSet("savrix_market_lang", l);
+  applyStatic();
+  try{
+    const r = await api("/public/market/categories?lang=" + l);
+    if (r && r.items) S.cats = r.items;
+  }catch(e){ /* tarmoq bo'lmasa eski yorliqlar qoladi */ }
+  renderChips(); renderCatRail(); renderBanner(); renderQuickBar(); renderHomeRows(); renderGrid();
+  renderRecent(); renderTrending(); renderCart(); renderProfile(); updateBadges();
+  if (openSheetId === "sh-settings") openSettings();
+  if (openSheetId === "sh-product" && S.cur){ renderProduct(S.cur); }
+  if (S.q || S.img || S.results) renderSearchState();
+  toast(t("set.saved"));
+}
+
+/* ---------------------------- actions ---------------------------- */
+function openExternal(url){
+  const tg = S.tg;
+  try{
+    if (tg && typeof tg.openLink === "function"){ tg.openLink(url); return; }
+  }catch(e){}
+  try { window.open(url, "_blank"); } catch(e){}
+}
+function handleAction(act, el){
+  switch(act){
+    case "search-go": showView("search"); break;
+    case "back-home": showView("home"); break;
+    case "image": pickImage(); break;
+    case "ai-ask": aiAsk(); break;
+    case "q-clear":
+      $("q-main").value = "";
+      S.q = ""; S.results = null; S.aiReply = ""; S.img = null;
+      $("q-clear").classList.remove("on");
+      setSearchIdle();
+      break;
+    case "fav-go":
+      S.cartTab = "fav"; showView("cart"); renderCart();
+      break;
+    case "often-go":
+      S.cartTab = "often";
+      if (S.often === null){ renderCartTabs(); }
+      showView("cart");
+      if (S.often === null) loadOften();
+      renderCart();
+      break;
+    case "cart-go": closeSheet(); S.cartTab = "items"; showView("cart"); renderCart(); break;
+    case "scroll-grid":
+      try { $("grid").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){}
+      break;
+    case "retry-home": S.loaded = false; loadHome(true); break;
+    case "retry-cats": loadCats(); break;
+    case "retry-pane": renderCatPane(); break;
+    case "retry-product": openProduct(el.getAttribute("data-slug"), el.getAttribute("data-pid")); break;
+    case "retry-cat": filterHome(el.getAttribute("data-cat")); break;
+    case "recent-clear": S.recent = []; saveRecent(); renderRecent(); break;
+    case "img-clear": S.img = null; setSearchIdle(); break;
+    case "close-sheet": closeSheet(); break;
+    case "settings": openSettings(); break;
+    case "save-profile": saveProfile(); break;
+    case "open-shop": openExternal("https://savrix.uz"); break;
+    case "orders-all": openOrders(); break;
+    case "seen-all": openSeen(); break;
+    case "del-selected": {
+      const keys = S.cart.filter(i => S.sel[i.key]).map(i => i.key);
+      if (!keys.length){ toast(t("cart.selectItem")); return; }
+      S.cart = S.cart.filter(i => keys.indexOf(i.key) < 0);
+      keys.forEach(k => delete S.sel[k]);
+      saveCart(); updateBadges(); renderCart();
+      toast(t("cart.deleted", { n: keys.length }));
+      break;
+    }
+    case "checkout": openCheckout(); break;
+    case "co-submit": submitCheckout(); break;
+    case "done-home": closeSheet(); showView("home"); break;
+    case "prod-fav": if (S.cur) toggleFavFromProduct(S.cur); break;
+    case "prod-add": if (S.cur && addToCart(S.cur, matchVariant(S.cur))) haptic(); break;
+    case "prod-buy":
+      if (S.cur && addToCart(S.cur, matchVariant(S.cur))){
+        closeSheet(); S.cartTab = "items"; showView("cart"); renderCart();
+      }
+      break;
+  }
+}
+
+document.addEventListener("click", function(e){
+  const el = e.target;
+  if (!(el instanceof Element)) return;
+
+  const actEl = el.closest("[data-act]");
+  if (actEl){
+    e.preventDefault();
+    handleAction(actEl.getAttribute("data-act"), actEl);
+    return;
+  }
+  const tab = el.closest("[data-tab]");
+  if (tab){ showView(tab.getAttribute("data-tab")); return; }
+
+  const rail = el.closest("[data-rail]");
+  if (rail){
+    catSel = rail.getAttribute("data-rail") || null;
+    renderCatRail(); renderCatPane();
+    const pane = $("catpane"); if (pane) pane.scrollTop = 0;
+    return;
+  }
+  const sub = el.closest("[data-sub]");
+  if (sub){ filterCatSub(sub.getAttribute("data-sub")); return; }
+
+  const lang = el.closest("[data-lang]");
+  if (lang){ setLang(lang.getAttribute("data-lang")); return; }
+
+  const chip = el.closest("[data-cat]");
+  if (chip){ filterHome(chip.getAttribute("data-cat") || null); return; }
+
+  const filt = el.closest("[data-filter]");
+  if (filt){
+    S.homeFilter = filt.getAttribute("data-filter");
+    S.homeCat = null;
+    S.home = S.all.slice();
+    renderChips(); renderQuickBar(); renderGrid();
+    if (S.view !== "home") showView("home");
+    try { $("grid").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(err){}
+    return;
+  }
+  const store = el.closest("[data-store]");
+  if (store){ filterByStore(store.getAttribute("data-store")); return; }
+
+  const favBtn = el.closest("[data-favbtn]");
+  if (favBtn){
+    e.stopPropagation();
+    const parts = favBtn.getAttribute("data-favbtn").split("~");
+    const p = findP(parts[0], parts[1]);
+    if (p) toggleFavFromProduct(p);
+    return;
+  }
+  const addBtn = el.closest("[data-add]");
+  if (addBtn){
+    e.stopPropagation();
+    const parts = addBtn.getAttribute("data-add").split("~");
+    const p = findP(parts[0], parts[1]);
+    if (p && addToCart(p)) haptic();
+    return;
+  }
+  const openEl = el.closest("[data-open]");
+  if (openEl){
+    const parts = openEl.getAttribute("data-open").split("~");
+    openProduct(parts[0], parts[1]);
+    return;
+  }
+  const recent = el.closest("[data-recent]");
+  if (recent){
+    const val = recent.getAttribute("data-recent");
+    $("q-main").value = val;
+    $("q-clear").classList.add("on");
+    pushRecent(val);
+    runSearch(val);
+    return;
+  }
+  const ctab = el.closest("[data-ctab]");
+  if (ctab){
+    S.cartTab = ctab.getAttribute("data-ctab");
+    if (S.cartTab === "often" && S.often === null){ renderOften(); loadOften(); }
+    renderCart();
+    $("checkbar").classList.toggle("on", S.cartTab === "items" && S.cart.length > 0 && S.view === "cart");
+    return;
+  }
+  const inc = el.closest("[data-inc]");
+  if (inc){ cartStep(inc.getAttribute("data-inc"), 1); return; }
+  const dec = el.closest("[data-dec]");
+  if (dec){ cartStep(dec.getAttribute("data-dec"), -1); return; }
+  const rm = el.closest("[data-remove]");
+  if (rm){
+    const key = rm.getAttribute("data-remove");
+    S.cart = S.cart.filter(i => i.key !== key);
+    delete S.sel[key];
+    saveCart(); updateBadges(); renderCart();
+    return;
+  }
+  const gal = el.closest("[data-gal]");
+  if (gal && S.cur){
+    S.gal = Number(gal.getAttribute("data-gal")) || 0;
+    const imgs = (S.cur.images && S.cur.images.length) ? S.cur.images : (S.cur.image ? [S.cur.image] : []);
+    const img = $("gal-img");
+    if (img && imgs[S.gal]) img.src = imgs[S.gal];
+    document.querySelectorAll(".thumbs .th").forEach((b, i) => b.classList.toggle("on", i === S.gal));
+    const cnt = qs(".gal .cnt");
+    if (cnt) cnt.textContent = (S.gal + 1) + " / " + imgs.length;
+    return;
+  }
+  const cbtn = el.closest("[data-color]");
+  if (cbtn && S.cur){
+    S.pv.color = cbtn.getAttribute("data-color");
+    $("prod-body").innerHTML = productHTML(S.cur);
+    renderProductCTA(S.cur);
+    return;
+  }
+  const sbtn = el.closest("[data-size]");
+  if (sbtn && S.cur){
+    S.pv.size = sbtn.getAttribute("data-size");
+    $("prod-body").innerHTML = productHTML(S.cur);
+    renderProductCTA(S.cur);
+    return;
+  }
+  const pay = el.closest("[data-pay]");
+  if (pay && S.chk){
+    S.chk.pay = pay.getAttribute("data-pay");
+    document.querySelectorAll("#co-pay .fchip").forEach(b => b.classList.toggle("on", b === pay));
+    return;
+  }
+  const del = el.closest("[data-del]");
+  if (del && S.chk){
+    S.chk.del = del.getAttribute("data-del");
+    document.querySelectorAll("#co-del .fchip").forEach(b => b.classList.toggle("on", b === del));
+    return;
+  }
+  const oftenAdd = el.closest("[data-often-add]");
+  if (oftenAdd){ addByRef(oftenAdd.getAttribute("data-often-add")); return; }
+  const favAdd = el.closest("[data-fav-add]");
+  if (favAdd){ addByRef(favAdd.getAttribute("data-fav-add")); return; }
+
+  const confirmEl = el.closest("[data-confirm]");
+  if (confirmEl){ S.confirm[confirmEl.getAttribute("data-confirm")] = true; openSettings(); return; }
+  const unconfirm = el.closest("[data-unconfirm]");
+  if (unconfirm){ S.confirm[unconfirm.getAttribute("data-unconfirm")] = false; openSettings(); return; }
+  const clearEl = el.closest("[data-clear]");
+  if (clearEl){
+    const what = clearEl.getAttribute("data-clear");
+    if (what === "cart"){ S.cart = []; S.sel = {}; saveCart(); }
+    if (what === "fav"){ S.fav = []; saveFav(); }
+    if (what === "seen"){ S.seen = []; saveSeen(); }
+    S.confirm[what] = false;
+    updateBadges(); renderCart(); renderProfile(); openSettings();
+    toast(t("set.cleared"));
+    return;
+  }
+});
+
+document.addEventListener("change", function(e){
+  const el = e.target;
+  if (!(el instanceof Element)) return;
+  if (el.id === "selall"){
+    S.cart.forEach(i => { S.sel[i.key] = el.checked; });
+    renderCart();
+    return;
+  }
+  const sel = el.getAttribute && el.getAttribute("data-sel");
+  if (sel){
+    S.sel[sel] = el.checked;
+    const box = el.closest(".chk");
+    if (box) box.classList.toggle("on", el.checked);
+    const all = S.cart.length > 0 && S.cart.every(i => S.sel[i.key]);
+    const sa = $("selall");
+    if (sa) sa.checked = all;
+    const saBox = $("selall-box");
+    if (saBox) saBox.classList.toggle("on", all);
+    refreshCheckoutBar();
+    return;
+  }
+  if (el.id === "img-file"){
+    const f = el.files && el.files[0];
+    el.value = "";
+    if (f) onImagePicked(f);
+    return;
+  }
+});
+
+document.addEventListener("input", function(e){
+  const el = e.target;
+  if (!(el instanceof Element)) return;
+  if (el.id === "q-main"){
+    const v = el.value;
+    const clr = $("q-clear");
+    if (clr) clr.classList.toggle("on", !!v);
+    S.aiReply = "";
+    if (!v.trim() && S.img) S.img = null;
+    runSearch(v);
+  }
+});
+
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && openSheetId) closeSheet();
+  if (e.key === "Enter" && e.target && e.target.id === "q-main"){
+    e.preventDefault();
+    aiAsk();
+  }
+});
+
+/* ---------------------------- boot ---------------------------- */
+function boot(){
+  initTelegram();
+  applyStatic();
+  S.cart.forEach(i => { if (!(i.key in S.sel)) S.sel[i.key] = true; });
+  updateBadges();
+  renderProfile();
+  renderRecent();
+  renderCartTabs();
+  showView("home");
+  loadHome(true);
+  loadCats();
+  if (S.orders.length) loadOften();
+}
+boot();
+</script>
+</body>
+</html>
