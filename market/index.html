@@ -622,6 +622,55 @@ img{display:block;max-width:100%}
   box-shadow:0 12px 30px -12px rgba(15,17,21,.55);
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
+/* Floating draggable AI button & sheet */
+.ai-fab{
+  position:fixed;z-index:48;width:52px;height:52px;border-radius:50%;
+  background:var(--navy);color:#fff;display:grid;place-items:center;
+  box-shadow:0 10px 26px rgba(15,17,21,.28);border:1.5px solid rgba(255,255,255,.16);
+  touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
+  transition:transform .16s ease, box-shadow .16s ease, opacity .18s ease;
+}
+.ai-fab.drag{cursor:grabbing;transform:scale(1.07);box-shadow:0 16px 34px rgba(15,17,21,.36);transition:none}
+.ai-fab svg{width:23px;height:23px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ai-fab .ai-dot{
+  position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;
+  background:#1ec96f;border:2px solid var(--navy);
+}
+.ai-chat{display:flex;flex-direction:column;gap:12px;padding:14px 16px 20px}
+.ai-sugs{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ai-sug{
+  padding:8px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);
+  font-size:12.5px;font-weight:600;color:var(--navy);
+}
+.ai-sug:active{background:#f3f4f6}
+.ai-msg{max-width:86%;padding:10px 13px;border-radius:16px;font-size:13.5px;line-height:1.45;word-break:break-word}
+.ai-msg.u{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+.ai-msg.b{align-self:flex-start;background:#fff;color:var(--navy);border:1px solid var(--line);border-bottom-left-radius:4px}
+.ai-items{display:flex;gap:8px;overflow-x:auto;padding:4px 0 2px;scrollbar-width:none;max-width:100%}
+.ai-items::-webkit-scrollbar{display:none}
+.ai-it{
+  flex:0 0 132px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  display:flex;flex-direction:column;text-align:left;
+}
+.ai-it img{width:132px;height:100px;object-fit:cover;background:#f3f4f6}
+.ai-it .in{padding:7px 8px}
+.ai-it .nm{font-size:12px;font-weight:700;color:var(--navy);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ai-it .pr{font-size:12px;font-weight:800;color:var(--navy);margin-top:3px}
+.ai-foot{
+  display:flex;align-items:center;gap:8px;padding:10px 14px calc(10px + var(--sb));
+  background:#fff;border-top:1px solid var(--line);flex-shrink:0;
+}
+.ai-foot input{
+  flex:1;min-width:0;height:40px;border-radius:20px;border:1px solid var(--line);
+  background:var(--bg);padding:0 14px;font-size:14px;color:var(--navy);outline:none;
+}
+.ai-foot input:focus{border-color:var(--navy);background:#fff}
+.ai-send{
+  width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;
+  display:grid;place-items:center;flex:0 0 40px;
+}
+.ai-send:disabled{opacity:.45}
+.ai-send svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -846,6 +895,32 @@ img{display:block;max-width:100%}
     </div>
     <div class="sh-body white" id="set-body"></div>
   </div>
+
+  <!-- ================= AI AGENT SHEET ================= -->
+  <div class="sheet" id="sh-ai" aria-hidden="true">
+    <div class="sh-head">
+      <button class="round" data-act="close-sheet" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div style="flex:1;min-width:0">
+        <div class="t" style="font-size:15.5px">SAVRIX AI</div>
+        <div style="font-size:11px;color:#6b7280;font-weight:600">Savdo yordamchisi</div>
+      </div>
+      <button class="round" data-act="ai-clear" aria-label="Tozalash" title="Suhbatni tozalash">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+      </button>
+    </div>
+    <div class="sh-body" id="ai-body"></div>
+    <div class="ai-foot">
+      <input id="ai-input" type="text" placeholder="Mahsulot yoki narx haqida so'rang..." autocomplete="off" />
+      <button class="ai-send" id="ai-send-btn" data-act="ai-send" aria-label="Yuborish">
+        <svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <button class="ai-fab" id="ai-fab" aria-label="SAVRIX AI yordamchi" title="SAVRIX AI">
+    <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M5 3v3M3.5 4.5h3M19 17v3M17.5 18.5h3"/></svg>
+    <i class="ai-dot"></i>
+  </button>
 
   <div class="toast" id="toast" role="status"></div>
   <div class="fav-pop" id="fav-pop" aria-hidden="true">
@@ -2972,6 +3047,12 @@ function handleAction(act, el){
       renderCart();
       break;
     case "notif-go": openNotifications("all"); break;
+    case "ai-send": sendAiChat(); break;
+    case "ai-clear":
+      S.aiChat = [];
+      lsSet("savrix_ai_chat", []);
+      renderAiChat();
+      break;
     case "add-address": {
       const an = ($("new-addr-name").value || "").trim();
       const al = ($("new-addr-line").value || "").trim();
@@ -3158,6 +3239,11 @@ document.addEventListener("click", function(e){
     runSearch(val);
     return;
   }
+  const aisug = el.closest("[data-ai-sug]");
+  if (aisug){
+    sendAiChat(aisug.getAttribute("data-ai-sug"));
+    return;
+  }
   const ctab = el.closest("[data-ctab]");
   if (ctab){
     S.cartTab = ctab.getAttribute("data-ctab");
@@ -3317,10 +3403,141 @@ function initScrollHeaders(){
   });
 }
 
+/* ---------------------------- floating AI agent ---------------------------- */
+S.aiChat = lsGet("savrix_ai_chat", []);
+let aiBusy = false;
+
+function openAiSheet(){
+  renderAiChat();
+  openSheet("sh-ai");
+  setTimeout(() => { try { $("ai-input").focus(); } catch(e){} }, 120);
+}
+
+function renderAiChat(){
+  const body = $("ai-body");
+  if (!body) return;
+  let h = '<div class="ai-chat">';
+  if (!S.aiChat.length){
+    h += '<div class="ai-msg b">Salom! Men SAVRIX AI yordamchisiman. Qanday mahsulot qidiryapsiz? Narx, chegirma yoki sovg\'a bo\'yicha so\'rang.</div>';
+    h += '<div class="ai-sugs">' +
+      '<button class="ai-sug" data-ai-sug="Eng arzon mahsulotlar">Eng arzon mahsulotlar</button>' +
+      '<button class="ai-sug" data-ai-sug="Yangi qo\'shilgan mahsulotlar">Yangi qo\'shilganlar</button>' +
+      '<button class="ai-sug" data-ai-sug="Chegirmadagi mahsulotlar">Chegirmalar</button>' +
+    '</div>';
+  }else{
+    S.aiChat.forEach(m => {
+      h += '<div class="ai-msg ' + (m.role === "u" ? "u" : "b") + '">' + esc(m.text) + '</div>';
+      if (m.items && m.items.length){
+        h += '<div class="ai-items">' + m.items.slice(0, 8).map(p => {
+          const img = p.image || ((p.images && p.images[0]) || "");
+          return '<button class="ai-it" data-open="' + esc(p.store ? p.store.slug : (p.store_slug || "")) + '~' + esc(p.id) + '">' +
+            (img ? '<img src="' + esc(img) + '" alt="">' : '<div style="height:100px;background:#f3f4f6"></div>') +
+            '<div class="in"><div class="nm">' + esc(p.name) + '</div>' +
+            '<div class="pr">' + (p.price ? num(p.price) + ' so\'m' : esc(t("common.negotiable"))) + '</div></div></button>';
+        }).join("") + '</div>';
+      }
+    });
+  }
+  if (aiBusy){
+    h += '<div class="ai-msg b" style="opacity:.65">Yozmoqda...</div>';
+  }
+  h += '</div>';
+  body.innerHTML = h;
+  body.scrollTop = body.scrollHeight;
+}
+
+async function sendAiChat(preset){
+  if (aiBusy) return;
+  const inp = $("ai-input");
+  const q = (typeof preset === "string" ? preset : (inp ? inp.value : "")).trim();
+  if (q.length < 2){ toast(t("search.minChars")); return; }
+  if (inp && typeof preset !== "string") inp.value = "";
+  S.aiChat.push({ role: "u", text: q });
+  if (S.aiChat.length > 30) S.aiChat = S.aiChat.slice(-30);
+  lsSet("savrix_ai_chat", S.aiChat);
+  aiBusy = true;
+  if ($("ai-send-btn")) $("ai-send-btn").disabled = true;
+  renderAiChat();
+  try{
+    const r = await api("/public/market/ask", { method: "POST", body: JSON.stringify({ query: q, lang: LANG }) });
+    const items = r.items || [];
+    addIndexAll(items);
+    const replyText = r.reply || (items.length ? (items.length + " ta mos mahsulot topildi:") : "Afsuski, bu so'rov bo'yicha mahsulot topilmadi.");
+    S.aiChat.push({ role: "b", text: replyText, items: items.slice(0, 8) });
+    haptic("ok");
+  }catch(err){
+    S.aiChat.push({ role: "b", text: "Xatolik yuz berdi: " + (err.message || "qayta urinib ko'ring") });
+  }finally{
+    aiBusy = false;
+    if ($("ai-send-btn")) $("ai-send-btn").disabled = false;
+    if (S.aiChat.length > 30) S.aiChat = S.aiChat.slice(-30);
+    lsSet("savrix_ai_chat", S.aiChat);
+    renderAiChat();
+  }
+}
+
+function initAiFab(){
+  const fab = $("ai-fab");
+  if (!fab) return;
+  const clamp = (x, y) => {
+    const w = window.innerWidth || 390, h = window.innerHeight || 844;
+    const minX = 10, maxX = Math.max(minX, w - 62);
+    const minY = 70, maxY = Math.max(minY, h - 76);
+    return { x: Math.min(maxX, Math.max(minX, x)), y: Math.min(maxY, Math.max(minY, y)) };
+  };
+  let pos = lsGet("savrix_ai_fab_pos", null);
+  if (!pos || typeof pos.x !== "number" || typeof pos.y !== "number"){
+    pos = clamp((window.innerWidth || 390) - 66, (window.innerHeight || 844) - 138);
+  }else{
+    pos = clamp(pos.x, pos.y);
+  }
+  const apply = p => { fab.style.left = p.x + "px"; fab.style.top = p.y + "px"; };
+  apply(pos);
+
+  let sx = 0, sy = 0, ox = 0, oy = 0, moved = false, activeId = null;
+  fab.addEventListener("pointerdown", e => {
+    if (activeId !== null) return;
+    activeId = e.pointerId;
+    try { fab.setPointerCapture(activeId); } catch(err){}
+    sx = e.clientX; sy = e.clientY;
+    ox = pos.x; oy = pos.y;
+    moved = false;
+    fab.classList.add("drag");
+  });
+  fab.addEventListener("pointermove", e => {
+    if (e.pointerId !== activeId) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!moved && Math.hypot(dx, dy) > 6) moved = true;
+    if (moved){
+      pos = clamp(ox + dx, oy + dy);
+      apply(pos);
+    }
+  });
+  const endDrag = e => {
+    if (e.pointerId !== activeId) return;
+    activeId = null;
+    fab.classList.remove("drag");
+    if (moved){
+      lsSet("savrix_ai_fab_pos", pos);
+      haptic();
+    }else{
+      openAiSheet();
+    }
+  };
+  fab.addEventListener("pointerup", endDrag);
+  fab.addEventListener("pointercancel", endDrag);
+  window.addEventListener("resize", () => { pos = clamp(pos.x, pos.y); apply(pos); });
+  const inp = $("ai-input");
+  if (inp){
+    inp.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); sendAiChat(); } });
+  }
+}
+
 /* ---------------------------- boot ---------------------------- */
 function boot(){
   initTelegram();
   initScrollHeaders();
+  initAiFab();
   applyStatic();
   S.cart.forEach(i => { if (!(i.key in S.sel)) S.sel[i.key] = true; });
   updateBadges();
