@@ -1258,6 +1258,7 @@ html[data-theme="dark"] .inv-kpis button.inv-kpi:hover{border-color:var(--line)}
 .bar-stack{width:100%;max-width:32px;display:flex;flex-direction:column;justify-content:flex-end;gap:var(--space-1);
   border-radius:6px;transform-origin:bottom}
 .bseg{display:block;min-height:2px;border-radius:4px}
+.bcol{--bar:#4B5563}
 .bcol.t-up{--bar:#0E8A4F}
 .bcol.t-down{--bar:#DC2626}
 .bseg.ai{background:var(--bar,#0F1115)}
@@ -3467,15 +3468,15 @@ html[data-theme] .icon-btn:hover{background:var(--glass-3);color:var(--ink)}
 html[data-theme] .btn-ghost:hover{border-color:var(--line-strong);color:var(--ink)}
 html[data-theme] .pill{color:var(--ink-2)}
 html[data-theme] .pill:hover{color:var(--ink);border-color:var(--line-strong)}
-html[data-theme] .kpi-accent{background:linear-gradient(150deg,var(--accent-deep),var(--canvas));border:1px solid var(--accent-line);color:var(--ink)}
-html[data-theme] .kpi-accent::after{background:radial-gradient(closest-side,var(--accent-soft-2),transparent)}
-html[data-theme] .kpi-accent .kpi-label{color:var(--ink-2)}
-html[data-theme] .kpi-accent .ka-val{color:var(--ink);font-size:15px;letter-spacing:-.05em}
-html[data-theme] .kpi-accent .ka-val small{color:var(--ink-3);opacity:1}
-html[data-theme] .kpi-accent .ka-foot{color:var(--accent)}
+html[data-theme] .kpi-accent{background:linear-gradient(150deg,#2A2F36,#0F1115);border:1px solid rgba(255,255,255,.12);color:var(--on-accent)}
+html[data-theme] .kpi-accent::after{background:radial-gradient(closest-side,rgba(255,255,255,.06),transparent)}
+html[data-theme] .kpi-accent .kpi-label{color:var(--on-accent-2)}
+html[data-theme] .kpi-accent .ka-val{color:var(--on-accent);font-size:15px;letter-spacing:-.05em}
+html[data-theme] .kpi-accent .ka-val small{color:var(--on-accent-2);opacity:1}
+html[data-theme] .kpi-accent .ka-foot{color:var(--on-accent)}
 html[data-theme] .kpi-accent .ka-up{background:#0E8A4F;color:#FFFFFF;border:1px solid rgba(255,255,255,.18)}
 html[data-theme] .kpi-accent .ka-down{background:#DC2626;color:#FFFFFF;border:1px solid rgba(255,255,255,.18)}
-html[data-theme] .kpi-accent .ka-ic{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line)}
+html[data-theme] .kpi-accent .ka-ic{background:rgba(255,255,255,.10);color:var(--on-accent);border:1px solid rgba(255,255,255,.16)}
 
 /* ---- channel letter badges (IG / TG / TB) ---- */
 html[data-theme] .chan-ig .chan-b{background:var(--ch-ig);color:var(--canvas)}
