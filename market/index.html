@@ -448,6 +448,16 @@ img{display:block;max-width:100%}
 .gal .disc{position:absolute;top:10px;left:10px;background:var(--navy);color:#fff;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:8px;letter-spacing:-.2px}
 .gal .cnt{position:absolute;bottom:10px;left:10px;background:rgba(15,17,21,.68);color:#fff;font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:10px;display:inline-flex;align-items:center;gap:4px}
 .gal .cnt svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}
+.gal .detbtn{position:absolute;bottom:10px;right:10px;background:rgba(255,255,255,.94);color:var(--navy);font-size:11px;font-weight:800;padding:5px 10px;border-radius:14px;box-shadow:0 4px 12px rgba(15,17,21,.15)}
+.fav-pop{
+  position:fixed;left:50%;top:46%;transform:translate(-50%,-50%) scale(.86);
+  background:rgba(15,17,21,.84);backdrop-filter:blur(10px);color:#fff;
+  padding:16px 22px;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:8px;
+  z-index:350;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;
+}
+.fav-pop.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.fav-pop svg{width:38px;height:38px;fill:#ef4444;stroke:#ef4444}
+.fav-pop span{font-size:12px;font-weight:700;white-space:nowrap}
 .thumbs-col{display:flex;flex-direction:column;gap:8px}
 .thumbs-col .th{flex:1;min-height:0;border-radius:12px;overflow:hidden;background:#e9ebef;border:2px solid transparent}
 .thumbs-col .th.on{border-color:var(--navy)}
@@ -843,6 +853,10 @@ img{display:block;max-width:100%}
   </div>
 
   <div class="toast" id="toast" role="status"></div>
+  <div class="fav-pop" id="fav-pop" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M20.6 13.4 12 22l-8.6-8.6a4.9 4.9 0 0 1 6.9-6.9l1.7 1.7 1.7-1.7a4.9 4.9 0 0 1 6.9 6.9Z"/></svg>
+    <span id="fav-pop-txt">Sevimlilarga qo'shildi</span>
+  </div>
   <input type="file" id="img-file" accept="image/*" hidden />
 </div>
 
@@ -1394,9 +1408,19 @@ function isFav(slug, pid){
   const key = slug + "~" + pid;
   return S.fav.some(f => (f.slug + "~" + f.pid) === key);
 }
+let favPopTimer = null;
+function showFavPop(added){
+  const el = $("fav-pop");
+  if (!el) return;
+  $("fav-pop-txt").textContent = added ? "Sevimlilarga qo'shildi" : "Sevimlilardan olib tashlandi";
+  el.classList.add("on");
+  clearTimeout(favPopTimer);
+  favPopTimer = setTimeout(() => el.classList.remove("on"), 1050);
+}
 function toggleFavFromProduct(p){
   const key = p.store.slug + "~" + p.id;
   const idx = S.fav.findIndex(f => (f.slug + "~" + f.pid) === key);
+  const added = idx < 0;
   if (idx > -1){ S.fav.splice(idx, 1); }
   else {
     S.fav.unshift({
@@ -1408,6 +1432,7 @@ function toggleFavFromProduct(p){
   saveFav();
   updateBadges();
   renderFavButtons(p);
+  showFavPop(added);
   if (S.view === "home") renderGrid();
   if (S.cartTab === "fav" && S.view === "cart") renderCart();
 }
@@ -2227,7 +2252,8 @@ function productHTML(p){
   if (images.length){
     h += '<div class="gal"><img id="gal-img" src="' + esc(images[gi]) + '" alt="' + esc(p.name) + '" onerror="imgFail(this)">' +
       (d ? '<span class="disc">-' + d + '%</span>' : '') +
-      (images.length > 1 ? '<span class="cnt"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3"/></svg>' + (gi + 1) + ' / ' + images.length + '</span>' : '') + '</div>';
+      (images.length > 1 ? '<span class="cnt"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3"/></svg>' + (gi + 1) + ' / ' + images.length + '</span>' : '') +
+      '<button type="button" class="detbtn" data-act="prod-details">Batafsil ›</button></div>';
     if (images.length > 1){
       h += '<div class="thumbs-col">' + images.slice(0, 4).map((src, i) =>
         '<button class="th' + (i === gi ? " on" : "") + '" data-gal="' + i + '"><img src="' + esc(src) + '" alt="" onerror="imgFail(this)"></button>').join("") + '</div>';
@@ -2243,6 +2269,7 @@ function productHTML(p){
       (p.rating_count > 0 ? '<span class="st">★ ' + Number(p.rating_avg || 0).toFixed(1) + '</span><span>(' + esc(t("prod.reviews", { n: num(p.rating_count) })) + ')</span><span class="sep"></span>' : '') +
       (p.sold_count > 0 ? '<span>' + esc(t("prod.sold", { n: num(p.sold_count) })) + '</span><span class="sep"></span>' : '') +
       '<span>' + esc(p.store.name || "") + '</span>' +
+      '<button type="button" data-act="prod-share" style="margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#4b5563"><svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5 15.4 17.5M15.4 6.5 8.6 10.5"/></svg>Ulashish</button>' +
     '</div>' +
     '<div class="dprice"><span class="p">' + esc(money(p.price, p.currency)) + '</span>' +
       (p.old_price ? '<span class="o">' + esc(money(p.old_price, p.currency)) + '</span>' : '') +
@@ -2702,6 +2729,42 @@ function renderProfile(){
     '<a class="prow" href="../terms/"><span class="pi">' + IC.doc + '</span>' + esc(t("set.terms")) + '<span class="ch">›</span></a>';
 }
 function statusLabel(s){ return t("status." + (s || "NEW")); }
+function openProductDetails(tab){
+  const p = S.cur;
+  if (!p) return;
+  const dTab = tab || "desc";
+  S.list = "pdet";
+  $("list-title").textContent = "Mahsulot tafsilotlari";
+  const images = (p.images && p.images.length ? p.images : (p.image ? [p.image] : []));
+  const attrs = p.attributes || {};
+  const attrKeys = Object.keys(attrs).filter(k => attrs[k] != null && String(attrs[k]).trim() !== "");
+  let h = '<div style="padding:12px 16px 28px">';
+  h += '<div style="display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #d1d5db;border-radius:13px;padding:10px;margin-bottom:12px">' +
+    '<div style="width:46px;height:46px;border-radius:9px;overflow:hidden;background:#e9ebef;flex:0 0 46px">' + imgTag(p.image) + '</div>' +
+    '<div style="min-width:0;flex:1"><div style="font-size:12.5px;font-weight:700;color:#0f1115;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(p.name) + '</div>' +
+    '<div style="font-size:13px;font-weight:800;color:#0f1115;margin-top:2px">' + esc(money(p.price, p.currency)) + '</div></div></div>';
+  h += '<div class="fchips" style="margin-bottom:14px">' +
+    '<button class="fchip' + (dTab === "desc" ? " on" : "") + '" data-pdet-tab="desc">Mahsulot tavsifi</button>' +
+    '<button class="fchip' + (dTab === "specs" ? " on" : "") + '" data-pdet-tab="specs">Xususiyatlar</button>' +
+  '</div>';
+  if (dTab === "desc"){
+    h += '<div style="background:#fff;border:1px solid #d1d5db;border-radius:14px;padding:14px;font-size:13px;line-height:1.65;color:#2a2f36;margin-bottom:12px">' +
+      (p.description ? esc(p.description).replace(/\n/g, "<br>") : '<span style="color:#9ca3af">Qo\'shimcha tavsif kiritilmagan.</span>') + '</div>';
+    if (images.length){
+      h += images.map(src => '<div style="border-radius:14px;overflow:hidden;margin-bottom:10px;background:#e9ebef"><img src="' + esc(src) + '" alt="" style="width:100%;display:block" onerror="this.remove()"></div>').join("");
+    }
+  } else {
+    h += '<div class="set-group" style="margin:0">' +
+      '<div class="set-row"><span class="k">Do\'kon</span><span class="v">' + esc(p.store.name || p.store.slug) + '</span></div>' +
+      (p.category ? '<div class="set-row"><span class="k">Kategoriya</span><span class="v">' + esc(p.category) + '</span></div>' : '') +
+      attrKeys.map(k => '<div class="set-row"><span class="k">' + esc(k) + '</span><span class="v">' + esc(String(attrs[k])) + '</span></div>').join("") +
+      ((p.variants && p.variants.length) ? '<div class="set-row"><span class="k">Variantlar</span><span class="v">' + p.variants.length + ' ta</span></div>' : '') +
+    '</div>';
+  }
+  h += '</div>';
+  $("list-body").innerHTML = h;
+  openSheet("sh-list");
+}
 function openOrders(){
   S.list = "orders";
   $("list-title").textContent = t("orders.title");
@@ -2957,6 +3020,19 @@ function handleAction(act, el){
     case "checkout": openCheckout(); break;
     case "co-submit": submitCheckout(); break;
     case "done-home": closeSheet(); showView("home"); break;
+    case "prod-details": openProductDetails("desc"); break;
+    case "prod-share": {
+      if (!S.cur) break;
+      const url = "https://savrix.uz/market/?p=" + encodeURIComponent(S.cur.store.slug + "~" + S.cur.id);
+      if (navigator.share){
+        navigator.share({ title: S.cur.name, url: url }).catch(() => {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(() => toast("Havola nusxalandi")).catch(() => toast(url));
+      } else {
+        toast(url);
+      }
+      break;
+    }
     case "prod-fav": if (S.cur) toggleFavFromProduct(S.cur); break;
     case "prod-add": if (S.cur && addToCart(S.cur, matchVariant(S.cur))) haptic(); break;
     case "prod-buy":
@@ -2982,6 +3058,9 @@ document.addEventListener("click", function(e){
 
   const notifTab = el.closest("[data-notif-tab]");
   if (notifTab){ openNotifications(notifTab.getAttribute("data-notif-tab")); return; }
+
+  const pdetTab = el.closest("[data-pdet-tab]");
+  if (pdetTab){ openProductDetails(pdetTab.getAttribute("data-pdet-tab")); return; }
 
   const addrDef = el.closest("[data-addr-def]");
   if (addrDef){
@@ -3257,6 +3336,13 @@ function boot(){
   loadHome(true);
   loadCats();
   if (S.orders.length) loadOften();
+  try{
+    const qp = new URLSearchParams(location.search).get("p");
+    if (qp && qp.indexOf("~") > 0){
+      const parts = qp.split("~");
+      openProduct(parts[0], parts[1]);
+    }
+  }catch(e){}
 }
 boot();
 </script>
