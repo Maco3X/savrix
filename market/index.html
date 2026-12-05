@@ -394,19 +394,12 @@ img{display:block;max-width:100%}
 .obcard:active{transform:scale(.985)}
 .obcard.ob-new{animation:tlIn .3s ease both}
 /* box reveal: buyurtmadagi mahsulotlar karobkadan chiqadi */
-.boxreveal{position:relative;margin:2px 16px 0;height:118px;display:flex;justify-content:center;align-items:flex-end;overflow:visible}
-.boxreveal .carton{position:relative;width:124px;height:104px;animation:cartonIn .42s cubic-bezier(.34,1.4,.64,1) both}
-.boxreveal .carton svg{width:124px;height:104px;display:block;overflow:visible}
-.boxreveal .carton .flap-g{transform-box:fill-box;transform-origin:50% 100%}
-.boxreveal .carton .fl-lg{animation:flapOutL .8s cubic-bezier(.3,1.15,.5,1) .1s both}
-.boxreveal .carton .fl-rg{animation:flapOutR .8s cubic-bezier(.3,1.15,.5,1) .1s both}
-.boxreveal .shadow{position:absolute;bottom:-4px;left:50%;width:108px;height:14px;margin-left:-54px;border-radius:50%;
-  background:radial-gradient(ellipse at center, rgba(15,17,21,.20), rgba(15,17,21,0) 70%);animation:puff .7s ease-out .16s both}
-.boxreveal .puff{position:absolute;bottom:78px;left:50%;width:80px;height:32px;margin-left:-40px;border-radius:50%;
-  background:radial-gradient(ellipse at center, rgba(255,255,255,.95), rgba(255,255,255,0) 70%);
-  animation:puff .7s ease-out .16s both}
-@keyframes flapOutL{from{transform:rotate(0deg) translateY(2px) scaleY(.45)}to{transform:translateY(-2px) scaleY(1) rotate(0deg)}}
-@keyframes flapOutR{from{transform:rotate(0deg) translateY(2px) scaleY(.45)}to{transform:translateY(-2px) scaleY(1) rotate(0deg)}}
+.boxreveal{position:relative;margin:2px 16px 0;height:120px;display:flex;justify-content:center;align-items:flex-end;overflow:visible}
+.boxreveal .carton{position:relative;width:124px;height:112px;display:flex;align-items:flex-end;justify-content:center;animation:cartonIn .46s cubic-bezier(.34,1.4,.64,1) both}
+.boxreveal .carton img{width:124px;height:auto;display:block;filter:drop-shadow(0 10px 14px rgba(15,17,21,.18))}
+.boxreveal .puff{position:absolute;bottom:80px;left:50%;width:86px;height:34px;margin-left:-43px;border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(255,255,255,.9), rgba(255,255,255,0) 70%);
+  animation:puff .7s ease-out .18s both}
 @keyframes cartonIn{from{opacity:0;transform:translateY(12px) scale(.92)}to{opacity:1;transform:none}}
 @keyframes flapL{0%{transform:rotate(0)}100%{transform:rotate(-58deg) translateY(-4px)}}
 @keyframes flapR{0%{transform:rotate(0)}100%{transform:rotate(58deg) translateY(-4px)}}
@@ -3493,20 +3486,8 @@ function renderTracking(o, live){
     '<div class="prow"><span style="font-size:12.5px;color:#4b5563">Sana</span><span style="margin-left:auto;font-size:12.5px;color:#0f1115">' + dateUz(o.at) + '</span></div>' +
     (live && live.phone_masked ? '' : '') +
     '</div>';
-  h += '<div class="boxreveal tl-anim" style="animation-delay:40ms"><div class="puff"></div><div class="shadow"></div><div class="carton">' +
-    '<svg viewBox="0 0 124 104" xmlns="http://www.w3.org/2000/svg">' +
-      '<defs><linearGradient id="bfront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b98a"/><stop offset="1" stop-color="#c19a63"/></linearGradient>' +
-      '<linearGradient id="bside" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9834f"/><stop offset="1" stop-color="#8d6a3c"/></linearGradient>' +
-      '<linearGradient id="bflap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3c79c"/><stop offset="1" stop-color="#cba971"/></linearGradient></defs>' +
-      '<path d="M22 38 L62 20 L102 38 L62 56 Z" fill="#7d5c34" opacity=".55"/>' +
-      '<path d="M22 38 L62 56 L62 96 L22 78 Z" fill="url(#bfront)"/>' +
-      '<path d="M102 38 L62 56 L62 96 L102 78 Z" fill="url(#bside)"/>' +
-      '<path d="M22 38 L62 56 L62 60 L22 42 Z" fill="#b8935f" opacity=".5"/>' +
-      '<g class="flap-g fl-lg"><path d="M22 38 L62 20 L46 8 L12 26 Z" fill="url(#bflap)"/></g>' +
-      '<g class="flap-g fl-rg"><path d="M102 38 L62 20 L78 8 L112 26 Z" fill="url(#bflap)"/></g>' +
-      '<path d="M52 58 L52 94" stroke="#a9834f" stroke-width="1.4" opacity=".55"/>' +
-      '<path d="M34 46 L60 58" stroke="#fff" stroke-width="3" opacity=".35" stroke-linecap="round"/>' +
-    '</svg></div></div>';
+  h += '<div class="boxreveal tl-anim" style="animation-delay:40ms"><div class="puff"></div>' +
+    '<div class="carton"><img src="assets/box-open.png" alt="" onerror="this.style.display=\'none\'"></div></div>';
   h += '<div style="margin:0 16px 10px;display:flex;align-items:center;justify-content:space-between;padding:2px 4px 8px">' +
     '<b style="font-size:13.5px;font-weight:800;color:#0f1115">Mahsulotlar <span style="font-weight:600;color:#6b7280">· ' + num(items.length) + ' ta</span></b>' +
     '<button data-act="reorder" data-code="' + esc(o.code) + '" style="font-size:11.5px;font-weight:700;color:var(--acc-d)">Yana buyurtma berish ›</button></div>';
