@@ -1471,15 +1471,21 @@ function syncBackButton(){
 function applySafeArea(){
   const tg = S.tg;
   const root = document.documentElement;
-  if (!tg || !tg.initData){ root.style.setProperty("--tg-top", "0px"); return; }
-  const safe = Number(tg.safeAreaInsetTop || 0);
-  const content = Number(tg.contentSafeAreaInsetTop || 0);
+  if (!tg){ root.style.setProperty("--tg-top", "0px"); return; }
+  const safeObj = tg.safeAreaInset || {};
+  const contentObj = tg.contentSafeAreaInset || {};
+  const safe = Number(safeObj.top ?? tg.safeAreaInsetTop ?? 0);
+  const content = Number(contentObj.top ?? tg.contentSafeAreaInsetTop ?? 0);
+  const isFs = tg.isFullscreen === true;
   const platform = String(tg.platform || "");
   const ios = /ios/i.test(platform) || /iPhone|iPad|iPod/.test(navigator.userAgent);
-  let top;
-  if (content > 0) top = Math.max(safe, content) + 4;
-  else if (ios) top = safe + (safe >= 40 ? 8 : 44);
-  else top = safe + 6;
+  let top = Math.max(safe, content, 0);
+  if (!isFs && content === 0) {
+    // Sheet mode: Telegram's own header bar sits above the WebView, so don't add extra blank padding
+    top = 0;
+  } else if (isFs && top === 0) {
+    top = ios ? 54 : 36;
+  }
   root.style.setProperty("--tg-top", Math.min(top, 130) + "px");
 }
 function initTelegram(){
@@ -1489,6 +1495,10 @@ function initTelegram(){
   try { tg.ready(); } catch(e){}
   try { tg.expand(); } catch(e){}
   const atLeast = (v) => { try { return !!(tg.isVersionAtLeast && tg.isVersionAtLeast(v)); } catch(e){ return false; } };
+  const inTg = !!(tg.initData || (tg.initDataUnsafe && tg.initDataUnsafe.user) || (tg.platform && tg.platform !== "unknown"));
+  if (inTg && atLeast("8.0") && tg.requestFullscreen){
+    try { tg.requestFullscreen(); } catch(e){}
+  }
   if (atLeast("6.1")){
     try { if (tg.setHeaderColor) tg.setHeaderColor("#f3f4f6"); } catch(e){}
     try { if (tg.setBackgroundColor) tg.setBackgroundColor("#f3f4f6"); } catch(e){}
@@ -1509,7 +1519,14 @@ function initTelegram(){
       });
     }
   }catch(e){}
-  try{ if (tg.onEvent) tg.onEvent("viewportChanged", applySafeArea); }catch(e){}
+  try{
+    if (tg.onEvent){
+      tg.onEvent("viewportChanged", applySafeArea);
+      tg.onEvent("fullscreenChanged", applySafeArea);
+      tg.onEvent("safeAreaChanged", applySafeArea);
+      tg.onEvent("contentSafeAreaChanged", applySafeArea);
+    }
+  }catch(e){}
   applySafeArea();
   syncBackButton();
 }
