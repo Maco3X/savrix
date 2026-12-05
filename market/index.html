@@ -4793,39 +4793,53 @@ function initAiFab(){
 }
 
 /* ---------------------------- boot ---------------------------- */
-const WLAY_DEFAULT = { logo:{x:50,y:56,size:14}, title:{x:50,y:62.7,size:24}, sub:{x:50,y:73.7,size:13.5}, btn:{x:50,y:81.6,w:54} };
+const WLAY_DEFAULT = {
+  logo:  { x:50, y:59.42, size:16  },
+  title: { x:50, y:68.95, size:21.5},
+  sub:   { x:50, y:75.08, size:13.5},
+  btn:   { x:50, y:84.04, w:53    }
+};
 function applyWelcomeLayout(){
   const el = $("welcome-splash");
   if (!el) return;
-  let L = null;
-  try { L = JSON.parse(lsGet("savrix_welcome_layout", "")); } catch(e){}
-  if (!L || !L.title) return;
+  let saved = null;
+  try { saved = JSON.parse(lsGet("savrix_welcome_layout", "")); } catch(e){}
+  const L = JSON.parse(JSON.stringify(WLAY_DEFAULT));
+  if (saved && saved.title){
+    ["logo","title","sub","btn"].forEach(k => {
+      if (saved[k]) L[k] = Object.assign(L[k], saved[k], { x: 50 });
+    });
+  }
   const inner = el.querySelector(".wsplash-inner");
   const logo = el.querySelector(".wsplash-logo");
   const t = el.querySelector(".wsplash-title");
   const s = el.querySelector(".wsplash-sub");
   const b = el.querySelector(".wsplash-btn");
-  const H = inner ? inner.clientHeight : window.innerHeight;
-  const dy = (o, d) => Math.round((o - d) / 100 * H);
 
-  if (logo && L.logo){
-    logo.style.left = L.logo.x + "%";
-    logo.style.top = L.logo.y + "%";
-    logo.style.width = L.logo.size + "%";
-  }
-  if (t && L.title){
-    if (L.title.size) t.style.fontSize = L.title.size + "px";
-    t.style.transform = "translateY(" + dy(L.title.y, WLAY_DEFAULT.title.y) + "px)";
-  }
-  if (s && L.sub){
-    if (L.sub.size) s.style.fontSize = L.sub.size + "px";
-    s.style.transform = "translateY(" + dy(L.sub.y, WLAY_DEFAULT.sub.y) + "px)";
-  }
-  if (b && L.btn){
-    if (L.btn.w) b.style.width = L.btn.w + "%";
-    b.style.transform = "translateY(" + dy(L.btn.y, WLAY_DEFAULT.btn.y) + "px)";
-  }
+  if (logo){ logo.style.left = "50%"; logo.style.top = L.logo.y + "%"; logo.style.width = L.logo.size + "%"; }
+  if (t && L.title.size) t.style.fontSize = L.title.size + "px";
+  if (s && L.sub.size) s.style.fontSize = L.sub.size + "px";
+  if (b && L.btn.w) b.style.width = L.btn.w + "%";
+
+  const place = () => {
+    if (!inner) return;
+    const H = inner.clientHeight || window.innerHeight;
+    [[t, L.title], [s, L.sub], [b, L.btn]].forEach(([node, o]) => {
+      if (!node || !o) return;
+      const r = node.getBoundingClientRect();
+      const ir = inner.getBoundingClientRect();
+      const center = r.top - ir.top + r.height / 2;
+      const target = o.y / 100 * H;
+      node.style.transform = "translateY(" + Math.round(target - center) + "px)";
+    });
+  };
+  place();
+  setTimeout(place, 80);
+  setTimeout(place, 350);
 }
+window.addEventListener("resize", function(){
+  if ($("welcome-splash") && $("welcome-splash").style.display === "flex") applyWelcomeLayout();
+});
 function initWelcomeSplash(){
   if (!SPLASH_ENABLED) return;
   const el = $("welcome-splash");
