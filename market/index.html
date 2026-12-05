@@ -52,7 +52,7 @@ img{display:block;max-width:100%}
   position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);
   backdrop-filter:saturate(180%) blur(12px);
   border-bottom:1px solid var(--line);
-  padding:calc(10px + var(--safe-t)) 16px 10px;
+  padding:calc(8px + var(--safe-t)) 16px 8px;
   transition:transform .24s cubic-bezier(.22,1,.36,1);
   will-change:transform;
 }
@@ -60,7 +60,7 @@ img{display:block;max-width:100%}
   transform:translateY(-105%);
   pointer-events:none;
 }
-.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;gap:10px}
 .brand{display:flex;align-items:center;gap:8px;min-width:0}
 .brand .mark{
   width:32px;height:32px;border-radius:10px;background:linear-gradient(150deg,#1a2620,#0b0f0d);
@@ -89,18 +89,18 @@ img{display:block;max-width:100%}
 
 /* ---------- search bar ---------- */
 .search{
-  display:flex;align-items:center;gap:8px;background:var(--line2);
-  border-radius:13px;padding:9px 11px;border:1.5px solid transparent;transition:border-color .18s, background .18s;
+  display:flex;align-items:center;gap:7px;background:var(--line2);
+  border-radius:11px;padding:5px 10px;border:1.5px solid transparent;transition:border-color .18s, background .18s;
 }
 .search:focus-within{background:#fff;border-color:var(--acc-l)}
-.search > svg.mag{width:17px;height:17px;flex:0 0 17px;stroke:#9ca3af;fill:none;stroke-width:2.1;stroke-linecap:round}
-.search input{flex:1;font-size:15px;color:var(--ink);min-width:0;line-height:1.25;padding:2px 0}
+.search > svg.mag{width:15px;height:15px;flex:0 0 15px;stroke:#9ca3af;fill:none;stroke-width:2.1;stroke-linecap:round}
+.search input{flex:1;font-size:13.5px;color:var(--ink);min-width:0;line-height:1.2;padding:0}
 .search input::placeholder{color:#9ca3af}
 .search .clr{display:none;width:18px;height:18px;border-radius:50%;background:#d1d5db;color:#fff;font-size:12px;font-weight:800;place-items:center;flex:0 0 18px;line-height:1}
 .search .clr.on{display:grid}
-.search .sibtn{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;flex:0 0 29px;color:#4b5563}
+.search .sibtn{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:0 0 26px;color:#4b5563}
 .search .sibtn:active{background:#e9ebef}
-.search .sibtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.search .sibtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .search .sibtn.ai{color:var(--acc-d)}
 
 /* ---------- category chips ---------- */
