@@ -659,21 +659,41 @@ img{display:block;max-width:100%}
   position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;
   background:#1ec96f;border:2px solid var(--navy);
 }
-.ai-chat{display:flex;flex-direction:column;gap:12px;padding:14px 16px 20px}
-.ai-sugs{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.ai-sug{
-  padding:8px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);
-  font-size:12.5px;font-weight:600;color:var(--navy);
+#sh-ai .sh-head{
+  background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(15,17,21,.06);
 }
-.ai-sug:active{background:#f3f4f6}
-.ai-msg{max-width:86%;padding:10px 13px;border-radius:16px;font-size:13.5px;line-height:1.45;word-break:break-word}
-.ai-msg.u{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
-.ai-msg.b{align-self:flex-start;background:#fff;color:var(--navy);border:1px solid var(--line);border-bottom-left-radius:4px}
+#ai-body{
+  background:
+    radial-gradient(circle at 12% 8%, rgba(156,163,175,.18), transparent 50%),
+    radial-gradient(circle at 88% 82%, rgba(42,47,54,.08), transparent 52%),
+    linear-gradient(180deg, #F5F7FA 0%, #ECEFF4 100%);
+}
+.ai-chat{display:flex;flex-direction:column;gap:12px;padding:16px 16px 22px}
+.ai-sugs{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.ai-sug{
+  padding:8px 14px;border-radius:999px;background:#fff;border:1px solid rgba(15,17,21,.06);
+  box-shadow:0 2px 8px rgba(15,17,21,.05);font-size:12.5px;font-weight:600;color:var(--navy);
+  transition:transform .12s ease, background .12s ease;
+}
+.ai-sug:active{transform:scale(.97);background:#f3f4f6}
+.ai-msg{
+  max-width:85%;padding:11px 14px;border-radius:18px;font-size:13.5px;line-height:1.48;word-break:break-word;
+  box-shadow:0 2px 10px rgba(15,17,21,.05);
+}
+.ai-msg.u{
+  align-self:flex-end;background:linear-gradient(135deg,#232933 0%,#0F1115 100%);
+  color:#fff;border-bottom-right-radius:6px;box-shadow:0 4px 12px rgba(15,17,21,.16);
+}
+.ai-msg.b{
+  align-self:flex-start;background:#fff;color:var(--navy);
+  border:1px solid rgba(15,17,21,.05);border-bottom-left-radius:6px;
+}
 .ai-items{display:flex;gap:8px;overflow-x:auto;padding:4px 0 2px;scrollbar-width:none;max-width:100%}
 .ai-items::-webkit-scrollbar{display:none}
 .ai-it{
-  flex:0 0 132px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;
-  display:flex;flex-direction:column;text-align:left;
+  flex:0 0 132px;background:#fff;border:1px solid rgba(15,17,21,.06);border-radius:14px;overflow:hidden;
+  display:flex;flex-direction:column;text-align:left;box-shadow:0 2px 10px rgba(15,17,21,.05);
 }
 .ai-it img{width:132px;height:100px;object-fit:cover;background:#f3f4f6}
 .ai-it .in{padding:7px 8px}
@@ -681,17 +701,20 @@ img{display:block;max-width:100%}
 .ai-it .pr{font-size:12px;font-weight:800;color:var(--navy);margin-top:3px}
 .ai-foot{
   display:flex;align-items:center;gap:8px;padding:10px 14px calc(18px + var(--sb));
-  background:#fff;border-top:1px solid var(--line);flex-shrink:0;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid rgba(15,17,21,.06);flex-shrink:0;
 }
 #sh-ai.kb-open .ai-foot{padding-bottom:10px}
 .ai-foot input{
-  flex:1;min-width:0;height:40px;border-radius:20px;border:1px solid var(--line);
-  background:var(--bg);padding:0 14px;font-size:14px;color:var(--navy);outline:none;
+  flex:1;min-width:0;height:42px;border-radius:21px;border:1px solid rgba(15,17,21,.08);
+  background:#F3F4F6;padding:0 16px;font-size:14px;color:var(--navy);outline:none;
+  transition:border-color .15s ease, background .15s ease;
 }
 .ai-foot input:focus{border-color:#9ca3af;background:#fff}
 .ai-send{
-  width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;
-  display:grid;place-items:center;flex:0 0 40px;
+  width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#232933 0%,#0F1115 100%);
+  color:#fff;display:grid;place-items:center;flex:0 0 42px;
+  box-shadow:0 4px 12px rgba(15,17,21,.18);
 }
 .ai-send:disabled{opacity:.45}
 .ai-send svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
