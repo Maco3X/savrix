@@ -5670,6 +5670,9 @@ html.auth-soft .role-chip{
 .adm-card>header b{font-size:12.5px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
 .adm-card .spacer{flex:1}
 .adm-card-note{margin:0;padding:10px 13px 0;font-size:11px;line-height:1.55;color:var(--ink-4)}
+/* AI kalitlar (Super-Admin): provayder satri va xato matni */
+.adm-ai-val{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.adm-ai-err{margin:0;padding:8px 13px 0;font-size:11.5px;line-height:1.5;color:var(--danger)}
 .adm-link{display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 6px;border-radius:6px;border:0;background:none;
   color:var(--accent);font-size:11px;font-weight:600}
 .adm-link:hover{background:var(--accent-soft)}
@@ -11856,6 +11859,23 @@ Object.assign(I18N.uz, {
   "adm.free_note": "Tekin · muddatsiz",
   "adm.trial_chip": "{{n}} kun",
   "adm.card_saved": "Saqlangan",
+  "adm.ai_title": "AI kalitlar",
+  "adm.ai_d": "Matnli AI, mahsulotni rasm/videodan tanish va chek OCR shu kalit bilan ishlaydi.",
+  "adm.ai_provider": "Provayder",
+  "adm.ai_key": "Kalit",
+  "adm.ai_save": "Tekshirish va saqlash",
+  "adm.ai_remove": "O'chirish",
+  "adm.ai_none": "Kalit yo'q",
+  "adm.ai_from_db": "bazadan",
+  "adm.ai_from_env": "Render'dan",
+  "adm.ai_on": "AI ishlayapti",
+  "adm.ai_off": "AI kaliti yo'q — javob bermaydi",
+  "adm.ai_note": "Kalit AES-256 bilan shifrlanib bazada saqlanadi — to'liq kalit hech qayerda ko'rinmaydi va Render'ga kirish shart emas.",
+  "adm.ai_where": "Kalit olish: aistudio.google.com/apikey (Gemini) · console.groq.com/keys (Groq)",
+  "adm.ai_saved": "Kalit saqlandi — AI ishlayapti",
+  "adm.ai_bad": "Kalit juda qisqa — to'liq nusxalab qo'ying",
+  "adm.ai_fail": "Kalit tekshiruvdan o'tmadi: {{msg}}",
+  "adm.ai_removed": "Kalit o'chirildi",
   "adm.card_saved_d": "Karta saqlandi. O'zgartirish uchun «O'zgartirish» tugmasini bosing.",
   "adm.card_holder": "Karta egasi",
   "adm.card_payme": "Payme havolasi",
@@ -11935,6 +11955,23 @@ Object.assign(I18N.en, {
   "adm.free_note": "Free · no expiry",
   "adm.trial_chip": "{{n}} days",
   "adm.card_saved": "Saved",
+  "adm.ai_title": "AI keys",
+  "adm.ai_d": "The text AI, product recognition from a photo/video and receipt OCR all use this key.",
+  "adm.ai_provider": "Provider",
+  "adm.ai_key": "Key",
+  "adm.ai_save": "Check and save",
+  "adm.ai_remove": "Remove",
+  "adm.ai_none": "No key",
+  "adm.ai_from_db": "from database",
+  "adm.ai_from_env": "from Render",
+  "adm.ai_on": "AI is working",
+  "adm.ai_off": "No AI key — it cannot answer",
+  "adm.ai_note": "The key is sealed with AES-256 in the database — the full key is never shown and Render access is not needed.",
+  "adm.ai_where": "Get a key: aistudio.google.com/apikey (Gemini) · console.groq.com/keys (Groq)",
+  "adm.ai_saved": "Key saved — AI is working",
+  "adm.ai_bad": "Key is too short — paste the whole key",
+  "adm.ai_fail": "The key failed the check: {{msg}}",
+  "adm.ai_removed": "Key removed",
   "adm.card_saved_d": "The card is saved. Press «Edit» to change it.",
   "adm.card_holder": "Card holder",
   "adm.card_payme": "Payme link",
@@ -12013,6 +12050,23 @@ Object.assign(I18N.ru, {
   "adm.free_note": "Бесплатно · без срока",
   "adm.trial_chip": "{{n}} дн.",
   "adm.card_saved": "Сохранено",
+  "adm.ai_title": "Ключи AI",
+  "adm.ai_d": "Текстовый AI, распознавание товара по фото/видео и OCR чеков работают на этом ключе.",
+  "adm.ai_provider": "Провайдер",
+  "adm.ai_key": "Ключ",
+  "adm.ai_save": "Проверить и сохранить",
+  "adm.ai_remove": "Удалить",
+  "adm.ai_none": "Ключа нет",
+  "adm.ai_from_db": "из базы",
+  "adm.ai_from_env": "из Render",
+  "adm.ai_on": "AI работает",
+  "adm.ai_off": "Ключа AI нет — не отвечает",
+  "adm.ai_note": "Ключ хранится в базе в зашифрованном виде (AES-256) — полностью он не показывается, доступ к Render не нужен.",
+  "adm.ai_where": "Получить ключ: aistudio.google.com/apikey (Gemini) · console.groq.com/keys (Groq)",
+  "adm.ai_saved": "Ключ сохранён — AI работает",
+  "adm.ai_bad": "Ключ слишком короткий — вставьте ключ целиком",
+  "adm.ai_fail": "Ключ не прошёл проверку: {{msg}}",
+  "adm.ai_removed": "Ключ удалён",
   "adm.card_saved_d": "Карта сохранена. Чтобы изменить, нажмите «Изменить».",
   "adm.card_holder": "Владелец карты",
   "adm.card_payme": "Ссылка Payme",
@@ -13653,6 +13707,18 @@ function svxAdminPaymentCard() {
 function svxAdminSetPaymentCard(body) {
   return apiFetch(API_V1 + "/admin/payment-card", { method: "PUT", body: body, store: false, timeout: 30000 });
 }
+/* AI kalitlar (Gemini/Groq): bazada shifrlangan, Render'ga kirish shart emas.
+   2026-12-05 — kalit eskirsa egasi shu yerdan yangilaydi. */
+function svxAdminAiKeys() {
+  return apiFetch(API_V1 + "/admin/ai-keys", { store: false, timeout: 30000 });
+}
+function svxAdminSetAiKey(body) {
+  return apiFetch(API_V1 + "/admin/ai-keys", { method: "PUT", body: body, store: false, timeout: 60000 });
+}
+function svxAdminClearAiKey(provider) {
+  return apiFetch(API_V1 + "/admin/ai-keys?provider=" + encodeURIComponent(provider || ""),
+    { method: "DELETE", store: false, timeout: 30000 });
+}
 
 /* ---------- Telegram avto-o'qish (userbot) ----------
    `scope`: "store" — do'konning qabul qiluvchi kartasi (To'lovlar sahifasi),
@@ -13970,16 +14036,18 @@ async function svxAdminLoad(opts) {
   adm.err = "";
   if (!opts.keepData) { adm.stores = adm.stores || []; }
   try {
-    const [overview, storeList, journal, finance, card, pnlData] = await Promise.all([
+    const [overview, storeList, journal, finance, card, pnlData, aiKeys] = await Promise.all([
       svxAdminOverview(),
       svxAdminStores({ limit: 200 }),
       svxAdminMovements({ limit: 20 }),
       svxAdminFinanceList({ limit: 100, kind: (adm.finance && adm.finance.kind) || "all" }),
       svxAdminPaymentCard().catch(() => null),
-      svxAdminPnl((adm.pnl && adm.pnl.month) || "").catch(() => null)
+      svxAdminPnl((adm.pnl && adm.pnl.month) || "").catch(() => null),
+      svxAdminAiKeys().catch(() => null)
     ]);
     if (pnlData) adm.pnl = Object.assign({}, adm.pnl, { data: pnlData, loaded: true, err: "" });
     if (card) adm.card = card;
+    if (aiKeys) adm.aiKeys = aiKeys;
     adm.overview = overview || null;
     adm.stores = (storeList && storeList.items) || [];
     adm.total = (storeList && storeList.total) || adm.stores.length;
@@ -16486,7 +16554,9 @@ const ui = {
       form: { kind: "inflow", category: "subscription", amount: "", note: "" }
     },
     /* Foyda va zarar (P&L): real yozuvlardan, oy bo'yicha */
-    pnl: { data: null, month: "", loading: false, loaded: false, err: "" }
+    pnl: { data: null, month: "", loading: false, loaded: false, err: "" },
+    /* AI kalitlari (Gemini/Groq): bazada shifrlangan, oxirgi 4 belgisi ko'rinadi */
+    aiKeys: null, aiSaving: false, aiErr: "", aiDraft: ""
   },
   user: (() => { try { return JSON.parse(store.get(LS_USER) || "null") || { name: "Macho", email: "maco@abcshop.uz" }; } catch (e) { return { name: "Macho", email: "maco@abcshop.uz" }; } })()
 };
@@ -25773,6 +25843,68 @@ function adminCardSectionHTML() {
       '<p class="adm-card-note">' + icon("lock", 11) + " " + esc(t("adm.card_note")) + "</p>" +
     "</section>";
 }
+/* ---------------- AI kalitlar (Super-Admin) ----------------
+   Gemini/Groq kaliti bazada AES-256 bilan shifrlanadi; saqlashdan oldin
+   server haqiqiy so'rov bilan tekshiradi (ai_keys.check_key). */
+function admAiKeysData() { return (ui.admin && ui.admin.aiKeys) || null; }
+function adminAiKeyRow(p) {
+  const first = (p.keys && p.keys[0]) || null;
+  let value = "";
+  let chip = "";
+  if (first) {
+    value = '<b class="mono">' + esc(first.masked) + "</b>";
+    chip = '<em class="chip ' + (p.source === "db" ? "green" : "slate") + '">' +
+      esc(t(p.source === "db" ? "adm.ai_from_db" : "adm.ai_from_env")) + "</em>";
+  } else if (p.env_keys) {
+    value = '<b class="mono">••••</b>';
+    chip = '<em class="chip slate">' + esc(t("adm.ai_from_env")) + "</em>";
+  } else {
+    value = '<b class="muted">' + esc(t("adm.ai_none")) + "</b>";
+  }
+  let remove = "";
+  if (p.source === "db") {
+    remove = '<button type="button" class="btn btn-ghost btn-sm" data-act="adm_ai_clear" data-provider="' +
+      esc(p.id) + '">' + icon("trash", 13) + esc(t("adm.ai_remove")) + "</button>";
+  }
+  return '<div class="adm-set-row"><span>' + esc(p.label) + '</span><div class="adm-ai-val">' +
+    value + chip + remove + "</div></div>";
+}
+function adminAiKeysHTML() {
+  const data = admAiKeysData();
+  const list = (data && data.providers) || [
+    { id: "gemini", label: "Google Gemini", keys: [], env_keys: 0, active: false, source: "none" },
+    { id: "groq", label: "Groq", keys: [], env_keys: 0, active: false, source: "none" }
+  ];
+  const busy = (ui.admin && ui.admin.aiSaving === true);
+  const msg = (ui.admin && ui.admin.aiErr) || "";
+  const draft = (ui.admin && ui.admin.aiDraft) || "";
+  let anyActive = false;
+  let rows = "";
+  let options = "";
+  list.forEach(function (p) {
+    if (p.active) anyActive = true;
+    rows += adminAiKeyRow(p);
+    options += '<option value="' + esc(p.id) + '">' + esc(p.label) + "</option>";
+  });
+  const chipClass = anyActive ? "green" : "red";
+  const chipText = t(anyActive ? "adm.ai_on" : "adm.ai_off");
+  const saveLabel = busy ? t("c.saving") : t("adm.ai_save");
+  const disabled = busy ? ' disabled aria-busy="true"' : "";
+  return '<section class="adm-card" id="adm-ai-keys"><header><b>' + esc(t("adm.ai_title")) + "</b>" +
+      '<span class="spacer"></span><span class="chip ' + chipClass + '"><i></i>' + esc(chipText) + "</span></header>" +
+      '<p class="adm-card-note">' + esc(t("adm.ai_d")) + "</p>" +
+      rows +
+      '<div class="adm-set-row"><span>' + esc(t("adm.ai_provider")) + '</span>' +
+        '<select class="select" id="adm-ai-provider">' + options + "</select></div>" +
+      '<div class="adm-set-row"><span>' + esc(t("adm.ai_key")) + '</span>' +
+        '<input class="input mono" id="adm-ai-key" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="220" placeholder="AIza… / gsk_…" value="' + esc(draft) + '"></div>' +
+      (msg ? '<p class="adm-ai-err">' + esc(msg) + "</p>" : "") +
+      '<div class="cs-acts"><button type="button" class="btn btn-primary btn-sm' + (busy ? " is-busy" : "") +
+        '" data-act="adm_ai_save"' + disabled + ">" + icon(busy ? "refresh" : "check", 14) + esc(saveLabel) + "</button></div>" +
+      '<p class="adm-card-note">' + esc(t("adm.ai_where")) + "</p>" +
+      '<p class="adm-card-note">' + icon("lock", 11) + " " + esc(t("adm.ai_note")) + "</p>" +
+    "</section>";
+}
 function adminSettingsHTML() {
   const rows = [["start", "adm.plan_start"], ["business", "adm.plan_business"], ["pro", "adm.plan_pro"]].map((p) =>
     '<div class="adm-price-row"><b>' + esc(t(p[1])) + "</b>" +
@@ -25794,6 +25926,7 @@ function adminSettingsHTML() {
       '<div class="adm-price-row muted"><b>' + esc(t("adm.plan_free_name")) + "</b><span>" + esc(t("adm.free_price_note")) + "</span><em>" + esc(t("adm.fin_replies", { n: fmtNum(ADMIN_PLAN_REPLIES.free) })) + "</em></div>" +
     "</section>" +
     adminCardSectionHTML() +
+    adminAiKeysHTML() +
     (admCardHTML().mode === "auto" || (tgAutoState("platform").data || {}).connected
       ? tgAutoCardHTML("platform", "adm")
       : "") +
@@ -33515,6 +33648,8 @@ function onClick(e) {
     case "adm_pay_confirm": admConfirmPayment(el.getAttribute("data-id")); break;
     case "adm_pay_cancel": admCancelPayment(el.getAttribute("data-id")); break;
     case "adm_card_save": admCardSave(); break;
+    case "adm_ai_save": admAiSave(); break;
+    case "adm_ai_clear": admAiClear(el.getAttribute("data-provider")); break;
     case "adm_card_edit": ui.admin.cardEdit = true; ui.admin.cardSaving = false; render(); break;
     case "adm_card_cancel": ui.admin.cardEdit = false; render(); break;
     case "card_copy": {
@@ -34311,8 +34446,57 @@ async function admCardSave() {
   }
 }
 
+/* Super-Admin: AI kalitini tekshirib saqlash (Gemini/Groq).
+   Kalit serverda AES-256 bilan shifrlanadi va darhol ishlaydi. */
+async function admAiSave() {
+  if (ui.admin.aiSaving) return;
+  const provider = String((document.getElementById("adm-ai-provider") || {}).value || "gemini");
+  const raw = String((document.getElementById("adm-ai-key") || {}).value || ui.admin.aiDraft || "").trim();
+  if (raw.replace(/\s/g, "").length < 16) { toast(t("adm.ai_bad"), "err"); return; }
+  ui.admin.aiSaving = true;
+  ui.admin.aiErr = "";
+  ui.admin.aiDraft = raw;
+  render();
+  try {
+    const out = await svxAdminSetAiKey({ provider: provider, key: raw });
+    ui.admin.aiKeys = { providers: (out && out.keys) || [], max_keys: 5 };
+    ui.admin.aiDraft = "";
+    ui.admin.aiSaving = false;
+    ui.admin.aiErr = "";
+    toast(t("adm.ai_saved"));
+    render();
+  } catch (e) {
+    ui.admin.aiSaving = false;
+    ui.admin.aiErr = (e && e.message) || String(e);
+    toast(t("adm.ai_fail", { msg: ui.admin.aiErr }), "err");
+    render();
+  }
+}
+async function admAiClear(provider) {
+  if (!provider || ui.admin.aiSaving) return;
+  ui.admin.aiSaving = true;
+  ui.admin.aiErr = "";
+  render();
+  try {
+    const out = await svxAdminClearAiKey(provider);
+    ui.admin.aiKeys = { providers: (out && out.keys) || [], max_keys: 5 };
+    ui.admin.aiSaving = false;
+    toast(t("adm.ai_removed"));
+    render();
+  } catch (e) {
+    ui.admin.aiSaving = false;
+    ui.admin.aiErr = (e && e.message) || String(e);
+    render();
+  }
+}
+
 function onInput(e) {
   const el = e.target;
+  if (el.id === "adm-ai-key") {
+    /* kalit yozilayotganda qoralamada saqlanadi — render uni o'chirib yubormasin */
+    ui.admin.aiDraft = String(el.value || "");
+    return;
+  }
   if (el.id === "aia-input") {
     /* yozilayotgan matn qoralamada saqlanadi — modal yangilanganda yo'qolmaydi */
     aiaAddState().input = el.value;
