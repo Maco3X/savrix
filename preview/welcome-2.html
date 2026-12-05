@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAVRIX welcome — yangi</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:#20242a;display:flex;align-items:center;justify-content:center;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+
+  .phone{position:relative;width:390px;height:844px;overflow:hidden;background:#ffffff;border-radius:26px;display:flex;flex-direction:column}
+  .phone::after{content:"";position:absolute;left:50%;bottom:9px;transform:translateX(-50%);width:130px;height:4px;border-radius:2px;background:rgba(15,17,21,.28)}
+
+  /* ---- top graphic ---- */
+  .top{position:relative;flex:0 0 47%;overflow:hidden;background:#0b0d10}
+  .top img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block}
+  .curve{position:absolute;left:0;right:0;bottom:-1px;height:44px;background:#ffffff;border-radius:52% 52% 0 0 / 100% 100% 0 0}
+
+  /* ---- body ---- */
+  .body{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 34px calc(26px + env(safe-area-inset-bottom))}
+
+  .logo{width:88px;height:88px;border-radius:23px;overflow:hidden;background:#0f1115;margin-top:-6px;
+    box-shadow:0 16px 30px -14px rgba(15,17,21,.55)}
+  .logo img{width:100%;height:100%;object-fit:cover;display:block}
+
+  h1{font-size:23px;line-height:1.22;letter-spacing:-.5px;font-weight:800;color:#0f1115;margin:26px 0 0}
+  h1 span{display:block}
+  p.sub{font-size:14px;line-height:1.55;color:#4a4f57;margin:14px 0 0;max-width:290px}
+
+  .keys{font-size:10.5px;letter-spacing:.14em;color:#8b9098;margin-top:22px;font-weight:600}
+  .keys i{font-style:normal;color:#c3c7cd;padding:0 5px}
+
+  .spacer{flex:1}
+
+  button{width:100%;height:58px;border:0;border-radius:18px;background:#0f1115;color:#fff;
+    font-size:16.5px;font-weight:700;letter-spacing:-.2px;box-shadow:0 18px 34px -16px rgba(15,17,21,.7)}
+  button:active{transform:scale(.985)}
+  .bot{font-size:12px;color:#8b9098;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <img src="assets/welcome-top.jpg" alt="">
+    <div class="curve"></div>
+  </div>
+
+  <div class="body">
+    <div class="logo"><img src="../market/assets/logo-icon.jpg" alt="SAVRIX"></div>
+
+    <h1><span>Telegramdan Çiqmasdan</span><span>Xarid qiling</span></h1>
+    <p class="sub">Ortiqça ilovalarsiz — 1 daqiqada buyurtma bering.</p>
+
+    <div class="keys">SAVRIX<i>•</i>Smart Commerce<i>•</i>AI Powered</div>
+
+    <div class="spacer"></div>
+    <button>Boshlash</button>
+    <div class="bot">@Savrixuzbot</div>
+  </div>
+</div>
+</body>
+</html>
