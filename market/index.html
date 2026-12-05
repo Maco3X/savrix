@@ -43,11 +43,22 @@ img{display:block;max-width:100%}
 .muted-sm{font-size:11.5px;color:var(--muted)}
 
 /* ---------- header ---------- */
+.tg-top-scrim{
+  position:fixed;top:0;left:0;right:0;height:var(--safe-t);z-index:25;
+  background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(12px);
+  pointer-events:none;
+}
 .hdr{
   position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);
   backdrop-filter:saturate(180%) blur(12px);
   border-bottom:1px solid var(--line);
   padding:calc(10px + var(--safe-t)) 16px 10px;
+  transition:transform .24s cubic-bezier(.22,1,.36,1);
+  will-change:transform;
+}
+.hdr.hdr-hidden{
+  transform:translateY(-105%);
+  pointer-events:none;
 }
 .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px}
 .brand{display:flex;align-items:center;gap:8px;min-width:0}
@@ -585,6 +596,7 @@ img{display:block;max-width:100%}
 </head>
 <body>
 <div class="app">
+  <div class="tg-top-scrim" aria-hidden="true"></div>
 
   <!-- ================= HOME ================= -->
   <section class="view on" id="v-home">
@@ -2954,9 +2966,40 @@ document.addEventListener("keydown", function(e){
   }
 });
 
+/* ---------------------------- scroll header ---------------------------- */
+function initScrollHeaders(){
+  document.querySelectorAll(".view").forEach(v => {
+    const hdr = v.querySelector(".hdr");
+    if (!hdr) return;
+    let lastY = 0;
+    v.addEventListener("scroll", () => {
+      const y = Math.max(0, v.scrollTop);
+      const maxY = v.scrollHeight - v.clientHeight;
+      if (y <= 28) {
+        hdr.classList.remove("hdr-hidden");
+        lastY = y;
+        return;
+      }
+      if (maxY > 40 && y >= maxY - 8) {
+        lastY = y;
+        return;
+      }
+      const dy = y - lastY;
+      if (dy > 6 && y > 72) {
+        hdr.classList.add("hdr-hidden");
+        lastY = y;
+      } else if (dy < -5) {
+        hdr.classList.remove("hdr-hidden");
+        lastY = y;
+      }
+    }, { passive: true });
+  });
+}
+
 /* ---------------------------- boot ---------------------------- */
 function boot(){
   initTelegram();
+  initScrollHeaders();
   applyStatic();
   S.cart.forEach(i => { if (!(i.key in S.sel)) S.sel[i.key] = true; });
   updateBadges();
