@@ -181,9 +181,10 @@ img{display:block;max-width:100%}
 .store .sr{font-size:10.5px;color:var(--muted);margin-top:3px}
 
 /* ---------- horizontal product row ---------- */
-.hrow{display:flex;gap:4px;overflow-x:auto;padding:0 14px;scrollbar-width:none}
+.hrow{display:flex;gap:5px;overflow-x:auto;padding:0 14px;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
 .hrow::-webkit-scrollbar{display:none}
-.hcard{flex:0 0 130px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;position:relative}
+.hcard{flex:0 0 130px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;position:relative;transition:transform .2s cubic-bezier(.34,1.2,.64,1)}
+.hcard:active{transform:scale(.96)}
 .hcard .himg{height:110px;background:#e9ebef;overflow:hidden;position:relative}
 .hcard .himg img{width:100%;height:100%;object-fit:cover}
 .hcard .hdisc{position:absolute;top:6px;left:6px;background:var(--acc);color:#fff;font-size:9.5px;font-weight:800;padding:2px 5px;border-radius:5px;z-index:2}
@@ -199,6 +200,11 @@ img{display:block;max-width:100%}
 
 /* ---------- product grid ---------- */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 14px 20px;align-content:start}
+.grid.hgrid{display:flex;gap:6px;overflow-x:auto;padding:6px 14px 20px;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.grid.hgrid::-webkit-scrollbar{display:none}
+.grid.hgrid .pcard{flex:0 0 132px;scroll-snap-align:start}
+.pcard{transition:transform .2s cubic-bezier(.34,1.2,.64,1)}
+.pcard:active{transform:scale(.96)}
 .pcard{
   background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line);position:relative;
   display:flex;flex-direction:column;transition:transform .15s;min-width:0;
@@ -307,8 +313,10 @@ img{display:block;max-width:100%}
 .cp-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px;margin-top:6px}
 .cp-sec-block{padding-bottom:18px;margin-bottom:14px;border-bottom:1px solid var(--line)}
 .cp-sec-block:last-child{border-bottom:none}
-.catbox-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px 6px}
-.catbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
+.catbox-grid{display:flex;gap:8px;overflow-x:auto;padding:0 14px 6px;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.catbox-grid::-webkit-scrollbar{display:none}
+.catbox{flex:0 0 220px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;transition:transform .2s cubic-bezier(.34,1.2,.64,1)}
+.catbox:active{transform:scale(.98)}
 .catbox-h{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:8px;cursor:pointer}
 .catbox-mini{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .catbox-it{text-align:left;display:flex;flex-direction:column;gap:3px}
@@ -2217,6 +2225,8 @@ function renderGrid(){
   const cat = S.homeCat ? S.cats.find(c => c.id === S.homeCat) : null;
   const names = { new: t("home.newProducts"), cheap: t("home.cheapProducts"), stock: t("home.stockProducts"), all: t("home.forYou") };
   title.textContent = cat ? cat.label : (names[S.homeFilter] || names.all);
+  const gridEl = $("grid");
+  if (gridEl) gridEl.classList.toggle("hgrid", !S.homeCat && S.homeFilter === "all");
   cnt.textContent = list.length ? num(list.length) + " " + t("common.ta") : "";
   $("grid").innerHTML = list.length
     ? list.map(gridCardHTML).join("")
