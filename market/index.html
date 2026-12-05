@@ -3321,7 +3321,7 @@ function renderProfile(){
           '<div class="ocpr">' + esc(money(o.total, "UZS")) + '</div></button>';
       }).join("") + '</div>'
     : '<div class="pcard3" style="text-align:center;color:#4b5563;font-size:12px;line-height:1.6">' + esc(t("prof.noOrders")) + '<br>' + esc(t("prof.noOrdersSub")) + '</div>';
-  hydrateOrderImages(S.orders[0] || {}, null);
+  list.forEach(o => hydrateOrderImages(o, null));
 
   const deals = S.all.filter(p => discountPct(p) > 0);
   const maxSave = deals.reduce((m, p) => Math.max(m, Number(p.old_price || 0) - Number(p.price || 0)), 0);
