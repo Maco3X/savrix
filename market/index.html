@@ -339,6 +339,33 @@ img{display:block;max-width:100%}
 .pstats div+div{border-left:1px solid var(--line)}
 .pstats span{display:block;font-size:10.5px;color:var(--muted);margin-bottom:4px}
 .pstats b{font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-.4px}
+.pbal{display:flex}
+.pbal>div{flex:1;padding:2px 4px;min-width:0}
+.pbal>div+div{border-left:1px solid var(--line)}
+.pbal span{display:block;font-size:10.5px;color:var(--muted);margin-bottom:5px}
+.pbal b{font-size:15px;font-weight:800;color:var(--navy);letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.obcard{display:flex;gap:11px;align-items:center;width:100%;text-align:left;background:#fff;border-radius:14px;padding:11px;margin-bottom:9px;border:1px solid var(--line)}
+.obcard:active{background:#fafafa}
+.obcard .obs{width:52px;height:52px;border-radius:11px;overflow:hidden;background:#e9ebef;flex:0 0 52px;display:grid;place-items:center}
+.obcard .obs img{width:100%;height:100%;object-fit:cover}
+.obcard .obs svg{width:22px;height:22px;fill:none;stroke:#9ca3af;stroke-width:1.8}
+.obcard .obt{min-width:0;flex:1}
+.obcard .obr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.obcard .obr b{font-size:10.5px;font-weight:800;color:#0f1115;background:#e5e7eb;border-radius:20px;padding:2px 8px;white-space:nowrap}
+.obcard.paid .obr b{color:#166534;background:#e3f5e9}
+.obcard .obr em{font-style:normal;font-size:10px;color:var(--muted);flex:0 0 auto}
+.obcard .obn{font-size:12px;font-weight:700;color:var(--navy);margin:5px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.obcard .obp{font-size:12.5px;font-weight:800;color:var(--ink)}
+.dealbanner{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(118deg,#0f1115 0%,#232933 58%,#3b4652 100%);border-radius:16px;padding:16px;color:#fff;margin-bottom:11px;box-shadow:0 14px 28px -20px rgba(15,17,21,.95)}
+.dealbanner:active{transform:scale(.99)}
+.dealbanner .dt{flex:1;min-width:0}
+.dealbanner i{display:block;font-style:normal;font-size:10.5px;color:#9ca3af;margin-bottom:5px}
+.dealbanner b{display:block;font-size:15px;font-weight:800;letter-spacing:-.3px}
+.dealbanner .db{background:#fff;color:#0f1115;font-size:11px;font-weight:800;padding:8px 12px;border-radius:18px;flex:0 0 auto}
+.pgrp{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.2px;padding:14px 6px 7px}
+.plist button.prow{background:transparent;border:0;border-bottom:1px solid var(--line2);font-family:inherit}
+.plist button.prow:last-child{border-bottom:none}
+.prow .pv{margin-left:auto;font-size:11px;color:var(--muted);padding-right:6px}
 .picons{display:flex;padding:12px 4px}
 .picon{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
 .picon:active{opacity:.6}
@@ -1039,6 +1066,12 @@ function stripDataUri(url){
 function tiny(str, n){
   const s = String(str || "");
   return s.length > n ? s.slice(0, n - 1) + "…" : s;
+}
+function sumShort(n){
+  const v = Number(n || 0);
+  if (v >= 1000000000) return (v / 1000000000).toFixed(1).replace(/\.0$/, "") + " mlrd so'm";
+  if (v >= 1000000) return (v / 1000000).toFixed(1).replace(/\.0$/, "") + " mln so'm";
+  return num(v) + " so'm";
 }
 let toastTimer = 0;
 function toast(msg){
@@ -3004,6 +3037,20 @@ function applyPayState(inv){
     markOrderPaid(inv.code);
     dropPendingPayment(inv.uuid);
   }
+  refreshPayFooter();
+}
+function refreshPayFooter(){
+  if (!S.pay) return;
+  const later = document.querySelector('[data-act="pay-later"]');
+  if (!later) return;
+  const allPaid = S.pay.invoices.length > 0 && S.pay.invoices.every(i => i.status === "paid");
+  if (allPaid){
+    later.textContent = t("pay.finish");
+    later.setAttribute("data-act", "pay-done");
+  }else{
+    later.textContent = t("pay.later");
+    later.setAttribute("data-act", "pay-later");
+  }
 }
 function startPayPolling(){
   if (!S.pay) return;
@@ -3160,10 +3207,11 @@ function renderProfile(){
   const n = profileIdentity();
   who.innerHTML = '<div class="pav">' + (n.photo ? '<img src="' + esc(n.photo) + '" alt="" onerror="this.remove()">' : esc(n.av)) + '</div>' +
     '<div class="pwho-t"><b>' + esc(n.name) + '</b><span>' + esc(n.sub) + '</span></div>';
-  $("pstats").innerHTML = '<div class="pstats">' +
-    '<div><span>' + esc(t("prof.orders")) + '</span><b>' + num(S.orders.length) + '</b></div>' +
-    '<div><span>' + esc(t("prof.fav")) + '</span><b>' + num(S.fav.length) + '</b></div>' +
-    '<div><span>' + esc(t("prof.seen")) + '</span><b>' + num(S.seen.length) + '</b></div></div>';
+  const ordersSum = S.orders.reduce((s2, o) => s2 + Number(o.total || 0), 0);
+  $("pstats").innerHTML = '<div class="pbal">' +
+    '<div><span>Jami xarid</span><b>' + esc(sumShort(ordersSum)) + '</b></div>' +
+    '<div><span>Buyurtmalar</span><b>' + num(S.orders.length) + ' ta</b></div>' +
+    '</div>';
   $("picons").innerHTML = '<div class="picons">' +
     '<button class="picon" data-act="orders-all"><div class="pib">' + IC.box + '</div><span>' + esc(t("prof.orders")) + '</span></button>' +
     '<button class="picon" data-act="fav-go"><div class="pib">' + IC.heart + '</div><span>' + esc(t("prof.fav")) + '</span></button>' +
@@ -3171,27 +3219,47 @@ function renderProfile(){
     '<button class="picon" data-act="often-go"><div class="pib">' + IC.bag + '</div><span>' + esc(t("prof.often")) + '</span></button>' +
     '<button class="picon" data-act="settings"><div class="pib">' + IC.grid + '</div><span>' + esc(t("prof.menu")) + '</span></button>' +
     '</div>';
-  const list = S.orders.slice(0, 4);
+  const list = S.orders.slice(0, 3);
   $("porders").innerHTML = list.length
-    ? list.map(o =>
-        '<button class="ocard" data-order="' + esc(o.code) + '">' +
-          '<div class="lt"><b>' + esc(o.code) + '</b><span>' + esc(o.store) + ' · ' + dateUz(o.at) + '</span></div>' +
-          '<div class="rt"><b>' + esc(money(o.total, "UZS")) + '</b><em>' + esc(statusLabel(o.status)) + '</em></div>' +
-        '</button>').join("")
+    ? list.map(o => {
+        const it = (o.items || [])[0];
+        const p = it ? findP(it.slug, it.pid) : null;
+        const img = (p && p.image) || "";
+        const extra = (o.items || []).length > 1 ? " +" + ((o.items || []).length - 1) : "";
+        return '<button class="obcard' + (o.paid ? " paid" : "") + '" data-order="' + esc(o.code) + '">' +
+          '<div class="obs">' + (img ? '<img src="' + esc(img) + '" alt="" onerror="this.remove()">' : IC.box) + '</div>' +
+          '<div class="obt"><div class="obr"><b>' + esc(statusLabel(o.status)) + '</b><em>' + dateUz(o.at) + '</em></div>' +
+          '<div class="obn">' + esc(tiny((it ? it.name : o.store) + extra, 30)) + '</div>' +
+          '<div class="obp">' + esc(money(o.total, "UZS")) + '</div></div></button>';
+      }).join("")
     : '<div class="pcard3" style="text-align:center;color:#4b5563;font-size:12px;line-height:1.6">' + esc(t("prof.noOrders")) + '<br>' + esc(t("prof.noOrdersSub")) + '</div>';
 
-  $("pextra").innerHTML =
-    '<button class="shopcard" data-act="open-shop">' +
+  const deals = S.all.filter(p => discountPct(p) > 0);
+  const maxSave = deals.reduce((m, p) => Math.max(m, Number(p.old_price || 0) - Number(p.price || 0)), 0);
+  let extra = "";
+  if (deals.length){
+    extra += '<button class="dealbanner" data-act="deals-go"><span class="dt"><i>' + num(deals.length) + ' ta mahsulot chegirmada</i><b>' +
+      esc(sumShort(maxSave)) + 'gacha tejash</b></span><span class="db">Ko\'rish ›</span></button>';
+  }
+  extra += '<button class="shopcard" data-act="open-shop">' +
       '<div class="sc-t"><b>' + esc(t("prof.shopOpen")) + '</b><span>' + esc(t("prof.shopOpenSub")) + '</span></div>' +
-      '<span class="sc-b">savrix.uz</span></button>' +
-    '<div class="pcard3" style="padding:0"><div class="prow" style="border-bottom:none">' +
-      '<span class="pi">' + IC.grid + '</span>' + esc(t("prof.lang")) + langChips() + '</div></div>';
+      '<span class="sc-b">savrix.uz</span></button>';
+  $("pextra").innerHTML = extra;
 
+  const addrs = getAddresses();
   $("pmenu").innerHTML =
-    '<a class="prow" href="../index.html"><span class="pi">' + IC.shop + '</span>' + esc(t("set.mainApp")) + '<span class="ch">›</span></a>' +
-    '<a class="prow" href="https://t.me/Savrixuzbot" target="_blank" rel="noopener"><span class="pi">' + IC.telegram + '</span>@Savrixuzbot<span class="ch">›</span></a>' +
-    '<a class="prow" href="../privacy/"><span class="pi">' + IC.shield + '</span>' + esc(t("set.privacy")) + '<span class="ch">›</span></a>' +
-    '<a class="prow" href="../terms/"><span class="pi">' + IC.doc + '</span>' + esc(t("set.terms")) + '<span class="ch">›</span></a>';
+    '<div class="pgrp">Hisob</div>' +
+    '<button class="prow" data-act="addresses-go"><span class="pi">' + IC.home + '</span>Manzillarim<span class="pv">' + num(addrs.length) + '</span><span class="ch">›</span></button>' +
+    '<button class="prow" data-act="payments-go"><span class="pi">' + IC.coin + '</span>To\'lov usullari<span class="ch">›</span></button>' +
+    '<div class="pgrp" style="padding:0"></div>' +
+    '<button class="prow" data-act="notif-go"><span class="pi">' + IC.clock + '</span>Bildirishnomalar<span class="ch">›</span></button>' +
+    '<div class="prow"><span class="pi">' + IC.grid + '</span><div style="flex:1;min-width:0">Mamlakat va til</div>' + langChips() + '</div>' +
+    '<div class="pgrp">Yordam</div>' +
+    '<a class="prow" href="https://t.me/Savrixuzbot" target="_blank" rel="noopener"><span class="pi">' + IC.telegram + '</span>Yordam markazi<span class="ch">›</span></a>' +
+    '<button class="prow" data-act="about-go"><span class="pi">' + IC.info + '</span>Ilova haqida<span class="ch">›</span></button>' +
+    '<a class="prow" href="../privacy/"><span class="pi">' + IC.shield + '</span>Maxfiylik<span class="ch">›</span></a>' +
+    '<a class="prow" href="../terms/"><span class="pi">' + IC.doc + '</span>Foydalanish shartlari<span class="ch">›</span></a>' +
+    '<a class="prow" href="../index.html"><span class="pi">' + IC.shop + '</span>Asosiy ilova (savrix.uz)<span class="ch">›</span></a>';
 }
 function statusLabel(s){ return t("status." + (s || "NEW")); }
 function openProductDetails(tab){
@@ -3249,6 +3317,46 @@ function openOrders(){
           '<div style="font-size:10px;color:#9ca3af;margin-top:6px;line-height:1.5">' + esc(t("orders.statusNote")) + '</div>' +
         '</div>').join("") + '</div>'
     : '<div class="empty"><span class="e">' + IC.box + '</span><b>' + esc(t("orders.none")) + '</b><br>' + esc(t("orders.firstSub")) + '</div>';
+  openSheet("sh-list");
+}
+function openPayGuide(){
+  S.list = "pay";
+  $("list-title").textContent = "To'lov usullari";
+  const row = (icon, name, sub, badge, badgeOn) =>
+    '<div class="pcard3" style="padding:13px;margin-bottom:9px;display:flex;gap:11px;align-items:center">' +
+      '<div style="width:38px;height:38px;border-radius:12px;background:#e9ebef;display:grid;place-items:center;flex:0 0 38px">' +
+        '<span style="width:20px;height:20px;display:block">' + icon + '</span></div>' +
+      '<div style="min-width:0;flex:1"><div style="font-size:13px;font-weight:800;color:#0f1115">' + esc(name) + '</div>' +
+        '<div style="font-size:11px;color:#4b5563;margin-top:3px;line-height:1.45">' + esc(sub) + '</div></div>' +
+      '<em style="font-style:normal;font-size:9.5px;font-weight:800;border-radius:20px;padding:3px 9px;white-space:nowrap;' +
+        (badgeOn ? 'color:#166534;background:#e3f5e9' : 'color:#4b5563;background:#eef0f3') + '">' + esc(badge) + '</em></div>';
+  let h = '<div style="padding:6px 16px 26px">';
+  h += row(IC.coin, "Naqd pul", "Do'kondan olib ketishda yoki yetkazishda joyida to'lanadi", "Mavjud", true);
+  h += row(IC.doc, "O'tkazma (karta)", "Do'kon kartasiga o'tkazib, chek yuklaysiz — sotuvchi tasdiqlaydi", "Mavjud", true);
+  h += row(IC.bolt, "Click / Payme", "Buyurtma oynasida — do'kon onlayn to'lovni yoqqan bo'lsa ko'rinadi", "Onlayn", false);
+  h += row(IC.shield, "Karta · Uzcard/Humo", "Karta raqami va SMS kod ilovada kiritiladi, ma'lumot saqlanmaydi", "Onlayn", false);
+  h += '<div style="font-size:10.5px;color:#6b7280;line-height:1.6;padding:6px 4px 0">Onlayn usullar do\'kon tomonidan ulangach paydo bo\'ladi. To\'lov summasi 1 000 – 10 000 000 so\'m oralig\'ida bo\'lishi kerak.</div>';
+  h += '</div>';
+  $("list-body").innerHTML = h;
+  openSheet("sh-list");
+}
+function openAbout(){
+  S.list = "about";
+  $("list-title").textContent = "Ilova haqida";
+  const stores = {};
+  S.all.forEach(p => { if (p.store && p.store.slug) stores[p.store.slug] = 1; });
+  let h = '<div style="padding:14px 16px 28px">';
+  h += '<div class="pcard3" style="text-align:center;padding:22px 16px">' +
+    '<div style="width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#4b5563,#0f1115);margin:0 auto 12px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px">S</div>' +
+    '<b style="font-size:15px;color:#0f1115">SAVRIX Marketplace</b>' +
+    '<div style="font-size:11.5px;color:#4b5563;margin-top:6px;line-height:1.6">Telegram Mini App · v1.0<br>@savrixuzbot</div></div>';
+  h += '<div class="pcard3" style="padding:0">' +
+    '<div class="prow"><span style="font-size:12.5px;color:#4b5563">Do\'konlar</span><b style="margin-left:auto;font-size:12.5px;color:#0f1115">' + num(Object.keys(stores).length) + '</b></div>' +
+    '<div class="prow"><span style="font-size:12.5px;color:#4b5563">Mahsulotlar</span><b style="margin-left:auto;font-size:12.5px;color:#0f1115">' + num(S.all.length) + '</b></div>' +
+    '<div class="prow"><span style="font-size:12.5px;color:#4b5563">Til</span><b style="margin-left:auto;font-size:12.5px;color:#0f1115">' + esc(LANG.toUpperCase()) + '</b></div></div>';
+  h += '<div style="font-size:10.5px;color:#6b7280;line-height:1.65;padding:8px 4px 0">SAVRIX — do\'konlar va xaridorlarni bog\'laydigan marketplace. To\'lovlar do\'konning o\'z kassasi orqali amalga oshiriladi.</div>';
+  h += '</div>';
+  $("list-body").innerHTML = h;
   openSheet("sh-list");
 }
 function openSeen(){
@@ -3478,6 +3586,10 @@ function handleAction(act, el){
     case "img-clear": S.img = null; setSearchIdle(); break;
     case "close-sheet": closeSheet(); break;
     case "settings": openSettings(); break;
+    case "addresses-go": openSettings(); break;
+    case "payments-go": openPayGuide(); break;
+    case "about-go": openAbout(); break;
+    case "deals-go": openNotifications("deals"); break;
     case "save-profile": saveProfile(); break;
     case "open-shop": openExternal("https://savrix.uz"); break;
     case "orders-all": openOrders(); break;
@@ -3513,6 +3625,7 @@ function handleAction(act, el){
     case "pay-card-resend": payCardSend(el.getAttribute("data-uuid"), true); break;
     case "pay-card-confirm": payCardConfirm(el.getAttribute("data-uuid")); break;
     case "pay-later": payLater(); break;
+    case "pay-done": closeSheet(); showView("home"); break;
     case "done-home": closeSheet(); showView("home"); break;
     case "prod-details": openProductDetails("desc"); break;
     case "prod-share": {
