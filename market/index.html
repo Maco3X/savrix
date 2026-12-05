@@ -4799,11 +4799,41 @@ function applyWelcomeLayout(){
   let L = null;
   try { L = JSON.parse(lsGet("savrix_welcome_layout", "")); } catch(e){}
   if (!L) return;
-  const logo = el.querySelector(".wsplash-logo");
+  const inner = el.querySelector(".wsplash-inner");
   const glass = el.querySelector(".wsplash-glass");
+  const logo = el.querySelector(".wsplash-logo");
   const t = el.querySelector(".wsplash-title");
   const s = el.querySelector(".wsplash-sub");
   const b = el.querySelector(".wsplash-btn");
+  const perEl = !!(L.title && L.title.x != null);
+  if (perEl){
+    if (glass){
+      glass.style.position = "absolute";
+      glass.style.inset = "0";
+      glass.style.padding = "0";
+    }
+    const place = (node, o, wide) => {
+      if (!node || !o || o.x == null) return;
+      node.style.position = "absolute";
+      node.style.left = o.x + "%";
+      node.style.top = o.y + "%";
+      node.style.transform = "translate(-50%,-50%)";
+      node.style.margin = "0";
+      node.style.textAlign = "center";
+      node.style.maxWidth = wide || "92%";
+    };
+    place(logo, L.logo);
+    place(t, L.title, "92%");
+    place(s, L.sub, "92%");
+    place(b, L.btn);
+    if (logo && L.logo) logo.style.width = L.logo.size + "%";
+    if (t && L.title && L.title.size) t.style.fontSize = L.title.size + "px";
+    if (s && L.sub && L.sub.size) s.style.fontSize = L.sub.size + "px";
+    if (b && L.btn && L.btn.w) b.style.width = L.btn.w + "%";
+    if (t) t.style.whiteSpace = "nowrap";
+    if (s) s.style.whiteSpace = "nowrap";
+    return;
+  }
   if (logo && L.logoLeft != null){
     logo.style.left = L.logoLeft + "%";
     logo.style.top = L.logoTop + "%";
@@ -4814,6 +4844,7 @@ function applyWelcomeLayout(){
   if (s && L.subSize) s.style.fontSize = L.subSize + "px";
   if (b && L.btnW) b.style.width = L.btnW + "%";
 }
+
 function initWelcomeSplash(){
   const el = $("welcome-splash");
   const btn = $("welcome-start-btn");
