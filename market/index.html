@@ -1479,14 +1479,21 @@ function applySafeArea(){
   const isFs = tg.isFullscreen === true;
   const platform = String(tg.platform || "");
   const ios = /ios/i.test(platform) || /iPhone|iPad|iPod/.test(navigator.userAgent);
-  let top = Math.max(safe, content, 0);
-  if (!isFs && content === 0) {
-    // Sheet mode: Telegram's own header bar sits above the WebView, so don't add extra blank padding
+  let top = 0;
+  if (isFs) {
+    if (safe > 0 && content > 0) {
+      top = (content < safe + 20) ? (safe + content) : content;
+    } else if (safe > 0 || content > 0) {
+      top = (safe || content) + (ios ? 44 : 36);
+    } else {
+      top = ios ? 98 : 72;
+    }
+  } else if (content > 0) {
+    top = content;
+  } else {
     top = 0;
-  } else if (isFs && top === 0) {
-    top = ios ? 54 : 36;
   }
-  root.style.setProperty("--tg-top", Math.min(top, 130) + "px");
+  root.style.setProperty("--tg-top", Math.min(top, 140) + "px");
 }
 function initTelegram(){
   const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
