@@ -10,7 +10,7 @@
   body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
 
   #stage{position:fixed;inset:0;overflow:hidden;background:#06070a;touch-action:none;display:flex;align-items:center;justify-content:center}
-  #phone{position:relative;height:100%;aspect-ratio:390/844;max-width:100%;overflow:hidden;background:#0f1115;border-radius:18px;touch-action:none}
+  #phone{position:relative;width:390px;height:844px;flex:0 0 auto;overflow:hidden;background:#0f1115;border-radius:18px;touch-action:none;transform-origin:center center}
   .frame{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none}
   .cover{position:relative;height:100%;flex:0 0 auto;aspect-ratio:941/1672}
   .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -176,7 +176,12 @@ $("toggle").onclick = function(){
 function fit(){
   var bar = $("bar");
   var h = bar.classList.contains("hidden") ? 0 : bar.offsetHeight;
-  $("stage").style.bottom = h + "px";
+  var stage = $("stage");
+  stage.style.bottom = h + "px";
+  var availH = stage.clientHeight - 16;
+  var availW = stage.clientWidth - 16;
+  var k = Math.min(availH / 844, availW / 390, 1);
+  $("phone").style.transform = "scale(" + k + ")";
 }
 window.addEventListener("resize", fit);
 window.addEventListener("orientationchange", fit);
