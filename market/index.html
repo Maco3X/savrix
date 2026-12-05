@@ -4841,7 +4841,6 @@ window.addEventListener("resize", function(){
   if ($("welcome-splash") && $("welcome-splash").style.display === "flex") applyWelcomeLayout();
 });
 function initWelcomeSplash(){
-  if (!SPLASH_ENABLED) return;
   const el = $("welcome-splash");
   const btn = $("welcome-start-btn");
   if (!el || !btn) return;
