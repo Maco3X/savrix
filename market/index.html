@@ -4826,6 +4826,7 @@ function applyWelcomeLayout(){
     const H = inner.clientHeight;
     [[t, L.title], [s, L.sub], [b, L.btn]].forEach(([node, o]) => {
       if (!node || !o) return;
+      node.style.transform = "none";
       const r = node.getBoundingClientRect();
       const ir = inner.getBoundingClientRect();
       const center = r.top - ir.top + r.height / 2;
