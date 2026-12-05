@@ -4834,6 +4834,10 @@ function initWelcomeSplash(){
   const btn = $("welcome-start-btn");
   if (!el || !btn) return;
   const force = (location.search || "").indexOf("welcome=1") >= 0;
+  /* Botdan havola bilan kelgan mijoz natijani kutadi — splash yo'lni to'smaydi
+     (?q= qidiruv, ?p= mahsulot kartasi). */
+  const deep = !!deepLinkSearch() || !!deepLinkProduct();
+  if (!force && deep) return;
   if (!force && lsGet("savrix_market_onboarded", "")) return;
   el.style.display = "flex";
   el.setAttribute("aria-hidden", "false");
@@ -4844,6 +4848,34 @@ function initWelcomeSplash(){
     el.setAttribute("aria-hidden", "true");
     setTimeout(() => { el.style.display = "none"; }, 400);
   });
+}
+/* ---------------------- botdan kelgan havola (?q=, ?p=) ----------------------
+   @Savrixuzbot mijozga «Topilganlarni ko'rish» tugmasini beradi:
+   https://savrix.uz/market/?q=qora%20krossovka&ai=1 — Mini App darhol shu
+   qidiruv natijalari bilan ochilishi kerak. */
+function deepLinkProduct(){
+  try{ return new URLSearchParams(location.search).get("p") || ""; }catch(e){ return ""; }
+}
+function deepLinkSearch(){
+  try{
+    const qp = new URLSearchParams(location.search);
+    return String(qp.get("q") || qp.get("search") || "").trim();
+  }catch(e){ return ""; }
+}
+function deepLinkWantsAi(){
+  try{ return new URLSearchParams(location.search).get("ai") === "1"; }catch(e){ return false; }
+}
+function openDeepSearch(raw){
+  const q = String(raw || "").trim();
+  if (!q) return false;
+  const input = $("q-main");
+  if (input) input.value = q;
+  const clear = $("q-clear");
+  if (clear) clear.classList.add("on");
+  showView("search");
+  if (deepLinkWantsAi() && typeof aiAsk === "function") aiAsk();
+  else runSearch(q);
+  return true;
 }
 function boot(){
   applyTheme(lsGet("savrix_market_theme", "steel"), true);
@@ -4863,10 +4895,12 @@ function boot(){
   if (S.orders.length) loadOften();
   resumePendingPayments();
   try{
-    const qp = new URLSearchParams(location.search).get("p");
-    if (qp && qp.indexOf("~") > 0){
-      const parts = qp.split("~");
+    const productParam = new URLSearchParams(location.search).get("p");
+    if (productParam && productParam.indexOf("~") > 0){
+      const parts = productParam.split("~");
       openProduct(parts[0], parts[1]);
+    } else if (deepLinkSearch()){
+      openDeepSearch(deepLinkSearch());
     }
   }catch(e){}
 }
