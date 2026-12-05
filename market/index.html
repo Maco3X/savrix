@@ -393,6 +393,20 @@ img{display:block;max-width:100%}
 .obcard{transition:transform .12s ease, background .12s ease}
 .obcard:active{transform:scale(.985)}
 .obcard.ob-new{animation:tlIn .3s ease both}
+.ordrail{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:0 16px 2px;margin:0 -16px}
+.ordrail::-webkit-scrollbar{display:none}
+.ocard2{flex:0 0 152px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:9px;text-align:left;box-shadow:0 4px 14px -12px rgba(15,17,21,.6);transition:transform .12s ease}
+.ocard2:active{transform:scale(.98)}
+.ocard2 .ocimg{height:96px;border-radius:11px;overflow:hidden;background:#eef0f3;display:grid;place-items:center;margin-bottom:8px}
+.ocard2 .ocimg img{width:100%;height:100%;object-fit:cover}
+.ocard2 .ocimg .icn{width:26px;height:26px;display:block}
+.ocard2 .ocimg .icn svg{width:26px;height:26px;fill:none;stroke:#9ca3af;stroke-width:1.7}
+.ocard2 .ocst{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}
+.ocard2 .ocst b{font-size:9.5px;font-weight:800;background:#e5e7eb;color:#0f1115;border-radius:20px;padding:2px 7px;white-space:nowrap}
+.ocard2.paid .ocst b{background:#e3f5e9;color:#166534}
+.ocard2 .ocst em{font-style:normal;font-size:9.5px;color:var(--muted);white-space:nowrap}
+.ocard2 .ocnm{font-size:11.5px;font-weight:700;color:var(--navy);line-height:1.35;height:31px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ocard2 .ocpr{font-size:12px;font-weight:800;color:var(--ink);margin-top:6px}
 /* box reveal: buyurtmadagi mahsulotlar karobkadan chiqadi */
 .boxreveal{position:relative;margin:2px 16px 0;height:120px;display:flex;justify-content:center;align-items:flex-end;overflow:visible}
 .boxreveal .carton{position:relative;width:124px;height:112px;display:flex;align-items:flex-end;justify-content:center;animation:cartonIn .46s cubic-bezier(.34,1.4,.64,1) both}
@@ -2928,7 +2942,7 @@ async function submitCheckout(){
         code: x.r.order_code, status: x.r.status || "NEW", total: Number(x.r.total || 0),
         at: now, store: x.items[0].store, slug: x.slug, payment: S.chk.pay, delivery: S.chk.del,
         paid: false,
-        items: x.items.map(i => ({ slug: i.slug, pid: i.pid, name: i.name, qty: i.qty, price: i.price, variant: i.variant }))
+        items: x.items.map(i => ({ slug: i.slug, pid: i.pid, name: i.name, qty: i.qty, price: i.price, variant: i.variant, img: stripDataUri(i.img || ((findP(i.slug, i.pid) || {}).image || "")) }))
       });
       S.cart = S.cart.filter(i => { const del = x.items.some(k => k.key === i.key); if (del) delete S.sel[i.key]; return !del; });
     });
@@ -3294,20 +3308,20 @@ function renderProfile(){
     '<button class="picon" data-act="often-go"><div class="pib">' + IC.bag + '</div><span>' + esc(t("prof.often")) + '</span></button>' +
     '<button class="picon" data-act="settings"><div class="pib">' + IC.grid + '</div><span>' + esc(t("prof.menu")) + '</span></button>' +
     '</div>';
-  const list = S.orders.slice(0, 3);
+  const list = S.orders.slice(0, 8);
   $("porders").innerHTML = list.length
-    ? list.map((o, oi) => {
+    ? '<div class="ordrail">' + list.map((o, oi) => {
         const it = (o.items || [])[0];
-        const p = it ? findP(it.slug, it.pid) : null;
-        const img = (p && p.image) || "";
+        const img = itemImg(o, 0);
         const extra = (o.items || []).length > 1 ? " +" + ((o.items || []).length - 1) : "";
-        return '<button class="obcard ob-new' + (o.paid ? " paid" : "") + '" data-order="' + esc(o.code) + '" style="animation-delay:' + (oi * 55) + 'ms">' +
-          '<div class="obs">' + (img ? '<img src="' + esc(img) + '" alt="" onerror="this.remove()">' : IC.box) + '</div>' +
-          '<div class="obt"><div class="obr"><b>' + esc(statusLabel(o.status)) + '</b><em>' + dateUz(o.at) + '</em></div>' +
-          '<div class="obn">' + esc(tiny((it ? it.name : o.store) + extra, 30)) + '</div>' +
-          '<div class="obp">' + esc(money(o.total, "UZS")) + '</div></div></button>';
-      }).join("")
+        return '<button class="ocard2 ob-new' + (o.paid ? " paid" : "") + '" data-order="' + esc(o.code) + '" style="animation-delay:' + (oi * 55) + 'ms">' +
+          '<div class="ocimg">' + (img ? '<img src="' + esc(img) + '" alt="" onerror="this.remove()">' : '<span class="icn">' + IC.box + '</span>') + '</div>' +
+          '<div class="ocst"><b>' + esc(statusLabel(o.status)) + '</b><em>' + dateUz(o.at) + '</em></div>' +
+          '<div class="ocnm">' + esc(tiny((it ? it.name : o.store) + extra, 26)) + '</div>' +
+          '<div class="ocpr">' + esc(money(o.total, "UZS")) + '</div></button>';
+      }).join("") + '</div>'
     : '<div class="pcard3" style="text-align:center;color:#4b5563;font-size:12px;line-height:1.6">' + esc(t("prof.noOrders")) + '<br>' + esc(t("prof.noOrdersSub")) + '</div>';
+  hydrateOrderImages(S.orders[0] || {}, null);
 
   const deals = S.all.filter(p => discountPct(p) > 0);
   const maxSave = deals.reduce((m, p) => Math.max(m, Number(p.old_price || 0) - Number(p.price || 0)), 0);
@@ -3434,6 +3448,29 @@ function openAbout(){
   $("list-body").innerHTML = h;
   openSheet("sh-list");
 }
+function itemImg(o, idx){
+  const it = (o.items || [])[idx];
+  const p = it ? findP(it.slug, it.pid) : null;
+  return (it && it.img) || (p && p.image) || "";
+}
+function hydrateOrderImages(o, live){
+  const miss = [];
+  (o.items || []).forEach((it, idx) => { if (!it.img && !it.imgTried && it.slug && it.pid) miss.push(idx); });
+  miss.forEach(idx => {
+    const it = o.items[idx];
+    it.imgTried = true;
+    api("/public/stores/" + encodeURIComponent(it.slug) + "/products/" + encodeURIComponent(it.pid))
+      .then(p => {
+        const src = p && (p.image || (Array.isArray(p.images) && p.images[0]));
+        if (!src) return;
+        it.img = src;
+        saveOrders();
+        if (S.list === "track") renderTracking(o, live || null);
+        renderProfile();
+      })
+      .catch(() => {});
+  });
+}
 function openOrderTracking(code){
   const o = S.orders.find(x => x.code === code);
   if (!o) return;
@@ -3441,12 +3478,14 @@ function openOrderTracking(code){
   $("list-title").textContent = "Buyurtma holati";
   renderTracking(o, null);
   openSheet("sh-list");
+  hydrateOrderImages(o, null);
   const phone = lsGet("savrix_market_phone", "");
   if (!o.slug || !phone) return;
   api("/public/stores/" + encodeURIComponent(o.slug) + "/orders/" + encodeURIComponent(code) + "?phone=" + encodeURIComponent(phone))
     .then(r => {
       if (!r || !r.ok) return;
       renderTracking(o, r);
+      hydrateOrderImages(o, r);
       if (r.status && r.status !== o.status){ o.status = r.status; saveOrders(); renderProfile(); }
     })
     .catch(() => {});
@@ -3493,8 +3532,8 @@ function renderTracking(o, live){
     '<b style="font-size:13.5px;font-weight:800;color:#0f1115">Mahsulotlar <span style="font-weight:600;color:#6b7280">· ' + num(items.length) + ' ta</span></b>' +
     '<button data-act="reorder" data-code="' + esc(o.code) + '" style="font-size:11.5px;font-weight:700;color:var(--acc-d)">Yana buyurtma berish ›</button></div>';
   h += '<div class="boxmine">' + items.map((i, idx) => {
-      const lsrc = (o.items || [])[idx] ? findP(o.items[idx].slug, o.items[idx].pid) : null;
-      const im = lsrc && lsrc.image ? '<img src="' + esc(lsrc.image) + '" alt="" onerror="this.remove()">' : '<span class="bicn">' + IC.box + '</span>';
+      const src = itemImg(o, idx);
+      const im = src ? '<img src="' + esc(src) + '" alt="" onerror="this.remove()">' : '<span class="bicn">' + IC.box + '</span>';
       return '<div class="bcard box-item" style="animation-delay:' + (420 + idx * 150) + 'ms">' +
         '<span class="bn">' + (idx + 1) + '</span><div class="bimg">' + im + '</div>' +
         '<div class="bnm">' + esc(i.name) + '</div>' +
