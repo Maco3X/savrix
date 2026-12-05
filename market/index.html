@@ -1847,13 +1847,41 @@ async function filterHome(catId){
       '<br><button data-act="retry-cat" data-cat="' + esc(catId) + '">' + esc(t("common.retry")) + '</button></div>';
   }
 }
-function filterByStore(slug){
-  const list = S.all.filter(p => p.store.slug === slug);
-  S.home = list; S.homeCat = null; S.homeFilter = "all";
-  $("grid-title").textContent = list.length ? list[0].store.name : slug;
-  $("grid-count").textContent = list.length ? num(list.length) + " " + t("common.ta") : "";
-  renderGrid();
-  try { $("grid").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){}
+async function openStore(slug){
+  if (!slug) return;
+  S.list = "store:" + slug;
+  const cachedItems = S.all.filter(p => p.store.slug === slug);
+  const cachedName = (cachedItems[0] && cachedItems[0].store.name) || slug;
+  $("list-title").textContent = cachedName;
+  const renderStoreView = (st, items) => {
+    const sname = (st && st.name) || cachedName;
+    $("list-title").textContent = sname;
+    let h = '<div style="padding:12px 16px 24px">';
+    h += '<div class="seller" style="margin-top:0;margin-bottom:14px">' +
+      '<div class="av">' + esc(initials(sname)) + '</div>' +
+      '<div class="si"><b>' + esc(sname) + '</b>' +
+      '<span>' + num(items.length) + ' ' + esc(t("common.ta")) + ' · @' + esc(slug) + (st && st.address ? ' · ' + esc(st.address) : '') + '</span></div>' +
+    '</div>';
+    h += items.length
+      ? '<div class="grid" style="padding:0">' + items.map(gridCardHTML).join("") + '</div>'
+      : '<div class="empty"><span class="e">' + IC.bag + '</span>' + esc(t("cat.empty")) + '</div>';
+    h += '</div>';
+    $("list-body").innerHTML = h;
+  };
+  renderStoreView({ name: cachedName }, cachedItems);
+  openSheet("sh-list");
+  try{
+    const r = await api("/public/stores/" + encodeURIComponent(slug));
+    if (S.list !== "store:" + slug || openSheetId !== "sh-list") return;
+    const st = r.store || { name: cachedName, slug: slug };
+    const items = (r.items || []).map(it => Object.assign({}, it, { store: it.store || st }));
+    addIndexAll(items);
+    renderStoreView(st, items);
+  }catch(err){
+    if (!cachedItems.length && S.list === "store:" + slug){
+      $("list-body").innerHTML = '<div class="errbox" style="margin:16px"><b>' + esc(err.message) + '</b></div>';
+    }
+  }
 }
 
 /* ---------------------------- categories ---------------------------- */
@@ -2231,8 +2259,8 @@ function productHTML(p){
       sizes.map(s => '<button class="ochip' + (pv.size === s ? " on" : "") + '" data-size="' + esc(s) + '">' + esc(s) + '</button>').join("") +
       '</div></div>';
   }
-  h += '<div class="seller"><div class="av">' + esc(initials(p.store.name)) + '</div>' +
-    '<div class="si"><b>' + esc(p.store.name || p.store.slug) + '</b><span>' + esc(t("prod.seller")) + ' · ' + esc(p.store.slug) + '</span></div></div>' +
+  h += '<button class="seller" style="width:100%;text-align:left" data-store="' + esc(p.store.slug) + '"><div class="av">' + esc(initials(p.store.name)) + '</div>' +
+    '<div class="si"><b>' + esc(p.store.name || p.store.slug) + '</b><span>' + esc(t("prod.seller")) + ' · ' + esc(p.store.slug) + '</span></div><span style="color:#9ca3af;font-size:16px">›</span></button>' +
     '<div class="row2">' +
       '<div class="b"><div class="k">' + esc(t("prod.orderInfo")) + '</div><div class="v">' + esc(t("prod.orderInfoV")) + '</div></div>' +
       '<div class="b"><div class="k">' + esc(t("prod.stockInfo")) + '</div><div class="v">' + esc(t("prod.stockInfoV")) + '</div></div>' +
@@ -3019,7 +3047,7 @@ document.addEventListener("click", function(e){
     return;
   }
   const store = el.closest("[data-store]");
-  if (store){ filterByStore(store.getAttribute("data-store")); return; }
+  if (store){ openStore(store.getAttribute("data-store")); return; }
 
   const favBtn = el.closest("[data-favbtn]");
   if (favBtn){
