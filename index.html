@@ -3727,8 +3727,10 @@ html[data-theme="dark"] .mini-tag.pos{background:var(--accent-soft);color:var(--
 .ana-col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:4px}
 .ana-col-bars{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;height:100%;min-height:0}
 .ana-col-bars i{display:block;border-radius:3px 3px 0 0;min-height:0;transition:height .6s var(--ease-out)}
-.ana-col-bars i.on{background:linear-gradient(180deg,var(--accent),var(--accent-press))}
-.ana-col-bars i.po{background:linear-gradient(180deg,var(--info),var(--info-strong))}
+.ana-col-bars i.on{background:var(--bar,#0F1115)}
+.ana-col-bars i.po{background:color-mix(in srgb,var(--bar,#4B5563) 55%,#FFFFFF)}
+.ana-col.t-up{--bar:#0E8A4F}
+.ana-col.t-down{--bar:#DC2626}
 .ana-col em{font-style:normal;font-size:9px;color:var(--ink-3);text-align:center}
 .ana-table td,.ana-table th{font-size:11.5px}
 .ana-table tbody tr{cursor:pointer}
@@ -31028,18 +31030,21 @@ function reportDateLabel(d) {
 }
 function anaBarsHTML(hPx) {
   /* diagramma: balandlik px bilan hisoblanadi — flex ichida % balandlik siqilib qolmasin.
-     Manba mavjud savdo grafigi bilan bir xil (dailyRows): o'tgan kunlar seed, bugun real. */
+     Manba mavjud savdo grafigi bilan bir xil (dailyRows): o'tgan kunlar seed, bugun real.
+     Rang: kechagi kunga nisbatan o'sgan kun yashil, kamaygan kun qizil (2026-12-05). */
   const H = hPx || 96;
   const maxBar = Math.max(24, H - 18); /* kun yorlig'i uchun joy qoladi — ustun kesilmaydi */
   const days = reportDaily(7);
   const peak = Math.max(1, days.reduce((a, d) => Math.max(a, d.online + d.pos), 0));
   return '<div class="ana-bars" style="height:' + H + 'px" role="img" aria-label="' + esc(t("ana.chart")) + '">' +
-    days.map((d) => {
+    days.map((d, i) => {
       const on = d.online ? Math.max(3, Math.round((d.online / peak) * maxBar)) : 0;
       const po = d.pos ? Math.max(3, Math.round((d.pos / peak) * maxBar)) : 0;
       const dd = new Date(d.date);
+      const prev = i > 0 ? days[i - 1].online + days[i - 1].pos : null;
+      const dir = prev == null ? "" : (d.online + d.pos >= prev ? " t-up" : " t-down");
       const tipTx = reportDateLabel(dd) + " · " + fmtMoney(d.online + d.pos);
-      return '<span class="ana-col" tabindex="0" data-tip="' + esc(tipTx) + '" title="' + esc(tipTx) + '">' +
+      return '<span class="ana-col' + dir + '" tabindex="0" data-tip="' + esc(tipTx) + '" title="' + esc(tipTx) + '">' +
         '<span class="ana-col-bars"><i class="on" style="height:' + on + 'px"></i>' +
           '<i class="po" style="height:' + po + 'px"></i></span>' +
         '<em>' + dd.getDate() + "</em></span>";
@@ -31244,8 +31249,12 @@ function psSparkSVG(vals, w, h, cls) {
   }
   const line = pts.map((q, i) => (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1)).join(" ");
   const area = line + " L" + pts[n - 1][0].toFixed(1) + " " + (H - pad) + " L" + pts[0][0].toFixed(1) + " " + (H - pad) + " Z";
+  /* trend rangi: oxirgi qiymat birinchisidan yuqori bo'lsa yashil, past bo'lsa qizil */
+  const up = (vals[vals.length - 1] || 0) >= (vals[0] || 0);
+  const tone = up ? "var(--pos)" : "var(--neg)";
+  const toneSoft = up ? "var(--pos-soft)" : "var(--neg-soft)";
   return '<svg class="' + (cls || "ps-spark") + '" viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
-    '<path d="' + area + '" fill="var(--accent-soft)"/><path d="' + line + '" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    '<path d="' + area + '" fill="' + toneSoft + '"/><path d="' + line + '" fill="none" stroke="' + tone + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }
 
 /* drawer pastidagi izoh: haqiqiy hisobda «demo ma'lumot» yozilmaydi (#42621) */
@@ -31306,7 +31315,7 @@ function psChartSVG(series) {
   });
   /* sotuv nuqtalari + hover tooltip */
   const dots = series.map((d, i) => d.orders
-    ? '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(d.views).toFixed(1) + '" r="3.4" fill="var(--canvas)" stroke="var(--accent)" stroke-width="2"><title>' + esc(d.date.getDate() + " · " + fmtNum(d.views) + " " + t("ps.views_short") + " · " + fmtNum(d.orders) + " " + t("ps.orders_short")) + "</title></circle>"
+    ? '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(d.views).toFixed(1) + '" r="3.4" fill="var(--canvas)" stroke="' + psTone + '" stroke-width="2"><title>' + esc(d.date.getDate() + " · " + fmtNum(d.views) + " " + t("ps.views_short") + " · " + fmtNum(d.orders) + " " + t("ps.orders_short")) + "</title></circle>"
     : "").join("");
   /* har kunning ko'rinmas ustuni: bosilganda/hoverda sana va sonlar chiqadi */
   const hits = series.map((d, i) => {
@@ -31317,12 +31326,16 @@ function psChartSVG(series) {
       '" fill="transparent" data-tip="' + esc(tip) + '" data-x="' + x(i).toFixed(1) + '" data-y="' + y(d.views).toFixed(1) +
       '" data-i="' + i + '" tabindex="0" role="button" aria-label="' + esc(tip) + '"></rect>';
   }).join("");
+  /* trend rangi: oxirgi nuqta birinchisidan yuqori bo'lsa yashil, past bo'lsa qizil */
+  const psUp = (series[n - 1].views || 0) >= (series[0].views || 0);
+  const psTone = psUp ? "var(--pos)" : "var(--neg)";
+  const psToneSoft = psUp ? "var(--pos-soft)" : "var(--neg-soft)";
   return '<svg class="ps-chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(t("ps.chart")) + '">' +
     grid +
-    '<path d="' + area + '" fill="var(--accent-soft)"/>' +
-    '<path d="' + line + '" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '<g class="ps-mark" hidden><line x1="0" y1="' + T + '" x2="0" y2="' + (H - B) + '" stroke="var(--accent-line)" stroke-width="1" stroke-dasharray="3 3"/>' +
-      '<circle cx="0" cy="0" r="4.2" fill="var(--canvas)" stroke="var(--accent)" stroke-width="2.4"/></g>' +
+    '<path d="' + area + '" fill="' + psToneSoft + '"/>' +
+    '<path d="' + line + '" fill="none" stroke="' + psTone + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<g class="ps-mark" hidden><line x1="0" y1="' + T + '" x2="0" y2="' + (H - B) + '" stroke="var(--line-strong)" stroke-width="1" stroke-dasharray="3 3"/>' +
+      '<circle cx="0" cy="0" r="4.2" fill="var(--canvas)" stroke="' + psTone + '" stroke-width="2.4"/></g>' +
     dots + xl + hits + "</svg>";
 }
 
