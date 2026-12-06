@@ -50,15 +50,15 @@ img{display:block;max-width:100%}
 /* ---------- header ---------- */
 .tg-top-scrim{
   position:fixed;top:0;left:0;right:0;height:var(--safe-t);z-index:25;
-  background:rgba(235,246,250,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  background:rgba(236,240,245,.72);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
   pointer-events:none;
 }
 .hdr{
   position:sticky;top:0;z-index:30;
-  background:linear-gradient(135deg,rgba(235,246,250,.78),rgba(226,247,241,.76));
-  backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);
-  border-bottom:1px solid rgba(11,25,44,.06);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+  background:rgba(236,240,245,.74);
+  backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
+  border-bottom:1px solid rgba(15,23,42,.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
   padding:calc(8px + var(--safe-t)) 16px 8px;
   transition:transform .24s cubic-bezier(.22,1,.36,1);
   will-change:transform;
@@ -127,9 +127,9 @@ img{display:block;max-width:100%}
 
 /* ---------- banner ---------- */
 .banner{
-  margin:10px 14px 14px;border-radius:20px;overflow:hidden;position:relative;
+  margin:10px 14px 12px;border-radius:18px;overflow:hidden;position:relative;
   background:var(--banner-grad);
-  color:#fff;padding:17px 16px 14px;height:240px;display:flex;flex-direction:column;
+  color:#fff;padding:14px 15px 12px;height:196px;display:flex;flex-direction:column;
   box-shadow:0 18px 36px -20px rgba(9,21,38,.7);
 }
 .banner::after{
@@ -140,26 +140,26 @@ img{display:block;max-width:100%}
 .banner .slide{display:none;flex-direction:column;justify-content:center;flex:1;min-height:0}
 .banner .slide.on{display:flex}
 .banner img{
-  position:absolute;right:-18px;bottom:-14px;width:146px;height:146px;object-fit:cover;border-radius:50%;
-  opacity:.8;mask-image:radial-gradient(circle,#000 55%,transparent 72%);
+  position:absolute;right:-16px;bottom:-12px;width:118px;height:118px;object-fit:cover;border-radius:50%;
+  opacity:.78;mask-image:radial-gradient(circle,#000 55%,transparent 72%);
   -webkit-mask-image:radial-gradient(circle,#000 55%,transparent 72%);
 }
-.banner h2{font-size:17px;font-weight:800;line-height:1.34;letter-spacing:-.4px;margin-bottom:6px;max-width:64%;position:relative;z-index:2}
-.banner p{font-size:11.5px;color:#d1d5db;margin-bottom:12px;max-width:60%;position:relative;z-index:2;line-height:1.45}
+.banner h2{font-size:16px;font-weight:800;line-height:1.3;letter-spacing:-.4px;margin-bottom:4px;max-width:70%;position:relative;z-index:2}
+.banner p{font-size:11px;color:#d1d5db;margin-bottom:9px;max-width:68%;position:relative;z-index:2;line-height:1.38}
 .banner .bbtn{
-  align-self:flex-start;background:linear-gradient(135deg,#00D4AA 0%,#10B981 100%);color:var(--teal-ink);font-size:12px;font-weight:800;
-  padding:9px 16px;border-radius:20px;position:relative;z-index:2;
+  align-self:flex-start;background:linear-gradient(135deg,#00D4AA 0%,#10B981 100%);color:var(--teal-ink);font-size:11.5px;font-weight:800;
+  padding:8px 14px;border-radius:18px;position:relative;z-index:2;
   box-shadow:0 10px 22px -12px rgba(0,212,170,.85);
 }
 .banner .bbtn:active{transform:scale(.97)}
 .banner .slide.ad .adbadge{
-  display:inline-flex;align-items:center;gap:5px;align-self:flex-start;margin-bottom:8px;
-  font-size:9.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#06201D;
-  background:linear-gradient(135deg,#00D4AA 0%,#10B981 100%);padding:4px 9px;border-radius:999px;position:relative;z-index:2;
+  display:inline-flex;align-items:center;gap:5px;align-self:flex-start;margin-bottom:6px;
+  font-size:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#06201D;
+  background:linear-gradient(135deg,#00D4AA 0%,#10B981 100%);padding:3px 8px;border-radius:999px;position:relative;z-index:2;
 }
-.banner .dots{display:flex;gap:5px;margin-top:9px;position:relative;z-index:2;flex:0 0 auto}
-.banner .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.42);transition:.2s}
-.banner .dots i.on{width:16px;border-radius:3px;background:var(--teal)}
+.banner .dots{display:flex;gap:5px;margin-top:7px;position:relative;z-index:2;flex:0 0 auto}
+.banner .dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.42);transition:.2s}
+.banner .dots i.on{width:14px;border-radius:3px;background:var(--teal)}
 
 /* ---------- quick bar ---------- */
 .qbar{display:flex;gap:2px;padding:6px 8px 0;overflow-x:auto;scrollbar-width:none}
@@ -1156,10 +1156,10 @@ img{display:block;max-width:100%}
 .tabbar{
   position:absolute;left:12px;right:12px;bottom:calc(10px + var(--safe-b));height:64px;padding:5px;
   border-radius:999px;
-  background:linear-gradient(135deg,rgba(235,246,250,.78),rgba(226,247,241,.76));
-  backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
-  border:1px solid rgba(11,25,44,.06);
-  box-shadow:0 22px 46px -22px rgba(15,17,21,.45), 0 4px 16px -10px rgba(15,17,21,.22),
+  background:rgba(236,240,245,.74);
+  backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
+  border:1px solid rgba(15,23,42,.08);
+  box-shadow:0 22px 46px -22px rgba(15,17,21,.38), 0 4px 16px -10px rgba(15,17,21,.18),
              inset 0 1px 0 rgba(255,255,255,.92), inset 0 -1px 0 rgba(255,255,255,.4);
   display:flex;align-items:center;z-index:60;isolation:isolate;
   transition:box-shadow .3s ease,background .3s ease;
@@ -1171,7 +1171,7 @@ img{display:block;max-width:100%}
              radial-gradient(56% 100% at 88% 4%,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 62%);
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .tabbar{background:rgba(231,245,247,.95)}
+  .tabbar{background:rgba(236,240,245,.95)}
 }
 .tab-pill{
   position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px) / 5);
@@ -1290,9 +1290,9 @@ img{display:block;max-width:100%}
 
 /* ---------- hero statistik kapsula — banner ICHIDA, shisha (haqiqiy sonlar) ---------- */
 .banner .hstats{
-  margin:11px 0 0;position:relative;z-index:3;flex:0 0 auto;
-  display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:9px 4px;
-  border-radius:15px;
+  margin:9px 0 0;position:relative;z-index:3;flex:0 0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:7px 4px;
+  border-radius:13px;
   background:linear-gradient(135deg,rgba(6,16,30,.62) 0%,rgba(9,38,56,.55) 58%,rgba(7,72,68,.50) 100%);
   backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);
   border:1px solid rgba(0,212,170,.34);
@@ -1301,18 +1301,18 @@ img{display:block;max-width:100%}
 .banner .hstats:empty{display:none}
 .banner .hstat{display:flex;align-items:center;justify-content:center;gap:5px;position:relative;min-width:0;padding:0 2px}
 .banner .hstat+.hstat::before{content:"";position:absolute;left:0;top:15%;bottom:15%;width:1px;background:linear-gradient(180deg,transparent,rgba(0,212,170,.42),transparent)}
-.banner .hstat .hi{width:16px;height:16px;flex:0 0 16px;display:grid;place-items:center}
-.banner .hstat .hi svg{width:16px;height:16px;stroke:#3FE0C2;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;filter:drop-shadow(0 2px 5px rgba(0,212,170,.35))}
+.banner .hstat .hi{width:15px;height:15px;flex:0 0 15px;display:grid;place-items:center}
+.banner .hstat .hi svg{width:15px;height:15px;stroke:#3FE0C2;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;filter:drop-shadow(0 2px 5px rgba(0,212,170,.35))}
 .banner .hstat .ht{display:flex;flex-direction:column;min-width:0;line-height:1}
-.banner .hstat b{font-size:17px;font-weight:900;letter-spacing:-.5px;color:#fff;line-height:1;white-space:nowrap}
-.banner .hstat span{font-size:8.5px;font-weight:700;color:#8FE9D2;line-height:1.15;white-space:nowrap;margin-top:3px;display:block}
+.banner .hstat b{font-size:15.5px;font-weight:900;letter-spacing:-.5px;color:#fff;line-height:1;white-space:nowrap}
+.banner .hstat span{font-size:8px;font-weight:700;color:#8FE9D2;line-height:1.15;white-space:nowrap;margin-top:2px;display:block}
 @media (min-width:760px){
   /* keng ekranda kapsula cho'zilib ketmaydi — banner sarlavhasi kabi chapga tekislanadi */
   .banner .hstats{max-width:560px}
 }
 @media (max-width:340px){
   /* juda tor telefonda sarlavha ko'proq qatorga tushadi — banner biroz balandroq */
-  .banner{height:254px}
+  .banner{height:208px}
 }
 
 /* ---------- 📍 Manzil chipi (do'kon profilida) ---------- */
