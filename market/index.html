@@ -917,6 +917,8 @@ img{display:block;max-width:100%}
 .fld input,.fld textarea{width:100%;font-size:15px;color:var(--ink);line-height:1.35;resize:none}
 .fld input::placeholder,.fld textarea::placeholder{color:#9ca3af;font-size:14px}
 .fld .hint{font-size:10px;color:#9ca3af;margin-top:5px;line-height:1.4}
+.fld .inp select{width:100%;font-size:14px;color:var(--ink);background:transparent;border:none;outline:none;
+  -webkit-appearance:none;appearance:none;padding-right:2px}
 .fchips{display:flex;gap:7px;flex-wrap:wrap}
 .fchip{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:8px 13px;font-size:11.5px;font-weight:700;color:#4b5563}
 .fchip.on{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -5227,6 +5229,14 @@ function themeCardsHtml(){
 let settingsEditing = false;
 let addrFormOpen = false;
 
+const REGIONS = ["Toshkent shahri", "Toshkent viloyati", "Andijon", "Buxoro", "Farg'ona", "Jizzax", "Xorazm",
+  "Namangan", "Navoiy", "Qashqadaryo", "Qoraqalpog'iston", "Samarqand", "Sirdaryo", "Surxondaryo"];
+function regionSelect(cur){
+  return '<select id="set-region" aria-label="Hudud">' +
+    '<option value="">Tanlang</option>' +
+    REGIONS.map(r => '<option value="' + esc(r) + '"' + (cur === r ? ' selected' : '') + '>' + esc(r) + '</option>').join("") +
+  '</select>';
+}
 const GENDER_LABELS = { erkak: "Erkak", ayol: "Ayol" };
 const AGE_GROUPS = ["18–24", "25–34", "35–44", "45+"];
 function genderLabel(v){ return GENDER_LABELS[v] || ""; }
@@ -5260,6 +5270,7 @@ function openSettings(){
   const name = lsGet("savrix_market_name", "");
   const phone = lsGet("savrix_market_phone", "");
   const addr = lsGet("savrix_market_address", "");
+  const region = lsGet("savrix_market_region", "");
   const gender = lsGet("savrix_market_gender", "");
   const age = lsGet("savrix_market_agegroup", "");
   const addrs = getAddresses();
@@ -5268,6 +5279,7 @@ function openSettings(){
       '<div class="fld"><label>' + esc(t("set.name")) + '</label><div class="inp"><input id="set-name" value="' + esc(name) + '" placeholder="' + esc(t("co.namePh")) + '" autocomplete="name"></div></div>' +
       '<div class="fld"><label>' + esc(t("set.phone")) + '</label><div class="inp"><input id="set-phone" type="tel" inputmode="tel" value="' + esc(phone) + '" placeholder="+998 90 000 00 00" autocomplete="tel"></div></div>' +
       '<div class="fld"><label>' + esc(t("set.address")) + '</label><div class="inp"><textarea id="set-addr" rows="2" placeholder="' + esc(t("co.addrPh")) + '">' + esc(addr) + '</textarea></div></div>' +
+      '<div class="fld"><label>Hudud / Shahar</label><div class="inp">' + regionSelect(region) + '</div></div>' +
       '<div class="fld"><label>Jinsi</label>' + genderChips(gender) + '</div>' +
       '<div class="fld"><label>Yosh toifasi</label>' + ageChips(age) + '</div>' +
       '<button class="savebtn" data-act="save-profile">' + esc(t("set.save")) + '</button>' +
@@ -5277,6 +5289,7 @@ function openSettings(){
       setKv("Ism", name || n.name) +
       setKv("Telefon", phone) +
       setKv("Manzil", addr) +
+      setKv("Hudud / Shahar", region, "—") +
       setKv("Jinsi", genderLabel(gender), "—") +
       setKv("Yosh toifasi", age, "—") +
     '</div>';
@@ -5398,6 +5411,7 @@ function saveProfile(){
   lsSet("savrix_market_name", name);
   lsSet("savrix_market_phone", phone);
   lsSet("savrix_market_address", addr);
+  lsSet("savrix_market_region", ($("set-region") && $("set-region").value) || lsGet("savrix_market_region", ""));
   lsSet("savrix_market_gender", gEl ? gEl.getAttribute("data-val") : lsGet("savrix_market_gender", ""));
   lsSet("savrix_market_agegroup", aEl ? aEl.getAttribute("data-val") : lsGet("savrix_market_agegroup", ""));
   toast(t("set.saved"));
