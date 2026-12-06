@@ -1012,6 +1012,40 @@ img{display:block;max-width:100%}
 .two .yes{background:#fee2e2;color:#991b1b}
 .set-foot{border-top:8px solid var(--line2);padding:14px 16px 26px;background:#fff}
 
+/* ---------- 2026-12-06: Sozlamalar / Manzillarim / Ilova rangi / Menyu (Macho #65875 #65902 #65915) ---------- */
+.set-group.set-first{border-top:none}
+.set-group:last-child{padding-bottom:22px}
+.set-gh-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
+.set-gh-row .set-gh{margin-bottom:0}
+.set-edit{font-size:11.5px;font-weight:800;color:#0B6E68;display:inline-flex;align-items:center;gap:2px;padding:2px 0}
+.set-edit i{font-style:normal;font-size:15px;line-height:1;color:#9ca3af;margin-top:-1px}
+.set-kv{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2);font-size:12.5px}
+.set-kv:last-child{border-bottom:none}
+.set-kv .k{color:var(--muted);flex:0 0 80px;font-size:12px}
+.set-kv .v{color:#1B2A3D;font-weight:600;min-width:0;word-break:break-word;line-height:1.45}
+.set-kv .v.empty{color:#9ca3af;font-weight:500}
+.addr-card{border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 9px;background:#fff}
+.addr-card .addr-top{display:flex;align-items:center;gap:8px}
+.addr-card .addr-nm{font-size:13px;font-weight:800;color:var(--navy);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.addr-card .addr-badge{font-size:9px;font-weight:800;background:var(--navy);color:#fff;padding:2px 7px;border-radius:7px;flex:0 0 auto}
+.addr-card .addr-def{font-size:10.5px;font-weight:700;color:#0B6E68;flex:0 0 auto}
+.addr-card .addr-line{font-size:12px;color:#4b5563;margin-top:4px;line-height:1.5;word-break:break-word}
+.addr-card .addr-meta{font-size:11px;color:#9ca3af;margin-top:3px}
+.addr-card .addr-act{display:flex;justify-content:flex-end;margin-top:7px}
+.addr-card .addr-del{font-size:10.5px;font-weight:700;color:#b91c1c}
+.addr-empty{text-align:center;padding:14px 6px 16px}
+.addr-empty b{display:block;font-size:12.5px;color:var(--navy);margin-bottom:4px}
+.addr-empty span{font-size:11px;color:#9ca3af;line-height:1.55}
+.addfull{width:100%;height:44px;border-radius:12px;background:#fff;border:1.5px dashed var(--line);color:var(--navy);font-size:12.5px;font-weight:800;margin:2px 0 8px}
+.addfull:active{background:var(--line2)}
+.linkbtn{width:100%;height:36px;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.qm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:4px 0 6px}
+.qm{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 6px 12px;border-radius:14px;
+  background:#fff;border:1px solid var(--line);font-size:11px;font-weight:700;color:var(--navy);text-align:center;line-height:1.2}
+.qm:active{transform:scale(.97);background:var(--line2)}
+.qm .qmi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--line2)}
+.qm .qmi svg{width:19px;height:19px;fill:none;stroke:var(--navy);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
 /* ---------- profile extras ---------- */
 .shopcard{
   display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-bottom:11px;
@@ -1781,6 +1815,33 @@ img{display:block;max-width:100%}
       <div class="t" id="set-title">Sozlamalar</div>
     </div>
     <div class="sh-body white" id="set-body"></div>
+  </div>
+
+  <!-- Manzillarim — alohida oyna (Sozlamalardan aralashmaydi) -->
+  <div class="sheet" id="sh-addresses" aria-hidden="true">
+    <div class="sh-head">
+      <button class="round" data-act="close-sheet" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="t">Manzillarim</div>
+    </div>
+    <div class="sh-body white" id="addr-body"></div>
+  </div>
+
+  <!-- Ilova rangi — alohida oyna -->
+  <div class="sheet" id="sh-theme" aria-hidden="true">
+    <div class="sh-head">
+      <button class="round" data-act="close-sheet" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="t">Ilova rangi</div>
+    </div>
+    <div class="sh-body white" id="theme-body"></div>
+  </div>
+
+  <!-- Menyu — tezkor bo'limlar (Sozlamalar emas) -->
+  <div class="sheet" id="sh-menu" aria-hidden="true">
+    <div class="sh-head">
+      <button class="round" data-act="close-sheet" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="t">Menyu</div>
+    </div>
+    <div class="sh-body white" id="menu-body"></div>
   </div>
 
   <!-- ================= AI AGENT SHEET ================= -->
@@ -4569,7 +4630,7 @@ function renderProfile(){
     '<button class="picon" data-act="fav-go"><div class="pib">' + IC.heart + '</div><span>' + esc(t("prof.fav")) + '</span></button>' +
     '<button class="picon" data-act="seen-all"><div class="pib">' + IC.clock + '</div><span>' + esc(t("prof.seen")) + '</span></button>' +
     '<button class="picon" data-act="often-go"><div class="pib">' + IC.bag + '</div><span>' + esc(t("prof.often")) + '</span></button>' +
-    '<button class="picon" data-act="settings"><div class="pib">' + IC.grid + '</div><span>' + esc(t("prof.menu")) + '</span></button>' +
+    '<button class="picon" data-act="menu-open"><div class="pib">' + IC.grid + '</div><span>' + esc(t("prof.menu")) + '</span></button>' +
     '</div>';
   const list = S.orders.slice(0, 8);
   $("porders").innerHTML = list.length
@@ -4605,7 +4666,7 @@ function renderProfile(){
     '<button class="prow" data-act="payments-go"><span class="pi">' + IC.coin + '</span>To\'lov usullari<span class="ch">›</span></button>' +
     '<div class="pgrp" style="padding:0"></div>' +
     '<button class="prow" data-act="notif-go"><span class="pi">' + IC.clock + '</span>Bildirishnomalar<span class="ch">›</span></button>' +
-    '<button class="prow" data-act="settings"><span class="pi">' + IC.palette + '</span>Ilova rangi<span class="pv">' + esc(currentTheme().name) + '</span><span class="ch">›</span></button>' +
+    '<button class="prow" data-act="theme-go"><span class="pi">' + IC.palette + '</span>Ilova rangi<span class="pv">' + esc(currentTheme().name) + '</span><span class="ch">›</span></button>' +
     '<div class="prow"><span class="pi">' + IC.grid + '</span><div style="flex:1;min-width:0">Mamlakat va til</div>' + langChips() + '</div>' +
     '<div class="pgrp">Yordam</div>' +
     '<a class="prow" href="https://t.me/Savrixuzbot" target="_blank" rel="noopener"><span class="pi">' + IC.telegram + '</span>Yordam markazi<span class="ch">›</span></a>' +
@@ -5128,7 +5189,8 @@ function applyTheme(id, silent){
   }catch(e){}
   if (!silent){
     renderProfile();
-    if (openSheetId === "sh-settings") openSettings();
+    if (openSheetId === "sh-theme") openThemePicker();
+    else if (openSheetId === "sh-settings") openSettings();
     toast("Mavzu: " + th.name);
   }
 }
@@ -5143,77 +5205,135 @@ function themeCardsHtml(){
     '</button>';
   }).join("") + '</div>';
 }
+/* ================= 2026-12-06: Profil bandlari — har biri o'z oynasida =================
+   Macho #65875 #65902 #65915: avval «Menyu», «Manzillarim», «Ilova rangi», «Sozlamalar»
+   hammasi bitta oynani ochardi. Endi:
+     Sozlamalar      -> openSettings()      (ma'lumot + Til + Bildirishnomalar + Ilova haqida)
+     Manzillarim     -> openAddresses()     (saqlangan manzillar, o'chirish, + yangi manzil)
+     Ilova rangi     -> openThemePicker()   (faqat palitralar)
+     Menyu (5 ikonka)-> openQuickMenu()     (tezkor bo'limlar — Sozlamalar EMAS)
+   Sozlamalar Coupang'dagidek toza: matn qatorlari + «Tahrirlash ›», forma faqat kerak bo'lganda. */
+let settingsEditing = false;
+let addrFormOpen = false;
+
+function setKv(k, v, emptyText){
+  const val = String(v || "").trim();
+  return '<div class="set-kv"><span class="k">' + esc(k) + '</span>' +
+    '<span class="v' + (val ? '' : ' empty') + '">' + esc(val || emptyText || "Kiritilmagan") + '</span></div>';
+}
+
 function openSettings(){
   const n = profileIdentity();
   const name = lsGet("savrix_market_name", "");
   const phone = lsGet("savrix_market_phone", "");
   const addr = lsGet("savrix_market_address", "");
-  const addrs = getAddresses();
-  const row = (k, v) => '<div class="set-row"><span class="k">' + esc(k) + '</span><span class="v">' + esc(v) + '</span></div>';
-  $("set-body").innerHTML =
-    '<div class="set-user"><div class="pav">' + (n.photo ? '<img src="' + esc(n.photo) + '" alt="" onerror="this.remove()">' : esc(n.av)) + '</div>' +
-      '<div><b>' + esc(n.name) + '</b><span>' + esc(n.sub) + '</span></div></div>' +
-
-    '<div class="set-group"><div class="set-gh">' + esc(t("set.myInfo")) + '</div>' +
+  const editHtml =
+    '<div style="padding-top:10px">' +
       '<div class="fld"><label>' + esc(t("set.name")) + '</label><div class="inp"><input id="set-name" value="' + esc(name) + '" placeholder="' + esc(t("co.namePh")) + '" autocomplete="name"></div></div>' +
       '<div class="fld"><label>' + esc(t("set.phone")) + '</label><div class="inp"><input id="set-phone" type="tel" inputmode="tel" value="' + esc(phone) + '" placeholder="+998 90 000 00 00" autocomplete="tel"></div></div>' +
       '<div class="fld"><label>' + esc(t("set.address")) + '</label><div class="inp"><textarea id="set-addr" rows="2" placeholder="' + esc(t("co.addrPh")) + '">' + esc(addr) + '</textarea></div></div>' +
       '<button class="savebtn" data-act="save-profile">' + esc(t("set.save")) + '</button>' +
-    '</div>' +
-
-    '<div class="set-group"><div class="set-gh">Manzillarim (' + addrs.length + ')</div>' +
-      (addrs.length ? addrs.map((a, idx) =>
-        '<div style="border:1px solid #d1d5db;border-radius:12px;padding:10px;margin-bottom:8px;background:#f9fafb">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px">' +
-            '<b style="font-size:12.5px;color:#0f1115">' + esc(a.name) + '</b>' +
-            (a.isDefault ? '<span style="font-size:9.5px;font-weight:800;background:#0f1115;color:#fff;padding:2px 7px;border-radius:8px">Asosiy</span>' : '<button type="button" style="font-size:10.5px;font-weight:700;color:#4b5563" data-addr-def="' + idx + '">Asosiy qilish</button>') +
-          '</div>' +
-          '<div style="font-size:11.5px;color:#4b5563;margin-top:3px">' + esc(a.address) + '</div>' +
-          '<div style="font-size:11px;color:#9ca3af;margin-top:2px">' + esc(a.phone) + (a.note ? ' · ' + esc(a.note) : '') + '</div>' +
-          '<div style="display:flex;justify-content:flex-end;margin-top:6px"><button type="button" style="font-size:10.5px;font-weight:700;color:#b91c1c" data-addr-del="' + idx + '">O\'chirish</button></div>' +
-        '</div>'
-      ).join("") : '<div class="set-note" style="padding:4px 0 8px">Hali saqlangan manzil yo\'q.</div>') +
-      '<div class="fld"><label>Yangi manzil qo\'shish</label><div class="inp"><input id="new-addr-name" placeholder="Qabul qiluvchi ismi"></div></div>' +
-      '<div class="fld"><div class="inp"><input id="new-addr-line" placeholder="Shahar, tuman, ko\'cha, uy"></div></div>' +
-      '<div class="fld"><div class="inp"><input id="new-addr-phone" type="tel" inputmode="tel" placeholder="+998 90 000 00 00"></div></div>' +
-      '<div class="fld"><div class="inp"><input id="new-addr-note" placeholder="Yetkazish izohi (ixtiyoriy)"></div></div>' +
-      '<button class="savebtn" data-act="add-address">+ Manzilni saqlash</button>' +
-    '</div>' +
-
-    '<div class="set-group"><div class="set-gh">Ilova rangi</div>' +
-      themeCardsHtml() +
+    '</div>';
+  const viewHtml =
+    '<div style="margin-top:4px">' +
+      setKv("Ism", name || n.name) +
+      setKv("Telefon", phone) +
+      setKv("Manzil", addr) +
+    '</div>';
+  $("set-body").innerHTML =
+    '<div class="set-group set-first">' +
+      '<div class="set-gh-row"><div class="set-gh">Mening ma\'lumotlarim</div>' +
+        '<button type="button" class="set-edit" data-act="set-edit">' + (settingsEditing ? 'Bekor qilish' : 'Tahrirlash') + '<i>›</i></button></div>' +
+      (settingsEditing ? editHtml : viewHtml) +
     '</div>' +
 
     '<div class="set-group"><div class="set-gh">' + esc(t("set.lang")) + '</div>' +
-      '<div class="set-row" style="justify-content:flex-end;padding-top:4px">' + langChips() + '</div>' +
+      '<div class="set-row" style="justify-content:flex-start;padding:6px 0 11px">' + langChips() + '</div>' +
     '</div>' +
 
     '<div class="set-group"><div class="set-gh">' + esc(t("set.notif")) + '</div>' +
       '<a class="set-link" href="https://t.me/Savrixuzbot" target="_blank" rel="noopener"><span class="li">' + IC.telegram + '</span>' + esc(t("set.notifBot")) + '<span class="ch">›</span></a>' +
-      '<div class="set-note" style="padding-top:8px">' + esc(t("set.notifNote")) + '</div>' +
+      '<div class="set-note" style="padding-top:9px">' + esc(t("set.notifNote")) + '</div>' +
     '</div>' +
 
     '<div class="set-group"><div class="set-gh">' + esc(t("set.about")) + '</div>' +
-      row(t("set.tg"), S.tgUser ? t("set.tgOn") : t("set.tgOff")) +
-      row(t("set.version"), "Market 1.0") +
-      row(t("set.source"), "savrix-api.onrender.com") +
-      '<div class="set-row"><span class="k">' + esc(t("set.about")) + '</span><span class="v">SAVRIX Marketplace · @Savrixuzbot</span></div>' +
-    '</div>' +
-
-    '<div class="set-group"><div class="set-gh">' + esc(t("set.data")) + '</div>' +
-      '<div class="set-row"><span class="k" style="width:auto;flex:1">' + esc(t("cart.title")) + ' (' + cartQty() + ')</span>' + confirmBtns("cart", t("set.clearCart")) + '</div>' +
-      '<div class="set-row"><span class="k" style="width:auto;flex:1">' + esc(t("prof.fav")) + ' (' + S.fav.length + ')</span>' + confirmBtns("fav", t("set.clearFav")) + '</div>' +
-      '<div class="set-row"><span class="k" style="width:auto;flex:1">' + esc(t("prof.seen")) + ' (' + S.seen.length + ')</span>' + confirmBtns("seen", t("set.clearSeen")) + '</div>' +
-    '</div>' +
-
-    '<div class="set-group"><div class="set-gh">SAVRIX</div>' +
-      '<a class="set-link" href="../index.html"><span class="li">' + IC.shop + '</span>' + esc(t("set.mainApp")) + '<span class="ch">›</span></a>' +
-      '<a class="set-link" href="../privacy/"><span class="li">' + IC.shield + '</span>' + esc(t("set.privacy")) + '<span class="ch">›</span></a>' +
-      '<a class="set-link" href="../terms/"><span class="li">' + IC.doc + '</span>' + esc(t("set.terms")) + '<span class="ch">›</span></a>' +
-    '</div>' +
-    '<div class="set-foot"><div class="set-note">' + esc(t("set.note")) + '</div></div>';
+      '<div class="set-kv"><span class="k">Versiya</span><span class="v">Market 1.0</span></div>' +
+      '<div class="set-kv"><span class="k">Telegram</span><span class="v">' + esc(S.tgUser ? t("set.tgOn") : t("set.tgOff")) + '</span></div>' +
+    '</div>';
   openSheet("sh-settings");
 }
+
+/* Manzillarim — faqat manzillar ro'yxati; forma «+ Yangi manzil qo'shish» bosilganda */
+function openAddresses(){
+  const addrs = getAddresses();
+  const cards = addrs.length
+    ? addrs.map((a, idx) =>
+        '<div class="addr-card">' +
+          '<div class="addr-top"><span class="addr-nm">' + esc(a.name || "Manzil") + '</span>' +
+            (a.isDefault
+              ? '<span class="addr-badge">Asosiy</span>'
+              : '<button type="button" class="addr-def" data-addr-def="' + idx + '">Asosiy qilish</button>') +
+          '</div>' +
+          '<div class="addr-line">' + esc(a.address || "") + '</div>' +
+          '<div class="addr-meta">' + esc(a.phone || "") + (a.note ? ' · ' + esc(a.note) : '') + '</div>' +
+          '<div class="addr-act"><button type="button" class="addr-del" data-addr-del="' + idx + '">O\'chirish</button></div>' +
+        '</div>').join("")
+    : '<div class="addr-empty"><b>Hali manzil yo\'q</b><span>Birinchi manzilingizni qo\'shing — buyurtmada avtomatik tanlanadi.</span></div>';
+  const form = addrFormOpen
+    ? '<div class="set-gh" style="margin-top:4px">Yangi manzil</div>' +
+      '<div class="fld"><label>Qabul qiluvchi</label><div class="inp"><input id="new-addr-name" placeholder="Ism familiya" autocomplete="name"></div></div>' +
+      '<div class="fld"><label>Manzil</label><div class="inp"><input id="new-addr-line" placeholder="Shahar, tuman, ko\'cha, uy"></div></div>' +
+      '<div class="fld"><label>Telefon</label><div class="inp"><input id="new-addr-phone" type="tel" inputmode="tel" placeholder="+998 90 000 00 00" autocomplete="tel"></div></div>' +
+      '<div class="fld"><div class="inp"><input id="new-addr-note" placeholder="Yetkazish izohi (ixtiyoriy)"></div></div>' +
+      '<button class="savebtn" data-act="add-address">Manzilni saqlash</button>' +
+      '<button type="button" class="linkbtn" data-act="addr-form">Bekor qilish</button>'
+    : '<button type="button" class="addfull" data-act="addr-form">+ Yangi manzil qo\'shish</button>';
+  $("addr-body").innerHTML =
+    '<div class="set-group set-first">' +
+      '<div class="set-gh-row"><div class="set-gh">Saqlangan manzillar' + (addrs.length ? ' (' + addrs.length + ')' : '') + '</div></div>' +
+      '<div style="height:6px"></div>' +
+      cards + form +
+    '</div>';
+  openSheet("sh-addresses");
+}
+
+/* Ilova rangi — faqat palitralar */
+function openThemePicker(){
+  $("theme-body").innerHTML =
+    '<div class="set-group set-first">' +
+      '<div class="set-gh">Ilova rangi</div>' +
+      themeCardsHtml() +
+      '<div class="set-note" style="padding-top:11px">Tanlangan rang butun ilovaga qo\'llanadi — darhol saqlanadi.</div>' +
+    '</div>';
+  openSheet("sh-theme");
+}
+
+/* Menyu — tezkor bo'limlar (Sozlamalar emas) */
+function openQuickMenu(){
+  const tile = (to, ic, label) =>
+    '<button type="button" class="qm" data-act="menu-go" data-to="' + to + '"><span class="qmi">' + ic + '</span>' + esc(label) + '</button>';
+  $("menu-body").innerHTML =
+    '<div class="set-group set-first">' +
+      '<div class="set-gh">Bo\'limlar</div>' +
+      '<div class="qm-grid">' +
+        tile("cat", IC.grid, "Kategoriyalar") +
+        tile("search", IC.mag || IC.grid, "Qidiruv") +
+        tile("deals", IC.coin, "Chegirmalar") +
+        tile("fav", IC.heart, "Sevimlilar") +
+        tile("orders", IC.box, "Buyurtmalar") +
+        tile("seen", IC.clock, "Ko\'rilganlar") +
+        tile("points", IC.coin, "Ballarim") +
+        tile("often", IC.bag, "Tez-tez") +
+        tile("about", IC.info, "Ilova haqida") +
+      '</div>' +
+    '</div>' +
+    '<div class="set-group"><div class="set-gh">Yordam</div>' +
+      '<a class="set-link" href="https://t.me/Savrixuzbot" target="_blank" rel="noopener"><span class="li">' + IC.telegram + '</span>Yordam markazi<span class="ch">›</span></a>' +
+      '<a class="set-link" href="../index.html"><span class="li">' + IC.shop + '</span>Asosiy ilova (savrix.uz)<span class="ch">›</span></a>' +
+    '</div>';
+  openSheet("sh-menu");
+}
+
 function saveProfile(){
   const name = ($("set-name").value || "").trim();
   const phone = ($("set-phone").value || "").trim();
@@ -5222,6 +5342,7 @@ function saveProfile(){
   lsSet("savrix_market_phone", phone);
   lsSet("savrix_market_address", addr);
   toast(t("set.saved"));
+  settingsEditing = false;
   renderProfile();
   openSettings();
 }
@@ -5288,8 +5409,10 @@ function handleAction(act, el){
       const list = getAddresses();
       list.push({ name: an, address: al, phone: ap, note: ano, isDefault: list.length === 0 });
       saveAddresses(list);
+      addrFormOpen = false;
       toast(t("set.saved"));
-      openSettings();
+      renderProfile();
+      openAddresses();
       break;
     }
     case "go-search": closeSheet(); showView("search"); break;
@@ -5388,8 +5511,26 @@ function handleAction(act, el){
     case "store-claim-verified": claimVerified(); break;
 
     case "close-sheet": closeSheet(); break;
-    case "settings": openSettings(); break;
-    case "addresses-go": openSettings(); break;
+    case "settings": settingsEditing = false; openSettings(); break;
+    case "set-edit": settingsEditing = !settingsEditing; openSettings(); break;
+    case "addresses-go": addrFormOpen = false; openAddresses(); break;
+    case "addr-form": addrFormOpen = !addrFormOpen; openAddresses(); break;
+    case "theme-go": openThemePicker(); break;
+    case "menu-open": openQuickMenu(); break;
+    case "menu-go": {
+      const to = el.getAttribute("data-to") || "";
+      closeSheet();
+      if (to === "cat") showView("cat");
+      else if (to === "search") showView("search");
+      else if (to === "fav"){ S.cartTab = "fav"; showView("cart"); renderCart(); }
+      else if (to === "often"){ S.cartTab = "often"; showView("cart"); renderCart(); }
+      else if (to === "deals") openNotifications("deals");
+      else if (to === "orders") openOrders();
+      else if (to === "seen") openSeen();
+      else if (to === "points") openPoints();
+      else if (to === "about") openAbout();
+      break;
+    }
     case "payments-go": openPayGuide(); break;
     case "wallet-add-toggle": walletAddOpen = !walletAddOpen; openPayGuide(); break;
     case "wallet-save-card": {
@@ -5524,7 +5665,8 @@ document.addEventListener("click", function(e){
     const idx = Number(addrDef.getAttribute("data-addr-def"));
     const list = getAddresses().map((a, i) => Object.assign({}, a, { isDefault: i === idx }));
     saveAddresses(list);
-    openSettings();
+    renderProfile();
+    openAddresses();
     return;
   }
   const addrDel = el.closest("[data-addr-del]");
@@ -5533,7 +5675,8 @@ document.addEventListener("click", function(e){
     const list = getAddresses().filter((_, i) => i !== idx);
     if (list.length && !list.some(a => a.isDefault)) list[0].isDefault = true;
     saveAddresses(list);
-    openSettings();
+    renderProfile();
+    openAddresses();
     return;
   }
   const pickAddr = el.closest("[data-pick-addr]");
