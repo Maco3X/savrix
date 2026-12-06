@@ -275,7 +275,8 @@ button{cursor:pointer}
 
 .shell{flex:1;min-width:0;margin-left:var(--sidebar-w);display:flex;flex-direction:column;min-height:100vh}
 .topbar{
-  position:sticky;top:0;z-index:40;background:var(--glass-4);backdrop-filter:blur(12px);
+  position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 76%,transparent);
+  backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
   border-bottom:1px solid var(--line);padding:0 var(--space-6);height:64px;display:flex;align-items:center;gap:var(--space-4);
 ;color:var(--ink)}
 .hamburger{display:none;border:1px solid var(--line);background:var(--surface-3);border-radius:9px;width:38px;height:38px;place-items:center;color:var(--ink)}
@@ -7129,8 +7130,8 @@ html.tg-full .cm-nav{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px) +
 /* --- pastki 5 tab --- */
 .cm-nav{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:stretch;
   gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
-  background:color-mix(in srgb,var(--surface) 94%,transparent);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  background:color-mix(in srgb,var(--surface) 82%,transparent);
+  backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
   border-top:1px solid var(--line)}
 .cm-nav-btn{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;
   padding:5px 2px 3px;border:0;border-radius:12px;background:none;color:var(--ink-3);
@@ -14032,6 +14033,10 @@ function svxAnalytics(days) {
 function svxInboxThread(id) {
   return apiFetch(API_V1 + "/inbox/" + encodeURIComponent(id));
 }
+/* Instagram/Facebook suhbati — xabarlar tarixi (Chat Inbox, 2026-12-06) */
+function svxInboxMetaThread(id) {
+  return apiFetch(API_V1 + "/inbox/meta/" + encodeURIComponent(id));
+}
 function svxTelegramUnlink() {
   return apiFetch(API_V1 + "/auth/telegram/unlink", { method: "POST", body: {} });
 }
@@ -14947,14 +14952,19 @@ async function svxLoadData(opts) {
     }
     if (inboxPage && Array.isArray(inboxPage.items)) {
       state.chats = inboxPage.items.map(function (t) {
+        /* 2026-12-06: ro'yxatda Telegram bot **va** Instagram/Facebook (Meta)
+           suhbatlari birga keladi — demo suhbat yo'q. */
+        const isMeta = t.source === "meta";
         return {
-          id: "tg_" + t.id,
+          id: (isMeta ? "meta_" : "tg_") + t.id,
           apiId: t.id,
-          channel: "tg",
-          customer: t.customer_name || ("Telegram #" + t.chat_id),
+          source: isMeta ? "meta" : "telegram",
+          channel: isMeta ? "instagram" : "telegram",
+          customer: t.customer_name || (isMeta ? "Instagram" : "Telegram #" + t.chat_id),
           phone: t.customer_phone || "",
           preview: t.last_message || "",
-          unread: 0,
+          unread: t.unread || 0,
+          mode: t.mode || "ai",
           updatedAt: t.updated_at ? Date.parse(t.updated_at) : ts(),
           messages: []
         };
@@ -33456,7 +33466,22 @@ function onClick(e) {
       ui.activeConv = el.getAttribute("data-id");
       const c = currentConv();
       if (c) c.unread = 0;
-      save(); render(); break;
+      save(); render();
+      /* Meta suhbati: xabarlar hali yuklanmagan bo'lsa — serverdan olamiz */
+      if (c && c.source === "meta" && c.apiId && !(c.messages || []).length) {
+        svxInboxMetaThread(c.apiId).then(function (thread) {
+          if (!thread || !Array.isArray(thread.messages)) return;
+          c.messages = thread.messages.map(function (m) {
+            return {
+              role: m.role === "in" ? "in" : (m.author === "ai" ? "ai" : "human"),
+              text: m.text || "",
+              ts: m.ts ? Date.parse(m.ts) : ts()
+            };
+          });
+          save(); render();
+        }).catch(function () {});
+      }
+      break;
     }
     case "conv_filter": ui.convFilter = el.getAttribute("data-f"); render(); break;
     case "chat_mode": {
