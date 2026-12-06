@@ -285,6 +285,28 @@ img{display:block;max-width:100%}
 .slink:active{background:#f3f4f6}
 .slink svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 13px}
 .slink span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* asosiy havola — profilning eng tepasida ajralib turadi */
+.slink.primary{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 10px 20px -14px rgba(15,17,21,.85)}
+.slink.primary .slo svg{stroke:#fff}
+.slo{width:16px;height:16px;flex:0 0 16px;display:grid;place-items:center}
+.slo svg{width:15px;height:15px;stroke-width:1.9;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.slo svg [fill="currentColor"]{fill:currentColor;stroke:none}
+.slo img{width:16px;height:16px;border-radius:5px;object-fit:cover}
+/* Do'konlar ro'yxatidagi kichik Verified belgisi matn ichida */
+.store .sn .vbadge{width:14px;height:14px;vertical-align:-2px;margin-left:4px}
+/* SAVRIX Verified — Telegram uslubidagi jonli belgi: rozetka sekin aylanadi,
+   galochka joyida turadi, ustidan yaltiroq o'tadi va yulduzcha miltillaydi. */
+.vbadge .vb-spin{transform-box:view-box;transform-origin:12px 12px;animation:svx-vspin 10s linear infinite}
+.vbadge .vb-shape{fill:#0f1115;stroke:none}
+.vbadge .vb-check{fill:none !important;stroke:#fff !important}
+.vbadge .vb-star{fill:#F5C542;stroke:none}
+.vhero.on .vbadge .vb-shape{fill:var(--acc)}
+.vbadge .vb-star{animation:svx-vstar 2.6s ease-in-out infinite}
+@keyframes svx-vspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes svx-vstar{0%,100%{opacity:.25;transform:scale(.7)}45%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){
+  .vbadge .vb-spin,.vbadge .vb-star{animation:none}
+}
 .sacts{display:flex;gap:8px;padding:16px 16px 2px}
 .fbtn{flex:1;height:44px;border-radius:13px;background:var(--acc);color:#fff;font-size:13.5px;font-weight:800;
   letter-spacing:-.2px;box-shadow:0 12px 24px -16px rgba(15,17,21,.9)}
@@ -295,6 +317,7 @@ img{display:block;max-width:100%}
 .ebtn:active{background:#f3f4f6}
 .ebtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .ebtn.v svg{stroke:var(--acc)}
+.ebtn.wide{flex:1;justify-content:center}
 .sgridhead{display:flex;align-items:baseline;justify-content:space-between;padding:20px 16px 8px}
 .sgridhead b{font-size:13.5px;font-weight:800;color:var(--navy);letter-spacing:-.2px}
 .sgridhead span{font-size:11.5px;color:var(--muted);font-weight:600}
@@ -330,6 +353,68 @@ img{display:block;max-width:100%}
 .lrow{display:flex;gap:7px;margin-bottom:8px}
 .lrow .llabel{flex:0 0 34%;background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:11px 11px;font-size:12.5px}
 .lrow .lurl{flex:1;min-width:0;background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:11px 11px;font-size:12.5px}
+
+/* ---------- Havolalar (Instagram uslubidagi 3 qadam) ---------- */
+.linkrow{display:flex;align-items:center;gap:11px;width:100%;background:#fff;border:1.5px solid var(--line);
+  border-radius:12px;padding:11px 12px;text-align:left;color:var(--navy)}
+.linkrow:active{background:#f7f8f9}
+.linkrow .lr-ic{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:#f3f4f6;display:grid;place-items:center}
+.linkrow .lr-ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.linkrow .lr-tx{flex:1;min-width:0}
+.linkrow .lr-tx b{display:block;font-size:13.5px;font-weight:800}
+.linkrow .lr-tx span{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:1px}
+.linkrow .lr-chev{width:20px;height:20px;flex:0 0 20px;color:#9ca3af}
+.linkrow .lr-chev svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lk-top{padding:14px 16px 4px}
+.lk-add{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:46px;border-radius:12px;
+  background:var(--acc);color:#fff;font-size:13.5px;font-weight:800;letter-spacing:-.2px}
+.lk-add:disabled,.lk-add.off{background:#eceef1;color:#9ca3af}
+.lk-add svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.lk-note{font-size:10.5px;color:var(--muted);text-align:center;margin-top:7px;line-height:1.45}
+.lk-list{padding:12px 16px 0}
+.lk-item{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 10px;margin-bottom:8px}
+.lk-item .lk-ico{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:#f6f7f8;display:grid;place-items:center}
+.lk-item .lk-ico .slo{width:18px;height:18px}
+.lk-item .lk-ico .slo svg{width:18px;height:18px}
+.lk-item .lk-ico img{width:20px;height:20px;border-radius:6px;object-fit:cover}
+.lk-item .lk-body{flex:1;min-width:0;text-align:left}
+.lk-item .lk-body b{display:block;font-size:13px;font-weight:800;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk-item .lk-body span{display:block;font-size:10.5px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk-del{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:#fef2f2;display:grid;place-items:center}
+.lk-del svg{width:16px;height:16px;fill:none;stroke:#dc2626;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lk-pin{font-size:9.5px;font-weight:800;color:var(--acc-d);background:var(--acc-soft,#e8f7ee);padding:4px 7px;border-radius:99px;flex:0 0 auto}
+.lk-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 20px;color:var(--muted);font-size:12px;font-weight:600;text-align:center}
+.lk-empty svg{width:26px;height:26px;fill:none;stroke:#c7ccd3;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lk-toggle{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px}
+.lk-toggle>div{flex:1;min-width:0}
+.lk-toggle b{display:block;font-size:13px;font-weight:800;color:var(--navy)}
+.lk-toggle span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+.sw{width:46px;height:27px;flex:0 0 46px;border-radius:99px;background:#d9dde2;position:relative;transition:background .18s}
+.sw i{position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .18s}
+.sw.on{background:var(--acc)}
+.sw.on i{transform:translateX(19px)}
+.link-icon{position:relative;width:96px;height:96px;border-radius:18px;background:#fff;border:1.5px dashed var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden;color:var(--muted)}
+.link-icon img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.link-icon .lic-plus{width:30px;height:30px;border-radius:50%;background:#f3f4f6;display:grid;place-items:center}
+.link-icon .lic-plus svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.link-icon .lic-hint{font-size:9.5px;font-weight:700;text-align:center;line-height:1.25;padding:0 6px;position:relative;z-index:1}
+.link-icon.has .lic-hint{display:none}
+.link-icon .lic-clear{position:absolute;right:4px;top:4px;width:24px;height:24px;border-radius:50%;background:rgba(15,17,21,.6);
+  display:grid;place-items:center;z-index:2}
+.link-icon .lic-clear svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2.4}
+.lk-prev{padding-top:2px}
+.lk-prevcard{display:flex;align-items:center;gap:11px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 12px}
+.lk-prevcard .slo{width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:#f6f7f8}
+.lk-prevcard .slo svg{width:19px;height:19px}
+.lk-prevcard .slo img{width:38px;height:38px;border-radius:11px}
+.lk-prevcard .lp-tx{flex:1;min-width:0}
+.lk-prevcard .lp-tx b{display:block;font-size:13.5px;font-weight:800;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk-prevcard .lp-tx span{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.headdone{margin-left:auto;height:34px;padding:0 7px;font-size:14.5px;font-weight:800;color:var(--acc-d)}
+#sh-link-edit .sh-head .t{flex:1;text-align:center;font-size:15px}
+#sh-link-edit .sh-head .round{margin-right:0}
+#sh-links .sh-body,#sh-link-edit .sh-body{background:var(--bg)}
 .prodeditimg{position:relative;width:110px;height:110px;border-radius:16px;overflow:hidden;background:#fff;
   border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:11px;font-weight:700}
 .prodeditimg img{width:100%;height:100%;object-fit:cover}
@@ -1360,6 +1445,25 @@ img{display:block;max-width:100%}
     <div class="sh-foot"><button class="cbtn" data-act="store-save">Saqlash</button></div>
   </div>
 
+  <!-- ================= HAVOLALAR (Instagram uslubida) ================= -->
+  <div class="sheet" id="sh-links" aria-hidden="true">
+    <div class="sh-head">
+      <button class="round" data-act="links-back" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="t">Havolalar</div>
+    </div>
+    <div class="sh-body" id="links-body"></div>
+  </div>
+
+  <!-- ================= HAVOLA QO'SHISH / TAHRIRLASH ================= -->
+  <div class="sheet" id="sh-link-edit" aria-hidden="true">
+    <div class="sh-head">
+      <button class="round" data-act="link-edit-back" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="t" id="link-edit-title">Havola qo'shish</div>
+      <button class="headdone" data-act="link-edit-done">Tayyor</button>
+    </div>
+    <div class="sh-body" id="link-edit-body"></div>
+  </div>
+
   <!-- ================= PRODUCT EDIT SHEET ================= -->
   <div class="sheet" id="sh-prod-edit" aria-hidden="true">
     <div class="sh-head">
@@ -1439,6 +1543,7 @@ img{display:block;max-width:100%}
   <input type="file" id="store-banner-file" accept="image/*" hidden />
   <input type="file" id="store-logo-file" accept="image/*" hidden />
   <input type="file" id="store-prod-file" accept="image/*" hidden />
+  <input type="file" id="link-icon-file" accept="image/*" hidden />
   <input type="file" id="img-file" accept="image/*" hidden />
 </div>
 
@@ -1901,6 +2006,19 @@ Object.assign(DICT.uz, {
   "store.logoHint": "Yumaloq logotip — do'kon nomining o'ng tomonida chiqadi.",
   "store.name": "Do'kon nomi", "store.bio": "Bio", "store.bioPh": "Do'koningiz haqida qisqa yozing…",
   "store.links": "Havolalar (3 tagacha)", "store.linksHint": "Masalan: Admin, Telegram do'koni, Instagram.",
+  "store.linksTitle": "Havolalar", "store.linksCount": "{n} ta havola", "store.linksEmpty": "Havola qo'shilmagan",
+  "store.linksHint2": "Instagram'dagidek: 3 tagacha havola, ikonka va asosiy havola.",
+  "store.linksMax": "3 tagacha havola. Har biriga rasm va nom qo'yishingiz mumkin.",
+  "store.linkAdd": "Havola qo'shish", "store.linkEdit": "Havolani tahrirlash",
+  "store.linkTitle": "Nomi", "store.linkTitlePh": "Masalan: Instagram",
+  "store.linkTitleHint": "Bo'sh qolsa — sayt nomi ko'rinadi.",
+  "store.linkIconHint": "Rasm qo'shish",
+  "store.linkPrimary": "Asosiy havola sifatida ko'rsatish",
+  "store.linkPrimaryHint": "Profilning eng tepasida ajralib turadi.",
+  "store.linkPrimaryShort": "Asosiy",
+  "store.linkPreview": "Ko'rinishi", "store.linkUrlHint": "https://...", "store.linkPreviewEmpty": "Havolangiz",
+  "store.linkUrlReq": "Havola manzilini kiriting", "store.linkUrlBad": "Havola to'g'ri emas — tekshiring",
+  "store.linkRemove": "O'chirish",
   "store.linkLabelPh": "Nomi", "store.pickBanner": "Banner yuklash", "store.pickPhoto": "Rasm yuklash",
   "store.save": "Saqlash", "store.saving": "Saqlanmoqda…", "store.saved": "Saqlandi",
   "store.needName": "Mahsulot nomini kiriting.", "store.needPrice": "Narxni kiriting.",
@@ -1933,6 +2051,19 @@ Object.assign(DICT.ru, {
   "store.logoHint": "Круглый логотип показывается справа от названия.",
   "store.name": "Название магазина", "store.bio": "Био", "store.bioPh": "Коротко о вашем магазине…",
   "store.links": "Ссылки (до 3)", "store.linksHint": "Например: Админ, Telegram-магазин, Instagram.",
+  "store.linksTitle": "Ссылки", "store.linksCount": "{n} ссылки", "store.linksEmpty": "Ссылок пока нет",
+  "store.linksHint2": "Как в Instagram: до 3 ссылок, иконка и основная ссылка.",
+  "store.linksMax": "До 3 ссылок. К каждой можно добавить картинку и название.",
+  "store.linkAdd": "Добавить ссылку", "store.linkEdit": "Изменить ссылку",
+  "store.linkTitle": "Название", "store.linkTitlePh": "Например: Instagram",
+  "store.linkTitleHint": "Если пусто — показывается имя сайта.",
+  "store.linkIconHint": "Добавить фото",
+  "store.linkPrimary": "Показать как основную ссылку",
+  "store.linkPrimaryHint": "Выделяется в самом верху профиля.",
+  "store.linkPrimaryShort": "Основная",
+  "store.linkPreview": "Как выглядит", "store.linkUrlHint": "https://...", "store.linkPreviewEmpty": "Ваша ссылка",
+  "store.linkUrlReq": "Введите адрес ссылки", "store.linkUrlBad": "Ссылка неверна — проверьте",
+  "store.linkRemove": "Удалить",
   "store.linkLabelPh": "Название", "store.pickBanner": "Загрузить баннер", "store.pickPhoto": "Загрузить фото",
   "store.save": "Сохранить", "store.saving": "Сохранение…", "store.saved": "Сохранено",
   "store.needName": "Введите название товара.", "store.needPrice": "Введите цену.",
@@ -1965,6 +2096,19 @@ Object.assign(DICT.en, {
   "store.logoHint": "The round logo appears on the right of the name.",
   "store.name": "Store name", "store.bio": "Bio", "store.bioPh": "A short line about your shop…",
   "store.links": "Links (up to 3)", "store.linksHint": "For example: Admin, Telegram shop, Instagram.",
+  "store.linksTitle": "Links", "store.linksCount": "{n} links", "store.linksEmpty": "No links yet",
+  "store.linksHint2": "Like Instagram: up to 3 links, an icon and a primary link.",
+  "store.linksMax": "Up to 3 links. Each can have a picture and a label.",
+  "store.linkAdd": "Add link", "store.linkEdit": "Edit link",
+  "store.linkTitle": "Title", "store.linkTitlePh": "For example: Instagram",
+  "store.linkTitleHint": "Leave empty to show the site name.",
+  "store.linkIconHint": "Add photo",
+  "store.linkPrimary": "Show as the primary link",
+  "store.linkPrimaryHint": "It stands out at the top of the profile.",
+  "store.linkPrimaryShort": "Primary",
+  "store.linkPreview": "Preview", "store.linkUrlHint": "https://...", "store.linkPreviewEmpty": "Your link",
+  "store.linkUrlReq": "Enter the link address", "store.linkUrlBad": "The link is not valid — check it",
+  "store.linkRemove": "Remove",
   "store.linkLabelPh": "Label", "store.pickBanner": "Upload banner", "store.pickPhoto": "Upload photo",
   "store.save": "Save", "store.saving": "Saving…", "store.saved": "Saved",
   "store.needName": "Enter the product name.", "store.needPrice": "Enter the price.",
@@ -2410,7 +2554,15 @@ const IC = {
   telegram: '<svg viewBox="0 0 24 24"><path d="m21 4-3 16-6-4.5L9 19l.5-5.5L19 6l-8.5 6"/></svg>',
   doc: '<svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6Z"/><path d="M14 2v5h5"/></svg>',
   shield: '<svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6Z"/></svg>',
-  gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/></svg>'
+  gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/></svg>',
+  trash: '<svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9.5 7V5h5v2"/><path d="M6.5 7l.9 12.2a1.8 1.8 0 0 0 1.8 1.6h5.6a1.8 1.8 0 0 0 1.8-1.6L17.5 7"/></svg>',
+  chev: '<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>',
+  globe: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.4 2.5 3.6 5.6 3.6 9S14.4 18.5 12 21c-2.4-2.5-3.6-5.6-3.6-9S9.6 5.5 12 3Z"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>',
+  telegram: '<svg viewBox="0 0 24 24"><path d="m21 4.5-2.9 15-6-4.4L9 18.5l.4-5.6L19 5.5l-8.6 6"/></svg>',
+  youtube: '<svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5v5l4.3-2.5Z" fill="currentColor" stroke="none"/></svg>',
+  tiktok: '<svg viewBox="0 0 24 24"><path d="M14 4v10.2a3.8 3.8 0 1 1-3.2-3.7"/><path d="M14 4c.6 2.4 2.2 3.9 4.6 4.2"/></svg>',
+  facebook: '<svg viewBox="0 0 24 24"><path d="M14.5 8.5h2.8V5.2h-2.9c-2.3 0-3.8 1.6-3.8 3.9v2H8.2v3.2h2.4V21h3.3v-6.7h2.4l.5-3.2h-2.9V9.4c0-.6.2-.9.6-.9Z" fill="currentColor"/></svg>'
 };
 const CAT_ICON = { clothing: "shirt", electronics: "phone", beauty: "sparkle", home: "home", sport: "bolt", other: "bag" };
 
@@ -4551,6 +4703,16 @@ function handleAction(act, el){
     case "store-follow": toggleStoreFollow(); break;
     case "store-share": shareStore(); break;
     case "store-edit": openStoreEditor(); break;
+    case "links-open": renderLinksSheet(); break;
+    case "links-back": linksBack(); break;
+    case "link-add": openLinkEditor(null); break;
+    case "link-edit": openLinkEditor(Number(el.getAttribute("data-i"))); break;
+    case "link-del": deleteLink(Number(el.getAttribute("data-i"))); break;
+    case "link-edit-back": renderLinksSheet(); break;
+    case "link-edit-done": saveLinkDraft(); break;
+    case "link-primary": toggleLinkPrimary(); break;
+    case "link-pick-icon": pickLinkIcon(); break;
+    case "link-icon-clear": clearLinkIcon(); break;
     case "store-verified": openVerified(); break;
     case "store-add-product": openProductEditor(null); break;
     case "store-pick-banner": pickStoreImage("banner"); break;
@@ -4929,6 +5091,14 @@ document.addEventListener("input", function(e){
     if (!v.trim() && S.img) S.img = null;
     runSearch(v);
   }
+  /* «Havola qo'shish»: URL/nom yozilganda ko'rinish real vaqtda yangilanadi */
+  if (el.id === "lk-url" || el.id === "lk-title"){
+    const d = ST.linkDraft || (ST.linkDraft = {});
+    if (el.id === "lk-url") d.url = el.value;
+    else d.label = el.value;
+    const p = $("lk-prev");
+    if (p) p.innerHTML = linkPreviewHTML();
+  }
 });
 
 document.addEventListener("keydown", function(e){
@@ -5135,7 +5305,8 @@ function initAiFab(){
    Verified holatini ko'radi va 50 000 so'mga sotib oladi.
    Xaridor: faqat ko'radi va obuna bo'ladi.
    ===================================================================== */
-const ST = { page: null, slug: "", product: null, prodId: null, banner: "", logo: "", prodImg: "", intent: null };
+const ST = { page: null, slug: "", product: null, prodId: null, banner: "", logo: "", prodImg: "", intent: null,
+  links: null, linkIdx: null, linkDraft: null };
 
 function marketVisitorId(){
   let v = lsGet("savrix_market_visitor", "");
@@ -5217,10 +5388,50 @@ function storeShareUrl(slug){
 
 /* ---------------------------- kichik qismlar ---------------------------- */
 function verifyBadge(){
+  /* Telegram Verified uslubi: rozetka sekin aylanadi, galochka joyida,
+     ustidan yaltiroq o'tadi va burchakda ✦ miltillaydi (CSS: .vb-spin). */
+  const star = "M12 2.2l2.5 1.9 3.1-.3 1 3 2.7 1.6-1.1 3 1.1 3-2.7 1.6-1 3-3.1-.3L12 21.8l-2.5-1.9-3.1.3-1-3L2.7 14l1.1-3-1.1-3 2.7-1.6 1-3 3.1.3z";
   return '<svg class="vbadge" viewBox="0 0 24 24" aria-label="Tasdiqlangan do\'kon" role="img">' +
     '<title>Tasdiqlangan do\'kon</title>' +
-    '<path d="M12 2.2l2.5 1.9 3.1-.3 1 3 2.7 1.6-1.1 3 1.1 3-2.7 1.6-1 3-3.1-.3L12 21.8l-2.5-1.9-3.1.3-1-3L2.7 14l1.1-3-1.1-3 2.7-1.6 1-3 3.1.3z" fill="#0f1115"/>' +
-    '<path d="m8.4 12.2 2.3 2.3 4.7-4.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    '<defs>' +
+      '<linearGradient id="svbShine" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" stop-color="#fff" stop-opacity="0"/>' +
+        '<stop offset=".5" stop-color="#fff" stop-opacity=".9"/>' +
+        '<stop offset="1" stop-color="#fff" stop-opacity="0"/>' +
+      '</linearGradient>' +
+      '<clipPath id="svbClip"><path d="' + star + '"/></clipPath>' +
+    '</defs>' +
+    '<g class="vb-spin"><path class="vb-shape" d="' + star + '"/></g>' +
+    '<g clip-path="url(#svbClip)"><rect x="-14" y="-9" width="5" height="42" fill="url(#svbShine)" transform="rotate(28 12 12)">' +
+      '<animate attributeName="x" values="-14;26;-14" keyTimes="0;0.4;1" dur="3.6s" repeatCount="indefinite"/></rect></g>' +
+    '<path class="vb-check" d="m8.4 12.2 2.3 2.3 4.7-4.9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+    '<path class="vb-star" d="M20.6 1.2l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6Z"/>' +
+    '</svg>';
+}
+
+/* Havola domeniga qarab platforma logotipi (Instagram'dagi «links» kabi). */
+const LINK_BRANDS = { instagram: IC.instagram, telegram: IC.telegram, youtube: IC.youtube, tiktok: IC.tiktok, facebook: IC.facebook };
+function linkBrand(url){
+  const u = String(url || "").toLowerCase();
+  if (/instagram\.com/.test(u)) return "instagram";
+  if (/(^|[\/.])(t\.me|telegram\.me|telegram\.org)\b/.test(u)) return "telegram";
+  if (/youtube\.com|youtu\.be/.test(u)) return "youtube";
+  if (/tiktok\.com/.test(u)) return "tiktok";
+  if (/facebook\.com|fb\.com|fb\.me/.test(u)) return "facebook";
+  return "";
+}
+function linkDomain(url){
+  const raw = String(url || "").trim();
+  if (!raw) return "";
+  try { return new URL(/^https?:\/\//i.test(raw) ? raw : "https://" + raw).hostname.replace(/^www\./, ""); }
+  catch(e){ return raw; }
+}
+function linkIconHTML(link){
+  const l = link || {};
+  if (l.icon_url) return '<span class="slo"><img src="' + esc(l.icon_url) + '" alt=""></span>';
+  const brand = linkBrand(l.url);
+  if (brand) return '<span class="slo">' + LINK_BRANDS[brand] + '</span>';
+  return '<span class="slo">' + IC.globe + '</span>';
 }
 function storeAvatarHTML(st){
   const logo = st && st.logo_url;
@@ -5235,6 +5446,9 @@ async function openStore(slug){
   if (!slug) return;
   ST.slug = String(slug);
   ST.page = null;
+  ST.links = null;
+  ST.linkDraft = null;
+  ST.linkIdx = null;
   S.list = "store:" + slug;
   const cachedItems = S.all.filter(p => p.store && p.store.slug === slug);
   const cachedName = (cachedItems[0] && cachedItems[0].store.name) || slug;
@@ -5320,17 +5534,20 @@ function renderStorePage(){
   if (bio) h += '<div class="sbio">' + esc(bio) + '</div>';
 
   if (links.length){
-    h += '<div class="slinks">' + links.map(l =>
-      '<a class="slink" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1-1"/></svg>' +
+    /* «Asosiy havola» eng oldinda va ajralib turadi — Instagram'dagi kabi */
+    const ordered = links.slice().sort((a, b) => (b.primary ? 1 : 0) - (a.primary ? 1 : 0));
+    h += '<div class="slinks">' + ordered.map(l =>
+      '<a class="slink' + (l.primary ? " primary" : "") + '" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' +
+        linkIconHTML(l) +
         '<span>' + esc(l.label || linkLabel(l.url)) + '</span></a>').join("") +
     '</div>';
   }
 
   h += '<div class="sacts">';
   if (owner){
-    h += '<button class="ebtn" data-act="store-edit">' + IC.pencil + '<span>' + esc(t("store.editProfile")) + '</span></button>';
-    h += '<button class="ebtn v" data-act="store-verified">' + (st.verified ? IC.check : IC.badge) + '<span>Verified</span></button>';
+    h += '<button class="ebtn wide" data-act="store-edit">' + IC.pencil + '<span>' + esc(t("store.editProfile")) + '</span></button>';
+    /* Verified do'kon uchun «Verified» olish tugmasi ko'rsatilmaydi (#64637) */
+    if (!st.verified) h += '<button class="ebtn v" data-act="store-verified">' + IC.badge + '<span>Verified</span></button>';
   } else {
     h += '<button class="fbtn' + (st.following ? " on" : "") + '" data-act="store-follow">' +
       (st.following ? esc(t("store.following")) : esc(t("store.follow"))) + '</button>';
@@ -5380,19 +5597,20 @@ async function toggleStoreFollow(){
 }
 
 /* ---------------------------- egasi: profil tahriri ---------------------------- */
-function openStoreEditor(){
+function openStoreEditor(keep){
   const pg = ST.page;
   if (!pg || !pg.store) return;
   const st = pg.store;
   ST.banner = st.banner_url || "";
   ST.logo = st.logo_url || "";
-  const links = Array.isArray(st.bio_links) ? st.bio_links : [];
-  const rows = [0, 1, 2].map(i => {
-    const l = links[i] || { label: "", url: "" };
-    return '<div class="lrow"><input class="llabel" data-linklabel="' + i + '" maxlength="32" placeholder="' +
-        esc(t("store.linkLabelPh")) + '" value="' + esc(l.label || "") + '">' +
-      '<input class="lurl" data-linkurl="' + i + '" inputmode="url" maxlength="500" placeholder="https://..." value="' + esc(l.url || "") + '"></div>';
-  }).join("");
+  /* pastki oynadan qaytganda tahrir qilinayotgan havolalar yo'qolmasin */
+  if (!keep || !Array.isArray(ST.links)){
+    ST.links = (Array.isArray(st.bio_links) ? st.bio_links : []).map(l => ({
+      label: String(l.label || ""), url: String(l.url || ""),
+      icon_url: String(l.icon_url || ""), primary: !!l.primary
+    }));
+  }
+  const nLinks = (ST.links || []).length;
   $("store-edit-body").innerHTML =
     '<div class="edsec">' +
       '<div class="edlabel">' + esc(t("store.banner")) + '</div>' +
@@ -5413,8 +5631,13 @@ function openStoreEditor(){
     '<div class="edsec"><label class="edlabel" for="ed-bio">' + esc(t("store.bio")) + '</label>' +
       '<textarea class="edin" id="ed-bio" maxlength="300" rows="3" placeholder="' + esc(t("store.bioPh")) + '">' + esc(st.bio || "") + '</textarea>' +
       '<div class="edhint"><span id="ed-bio-n">' + String((st.bio || "").length) + '</span>/300</div></div>' +
-    '<div class="edsec"><div class="edlabel">' + esc(t("store.links")) + '</div>' +
-      '<div class="edhint" style="margin-bottom:8px">' + esc(t("store.linksHint")) + '</div>' + rows + '</div>' +
+    '<div class="edsec">' +
+      '<button type="button" class="linkrow" data-act="links-open">' +
+        '<span class="lr-ic">' + IC.link + '</span>' +
+        '<span class="lr-tx"><b>' + esc(t("store.linksTitle")) + '</b><span>' +
+          esc(nLinks ? t("store.linksCount", { n: nLinks }) : t("store.linksEmpty")) + '</span></span>' +
+        '<span class="lr-chev">' + IC.chev + '</span></button>' +
+      '<div class="edhint">' + esc(t("store.linksHint2")) + '</div></div>' +
     '<div class="ederr" id="ed-err"></div>' +
     '<div style="height:16px"></div>';
   openSheet("sh-store-edit");
@@ -5424,6 +5647,138 @@ function openStoreEditor(){
       const n = $("ed-bio-n"); if (n) n.textContent = String(bio.value.length);
     });
   }
+}
+
+/* ---------- Havolalar: Instagram uslubidagi 3 qadam ----------
+   Do'konni tahrirlash → «Havolalar» sub-oynasi → «Havola qo'shish» oynasi.
+   Har havola: ixtiyoriy ikonka, URL, nom va «asosiy havola» belgisi. */
+function linksBack(){
+  closeSheet();
+  openStoreEditor(true);
+}
+
+function linkPreviewHTML(){
+  const d = ST.linkDraft || {};
+  const raw = String(d.url || "").trim();
+  const url = raw ? (/^https?:\/\//i.test(raw) ? raw : "https://" + raw.replace(/^\/+/, "")) : "";
+  const label = String(d.label || "").trim() || (url ? linkLabel(url) : t("store.linkPreviewEmpty"));
+  return '<div class="lk-prevcard">' + linkIconHTML({ url: url, icon_url: d.icon_url || "" }) +
+    '<div class="lp-tx"><b>' + esc(label) + '</b><span>' +
+      esc(url ? linkDomain(url) : t("store.linkUrlHint")) + '</span></div>' +
+    (d.primary ? '<span class="lk-pin">' + esc(t("store.linkPrimaryShort")) + '</span>' : '') + '</div>';
+}
+
+function renderLinksSheet(){
+  const links = ST.links || [];
+  let h = '<div class="lk-top">' +
+    '<button type="button" class="lk-add' + (links.length >= 3 ? " off" : "") + '" data-act="link-add"' +
+      (links.length >= 3 ? " disabled" : "") + '>' + IC.plus + '<span>' + esc(t("store.linkAdd")) + '</span></button>' +
+    '<div class="lk-note">' + esc(t("store.linksMax", { n: 3 })) + '</div></div>';
+  if (!links.length){
+    h += '<div class="lk-empty">' + IC.link + '<span>' + esc(t("store.linksEmpty")) + '</span></div>';
+  } else {
+    h += '<div class="lk-list">' + links.map((l, i) =>
+      '<div class="lk-item"><span class="lk-ico">' + linkIconHTML(l) + '</span>' +
+        '<button type="button" class="lk-body" data-act="link-edit" data-i="' + i + '">' +
+          '<b>' + esc(l.label || linkLabel(l.url)) + '</b><span>' + esc(linkDomain(l.url)) + '</span></button>' +
+        (l.primary ? '<span class="lk-pin">' + esc(t("store.linkPrimaryShort")) + '</span>' : '') +
+        '<button type="button" class="lk-del" data-act="link-del" data-i="' + i + '" aria-label="' + esc(t("store.linkRemove")) + '">' + IC.trash + '</button>' +
+      '</div>').join('') + '</div>';
+  }
+  $("links-body").innerHTML = h;
+  openSheet("sh-links");
+}
+
+function openLinkEditor(index){
+  const links = ST.links || [];
+  const src = (index === null || index === undefined)
+    ? { label: "", url: "", icon_url: "", primary: links.length === 0 }
+    : (links[index] || { label: "", url: "", icon_url: "", primary: false });
+  ST.linkIdx = (index === null || index === undefined) ? null : Number(index);
+  ST.linkDraft = {
+    label: String(src.label || ""), url: String(src.url || ""),
+    icon_url: String(src.icon_url || ""), primary: !!src.primary
+  };
+  renderLinkEditor();
+  openSheet("sh-link-edit");
+}
+
+function renderLinkEditor(){
+  const d = ST.linkDraft || {};
+  const title = ST.linkIdx === null ? t("store.linkAdd") : t("store.linkEdit");
+  const el = $("link-edit-title"); if (el) el.textContent = title;
+  const iconBtn = '<button type="button" class="link-icon' + (d.icon_url ? " has" : "") + '" data-act="link-pick-icon" id="ed-link-icon">' +
+    (d.icon_url ? '<img src="' + esc(d.icon_url) + '" alt="">' : '<span class="lic-plus">' + IC.plus + '</span>') +
+    '<span class="lic-hint">' + esc(t("store.linkIconHint")) + '</span>' +
+    (d.icon_url ? '<span class="lic-clear" data-act="link-icon-clear" role="button" aria-label="' + esc(t("store.linkRemove")) + '"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></span>' : '') +
+  '</button>';
+  $("link-edit-body").innerHTML =
+    '<div class="edsec">' + iconBtn + '</div>' +
+    '<div class="edsec"><label class="edlabel" for="lk-url">URL</label>' +
+      '<input class="edin" id="lk-url" inputmode="url" autocomplete="off" maxlength="500" placeholder="https://instagram.com/dokon" value="' + esc(d.url) + '"></div>' +
+    '<div class="edsec"><label class="edlabel" for="lk-title">' + esc(t("store.linkTitle")) + '</label>' +
+      '<input class="edin" id="lk-title" maxlength="32" placeholder="' + esc(t("store.linkTitlePh")) + '" value="' + esc(d.label) + '">' +
+      '<div class="edhint">' + esc(t("store.linkTitleHint")) + '</div></div>' +
+    '<div class="edsec"><div class="lk-toggle"><div><b>' + esc(t("store.linkPrimary")) + '</b>' +
+      '<span>' + esc(t("store.linkPrimaryHint")) + '</span></div>' +
+      '<button type="button" class="sw' + (d.primary ? " on" : "") + '" data-act="link-primary" role="switch" aria-checked="' + (d.primary ? "true" : "false") + '"><i></i></button></div></div>' +
+    '<div class="edsec"><div class="edlabel">' + esc(t("store.linkPreview")) + '</div>' +
+      '<div class="lk-prev" id="lk-prev">' + linkPreviewHTML() + '</div></div>' +
+    '<div style="height:18px"></div>';
+}
+
+function toggleLinkPrimary(){
+  const d = ST.linkDraft || (ST.linkDraft = {});
+  d.primary = !d.primary;
+  renderLinkEditor();
+}
+
+function saveLinkDraft(){
+  const d = ST.linkDraft || {};
+  let url = String(d.url || "").trim();
+  if (!url){ toast(t("store.linkUrlReq"), "err"); const f = $("lk-url"); if (f) f.focus(); return; }
+  if (!/^https?:\/\//i.test(url)) url = "https://" + url.replace(/^\/+/, "");
+  try { new URL(url); } catch(e){ toast(t("store.linkUrlBad"), "err"); return; }
+  const item = { label: String(d.label || "").trim().slice(0, 32), url: url };
+  if (d.icon_url) item.icon_url = d.icon_url;
+  const links = ST.links || (ST.links = []);
+  if (d.primary) links.forEach(l => { delete l.primary; });
+  if (d.primary) item.primary = true;
+  if (ST.linkIdx === null || ST.linkIdx === undefined) links.push(item);
+  else links[ST.linkIdx] = item;
+  ST.linkDraft = null;
+  renderLinksSheet();
+}
+
+function deleteLink(index){
+  const links = ST.links || [];
+  if (!(index >= 0 && index < links.length)) return;
+  links.splice(index, 1);
+  renderLinksSheet();
+  haptic("ok");
+}
+
+function pickLinkIcon(){
+  const input = $("link-icon-file");
+  if (!input) return;
+  input.value = "";
+  input.onchange = function(){
+    const file = input.files && input.files[0];
+    if (!file) return;
+    readImageResized(file, 240, function(dataUrl, failed){
+      if (failed || !dataUrl){ toast(t("store.imageFailed"), "err"); return; }
+      ST.linkDraft = ST.linkDraft || {};
+      ST.linkDraft.icon_url = dataUrl;
+      renderLinkEditor();
+    });
+  };
+  input.click();
+}
+
+function clearLinkIcon(){
+  if (!ST.linkDraft) return;
+  ST.linkDraft.icon_url = "";
+  renderLinkEditor();
 }
 
 function readImageResized(file, max, cb){
@@ -5474,12 +5829,12 @@ async function saveStorePage(){
   if (!pg || !pg.store) return;
   const name = ($("ed-name") && $("ed-name").value || "").trim();
   const bio = ($("ed-bio") && $("ed-bio").value || "").trim();
-  const links = [];
-  for (let i = 0; i < 3; i++){
-    const url = (document.querySelector('[data-linkurl="' + i + '"]') || {}).value || "";
-    const label = (document.querySelector('[data-linklabel="' + i + '"]') || {}).value || "";
-    if (String(url).trim()) links.push({ label: String(label).trim(), url: String(url).trim() });
-  }
+  const links = (ST.links || []).map(l => {
+    const item = { label: String(l.label || "").trim(), url: String(l.url || "").trim() };
+    if (l.icon_url) item.icon_url = l.icon_url;
+    if (l.primary) item.primary = true;
+    return item;
+  }).filter(l => l.url);
   const err = $("ed-err");
   if (err) err.textContent = "";
   const payload = { bio: bio, bio_links: links, banner_url: ST.banner || "", logo_url: ST.logo || "" };
@@ -5489,6 +5844,8 @@ async function saveStorePage(){
   try{
     const code = pg.store.code;
     await apiAuth("/stores/" + encodeURIComponent(code), { method: "PATCH", body: JSON.stringify(payload) });
+    ST.links = null;
+    ST.linkDraft = null;
     await openStore(ST.slug);
     toast(t("store.saved"));
   }catch(e){

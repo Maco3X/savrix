@@ -639,6 +639,51 @@ input[type=range]{width:100%;accent-color:var(--emerald);height:5px}
 .provider p{margin:2px 0 0;font-size:11.5px;color:var(--ink-3);line-height:1.45}
 .provider .foot{margin-top:var(--space-3);display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap}
 .connector-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--space-4)}
+/* Instagram + Facebook (Meta OAuth) kartasi — parolsiz, bir bosishda */
+.con-meta{display:flex;flex-direction:column;gap:14px}
+.con-meta-head{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.con-meta-ic{width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,#F58529 0%,#DD2A7B 52%,#8134AF 100%);box-shadow:0 6px 16px rgba(221,42,123,.22)}
+.con-meta-ic svg{width:24px;height:24px}
+.con-meta-head .cmh-tx{min-width:0;flex:1}
+.con-meta-head h2{margin:0;font-size:16px;font-weight:660;letter-spacing:-.01em}
+.con-meta-head p{margin:2px 0 0;font-size:12px;color:var(--ink-3);line-height:1.45}
+.cmh-status{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.con-meta-lock{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.5;color:var(--ink-3);
+  background:var(--surface-2);border:1px solid var(--line-soft);border-radius:12px;padding:10px 12px}
+.con-meta-lock svg{flex:0 0 14px;margin-top:1px;color:var(--emerald-dark)}
+.con-meta-rows{display:grid;gap:8px}
+.con-meta-row{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 12px;border:1px solid var(--line);
+  border-radius:12px;background:var(--surface-3)}
+.con-meta-row .cmr-ic{width:30px;height:30px;flex:0 0 30px;border-radius:9px;display:grid;place-items:center;
+  color:#fff;font-weight:700;font-size:11px;letter-spacing:-.02em}
+.con-meta-row .cmr-ic.ig{background:linear-gradient(135deg,#F58529,#DD2A7B 60%,#8134AF)}
+.con-meta-row .cmr-ic.fb{background:#1877F2}
+.con-meta-row .cmr-tx{min-width:0;flex:1}
+.con-meta-row .cmr-tx b{display:block;font-size:13px;font-weight:620;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.con-meta-row .cmr-tx span{display:block;font-size:11px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.con-meta-acts{display:flex;flex-wrap:wrap;gap:8px}
+.con-meta-acts .btn{flex:1 1 auto;min-width:0}
+.con-meta-pages{display:grid;gap:8px;border:1px solid var(--line-soft);border-radius:12px;padding:10px;background:var(--surface-2)}
+.con-meta-pages .cmp-title{font-size:11.5px;font-weight:650;color:var(--ink-3);margin:0 0 2px}
+.con-meta-pages .cmp-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line-soft)}
+.con-meta-pages .cmp-row.on{border-color:var(--emerald);box-shadow:var(--ring-accent)}
+.con-meta-pages .cmp-row .cmp-tx{min-width:0;flex:1}
+.con-meta-pages .cmp-row b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.con-meta-pages .cmp-row span{display:block;font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.con-meta-stat{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-3);flex-wrap:wrap}
+.con-meta-stat .dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);flex:0 0 7px}
+.con-meta-stat.warn .dot{background:var(--amber)}
+@media(max-width:520px){
+  .con-meta-head h2{font-size:15px}
+  .con-meta-acts .btn{flex:1 1 100%}
+  .con-meta-ic{width:42px;height:42px;flex:0 0 42px}
+  .con-meta{padding:0}
+  /* uzun nomli kanal kartalari: «Tez kunda» chipi nom ustiga chiqmasin */
+  .connector-grid .provider .row:first-child>div>.row{flex-wrap:wrap;gap:6px}
+  .connector-grid .provider .row:first-child>div>.row>b{min-width:0;overflow-wrap:anywhere}
+  .connector-grid .provider .row:first-child>div>.row>.spacer{display:none}
+}
 .plan{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-3);padding:var(--space-5);display:flex;flex-direction:column;color:var(--ink)}
 .plan.current{border-color:var(--emerald);box-shadow:var(--ring-accent)}
 .plan .ribbon{position:absolute;top:-10px;right:16px;background:var(--emerald);color:var(--on-accent);font-size:10px;font-weight:700;padding:var(--space-1) var(--space-2);border-radius:99px;}
@@ -2234,6 +2279,9 @@ html[data-theme] .tg-card .btn-primary[disabled]{opacity:1;cursor:not-allowed;bo
 .eco-qr{display:flex;justify-content:center;padding:6px 0}
 .eco-qr img{background:#fff;border-radius:12px;padding:8px}
 .eco-break{word-break:break-all}
+/* Super-Admin: uzun manzillar (webhook, redirect) kartadan chiqmasin */
+.adm-break{white-space:normal;word-break:break-all;overflow-wrap:anywhere;font-size:10.5px;line-height:1.4}
+.adm-ai-val{flex-wrap:wrap;justify-content:flex-end;min-width:0}
 .eco-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
 .eco-prod{background:var(--surface-3);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .eco-pimg{width:100%;height:128px;object-fit:cover;display:block;background:var(--surface-2)}
@@ -11880,6 +11928,18 @@ Object.assign(I18N.uz, {
   "adm.ai_bad": "Kalit juda qisqa — to'liq nusxalab qo'ying",
   "adm.ai_fail": "Kalit tekshiruvdan o'tmadi: {{msg}}",
   "adm.ai_removed": "Kalit o'chirildi",
+  "adm.meta_title": "Meta kalitlar (Instagram / Facebook)",
+  "adm.meta_d": "App ID va App Secret shu yerdan — Render'ga kirish shart emas. Ular developers.facebook.com → App → Settings → Basic da turadi.",
+  "adm.meta_verify": "Webhook verify token",
+  "adm.meta_save": "Tekshirish va saqlash",
+  "adm.meta_on": "Meta ulangan", "adm.meta_off": "Kalitlar kiritilmagan",
+  "adm.meta_copy": "Nusxalash",
+  "adm.meta_note": "Meta dashboard → Facebook Login → Valid OAuth Redirect URIs ga Redirect URI'ni, Webhooks bo'limiga Webhook URL va verify token'ni qo'ying.",
+  "adm.meta_note2": "App Secret AES-256 bilan shifrlanadi — to'liq qiymat hech qayerda ko'rinmaydi.",
+  "adm.meta_saved": "Meta kalitlari saqlandi ✅",
+  "adm.meta_bad": "App ID faqat raqamlardan iborat bo'lsin",
+  "adm.meta_removed": "Meta kaliti o'chirildi",
+  "adm.meta_fail": "Meta kalitlari saqlanmadi: {{msg}}",
   "adm.card_saved_d": "Karta saqlandi. O'zgartirish uchun «O'zgartirish» tugmasini bosing.",
   "adm.card_holder": "Karta egasi",
   "adm.card_payme": "Payme havolasi",
@@ -11976,6 +12036,18 @@ Object.assign(I18N.en, {
   "adm.ai_bad": "Key is too short — paste the whole key",
   "adm.ai_fail": "The key failed the check: {{msg}}",
   "adm.ai_removed": "Key removed",
+  "adm.meta_title": "Meta keys (Instagram / Facebook)",
+  "adm.meta_d": "App ID and App Secret are set here — no need to open Render. They live in developers.facebook.com → App → Settings → Basic.",
+  "adm.meta_verify": "Webhook verify token",
+  "adm.meta_save": "Check and save",
+  "adm.meta_on": "Meta connected", "adm.meta_off": "Keys are not set",
+  "adm.meta_copy": "Copy",
+  "adm.meta_note": "In the Meta dashboard put the Redirect URI under Facebook Login → Valid OAuth Redirect URIs, and the Webhook URL with the verify token under Webhooks.",
+  "adm.meta_note2": "The App Secret is sealed with AES-256 — the full value is never shown.",
+  "adm.meta_saved": "Meta keys saved ✅",
+  "adm.meta_bad": "App ID must be digits only",
+  "adm.meta_removed": "Meta key removed",
+  "adm.meta_fail": "Meta keys were not saved: {{msg}}",
   "adm.card_saved_d": "The card is saved. Press «Edit» to change it.",
   "adm.card_holder": "Card holder",
   "adm.card_payme": "Payme link",
@@ -12071,6 +12143,18 @@ Object.assign(I18N.ru, {
   "adm.ai_bad": "Ключ слишком короткий — вставьте ключ целиком",
   "adm.ai_fail": "Ключ не прошёл проверку: {{msg}}",
   "adm.ai_removed": "Ключ удалён",
+  "adm.meta_title": "Ключи Meta (Instagram / Facebook)",
+  "adm.meta_d": "App ID и App Secret задаются здесь — заходить в Render не нужно. Они находятся в developers.facebook.com → App → Settings → Basic.",
+  "adm.meta_verify": "Webhook verify token",
+  "adm.meta_save": "Проверить и сохранить",
+  "adm.meta_on": "Meta подключена", "adm.meta_off": "Ключи не заданы",
+  "adm.meta_copy": "Копировать",
+  "adm.meta_note": "В кабинете Meta укажите Redirect URI в Facebook Login → Valid OAuth Redirect URIs, а Webhook URL и verify token — в разделе Webhooks.",
+  "adm.meta_note2": "App Secret шифруется AES-256 — полное значение нигде не показывается.",
+  "adm.meta_saved": "Ключи Meta сохранены ✅",
+  "adm.meta_bad": "App ID должен состоять только из цифр",
+  "adm.meta_removed": "Ключ Meta удалён",
+  "adm.meta_fail": "Ключи Meta не сохранены: {{msg}}",
   "adm.card_saved_d": "Карта сохранена. Чтобы изменить, нажмите «Изменить».",
   "adm.card_holder": "Владелец карты",
   "adm.card_payme": "Ссылка Payme",
@@ -12180,6 +12264,32 @@ Object.assign(I18N.uz, {
   "plan.soon": "Tez kunda",
   "con.instagram": "Instagram Direct — Meta App Review kutilmoqda; tasdiqlanmaguncha DM qabul qilinmaydi",
   "con.telegrambiz": "Telegram Business — tez kunda; hozir oddiy Telegram bot ishlaydi",
+  "con.meta.title": "Instagram va Facebook", "con.meta.sub": "Instagram Direct va Facebook Messenger — bitta oynada",
+  "con.meta.not_connected": "Ulanmagan", "con.meta.connected": "Ulangan", "con.meta.expired": "Muddati tugagan",
+  "con.meta.waiting_chip": "Kutilmoqda", "con.meta.live": "Faol",
+  "con.meta.lock": "Parolingiz kiritilmaydi — Meta'ning rasmiy oynasi orqali ulanadi.",
+  "con.meta.kind_ig": "Instagram Direct", "con.meta.kind_fb": "Facebook Messenger · sahifa",
+  "con.meta.webhook_on": "Webhook faol — xabarlar Chat Inbox'ga tushadi",
+  "con.meta.webhook_off": "Webhook obunasi tasdiqlanmagan — «Yangilash»ni bosing",
+  "con.meta.inbox": "Chat Inbox: {{n}} o'qilmagan · {{c}} suhbat",
+  "con.meta.connect": "Meta orqali ulash", "con.meta.opening": "Meta oynasi ochilmoqda…",
+  "con.meta.waiting_d": "Platforma Meta ilovasi ulanishini kutmoqda. Super-Admin App ID va Secret'ni kiritgach tugma faollashadi.",
+  "con.meta.open_admin": "Super-Admin: Meta kalitlar",
+  "con.meta.refresh": "Yangilash", "con.meta.change_page": "Sahifani almashtirish",
+  "con.meta.disconnect": "Uzish", "con.meta.reconnect": "Qaytadan ulash",
+  "con.meta.pages_title": "Qaysi sahifani ulaymiz?",
+  "con.meta.pages_d": "Bir sahifa tanlanadi; unga bog'langan Instagram ham qo'shiladi.",
+  "con.meta.no_ig": "Instagram bog'lanmagan", "con.meta.select": "Tanlash", "con.meta.selected": "Tanlangan",
+  "con.meta.saved": "Saqlandi", "con.meta.disconnected": "Uzildi",
+  "con.meta.expires": "Token amal qiladi: {{d}} gacha",
+  "con.meta.ok": "Meta akkaunti ulandi ✅", "con.meta.error": "Holatni olib bo'lmadi", "con.meta.retry": "Qayta urinish",
+  "con.meta.loading": "Meta holati yuklanmoqda…",
+  "con.meta.offline": "Serverga ulanmagan — ulash jonli hisobda ishlaydi.",
+  "con.meta.err": "Meta ulanishi bajarilmadi",
+  "con.meta.err_denied": "Meta oynasi bekor qilindi",
+  "con.meta.err_state": "Havola eskirgan — qaytadan urinib ko'ring",
+  "con.meta.err_pages": "Facebook sahifa topilmadi — Meta oynasida sahifani tanlang",
+  "con.meta.err_config": "Meta kalitlari hali kiritilmagan",
   "plan.start.f2": "2 do'kon · 200 mahsulot", "plan.start.f3": "Telegram + Instagram (ruxsatdan keyin)", "plan.start.f4": "Matnli AI chat · xodim va rollar",
   "plan.biz.f2": "3 do'kon · 700 mahsulot", "plan.biz.f3": "TG, IG, TG Business · matn + ovozli AI", "plan.biz.f4": "Xodim va rollar",
   "plan.pro.f2": "5 do'kon · cheksiz mahsulot", "plan.pro.f3": "Barcha kanallar + vebsayt (tez kunda)", "plan.pro.f4": "IG Target — oyiga 4 marta (tez kunda)", "plan.pro.f5": "Xodim va rollar",
@@ -12241,6 +12351,32 @@ Object.assign(I18N.en, {
   "plan.soon": "Coming soon",
   "con.instagram": "Instagram Direct — waiting for Meta App Review; no DMs are received until it is approved",
   "con.telegrambiz": "Telegram Business — coming soon; the regular Telegram bot works today",
+  "con.meta.title": "Instagram and Facebook", "con.meta.sub": "Instagram Direct and Facebook Messenger — one inbox",
+  "con.meta.not_connected": "Not connected", "con.meta.connected": "Connected", "con.meta.expired": "Expired",
+  "con.meta.waiting_chip": "Waiting", "con.meta.live": "Live",
+  "con.meta.lock": "Your password is never entered — you sign in on Meta's official page.",
+  "con.meta.kind_ig": "Instagram Direct", "con.meta.kind_fb": "Facebook Messenger · page",
+  "con.meta.webhook_on": "Webhook is active — messages land in Chat Inbox",
+  "con.meta.webhook_off": "Webhook subscription is not confirmed — press “Refresh”",
+  "con.meta.inbox": "Chat Inbox: {{n}} unread · {{c}} conversations",
+  "con.meta.connect": "Connect with Meta", "con.meta.opening": "Opening the Meta window…",
+  "con.meta.waiting_d": "Waiting for the platform's Meta app. The button turns on once Super-Admin saves the App ID and Secret.",
+  "con.meta.open_admin": "Super-Admin: Meta keys",
+  "con.meta.refresh": "Refresh", "con.meta.change_page": "Change page",
+  "con.meta.disconnect": "Disconnect", "con.meta.reconnect": "Reconnect",
+  "con.meta.pages_title": "Which page should we connect?",
+  "con.meta.pages_d": "One page is chosen; the Instagram account linked to it comes along.",
+  "con.meta.no_ig": "No Instagram linked", "con.meta.select": "Select", "con.meta.selected": "Selected",
+  "con.meta.saved": "Saved", "con.meta.disconnected": "Disconnected",
+  "con.meta.expires": "Token valid until {{d}}",
+  "con.meta.ok": "Meta account connected ✅", "con.meta.error": "Could not load the status", "con.meta.retry": "Try again",
+  "con.meta.loading": "Loading Meta status…",
+  "con.meta.offline": "Not connected to the server — connecting works in a live account.",
+  "con.meta.err": "Meta connection did not finish",
+  "con.meta.err_denied": "The Meta window was cancelled",
+  "con.meta.err_state": "The link expired — please try again",
+  "con.meta.err_pages": "No Facebook page found — pick one in the Meta window",
+  "con.meta.err_config": "Meta keys are not set yet",
   "plan.start.f2": "2 stores · 200 products", "plan.start.f3": "Telegram + Instagram (after approval)", "plan.start.f4": "Text AI chat · staff and roles",
   "plan.biz.f2": "3 stores · 700 products", "plan.biz.f3": "TG, IG, TG Business · text + voice AI", "plan.biz.f4": "Staff and roles",
   "plan.pro.f2": "5 stores · unlimited products", "plan.pro.f3": "All channels + website (coming soon)", "plan.pro.f4": "IG Target — 4 times a month (coming soon)", "plan.pro.f5": "Staff and roles",
@@ -12302,6 +12438,32 @@ Object.assign(I18N.ru, {
   "plan.soon": "Скоро",
   "con.instagram": "Instagram Direct — ожидается проверка Meta; до одобрения DM не принимаются",
   "con.telegrambiz": "Telegram Business — скоро; сейчас работает обычный Telegram-бот",
+  "con.meta.title": "Instagram и Facebook", "con.meta.sub": "Instagram Direct и Facebook Messenger — в одном окне",
+  "con.meta.not_connected": "Не подключён", "con.meta.connected": "Подключён", "con.meta.expired": "Срок истёк",
+  "con.meta.waiting_chip": "Ожидание", "con.meta.live": "Активен",
+  "con.meta.lock": "Пароль не вводится — вход через официальное окно Meta.",
+  "con.meta.kind_ig": "Instagram Direct", "con.meta.kind_fb": "Facebook Messenger · страница",
+  "con.meta.webhook_on": "Webhook активен — сообщения попадают в Chat Inbox",
+  "con.meta.webhook_off": "Подписка webhook не подтверждена — нажмите «Обновить»",
+  "con.meta.inbox": "Chat Inbox: {{n}} непрочитанных · {{c}} диалогов",
+  "con.meta.connect": "Подключить через Meta", "con.meta.opening": "Открываем окно Meta…",
+  "con.meta.waiting_d": "Платформа ждёт подключения приложения Meta. Кнопка станет активной после того, как Super-Admin сохранит App ID и Secret.",
+  "con.meta.open_admin": "Super-Admin: ключи Meta",
+  "con.meta.refresh": "Обновить", "con.meta.change_page": "Сменить страницу",
+  "con.meta.disconnect": "Отключить", "con.meta.reconnect": "Подключить заново",
+  "con.meta.pages_title": "Какую страницу подключаем?",
+  "con.meta.pages_d": "Выбирается одна страница; связанный с ней Instagram подключается вместе с ней.",
+  "con.meta.no_ig": "Instagram не привязан", "con.meta.select": "Выбрать", "con.meta.selected": "Выбрана",
+  "con.meta.saved": "Сохранено", "con.meta.disconnected": "Отключено",
+  "con.meta.expires": "Токен действует до {{d}}",
+  "con.meta.ok": "Аккаунт Meta подключён ✅", "con.meta.error": "Не удалось получить статус", "con.meta.retry": "Повторить",
+  "con.meta.loading": "Загружаем статус Meta…",
+  "con.meta.offline": "Нет связи с сервером — подключение работает в живом аккаунте.",
+  "con.meta.err": "Подключение Meta не завершилось",
+  "con.meta.err_denied": "Окно Meta закрыто",
+  "con.meta.err_state": "Ссылка устарела — попробуйте снова",
+  "con.meta.err_pages": "Страница Facebook не найдена — выберите её в окне Meta",
+  "con.meta.err_config": "Ключи Meta ещё не заданы",
   "plan.start.f2": "2 магазина · 200 товаров", "plan.start.f3": "Telegram + Instagram (после разрешения)", "plan.start.f4": "Текстовый AI-чат · сотрудники и роли",
   "plan.biz.f2": "3 магазина · 700 товаров", "plan.biz.f3": "TG, IG, TG Business · текст + голос", "plan.biz.f4": "Сотрудники и роли",
   "plan.pro.f2": "5 магазинов · неограниченно товаров", "plan.pro.f3": "Все каналы + сайт (скоро)", "plan.pro.f4": "IG Target — 4 раза в месяц (скоро)", "plan.pro.f5": "Сотрудники и роли",
@@ -13723,6 +13885,18 @@ function svxAdminClearAiKey(provider) {
   return apiFetch(API_V1 + "/admin/ai-keys?provider=" + encodeURIComponent(provider || ""),
     { method: "DELETE", store: false, timeout: 30000 });
 }
+/* Meta ilovasi kalitlari (Instagram/Facebook): bazada shifrlangan,
+   2026-12-06 — Super-Admin Render'ga kirmasdan qo'yadi. */
+function svxAdminMetaApp() {
+  return apiFetch(API_V1 + "/admin/meta-app", { store: false, timeout: 30000 });
+}
+function svxAdminSetMetaApp(body) {
+  return apiFetch(API_V1 + "/admin/meta-app", { method: "PUT", body: body, store: false, timeout: 60000 });
+}
+function svxAdminClearMetaApp(field) {
+  return apiFetch(API_V1 + "/admin/meta-app?field=" + encodeURIComponent(field || "all"),
+    { method: "DELETE", store: false, timeout: 30000 });
+}
 
 /* ---------- Telegram avto-o'qish (userbot) ----------
    `scope`: "store" — do'konning qabul qiluvchi kartasi (To'lovlar sahifasi),
@@ -14040,18 +14214,20 @@ async function svxAdminLoad(opts) {
   adm.err = "";
   if (!opts.keepData) { adm.stores = adm.stores || []; }
   try {
-    const [overview, storeList, journal, finance, card, pnlData, aiKeys] = await Promise.all([
+    const [overview, storeList, journal, finance, card, pnlData, aiKeys, metaApp] = await Promise.all([
       svxAdminOverview(),
       svxAdminStores({ limit: 200 }),
       svxAdminMovements({ limit: 20 }),
       svxAdminFinanceList({ limit: 100, kind: (adm.finance && adm.finance.kind) || "all" }),
       svxAdminPaymentCard().catch(() => null),
       svxAdminPnl((adm.pnl && adm.pnl.month) || "").catch(() => null),
-      svxAdminAiKeys().catch(() => null)
+      svxAdminAiKeys().catch(() => null),
+      svxAdminMetaApp().catch(() => null)
     ]);
     if (pnlData) adm.pnl = Object.assign({}, adm.pnl, { data: pnlData, loaded: true, err: "" });
     if (card) adm.card = card;
     if (aiKeys) adm.aiKeys = aiKeys;
+    if (metaApp) adm.metaApp = metaApp;
     adm.overview = overview || null;
     adm.stores = (storeList && storeList.items) || [];
     adm.total = (storeList && storeList.total) || adm.stores.length;
@@ -16560,7 +16736,10 @@ const ui = {
     /* Foyda va zarar (P&L): real yozuvlardan, oy bo'yicha */
     pnl: { data: null, month: "", loading: false, loaded: false, err: "" },
     /* AI kalitlari (Gemini/Groq): bazada shifrlangan, oxirgi 4 belgisi ko'rinadi */
-    aiKeys: null, aiSaving: false, aiErr: "", aiDraft: ""
+    aiKeys: null, aiSaving: false, aiErr: "", aiDraft: "",
+    /* Meta App ID / Secret — Instagram Direct + Messenger uchun */
+    metaApp: null, metaSaving: false, metaErr: "",
+    metaDraft: { appId: "", appSecret: "", verify: "" }
   },
   user: (() => { try { return JSON.parse(store.get(LS_USER) || "null") || { name: "Macho", email: "maco@abcshop.uz" }; } catch (e) { return { name: "Macho", email: "maco@abcshop.uz" }; } })()
 };
@@ -23629,7 +23808,7 @@ function connectorCard(c) {
     '<div class="row" style="align-items:flex-start"><div class="logo' + (PAY_BRAND[c.id] ? " pay-logo pay-logo-" + c.id : "") + '" style="' + (PAY_BRAND[c.id] ? "" : "background:" + c.color) + '">' + (PAY_BRAND[c.id] ? payBrandSVG(c.id) : esc(c.short)) + "</div>" +
       '<div style="min-width:0;flex:1"><div class="row"><b>' + esc(c.name) + (c.custom ? ' <span class="chip violet" style="font-size:9.5px">' + esc(t("con.custom")) + "</span>" : "") + "</b>" +
       '<span class="spacer"></span>' + (soon
-        ? '<span class="chip amber soon-chip"><i></i>' + esc(t("con.soon")) + "</span>"
+        ? ""
         : on ? '<span class="chip green"><i></i>' + esc(t("c.connected")) + "</span>"
         : '<span class="chip slate"><i></i>' + esc(t("c.not_connected")) + "</span>") + "</div>" +
       "<p>" + esc(t(c.custom ? c.desc : "con." + c.id)) + "</p></div></div>" +
@@ -23640,13 +23819,212 @@ function connectorCard(c) {
           (on ? esc(t("c.disconnect")) : icon("link", 13) + esc(t("c.connect"))) + "</button>") + "</div></div>";
 }
 
+/* ---------------- Instagram + Facebook (Meta OAuth) ----------------
+   Martify'dagidek: parol so'ralmaydi — Meta'ning rasmiy oynasi orqali ulanadi.
+   Backend App ID/Secret bilan kodni token'ga almashtiradi va sahifa hamda
+   Instagram akkauntni saqlaydi.  Kalitlar yo'q bo'lsa tugma o'chiq va sabab
+   ochiq yoziladi — soxta «ulandi» holati hech qachon chiqmaydi. */
+const CON_META = { data: null, ready: false, loading: false, err: "", pagesOpen: false, busy: false };
+
+function conMetaInbox() {
+  const m = CON_META.data || {};
+  const inbox = m.inbox || null;
+  return inbox ? inbox : null;
+}
+
+async function conMetaLoad(force) {
+  if (!SVX.live || !SVX.token || !SVX.storeCode) return;
+  if (CON_META.loading) return;
+  if (CON_META.ready && !force) return;
+  CON_META.loading = true;
+  CON_META.err = "";
+  try {
+    const [statusData, inbox] = await Promise.all([
+      apiFetch("/api/v1/integrations/meta/status", { timeout: 30000 }),
+      apiFetch("/api/v1/integrations/meta/conversations?limit=5", { timeout: 30000 }).catch(() => null)
+    ]);
+    CON_META.data = Object.assign({}, statusData || {}, { inbox: inbox || null });
+  } catch (e) {
+    CON_META.err = (e && e.message) || String(e);
+  } finally {
+    CON_META.loading = false;
+    CON_META.ready = true;
+    if (ui.page === "connectors") render();
+  }
+}
+
+/* Meta'dan qaytish: `/?meta_connected=1#/connectors` yoki `?meta_error=…` */
+function conMetaNotice() {
+  let qs = "";
+  try { qs = String(location.search || ""); } catch (e) { qs = ""; }
+  if (!qs || (!/[?&]meta_connected=1/.test(qs) && !/[?&]meta_error=/.test(qs))) return;
+  const err = (/[?&]meta_error=([^&]*)/.exec(qs) || [])[1] || "";
+  if (err) {
+    const map = {
+      access_denied: "con.meta.err_denied",
+      invalid_state: "con.meta.err_state",
+      meta_no_pages: "con.meta.err_pages",
+      meta_app_not_configured: "con.meta.err_config"
+    };
+    toast(t(map[err] || "con.meta.err") + (map[err] ? "" : " (" + err + ")"), "err");
+  } else {
+    toast(t("con.meta.ok"));
+  }
+  try {
+    history.replaceState(null, "", location.pathname + (location.hash || ""));
+  } catch (e) { /* eski brauzer — manzil qoladi, zarari yo'q */ }
+  CON_META.ready = false;
+}
+
+function conMetaIcon() {
+  return '<span class="con-meta-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" ' +
+    'stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+    '<rect x="3" y="3" width="18" height="18" rx="5.6"/><circle cx="12" cy="12" r="4.1"/>' +
+    '<circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg></span>';
+}
+
+function conMetaPagesHTML(m) {
+  const pages = (m.pages || []).filter((p) => p && p.id);
+  /* ro'yxat faqat «Sahifani almashtirish» bosilganda ochiladi */
+  if (!CON_META.pagesOpen) return "";
+  const rows = pages.map((p) =>
+    '<div class="cmp-row' + (p.selected ? " on" : "") + '"><div class="cmp-tx"><b>' + esc(p.name || p.id) + "</b><span>" +
+      (p.ig_username ? "Instagram @" + esc(p.ig_username) : esc(t("con.meta.no_ig"))) + "</span></div>" +
+      (p.selected ? '<span class="chip green" style="font-size:9.5px">' + esc(t("con.meta.selected")) + "</span>" :
+        '<button class="btn btn-ghost btn-sm" data-act="eco_meta_page" data-id="' + esc(p.id) + '">' + esc(t("con.meta.select")) + "</button>") +
+    "</div>").join("");
+  return '<div class="con-meta-pages"><p class="cmp-title">' + esc(t("con.meta.pages_title")) + "</p>" +
+    '<p class="tiny muted" style="margin:0 0 4px">' + esc(t("con.meta.pages_d")) + "</p>" + rows + "</div>";
+}
+
+function conMetaHead(statusHtml) {
+  return '<div class="con-meta-head">' + conMetaIcon() +
+    '<div class="cmh-tx"><h2>' + esc(t("con.meta.title")) + "</h2><p>" + esc(t("con.meta.sub")) + "</p>" +
+    (statusHtml ? '<div class="cmh-status">' + statusHtml + "</div>" : "") + "</div></div>";
+}
+
+function conMetaHTML() {
+  if (!SVX.live || !SVX.token) {
+    return '<div class="con-meta">' +
+      conMetaHead('<span class="chip slate"><i></i>' + esc(t("con.meta.not_connected")) + "</span>") +
+      '<div class="con-meta-lock">' + icon("lock", 14) + "<span>" + esc(t("con.meta.offline")) + "</span></div></div>";
+  }
+  if (CON_META.err) {
+    return '<div class="con-meta">' +
+      conMetaHead('<span class="chip amber"><i></i>' + esc(t("con.meta.error")) + "</span>") +
+      '<div class="con-meta-lock"><span>' + esc(CON_META.err) + "</span></div>" +
+      '<div class="con-meta-acts"><button class="btn btn-soft" data-act="eco_meta_reload">' + icon("refresh", 14) + esc(t("con.meta.retry")) + "</button></div></div>";
+  }
+  const m = CON_META.data;
+  if (!m) {
+    return '<div class="con-meta">' +
+      conMetaHead('<span class="chip slate"><i></i>…</span>') +
+      '<div class="con-meta-lock"><span>' + esc(t("con.meta.loading")) + "</span></div></div>";
+  }
+  const connected = m.status === "connected";
+  const expired = m.status === "expired";
+  const chip = !m.configured ? '<span class="chip amber"><i></i>' + esc(t("con.meta.waiting_chip")) + "</span>"
+    : connected ? '<span class="chip green"><i></i>' + esc(t("con.meta.connected")) + "</span>"
+    : expired ? '<span class="chip red"><i></i>' + esc(t("con.meta.expired")) + "</span>"
+    : '<span class="chip slate"><i></i>' + esc(t("con.meta.not_connected")) + "</span>";
+
+  let body = conMetaHead(chip);
+  body += '<div class="con-meta-lock">' + icon("lock", 14) + "<span>" + esc(t("con.meta.lock")) + "</span></div>";
+
+  if (m.instagram || m.page) {
+    let rows = "";
+    if (m.instagram) {
+      rows += '<div class="con-meta-row"><span class="cmr-ic ig">IG</span><div class="cmr-tx">' +
+        '<b>@' + esc(m.instagram.username || "instagram") + "</b><span>" + esc(t("con.meta.kind_ig")) +
+        (m.instagram.account_type ? " · " + esc(m.instagram.account_type) : "") + "</span></div>" +
+        '<span class="chip green" style="font-size:9.5px">' + esc(t("con.meta.live")) + "</span></div>";
+    }
+    if (m.page) {
+      rows += '<div class="con-meta-row"><span class="cmr-ic fb">f</span><div class="cmr-tx">' +
+        '<b>' + esc(m.page.name || m.page.id) + "</b><span>" + esc(t("con.meta.kind_fb")) + "</span></div>" +
+        '<span class="chip green" style="font-size:9.5px">' + esc(t("con.meta.live")) + "</span></div>";
+    }
+    body += '<div class="con-meta-rows">' + rows + "</div>";
+    const webhook = m.webhook || {};
+    body += '<div class="con-meta-stat' + (webhook.subscribed ? "" : " warn") + '"><span class="dot"></span>' +
+      esc(webhook.subscribed ? t("con.meta.webhook_on") : t("con.meta.webhook_off")) + "</div>";
+    const inbox = conMetaInbox();
+    if (inbox && inbox.count) {
+      body += '<div class="con-meta-stat"><span class="dot"></span>' +
+        esc(t("con.meta.inbox", { n: String(inbox.unread || 0), c: String(inbox.count) })) + "</div>";
+    }
+  }
+
+  if (!m.configured) {
+    body += '<button class="btn btn-primary btn-block" disabled>' + icon("link", 15) + esc(t("con.meta.connect")) + "</button>" +
+      '<p class="eco-note">' + esc(t("con.meta.waiting_d")) + "</p>";
+    if (typeof svxIsSuperadmin === "function" && svxIsSuperadmin()) {
+      body += '<button class="btn btn-ghost btn-sm" data-act="adm_nav" data-tab="settings">' + icon("settings", 13) + esc(t("con.meta.open_admin")) + "</button>";
+    }
+  } else if (!connected && !m.instagram && !m.page) {
+    body += '<button class="btn btn-primary btn-block" data-act="eco_meta_connect"' + (CON_META.busy ? " disabled" : "") + ">" +
+      icon("link", 15) + esc(CON_META.busy ? t("con.meta.opening") : t("con.meta.connect")) + "</button>";
+  } else {
+    body += conMetaPagesHTML(m);
+    let acts = '<button class="btn btn-ghost" data-act="eco_meta_refresh">' + icon("refresh", 14) + esc(t("con.meta.refresh")) + "</button>";
+    if ((m.pages || []).length > 1) {
+      acts += '<button class="btn btn-ghost" data-act="eco_meta_pages">' + icon("link", 14) + esc(t("con.meta.change_page")) + "</button>";
+    }
+    acts += '<button class="btn btn-ghost" data-act="eco_meta_disconnect">' + icon("x", 14) + esc(t("con.meta.disconnect")) + "</button>";
+    body += '<div class="con-meta-acts">' + acts + "</div>";
+    if (expired || (!connected && (m.instagram || m.page))) {
+      body += '<button class="btn btn-primary btn-block" data-act="eco_meta_connect"' + (CON_META.busy ? " disabled" : "") + ">" +
+        icon("link", 15) + esc(t("con.meta.reconnect")) + "</button>";
+    }
+    if (m.last_error) body += '<p class="eco-note red">' + esc(String(m.last_error).slice(0, 200)) + "</p>";
+    if (m.token_expires_at) {
+      body += '<p class="eco-note">' + esc(t("con.meta.expires", { d: String(m.token_expires_at).slice(0, 10) })) + "</p>";
+    }
+  }
+  return '<div class="con-meta">' + body + "</div>";
+}
+
+async function conMetaAct(act, el) {
+  if (CON_META.busy && act !== "eco_meta_reload") return;
+  try {
+    if (act === "eco_meta_reload") { CON_META.ready = false; CON_META.loading = false; await conMetaLoad(true); return; }
+    if (act === "eco_meta_connect") {
+      CON_META.busy = true; render();
+      const out = await apiFetch("/api/v1/integrations/meta/oauth-url", { body: {} , timeout: 30000 });
+      if (out && out.authorize_url) { location.href = out.authorize_url; return; }
+      CON_META.busy = false; render(); return;
+    }
+    if (act === "eco_meta_pages") { CON_META.pagesOpen = !CON_META.pagesOpen; render(); return; }
+    if (act === "eco_meta_page") {
+      CON_META.busy = true; render();
+      await apiFetch("/api/v1/integrations/meta/pages/select", { body: { page_id: el.getAttribute("data-id") } });
+      CON_META.busy = false; CON_META.pagesOpen = false; await conMetaLoad(true); toast(t("con.meta.saved")); return;
+    }
+    if (act === "eco_meta_refresh") {
+      CON_META.busy = true; render();
+      await apiFetch("/api/v1/integrations/meta/refresh", { body: {} });
+      CON_META.busy = false; await conMetaLoad(true); toast(t("con.meta.saved")); return;
+    }
+    if (act === "eco_meta_disconnect") {
+      CON_META.busy = true; render();
+      await apiFetch("/api/v1/integrations/meta/disconnect", { body: {} });
+      CON_META.busy = false; CON_META.pagesOpen = false; await conMetaLoad(true); toast(t("con.meta.disconnected")); return;
+    }
+  } catch (e) {
+    CON_META.busy = false;
+    toast((e && e.message) || String(e), "err");
+    render();
+  }
+}
+
 /* Integratsiyalar: faqat messenjer kanallari ko'rinadi (#42355, #42382).
    Payme / Click / Uzum / POS-ERP kartalari, bo'sh filtr chiplari va pastdagi
    texnik chiplar qatori olib tashlandi — sahifada bo'sh joy qolmaydi. */
 PAGES.connectors = function () {
   const q = norm(ui.conQuery || "");
+  /* Instagram alohida Meta kartasida (parolsiz OAuth) — ro'yxatda takrorlanmaydi */
   const list = state.connectors.filter((c) => {
-    if (c.cat !== "channels") return false;
+    if (c.cat !== "channels" || c.id === "instagram") return false;
     if (ui.conFilter === "connected" && !connectorOn(c)) return false;
     if (q && norm(c.name + " " + (t(c.custom ? c.desc : "con." + c.id))).indexOf(q) < 0) return false;
     return true;
@@ -23658,10 +24036,11 @@ PAGES.connectors = function () {
     '<button class="btn btn-primary" data-act="con_add_open">' + icon("plus", 16) + esc(t("con.add")) + "</button>"
   ) +
   '<div class="card"><div class="card-h"><div><h2>' + esc(t("con.title")) + "</h2><p>" + esc(t("con.sub")) + "</p></div>" +
-    '<div class="spacer"></div><span class="chip green"><i></i>' + state.connectors.filter(connectorOn).length + " " + esc(t("c.connected").toLowerCase()) + "</span></div>" +
+    '<div class="spacer"></div><span class="chip green"><i></i>' + (state.connectors.filter(connectorOn).length + (typeof CON_META !== "undefined" && CON_META.data && CON_META.data.status === "connected" ? 1 : 0)) + " " + esc(t("c.connected").toLowerCase()) + "</span></div>" +
     '<div class="card-b"><div class="pills mb12">' + pills.map((p) =>
       '<button class="pill' + (ui.conFilter === p[0] ? " on" : "") + '" data-act="con_filter" data-f="' + p[0] + '">' + esc(t(p[1])) + "</button>").join("") + "</div>" +
-      '<div class="connector-grid">' + (list.length ? list.map(connectorCard).join("") : '<div class="empty">' + esc(t("con.no_results")) + "</div>") + "</div></div></div>";
+      conMetaHTML() +
+      '<div class="connector-grid" style="margin-top:var(--space-4)">' + (list.length ? list.map(connectorCard).join("") : '<div class="empty">' + esc(t("con.no_results")) + "</div>") + "</div></div></div>";
 };
 
 /* ---------------- settings: Claude uslubidagi guruhlangan ro'yxat ---------------- */
@@ -26040,6 +26419,54 @@ function adminAiKeysHTML() {
       '<p class="adm-card-note">' + icon("lock", 11) + " " + esc(t("adm.ai_note")) + "</p>" +
     "</section>";
 }
+
+/* ---------------- Meta kalitlar (Super-Admin) ----------------
+   App ID / App Secret bazada shifrlangan; webhook token Meta dashboard'iga
+   qo'lda kiritiladi.  To'liq Secret hech qachon qaytmaydi. */
+function adminMetaAppHTML() {
+  const d = (ui.admin && ui.admin.metaApp) || null;
+  const busy = !!(ui.admin && ui.admin.metaSaving);
+  const msg = (ui.admin && ui.admin.metaErr) || "";
+  const draft = (ui.admin && ui.admin.metaDraft) || { appId: "", appSecret: "", verify: "" };
+  const ok = !!(d && d.configured);
+  const chip = '<span class="chip ' + (ok ? "green" : "red") + '"><i></i>' +
+    esc(t(ok ? "adm.meta_on" : "adm.meta_off")) + "</span>";
+  const src = (value, source) => value
+    ? '<b class="mono">' + esc(value) + '</b><em class="chip ' + (source === "db" ? "green" : "slate") + '">' +
+      esc(t(source === "db" ? "adm.ai_from_db" : "adm.ai_from_env")) + "</em>"
+    : '<b class="muted">' + esc(t("adm.ai_none")) + "</b>";
+  const removeSecret = d && d.app_secret_source === "db"
+    ? '<button type="button" class="btn btn-ghost btn-sm" data-act="adm_meta_clear" data-field="secret">' +
+      icon("trash", 13) + esc(t("adm.ai_remove")) + "</button>" : "";
+  const copyBtn = (text) => text
+    ? '<button type="button" class="eco-ic" data-act="eco_copy" data-copy="' + esc(text) + '" title="' + esc(t("adm.meta_copy")) + '">' + icon("copy", 14) + "</button>" : "";
+  const saveLabel = busy ? t("c.saving") : t("adm.meta_save");
+  return '<section class="adm-card" id="adm-meta-app"><header><b>' + esc(t("adm.meta_title")) + "</b>" +
+      '<span class="spacer"></span>' + chip + "</header>" +
+    '<p class="adm-card-note">' + esc(t("adm.meta_d")) + "</p>" +
+    '<div class="adm-set-row"><span>App ID</span><div class="adm-ai-val">' +
+      src(d && d.app_id_set ? d.app_id_masked : "", d && d.app_id_source) + "</div></div>" +
+    '<div class="adm-set-row"><span>App Secret</span><div class="adm-ai-val">' +
+      src(d && d.app_secret_set ? d.app_secret_masked : "", d && d.app_secret_source) + removeSecret + "</div></div>" +
+    '<div class="adm-set-row"><span>' + esc(t("adm.meta_verify")) + '</span><div class="adm-ai-val">' +
+      (d && d.verify_token ? '<b class="mono">' + esc(d.verify_token) + "</b>" : '<b class="muted">' + esc(t("adm.ai_none")) + "</b>") +
+      copyBtn(d && d.verify_token) + "</div></div>" +
+    '<div class="adm-set-row"><span>Webhook URL</span><div class="adm-ai-val"><b class="mono adm-break">' + esc((d && d.webhook_url) || "—") + "</b>" + copyBtn(d && d.webhook_url) + "</div></div>" +
+    '<div class="adm-set-row"><span>Redirect URI</span><div class="adm-ai-val"><b class="mono adm-break">' + esc((d && d.redirect_uri) || "—") + "</b>" + copyBtn(d && d.redirect_uri) + "</div></div>" +
+    '<div class="adm-set-row"><span>App ID</span>' +
+      '<input class="input mono" id="adm-meta-appid" inputmode="numeric" autocomplete="off" maxlength="32" placeholder="123456789012345" value="' + esc(draft.appId) + '"></div>' +
+    '<div class="adm-set-row"><span>App Secret</span>' +
+      '<input class="input mono" id="adm-meta-secret" type="password" autocomplete="new-password" maxlength="128" placeholder="••••••••"></div>' +
+    '<div class="adm-set-row"><span>' + esc(t("adm.meta_verify")) + '</span>' +
+      '<input class="input mono" id="adm-meta-verify" autocomplete="off" maxlength="64" placeholder="savrix_…" value="' + esc(draft.verify) + '"></div>' +
+    (msg ? '<p class="adm-ai-err">' + esc(msg) + "</p>" : "") +
+    '<div class="cs-acts"><button type="button" class="btn btn-primary btn-sm' + (busy ? " is-busy" : "") + '" data-act="adm_meta_save"' +
+      (busy ? ' disabled aria-busy="true"' : "") + ">" + icon(busy ? "refresh" : "check", 14) + esc(saveLabel) + "</button></div>" +
+    '<p class="adm-card-note">' + esc(t("adm.meta_note")) + "</p>" +
+    '<p class="adm-card-note">' + icon("lock", 11) + " " + esc(t("adm.meta_note2")) + "</p>" +
+  "</section>";
+}
+
 function adminSettingsHTML() {
   const rows = [["start", "adm.plan_start"], ["business", "adm.plan_business"], ["pro", "adm.plan_pro"]].map((p) =>
     '<div class="adm-price-row"><b>' + esc(t(p[1])) + "</b>" +
@@ -26062,6 +26489,7 @@ function adminSettingsHTML() {
     "</section>" +
     adminCardSectionHTML() +
     adminAiKeysHTML() +
+    adminMetaAppHTML() +
     (admCardHTML().mode === "auto" || (tgAutoState("platform").data || {}).connected
       ? tgAutoCardHTML("platform", "adm")
       : "") +
@@ -26183,6 +26611,16 @@ async function ecoFetchPage(page) {
 }
 
 function ecoAfterRender() {
+  /* Meta'dan qaytish xabari (?meta_connected=1) — bir marta ko'rsatiladi */
+  if (typeof conMetaNotice === "function") {
+    try { conMetaNotice(); } catch (e) {}
+  }
+  if (ui.authed) {
+    /* Integratsiyalar: Instagram + Facebook holati serverdan (parolsiz OAuth) */
+    if (ui.page === "connectors" && typeof conMetaLoad === "function") {
+      try { conMetaLoad(false); } catch (e) {}
+    }
+  }
   if (!ui.authed || !ecoLive()) return;
   if (["growth", "market", "accountant"].indexOf(ui.page) >= 0 && !ECO.ready[ui.page]) {
     ecoFetchPage(ui.page);
@@ -26541,6 +26979,10 @@ function ecoImagePicked(e) {
 async function ecoAct(act, el) {
   const id = el && el.getAttribute("data-id");
   try {
+    if (act && act.indexOf("eco_meta_") === 0 && typeof conMetaAct === "function") {
+      await conMetaAct(act, el);
+      return;
+    }
     if (act === "eco_ig_connect") {
       const res = await apiFetch("/api/v1/instagram/connect", { body: {} });
       if (res && res.authorize_url) location.href = res.authorize_url;
@@ -33824,6 +34266,8 @@ function onClick(e) {
     case "adm_card_save": admCardSave(); break;
     case "adm_ai_save": admAiSave(); break;
     case "adm_ai_clear": admAiClear(el.getAttribute("data-provider")); break;
+    case "adm_meta_save": admMetaSave(); break;
+    case "adm_meta_clear": admMetaClear(el.getAttribute("data-field") || "all"); break;
     case "adm_card_edit": ui.admin.cardEdit = true; ui.admin.cardSaving = false; render(); break;
     case "adm_card_cancel": ui.admin.cardEdit = false; render(); break;
     case "card_copy": {
@@ -34646,6 +35090,57 @@ async function admAiSave() {
     render();
   }
 }
+
+/* Super-Admin: Meta App ID / Secret — Meta'da tekshiriladi va shifrlanadi. */
+async function admMetaSave() {
+  if (ui.admin.metaSaving) return;
+  const draft = ui.admin.metaDraft || {};
+  const appId = String(draft.appId || "").trim();
+  const secret = String(draft.appSecret || "").trim();
+  const verify = String(draft.verify || "").trim();
+  if (appId && !/^[0-9]{5,32}$/.test(appId)) { toast(t("adm.meta_bad"), "err"); return; }
+  ui.admin.metaSaving = true;
+  ui.admin.metaErr = "";
+  render();
+  try {
+    const body = {};
+    if (appId) body.app_id = appId;
+    if (secret) body.app_secret = secret;
+    if (verify) body.verify_token = verify;
+    const out = await svxAdminSetMetaApp(body);
+    ui.admin.metaApp = (out && out.status) || null;
+    ui.admin.metaDraft = { appId: "", appSecret: "", verify: "" };
+    ui.admin.metaSaving = false;
+    /* Instagram/Facebook kartasi keyingi ochilishda yangi holatni olsin */
+    if (typeof CON_META !== "undefined") CON_META.ready = false;
+    if (out && out.verified === false) toast(t("adm.meta_saved") + " — " + (out.message || ""), "warn");
+    else toast(t("adm.meta_saved"));
+    render();
+  } catch (e) {
+    ui.admin.metaSaving = false;
+    ui.admin.metaErr = (e && e.message) || String(e);
+    toast(t("adm.meta_fail", { msg: ui.admin.metaErr }), "err");
+    render();
+  }
+}
+async function admMetaClear(field) {
+  if (ui.admin.metaSaving) return;
+  ui.admin.metaSaving = true;
+  ui.admin.metaErr = "";
+  render();
+  try {
+    const out = await svxAdminClearMetaApp(field || "all");
+    ui.admin.metaApp = (out && out.status) || null;
+    ui.admin.metaSaving = false;
+    if (typeof CON_META !== "undefined") CON_META.ready = false;
+    toast(t("adm.meta_removed"));
+    render();
+  } catch (e) {
+    ui.admin.metaSaving = false;
+    ui.admin.metaErr = (e && e.message) || String(e);
+    render();
+  }
+}
 async function admAiClear(provider) {
   if (!provider || ui.admin.aiSaving) return;
   ui.admin.aiSaving = true;
@@ -34669,6 +35164,13 @@ function onInput(e) {
   if (el.id === "adm-ai-key") {
     /* kalit yozilayotganda qoralamada saqlanadi — render uni o'chirib yubormasin */
     ui.admin.aiDraft = String(el.value || "");
+    return;
+  }
+  if (el.id === "adm-meta-appid" || el.id === "adm-meta-secret" || el.id === "adm-meta-verify") {
+    const d = ui.admin.metaDraft || (ui.admin.metaDraft = { appId: "", appSecret: "", verify: "" });
+    if (el.id === "adm-meta-appid") d.appId = String(el.value || "");
+    else if (el.id === "adm-meta-secret") d.appSecret = String(el.value || "");
+    else d.verify = String(el.value || "");
     return;
   }
   if (el.id === "aia-input") {
