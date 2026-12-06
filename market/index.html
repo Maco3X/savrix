@@ -246,6 +246,125 @@ img{display:block;max-width:100%}
 .pstock.low{color:#4b5563}
 .pstock.out{color:#b91c1c}
 
+/* ---------- do'kon sahifasi (2026-12-06) ---------- */
+#sh-store{background:var(--bg)}
+.sprof{background:var(--bg)}
+.sskel .sk{background:linear-gradient(90deg,#e9ebef,#f3f4f6,#e9ebef);border-radius:10px}
+.scover{position:relative;height:172px;overflow:hidden;background:var(--banner-grad)}
+.scover img{width:100%;height:100%;object-fit:cover;display:block}
+.scover:not(.has) .scover-fade{display:none}
+.scover-def{height:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;
+  padding:0 18px 30px;position:relative;z-index:2;background:
+    radial-gradient(90% 70% at 84% 8%,rgba(255,255,255,.16),transparent 62%),
+    linear-gradient(158deg,#0f1115 0%,#22272e 46%,#3b424b 68%,#a7aeb8 88%,var(--bg) 100%)}
+.scover-def b{color:#fff;font-size:13px;font-weight:900;letter-spacing:4px;opacity:.92}
+.scover-def span{color:rgba(255,255,255,.66);font-size:12px;font-weight:600}
+.scover-def b,.scover-def span{text-shadow:0 1px 10px rgba(15,17,21,.35)}
+.scover-fade{position:absolute;inset:auto 0 0 0;height:40%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(243,244,246,0) 0%,rgba(243,244,246,.16) 54%,rgba(243,244,246,.82) 100%)}
+.shead{display:flex;align-items:flex-end;gap:12px;padding:0 16px;margin-top:-40px;position:relative;z-index:2}
+.shead .sinfo{flex:1;min-width:0;padding-bottom:6px}
+.sname{display:flex;align-items:center;gap:6px;font-size:21px;font-weight:800;letter-spacing:-.6px;color:var(--navy);
+  line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sname .vbadge{width:18px;height:18px;flex:0 0 18px}
+.sslug{font-size:12px;font-weight:600;color:var(--muted);margin-top:3px}
+.savatar{width:78px;height:78px;border-radius:50%;flex:0 0 78px;overflow:hidden;position:relative;
+  border:3px solid #fff;box-shadow:0 10px 24px -14px rgba(15,17,21,.7);
+  background:linear-gradient(135deg,#4b5563,#0f1115);display:grid;place-items:center;color:#fff;
+  font-weight:800;font-size:25px;letter-spacing:-1px}
+.savatar img{width:100%;height:100%;object-fit:cover}
+.sstats{display:flex;gap:16px;padding:14px 16px 0;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.sstats b{color:var(--navy);font-weight:800;font-size:13.5px}
+.sstats .srate{color:var(--navy);font-weight:700}
+.sstats .srate b{color:var(--navy)}
+.sstats .srate i{font-style:normal;color:var(--muted);font-weight:600;font-size:11px}
+.sbio{padding:10px 16px 0;font-size:12.5px;line-height:1.6;color:#374151;white-space:pre-wrap;word-break:break-word}
+.slinks{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px 0}
+.slink{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:#fff;
+  border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--navy);max-width:100%}
+.slink:active{background:#f3f4f6}
+.slink svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 13px}
+.slink span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sacts{display:flex;gap:8px;padding:16px 16px 2px}
+.fbtn{flex:1;height:44px;border-radius:13px;background:var(--acc);color:#fff;font-size:13.5px;font-weight:800;
+  letter-spacing:-.2px;box-shadow:0 12px 24px -16px rgba(15,17,21,.9)}
+.fbtn:active{background:var(--mint-d)}
+.fbtn.on{background:#fff;color:var(--acc);border:1.5px solid var(--line);box-shadow:none}
+.ebtn{height:44px;padding:0 14px;border-radius:13px;border:1.5px solid var(--line);background:#fff;
+  font-size:12.5px;font-weight:800;color:var(--navy);display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}
+.ebtn:active{background:#f3f4f6}
+.ebtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ebtn.v svg{stroke:var(--acc)}
+.sgridhead{display:flex;align-items:baseline;justify-content:space-between;padding:20px 16px 8px}
+.sgridhead b{font-size:13.5px;font-weight:800;color:var(--navy);letter-spacing:-.2px}
+.sgridhead span{font-size:11.5px;color:var(--muted);font-weight:600}
+.saddwrap{padding:0 14px 8px}
+.sadd{width:100%;height:42px;border-radius:12px;border:1.5px dashed var(--line);background:#fff;color:var(--navy);
+  font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px}
+.sadd svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round}
+.pedit{position:absolute;top:5px;left:5px;width:27px;height:27px;border-radius:8px;background:rgba(15,17,21,.82);
+  color:#fff;display:grid;place-items:center;z-index:4}
+.pedit svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- tahrirlash formalari ---------- */
+#sh-store-edit .sh-body,#sh-prod-edit .sh-body,#sh-verified .sh-body{background:var(--bg)}
+.edsec{padding:14px 16px 0}
+.edlabel{display:block;font-size:11.5px;font-weight:800;color:var(--navy);margin-bottom:7px;letter-spacing:.1px}
+.edin{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;
+  font-size:13.5px;color:var(--ink);resize:vertical;line-height:1.45}
+.edin:focus{border-color:var(--acc-l);background:#fff}
+.edhint{font-size:10.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.ederr{min-height:16px;padding:8px 16px 0;font-size:11.5px;color:#b91c1c;font-weight:700}
+.banneredit{position:relative;width:100%;height:132px;border-radius:14px;overflow:hidden;background:#fff;
+  border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:12px;font-weight:700}
+.banneredit img{width:100%;height:100%;object-fit:cover}
+.banneredit .cam{position:absolute;right:9px;bottom:9px;width:30px;height:30px;border-radius:50%;background:rgba(15,17,21,.85);
+  color:#fff;display:grid;place-items:center;font-style:normal}
+.banneredit .cam svg,.logoedit .cam svg,.prodeditimg .cam svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.logoed{align-items:center}
+.logoedit{position:relative;width:86px;height:86px;border-radius:50%;overflow:visible;background:linear-gradient(135deg,#4b5563,#0f1115);
+  display:grid;place-items:center;color:#fff;font-weight:800;font-size:26px;border:2px solid #fff;box-shadow:0 8px 20px -14px rgba(15,17,21,.7)}
+.logoedit img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.logoedit .cam{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:var(--acc);
+  color:#fff;display:grid;place-items:center;font-style:normal;border:2px solid var(--bg)}
+.lrow{display:flex;gap:7px;margin-bottom:8px}
+.lrow .llabel{flex:0 0 34%;background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:11px 11px;font-size:12.5px}
+.lrow .lurl{flex:1;min-width:0;background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:11px 11px;font-size:12.5px}
+.prodeditimg{position:relative;width:110px;height:110px;border-radius:16px;overflow:hidden;background:#fff;
+  border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:11px;font-weight:700}
+.prodeditimg img{width:100%;height:100%;object-fit:cover}
+.prodeditimg .cam{position:absolute;right:6px;bottom:6px;width:28px;height:28px;border-radius:50%;background:rgba(15,17,21,.85);
+  color:#fff;display:grid;place-items:center;font-style:normal}
+.vistoggle{display:flex;gap:8px}
+.visopt{flex:1;height:40px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-size:12.5px;font-weight:800;color:var(--muted)}
+.visopt.on{border-color:var(--acc);color:var(--navy);box-shadow:0 0 0 1px var(--acc)}
+.sh-foot .cbtn{width:100%}
+
+/* ---------- Verified ---------- */
+.vhero{display:flex;gap:12px;align-items:center;margin:16px 16px 0;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.vhero svg{width:34px;height:34px;flex:0 0 34px;fill:none;stroke:#9ca3af;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vhero.on svg{stroke:var(--acc);fill:var(--acc)}
+.vhero b{display:block;font-size:13.5px;font-weight:800;color:var(--navy);margin-bottom:3px}
+.vhero span{font-size:11px;color:var(--muted);line-height:1.5}
+.vuntil{margin:10px 16px 0;font-size:11px;font-weight:700;color:#0e8a4f}
+.vmrow{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:7px}
+.vmrow .vmi{width:20px;height:20px;flex:0 0 20px;display:grid;place-items:center;border-radius:50%;background:#f3f4f6}
+.vmrow .vmi svg{width:13px;height:13px;fill:none;stroke:#9ca3af;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.vmrow.ok .vmi{background:var(--acc)}
+.vmrow.ok .vmi svg{stroke:#fff}
+.vmrow .vml{flex:1;min-width:0;font-size:12px;color:#374151;font-weight:600}
+.vmrow b{font-size:12px;font-weight:800;color:var(--navy);white-space:nowrap}
+.vmrow.ok b{color:#0e8a4f}
+.vbuy{margin:14px 16px 0;padding:14px;border-radius:16px;background:#0f1115;color:#fff}
+.vbuy b{display:block;font-size:13.5px;font-weight:800;margin-bottom:4px}
+.vbuy span{font-size:11px;line-height:1.5;color:rgba(255,255,255,.72)}
+.vbuy .cbtn{margin-top:12px;background:#fff;color:#0f1115;box-shadow:none}
+.vpaybox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.vpaybox > div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:12px;color:var(--muted)}
+.vpaybox > div b{color:var(--navy);font-weight:800;font-size:12.5px;text-align:right;word-break:break-all}
+.vpaybox .vpaynote{display:block;font-size:10.5px;color:var(--muted);line-height:1.5;padding-top:6px;border-top:1px solid var(--line2);margin-top:4px}
+#sh-verified .cbtn{width:calc(100% - 32px);margin:14px 16px 0}
+
 /* ---------- empty / error / skeleton ---------- */
 .empty{padding:56px 28px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
 .empty .e{font-size:0;display:block;margin-bottom:12px;line-height:0}
@@ -1222,6 +1341,44 @@ img{display:block;max-width:100%}
     <div class="sh-body" id="list-body"></div>
   </div>
 
+  <!-- ================= STORE SHEET (do'kon sahifasi) ================= -->
+  <div class="sheet" id="sh-store" aria-hidden="true">
+    <div class="sh-head">
+      <button class="round" data-act="close-sheet" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="t" id="store-title">Do'kon</div>
+    </div>
+    <div class="sh-body" id="store-body"></div>
+  </div>
+
+  <!-- ================= STORE EDIT SHEET ================= -->
+  <div class="sheet" id="sh-store-edit" aria-hidden="true">
+    <div class="sh-head">
+      <button class="round" data-act="close-sheet" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="t" id="store-edit-title">Do'konni tahrirlash</div>
+    </div>
+    <div class="sh-body" id="store-edit-body"></div>
+    <div class="sh-foot"><button class="cbtn" data-act="store-save">Saqlash</button></div>
+  </div>
+
+  <!-- ================= PRODUCT EDIT SHEET ================= -->
+  <div class="sheet" id="sh-prod-edit" aria-hidden="true">
+    <div class="sh-head">
+      <button class="round" data-act="close-sheet" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="t" id="prod-edit-title">Mahsulot</div>
+    </div>
+    <div class="sh-body" id="prod-edit-body"></div>
+    <div class="sh-foot"><button class="cbtn" data-act="store-save-product">Saqlash</button></div>
+  </div>
+
+  <!-- ================= VERIFIED SHEET ================= -->
+  <div class="sheet" id="sh-verified" aria-hidden="true">
+    <div class="sh-head">
+      <button class="round" data-act="close-sheet" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="t">SAVRIX Verified</div>
+    </div>
+    <div class="sh-body" id="verified-body"></div>
+  </div>
+
   <!-- ================= SETTINGS SHEET ================= -->
   <div class="sheet" id="sh-settings" aria-hidden="true">
     <div class="sh-head">
@@ -1279,6 +1436,9 @@ img{display:block;max-width:100%}
     <svg viewBox="0 0 24 24"><path d="M20.6 13.4 12 22l-8.6-8.6a4.9 4.9 0 0 1 6.9-6.9l1.7 1.7 1.7-1.7a4.9 4.9 0 0 1 6.9 6.9Z"/></svg>
     <span id="fav-pop-txt">Sevimlilarga qo'shildi</span>
   </div>
+  <input type="file" id="store-banner-file" accept="image/*" hidden />
+  <input type="file" id="store-logo-file" accept="image/*" hidden />
+  <input type="file" id="store-prod-file" accept="image/*" hidden />
   <input type="file" id="img-file" accept="image/*" hidden />
 </div>
 
@@ -1725,6 +1885,115 @@ let LANG = (function(){
   const code = String((navigator.language || "uz").slice(0, 2)).toLowerCase();
   return LANGS.indexOf(code) > -1 ? code : "uz";
 })();
+/* ---- Do'kon sahifasi matnlari (2026-12-06) ---- */
+Object.assign(DICT.uz, {
+  "store.statProducts": "Mahsulot", "store.statFollowers": "Obunachi", "store.statOrders": "Buyurtma",
+  "store.follow": "Obuna bo'lish", "store.following": "Obunadasiz ✓",
+  "store.share": "Ulashish", "store.shareCopied": "Havola nusxalandi",
+  "store.editProfile": "Profilni tahrirlash", "store.products": "Mahsulotlar",
+  "store.addProduct": "Mahsulot qo'shish", "store.emptyOwner": "Birinchi mahsulotingizni qo'shing — do'koningiz shu zahoti ochiladi.",
+  "store.soldN": "{n} ta sotilgan",
+  "store.editProduct": "Mahsulotni tahrirlash", "store.newProduct": "Yangi mahsulot",
+  "store.productName": "Mahsulot nomi", "store.price": "Narx", "store.stock": "Ombordagi soni",
+  "store.stockHint": "Son o'zgarsa, ombor harakati sifatida yoziladi.", "store.desc": "Tavsif",
+  "store.visibility": "Do'konda ko'rinishi", "store.active": "Sotuvda", "store.draft": "Yashirin",
+  "store.banner": "Banner (yuqoridagi katta rasm)", "store.logo": "Logotip",
+  "store.logoHint": "Yumaloq logotip — do'kon nomining o'ng tomonida chiqadi.",
+  "store.name": "Do'kon nomi", "store.bio": "Bio", "store.bioPh": "Do'koningiz haqida qisqa yozing…",
+  "store.links": "Havolalar (3 tagacha)", "store.linksHint": "Masalan: Admin, Telegram do'koni, Instagram.",
+  "store.linkLabelPh": "Nomi", "store.pickBanner": "Banner yuklash", "store.pickPhoto": "Rasm yuklash",
+  "store.save": "Saqlash", "store.saving": "Saqlanmoqda…", "store.saved": "Saqlandi",
+  "store.needName": "Mahsulot nomini kiriting.", "store.needPrice": "Narxni kiriting.",
+  "store.imageFailed": "Rasmni o'qib bo'lmadi — boshqa rasm tanlang.",
+  "store.verifiedOn": "Tasdiqlangan do'kon", "store.verifiedOff": "Tasdiqlanmagan do'kon",
+  "store.verifiedSub": "Nom yonidagi belgi xaridorda ishonch uyg'otadi.",
+  "store.verifiedUntil": "Amal qiladi: {d} gacha",
+  "store.freeTitle": "Bepul Verified shartlari", "store.mProducts": "Mahsulotlar",
+  "store.mSold": "Oxirgi 30 kun sotuvi", "store.mRating": "O'rtacha reyting", "store.mFollowers": "Obunachilar",
+  "store.buyTitle": "Verified belgisini sotib olish",
+  "store.buyNote": "Oyiga {p} so'm — 30 kun amal qiladi, tarif to'lovi kabi.",
+  "store.buyBtn": "{p} so'm/oyga olish",
+  "store.payTitle": "To'lov ko'rsatmasi", "store.payAmount": "Summa", "store.payCard": "Karta",
+  "store.payHolder": "Karta egasi", "store.payNote": "Aynan shu summani o'tkazing — {m} daqiqa amal qiladi. To'lagach «To'ladim» ni bosing.",
+  "store.paidBtn": "To'ladim", "store.paidSent": "To'lov tekshiruvga yuborildi",
+  "store.payReady": "Ko'rsatma tayyor ✓"
+});
+Object.assign(DICT.ru, {
+  "store.statProducts": "Товары", "store.statFollowers": "Подписчики", "store.statOrders": "Заказы",
+  "store.follow": "Подписаться", "store.following": "Вы подписаны ✓",
+  "store.share": "Поделиться", "store.shareCopied": "Ссылка скопирована",
+  "store.editProfile": "Редактировать профиль", "store.products": "Товары",
+  "store.addProduct": "Добавить товар", "store.emptyOwner": "Добавьте первый товар — и магазин сразу откроется.",
+  "store.soldN": "продано {n}",
+  "store.editProduct": "Редактировать товар", "store.newProduct": "Новый товар",
+  "store.productName": "Название", "store.price": "Цена", "store.stock": "Количество на складе",
+  "store.stockHint": "Изменение количества сохраняется как движение склада.", "store.desc": "Описание",
+  "store.visibility": "Видимость в магазине", "store.active": "В продаже", "store.draft": "Скрыт",
+  "store.banner": "Баннер (верхнее фото)", "store.logo": "Логотип",
+  "store.logoHint": "Круглый логотип показывается справа от названия.",
+  "store.name": "Название магазина", "store.bio": "Био", "store.bioPh": "Коротко о вашем магазине…",
+  "store.links": "Ссылки (до 3)", "store.linksHint": "Например: Админ, Telegram-магазин, Instagram.",
+  "store.linkLabelPh": "Название", "store.pickBanner": "Загрузить баннер", "store.pickPhoto": "Загрузить фото",
+  "store.save": "Сохранить", "store.saving": "Сохранение…", "store.saved": "Сохранено",
+  "store.needName": "Введите название товара.", "store.needPrice": "Введите цену.",
+  "store.imageFailed": "Не удалось прочитать фото — выберите другое.",
+  "store.verifiedOn": "Проверенный магазин", "store.verifiedOff": "Магазин не проверен",
+  "store.verifiedSub": "Значок рядом с названием повышает доверие покупателей.",
+  "store.verifiedUntil": "Действует до {d}",
+  "store.freeTitle": "Условия бесплатного Verified", "store.mProducts": "Товары",
+  "store.mSold": "Продажи за 30 дней", "store.mRating": "Средний рейтинг", "store.mFollowers": "Подписчики",
+  "store.buyTitle": "Купить значок Verified",
+  "store.buyNote": "{p} сум в месяц — на 30 дней, как оплата тарифа.",
+  "store.buyBtn": "Получить за {p} сум/мес",
+  "store.payTitle": "Инструкция по оплате", "store.payAmount": "Сумма", "store.payCard": "Карта",
+  "store.payHolder": "Владелец карты", "store.payNote": "Переведите ровно эту сумму — действует {m} мин. После оплаты нажмите «Я оплатил».",
+  "store.paidBtn": "Я оплатил", "store.paidSent": "Платёж отправлен на проверку",
+  "store.payReady": "Инструкция готова ✓"
+});
+Object.assign(DICT.en, {
+  "store.statProducts": "Products", "store.statFollowers": "Followers", "store.statOrders": "Orders",
+  "store.follow": "Follow", "store.following": "Following ✓",
+  "store.share": "Share", "store.shareCopied": "Link copied",
+  "store.editProfile": "Edit profile", "store.products": "Products",
+  "store.addProduct": "Add product", "store.emptyOwner": "Add your first product — your shop opens right away.",
+  "store.soldN": "{n} sold",
+  "store.editProduct": "Edit product", "store.newProduct": "New product",
+  "store.productName": "Product name", "store.price": "Price", "store.stock": "Stock",
+  "store.stockHint": "A stock change is saved as an inventory movement.", "store.desc": "Description",
+  "store.visibility": "Visible in the shop", "store.active": "On sale", "store.draft": "Hidden",
+  "store.banner": "Banner (top cover)", "store.logo": "Logo",
+  "store.logoHint": "The round logo appears on the right of the name.",
+  "store.name": "Store name", "store.bio": "Bio", "store.bioPh": "A short line about your shop…",
+  "store.links": "Links (up to 3)", "store.linksHint": "For example: Admin, Telegram shop, Instagram.",
+  "store.linkLabelPh": "Label", "store.pickBanner": "Upload banner", "store.pickPhoto": "Upload photo",
+  "store.save": "Save", "store.saving": "Saving…", "store.saved": "Saved",
+  "store.needName": "Enter the product name.", "store.needPrice": "Enter the price.",
+  "store.imageFailed": "Could not read the image — pick another one.",
+  "store.verifiedOn": "Verified store", "store.verifiedOff": "Not verified",
+  "store.verifiedSub": "The badge next to the name builds buyer trust.",
+  "store.verifiedUntil": "Valid until {d}",
+  "store.freeTitle": "Free Verified requirements", "store.mProducts": "Products",
+  "store.mSold": "Sales in 30 days", "store.mRating": "Average rating", "store.mFollowers": "Followers",
+  "store.buyTitle": "Buy the Verified badge",
+  "store.buyNote": "{p} UZS per month — valid 30 days, like a plan payment.",
+  "store.buyBtn": "Get it for {p} UZS/mo",
+  "store.payTitle": "Payment instruction", "store.payAmount": "Amount", "store.payCard": "Card",
+  "store.payHolder": "Card holder", "store.payNote": "Transfer exactly this amount — valid for {m} min. Then press «I paid».",
+  "store.paidBtn": "I paid", "store.paidSent": "Payment sent for review",
+  "store.payReady": "Instruction ready ✓"
+});
+function shareStore(){
+  const pg = ST.page;
+  if (!pg || !pg.store) return;
+  const url = storeShareUrl(pg.store.slug || ST.slug);
+  const title = pg.store.name || "SAVRIX";
+  try{
+    if (navigator.share){ navigator.share({ title: title, text: title, url: url }); return; }
+  }catch(e){}
+  try{ navigator.clipboard.writeText(url); toast(t("store.shareCopied")); }
+  catch(e){ toast(url); }
+}
+
 function t(key, vars){
   const d = DICT[LANG] || DICT.uz;
   let s = d[key] != null ? d[key] : (DICT.uz[key] != null ? DICT.uz[key] : key);
@@ -1805,6 +2074,9 @@ function searchProducts(params){
 
 /* ---------------------------- state ---------------------------- */
 const S = {
+  auth: { token: null, stores: [], storeCode: null, user: null },
+  stores: [],
+
   view: "home",
   cats: [],
   all: [],
@@ -2127,6 +2399,11 @@ const IC = {
   new: '<svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>',
   coin: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M9.5 10h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></svg>',
   info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>',
+  pencil: '<svg viewBox="0 0 24 24"><path d="m4 20 4.4-1 10.1-10.1a2.1 2.1 0 0 0-3-3L5.4 16 4 20Z"/><path d="m14.4 6.6 3 3"/></svg>',
+  badge: '<svg viewBox="0 0 24 24"><path d="M12 2.2l2.5 1.9 3.1-.3 1 3 2.7 1.6-1.1 3 1.1 3-2.7 1.6-1 3-3.1-.3L12 21.8l-2.5-1.9-3.1.3-1-3L2.7 14l1.1-3-1.1-3 2.7-1.6 1-3 3.1.3z"/><path d="m8.4 12.2 2.3 2.3 4.7-4.9"/></svg>',
+  link: '<svg viewBox="0 0 24 24"><path d="M10 13.5a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+  plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  camera: '<svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.2"/></svg>',
   warn: '<svg viewBox="0 0 24 24"><path d="M12 3 2.5 20h19Z"/><path d="M12 9v5M12 17h.01"/></svg>',
   check: '<svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>',
   shop: '<svg viewBox="0 0 24 24"><path d="M4 9h16v11H4Z"/><path d="M3 9l2-5h14l2 5"/><path d="M9 20v-6h6v6"/></svg>',
@@ -2234,6 +2511,9 @@ function renderQuickBar(){
   ).join("");
 }
 function storeList(){
+  if (S.stores && S.stores.length){
+    return S.stores.map(st => ({ slug: st.slug, name: st.name, count: st.count, img: st.img || "", logo: st.logo || "", verified: !!st.verified }));
+  }
   const map = {};
   S.all.forEach(p => {
     const k = p.store.slug;
@@ -2241,7 +2521,7 @@ function storeList(){
     map[k].count += 1;
     if (!map[k].img && p.image) map[k].img = p.image;
   });
-  return Object.keys(map).map(k => map[k]).sort((a, b) => b.count - a.count);
+  return Object.keys(map).map(k => map[k]).filter(st => st.count >= 10).sort((a, b) => b.count - a.count);
 }
 function hcardHTML(p){
   const d = discountPct(p);
@@ -2280,8 +2560,8 @@ function renderHomeRows(){
       '<span class="more">' + num(stores.length) + ' ' + esc(t("common.ta")) + '</span></div></div>' +
       '<div class="stores">' + stores.map(st =>
         '<button class="store" data-store="' + esc(st.slug) + '">' +
-          '<div class="sav">' + (st.img ? '<img src="' + esc(st.img) + '" alt="" onerror="this.remove()">' : esc(initials(st.name))) + '</div>' +
-          '<div class="si"><div class="sn">' + esc(st.name) + '</div><div class="sr">' + esc(t("home.storeCount", { n: num(st.count) })) + '</div></div>' +
+          '<div class="sav">' + (st.logo ? '<img src="' + esc(st.logo) + '" alt="" onerror="this.remove()">' : (st.img ? '<img src="' + esc(st.img) + '" alt="" onerror="this.remove()">' : esc(initials(st.name)))) + '</div>' +
+          '<div class="si"><div class="sn">' + esc(st.name) + (st.verified ? verifyBadge() : '') + '</div><div class="sr">' + esc(t("home.storeCount", { n: num(st.count) })) + '</div></div>' +
         '</button>').join("") + '</div>';
   }
   if (S.cats.length && S.all.length){
@@ -4268,6 +4548,21 @@ function handleAction(act, el){
     case "retry-cat": filterHome(el.getAttribute("data-cat")); break;
     case "recent-clear": S.recent = []; saveRecent(); renderRecent(); break;
     case "img-clear": S.img = null; setSearchIdle(); break;
+    case "store-follow": toggleStoreFollow(); break;
+    case "store-share": shareStore(); break;
+    case "store-edit": openStoreEditor(); break;
+    case "store-verified": openVerified(); break;
+    case "store-add-product": openProductEditor(null); break;
+    case "store-pick-banner": pickStoreImage("banner"); break;
+    case "store-pick-logo": pickStoreImage("logo"); break;
+    case "store-pick-prod": pickStoreImage("product"); break;
+    case "store-save": saveStorePage(); break;
+    case "store-save-product": saveProduct(); break;
+    case "store-vis-active": setProductStatus("active"); break;
+    case "store-vis-draft": setProductStatus("draft"); break;
+    case "store-buy-verified": buyVerified(); break;
+    case "store-claim-verified": claimVerified(); break;
+
     case "close-sheet": closeSheet(); break;
     case "settings": openSettings(); break;
     case "addresses-go": openSettings(); break;
@@ -4488,6 +4783,13 @@ document.addEventListener("click", function(e){
   }
   const ordEl = el.closest("[data-order]");
   if (ordEl){ openOrderTracking(ordEl.getAttribute("data-order")); return; }
+  const prodedit = el.closest("[data-prodedit]");
+  if (prodedit){
+    e.stopPropagation();
+    openProductEditor(prodedit.getAttribute("data-prodedit"));
+    return;
+  }
+
   const openEl = el.closest("[data-open]");
   if (openEl){
     const parts = openEl.getAttribute("data-open").split("~");
@@ -4825,6 +5127,552 @@ function initAiFab(){
   }
 }
 
+/* =====================================================================
+   DO'KON SAHIFASI (2026-12-06) — TikTok profili tuzilishida, SAVRIX uslubida
+   tepada banner, tagida chapda nom + @slug, o'ngda yumaloq logotip,
+   statistika, bio + 3 tagacha havola, pastda mahsulotlar.
+   Egasi: banner/logo/nom/bio/havolalarni va mahsulotlarni tahrirlaydi,
+   Verified holatini ko'radi va 50 000 so'mga sotib oladi.
+   Xaridor: faqat ko'radi va obuna bo'ladi.
+   ===================================================================== */
+const ST = { page: null, slug: "", product: null, prodId: null, banner: "", logo: "", prodImg: "", intent: null };
+
+function marketVisitorId(){
+  let v = lsGet("savrix_market_visitor", "");
+  if (!v || String(v).length < 8){
+    v = "v" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    lsSet("savrix_market_visitor", v);
+  }
+  return String(v);
+}
+function marketInitData(){
+  try { return (S.tg && S.tg.initData) || ""; } catch(e){ return ""; }
+}
+function marketAuthHeaders(){
+  const h = {};
+  if (S.auth && S.auth.token) h["Authorization"] = "Bearer " + S.auth.token;
+  if (S.auth && S.auth.storeCode) h["X-Store-Code"] = S.auth.storeCode;
+  const initData = marketInitData();
+  if (initData) h["X-Telegram-Init-Data"] = initData;
+  return h;
+}
+function applyMarketAuth(res){
+  if (!res || !res.access_token) return false;
+  S.auth = S.auth || {};
+  S.auth.token = res.access_token;
+  S.auth.user = res.user || null;
+  S.auth.stores = res.stores || [];
+  S.auth.storeCode = res.active_store || (S.auth.stores[0] && S.auth.stores[0].store_code) || null;
+  return true;
+}
+/* Mini App ichida initData, brauzerda esa sayt sessiyasi (bir xil domen) */
+async function marketAuth(){
+  S.auth = S.auth || { token: null, stores: [], storeCode: null };
+  const initData = marketInitData();
+  if (initData){
+    try{
+      const res = await api("/auth/telegram/webapp-login", {
+        method: "POST",
+        body: JSON.stringify({ init_data: initData })
+      });
+      if (applyMarketAuth(res)) return true;
+    }catch(e){ /* hisob bog'lanmagan — xaridor sifatida davom etadi */ }
+  }
+  try{
+    const tok = localStorage.getItem("asa.svx.token");
+    const code = localStorage.getItem("asa.svx.store");
+    if (tok) S.auth.token = tok;
+    if (code && code !== "null" && code !== "undefined") S.auth.storeCode = code;
+  }catch(e){}
+  return !!S.auth.token;
+}
+function apiAuth(path, opts){
+  const o = Object.assign({}, opts || {});
+  o.headers = Object.assign(marketAuthHeaders(), o.headers || {});
+  return api(path, o);
+}
+
+/* ---------------------------- havolalar ---------------------------- */
+function deepLinkStore(){
+  try{
+    const qp = new URLSearchParams(location.search);
+    const direct = String(qp.get("store") || "").trim();
+    if (direct) return direct;
+    const m = String(location.hash || "").match(/^#\/?(?:s|store)\/([A-Za-z0-9._-]+)/);
+    if (m) return m[1];
+    const tg = S.tg;
+    const sp = String(
+      (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) ||
+      qp.get("tgWebAppStartParam") || ""
+    );
+    if (sp.indexOf("store_") === 0) return sp.slice(6);
+    if (sp.indexOf("s_") === 0) return sp.slice(2);
+  }catch(e){}
+  return "";
+}
+function storeShareUrl(slug){
+  const base = String(location.origin || "https://savrix.uz");
+  return base + "/market/?store=" + encodeURIComponent(slug || "");
+}
+
+/* ---------------------------- kichik qismlar ---------------------------- */
+function verifyBadge(){
+  return '<svg class="vbadge" viewBox="0 0 24 24" aria-label="Tasdiqlangan do\'kon" role="img">' +
+    '<title>Tasdiqlangan do\'kon</title>' +
+    '<path d="M12 2.2l2.5 1.9 3.1-.3 1 3 2.7 1.6-1.1 3 1.1 3-2.7 1.6-1 3-3.1-.3L12 21.8l-2.5-1.9-3.1.3-1-3L2.7 14l1.1-3-1.1-3 2.7-1.6 1-3 3.1.3z" fill="#0f1115"/>' +
+    '<path d="m8.4 12.2 2.3 2.3 4.7-4.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+function storeAvatarHTML(st){
+  const logo = st && st.logo_url;
+  const name = (st && (st.name || st.slug)) || "";
+  if (logo) return '<div class="savatar"><img src="' + esc(logo) + '" alt="" onerror="this.remove()"></div>';
+  return '<div class="savatar"><span>' + esc(initials(name)) + '</span></div>';
+}
+function numOr0(v){ const n = Number(v); return isFinite(n) ? n : 0; }
+
+/* ---------------------------- do'kon sahifasi ---------------------------- */
+async function openStore(slug){
+  if (!slug) return;
+  ST.slug = String(slug);
+  ST.page = null;
+  S.list = "store:" + slug;
+  const cachedItems = S.all.filter(p => p.store && p.store.slug === slug);
+  const cachedName = (cachedItems[0] && cachedItems[0].store.name) || slug;
+  $("store-title").textContent = cachedName;
+  $("store-body").innerHTML = '<div class="sskel"><div class="sk" style="height:168px;border-radius:0"></div>' +
+    '<div class="sk" style="height:74px;width:74px;border-radius:50%;margin:-38px 0 0 16px"></div>' +
+    '<div class="sk" style="height:14px;width:45%;margin:16px"></div>' +
+    '<div class="sk" style="height:12px;width:65%;margin:10px 16px"></div></div>';
+  openSheet("sh-store");
+  await marketAuth();
+  try{
+    const q = "?visitor=" + encodeURIComponent(marketVisitorId());
+    const pg = await apiAuth("/public/stores/" + encodeURIComponent(slug) + q);
+    if (ST.slug !== String(slug) || openSheetId !== "sh-store") return;
+    ST.page = pg;
+    addIndexAll((pg.items || []).map(it => Object.assign({}, it, { store: it.store || pg.store })));
+    renderStorePage();
+  }catch(err){
+    if (ST.slug !== String(slug)) return;
+    $("store-body").innerHTML = '<div class="errbox" style="margin:16px"><b>' + esc(err.message) + '</b></div>';
+  }
+}
+
+function storeProductCard(p){
+  const d = discountPct(p);
+  const key = (p.store && p.store.slug ? p.store.slug : ST.slug) + "~" + p.id;
+  const stockTxt = p.availability === "out" ? t("prod.out") : (p.availability === "low" ? t("prod.low") : "");
+  const owner = !!(ST.page && ST.page.viewer && ST.page.viewer.is_owner);
+  return '<article class="pcard" data-open="' + esc(key) + '">' +
+    '<div class="pimg">' + imgTag(p.image) +
+      (d ? '<span class="disc">-' + d + '%</span>' : '') +
+      (owner ? '<button class="pedit" data-prodedit="' + esc(String(p.id)) + '" aria-label="' + esc(t("store.editProduct")) + '">' + IC.pencil + '</button>' : '') +
+      '<button class="fav' + (isFav(p.store ? p.store.slug : ST.slug, p.id) ? " on" : "") + '" data-favbtn="' + esc(key) + '" aria-label="' + esc(t("prof.fav")) + '">' +
+        '<svg viewBox="0 0 24 24"><path d="M20.6 13.4 12 22l-8.6-8.6a4.9 4.9 0 0 1 6.9-6.9l1.7 1.7 1.7-1.7a4.9 4.9 0 0 1 6.9 6.9Z"/></svg></button>' +
+      (owner ? '' : '<button class="addbtn" data-add="' + esc(key) + '" style="bottom:8px" aria-label="' + esc(t("prod.add")) + '">' + IC.cart + '</button>') +
+    '</div>' +
+    '<div class="pinfo">' +
+      '<div class="pname">' + esc(p.name) + '</div>' +
+      '<div class="pmeta">' +
+        ((p.rating_count > 0)
+          ? '<span class="st">★</span><span>' + Number(p.rating_avg || 0).toFixed(1) + '</span><span>(' + num(p.rating_count) + ')</span>'
+          : '<span>' + esc(tiny(p.sold_count ? t("store.soldN", { n: num(p.sold_count) }) : "", 18)) + '</span>') +
+      '</div>' +
+      '<div class="pline"><span class="pprice">' + esc(money(p.price, p.currency)) + '</span>' +
+        (p.old_price ? '<span class="pold">' + esc(money(p.old_price, p.currency)) + '</span>' : '') + '</div>' +
+      (stockTxt ? '<div class="pstock ' + (p.availability === "out" ? "out" : "low") + '">' + esc(stockTxt) + '</div>' : '') +
+    '</div></article>';
+}
+
+function renderStorePage(){
+  const pg = ST.page;
+  if (!pg) return;
+  const st = pg.store || {};
+  const stats = pg.stats || {};
+  const owner = !!(pg.viewer && pg.viewer.is_owner);
+  const slug = st.slug || ST.slug;
+  const info = st.verified_info || {};
+  const bio = String(st.bio || "").trim();
+  const links = Array.isArray(st.bio_links) ? st.bio_links.slice(0, 3) : [];
+
+  $("store-title").textContent = st.name || ("@" + slug);
+
+  let h = '<div class="sprof">';
+  h += '<div class="scover' + (st.banner_url ? " has" : "") + '">' +
+      (st.banner_url
+        ? '<img src="' + esc(st.banner_url) + '" alt="" onerror="this.remove()">'
+        : '<div class="scover-def"><b>SAVRIX</b><span>' + esc(st.name || slug) + '</span></div>') +
+      '<div class="scover-fade"></div>' +
+    '</div>';
+
+  h += '<div class="shead"><div class="sinfo">' +
+      '<div class="sname">' + esc(st.name || slug) + (st.verified ? verifyBadge() : '') + '</div>' +
+      '<div class="sslug">@' + esc(slug) + '</div>' +
+    '</div>' + storeAvatarHTML(st) + '</div>';
+
+  h += '<div class="sstats">' +
+      '<span><b>' + num(numOr0(stats.products)) + '</b> ' + esc(t("store.statProducts")) + '</span>' +
+      '<span><b>' + num(numOr0(stats.followers != null ? stats.followers : st.followers)) + '</b> ' + esc(t("store.statFollowers")) + '</span>' +
+      (numOr0(stats.orders) > 0 ? '<span><b>' + num(numOr0(stats.orders)) + '</b> ' + esc(t("store.statOrders")) + '</span>' : '') +
+      (numOr0(stats.reviews) > 0 ? '<span class="srate">★ <b>' + Number(stats.rating || 0).toFixed(1) + '</b> <i>(' + num(numOr0(stats.reviews)) + ')</i></span>' : '') +
+    '</div>';
+
+  if (bio) h += '<div class="sbio">' + esc(bio) + '</div>';
+
+  if (links.length){
+    h += '<div class="slinks">' + links.map(l =>
+      '<a class="slink" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1-1"/></svg>' +
+        '<span>' + esc(l.label || linkLabel(l.url)) + '</span></a>').join("") +
+    '</div>';
+  }
+
+  h += '<div class="sacts">';
+  if (owner){
+    h += '<button class="ebtn" data-act="store-edit">' + IC.pencil + '<span>' + esc(t("store.editProfile")) + '</span></button>';
+    h += '<button class="ebtn v" data-act="store-verified">' + (st.verified ? IC.check : IC.badge) + '<span>Verified</span></button>';
+  } else {
+    h += '<button class="fbtn' + (st.following ? " on" : "") + '" data-act="store-follow">' +
+      (st.following ? esc(t("store.following")) : esc(t("store.follow"))) + '</button>';
+    h += '<button class="ebtn" data-act="store-share">' + IC.link + '<span>' + esc(t("store.share")) + '</span></button>';
+  }
+  h += '</div>';
+
+  h += '<div class="sgridhead"><b>' + esc(t("store.products")) + '</b><span>' + num(numOr0(stats.products)) + ' ' + esc(t("common.ta")) + '</span></div>';
+  if (owner){
+    h += '<div class="saddwrap"><button class="sadd" data-act="store-add-product">' + IC.plus + '<span>' + esc(t("store.addProduct")) + '</span></button></div>';
+  }
+  const items = pg.items || [];
+  h += items.length
+    ? '<div class="grid" style="padding:2px 14px 26px">' + items.map(storeProductCard).join("") + '</div>'
+    : '<div class="empty"><span class="e">' + IC.bag + '</span><b>' + esc(t("cat.empty")) + '</b>' +
+      (owner ? '<div style="margin-top:10px">' + esc(t("store.emptyOwner")) + '</div>' : '') + '</div>';
+  h += '</div>';
+  $("store-body").innerHTML = h;
+}
+
+function linkLabel(url){
+  const u = String(url || "");
+  if (/t\.me|telegram/i.test(u)) return "Telegram";
+  if (/instagram/i.test(u)) return "Instagram";
+  if (/admin|savrix/i.test(u)) return "Admin";
+  try { return new URL(u).hostname.replace(/^www\./, ""); } catch(e) { return u; }
+}
+
+async function toggleStoreFollow(){
+  const pg = ST.page;
+  if (!pg || !pg.store) return;
+  const slug = pg.store.slug || ST.slug;
+  try{
+    const res = await api("/public/market/stores/" + encodeURIComponent(slug) + "/follow", {
+      method: "POST",
+      headers: marketInitData() ? { "X-Telegram-Init-Data": marketInitData() } : {},
+      body: JSON.stringify({ visitor_id: marketVisitorId(), follow: !pg.store.following })
+    });
+    pg.store.following = !!res.following;
+    pg.store.followers = numOr0(res.followers);
+    pg.stats = Object.assign({}, pg.stats || {}, { followers: numOr0(res.followers) });
+    renderStorePage();
+    haptic("ok");
+  }catch(err){
+    toast(err.message || t("common.retry"), "err");
+  }
+}
+
+/* ---------------------------- egasi: profil tahriri ---------------------------- */
+function openStoreEditor(){
+  const pg = ST.page;
+  if (!pg || !pg.store) return;
+  const st = pg.store;
+  ST.banner = st.banner_url || "";
+  ST.logo = st.logo_url || "";
+  const links = Array.isArray(st.bio_links) ? st.bio_links : [];
+  const rows = [0, 1, 2].map(i => {
+    const l = links[i] || { label: "", url: "" };
+    return '<div class="lrow"><input class="llabel" data-linklabel="' + i + '" maxlength="32" placeholder="' +
+        esc(t("store.linkLabelPh")) + '" value="' + esc(l.label || "") + '">' +
+      '<input class="lurl" data-linkurl="' + i + '" inputmode="url" maxlength="500" placeholder="https://..." value="' + esc(l.url || "") + '"></div>';
+  }).join("");
+  $("store-edit-body").innerHTML =
+    '<div class="edsec">' +
+      '<div class="edlabel">' + esc(t("store.banner")) + '</div>' +
+      '<button class="banneredit" data-act="store-pick-banner" id="ed-banner">' +
+        (ST.banner ? '<img src="' + esc(ST.banner) + '" alt="">' : '<span>' + esc(t("store.pickBanner")) + '</span>') +
+        '<i class="cam">' + IC.camera + '</i></button>' +
+    '</div>' +
+    '<div class="edsec logoed">' +
+      '<div class="edlabel">' + esc(t("store.logo")) + '</div>' +
+      '<button class="logoedit" data-act="store-pick-logo" id="ed-logo">' +
+        (ST.logo ? '<img src="' + esc(ST.logo) + '" alt="">' : '<span>' + esc(initials(st.name || "")) + '</span>') +
+        '<i class="cam">' + IC.camera + '</i></button>' +
+      '<div class="edhint">' + esc(t("store.logoHint")) + '</div>' +
+    '</div>' +
+    '<div class="edsec"><label class="edlabel" for="ed-name">' + esc(t("store.name")) + '</label>' +
+      '<input class="edin" id="ed-name" maxlength="160" value="' + esc(st.name || "") + '">' +
+      '<div class="edhint">@' + esc(st.slug || ST.slug) + '</div></div>' +
+    '<div class="edsec"><label class="edlabel" for="ed-bio">' + esc(t("store.bio")) + '</label>' +
+      '<textarea class="edin" id="ed-bio" maxlength="300" rows="3" placeholder="' + esc(t("store.bioPh")) + '">' + esc(st.bio || "") + '</textarea>' +
+      '<div class="edhint"><span id="ed-bio-n">' + String((st.bio || "").length) + '</span>/300</div></div>' +
+    '<div class="edsec"><div class="edlabel">' + esc(t("store.links")) + '</div>' +
+      '<div class="edhint" style="margin-bottom:8px">' + esc(t("store.linksHint")) + '</div>' + rows + '</div>' +
+    '<div class="ederr" id="ed-err"></div>' +
+    '<div style="height:16px"></div>';
+  openSheet("sh-store-edit");
+  const bio = $("ed-bio");
+  if (bio){
+    bio.addEventListener("input", () => {
+      const n = $("ed-bio-n"); if (n) n.textContent = String(bio.value.length);
+    });
+  }
+}
+
+function readImageResized(file, max, cb){
+  if (!file || !/^image\//.test(file.type || "")){ cb(null, true); return; }
+  const reader = new FileReader();
+  reader.onload = function(){
+    const raw = reader.result;
+    try{
+      const img = new Image();
+      img.onload = function(){
+        try{
+          const lim = max || 1080;
+          const scale = Math.min(1, lim / Math.max(img.width || 1, img.height || 1));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round((img.width || lim) * scale));
+          canvas.height = Math.max(1, Math.round((img.height || lim) * scale));
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          cb(canvas.toDataURL("image/jpeg", 0.82), false);
+        }catch(e){ cb(null, true); }
+      };
+      img.onerror = function(){ cb(null, true); };
+      img.src = raw;
+    }catch(e){ cb(null, true); }
+  };
+  reader.onerror = function(){ cb(null, true); };
+  reader.readAsDataURL(file);
+}
+
+function pickStoreImage(kind){
+  const input = kind === "logo" ? $("store-logo-file") : (kind === "product" ? $("store-prod-file") : $("store-banner-file"));
+  if (!input) return;
+  input.value = "";
+  input.onchange = function(){
+    const file = input.files && input.files[0];
+    if (!file) return;
+    readImageResized(file, kind === "logo" ? 400 : (kind === "product" ? 900 : 1280), function(dataUrl, failed){
+      if (failed || !dataUrl){ toast(t("store.imageFailed"), "err"); return; }
+      if (kind === "logo"){ ST.logo = dataUrl; const el = $("ed-logo"); if (el) el.innerHTML = '<img src="' + esc(dataUrl) + '" alt=""><i class="cam">' + IC.camera + '</i>'; }
+      else if (kind === "product"){ ST.prodImg = dataUrl; const el = $("pe-img"); if (el) el.innerHTML = '<img src="' + esc(dataUrl) + '" alt=""><i class="cam">' + IC.camera + '</i>'; }
+      else { ST.banner = dataUrl; const el = $("ed-banner"); if (el) el.innerHTML = '<img src="' + esc(dataUrl) + '" alt=""><i class="cam">' + IC.camera + '</i>'; }
+    });
+  };
+  input.click();
+}
+
+async function saveStorePage(){
+  const pg = ST.page;
+  if (!pg || !pg.store) return;
+  const name = ($("ed-name") && $("ed-name").value || "").trim();
+  const bio = ($("ed-bio") && $("ed-bio").value || "").trim();
+  const links = [];
+  for (let i = 0; i < 3; i++){
+    const url = (document.querySelector('[data-linkurl="' + i + '"]') || {}).value || "";
+    const label = (document.querySelector('[data-linklabel="' + i + '"]') || {}).value || "";
+    if (String(url).trim()) links.push({ label: String(label).trim(), url: String(url).trim() });
+  }
+  const err = $("ed-err");
+  if (err) err.textContent = "";
+  const payload = { bio: bio, bio_links: links, banner_url: ST.banner || "", logo_url: ST.logo || "" };
+  if (name && name !== pg.store.name) payload.name = name;
+  const btn = document.querySelector('[data-act="store-save"]');
+  if (btn){ btn.disabled = true; btn.textContent = t("store.saving"); }
+  try{
+    const code = pg.store.code;
+    await apiAuth("/stores/" + encodeURIComponent(code), { method: "PATCH", body: JSON.stringify(payload) });
+    await openStore(ST.slug);
+    toast(t("store.saved"));
+  }catch(e){
+    if (err) err.textContent = e.message || t("common.retry");
+    if (btn){ btn.disabled = false; btn.textContent = t("store.save"); }
+  }
+}
+
+/* ---------------------------- egasi: mahsulot tahriri ---------------------------- */
+async function openProductEditor(productId){
+  const pg = ST.page;
+  if (!pg) return;
+  ST.prodId = productId ? Number(productId) : null;
+  let p = null;
+  if (ST.prodId){
+    p = (pg.items || []).find(it => Number(it.id) === ST.prodId) || null;
+  }
+  ST.product = p;
+  ST.prodImg = p && p.image ? p.image : "";
+  const isNew = !p;
+  $("prod-edit-title").textContent = isNew ? t("store.newProduct") : t("store.editProduct");
+  $("prod-edit-body").innerHTML =
+    '<div class="edsec"><button class="prodeditimg" data-act="store-pick-prod" id="pe-img">' +
+      (ST.prodImg ? '<img src="' + esc(ST.prodImg) + '" alt="">' : '<span>' + esc(t("store.pickPhoto")) + '</span>') +
+      '<i class="cam">' + IC.camera + '</i></button></div>' +
+    '<div class="edsec"><label class="edlabel" for="pe-name">' + esc(t("store.productName")) + '</label>' +
+      '<input class="edin" id="pe-name" maxlength="200" value="' + esc(p ? p.name : "") + '"></div>' +
+    '<div class="edsec"><label class="edlabel" for="pe-price">' + esc(t("store.price")) + ' (so\'m)</label>' +
+      '<input class="edin" id="pe-price" inputmode="numeric" value="' + esc(p ? String(Math.round(Number(p.price || 0))) : "") + '"></div>' +
+    (isNew
+      ? '<div class="edsec"><label class="edlabel" for="pe-stock">' + esc(t("store.stock")) + '</label>' +
+        '<input class="edin" id="pe-stock" inputmode="numeric" value="1"></div>'
+      : '<div class="edsec"><label class="edlabel" for="pe-stock">' + esc(t("store.stock")) + '</label>' +
+        '<input class="edin" id="pe-stock" inputmode="numeric" value="' + esc(String((p.variants && p.variants[0] && p.variants[0].stock) || 0)) + '">' +
+        '<div class="edhint">' + esc(t("store.stockHint")) + '</div></div>') +
+    '<div class="edsec"><label class="edlabel" for="pe-desc">' + esc(t("store.desc")) + '</label>' +
+      '<textarea class="edin" id="pe-desc" rows="3" maxlength="4000">' + esc(p ? (p.description || "") : "") + '</textarea></div>' +
+    '<div class="edsec"><div class="edlabel">' + esc(t("store.visibility")) + '</div>' +
+      '<div class="vistoggle"><button class="visopt' + (!p || p.available ? " on" : "") + '" data-act="store-vis-active">' + esc(t("store.active")) + '</button>' +
+      '<button class="visopt' + (p && !p.available ? " on" : "") + '" data-act="store-vis-draft">' + esc(t("store.draft")) + '</button></div></div>' +
+    '<div class="ederr" id="pe-err"></div>' +
+    '<div style="height:16px"></div>';
+  ST.prodStatus = p && !p.available ? "draft" : "active";
+  openSheet("sh-prod-edit");
+}
+
+function setProductStatus(mode){
+  ST.prodStatus = mode;
+  document.querySelectorAll('[data-act="store-vis-active"]').forEach(el => el.classList.toggle("on", mode === "active"));
+  document.querySelectorAll('[data-act="store-vis-draft"]').forEach(el => el.classList.toggle("on", mode === "draft"));
+}
+
+async function saveProduct(){
+  const pg = ST.page;
+  if (!pg || !pg.store) return;
+  const name = (($("pe-name") || {}).value || "").trim();
+  const price = Math.round(Number((($("pe-price") || {}).value || "0").replace(/[^\d.]/g, "")));
+  const stock = Math.round(Number((($("pe-stock") || {}).value || "0").replace(/[^\d.-]/g, "")));
+  const desc = (($("pe-desc") || {}).value || "").trim();
+  const err = $("pe-err");
+  if (err) err.textContent = "";
+  if (!name){ if (err) err.textContent = t("store.needName"); return; }
+  if (!(price >= 0)){ if (err) err.textContent = t("store.needPrice"); return; }
+  const btn = document.querySelector('[data-act="store-save-product"]');
+  if (btn){ btn.disabled = true; btn.textContent = t("store.saving"); }
+  try{
+    if (ST.prodId){
+      const payload = { name: name, price: price, description: desc, status: ST.prodStatus || "active" };
+      if (ST.prodImg) payload.images = [ST.prodImg];
+      await apiAuth("/products/" + ST.prodId, { method: "PATCH", body: JSON.stringify(payload) });
+      const current = (ST.product && ST.product.variants && ST.product.variants[0]) || null;
+      if (current && isFinite(stock) && stock !== Number(current.stock || 0)){
+        const delta = stock - Number(current.stock || 0);
+        if (delta !== 0){
+          await apiAuth("/inventory/adjustments", {
+            method: "POST",
+            body: JSON.stringify({ variant_id: current.id, delta: delta, reason: delta > 0 ? "manual_in" : "manual_out" })
+          });
+        }
+      }
+    } else {
+      const payload = { name: name, price: price, description: desc, status: ST.prodStatus || "active", stock_qty: Math.max(0, stock || 0), images: ST.prodImg ? [ST.prodImg] : [] };
+      await apiAuth("/products", { method: "POST", body: JSON.stringify(payload) });
+    }
+    await openStore(ST.slug);
+    toast(t("store.saved"));
+  }catch(e){
+    if (err) err.textContent = e.message || t("common.retry");
+    if (btn){ btn.disabled = false; btn.textContent = t("store.save"); }
+  }
+}
+
+/* ---------------------------- SAVRIX Verified ---------------------------- */
+function milestoneRows(m){
+  const rows = [
+    { ok: m.products_ok, label: t("store.mProducts"), value: num(numOr0(m.products)) + " / " + num(m.products_required || 50) },
+    { ok: m.sold_ok, label: t("store.mSold"), value: num(numOr0(m.sold_30d)) + " / " + num(m.sold_required || 150) },
+    { ok: m.rating_ok, label: t("store.mRating"), value: Number(m.rating || 0).toFixed(1) + "★ / " + Number(m.rating_required || 4.2).toFixed(1) + "★" },
+    { ok: m.followers_ok, label: t("store.mFollowers"), value: num(numOr0(m.followers)) + " / " + num(m.followers_required || 150) }
+  ];
+  return rows.map(r =>
+    '<div class="vmrow' + (r.ok ? " ok" : "") + '"><span class="vmi">' + (r.ok ? IC.check : IC.clock) + '</span>' +
+      '<span class="vml">' + esc(r.label) + '</span><b>' + esc(r.value) + '</b></div>').join("");
+}
+
+function openVerified(){
+  const pg = ST.page;
+  if (!pg || !pg.store) return;
+  const info = pg.store.verified_info || {};
+  const m = info.milestone || {};
+  const verified = !!pg.store.verified;
+  let h = '<div class="vhero' + (verified ? " on" : "") + '">' + (verified ? verifyBadge() : IC.badge) +
+    '<div><b>' + esc(verified ? t("store.verifiedOn") : t("store.verifiedOff")) + '</b>' +
+    '<span>' + esc(t("store.verifiedSub")) + '</span></div></div>';
+  if (info.verified_until) h += '<div class="vuntil">' + esc(t("store.verifiedUntil", { d: String(info.verified_until).slice(0, 10) })) + '</div>';
+  h += '<div class="edsec"><div class="edlabel">' + esc(t("store.freeTitle")) + '</div>' + milestoneRows(m) + '</div>';
+  if (!verified && info.can_buy){
+    h += '<div class="vbuy"><div><b>' + esc(t("store.buyTitle")) + '</b><span>' + esc(t("store.buyNote", { p: num(info.price || 50000) })) + '</span></div>' +
+      '<button class="cbtn" data-act="store-buy-verified">' + esc(t("store.buyBtn", { p: num(info.price || 50000) })) + '</button></div>';
+  }
+  h += '<div class="edsec vpay" id="vpay"></div><div style="height:20px"></div>';
+  $("verified-body").innerHTML = h;
+  openSheet("sh-verified");
+}
+
+async function buyVerified(){
+  const pg = ST.page;
+  if (!pg) return;
+  const btn = document.querySelector('[data-act="store-buy-verified"]');
+  if (btn){ btn.disabled = true; btn.textContent = t("store.saving"); }
+  try{
+    const intent = await apiAuth("/payments/intents", { method: "POST", body: JSON.stringify({ purpose: "verified" }) });
+    ST.intent = intent;
+    const box = $("vpay");
+    if (box){
+      const card = intent.card_masked || intent.card_last4 || "";
+      box.innerHTML = '<div class="edlabel">' + esc(t("store.payTitle")) + '</div>' +
+        '<div class="vpaybox"><div><span>' + esc(t("store.payAmount")) + '</span><b>' + esc(money(intent.amount, "UZS")) + '</b></div>' +
+        '<div><span>' + esc(t("store.payCard")) + '</span><b>' + esc(card || "—") + '</b></div>' +
+        (intent.card_holder ? '<div><span>' + esc(t("store.payHolder")) + '</span><b>' + esc(intent.card_holder) + '</b></div>' : '') +
+        '<div class="vpaynote">' + esc(t("store.payNote", { m: intent.instruction ? intent.instruction.minutes : 15 })) + '</div></div>' +
+        (intent.instruction && intent.instruction.payme_url
+          ? '<a class="ebtn" style="margin-top:10px;justify-content:center" href="' + esc(intent.instruction.payme_url) + '" target="_blank" rel="noopener">Payme</a>' : '') +
+        '<button class="cbtn" style="margin-top:10px" data-act="store-claim-verified">' + esc(t("store.paidBtn")) + '</button>';
+      const buyBtn = document.querySelector('[data-act="store-buy-verified"]');
+      if (buyBtn && buyBtn.parentElement){
+        buyBtn.textContent = t("store.payReady");
+        buyBtn.disabled = true;
+        setTimeout(() => { try { buyBtn.parentElement.style.display = "none"; } catch(e){} }, 900);
+      }
+    }
+  }catch(e){
+    toast(e.message || t("common.retry"), "err");
+    if (btn){ btn.disabled = false; btn.textContent = t("store.buyBtn", { p: num(50000) }); }
+  }
+}
+
+async function claimVerified(){
+  if (!ST.intent) return;
+  const btn = document.querySelector('[data-act="store-claim-verified"]');
+  if (btn){ btn.disabled = true; btn.textContent = t("store.saving"); }
+  try{
+    await apiAuth("/payments/intents/" + ST.intent.id + "/claim", { method: "POST" });
+    toast(t("store.paidSent"));
+    await openStore(ST.slug);
+    openVerified();
+  }catch(e){
+    toast(e.message || t("common.retry"), "err");
+    if (btn){ btn.disabled = false; btn.textContent = t("store.paidBtn"); }
+  }
+}
+
+/* ---------------------------- bosh sahifa: do'konlar ---------------------------- */
+async function loadStoreList(){
+  try{
+    const res = await api("/public/market/stores?min_products=10");
+    S.stores = (res.items || []).map(st => ({
+      slug: st.slug, name: st.name, count: st.products, img: st.banner_url || "",
+      logo: st.logo_url || "", verified: !!st.verified, followers: st.followers || 0
+    }));
+    renderHomeRows();
+  }catch(e){ /* internet yo'q — mahsulotlardan yig'ilgan ro'yxat qoladi */ }
+}
+
 /* ---------------------------- boot ---------------------------- */
 const WLAY_DEFAULT = {
   logo:  { x:50, y:59.42, size:16  },
@@ -4866,7 +5714,7 @@ function initWelcomeSplash(){
   const force = (location.search || "").indexOf("welcome=1") >= 0;
   /* Botdan havola bilan kelgan mijoz natijani kutadi — splash yo'lni to'smaydi
      (?q= qidiruv, ?p= mahsulot kartasi). */
-  const deep = !!deepLinkSearch() || !!deepLinkProduct();
+  const deep = !!deepLinkSearch() || !!deepLinkProduct() || !!deepLinkStore();
   if (!force && deep) return;
   if (!force && lsGet("savrix_market_onboarded", "")) return;
   el.style.display = "flex";
@@ -4924,7 +5772,10 @@ function boot(){
   loadCats();
   if (S.orders.length) loadOften();
   resumePendingPayments();
+  loadStoreList();
   try{
+    const storeSlug = deepLinkStore();
+    if (storeSlug){ setTimeout(() => openStore(storeSlug), 60); return; }
     const productParam = new URLSearchParams(location.search).get("p");
     if (productParam && productParam.indexOf("~") > 0){
       const parts = productParam.split("~");

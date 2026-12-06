@@ -5510,6 +5510,10 @@ html.auth-soft .role-chip{
   color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:2px 6px}
 .adm-store-name{font-size:14px;font-weight:650;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .adm-store-h .spacer{flex:1}
+.adm-ver{display:inline-flex;align-items:center;gap:4px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--muted);font-weight:700}
+.adm-ver.on{background:#0f1115;border-color:#0f1115;color:#fff}
+.adm-ver svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.adm-ver-auto{font-size:10px;opacity:.75;cursor:pointer}
 .adm-store-chips{display:inline-flex;align-items:center;gap:5px;flex-wrap:nowrap}
 .adm-plan-chip{font-size:10px}
 .adm-st-chip{font-size:10px}
@@ -8167,7 +8171,7 @@ const I18N = {
     "auth.signup_title": "Hisob yaratish", "auth.signup_sub": "Do'koningiz uchun yangi ish maydoni.",
     "auth.signup_btn": "Hisob yaratish",
     "auth.welcome": "Xush kelibsiz, {{name}}", "auth.google_ok": "Google bilan kirdingiz",
-    "auth.demo_ok": "Demo rejimda kirdingiz", "auth.logged_out": "Tizimdan chiqdingiz",
+    "auth.demo_ok": "Demo rejimda kirdingiz", "auth.logged_out": "Tizimdan chiqdingiz","adm.verified_hint": "Verified belgisini yoqish/o'chirish","adm.verified_auto": "avto","adm.verified_auto_hint": "Tarif qoidasiga qaytarish (faqat Biznes)","adm.verified_on_done": "{{store}}: Verified yoqildi","adm.verified_off_done": "{{store}}: Verified o'chirildi","adm.verified_auto_done": "{{store}}: Verified avto qoidaga qaytdi","auth.forgot": "Parolni unutdingizmi?","auth.forgot_title": "Parolni tiklash","auth.forgot_sub": "Emailingizga 6 xonali kod yuboramiz, keyin yangi parol qo'yasiz.","auth.send_code": "Kod yuborish","auth.check_code": "Kodni tekshirish","auth.save_password": "Yangi parolni saqlash","auth.new_password": "Yangi parol","auth.new_password2": "Yangi parol (takror)","auth.reset_done": "Parol yangilandi — kirdingiz","auth.pass_mismatch": "Parollar mos kelmadi.","auth.signing_in": "Kirilmoqda…","auth.wait": "Kuting…",
     "auth.profile": "Profil", "auth.store": "Do'kon", "auth.logout": "Chiqish",
     "auth.growth_title": "Jonli savdo o'sishi", "auth.growth_sub": "Oxirgi 30 kun",
     "auth.growth_live": "jonli", "auth.stat_growth": "Savdo o'sishi",
@@ -9565,7 +9569,7 @@ const I18N = {
     "auth.signup_title": "Create account", "auth.signup_sub": "A fresh workspace for your store.",
     "auth.signup_btn": "Create account",
     "auth.welcome": "Welcome, {{name}}", "auth.google_ok": "Signed in with Google",
-    "auth.demo_ok": "You are in demo mode", "auth.logged_out": "Signed out",
+    "auth.demo_ok": "You are in demo mode", "auth.logged_out": "Signed out","adm.verified_hint": "Turn the Verified badge on/off","adm.verified_auto": "auto","adm.verified_auto_hint": "Back to the plan rule (Business only)","adm.verified_on_done": "{{store}}: Verified is on","adm.verified_off_done": "{{store}}: Verified is off","adm.verified_auto_done": "{{store}}: Verified follows the plan rule again", "auth.forgot": "Forgot password?","auth.forgot_title": "Reset password","auth.forgot_sub": "We email a 6-digit code, then you set a new password.","auth.send_code": "Send code","auth.check_code": "Check code","auth.save_password": "Save new password","auth.new_password": "New password","auth.new_password2": "New password (repeat)","auth.reset_done": "Password updated — you are signed in","auth.pass_mismatch": "Passwords do not match.","auth.signing_in": "Signing in…","auth.wait": "Please wait…",
     "auth.profile": "Profile", "auth.store": "Store", "auth.logout": "Sign out",
     "auth.growth_title": "Live sales growth", "auth.growth_sub": "Last 30 days",
     "auth.growth_live": "live", "auth.stat_growth": "Sales growth",
@@ -10960,7 +10964,7 @@ const I18N = {
     "auth.signup_title": "Создать аккаунт", "auth.signup_sub": "Новое рабочее пространство для магазина.",
     "auth.signup_btn": "Создать аккаунт",
     "auth.welcome": "Добро пожаловать, {{name}}", "auth.google_ok": "Вход через Google выполнен",
-    "auth.demo_ok": "Вы вошли в демо-режим", "auth.logged_out": "Вы вышли из системы",
+    "auth.demo_ok": "Вы вошли в демо-режим", "auth.logged_out": "Вы вышли из системы","adm.verified_hint": "Включить/выключить значок Verified","adm.verified_auto": "авто","adm.verified_auto_hint": "Вернуть к правилу тарифа (только Бизнес)","adm.verified_on_done": "{{store}}: Verified включён","adm.verified_off_done": "{{store}}: Verified выключен","adm.verified_auto_done": "{{store}}: Verified снова по правилу тарифа","auth.forgot": "Забыли пароль?","auth.forgot_title": "Восстановление пароля","auth.forgot_sub": "Отправим 6-значный код на почту, затем зададите новый пароль.","auth.send_code": "Отправить код","auth.check_code": "Проверить код","auth.save_password": "Сохранить новый пароль","auth.new_password": "Новый пароль","auth.new_password2": "Новый пароль (повтор)","auth.reset_done": "Пароль обновлён — вы вошли","auth.pass_mismatch": "Пароли не совпадают.","auth.signing_in": "Вход…","auth.wait": "Подождите…",
     "auth.profile": "Профиль", "auth.store": "Магазин", "auth.logout": "Выйти",
     "auth.growth_title": "Живой рост продаж", "auth.growth_sub": "Последние 30 дней",
     "auth.growth_live": "в эфире", "auth.stat_growth": "Рост продаж",
@@ -18485,6 +18489,7 @@ function authCardHTML(signup) {
     (signup ? '<label class="field"><span>' + esc(t("auth.phone")) + '</span><input class="input" id="auth-phone" type="tel" inputmode="tel" maxlength="17" placeholder="+998 90 123 45 67" autocomplete="tel"><span class="hint">' + esc(t("auth.phone_hint")) + "</span></label>" : "") +
     '<label class="field"><span>' + esc(t("auth.email")) + '</span><input class="input" id="auth-email" type="email" placeholder="maco@abcshop.uz" autocomplete="username"></label>' +
     '<label class="field"><span>' + esc(t("auth.password")) + '</span><input class="input" id="auth-pass" type="password" placeholder="••••••••" autocomplete="' + (signup ? "new-password" : "current-password") + '"></label>' +
+    (signup ? "" : '<div style="text-align:right;margin:-6px 0 10px"><button type="button" class="link-btn" data-act="auth_forgot">' + esc(t("auth.forgot")) + "</button></div>") +
     '<div class="auth-err" id="auth-err"></div>' +
     '<button type="button" class="btn btn-primary btn-block" data-act="auth_signin">' + esc(t(signup ? "auth.signup_btn" : "auth.signin")) + "</button>" +
     "</form>" +
@@ -18495,6 +18500,108 @@ function authCardHTML(signup) {
       '<button type="button" class="link-btn ghost" data-act="auth_land">' + icon("chevleft", 12) + esc(t("land.cancel")) + "</button>" +
     "</div>" +
   "</div>";
+}
+
+
+/* ---------- Parolni unutdingizmi? (email kod + yangi parol, 2026-12-06) ----------
+   Ro'yxatdan o'tish va parolni tiklash emailga kod yuboradi; oddiy kirish esa
+   faqat email + parol (kod yo'q). Shu oqim: email → 6 xonali kod → yangi parol. */
+const FG = { step: "email", email: "", code: "", resetToken: "", busy: false, err: "", done: false };
+function openForgot() {
+  FG.step = "email"; FG.email = ""; FG.code = ""; FG.resetToken = ""; FG.err = ""; FG.busy = false; FG.done = false;
+  renderForgot();
+}
+function forgotErrText(e) {
+  if (!e) return t("live.signin_fail");
+  if (e.code === "account_not_found") return t("otp.account_none");
+  if (e.code === "otp_not_found") return t("otp.not_found");
+  if (e.code === "email_not_configured") return t("otp.no_email_service");
+  if (e.code === "otp_cooldown") return t("otp.cooldown", { s: (e.details && e.details.retry_after) || 60 });
+  if (e.code === "http_400" || e.status === 400) return t("otp.wrong");
+  return e.message || t("live.signin_fail");
+}
+function renderForgot() {
+  const step = FG.step;
+  let body = "";
+  if (step === "email") {
+    body = '<label class="field"><span>' + esc(t("auth.email")) + '</span>' +
+      '<input class="input" id="fg-email" type="email" inputmode="email" autocomplete="username" placeholder="maco@abcshop.uz" value="' + esc(FG.email) + '"></label>';
+  } else if (step === "code") {
+    body = '<p class="auth-sub" style="margin:0 0 12px">' + esc(t("otp.sending", { to: FG.email })) + "</p>" +
+      '<label class="field"><span>' + esc(t("otp.chip")) + '</span>' +
+      '<input class="input" id="fg-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456"></label>';
+  } else if (step === "pass") {
+    body = '<label class="field"><span>' + esc(t("auth.new_password")) + '</span>' +
+      '<input class="input" id="fg-pass" type="password" autocomplete="new-password" placeholder="••••••••"></label>' +
+      '<label class="field"><span>' + esc(t("auth.new_password2")) + '</span>' +
+      '<input class="input" id="fg-pass2" type="password" autocomplete="new-password" placeholder="••••••••"></label>';
+  } else {
+    body = '<div class="auth-ok" style="display:flex;gap:8px;align-items:center;color:var(--ok);font-weight:700;font-size:13px">' +
+      icon("check", 16) + "<span>" + esc(t("auth.reset_done")) + "</span></div>";
+  }
+  const action = step === "email" ? t("auth.send_code")
+    : step === "code" ? t("auth.check_code")
+    : step === "pass" ? t("auth.save_password") : t("c.close");
+  const actName = step === "email" ? "fg_send" : step === "code" ? "fg_verify" : step === "pass" ? "fg_save" : "modal_close";
+  const html = '<div class="modal" role="dialog" aria-modal="true" data-stop="1">' +
+    '<div class="modal-h"><div><h2>' + esc(t("auth.forgot_title")) + "</h2><p>" + esc(step === "done" ? "" : t("auth.forgot_sub")) + "</p></div>" +
+      '<button type="button" class="modal-x" data-act="modal_close">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b">' + body +
+      '<div class="auth-err" id="fg-err">' + esc(FG.err || "") + "</div>" +
+      '<button type="button" class="btn btn-primary btn-block" data-act="' + actName + '"' + (FG.busy ? " disabled" : "") + ">" +
+        esc(FG.busy ? t("auth.wait") : action) + "</button>" +
+      (step === "code" ? '<div class="auth-foot" style="margin-top:10px"><button class="link-btn" data-act="fg_resend">' + esc(t("otp.resend")) + "</button></div>" : "") +
+    "</div></div>";
+  openModal(html);
+  const focusId = step === "code" ? "fg-code" : step === "pass" ? "fg-pass" : step === "email" ? "fg-email" : "";
+  if (focusId) { const el = document.getElementById(focusId); if (el) { try { el.focus(); } catch (e) {} } }
+}
+function fgFail(e) {
+  FG.busy = false;
+  FG.err = forgotErrText(e);
+  renderForgot();
+}
+async function fgSend() {
+  if (FG.busy) return;
+  const email = String((document.getElementById("fg-email") || {}).value || "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { FG.err = t("auth.need_email"); renderForgot(); return; }
+  FG.busy = true; FG.err = ""; renderForgot();
+  try {
+    await svxSendOtp({ email: email, purpose: "reset" });
+    FG.email = email; FG.step = "code"; FG.busy = false;
+    renderForgot();
+    toast(t("auth.email_sent", { email: email }));
+  } catch (e) { fgFail(e); }
+}
+async function fgVerify() {
+  if (FG.busy) return;
+  const code = String((document.getElementById("fg-code") || {}).value || "").replace(/\D/g, "").slice(0, 6);
+  if (code.length !== 6) { FG.err = t("otp.fill_all"); renderForgot(); return; }
+  FG.busy = true; FG.err = ""; renderForgot();
+  try {
+    const res = await svxVerifyOtp({ email: FG.email, code: code, purpose: "reset" });
+    FG.resetToken = (res && res.reset_token) || "";
+    if (!FG.resetToken) throw new Error(t("otp.wrong"));
+    FG.step = "pass"; FG.busy = false;
+    renderForgot();
+  } catch (e) { fgFail(e); }
+}
+async function fgSave() {
+  if (FG.busy) return;
+  const pass = String((document.getElementById("fg-pass") || {}).value || "");
+  const pass2 = String((document.getElementById("fg-pass2") || {}).value || "");
+  if (pass.length < 6) { FG.err = t("auth.need_pass"); renderForgot(); return; }
+  if (pass !== pass2) { FG.err = t("auth.pass_mismatch"); renderForgot(); return; }
+  FG.busy = true; FG.err = ""; renderForgot();
+  try {
+    const res = await svxFetchReset({ email: FG.email, reset_token: FG.resetToken, new_password: pass });
+    FG.busy = false; FG.step = "done";
+    renderForgot();
+    try { await svxFinishLive(res); toast(t("auth.reset_done")); } catch (e) { /* forma ochiq qoladi */ }
+  } catch (e) { fgFail(e); }
+}
+function svxFetchReset(payload) {
+  return apiFetch(API_V1 + "/auth/reset-password", { method: "POST", body: payload, auth: false, store: false });
 }
 
 /* Demo hisob: bu manzil bilan kirilsa — serverga so'rov yuborilmaydi, demo oqim ishlaydi
@@ -18592,7 +18699,7 @@ function submitAuth() {
       if (isDemoAccount) return fail(t("role.no_staff", { role: roleName(loginRole) }), ["auth-email"]);
       /* haqiqiy hisob: rol serverdan keladi — tanlangan rol to'sqinlik qilmaydi */
       ui.role = "owner";
-      startOtp(em.trim(), nice, "email", em.trim(), { purpose: "login", form: { email: em.trim(), password: pw } });
+      svxPasswordSignin(em.trim(), pw);
       return;
     }
     if (String(st.password) !== String(pw)) return fail(t("role.bad_pass"), ["auth-pass"]);
@@ -18609,8 +18716,30 @@ function submitAuth() {
     toast(t("auth.demo_ok"));
     return;
   }
-  /* haqiqiy kirish: parol serverda tekshiriladi, kod emailga boradi */
-  startOtp(em.trim(), nice, "email", em.trim(), { purpose: "login", form: { email: em.trim(), password: pw } });
+  /* haqiqiy kirish: faqat email + parol — kod so'ralmaydi (Macho 2026-12-06) */
+  svxPasswordSignin(em.trim(), pw);
+}
+
+/* Kirish: POST /auth/login → darhol JWT. Xato bo'lsa formada ko'rsatiladi. */
+async function svxPasswordSignin(email, password) {
+  const err = document.getElementById("auth-err");
+  const btn = document.querySelector('[data-act="auth_signin"]');
+  const label = btn ? btn.textContent : "";
+  if (err) err.textContent = "";
+  if (btn) { btn.disabled = true; btn.textContent = t("auth.signing_in"); }
+  try {
+    const auth = await svxLogin({ email: email, password: password });
+    await svxFinishLive(auth);
+    toast(t("live.signin_ok", { name: ui.user.name || email }));
+  } catch (e) {
+    const msg = (e && (e.code === "invalid_credentials" || e.status === 401))
+      ? t("live.bad_credentials")
+      : ((e && e.message) || t("live.signin_fail"));
+    if (err) err.textContent = msg;
+    const pass = document.getElementById("auth-pass");
+    if (pass) { pass.classList.add("bad"); try { pass.focus(); } catch (_e) {} }
+    if (btn) { btn.disabled = false; btn.textContent = label; }
+  }
 }
 
 function logout() {
@@ -25462,6 +25591,12 @@ function adminStoreCard(row) {
         '<span class="chip adm-plan-chip ' + (row.plan === "pro" ? "green" : row.plan === "trial" ? "trial" : row.plan === "free" ? "free" : "") + '">' + esc(admPlanName(row.plan)) +
           (row.plan === "trial" && row.days_left != null ? ' · ' + esc(t("adm.trial_chip", { n: row.days_left })) : "") + "</span>" +
         '<span class="chip adm-st-chip ' + st.key + '"><i></i>' + esc(st.label) + "</span>" +
+        '<button type="button" class="chip adm-ver' + (row.verified ? " on" : "") + '" data-act="adm_verified"' +
+          ' data-id="' + row.id + '" data-mode="' + (row.verified ? "off" : "on") + '"' +
+          ' title="' + esc(t("adm.verified_hint")) + '">' + icon("check", 11) + "Verified</button>" +
+        (row.is_verified === null || row.is_verified === undefined ? "" :
+          '<button type="button" class="chip adm-ver-auto" data-act="adm_verified" data-id="' + row.id + '" data-mode="auto"' +
+          ' title="' + esc(t("adm.verified_auto_hint")) + '">' + esc(t("adm.verified_auto")) + "</button>") +
       "</span>" +
     "</div>" +
     '<div class="adm-owner">' + icon("user", 13) +
@@ -29401,6 +29536,17 @@ function aiaCategory(name) {
 }
 
 /* ---------- bu xabar nima haqida: mahsulotmi yoki statistika? ---------- */
+/* «Bugungi holat» kartasi FAQAT savdo/statistika savolida chiqadi (Macho 2026-12-06).
+   «salom» yoki oddiy suhbatda karta chiqmaydi. */
+const AIA_SNAP_RE = /(sotuv|sotdik|sotildi|sotilgan|tushum|tushdi|savdo|daromad|foyda|zarar|statistika|hisobot|qancha|nechta|buyurtma|ombor|qoldiq|zaxira|sklad|kirim|chiqim|kassa|bugungi holat|holat qanday|sold|sales?|revenue|income|profit|stats?|report|orders?|stock|inventory|прода|выручк|доход|прибыл|заказ|склад|остат|статистик|отчёт|отчет)/i;
+function aiaWantsSnapshot(text) {
+  const low = aiaLow(String(text || ""));
+  if (!low.trim()) return false;
+  /* faqat salomlashuv — karta kerak emas */
+  if (/^(salom|assalom|assalomu alaykum|hey|hi|hello|privet|привет|здравствуй|rahmat|thanks|spasibo)[\s!.,]*$/.test(low)) return false;
+  return AIA_SNAP_RE.test(low);
+}
+
 function aiaIntent(text, hasPhotos) {
   const low = aiaLow(text);
   const productSignal = /\b(razmer|o'lcham|size|размер)\b/.test(low) ||
@@ -29890,7 +30036,7 @@ function aiaSend() {
           });
         }
         if (res && res.stats) s.serverStats = res.stats;
-        done(null, (res && res.reply) || t("aia.reply_none"), "", (res && res.actions) || [], true);
+        done(null, (res && res.reply) || t("aia.reply_none"), "", (res && res.actions) || [], aiaWantsSnapshot(text));
       }).catch(function (e) {
         fail(t("aia.err") + (e && e.message ? " (" + e.message + ")" : ""));
       });
@@ -29899,7 +30045,7 @@ function aiaSend() {
     setTimeout(function () {
       try {
         const ans = aiaStatsAnswer(text || t("aia.photo_only", { n: photos.length }));
-        done(null, ans.text, "", ans.actions, true);
+        done(null, ans.text, "", ans.actions, aiaWantsSnapshot(text));
       } catch (e) { fail(t("aia.err")); }
     }, 480);
     return;
@@ -32619,6 +32765,11 @@ function onClick(e) {
     /* ---------------- ovozli suhbat (Voice Mode) ---------------- */
     case "voice_open": openVoice(); break;
     case "voice_tap": voiceTap(); break;
+    case "auth_forgot": openForgot(); break;
+    case "fg_send": fgSend(); break;
+    case "fg_verify": fgVerify(); break;
+    case "fg_save": fgSave(); break;
+    case "fg_resend": fgSend(); break;
     case "auth_signin": submitAuth(); break;
     /* rol tanlash va demo xodim ma'lumotlarini to'ldirish */
     case "login_role": {
@@ -33581,6 +33732,29 @@ function onClick(e) {
           const updated = await svxAdminPatchStore(id, { plan: plan });
           admApplyRow(updated, { plan: plan });
           toast(t("adm.plan_done", { store: row.name, plan: admPlanName(plan) }));
+        } catch (e) {
+          toast(t("adm.plan_fail", { msg: e.message || "" }), "err");
+        }
+        ui.admin.busy = 0;
+        await svxAdminLoad({ keepData: true });
+        refreshAdminViews();
+      })();
+      break;
+    }
+    /* «SAVRIX Verified»: on / off / auto (Macho 2026-12-06) */
+    case "adm_verified": {
+      const id = parseInt(el.getAttribute("data-id"), 10);
+      const mode = el.getAttribute("data-mode") || "on";
+      const row = (ui.admin.stores || []).find((r) => r.id === id);
+      if (!row || ui.admin.busy) break;
+      ui.admin.busy = id;
+      refreshAdminViews();
+      (async () => {
+        try {
+          const updated = await svxAdminPatchStore(id, { verified: mode });
+          admApplyRow(updated, {});
+          toast(t(mode === "off" ? "adm.verified_off_done" : mode === "auto" ? "adm.verified_auto_done" : "adm.verified_on_done",
+            { store: row.name }));
         } catch (e) {
           toast(t("adm.plan_fail", { msg: e.message || "" }), "err");
         }
