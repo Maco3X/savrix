@@ -1054,6 +1054,12 @@ img{display:block;max-width:100%}
   box-shadow:0 1px 3px rgba(11,25,44,.28);transition:transform .2s}
 .sw.on{background:#00C896}
 .sw.on::after{transform:translateX(18px)}
+.radiorow{display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px;
+  padding:12px 0;border-bottom:1px solid var(--line2);font-size:13px;font-weight:600;color:#1B2A3D;text-align:left}
+.radiorow:last-child{border-bottom:none}
+.radiorow .rd{width:20px;height:20px;border-radius:50%;border:2px solid #d3dbe4;flex:0 0 20px;position:relative}
+.radiorow.on .rd{border-color:#00C896}
+.radiorow.on .rd::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#00C896}
 .addr-empty{text-align:center;padding:14px 6px 16px}
 .addr-empty b{display:block;font-size:12.5px;color:var(--navy);margin-bottom:4px}
 .addr-empty span{font-size:11px;color:#9ca3af;line-height:1.55}
@@ -1854,6 +1860,15 @@ img{display:block;max-width:100%}
       <div class="t">Bildirishnomalar</div>
     </div>
     <div class="sh-body white" id="notif-body"></div>
+  </div>
+
+  <!-- Mamlakat va til — alohida oyna (Coupang uslubi) -->
+  <div class="sheet" id="sh-lang" aria-hidden="true">
+    <div class="sh-head">
+      <button class="round" data-act="close-sheet" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="t">Mamlakat va til</div>
+    </div>
+    <div class="sh-body white" id="lang-body"></div>
   </div>
 
   <!-- Ilova rangi — alohida oyna -->
@@ -4700,7 +4715,7 @@ function renderProfile(){
     '<div class="pgrp" style="padding:0"></div>' +
     '<button class="prow" data-act="notif-prefs"><span class="pi">' + IC.clock + '</span>Bildirishnomalar<span class="ch">›</span></button>' +
     '<button class="prow" data-act="theme-go"><span class="pi">' + IC.palette + '</span>Ilova rangi<span class="pv">' + esc(currentTheme().name) + '</span><span class="ch">›</span></button>' +
-    '<div class="prow"><span class="pi">' + IC.grid + '</span><div style="flex:1;min-width:0">Mamlakat va til</div>' + langChips() + '</div>' +
+    '<button class="prow" data-act="lang-go"><span class="pi">' + IC.grid + '</span>Mamlakat va til<span class="pv">' + esc(({ uz: "UZ", ru: "RU", en: "EN" })[LANG] || "UZ") + '</span><span class="ch">›</span></button>' +
     '<div class="pgrp">Yordam</div>' +
     '<a class="prow" href="https://t.me/Savrixuzbot" target="_blank" rel="noopener"><span class="pi">' + IC.telegram + '</span>Yordam markazi<span class="ch">›</span></a>' +
     '<button class="prow" data-act="about-go"><span class="pi">' + IC.info + '</span>Ilova haqida<span class="ch">›</span></button>' +
@@ -5419,6 +5434,29 @@ function openNotifPrefs(){
   openSheet("sh-notifprefs");
 }
 
+/* Mamlakat va til — Coupang uslubidagi radio tanlov (Macho #66033) */
+const COUNTRIES = [{ code: "UZ", name: "O'zbekiston" }];
+const LANG_LABELS = { uz: "O'zbekcha", ru: "Русский", en: "English" };
+let langSel = "";
+let countrySel = "";
+function openLanguagePicker(){
+  langSel = LANG;
+  countrySel = lsGet("savrix_market_country", "") || "UZ";
+  $("lang-body").innerHTML =
+    '<div class="set-group set-first"><div class="set-gh">Mamlakat / Hudud</div>' +
+      COUNTRIES.map(c =>
+        '<button type="button" class="radiorow' + (countrySel === c.code ? ' on' : '') + '" data-act="country-pick" data-code="' + c.code + '">' +
+          '<span>' + esc(c.name) + '</span><i class="rd"></i></button>').join("") +
+    '</div>' +
+    '<div class="set-group"><div class="set-gh">Til</div>' +
+      LANGS.map(l =>
+        '<button type="button" class="radiorow' + (langSel === l ? ' on' : '') + '" data-act="lang-pick" data-lang="' + l + '">' +
+          '<span>' + esc(LANG_LABELS[l] || l.toUpperCase()) + '</span><i class="rd"></i></button>').join("") +
+    '</div>' +
+    '<div class="set-group" style="padding-top:12px"><button class="savebtn" data-act="lang-save">Saqlash</button></div>';
+  openSheet("sh-lang");
+}
+
 /* Ilova rangi — faqat palitralar */
 function openThemePicker(){
   $("theme-body").innerHTML =
@@ -5650,6 +5688,17 @@ function handleAction(act, el){
     case "addr-form": { addrFormOpen = !addrFormOpen; if (addrFormOpen) addrEditIdx = -1; openAddresses(); break; }
     case "theme-go": openThemePicker(); break;
     case "notif-prefs": openNotifPrefs(); break;
+    case "lang-go": openLanguagePicker(); break;
+    case "lang-pick": langSel = el.getAttribute("data-lang") || LANG; openLanguagePicker(); break;
+    case "country-pick": countrySel = el.getAttribute("data-code") || "UZ"; openLanguagePicker(); break;
+    case "lang-save": {
+      lsSet("savrix_market_country", countrySel || "UZ");
+      const target = langSel || LANG;
+      closeSheet();
+      if (target !== LANG) setLang(target);
+      else { renderProfile(); toast(t("set.saved")); }
+      break;
+    }
     case "notif-toggle": {
       const key = el.getAttribute("data-key");
       const p = getNotifPrefs();
