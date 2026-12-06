@@ -48,6 +48,16 @@
       if (tabIdx) { var tabs = d.querySelectorAll(".tabbar .tab"); if (tabs[tabIdx]) tabs[tabIdx].click(); }
       var v = d.querySelector(".view.on");
       if (v) v.scrollTop = y;
+      /* ?demoorders=1 — faqat tekshiruv uchun: 3 ta namuna buyurtma (xotiraда, saqlanmaydi) */
+      if (qs.get("demoorders") === "1" && w.openOrders) {
+        try {
+          w.eval("S.orders.length = 0;"
+            + "S.orders.push({code:'SVX-2026-1206-01', at:'2026-12-06T10:20:00', store:'Switch Test B', status:'DELIVERED', paid:true, total:258000, items:[{name:'Switch mahsulot 183102', qty:2, price:129000}]});"
+            + "S.orders.push({code:'SVX-2026-1205-07', at:'2026-12-05T18:05:00', store:'Maco Store', status:'NEW', paid:false, total:12000, items:[{name:'iPhone 7 128GB', qty:1, price:12000}]});"
+            + "S.orders.push({code:'SVX-2026-1203-03', at:'2026-12-03T09:41:00', store:'Maco Store', status:'CANCELLED', paid:false, total:4000, items:[{name:'Chevrolet Spark', qty:1, price:4000}]});");
+          w.openOrders();
+        } catch(e){ document.title = "demo fail: " + e.message; }
+      }
       if (window.__statTimer) clearInterval(window.__statTimer);
       /* backend bu domenda javob bermaydi — banner'ni haqiqiy matn/markup bilan qayta quramiz (faqat o'lchov uchun) */
       if (qs.get("build") === "1") {
