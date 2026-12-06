@@ -1036,6 +1036,11 @@ img{display:block;max-width:100%}
 .addr-card .addr-del{font-size:10.5px;font-weight:700;color:#b91c1c}
 .chkrow{display:flex;align-items:center;gap:9px;padding:11px 0 12px;font-size:12.5px;font-weight:600;color:#1B2A3D}
 .chkrow input{width:18px;height:18px;flex:0 0 18px;accent-color:#0B6E68}
+.pchips{display:flex;flex-wrap:wrap;gap:7px;padding:2px 0 1px}
+.pchip{font-size:11.5px;font-weight:700;padding:7px 13px;border-radius:10px;background:var(--line2);
+  color:var(--muted);border:1px solid var(--line);transition:.15s}
+.pchip:active{transform:scale(.96)}
+.pchip.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .addr-empty{text-align:center;padding:14px 6px 16px}
 .addr-empty b{display:block;font-size:12.5px;color:var(--navy);margin-bottom:4px}
 .addr-empty span{font-size:11px;color:#9ca3af;line-height:1.55}
@@ -5222,6 +5227,19 @@ function themeCardsHtml(){
 let settingsEditing = false;
 let addrFormOpen = false;
 
+const GENDER_LABELS = { erkak: "Erkak", ayol: "Ayol" };
+const AGE_GROUPS = ["18–24", "25–34", "35–44", "45+"];
+function genderLabel(v){ return GENDER_LABELS[v] || ""; }
+function genderChips(cur){
+  return '<div class="pchips">' + Object.keys(GENDER_LABELS).map(k =>
+    '<button type="button" class="pchip' + (cur === k ? ' on' : '') + '" data-act="set-gender" data-val="' + k + '">' + GENDER_LABELS[k] + '</button>'
+  ).join("") + '</div>';
+}
+function ageChips(cur){
+  return '<div class="pchips">' + AGE_GROUPS.map(a =>
+    '<button type="button" class="pchip' + (cur === a ? ' on' : '') + '" data-act="set-age" data-val="' + a + '">' + a + '</button>'
+  ).join("") + '</div>';
+}
 function setKv(k, v, emptyText){
   const val = String(v || "").trim();
   return '<div class="set-kv"><span class="k">' + esc(k) + '</span>' +
@@ -5242,12 +5260,16 @@ function openSettings(){
   const name = lsGet("savrix_market_name", "");
   const phone = lsGet("savrix_market_phone", "");
   const addr = lsGet("savrix_market_address", "");
+  const gender = lsGet("savrix_market_gender", "");
+  const age = lsGet("savrix_market_agegroup", "");
   const addrs = getAddresses();
   const editHtml =
     '<div style="padding-top:10px">' +
       '<div class="fld"><label>' + esc(t("set.name")) + '</label><div class="inp"><input id="set-name" value="' + esc(name) + '" placeholder="' + esc(t("co.namePh")) + '" autocomplete="name"></div></div>' +
       '<div class="fld"><label>' + esc(t("set.phone")) + '</label><div class="inp"><input id="set-phone" type="tel" inputmode="tel" value="' + esc(phone) + '" placeholder="+998 90 000 00 00" autocomplete="tel"></div></div>' +
       '<div class="fld"><label>' + esc(t("set.address")) + '</label><div class="inp"><textarea id="set-addr" rows="2" placeholder="' + esc(t("co.addrPh")) + '">' + esc(addr) + '</textarea></div></div>' +
+      '<div class="fld"><label>Jinsi</label>' + genderChips(gender) + '</div>' +
+      '<div class="fld"><label>Yosh toifasi</label>' + ageChips(age) + '</div>' +
       '<button class="savebtn" data-act="save-profile">' + esc(t("set.save")) + '</button>' +
     '</div>';
   const viewHtml =
@@ -5255,6 +5277,8 @@ function openSettings(){
       setKv("Ism", name || n.name) +
       setKv("Telefon", phone) +
       setKv("Manzil", addr) +
+      setKv("Jinsi", genderLabel(gender), "—") +
+      setKv("Yosh toifasi", age, "—") +
     '</div>';
   $("set-body").innerHTML =
     '<div class="set-group set-first">' +
@@ -5369,9 +5393,13 @@ function saveProfile(){
   const name = ($("set-name").value || "").trim();
   const phone = ($("set-phone").value || "").trim();
   const addr = ($("set-addr").value || "").trim();
+  const gEl = document.querySelector('#set-body .pchip[data-act="set-gender"].on');
+  const aEl = document.querySelector('#set-body .pchip[data-act="set-age"].on');
   lsSet("savrix_market_name", name);
   lsSet("savrix_market_phone", phone);
   lsSet("savrix_market_address", addr);
+  lsSet("savrix_market_gender", gEl ? gEl.getAttribute("data-val") : lsGet("savrix_market_gender", ""));
+  lsSet("savrix_market_agegroup", aEl ? aEl.getAttribute("data-val") : lsGet("savrix_market_agegroup", ""));
   toast(t("set.saved"));
   settingsEditing = false;
   renderProfile();
@@ -5553,6 +5581,17 @@ function handleAction(act, el){
     case "addresses-go": addrFormOpen = false; openAddresses(); break;
     case "addr-form": { addrFormOpen = !addrFormOpen; if (addrFormOpen) addrEditIdx = -1; openAddresses(); break; }
     case "theme-go": openThemePicker(); break;
+    case "set-gender":
+    case "set-age": {
+      const row = el.closest(".pchips");
+      if (row){
+        const wasOn = el.classList.contains("on");
+        row.querySelectorAll(".pchip").forEach(b => b.classList.remove("on"));
+        if (!wasOn) el.classList.add("on");
+      }
+      haptic();
+      break;
+    }
     case "menu-open": openQuickMenu(); break;
     case "menu-go": {
       const to = el.getAttribute("data-to") || "";
