@@ -1060,6 +1060,33 @@ img{display:block;max-width:100%}
 .radiorow .rd{width:20px;height:20px;border-radius:50%;border:2px solid #d3dbe4;flex:0 0 20px;position:relative}
 .radiorow.on .rd{border-color:#00C896}
 .radiorow.on .rd::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#00C896}
+/* Buyurtmalarim — Coupang uslubidagi ro'yxat (Macho #66065) */
+.ordwrap{padding:12px 16px 26px}
+.ordsearch{display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line);
+  border-radius:12px;padding:11px 12px;margin-bottom:12px}
+.ordsearch svg{width:15px;height:15px;flex:0 0 15px;stroke:#9ca3af;fill:none;stroke-width:2.1;stroke-linecap:round}
+.ordsearch input{flex:1;font-size:12.5px;color:var(--ink);min-width:0}
+.ordcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.ord-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ord-top b{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.1px}
+.ost{font-size:10px;font-weight:800;border-radius:20px;padding:3px 9px;white-space:nowrap}
+.ost.ok{color:#166534;background:#dcfce7}
+.ost.wait{color:#1d4ed8;background:#dbeafe}
+.ost.dead{color:#4b5563;background:#e5e7eb}
+.ord-line{display:flex;align-items:center;gap:10px;margin-top:10px}
+.ord-line .othumb{width:46px;height:46px;border-radius:10px;overflow:hidden;background:#eef1f5;flex:0 0 46px;
+  display:grid;place-items:center;color:#9ca3af;font-size:11px;font-weight:800}
+.ord-line .othumb img{width:100%;height:100%;object-fit:cover}
+.ord-line .oin{flex:1;min-width:0}
+.ord-line .onm{font-size:12px;font-weight:600;color:#2a2f36;line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ord-line .omt{font-size:10.5px;color:var(--muted);margin-top:3px}
+.ord-line .opr{font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap;align-self:flex-start;margin-top:2px}
+.ord-act{display:flex;gap:8px;margin-top:11px;padding-top:11px;border-top:1px solid var(--line2)}
+.ord-act button{flex:1;height:38px;border-radius:11px;font-size:11.5px;font-weight:800;border:1.5px solid var(--line);
+  background:#fff;color:var(--navy)}
+.ord-act button.prim{background:var(--navy);border-color:var(--navy);color:#fff}
+.ord-act button:active{transform:scale(.98)}
 .addr-empty{text-align:center;padding:14px 6px 16px}
 .addr-empty b{display:block;font-size:12.5px;color:var(--navy);margin-bottom:4px}
 .addr-empty span{font-size:11px;color:#9ca3af;line-height:1.55}
@@ -4782,27 +4809,76 @@ function openPoints(){
   openSheet("sh-list");
 }
 
+let ordersQuery = "";
+function orderStatusCls(st){
+  const v = String(st || "").toUpperCase();
+  if (v === "DELIVERED") return "ok";
+  if (v === "CANCELLED" || v === "RETURNED" || v === "REFUNDED") return "dead";
+  return "wait";
+}
+function orderDate(o){
+  const d = o.at || o.created_at || "";
+  return d ? String(d).slice(0, 10) : "";
+}
 function openOrders(){
   S.list = "orders";
   $("list-title").textContent = t("orders.title");
-  $("list-body").innerHTML = S.orders.length
-    ? '<div style="padding:14px 16px 24px">' + S.orders.map(o =>
-        '<div class="pcard3" style="padding:13px;margin-bottom:10px">' +
-          '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center">' +
-            '<b style="font-size:13px;color:#0f1115;letter-spacing:.3px">' + esc(o.code) + '</b>' +
-            '<span style="display:inline-flex;gap:5px;align-items:center">' +
-              (o.paid ? '<em style="font-style:normal;font-size:9.5px;font-weight:800;color:#166534;background:#dcfce7;border-radius:20px;padding:2px 8px">' + esc(t("orders.paid")) + '</em>' : '') +
-              '<em style="font-style:normal;font-size:9.5px;font-weight:800;color:#0f1115;background:#e5e7eb;border-radius:20px;padding:2px 8px">' + esc(statusLabel(o.status)) + '</em>' +
-            '</span></div>' +
-          '<div style="font-size:11px;color:#4b5563;margin:5px 0 8px">' + esc(o.store) + ' · ' + dateUz(o.at) + '</div>' +
-          (o.items || []).map(i => '<div style="display:flex;justify-content:space-between;font-size:11.5px;color:#4b5563;padding:3px 0"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' +
-            esc(i.name) + ' × ' + i.qty + '</span><b style="color:#2a2f36;white-space:nowrap">' + esc(money(Number(i.price) * Number(i.qty), "UZS")) + '</b></div>').join("") +
-          '<div style="display:flex;justify-content:space-between;border-top:1px solid #d1d5db;margin-top:8px;padding-top:8px;font-size:12.5px;font-weight:800;color:#0f1115"><span>' + esc(t("orders.total")) + '</span><span>' + esc(money(o.total, "UZS")) + '</span></div>' +
-          '<div style="font-size:10px;color:#9ca3af;margin-top:6px;line-height:1.5">' + esc(t("orders.statusNote")) + '</div>' +
-        '</div>').join("") + '</div>'
-    : '<div class="empty"><span class="e">' + IC.box + '</span><b>' + esc(t("orders.none")) + '</b><br>' + esc(t("orders.firstSub")) + '</div>';
+  $("list-body").innerHTML =
+    '<div class="ordwrap">' +
+      '<div class="ordsearch">' +
+        '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+        '<input id="ord-q" value="' + esc(ordersQuery) + '" placeholder="Buyurtmalardan qidirish..." autocomplete="off">' +
+      '</div>' +
+      '<div id="ord-list"></div>' +
+    '</div>';
+  renderOrdersList();
   openSheet("sh-list");
 }
+function renderOrdersList(){
+  const box = $("ord-list");
+  if (!box) return;
+  const q = ordersQuery.trim().toLowerCase();
+  const list = S.orders.filter(o => {
+    if (!q) return true;
+    const hay = [o.code, o.store].concat((o.items || []).map(i => i.name)).join(" ").toLowerCase();
+    return hay.indexOf(q) >= 0;
+  });
+  if (!S.orders.length){
+    box.innerHTML = '<div class="empty"><span class="e">' + IC.box + '</span><b>' + esc(t("orders.none")) + '</b><br>' + esc(t("orders.firstSub")) + '</div>';
+    return;
+  }
+  if (!list.length){
+    box.innerHTML = '<div class="empty"><span class="e">' + IC.grid + '</span><b>Topilmadi</b><br>Boshqa nom yoki buyurtma kodini yozib ko\'ring.</div>';
+    return;
+  }
+  box.innerHTML = list.map(o => {
+    const st = o.status || "NEW";
+    const cls = orderStatusCls(st);
+    const items = o.items || [];
+    const first = items[0];
+    const more = items.length > 1 ? ' +' + (items.length - 1) : "";
+    const img = itemImg(o, 0);
+    const qty = items.reduce((n, i) => n + (Number(i.qty) || 0), 0);
+    return '<div class="ordcard">' +
+      '<div class="ord-top"><b>' + esc(orderDate(o)) + '</b>' +
+        '<span class="ost ' + cls + '">' + esc(statusLabel(st)) + '</span></div>' +
+      '<div class="ord-line">' +
+        '<div class="othumb">' + (img ? '<img src="' + esc(img) + '" alt="" onerror="this.remove()">' : 'SVX') + '</div>' +
+        '<div class="oin">' +
+          '<div class="onm">' + esc((first ? first.name : o.store || "") + more) + '</div>' +
+          '<div class="omt">' + esc(o.store || "") + ' · ' + qty + ' dona · ' + esc(o.code || "") + '</div>' +
+        '</div>' +
+        '<div class="opr">' + esc(money(o.total, "UZS")) + '</div>' +
+      '</div>' +
+      '<div class="ord-act">' +
+        '<button type="button" class="prim" data-order="' + esc(o.code) + '">Kuzatish · Boshqarish</button>' +
+        '<button type="button" data-act="reorder" data-code="' + esc(o.code) + '">Yana sotib olish</button>' +
+      '</div>' +
+    '</div>';
+  }).join("");
+  list.forEach(o => hydrateOrderImages(o, null));
+}
+
 const WALLET_DEFAULTS = [
   { id: "click", brand: "CLICK", name: "Click Evolution", sub: "Onlayn to'lov · @Savrixuzbot", grad: "linear-gradient(135deg,#0066ff,#00a3ff)", badge: "Onlayn", builtin: true },
   { id: "payme", brand: "PAYME", name: "Payme", sub: "Onlayn to'lov · Tezkor", grad: "linear-gradient(135deg,#0ea5a4,#0284c7)", badge: "Onlayn", builtin: true },
@@ -6110,6 +6186,11 @@ document.addEventListener("input", function(e){
     S.aiReply = "";
     if (!v.trim() && S.img) S.img = null;
     runSearch(v);
+  }
+  /* Buyurtmalarim: qidiruv jonli filtrlaydi */
+  if (el.id === "ord-q"){
+    ordersQuery = el.value || "";
+    renderOrdersList();
   }
   /* «Havola qo'shish»: URL/nom yozilganda ko'rinish real vaqtda yangilanadi */
   if (el.id === "lk-url" || el.id === "lk-title"){
