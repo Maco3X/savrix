@@ -1031,8 +1031,11 @@ img{display:block;max-width:100%}
 .addr-card .addr-def{font-size:10.5px;font-weight:700;color:#0B6E68;flex:0 0 auto}
 .addr-card .addr-line{font-size:12px;color:#4b5563;margin-top:4px;line-height:1.5;word-break:break-word}
 .addr-card .addr-meta{font-size:11px;color:#9ca3af;margin-top:3px}
-.addr-card .addr-act{display:flex;justify-content:flex-end;margin-top:7px}
+.addr-card .addr-act{display:flex;justify-content:flex-end;gap:16px;margin-top:7px}
+.addr-card .addr-edit{font-size:10.5px;font-weight:700;color:#0B6E68}
 .addr-card .addr-del{font-size:10.5px;font-weight:700;color:#b91c1c}
+.chkrow{display:flex;align-items:center;gap:9px;padding:11px 0 12px;font-size:12.5px;font-weight:600;color:#1B2A3D}
+.chkrow input{width:18px;height:18px;flex:0 0 18px;accent-color:#0B6E68}
 .addr-empty{text-align:center;padding:14px 6px 16px}
 .addr-empty b{display:block;font-size:12.5px;color:var(--navy);margin-bottom:4px}
 .addr-empty span{font-size:11px;color:#9ca3af;line-height:1.55}
@@ -5225,11 +5228,21 @@ function setKv(k, v, emptyText){
     '<span class="v' + (val ? '' : ' is-empty') + '">' + esc(val || emptyText || "Kiritilmagan") + '</span></div>';
 }
 
+function defAddrHtml(addrs){
+  const d = (addrs || []).find(a => a.isDefault) || (addrs || [])[0];
+  if (!d) return '<div class="set-note" style="padding:6px 0 10px">Hali manzil qo\'shilmagan — «Manzillar ›» orqali qo\'shing.</div>';
+  return '<div style="margin-top:4px">' +
+      setKv("Qabul qiluvchi", d.name) +
+      setKv("Manzil", d.address) +
+      setKv("Telefon", d.phone) +
+    '</div>';
+}
 function openSettings(){
   const n = profileIdentity();
   const name = lsGet("savrix_market_name", "");
   const phone = lsGet("savrix_market_phone", "");
   const addr = lsGet("savrix_market_address", "");
+  const addrs = getAddresses();
   const editHtml =
     '<div style="padding-top:10px">' +
       '<div class="fld"><label>' + esc(t("set.name")) + '</label><div class="inp"><input id="set-name" value="' + esc(name) + '" placeholder="' + esc(t("co.namePh")) + '" autocomplete="name"></div></div>' +
@@ -5250,6 +5263,12 @@ function openSettings(){
       (settingsEditing ? editHtml : viewHtml) +
     '</div>' +
 
+    '<div class="set-group">' +
+      '<div class="set-gh-row"><div class="set-gh">Asosiy manzil</div>' +
+        '<button type="button" class="set-edit" data-act="addresses-go">Manzillar<i>›</i></button></div>' +
+      defAddrHtml(addrs) +
+    '</div>' +
+
     '<div class="set-group"><div class="set-gh">' + esc(t("set.lang")) + '</div>' +
       '<div class="set-row" style="justify-content:flex-start;padding:6px 0 11px">' + langChips() + '</div>' +
     '</div>' +
@@ -5266,7 +5285,8 @@ function openSettings(){
   openSheet("sh-settings");
 }
 
-/* Manzillarim — faqat manzillar ro'yxati; forma «+ Yangi manzil qo'shish» bosilganda */
+/* Manzillarim — kartalar + «+ Yangi manzil qo'shish»; forma faqat kerak bo'lganda ochiladi */
+let addrEditIdx = -1;   /* -1 = yangi manzil, >=0 = mavjudni tahrirlash */
 function openAddresses(){
   const addrs = getAddresses();
   const cards = addrs.length
@@ -5278,19 +5298,27 @@ function openAddresses(){
               : '<button type="button" class="addr-def" data-addr-def="' + idx + '">Asosiy qilish</button>') +
           '</div>' +
           '<div class="addr-line">' + esc(a.address || "") + '</div>' +
-          '<div class="addr-meta">' + esc(a.phone || "") + (a.note ? ' · ' + esc(a.note) : '') + '</div>' +
-          '<div class="addr-act"><button type="button" class="addr-del" data-addr-del="' + idx + '">O\'chirish</button></div>' +
+          '<div class="addr-meta">' + esc(a.phone || "") + '</div>' +
+          (a.note ? '<div class="addr-meta">Izoh: ' + esc(a.note) + '</div>' : '') +
+          '<div class="addr-act">' +
+            '<button type="button" class="addr-edit" data-addr-edit="' + idx + '">Tahrirlash</button>' +
+            '<button type="button" class="addr-del" data-addr-del="' + idx + '">O\'chirish</button>' +
+          '</div>' +
         '</div>').join("")
     : '<div class="addr-empty"><b>Hali manzil yo\'q</b><span>Birinchi manzilingizni qo\'shing — buyurtmada avtomatik tanlanadi.</span></div>';
+
+  const cur = (addrEditIdx >= 0 && addrs[addrEditIdx]) ? addrs[addrEditIdx] : null;
   const form = addrFormOpen
-    ? '<div class="set-gh" style="margin-top:4px">Yangi manzil</div>' +
-      '<div class="fld"><label>Qabul qiluvchi</label><div class="inp"><input id="new-addr-name" placeholder="Ism familiya" autocomplete="name"></div></div>' +
-      '<div class="fld"><label>Manzil</label><div class="inp"><input id="new-addr-line" placeholder="Shahar, tuman, ko\'cha, uy"></div></div>' +
-      '<div class="fld"><label>Telefon</label><div class="inp"><input id="new-addr-phone" type="tel" inputmode="tel" placeholder="+998 90 000 00 00" autocomplete="tel"></div></div>' +
-      '<div class="fld"><div class="inp"><input id="new-addr-note" placeholder="Yetkazish izohi (ixtiyoriy)"></div></div>' +
-      '<button class="savebtn" data-act="add-address">Manzilni saqlash</button>' +
+    ? '<div class="set-gh" style="margin-top:6px">' + (cur ? 'Manzilni tahrirlash' : 'Yangi manzil') + '</div>' +
+      '<div class="fld"><label>Qabul qiluvchi</label><div class="inp"><input id="new-addr-name" value="' + esc(cur ? cur.name : "") + '" placeholder="Ism familiya" autocomplete="name"></div></div>' +
+      '<div class="fld"><label>Shahar, ko\'cha, uy</label><div class="inp"><input id="new-addr-line" value="' + esc(cur ? cur.address : "") + '" placeholder="Pohang, Buk-gu, Jukdo-dong, 12-3"></div></div>' +
+      '<div class="fld"><label>Telefon</label><div class="inp"><input id="new-addr-phone" type="tel" inputmode="tel" value="' + esc(cur ? cur.phone : "") + '" placeholder="+998 90 000 00 00" autocomplete="tel"></div></div>' +
+      '<div class="fld"><label>Yetkazish izohi</label><div class="inp"><input id="new-addr-note" value="' + esc(cur ? cur.note : "") + '" placeholder="Kod, qavat, mo\'ljal (ixtiyoriy)"></div></div>' +
+      '<label class="chkrow"><input type="checkbox" id="new-addr-default"' + ((cur ? cur.isDefault : addrs.length === 0) ? ' checked' : '') + '><span>Asosiy manzil</span></label>' +
+      '<button class="savebtn" data-act="add-address">Saqlash</button>' +
       '<button type="button" class="linkbtn" data-act="addr-form">Bekor qilish</button>'
     : '<button type="button" class="addfull" data-act="addr-form">+ Yangi manzil qo\'shish</button>';
+
   $("addr-body").innerHTML =
     '<div class="set-group set-first">' +
       '<div class="set-gh-row"><div class="set-gh">Saqlangan manzillar' + (addrs.length ? ' (' + addrs.length + ')' : '') + '</div></div>' +
@@ -5408,11 +5436,17 @@ function handleAction(act, el){
       const al = ($("new-addr-line").value || "").trim();
       const ap = ($("new-addr-phone").value || "").trim();
       const ano = ($("new-addr-note").value || "").trim();
+      const asDef = !!($("new-addr-default") && $("new-addr-default").checked);
       if (!an || !al){ toast("Ism va manzilni kiriting"); break; }
       const list = getAddresses();
-      list.push({ name: an, address: al, phone: ap, note: ano, isDefault: list.length === 0 });
+      const item = { name: an, address: al, phone: ap, note: ano, isDefault: asDef || list.length === 0 };
+      if (addrEditIdx >= 0 && list[addrEditIdx]) list[addrEditIdx] = item;
+      else list.push(item);
+      if (item.isDefault) list.forEach((a, i) => { a.isDefault = (addrEditIdx >= 0 ? i === addrEditIdx : i === list.length - 1); });
+      if (list.length && !list.some(a => a.isDefault)) list[0].isDefault = true;
       saveAddresses(list);
       addrFormOpen = false;
+      addrEditIdx = -1;
       toast(t("set.saved"));
       renderProfile();
       openAddresses();
@@ -5517,7 +5551,7 @@ function handleAction(act, el){
     case "settings": settingsEditing = false; openSettings(); break;
     case "set-edit": settingsEditing = !settingsEditing; openSettings(); break;
     case "addresses-go": addrFormOpen = false; openAddresses(); break;
-    case "addr-form": addrFormOpen = !addrFormOpen; openAddresses(); break;
+    case "addr-form": { addrFormOpen = !addrFormOpen; if (addrFormOpen) addrEditIdx = -1; openAddresses(); break; }
     case "theme-go": openThemePicker(); break;
     case "menu-open": openQuickMenu(); break;
     case "menu-go": {
@@ -5672,12 +5706,21 @@ document.addEventListener("click", function(e){
     openAddresses();
     return;
   }
+  const addrEdit = el.closest("[data-addr-edit]");
+  if (addrEdit){
+    addrEditIdx = Number(addrEdit.getAttribute("data-addr-edit"));
+    addrFormOpen = true;
+    openAddresses();
+    return;
+  }
   const addrDel = el.closest("[data-addr-del]");
   if (addrDel){
     const idx = Number(addrDel.getAttribute("data-addr-del"));
     const list = getAddresses().filter((_, i) => i !== idx);
     if (list.length && !list.some(a => a.isDefault)) list[0].isDefault = true;
     saveAddresses(list);
+    addrFormOpen = false;
+    addrEditIdx = -1;
     renderProfile();
     openAddresses();
     return;
