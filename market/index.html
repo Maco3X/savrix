@@ -5347,10 +5347,13 @@ let addrFormOpen = false;
 const REGIONS = ["Toshkent shahri", "Toshkent viloyati", "Andijon", "Buxoro", "Farg'ona", "Jizzax", "Xorazm",
   "Namangan", "Navoiy", "Qashqadaryo", "Qoraqalpog'iston", "Samarqand", "Sirdaryo", "Surxondaryo"];
 function regionSelect(cur){
-  return '<select id="set-region" aria-label="Hudud">' +
-    '<option value="">Tanlang</option>' +
-    REGIONS.map(r => '<option value="' + esc(r) + '"' + (cur === r ? ' selected' : '') + '>' + esc(r) + '</option>').join("") +
-  '</select>';
+  return '<div style="position:relative;width:100%">' +
+    '<select id="set-region" aria-label="Hudud">' +
+      '<option value="">Tanlang</option>' +
+      REGIONS.map(r => '<option value="' + esc(r) + '"' + (cur === r ? ' selected' : '') + '>' + esc(r) + '</option>').join("") +
+    '</select>' +
+    '<span style="position:absolute;right:1px;top:50%;transform:translateY(-50%);color:#9ca3af;pointer-events:none;font-size:10px">▾</span>' +
+  '</div>';
 }
 const GENDER_LABELS = { erkak: "Erkak", ayol: "Ayol" };
 const AGE_GROUPS = ["18–24", "25–34", "35–44", "45+"];
