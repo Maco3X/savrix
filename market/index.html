@@ -50,12 +50,12 @@ img{display:block;max-width:100%}
 /* ---------- header ---------- */
 .tg-top-scrim{
   position:fixed;top:0;left:0;right:0;height:var(--safe-t);z-index:25;
-  background:rgba(246,248,252,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  background:rgba(235,246,250,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
   pointer-events:none;
 }
 .hdr{
   position:sticky;top:0;z-index:30;
-  background:linear-gradient(180deg,rgba(246,248,252,.72),rgba(246,248,252,.52));
+  background:linear-gradient(135deg,rgba(235,246,250,.78),rgba(226,247,241,.76));
   backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);
   border-bottom:1px solid rgba(11,25,44,.06);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
@@ -127,9 +127,9 @@ img{display:block;max-width:100%}
 
 /* ---------- banner ---------- */
 .banner{
-  margin:10px 14px 0;border-radius:20px;overflow:hidden;position:relative;
+  margin:10px 14px 14px;border-radius:20px;overflow:hidden;position:relative;
   background:var(--banner-grad);
-  color:#fff;padding:18px;height:172px;display:flex;flex-direction:column;justify-content:center;
+  color:#fff;padding:17px 16px 14px;height:240px;display:flex;flex-direction:column;
   box-shadow:0 18px 36px -20px rgba(9,21,38,.7);
 }
 .banner::after{
@@ -137,7 +137,7 @@ img{display:block;max-width:100%}
   background:radial-gradient(70% 90% at 92% 6%,rgba(0,200,150,.34) 0%,rgba(0,200,150,0) 62%),
              radial-gradient(60% 80% at 4% 100%,rgba(16,185,129,.20) 0%,rgba(16,185,129,0) 70%);
 }
-.banner .slide{display:none;flex-direction:column;justify-content:center;flex:1}
+.banner .slide{display:none;flex-direction:column;justify-content:center;flex:1;min-height:0}
 .banner .slide.on{display:flex}
 .banner img{
   position:absolute;right:-18px;bottom:-14px;width:146px;height:146px;object-fit:cover;border-radius:50%;
@@ -157,7 +157,7 @@ img{display:block;max-width:100%}
   font-size:9.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#06201D;
   background:linear-gradient(135deg,#00D4AA 0%,#10B981 100%);padding:4px 9px;border-radius:999px;position:relative;z-index:2;
 }
-.banner .dots{display:flex;gap:5px;margin-top:12px;position:relative;z-index:2}
+.banner .dots{display:flex;gap:5px;margin-top:9px;position:relative;z-index:2;flex:0 0 auto}
 .banner .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.42);transition:.2s}
 .banner .dots i.on{width:16px;border-radius:3px;background:var(--teal)}
 
@@ -1119,10 +1119,10 @@ img{display:block;max-width:100%}
 .tabbar{
   position:absolute;left:12px;right:12px;bottom:calc(10px + var(--safe-b));height:64px;padding:5px;
   border-radius:999px;
-  background:linear-gradient(180deg,rgba(255,255,255,.50) 0%,rgba(247,248,250,.38) 48%,rgba(243,244,246,.46) 100%);
-  backdrop-filter:blur(22px) saturate(195%);-webkit-backdrop-filter:blur(22px) saturate(195%);
-  border:1px solid rgba(255,255,255,.72);
-  box-shadow:0 0 0 1px rgba(15,17,21,.045), 0 22px 46px -22px rgba(15,17,21,.45), 0 4px 16px -10px rgba(15,17,21,.22),
+  background:linear-gradient(135deg,rgba(235,246,250,.78),rgba(226,247,241,.76));
+  backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid rgba(11,25,44,.06);
+  box-shadow:0 22px 46px -22px rgba(15,17,21,.45), 0 4px 16px -10px rgba(15,17,21,.22),
              inset 0 1px 0 rgba(255,255,255,.92), inset 0 -1px 0 rgba(255,255,255,.4);
   display:flex;align-items:center;z-index:60;isolation:isolate;
   transition:box-shadow .3s ease,background .3s ease;
@@ -1134,7 +1134,7 @@ img{display:block;max-width:100%}
              radial-gradient(56% 100% at 88% 4%,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 62%);
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .tabbar{background:rgba(255,255,255,.94)}
+  .tabbar{background:rgba(231,245,247,.95)}
 }
 .tab-pill{
   position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px) / 5);
@@ -1251,21 +1251,32 @@ img{display:block;max-width:100%}
 .ai-send svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* ================= 2026-12-06 yangi bloklar ================= */
 
-/* ---------- hero statistik kapsula (haqiqiy sonlar) ---------- */
-.hstats{
-  margin:10px 14px 0;position:relative;z-index:2;
-  display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:11px 8px;
-  border-radius:16px;
-  background:linear-gradient(135deg,rgba(9,21,38,.94) 0%,rgba(13,46,69,.90) 58%,rgba(11,110,104,.88) 100%);
-  backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);
-  border:1px solid rgba(0,212,170,.30);
-  box-shadow:0 18px 36px -24px rgba(9,21,38,.95), inset 0 1px 0 rgba(255,255,255,.10);
+/* ---------- hero statistik kapsula — banner ICHIDA, shisha (haqiqiy sonlar) ---------- */
+.banner .hstats{
+  margin:11px 0 0;position:relative;z-index:3;flex:0 0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:9px 4px;
+  border-radius:15px;
+  background:linear-gradient(135deg,rgba(6,16,30,.62) 0%,rgba(9,38,56,.55) 58%,rgba(7,72,68,.50) 100%);
+  backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);
+  border:1px solid rgba(0,212,170,.34);
+  box-shadow:0 16px 30px -24px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.16);
 }
-.hstat{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;position:relative;min-width:0}
-.hstat+.hstat::before{content:"";position:absolute;left:-2px;top:14%;bottom:14%;width:1px;background:linear-gradient(180deg,transparent,rgba(0,212,170,.38),transparent)}
-.hstat svg{width:13px;height:13px;stroke:#00D4AA;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.hstat b{font-size:18px;font-weight:900;letter-spacing:-.6px;color:#fff;line-height:1.02;white-space:nowrap}
-.hstat span{font-size:9px;font-weight:700;color:#8FE9D2;line-height:1.15;white-space:nowrap}
+.banner .hstats:empty{display:none}
+.banner .hstat{display:flex;align-items:center;justify-content:center;gap:5px;position:relative;min-width:0;padding:0 2px}
+.banner .hstat+.hstat::before{content:"";position:absolute;left:0;top:15%;bottom:15%;width:1px;background:linear-gradient(180deg,transparent,rgba(0,212,170,.42),transparent)}
+.banner .hstat .hi{width:16px;height:16px;flex:0 0 16px;display:grid;place-items:center}
+.banner .hstat .hi svg{width:16px;height:16px;stroke:#3FE0C2;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;filter:drop-shadow(0 2px 5px rgba(0,212,170,.35))}
+.banner .hstat .ht{display:flex;flex-direction:column;min-width:0;line-height:1}
+.banner .hstat b{font-size:17px;font-weight:900;letter-spacing:-.5px;color:#fff;line-height:1;white-space:nowrap}
+.banner .hstat span{font-size:8.5px;font-weight:700;color:#8FE9D2;line-height:1.15;white-space:nowrap;margin-top:3px;display:block}
+@media (min-width:760px){
+  /* keng ekranda kapsula cho'zilib ketmaydi — banner sarlavhasi kabi chapga tekislanadi */
+  .banner .hstats{max-width:560px}
+}
+@media (max-width:340px){
+  /* juda tor telefonda sarlavha ko'proq qatorga tushadi — banner biroz balandroq */
+  .banner{height:254px}
+}
 
 /* ---------- 📍 Manzil chipi (do'kon profilida) ---------- */
 .saddr{
@@ -1430,10 +1441,8 @@ img{display:block;max-width:100%}
       </div>
     </div>
 
+    <!-- hero banner: 1-slayd ichida (pastda) haqiqiy sonlar kapsulasi -->
     <div class="banner" id="banner"></div>
-
-    <!-- hero statistikasi: products / stores / on sale — backend'dan real sonlar -->
-    <div class="hstats" id="hstats" aria-live="polite"></div>
 
     <div id="home-rows"></div>
 
@@ -3031,8 +3040,10 @@ function renderBanner(){
     '</div>');
   });
   box.innerHTML = slides.join("") +
+    '<div class="hstats" id="hstats" aria-live="polite"></div>' +
     '<div class="dots">' + slides.map((_, i) => '<i class="' + (i === 0 ? "on" : "") + '" data-bdot="' + i + '"></i>').join("") + '</div>';
   startBanner();
+  renderHeroStats();
 }
 let bannerTimer = 0;
 function startBanner(){
@@ -5917,18 +5928,19 @@ function trackEvent(event, target){
   }catch(e){}
 }
 
-/* ---------- hero statistikasi: backend'dan real sonlar ---------- */
+/* ---------- hero statistikasi: backend'dan real sonlar (banner ichidagi kapsula) ---------- */
 function renderHeroStats(){
   const box = $("hstats");
   if (!box) return;
-  const st = S.stats || {};
-  const iconP = '<svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>';
-  const iconS = '<svg viewBox="0 0 24 24"><path d="M4 9.5V20h16V9.5"/><path d="M2.5 9.5 4.6 4h14.8l2.1 5.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/></svg>';
-  const iconI = '<svg viewBox="0 0 24 24"><path d="M3.5 7.5h17l-1.2 12.5H4.7Z"/><path d="M8.5 7.5a3.5 3.5 0 0 1 7 0"/></svg>';
+  const st = S.stats;
+  if (!st){ box.innerHTML = ""; return; }
+  const iconP = '<i class="hi"><svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></i>';
+  const iconS = '<i class="hi"><svg viewBox="0 0 24 24"><path d="M4 9.5V20h16V9.5"/><path d="M2.5 9.5 4.6 4h14.8l2.1 5.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/></svg></i>';
+  const iconI = '<i class="hi"><svg viewBox="0 0 24 24"><path d="M3.5 7.5h17l-1.2 12.5H4.7Z"/><path d="M8.5 7.5a3.5 3.5 0 0 1 7 0"/></svg></i>';
   box.innerHTML =
-    '<div class="hstat">' + iconP + '<b>' + num(st.products || 0) + '</b><span>' + esc(t("home.statProducts")) + '</span></div>' +
-    '<div class="hstat">' + iconS + '<b>' + num(st.stores || 0) + '</b><span>' + esc(t("home.statStores")) + '</span></div>' +
-    '<div class="hstat">' + iconI + '<b>' + num(st.on_sale || 0) + '</b><span>' + esc(t("home.statOnSale")) + '</span></div>';
+    '<div class="hstat">' + iconP + '<div class="ht"><b>' + num(st.products || 0) + '</b><span>' + esc(t("home.statProducts")) + '</span></div></div>' +
+    '<div class="hstat">' + iconS + '<div class="ht"><b>' + num(st.stores || 0) + '</b><span>' + esc(t("home.statStores")) + '</span></div></div>' +
+    '<div class="hstat">' + iconI + '<div class="ht"><b>' + num(st.on_sale || 0) + '</b><span>' + esc(t("home.statOnSale")) + '</span></div></div>';
 }
 async function loadMarketStats(){
   try{
