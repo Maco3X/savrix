@@ -43,6 +43,9 @@
           if (slides.length && slides[1]) { slides[0].classList.remove("on"); slides[1].classList.add("on"); }
         }
       }
+      /* ?tab=home|cat|search|prof|cart — boshqa bo'limni ochib ko'rsatish (tekshiruv uchun) */
+      var tabIdx = { home: 0, cat: 1, search: 2, prof: 3, cart: 4 }[qs.get("tab") || "home"];
+      if (tabIdx) { var tabs = d.querySelectorAll(".tabbar .tab"); if (tabs[tabIdx]) tabs[tabIdx].click(); }
       var v = d.querySelector(".view.on");
       if (v) v.scrollTop = y;
       if (window.__statTimer) clearInterval(window.__statTimer);
