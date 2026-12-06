@@ -1023,7 +1023,7 @@ img{display:block;max-width:100%}
 .set-kv:last-child{border-bottom:none}
 .set-kv .k{color:var(--muted);flex:0 0 80px;font-size:12px}
 .set-kv .v{color:#1B2A3D;font-weight:600;min-width:0;word-break:break-word;line-height:1.45}
-.set-kv .v.empty{color:#9ca3af;font-weight:500}
+.set-kv .v.is-empty{color:#9ca3af;font-weight:500}
 .addr-card{border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 9px;background:#fff}
 .addr-card .addr-top{display:flex;align-items:center;gap:8px}
 .addr-card .addr-nm{font-size:13px;font-weight:800;color:var(--navy);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2102,6 +2102,7 @@ const DICT = {
     "set.notifNote": "Xabarlar Telegram bot va do'kon qo'ng'irog'i orqali keladi.",
     "set.about": "Ilova haqida", "set.version": "Versiya", "set.source": "Manba",
     "set.tg": "Telegram", "set.tgOn": "ulangan", "set.tgOff": "yo'q",
+    "set.tgYes": "Ulangan", "set.tgNo": "Ulanmagan",
     "set.data": "Ma'lumotlar", "set.clearCart": "Savatni tozalash",
     "set.clearFav": "Sevimlilarni tozalash", "set.clearSeen": "Ko'rilganlarni tozalash",
     "set.confirm": "Ishonchingiz komilmi?", "set.cleared": "Tozalandi",
@@ -2223,6 +2224,7 @@ const DICT = {
     "set.notifNote": "Сообщения приходят через Telegram-бот и звонок магазина.",
     "set.about": "О приложении", "set.version": "Версия", "set.source": "Источник",
     "set.tg": "Telegram", "set.tgOn": "подключён", "set.tgOff": "нет",
+    "set.tgYes": "Подключён", "set.tgNo": "Не подключён",
     "set.data": "Данные", "set.clearCart": "Очистить корзину",
     "set.clearFav": "Очистить избранное", "set.clearSeen": "Очистить историю",
     "set.confirm": "Вы уверены?", "set.cleared": "Очищено",
@@ -2344,6 +2346,7 @@ const DICT = {
     "set.notifNote": "Messages come through the Telegram bot and the store's call.",
     "set.about": "About", "set.version": "Version", "set.source": "Source",
     "set.tg": "Telegram", "set.tgOn": "connected", "set.tgOff": "not connected",
+    "set.tgYes": "Connected", "set.tgNo": "Not connected",
     "set.data": "Data", "set.clearCart": "Clear cart",
     "set.clearFav": "Clear favorites", "set.clearSeen": "Clear viewed",
     "set.confirm": "Are you sure?", "set.cleared": "Cleared",
@@ -5219,7 +5222,7 @@ let addrFormOpen = false;
 function setKv(k, v, emptyText){
   const val = String(v || "").trim();
   return '<div class="set-kv"><span class="k">' + esc(k) + '</span>' +
-    '<span class="v' + (val ? '' : ' empty') + '">' + esc(val || emptyText || "Kiritilmagan") + '</span></div>';
+    '<span class="v' + (val ? '' : ' is-empty') + '">' + esc(val || emptyText || "Kiritilmagan") + '</span></div>';
 }
 
 function openSettings(){
@@ -5258,7 +5261,7 @@ function openSettings(){
 
     '<div class="set-group"><div class="set-gh">' + esc(t("set.about")) + '</div>' +
       '<div class="set-kv"><span class="k">Versiya</span><span class="v">Market 1.0</span></div>' +
-      '<div class="set-kv"><span class="k">Telegram</span><span class="v">' + esc(S.tgUser ? t("set.tgOn") : t("set.tgOff")) + '</span></div>' +
+      '<div class="set-kv"><span class="k">Telegram</span><span class="v">' + esc(S.tgUser ? t("set.tgYes") : t("set.tgNo")) + '</span></div>' +
     '</div>';
   openSheet("sh-settings");
 }
