@@ -268,6 +268,17 @@ img{display:block;max-width:100%}
 .scover:not(.has) .scover-fade{display:none}
 .scover-fade{position:absolute;inset:auto 0 0 0;height:34%;pointer-events:none;
   background:linear-gradient(180deg,rgba(243,244,246,0) 0%,rgba(243,244,246,.12) 58%,rgba(243,244,246,.72) 100%)}
+/* Banner o'ng yuqori burchagi: iOS uslubidagi shisha doiralar (Macho #65585).
+   Ulashish shu yerda turadi — «Obuna bo'lish» qatorida takrorlanmaydi. */
+.scover-line{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--shop,#0B192C);opacity:.9;pointer-events:none}
+.sprof .addbtn{color:var(--shop,#0B192C)}
+.sprof .fbtn.on{box-shadow:inset 0 0 0 1.5px var(--shop,#0B192C)}
+.scover-act{position:absolute;top:12px;right:12px;z-index:3;display:flex;gap:8px}
+.sbial{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:rgba(15,17,21,.34);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);
+  border:1px solid rgba(255,255,255,.26);box-shadow:0 8px 20px -12px rgba(0,0,0,.75);transition:background .16s ease,transform .16s ease}
+.sbial svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sbial:active{background:rgba(15,17,21,.52);transform:scale(.94)}
 .shead{display:flex;align-items:flex-end;gap:12px;padding:0 16px;margin-top:6px;position:relative;z-index:2}
 .shead .sinfo{flex:1;min-width:0;padding-bottom:6px}
 .sname{display:flex;align-items:center;gap:6px;font-size:21px;font-weight:800;letter-spacing:-.6px;color:var(--navy);
@@ -314,6 +325,11 @@ img{display:block;max-width:100%}
   .vbadge .vb-spin,.vbadge .vb-star{animation:none}
 }
 .sacts{display:flex;gap:8px;padding:16px 16px 2px}
+/* Do'kon egasi: ikki ixcham tugma yonma-yon (Macho #65655) */
+.sacts-own{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 16px 2px}
+.ebtn.own{height:37px;font-size:13px;justify-content:center;padding:0 10px;width:100%}
+.ebtn.own svg{width:15px;height:15px;flex:0 0 15px}
+.sacts-own .ebtn.v{grid-column:1/-1;height:34px;font-size:12.5px}
 .fbtn{flex:1;height:44px;border-radius:13px;background:linear-gradient(135deg,#00D4AA 0%,#10B981 100%);color:var(--teal-ink);font-size:13.5px;font-weight:800;
   letter-spacing:-.2px;box-shadow:0 12px 24px -16px rgba(0,200,150,.95)}
 .fbtn:active{filter:brightness(.96)}
@@ -328,7 +344,7 @@ img{display:block;max-width:100%}
 .sgridhead b{font-size:13.5px;font-weight:800;color:var(--navy);letter-spacing:-.2px}
 .sgridhead span{font-size:11.5px;color:var(--muted);font-weight:600}
 .saddwrap{padding:0 14px 8px}
-.sadd{width:100%;height:42px;border-radius:12px;border:1.5px dashed var(--line);background:#fff;color:var(--navy);
+.sadd{width:100%;height:38px;border-radius:12px;border:1.5px dashed var(--line);background:#fff;color:var(--navy);
   font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px}
 .sadd svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round}
 .pedit{position:absolute;top:5px;left:5px;width:27px;height:27px;border-radius:8px;background:rgba(15,17,21,.82);
@@ -578,11 +594,20 @@ img{display:block;max-width:100%}
 .prow .pv{text-align:right;flex:0 0 auto}
 .prow .pv b{display:block;font-size:12.5px;font-weight:900;color:#0B8A6A}
 .prow .pv span{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:3px}
-.pbal{display:flex}
-.pbal>div{flex:1;padding:2px 4px;min-width:0}
+.pbal{display:flex;gap:0;position:relative;padding-top:21px}
+.pbal>div{flex:1;padding:2px 4px;min-width:0;text-align:center}
 .pbal>div+div{border-left:1px solid var(--line)}
 .pbal span{display:block;font-size:10.5px;color:var(--muted);margin-bottom:5px}
-.pbal b{font-size:15px;font-weight:800;color:var(--navy);letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+/* #65638: summalar biroz ixcham — 15.5px, toza bir qator */
+.pbal b{font-size:15.5px;font-weight:800;color:var(--navy);letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;line-height:1.25}
+/* Ball chipi — «Jami xarid» blokining o'ng yuqori burchagida (o'z qatorida,
+   yorliq ustiga tushmaydi) */
+.pballchip{position:absolute;top:0;right:calc(50% + 2px);display:inline-flex;align-items:center;gap:4px;height:19px;padding:0 8px;
+  border-radius:999px;border:1px solid rgba(0,200,150,.32);background:var(--teal-soft,#E6FAF5);color:#0B6E68;
+  font-size:10px;font-weight:800;letter-spacing:-.1px;white-space:nowrap;line-height:1;cursor:pointer;
+  box-shadow:0 4px 10px -8px rgba(0,200,150,.9)}
+.pballchip i{font-style:normal;font-size:9px;color:#0B8A6A}
+.pballchip:active{background:#d5f6ec}
 .obcard{display:flex;gap:11px;align-items:center;width:100%;text-align:left;background:#fff;border-radius:14px;padding:11px;margin-bottom:9px;border:1px solid var(--line)}
 .obcard:active{background:#fafafa}
 .obcard .obs{width:52px;height:52px;border-radius:11px;overflow:hidden;background:#e9ebef;flex:0 0 52px;display:grid;place-items:center}
@@ -823,6 +848,25 @@ img{display:block;max-width:100%}
 }
 .dshare svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .dshare:active{filter:brightness(.97)}
+.dflag{margin-left:0;display:inline-grid;place-items:center;width:32px;height:32px;padding:0;border-radius:999px;
+  background:#fff;color:#6b7280;border:1px solid var(--line)}
+.dflag svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dflag:active{background:#f3f4f6}
+/* Shikoyat oynasi (Macho #65479) */
+.rpt{padding:4px 2px 8px}
+.rpt-t{font-size:15px;font-weight:800;color:var(--navy);letter-spacing:-.3px}
+.rpt-s{font-size:12px;color:var(--muted);line-height:1.5;margin:5px 0 14px}
+.rpt-opts{display:flex;flex-direction:column;gap:8px}
+.rpt-o{height:46px;border-radius:13px;border:1.5px solid var(--line);background:#fff;color:var(--navy);
+  font-size:13px;font-weight:700;text-align:left;padding:0 14px;display:flex;align-items:center;gap:9px}
+.rpt-o:before{content:"";width:17px;height:17px;border-radius:50%;border:2px solid #cbd5e1;flex:0 0 17px}
+.rpt-o.on{border-color:var(--acc-line,#0f1115);background:var(--acc-soft,rgba(15,17,21,.05))}
+.rpt-o.on:before{border-color:var(--acc,#0f1115);box-shadow:inset 0 0 0 4px var(--acc,#0f1115)}
+.rpt-l{display:block;font-size:11.5px;font-weight:700;color:var(--ink-3,#4b5563);margin:16px 0 6px}
+.rpt-ta{width:100%;min-height:86px;border:1.5px solid var(--line);border-radius:13px;padding:11px 12px;
+  font:inherit;font-size:13px;color:var(--navy);background:#fff;resize:vertical;outline:none}
+.rpt-ta:focus{border-color:var(--acc-line,#0f1115)}
+.rpt-note{font-size:11px;color:var(--muted);line-height:1.5;margin:12px 0 0}
 .stock{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--ok)}
 .stock.low{color:#4b5563}
 .stock.out{color:#b91c1c}
@@ -1282,6 +1326,9 @@ img{display:block;max-width:100%}
 .saddr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ---------- 🎨 do'kon rangi tanlagichi ---------- */
+.themeprev{position:relative;height:64px;border-radius:13px;border:1px solid var(--line);overflow:hidden;
+  display:flex;align-items:flex-end;padding:8px 10px;margin:2px 0 10px;background:linear-gradient(135deg,#0B192C,#0F1115)}
+.themeprev span{font-size:10.5px;font-weight:800;color:#fff;background:rgba(0,0,0,.28);padding:3px 8px;border-radius:999px;letter-spacing:.04em}
 .themerow{display:flex;gap:10px;flex-wrap:wrap;padding:4px 0 2px}
 .thdot{
   width:34px;height:34px;border-radius:50%;border:2px solid transparent;position:relative;
@@ -1314,13 +1361,17 @@ img{display:block;max-width:100%}
 .dash-tabs button.on{background:#0B192C;color:#fff;box-shadow:0 10px 20px -14px rgba(11,25,44,.95)}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .kpi{
-  background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;
+  /* Macho #65617: qiymat 17px, qator oralig'i 1.2 — yorliqlar ustma-ust tushmaydi */
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 13px;
   box-shadow:0 12px 26px -26px rgba(11,25,44,.8);
+  display:flex;flex-direction:column;gap:5px;min-height:86px;justify-content:center;
 }
-.kpi .kl{font-size:10.5px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:5px;line-height:1.2}
-.kpi .kl svg{width:13px;height:13px;stroke:#0B6E68;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.kpi .kv{font-size:20px;font-weight:900;letter-spacing:-.8px;color:var(--navy);margin-top:6px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kpi .kd{font-size:10.5px;font-weight:700;color:#0B8A6A;margin-top:4px}
+.kpi .kl{font-size:10.5px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:5px;line-height:1.25;min-height:14px}
+.kpi .kl svg{width:13px;height:13px;flex:0 0 13px;stroke:#0B6E68;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kpi .kv{font-size:17.5px;font-weight:800;letter-spacing:-.4px;color:var(--navy);line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.kpi .kd{font-size:10.5px;font-weight:700;color:#0B8A6A;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .kpi .kd.mut{color:var(--muted)}
 .kpi.wide{grid-column:1/-1}
 .dash-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 12px 26px -26px rgba(11,25,44,.8)}
@@ -1626,6 +1677,16 @@ img{display:block;max-width:100%}
     <div class="sh-body" id="store-body"></div>
   </div>
 
+  <!-- ================= SHIKOYAT (Report) ================= -->
+  <div class="sheet" id="sh-report" aria-hidden="true">
+    <div class="sh-head">
+      <button class="round" data-act="close-sheet" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="t" id="report-title">Shikoyat qilish</div>
+    </div>
+    <div class="sh-body" id="report-body"></div>
+    <div class="sh-foot"><button class="cbtn" id="report-send" data-act="report-send" disabled>Yuborish</button></div>
+  </div>
+
   <!-- ================= STORE EDIT SHEET ================= -->
   <div class="sheet" id="sh-store-edit" aria-hidden="true">
     <div class="sh-head">
@@ -1668,7 +1729,7 @@ img{display:block;max-width:100%}
   <!-- ================= DO'KON PANELI (Your dashboard) ================= -->
   <div class="sheet" id="sh-dash" aria-hidden="true">
     <div class="sh-head">
-      <button class="round" data-act="close-sheet" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button class="round" data-act="dash-back" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
       <div class="t" id="dash-title">Do'kon paneli</div>
       <button class="round" data-act="dash-refresh" aria-label="Yangilash"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></button>
     </div>
@@ -1812,6 +1873,16 @@ function money(n, cur){
   if (v <= 0) return t("common.negotiable");
   const s = new Intl.NumberFormat("ru-RU").format(Math.round(v)).replace(/\u00A0/g, " ");
   return cur === "USD" ? ("$" + s) : (s + " " + t("common.sum"));
+}
+/* Dashboard pul formatteri (Macho #65617): 0 — bu «0 so'm», aslo
+   «Kelishilgan narx» emas. `money()` mahsulot kartasi uchun qoladi (u yerda
+   0 = narx kelishiladi), lekin tushum/o'rtacha chek uchun bu noto'g'ri. */
+function fmtDashMoney(n, cur){
+  const v = Number(n || 0);
+  if (!isFinite(v)) return "—";
+  const s = new Intl.NumberFormat("ru-RU").format(Math.round(v)).replace(/\u00A0/g, " ");
+  if (cur === "USD") return "$" + s;
+  return s + " " + t("common.sum");
 }
 function num(n){
   const v = Number(n || 0);
@@ -2234,7 +2305,17 @@ Object.assign(DICT.uz, {
   "store.statProducts": "Mahsulot", "store.statFollowers": "Obunachi", "store.statOrders": "Buyurtma",
   "store.follow": "Obuna bo'lish", "store.following": "Obunadasiz ✓",
   "store.share": "Ulashish", "store.shareCopied": "Havola nusxalandi",
-  "store.editProfile": "Profilni tahrirlash", "store.products": "Mahsulotlar",
+  "store.report": "Shikoyat qilish",
+  "report.title": "Shikoyat qilish", "report.sub": "Sababni tanlang — shikoyat SAVRIX tekshiruv bo'limiga yuboriladi.",
+  "report.storeTarget": "Do'kon: {n}", "report.productTarget": "Mahsulot: {n}",
+  "report.fake": "Soxta rasm/ma'lumot", "report.illegal": "Noqonuniy tovar",
+  "report.fraud": "Firibgarlik", "report.other": "Boshqa",
+  "report.details": "Qo'shimcha izoh (ixtiyoriy)", "report.detailsPh": "Nima bo'lganini qisqacha yozing…",
+  "report.note": "Shikoyat do'kon egasiga ko'rsatilmaydi. Yolg'on shikoyat yuborish qoidabuzarlik hisoblanadi.",
+  "report.send": "Yuborish", "report.sending": "Yuborilmoqda…",
+  "report.needReason": "Sababni tanlang", "report.sent": "Shikoyat yuborildi. Rahmat!",
+  "report.fail": "Yuborilmadi. Keyinroq urinib ko'ring.",
+  "store.editProfile": "Profilni tahrirlash", "store.editShort": "Tahrirlash", "store.products": "Mahsulotlar",
   "store.addProduct": "Mahsulot qo'shish", "store.emptyOwner": "Birinchi mahsulotingizni qo'shing — do'koningiz shu zahoti ochiladi.",
   "store.soldN": "{n} ta sotilgan",
   "store.editProduct": "Mahsulotni tahrirlash", "store.newProduct": "Yangi mahsulot",
@@ -2279,7 +2360,17 @@ Object.assign(DICT.ru, {
   "store.statProducts": "Товары", "store.statFollowers": "Подписчики", "store.statOrders": "Заказы",
   "store.follow": "Подписаться", "store.following": "Вы подписаны ✓",
   "store.share": "Поделиться", "store.shareCopied": "Ссылка скопирована",
-  "store.editProfile": "Редактировать профиль", "store.products": "Товары",
+  "store.report": "Пожаловаться",
+  "report.title": "Пожаловаться", "report.sub": "Выберите причину — жалоба уйдёт в отдел проверки SAVRIX.",
+  "report.storeTarget": "Магазин: {n}", "report.productTarget": "Товар: {n}",
+  "report.fake": "Фейковое фото/данные", "report.illegal": "Незаконный товар",
+  "report.fraud": "Мошенничество", "report.other": "Другое",
+  "report.details": "Комментарий (необязательно)", "report.detailsPh": "Коротко опишите, что произошло…",
+  "report.note": "Жалоба не показывается владельцу магазина. Ложные жалобы — нарушение правил.",
+  "report.send": "Отправить", "report.sending": "Отправка…",
+  "report.needReason": "Выберите причину", "report.sent": "Жалоба отправлена. Спасибо!",
+  "report.fail": "Не отправлено. Повторите позже.",
+  "store.editProfile": "Редактировать профиль", "store.editShort": "Изменить", "store.products": "Товары",
   "store.addProduct": "Добавить товар", "store.emptyOwner": "Добавьте первый товар — и магазин сразу откроется.",
   "store.soldN": "продано {n}",
   "store.editProduct": "Редактировать товар", "store.newProduct": "Новый товар",
@@ -2324,7 +2415,17 @@ Object.assign(DICT.en, {
   "store.statProducts": "Products", "store.statFollowers": "Followers", "store.statOrders": "Orders",
   "store.follow": "Follow", "store.following": "Following ✓",
   "store.share": "Share", "store.shareCopied": "Link copied",
-  "store.editProfile": "Edit profile", "store.products": "Products",
+  "store.report": "Report",
+  "report.title": "Report", "report.sub": "Choose a reason — the report goes to SAVRIX review.",
+  "report.storeTarget": "Store: {n}", "report.productTarget": "Product: {n}",
+  "report.fake": "Fake photo/info", "report.illegal": "Illegal goods",
+  "report.fraud": "Fraud", "report.other": "Other",
+  "report.details": "Additional note (optional)", "report.detailsPh": "Briefly describe what happened…",
+  "report.note": "The store owner does not see this report. False reports are a rule violation.",
+  "report.send": "Send", "report.sending": "Sending…",
+  "report.needReason": "Choose a reason", "report.sent": "Report sent. Thank you!",
+  "report.fail": "Not sent. Try again later.",
+  "store.editProfile": "Edit profile", "store.editShort": "Edit", "store.products": "Products",
   "store.addProduct": "Add product", "store.emptyOwner": "Add your first product — your shop opens right away.",
   "store.soldN": "{n} sold",
   "store.editProduct": "Edit product", "store.newProduct": "New product",
@@ -2367,7 +2468,7 @@ Object.assign(DICT.en, {
 });
 /* ---- Do'kon paneli, manzil, rang, o'xshash do'konlar (2026-12-06) ---- */
 Object.assign(DICT.uz, {
-  "prof.totalSpent": "Jami xarid", "prof.points": "Ball",
+  "prof.totalSpent": "Jami xarid", "prof.points": "Ball", "prof.pointsShort": "ball",
   "prof.pointsCash": "≈ {v} keshbek", "prof.pointsRule": "Har 1 000 so'm xaridga 1 Ball · 100 Ball = 1 000 so'm",
   "points.empty": "Hali xarid qilmagansiz — birinchi buyurtmangizdan Ball yig'iladi.",
   "store.dashBtn": "Do'kon paneli",
@@ -2378,7 +2479,8 @@ Object.assign(DICT.uz, {
   "store.mapLinkPh": "https://maps.google.com/... yoki 41.28,69.20",
   "store.mapHint": "Xaritada bosilganda shu joy ochiladi.",
   "store.theme": "Do'kon rangi",
-  "store.themeHint": "Rang banner foni va tugmalarda ko'rinadi.",
+  "store.themeHint": "Rang banner chizig'i, «Obuna bo'lish» va savat tugmalarida ko'rinadi.",
+  "store.themeDefault": "Standart qora",
   "store.themeLocked": "Verified",
   "store.cropTitle": "Rasmni moslash",
   "store.cropApply": "Qo'llash",
@@ -2415,7 +2517,7 @@ Object.assign(DICT.uz, {
   "similar.sub": "Sizga yoqishi mumkin", "similar.empty": "Hozircha o'xshash do'kon topilmadi."
 });
 Object.assign(DICT.ru, {
-  "prof.totalSpent": "Всего покупок", "prof.points": "Баллы",
+  "prof.totalSpent": "Всего покупок", "prof.points": "Баллы", "prof.pointsShort": "балл",
   "prof.pointsCash": "≈ {v} кешбэк", "prof.pointsRule": "За каждые 1 000 сум — 1 балл · 100 баллов = 1 000 сум",
   "points.empty": "Покупок пока нет — баллы начнут копиться с первого заказа.",
   "store.dashBtn": "Панель магазина",
@@ -2426,7 +2528,8 @@ Object.assign(DICT.ru, {
   "store.mapLinkPh": "https://maps.google.com/... или 41.28,69.20",
   "store.mapHint": "При нажатии откроется это место на карте.",
   "store.theme": "Цвет магазина",
-  "store.themeHint": "Цвет виден на баннере и кнопках.",
+  "store.themeHint": "Цвет виден на линии баннера, кнопке «Подписаться» и кнопках корзины.",
+  "store.themeDefault": "Стандартный чёрный",
   "store.themeLocked": "Verified",
   "store.cropTitle": "Настройка фото",
   "store.cropApply": "Применить",
@@ -2463,7 +2566,7 @@ Object.assign(DICT.ru, {
   "similar.sub": "Вам может понравиться", "similar.empty": "Похожих магазинов пока нет."
 });
 Object.assign(DICT.en, {
-  "prof.totalSpent": "Total spent", "prof.points": "Points",
+  "prof.totalSpent": "Total spent", "prof.points": "Points", "prof.pointsShort": "pts",
   "prof.pointsCash": "≈ {v} cashback", "prof.pointsRule": "1 point per 1 000 UZS · 100 points = 1 000 UZS",
   "points.empty": "No purchases yet — points start with your first order.",
   "store.dashBtn": "Store dashboard",
@@ -2474,7 +2577,8 @@ Object.assign(DICT.en, {
   "store.mapLinkPh": "https://maps.google.com/... or 41.28,69.20",
   "store.mapHint": "Tapping opens this place on the map.",
   "store.theme": "Store colour",
-  "store.themeHint": "The colour shows on the banner and buttons.",
+  "store.themeHint": "The colour shows on the banner line, the Follow button and cart buttons.",
+  "store.themeDefault": "Default black",
   "store.themeLocked": "Verified",
   "store.cropTitle": "Adjust photo",
   "store.cropApply": "Apply",
@@ -2510,6 +2614,63 @@ Object.assign(DICT.en, {
   "dash.allTime": "all time",
   "similar.sub": "You may like these", "similar.empty": "No similar stores yet."
 });
+
+/* ---------------- «Shikoyat qilish» (Macho #65479) ----------------
+   Do'kon profilidagi va mahsulot kartasidagi bayroqcha shu oynani ochadi:
+   sabab tanlanadi → `POST /public/report` → Super-Admin navbatiga tushadi.
+   Shikoyat hech narsani o'zi o'chirmaydi — qaror admin panelda. */
+function reportReasonList(){
+  return [
+    ["fake", t("report.fake")],
+    ["illegal", t("report.illegal")],
+    ["fraud", t("report.fraud")],
+    ["other", t("report.other")]
+  ];
+}
+function openStoreReport(opts){
+  const o = opts || {};
+  ST.report = { slug: o.slug || ST.slug || "", pid: o.pid || null, name: o.name || "", reason: "" };
+  const title = $("report-title");
+  if (title) title.textContent = t("report.title");
+  const target = o.pid
+    ? t("report.productTarget", { n: o.name || "" })
+    : t("report.storeTarget", { n: o.name || ("@" + (o.slug || ST.slug || "")) });
+  const body = $("report-body");
+  if (body){
+    body.innerHTML = '<div class="rpt">' +
+      '<div class="rpt-t">' + esc(target) + '</div>' +
+      '<div class="rpt-s">' + esc(t("report.sub")) + '</div>' +
+      '<div class="rpt-opts">' + reportReasonList().map(function(r){
+        return '<button type="button" class="rpt-o" data-act="report-reason" data-reason="' + esc(r[0]) + '">' + esc(r[1]) + '</button>';
+      }).join("") + '</div>' +
+      '<label class="rpt-l" for="report-details">' + esc(t("report.details")) + '</label>' +
+      '<textarea class="rpt-ta" id="report-details" maxlength="1000" placeholder="' + esc(t("report.detailsPh")) + '"></textarea>' +
+      '<p class="rpt-note">' + esc(t("report.note")) + '</p>' +
+    '</div>';
+  }
+  const btn = $("report-send");
+  if (btn){ btn.disabled = true; btn.textContent = t("report.send"); }
+  openSheet("sh-report");
+}
+async function sendStoreReport(){
+  const r = ST.report || {};
+  if (!r.reason){ toast(t("report.needReason")); return; }
+  const btn = $("report-send");
+  const details = (($("report-details") || {}).value || "").trim();
+  if (btn){ btn.disabled = true; btn.textContent = t("report.sending"); }
+  try{
+    await api("/public/report", {
+      method: "POST",
+      body: { store_slug: r.slug || null, product_id: r.pid || null, reason: r.reason, details: details || null }
+    });
+    haptic();
+    closeSheet();
+    setTimeout(function(){ toast(t("report.sent")); }, 140);
+  }catch(err){
+    if (btn){ btn.disabled = false; btn.textContent = t("report.send"); }
+    toast((err && err.message) || t("report.fail"));
+  }
+}
 
 function shareStore(){
   const pg = ST.page;
@@ -2934,6 +3095,9 @@ const IC = {
   pencil: '<svg viewBox="0 0 24 24"><path d="m4 20 4.4-1 10.1-10.1a2.1 2.1 0 0 0-3-3L5.4 16 4 20Z"/><path d="m14.4 6.6 3 3"/></svg>',
   badge: '<svg viewBox="0 0 24 24"><path d="M12 2.2l2.5 1.9 3.1-.3 1 3 2.7 1.6-1.1 3 1.1 3-2.7 1.6-1 3-3.1-.3L12 21.8l-2.5-1.9-3.1.3-1-3L2.7 14l1.1-3-1.1-3 2.7-1.6 1-3 3.1.3z"/><path d="m8.4 12.2 2.3 2.3 4.7-4.9"/></svg>',
   link: '<svg viewBox="0 0 24 24"><path d="M10 13.5a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+  /* iOS Share: pastdagi U-qutidan yuqoriga chiqqan strelka (Macho #65585) */
+  share: '<svg viewBox="0 0 24 24"><path d="M12 15.5V3.2"/><path d="m7.7 7.5 4.3-4.3 4.3 4.3"/><path d="M5.5 12.2v6.6a1.8 1.8 0 0 0 1.8 1.8h9.4a1.8 1.8 0 0 0 1.8-1.8v-6.6"/></svg>',
+  flag: '<svg viewBox="0 0 24 24"><path d="M5 21V3.4"/><path d="M5 4.4h13.6l-2.1 4.6 2.1 4.6H5z" fill="currentColor" stroke="none"/></svg>',
   plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
   chart: '<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
   userPlus: '<svg viewBox="0 0 24 24"><circle cx="9.5" cy="8" r="3.4"/><path d="M3 20a6.5 6.5 0 0 1 13 0"/><path d="M18.5 8v6M15.5 11h6"/></svg>',
@@ -3645,8 +3809,9 @@ function productHTML(p){
     '<div class="dprice"><span class="p">' + esc(money(p.price, p.currency)) + '</span>' +
       (p.old_price ? '<span class="o">' + esc(money(p.old_price, p.currency)) + '</span>' : '') +
       (d ? '<span class="d">-' + d + '%</span>' : '') +
+      '<button type="button" class="dflag" data-act="prod-report" title="' + esc(t("store.report")) + '" aria-label="' + esc(t("store.report")) + '">' + IC.flag + '</button>' +
       '<button type="button" class="dshare" data-act="prod-share">' +
-        '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5 15.4 17.5M15.4 6.5 8.6 10.5"/></svg>' +
+        '<svg viewBox="0 0 24 24"><path d="M12 15.5V3.2"/><path d="m7.7 7.5 4.3-4.3 4.3 4.3"/><path d="M5.5 12.2v6.6a1.8 1.8 0 0 0 1.8 1.8h9.4a1.8 1.8 0 0 0 1.8-1.8v-6.6"/></svg>' +
         '<span>' + esc(t("store.share")) + '</span></button></div>' +
     '<div class="stock ' + st.cls + '"><svg viewBox="0 0 24 24">' +
       (st.cls === "out" ? '<path d="M6 6l12 12M18 6 6 18"/>' : '<path d="m5 12 4.5 4.5L19 7"/>') +
@@ -4388,12 +4553,16 @@ function renderProfile(){
   /* Ball: har 1 000 so'm xarid = 1 Ball; 100 Ball = 1 000 so'm keshbek (Macho #65368) */
   const points = Math.floor(ordersSum / 1000);
   const pointsCash = points * 10;
+  /* Macho #65638: o'rtadagi alohida «Ball» ustuni olib tashlandi — 2 ustun
+     (Jami xarid | Buyurtmalar); Ball esa «Jami xarid»ning o'ng yuqori
+     burchagidagi kichik chip. Chip bosilsa Ballar ro'yxati ochiladi. */
+  /* Macho #65638: 2 ustun (Jami xarid | Buyurtmalar); Ball — «Jami xarid»
+     blokining o'ng yuqori burchagidagi kichik chip, bosilsa Ballar ro'yxati. */
   $("pstats").innerHTML = '<div class="pbal">' +
+    '<button type="button" class="pballchip" data-act="points-open" title="' + esc(t("prof.pointsCash", { v: money(pointsCash, "UZS") })) + '" aria-label="' + esc(t("prof.points")) + ': ' + num(points) + '">' +
+      '<i>✦</i>' + num(points) + ' ' + esc(t("prof.pointsShort")) + '</button>' +
     '<div><span>' + esc(t("prof.totalSpent")) + '</span><b>' + esc(sumShort(ordersSum)) + '</b></div>' +
-    '<div class="pball" data-act="points-open" role="button" tabindex="0" aria-label="' + esc(t("prof.points")) + '">' +
-      '<span>' + esc(t("prof.points")) + '</span><b>' + num(points) + '</b>' +
-      '<small class="psub">≈ ' + esc(money(pointsCash, "UZS")) + '</small></div>' +
-    '<div><span>' + esc(t("prof.orders")) + '</span><b>' + num(S.orders.length) + ' ta</b></div>' +
+    '<div><span>' + esc(t("prof.orders")) + '</span><b>' + num(S.orders.length) + ' ' + esc(t("common.ta")) + '</b></div>' +
     '</div>';
   $("picons").innerHTML = '<div class="picons">' +
     '<button class="picon" data-act="orders-all"><div class="pib">' + IC.box + '</div><span>' + esc(t("prof.orders")) + '</span></button>' +
@@ -5137,6 +5306,19 @@ function handleAction(act, el){
     case "img-clear": S.img = null; setSearchIdle(); break;
     case "store-follow": toggleStoreFollow(); break;
     case "store-share": shareStore(); break;
+    case "store-report": openStoreReport({ slug: (ST.page && ST.page.store && ST.page.store.slug) || ST.slug, name: (ST.page && ST.page.store && ST.page.store.name) || "" }); break;
+    case "prod-report": if (S.cur) openStoreReport({ slug: (S.cur.store && S.cur.store.slug) || ST.slug, pid: S.cur.id, name: S.cur.name || "" }); break;
+    case "report-reason": {
+      const reason = el.getAttribute("data-reason") || "";
+      if (!ST.report) ST.report = {};
+      ST.report.reason = reason;
+      document.querySelectorAll('[data-act="report-reason"]').forEach(b => b.classList.toggle("on", b === el));
+      const btn = $("report-send");
+      if (btn) btn.disabled = !reason;
+      haptic();
+      break;
+    }
+    case "report-send": sendStoreReport(); break;
     case "store-edit": openStoreEditor(); break;
     case "links-open": renderLinksSheet(); break;
     case "links-back": linksBack(); break;
@@ -5154,12 +5336,38 @@ function handleAction(act, el){
     case "dash-refresh": loadDashboard(); break;
     case "dash-tab": ST.dashTab = el.getAttribute("data-tab") || "main"; renderDashboard(); break;
     case "dash-days": ST.dashDays = Number(el.getAttribute("data-days")) || 30; loadDashboard(); break;
+    /* Macho #65617: 4 ta «Vosita» kartasi haqiqatan ishlasin — har biri
+       Dashboard ichidagi o'z bo'limini ochadi (yoki do'kon profilini). */
     case "dash-tool": {
       const tool = el.getAttribute("data-tool");
-      if (tool === "store"){ closeSheet(); }
-      else if (tool === "links"){ closeSheet(); openStoreEditor(true); renderLinksSheet(); }
-      else if (tool === "payments"){ closeSheet(); openPayGuide(); }
-      else if (tool === "settings"){ closeSheet(); openSettings(); }
+      const body = $("dash-body");
+      if (tool === "store"){
+        /* Do'kon holati → Mahsulotlar tabi */
+        ST.dashTab = "products"; renderDashboard();
+        if (body) body.scrollTop = 0;
+      } else if (tool === "links"){
+        /* Havola statistikasi → «Link clicks» kartasi (scroll) */
+        ST.dashTab = "main"; renderDashboard();
+        const card = $("dash-links");
+        if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "start" });
+        else if (body) body.scrollTop = 0;
+      } else if (tool === "payments"){
+        /* To'lovlar → Samaradorlik tabi (o'rtacha chek, to'langan buyurtmalar) */
+        ST.dashTab = "perf"; renderDashboard();
+        if (body) body.scrollTop = 0;
+      } else if (tool === "settings"){
+        /* Sozlamalar → do'kon «Profilni tahrirlash» oynasi */
+        closeSheet(); openStoreEditor();
+      }
+      haptic();
+      break;
+    }
+    /* Do'kon panelidan orqaga — o'sha do'kon sahifasiga qaytadi (#65617) */
+    case "dash-back": {
+      closeSheet();
+      const storeSheet = $("sh-store");
+      if (storeSheet && ST.page){ openSheet("sh-store"); renderStorePage(); }
+      else if (ST.slug){ openStore(ST.slug); }
       break;
     }
     case "crop-cancel": closeCropper(); break;
@@ -5242,7 +5450,7 @@ function handleAction(act, el){
     case "prod-details": openProductDetails("desc"); break;
     case "prod-share": {
       if (!S.cur) break;
-      const url = "https://savrix.uz/market/?p=" + encodeURIComponent(S.cur.store.slug + "~" + S.cur.id);
+      const url = productShareUrl(S.cur.id);
       if (navigator.share){
         navigator.share({ title: S.cur.name, url: url }).catch(() => {});
       } else if (navigator.clipboard && navigator.clipboard.writeText){
@@ -5760,7 +5968,7 @@ function initAiFab(){
    Xaridor: faqat ko'radi va obuna bo'ladi.
    ===================================================================== */
 const ST = { page: null, slug: "", product: null, prodId: null, banner: "", logo: "", prodImg: "", intent: null,
-  links: null, linkIdx: null, linkDraft: null };
+  links: null, linkIdx: null, linkDraft: null, report: null };
 
 function marketVisitorId(){
   let v = lsGet("savrix_market_visitor", "");
@@ -5836,8 +6044,17 @@ function deepLinkStore(){
   return "";
 }
 function storeShareUrl(slug){
-  /* Macho #65092: havola saytga emas — **bot ichidagi Mini App'ga** olib boradi */
-  return "https://t.me/" + SHOP_BOT + "?startapp=store_" + encodeURIComponent(slug || "");
+  /* Macho #65092: havola saytga emas — **bot ichidagi Mini App'ga** olib boradi.
+     2026-12-06 (#65533): BotFather'da Direct Link Web App sozlanmagani uchun
+     `?startapp=` havolasi botga oddiy `/start` yuborib, do'konni ochmayapti.
+     Endi `?start=store_<slug>` — bot `/start store_<slug>` ni tushunadi va
+     «🛍 Do'konni Market'da ochish» tugmasini beradi. */
+  return "https://t.me/" + SHOP_BOT + "?start=store_" + encodeURIComponent(slug || "");
+}
+function productShareUrl(pid){
+  /* Mahsulot ulashish ham xuddi shunday: `?start=prod_<id>` — bot mahsulot
+     kartasini va «🛍 Market'da ochish» tugmasini yuboradi (#65533). */
+  return "https://t.me/" + SHOP_BOT + "?start=prod_" + encodeURIComponent(String(pid || ""));
 }
 
 /* ---------------------------- kichik qismlar ---------------------------- */
@@ -6043,17 +6260,17 @@ function renderDashboard(){
     h += '<div class="kpis">' +
       dashKpi(t("dash.views"), num(totals.store_views), t("dash.productViews", { n: num(totals.product_views) }), DASH_IC.eye) +
       dashKpi(t("dash.followers"), num(totals.followers), t("dash.newFollowers", { n: num(totals.new_followers) }), DASH_IC.users) +
-      dashKpi(t("dash.revenue"), esc(money(totals.revenue || 0, cur)), t("dash.ordersN", { n: num(totals.orders_count) }), DASH_IC.money) +
+      dashKpi(t("dash.revenue"), esc(fmtDashMoney(totals.revenue, cur)), t("dash.ordersN", { n: num(totals.orders_count) }), DASH_IC.money) +
       dashKpi(t("dash.linkClicks"), num(totals.link_clicks), t("dash.linksN", { n: (d.links || []).length }), DASH_IC.link) +
     '</div>';
     h += '<div class="dash-card"><h4>' + esc(t("dash.viewsChart")) + '<span>' + esc(String(ST.dashDays)) + ' ' + esc(t("dash.days")) + '</span></h4>' + dashChart(d.series) + '</div>';
     h += '<div class="dash-card"><h4>' + esc(t("dash.tools")) + '</h4><div class="tools">' +
       '<button type="button" class="tool" data-act="dash-tool" data-tool="store"><span class="ti">' + DASH_IC.store + '</span><b>' + esc(t("dash.toolStore")) + '</b><span>' + esc(t("dash.productsN", { n: num(totals.products) })) + '</span></button>' +
       '<button type="button" class="tool" data-act="dash-tool" data-tool="links"><span class="ti">' + DASH_IC.link + '</span><b>' + esc(t("dash.toolLinks")) + '</b><span>' + num(totals.link_clicks) + ' ' + esc(t("dash.clicks")) + '</span></button>' +
-      '<button type="button" class="tool" data-act="dash-tool" data-tool="payments"><span class="ti">' + DASH_IC.money + '</span><b>' + esc(t("dash.toolPayments")) + '</b><span>' + esc(money(perf.avg_order_value || 0, cur)) + ' ' + esc(t("dash.avg")) + '</span></button>' +
+      '<button type="button" class="tool" data-act="dash-tool" data-tool="payments"><span class="ti">' + DASH_IC.money + '</span><b>' + esc(t("dash.toolPayments")) + '</b><span>' + esc(fmtDashMoney(perf.avg_order_value, cur)) + ' ' + esc(t("dash.avg")) + '</span></button>' +
       '<button type="button" class="tool" data-act="dash-tool" data-tool="settings"><span class="ti">' + DASH_IC.gear + '</span><b>' + esc(t("dash.toolSettings")) + '</b><span>' + esc(t("dash.toolSettingsSub")) + '</span></button>' +
     '</div></div>';
-    h += '<div class="dash-card"><h4>' + esc(t("dash.linkStats")) + '<span>' + esc(t("dash.clicksTotal", { n: num(totals.link_clicks) })) + '</span></h4>' +
+    h += '<div class="dash-card" id="dash-links"><h4>' + esc(t("dash.linkStats")) + '<span>' + esc(t("dash.clicksTotal", { n: num(totals.link_clicks) })) + '</span></h4>' +
       ((d.links || []).length
         ? d.links.map(l => dashRow(DASH_IC.link, l.label || linkLabel(l.url), l.url, num(l.clicks))).join("")
         : '<div class="dash-empty">' + esc(t("dash.noLinks")) + '</div>') + '</div>';
@@ -6062,8 +6279,8 @@ function renderDashboard(){
     const keys = Object.keys(st);
     h += '<div class="kpis">' +
       dashKpi(t("dash.conversion"), String(numOr0(perf.conversion)).replace(".", ",") + "%", t("dash.conversionSub"), DASH_IC.cart) +
-      dashKpi(t("dash.avgCheck"), esc(money(perf.avg_order_value || 0, cur)), t("dash.paidN", { n: num(perf.paid_orders) }), DASH_IC.money) +
-      dashKpi(t("dash.orders"), num(totals.orders_count), t("dash.revenueShort", { v: money(totals.revenue || 0, cur) }), DASH_IC.bag) +
+      dashKpi(t("dash.avgCheck"), esc(fmtDashMoney(perf.avg_order_value, cur)), t("dash.paidN", { n: num(perf.paid_orders) }), DASH_IC.money) +
+      dashKpi(t("dash.orders"), num(totals.orders_count), t("dash.revenueShort", { v: fmtDashMoney(totals.revenue, cur) }), DASH_IC.bag) +
       dashKpi(t("dash.cancelled"), num(perf.cancelled_orders), t("dash.cancelledSub"), DASH_IC.gear) +
     '</div>';
     h += '<div class="dash-card"><h4>' + esc(t("dash.statusDist")) + '</h4>' +
@@ -6075,7 +6292,7 @@ function renderDashboard(){
       ? '<div class="dash-card"><h4>' + esc(t("dash.productsTitle")) + '<span>' + rows.length + ' ' + esc(t("common.ta")) + '</span></h4>' +
         rows.map(p => dashRow(DASH_IC.bag, p.name,
           t("dash.prodMeta", { v: num(p.views), s: num(p.sold_qty) }),
-          esc(money(p.revenue || 0, cur)), t("dash.ordersN", { n: num(p.orders) }))).join("") + '</div>'
+          esc(fmtDashMoney(p.revenue, cur)), t("dash.ordersN", { n: num(p.orders) }))).join("") + '</div>'
       : '<div class="dash-card"><div class="dash-empty"><b>' + esc(t("dash.productsTitle")) + '</b>' + esc(t("dash.noProducts")) + '</div></div>';
   } else {
     h += '<div class="kpis">' +
@@ -6368,11 +6585,21 @@ function renderStorePage(){
 
   $("store-title").textContent = st.name || ("@" + slug);
 
-  let h = '<div class="sprof">';
-  const themeBg = !st.banner_url && st.theme_color ? themeGradient(st.theme_color) : "";
+  /* 🎨 do'kon rangi (#65596): butun profil `--shop` orqali aksent oladi —
+     banner bo'lsa ham pastdagi chiziq va tugmalar shu rangda ko'rinadi. */
+  const shopColor = /^#[0-9a-f]{6}$/i.test(String(st.theme_color || "")) ? st.theme_color : "";
+  let h = '<div class="sprof"' + (shopColor ? ' style="--shop:' + esc(shopColor) + '"' : '') + '>';
+  const themeBg = !st.banner_url && shopColor ? themeGradient(shopColor) : "";
   h += '<div class="scover' + (st.banner_url ? " has" : "") + '"' + (themeBg ? ' style="background:' + themeBg + '"' : '') + '>' +
       (st.banner_url ? '<img src="' + esc(st.banner_url) + '" alt="" onerror="this.remove()">' : '') +
       '<div class="scover-fade"></div>' +
+      '<div class="scover-line"></div>' +
+      /* Macho #65585: ulashish bannerning o'ng yuqori burchagida — iOS Share
+         ikonkasi bilan, xaridorda ham, do'kon egasida ham shu joyda. */
+      '<div class="scover-act">' +
+        (!owner ? '<button type="button" class="sbial" data-act="store-report" title="' + esc(t("store.report")) + '" aria-label="' + esc(t("store.report")) + '">' + IC.flag + '</button>' : '') +
+        '<button type="button" class="sbial" data-act="store-share" title="' + esc(t("store.share")) + '" aria-label="' + esc(t("store.share")) + '">' + IC.share + '</button>' +
+      '</div>' +
     '</div>';
 
   h += '<div class="shead"><div class="sinfo">' +
@@ -6409,25 +6636,24 @@ function renderStorePage(){
     }).join("") + '</div>';
   }
 
-  h += '<div class="sacts">';
+  h += '<div class="sacts' + (owner ? ' sacts-own' : '') + '">';
   if (owner){
-    h += '<button class="ebtn wide" data-act="store-dashboard">' + IC.chart + '<span>' + esc(t("store.dashBtn")) + '</span></button>';
+    /* Macho #65655: ikki katta tugma ustma-ust juda ko'p joy olardi — endi
+       yonma-yon, ixcham (37px) bir qatorda. */
+    h += '<button class="ebtn own" data-act="store-dashboard">' + IC.chart + '<span>' + esc(t("store.dashBtn")) + '</span></button>';
+    h += '<button class="ebtn own" data-act="store-edit">' + IC.pencil + '<span>' + esc(t("store.editShort")) + '</span></button>';
+    if (!st.verified) h += '<button class="ebtn own v" data-act="store-verified">' + IC.badge + '<span>Verified</span></button>';
   } else {
     const themeBtn = st.theme_color ? ' style="background:' + themeGradient(st.theme_color) + ';color:#fff"' : '';
     h += '<button class="fbtn' + (st.following ? " on" : "") + '"' + (st.following ? '' : themeBtn) + ' data-act="store-follow">' +
       (st.following ? esc(t("store.following")) : esc(t("store.follow"))) + '</button>';
-    h += '<button class="ebtn" data-act="store-share">' + IC.link + '<span>' + esc(t("store.share")) + '</span></button>';
+    /* Ulashish endi bannerda (#65585) — bu yerda faqat «+ 👤» qoladi */
     h += '<button class="ebtn" data-act="similar-open" title="' + esc(t("store.similar")) + '" aria-label="' + esc(t("store.similar")) + '">' + IC.userPlus + '</button>';
   }
   h += '</div>';
 
-  if (owner){
-    h += '<div class="sacts" style="padding-top:8px">' +
-      '<button class="ebtn wide" data-act="store-edit">' + IC.pencil + '<span>' + esc(t("store.editProfile")) + '</span></button>' +
-      /* Verified do'kon uchun «Verified» olish tugmasi ko'rsatilmaydi (#64637) */
-      (!st.verified ? '<button class="ebtn v" data-act="store-verified">' + IC.badge + '<span>Verified</span></button>' : '') +
-    '</div>';
-  }
+  /* (Macho #65655: «Profilni tahrirlash» va «Verified» yuqoridagi qatorga
+     ko'chdi — bu yerda takrorlanmaydi.) */
 
   h += '<div class="sgridhead"><b>' + esc(t("store.products")) + '</b><span>' + num(numOr0(stats.products)) + ' ' + esc(t("common.ta")) + '</span></div>';
   if (owner){
@@ -6478,11 +6704,23 @@ function openStoreEditor(keep){
   const pg = ST.page;
   if (!pg || !pg.store) return;
   const st = pg.store;
-  ST.banner = st.banner_url || "";
-  ST.logo = st.logo_url || "";
-  ST.theme = st.theme_color || "";
+  /* Macho #65596: `keep=true` — oyna o'z ichida qayta chiziladi (rang tanlandi,
+     havola qaytdi). Bunday paytda tanlangan qiymatlar SAQLANADI: avval bu yerda
+     `ST.theme = st.theme_color` har safar eski qiymatga qaytarib yuborardi va
+     rang tanlash umuman ishlamasdi. */
+  if (!keep){
+    ST.banner = st.banner_url || "";
+    ST.logo = st.logo_url || "";
+    ST.theme = st.theme_color || "";
+  } else {
+    ST.banner = ST.banner || "";
+    ST.logo = ST.logo || "";
+    ST.theme = ST.theme || "";
+  }
   const themeRow = st.brand_unlocked
     ? '<div class="edlabel lockrow">' + esc(t("store.theme")) + '</div>' +
+      '<div class="themeprev" style="background:' + themeGradient(ST.theme || "") + '">' +
+        '<span>' + esc(ST.theme || t("store.themeDefault")) + '</span></div>' +
       '<div class="themerow">' + SHOP_THEMES.map(c =>
         '<button type="button" class="thdot' + ((ST.theme || "") === c ? " on" : "") + '" data-act="theme-pick" data-color="' + c + '" style="background:' + c + '" aria-label="' + c + '"></button>').join("") + '</div>' +
       '<div class="edhint">' + esc(t("store.themeHint")) + '</div>'

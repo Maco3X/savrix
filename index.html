@@ -1085,6 +1085,19 @@ html[data-theme="dark"] .night-overlay{
 }
 .auth-hint{margin:2px 0 var(--space-3);font-size:10.5px;color:var(--ink-3);text-align:center}
 .auth-foot{border-top:1px solid var(--line-soft);padding-top:var(--space-3);text-align:center;font-size:12px;color:var(--ink-3)}
+/* Ommaviy oferta roziligi — ro'yxatdan o'tishda majburiy (Macho #65479) */
+.oferta-check{display:flex;gap:9px;align-items:flex-start;margin:2px 0 var(--space-3);padding:10px 11px;border:1px solid var(--line);
+  border-radius:11px;background:var(--surface);cursor:pointer;font-size:11.5px;line-height:1.5;color:var(--ink-2);text-align:left}
+.oferta-check input{appearance:none;-webkit-appearance:none;flex:0 0 17px;width:17px;height:17px;margin:1px 0 0;border:1.5px solid var(--line-strong,#cbd5e1);
+  border-radius:5px;background:#fff;display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
+.oferta-check input:checked{background:var(--ink,#0f1115);border-color:var(--ink,#0f1115)}
+.oferta-check input:checked:after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.oferta-check input.bad{border-color:var(--red,#dc2626);box-shadow:0 0 0 3px var(--red-soft,rgba(220,38,38,.12))}
+.oferta-check a,.oferta-check .link-btn{color:var(--ink,#0f1115);font-weight:700;text-decoration:underline;text-underline-offset:2px;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.oferta-doc p{font-size:13px;line-height:1.65;color:var(--ink-2);margin:0 0 10px}
+.oferta-doc ul{margin:0 0 12px;padding-left:18px}
+.oferta-doc li{font-size:13px;line-height:1.6;color:var(--ink-2);margin-bottom:6px}
+.oferta-doc b{color:var(--ink)}
 .auth-copy{margin:var(--space-3) 0 0;text-align:center;font-size:10.5px;letter-spacing:.01em;color:var(--ink-4)}
 .app-copy{margin:var(--space-4) 0 var(--space-2);text-align:center;font-size:11px;color:var(--ink-4)}
 .link-btn{border:0;background:transparent;color:var(--emerald-dark);font-weight:650;font-size:12px;padding:0;text-decoration:underline;text-underline-offset:2px}
@@ -2309,6 +2322,28 @@ html[data-theme] .tg-card .btn-primary[disabled]{opacity:1;cursor:not-allowed;bo
 .shop-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .shop-brand{font-weight:800;letter-spacing:.08em;color:var(--accent);font-size:15px}
 .shop-hero h1{margin:0 0 4px;font-size:22px}
+/* Ommaviy do'kon: shikoyat tugmasi (Macho #65479) */
+.shop-hero{position:relative;padding-right:44px}
+.shop-rep{position:absolute;top:0;right:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--ink-3);cursor:pointer}
+.shop-rep:hover{color:var(--ink);background:var(--surface-3)}
+.shop-rep svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.eco-pimgwrap{position:relative;display:block}
+.eco-prep{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.5);background:rgba(15,17,21,.34);backdrop-filter:blur(6px);color:#fff;cursor:pointer;
+  opacity:.92;transition:background .15s ease,opacity .15s ease}
+.eco-prep:hover{background:rgba(15,17,21,.55);opacity:1}
+.eco-prep svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rpt-opts{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.rpt-o{height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+  font:inherit;font-size:12.5px;font-weight:650;text-align:left;padding:0 13px;display:flex;align-items:center;gap:9px;cursor:pointer}
+.rpt-o:before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--line-strong,#cbd5e1);flex:0 0 16px}
+.rpt-o.on{border-color:var(--ink);background:var(--accent-soft)}
+.rpt-o.on:before{border-color:var(--ink);box-shadow:inset 0 0 0 4px var(--ink)}
+.rpt-ta{width:100%;min-height:86px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:13px;
+  color:var(--ink);background:var(--surface);resize:vertical;outline:none;margin-top:6px}
+.rpt-ta:focus{border-color:var(--ink)}
+.rpt-note{font-size:11px;color:var(--ink-3);line-height:1.5;margin:10px 0 0}
 .shop-cart{background:var(--surface-3);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
 .shop-cart h2{margin:0;font-size:15px;display:flex;gap:8px;align-items:center}
 @media (max-width:640px){
@@ -7826,9 +7861,20 @@ const I18N = {
     "adm.store_view_on": "Do'kon ko'rinishi ochildi · qaytish uchun qalqon tugmasi",
 
     "adm.tab_overview": "Umumiy", "adm.tab_stores": "Do'konlar",
+    "adm.tab_reports": "Shikoyatlar",
     "adm.tab_finance": "Moliya", "adm.tab_settings": "Sozlamalar",
     "adm.short_overview": "Umumiy", "adm.short_stores": "Do'konlar",
+    "adm.short_reports": "Shikoyat",
     "adm.short_finance": "Moliya", "adm.short_settings": "Sozlama",
+    "adm.sub_reports": "Xaridorlardan kelgan shikoyatlar — ko'rib chiqing va hal qiling",
+    "adm.rep_filter": "Holat:", "adm.rep_all": "Hammasi", "adm.rep_st_open": "Yangi",
+    "adm.rep_st_resolved": "Hal qilindi", "adm.rep_st_rejected": "Rad etildi",
+    "adm.rep_empty": "Hozircha shikoyat yo'q — yaxshi belgi.",
+    "adm.rep_refresh": "Yangilash", "adm.rep_resolve": "Hal qilindi", "adm.rep_reject": "Rad etish",
+    "adm.rep_reopen": "Qayta ochish", "adm.rep_note": "Izoh",
+    "adm.rep_store_target": "Do'kon: {n}", "adm.rep_product": "Mahsulot: {n}",
+    "adm.rep_resolved_done": "Shikoyat hal qilindi", "adm.rep_rejected_done": "Shikoyat rad etildi",
+    "adm.rep_open_done": "Shikoyat qayta ochildi",
     "adm.sub_overview": "Platforma ko'rsatkichlari, obuna va sof foyda",
     "adm.sub_stores": "Barcha do'konlar: qidiruv, tarif, obuna muddati va blok",
     "adm.sub_finance": "Obuna to'lovlari, server va API xarajatlari, sof qoldiq",
@@ -8221,6 +8267,22 @@ const I18N = {
     "auth.signup_btn": "Hisob yaratish",
     "auth.welcome": "Xush kelibsiz, {{name}}", "auth.google_ok": "Google bilan kirdingiz",
     "auth.demo_ok": "Demo rejimda kirdingiz", "auth.logged_out": "Tizimdan chiqdingiz","adm.verified_hint": "Verified belgisini yoqish/o'chirish","adm.verified_auto": "avto","adm.verified_auto_hint": "Tarif qoidasiga qaytarish (faqat Biznes)","adm.verified_on_done": "{{store}}: Verified yoqildi","adm.verified_off_done": "{{store}}: Verified o'chirildi","adm.verified_auto_done": "{{store}}: Verified avto qoidaga qaytdi","auth.forgot": "Parolni unutdingizmi?","auth.forgot_title": "Parolni tiklash","auth.forgot_sub": "Emailingizga 6 xonali kod yuboramiz, keyin yangi parol qo'yasiz.","auth.send_code": "Kod yuborish","auth.check_code": "Kodni tekshirish","auth.save_password": "Yangi parolni saqlash","auth.new_password": "Yangi parol","auth.new_password2": "Yangi parol (takror)","auth.reset_done": "Parol yangilandi — kirdingiz","auth.pass_mismatch": "Parollar mos kelmadi.","auth.signing_in": "Kirilmoqda…","auth.wait": "Kuting…",
+    /* #65479 — majburiy oferta roziligi va qisqa matn modali */
+    "auth.oferta": "Taqiqlangan va noqonuniy mahsulot sotmaslikka roziman, joylangan tovarlar uchun javobgarlik do'kon egasi zimmasida.",
+    "auth.oferta_link": "Oferta shartlari",
+    "auth.need_oferta": "Davom etish uchun oferta shartlariga rozilik belgilang.",
+    "oferta.title": "Ommaviy oferta — qisqacha",
+    "oferta.sub": "Do'kon ochishdan oldin asosiy shartlar. To'liq matn savrix.uz/terms da.",
+    "oferta.p1": "SAVRIX — do'konlar uchun savdo platformasi. Platformadan ro'yxatdan o'tish yoki undan foydalanish Ommaviy oferta shartlariga to'liq rozilik hisoblanadi.",
+    "oferta.l1": "Taqiqlangan va noqonuniy mahsulotlarni sotish mumkin emas: qurol, giyohvandlik, dori vositalari, soxta tovar va shunga o'xshashlar.",
+    "oferta.l2": "Joylangan tovarlar, ularning sifati, narxi, rasmi va yetkazib berilishi uchun javobgarlik to'liq do'kon egasi zimmasida.",
+    "oferta.l3": "Qoidabuzarlik yoki asosli shikoyat aniqlansa, platforma do'konni vaqtincha to'xtatib turishga haqli.",
+    "oferta.l4": "Mijoz to'lovi bevosita do'kon egasining kartasiga tushadi; platforma faqat tarif (obuna) to'lovini oladi.",
+    "oferta.p2": "Shartlarga rozilik belgilamasangiz, do'kon ro'yxatdan o'tkazilmaydi.",
+    "oferta.full": "To'liq oferta matnini o'qish →",
+    "oferta.close": "Yopish",
+    "oferta.accept": "Roziman",
+
     "auth.profile": "Profil", "auth.store": "Do'kon", "auth.logout": "Chiqish",
     "auth.growth_title": "Jonli savdo o'sishi", "auth.growth_sub": "Oxirgi 30 kun",
     "auth.growth_live": "jonli", "auth.stat_growth": "Savdo o'sishi",
@@ -9224,9 +9286,20 @@ const I18N = {
     "adm.store_view_on": "Store view opened · use the shield button to return",
 
     "adm.tab_overview": "Overview", "adm.tab_stores": "Stores",
+    "adm.tab_reports": "Reports",
     "adm.tab_finance": "Finance", "adm.tab_settings": "Settings",
     "adm.short_overview": "Overview", "adm.short_stores": "Stores",
+    "adm.short_reports": "Reports",
     "adm.short_finance": "Finance", "adm.short_settings": "Settings",
+    "adm.sub_reports": "Customer reports — review and resolve",
+    "adm.rep_filter": "Status:", "adm.rep_all": "All", "adm.rep_st_open": "New",
+    "adm.rep_st_resolved": "Resolved", "adm.rep_st_rejected": "Rejected",
+    "adm.rep_empty": "No reports yet — a good sign.",
+    "adm.rep_refresh": "Refresh", "adm.rep_resolve": "Resolve", "adm.rep_reject": "Reject",
+    "adm.rep_reopen": "Reopen", "adm.rep_note": "Note",
+    "adm.rep_store_target": "Store: {n}", "adm.rep_product": "Product: {n}",
+    "adm.rep_resolved_done": "Report resolved", "adm.rep_rejected_done": "Report rejected",
+    "adm.rep_open_done": "Report reopened",
     "adm.sub_overview": "Platform KPIs, subscriptions and net profit",
     "adm.sub_stores": "Every store: search, plan, subscription end and blocking",
     "adm.sub_finance": "Subscription payments, server and API costs, net balance",
@@ -9619,6 +9692,22 @@ const I18N = {
     "auth.signup_btn": "Create account",
     "auth.welcome": "Welcome, {{name}}", "auth.google_ok": "Signed in with Google",
     "auth.demo_ok": "You are in demo mode", "auth.logged_out": "Signed out","adm.verified_hint": "Turn the Verified badge on/off","adm.verified_auto": "auto","adm.verified_auto_hint": "Back to the plan rule (Business only)","adm.verified_on_done": "{{store}}: Verified is on","adm.verified_off_done": "{{store}}: Verified is off","adm.verified_auto_done": "{{store}}: Verified follows the plan rule again", "auth.forgot": "Forgot password?","auth.forgot_title": "Reset password","auth.forgot_sub": "We email a 6-digit code, then you set a new password.","auth.send_code": "Send code","auth.check_code": "Check code","auth.save_password": "Save new password","auth.new_password": "New password","auth.new_password2": "New password (repeat)","auth.reset_done": "Password updated — you are signed in","auth.pass_mismatch": "Passwords do not match.","auth.signing_in": "Signing in…","auth.wait": "Please wait…",
+    /* #65479 — mandatory offer consent and short text modal */
+    "auth.oferta": "I agree not to sell prohibited or illegal products; responsibility for posted goods lies with the store owner.",
+    "auth.oferta_link": "Offer terms",
+    "auth.need_oferta": "Tick the offer terms to continue.",
+    "oferta.title": "Public offer — summary",
+    "oferta.sub": "The key terms before opening a store. Full text at savrix.uz/terms.",
+    "oferta.p1": "SAVRIX is a commerce platform for stores. Signing up or using the platform means full acceptance of the Public Offer.",
+    "oferta.l1": "Prohibited and illegal goods may not be sold: weapons, drugs, medicines, counterfeit goods and the like.",
+    "oferta.l2": "The store owner is fully responsible for the products posted, their quality, price, photos and delivery.",
+    "oferta.l3": "On a violation or a justified report, the platform may temporarily suspend the store.",
+    "oferta.l4": "Customer payments go directly to the store owner's card; the platform only charges the plan (subscription).",
+    "oferta.p2": "Without that consent the store cannot be registered.",
+    "oferta.full": "Read the full offer →",
+    "oferta.close": "Close",
+    "oferta.accept": "I agree",
+
     "auth.profile": "Profile", "auth.store": "Store", "auth.logout": "Sign out",
     "auth.growth_title": "Live sales growth", "auth.growth_sub": "Last 30 days",
     "auth.growth_live": "live", "auth.stat_growth": "Sales growth",
@@ -10619,9 +10708,20 @@ const I18N = {
     "adm.store_view_on": "Вид магазина открыт · вернуться — кнопка со щитом",
 
     "adm.tab_overview": "Обзор", "adm.tab_stores": "Магазины",
+    "adm.tab_reports": "Жалобы",
     "adm.tab_finance": "Финансы", "adm.tab_settings": "Настройки",
     "adm.short_overview": "Обзор", "adm.short_stores": "Магазины",
+    "adm.short_reports": "Жалобы",
     "adm.short_finance": "Финансы", "adm.short_settings": "Настройки",
+    "adm.sub_reports": "Жалобы покупателей — рассмотрите и закройте",
+    "adm.rep_filter": "Статус:", "adm.rep_all": "Все", "adm.rep_st_open": "Новые",
+    "adm.rep_st_resolved": "Решена", "adm.rep_st_rejected": "Отклонена",
+    "adm.rep_empty": "Жалоб пока нет — хороший знак.",
+    "adm.rep_refresh": "Обновить", "adm.rep_resolve": "Решена", "adm.rep_reject": "Отклонить",
+    "adm.rep_reopen": "Открыть заново", "adm.rep_note": "Примечание",
+    "adm.rep_store_target": "Магазин: {n}", "adm.rep_product": "Товар: {n}",
+    "adm.rep_resolved_done": "Жалоба решена", "adm.rep_rejected_done": "Жалоба отклонена",
+    "adm.rep_open_done": "Жалоба открыта заново",
     "adm.sub_overview": "Показатели платформы, подписки и чистая прибыль",
     "adm.sub_stores": "Все магазины: поиск, тариф, срок подписки и блокировка",
     "adm.sub_finance": "Оплаты подписки, расходы на сервер и API, чистый остаток",
@@ -11014,6 +11114,22 @@ const I18N = {
     "auth.signup_btn": "Создать аккаунт",
     "auth.welcome": "Добро пожаловать, {{name}}", "auth.google_ok": "Вход через Google выполнен",
     "auth.demo_ok": "Вы вошли в демо-режим", "auth.logged_out": "Вы вышли из системы","adm.verified_hint": "Включить/выключить значок Verified","adm.verified_auto": "авто","adm.verified_auto_hint": "Вернуть к правилу тарифа (только Бизнес)","adm.verified_on_done": "{{store}}: Verified включён","adm.verified_off_done": "{{store}}: Verified выключен","adm.verified_auto_done": "{{store}}: Verified снова по правилу тарифа","auth.forgot": "Забыли пароль?","auth.forgot_title": "Восстановление пароля","auth.forgot_sub": "Отправим 6-значный код на почту, затем зададите новый пароль.","auth.send_code": "Отправить код","auth.check_code": "Проверить код","auth.save_password": "Сохранить новый пароль","auth.new_password": "Новый пароль","auth.new_password2": "Новый пароль (повтор)","auth.reset_done": "Пароль обновлён — вы вошли","auth.pass_mismatch": "Пароли не совпадают.","auth.signing_in": "Вход…","auth.wait": "Подождите…",
+    /* #65479 — обязательное согласие с офертой и краткое окно */
+    "auth.oferta": "Согласен не продавать запрещённые и незаконные товары; ответственность за размещённые товары несёт владелец магазина.",
+    "auth.oferta_link": "Условия оферты",
+    "auth.need_oferta": "Отметьте согласие с офертой, чтобы продолжить.",
+    "oferta.title": "Публичная оферта — кратко",
+    "oferta.sub": "Главные условия до открытия магазина. Полный текст: savrix.uz/terms.",
+    "oferta.p1": "SAVRIX — торговая платформа для магазинов. Регистрация или использование платформы означает полное согласие с Публичной офертой.",
+    "oferta.l1": "Запрещено продавать запрещённые и незаконные товары: оружие, наркотики, лекарства, поддельные товары и подобное.",
+    "oferta.l2": "Владелец магазина полностью отвечает за размещённые товары, их качество, цену, фото и доставку.",
+    "oferta.l3": "При нарушении или обоснованной жалобе платформа вправе временно приостановить магазин.",
+    "oferta.l4": "Оплата покупателя поступает напрямую на карту владельца магазина; платформа берёт только плату за тариф (подписку).",
+    "oferta.p2": "Без согласия с условиями магазин не будет зарегистрирован.",
+    "oferta.full": "Читать полную оферту →",
+    "oferta.close": "Закрыть",
+    "oferta.accept": "Согласен",
+
     "auth.profile": "Профиль", "auth.store": "Магазин", "auth.logout": "Выйти",
     "auth.growth_title": "Живой рост продаж", "auth.growth_sub": "Последние 30 дней",
     "auth.growth_live": "в эфире", "auth.stat_growth": "Рост продаж",
@@ -12647,6 +12763,18 @@ Object.assign(I18N.uz, {
   "eco.ref.note": "Mukofot faqat do'stning birinchi to'langan xarididan keyin beriladi.",
   "eco.market.title": "Mahsulot qidirish", "eco.market.sub": "Barcha hamkor do'konlardan",
   "eco.market.ph": "Masalan: 500 minggacha qora krossovka", "eco.market.empty": "Mos mahsulot topilmadi",
+  /* #65479 — «Shikoyat qilish» (ommaviy do'kon va mahsulot kartasi) */
+  "eco.report.link": "Shikoyat qilish",
+  "eco.report.title": "Shikoyat qilish",
+  "eco.report.sub": "Sababni tanlang — shikoyat SAVRIX tekshiruv bo'limiga yuboriladi va do'kon egasiga ko'rsatilmaydi.",
+  "eco.report.storeTarget": "Do'kon: {{n}}", "eco.report.productTarget": "Mahsulot: {{n}}",
+  "eco.report.fake": "Soxta rasm/ma'lumot", "eco.report.illegal": "Noqonuniy tovar",
+  "eco.report.fraud": "Firibgarlik", "eco.report.other": "Boshqa",
+  "eco.report.details": "Qo'shimcha izoh (ixtiyoriy)", "eco.report.detailsPh": "Nima bo'lganini qisqacha yozing…",
+  "eco.report.note": "Yolg'on shikoyat yuborish qoidabuzarlik hisoblanadi.",
+  "eco.report.send": "Yuborish", "eco.report.sending": "Yuborilmoqda…",
+  "eco.report.needReason": "Sababni tanlang", "eco.report.sent": "Shikoyat yuborildi. Rahmat!",
+  "eco.report.fail": "Yuborilmadi. Keyinroq urinib ko'ring.",
   "eco.market.in_stock": "Omborda mavjud", "eco.market.out": "Tugagan", "eco.market.add": "Savatga",
   "eco.market.dropped": "Narx pasaydi",
   "eco.image.title": "Rasm orqali qidirish", "eco.image.sub": "Mahsulot nomini bilmasangiz — rasmini yuboring",
@@ -12711,6 +12839,18 @@ Object.assign(I18N.en, {
   "eco.ref.note": "The reward is paid only after the friend's first paid order.",
   "eco.market.title": "Product search", "eco.market.sub": "Across all partner shops",
   "eco.market.ph": "e.g. black sneakers under 500 000", "eco.market.empty": "No matching product",
+  /* #65479 — "Report" (public shop and product card) */
+  "eco.report.link": "Report",
+  "eco.report.title": "Report",
+  "eco.report.sub": "Choose a reason — the report goes to SAVRIX review and is not shown to the store owner.",
+  "eco.report.storeTarget": "Store: {{n}}", "eco.report.productTarget": "Product: {{n}}",
+  "eco.report.fake": "Fake photo/info", "eco.report.illegal": "Illegal goods",
+  "eco.report.fraud": "Fraud", "eco.report.other": "Other",
+  "eco.report.details": "Additional note (optional)", "eco.report.detailsPh": "Briefly describe what happened…",
+  "eco.report.note": "Sending a false report is a rule violation.",
+  "eco.report.send": "Send", "eco.report.sending": "Sending…",
+  "eco.report.needReason": "Choose a reason", "eco.report.sent": "Report sent. Thank you!",
+  "eco.report.fail": "Not sent. Try again later.",
   "eco.market.in_stock": "In stock", "eco.market.out": "Out of stock", "eco.market.add": "Add to cart",
   "eco.market.dropped": "Price dropped",
   "eco.image.title": "Search by photo", "eco.image.sub": "Do not know the name — send a picture",
@@ -12774,6 +12914,18 @@ Object.assign(I18N.ru, {
   "eco.ref.note": "Награда выплачивается только после первого оплаченного заказа друга.",
   "eco.market.title": "Поиск товаров", "eco.market.sub": "По всем магазинам-партнёрам",
   "eco.market.ph": "например: чёрные кроссовки до 500 000", "eco.market.empty": "Ничего не найдено",
+  /* #65479 — «Пожаловаться» (публичный магазин и карточка товара) */
+  "eco.report.link": "Пожаловаться",
+  "eco.report.title": "Пожаловаться",
+  "eco.report.sub": "Выберите причину — жалоба уйдёт в отдел проверки SAVRIX и не будет показана владельцу магазина.",
+  "eco.report.storeTarget": "Магазин: {{n}}", "eco.report.productTarget": "Товар: {{n}}",
+  "eco.report.fake": "Фейковое фото/данные", "eco.report.illegal": "Незаконный товар",
+  "eco.report.fraud": "Мошенничество", "eco.report.other": "Другое",
+  "eco.report.details": "Комментарий (необязательно)", "eco.report.detailsPh": "Коротко опишите, что произошло…",
+  "eco.report.note": "Ложная жалоба — нарушение правил.",
+  "eco.report.send": "Отправить", "eco.report.sending": "Отправка…",
+  "eco.report.needReason": "Выберите причину", "eco.report.sent": "Жалоба отправлена. Спасибо!",
+  "eco.report.fail": "Не отправлено. Повторите позже.",
   "eco.market.in_stock": "В наличии", "eco.market.out": "Нет в наличии", "eco.market.add": "В корзину",
   "eco.market.dropped": "Цена снизилась",
   "eco.image.title": "Поиск по фото", "eco.image.sub": "Не знаете название — отправьте фото",
@@ -16745,6 +16897,8 @@ const ui = {
     },
     /* Foyda va zarar (P&L): real yozuvlardan, oy bo'yicha */
     pnl: { data: null, month: "", loading: false, loaded: false, err: "" },
+    /* Xaridor shikoyatlari (#65479) */
+    reports: { items: [], counts: {}, total: 0, loaded: false, loading: false, err: "", status: "" },
     /* AI kalitlari (Gemini/Groq): bazada shifrlangan, oxirgi 4 belgisi ko'rinadi */
     aiKeys: null, aiSaving: false, aiErr: "", aiDraft: "",
     /* Meta App ID / Secret — Instagram Direct + Messenger uchun */
@@ -16857,6 +17011,7 @@ const P = {
   image: '<rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
   upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/>',
   alert: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+  flag: '<path d="M5 21V3.4"/><path d="M5 4.4h13.6l-2.1 4.6 2.1 4.6H5z" fill="currentColor" stroke="none"/>',
   trend: '<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
   phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
   pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
@@ -18226,6 +18381,8 @@ function sidebarHTML() {
 const ADMIN_NAV = [
   { tab: "overview", icon: "dashboard", label: "adm.tab_overview" },
   { tab: "stores", icon: "box", label: "adm.tab_stores" },
+  /* #65479 — xaridor shikoyatlari navbati */
+  { tab: "reports", icon: "flag", label: "adm.tab_reports" },
   { tab: "finance", icon: "cash", label: "adm.tab_finance" },
   { tab: "settings", icon: "settings", label: "adm.tab_settings" }
 ];
@@ -18663,6 +18820,36 @@ function demoStaffHint() {
   return '<div class="staff-demo">' + icon("user", 12) + "<span>" + esc(t("role.demo_hint")) + " <b>" + esc(st.email) + "</b> · <b>" + esc(st.password) + "</b></span>" +
     '<button type="button" class="link-btn" data-act="login_fill" data-id="' + esc(st.id) + '">' + esc(t("role.fill")) + "</button></div>";
 }
+/* ---------------- Ommaviy oferta (majburiy rozilik, #65479) --------------
+   Ro'yxatdan o'tish formasidagi havola qisqa matnni modalda ochadi; to'liq
+   hujjat savrix.uz/terms da turadi. Checkbox bosilmasa forma yuborilmaydi. */
+function ofertaModalHTML() {
+  return '<div class="modal" role="dialog" aria-modal="true" data-stop="1">' +
+    '<div class="modal-h"><div><h2>' + esc(t("oferta.title")) + "</h2><p>" + esc(t("oferta.sub")) + "</p></div>" +
+      '<button type="button" class="modal-x" data-act="modal_close">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b oferta-doc">' +
+      '<p>' + esc(t("oferta.p1")) + "</p>" +
+      '<ul>' +
+        '<li>' + esc(t("oferta.l1")) + "</li>" +
+        '<li>' + esc(t("oferta.l2")) + "</li>" +
+        '<li>' + esc(t("oferta.l3")) + "</li>" +
+        '<li>' + esc(t("oferta.l4")) + "</li>" +
+      '</ul>' +
+      '<p>' + esc(t("oferta.p2")) + "</p>" +
+      '<p><a href="/terms/" target="_blank" rel="noopener noreferrer">' + esc(t("oferta.full")) + "</a></p>" +
+    "</div>" +
+    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("oferta.close")) + "</button>" +
+      '<button class="btn btn-primary" data-act="oferta_accept">' + esc(t("oferta.accept")) + "</button></div></div>";
+}
+function openOfertaModal() {
+  openModal(ofertaModalHTML());
+}
+function acceptOferta() {
+  const box = document.getElementById("auth-oferta");
+  if (box) { box.checked = true; box.classList.remove("bad"); }
+  closeModal();
+}
+
 function authCardHTML(signup) {
   /* Kirish: faqat email + parol (kod emailga keladi) — uzun forma yo'q.
      Ro'yxatdan o'tish: nomi, telefon, email, parol (soha oldingi qadamda tanlangan). */
@@ -18679,6 +18866,8 @@ function authCardHTML(signup) {
     '<label class="field"><span>' + esc(t("auth.email")) + '</span><input class="input" id="auth-email" type="email" placeholder="maco@abcshop.uz" autocomplete="username"></label>' +
     '<label class="field"><span>' + esc(t("auth.password")) + '</span><input class="input" id="auth-pass" type="password" placeholder="••••••••" autocomplete="' + (signup ? "new-password" : "current-password") + '"></label>' +
     (signup ? "" : '<div style="text-align:right;margin:-6px 0 10px"><button type="button" class="link-btn" data-act="auth_forgot">' + esc(t("auth.forgot")) + "</button></div>") +
+    (signup ? '<label class="oferta-check"><input type="checkbox" id="auth-oferta"><span>' + esc(t("auth.oferta")) +
+      ' <button type="button" class="link-btn" data-act="oferta_open">' + esc(t("auth.oferta_link")) + "</button></span></label>" : "") +
     '<div class="auth-err" id="auth-err"></div>' +
     '<button type="button" class="btn btn-primary btn-block" data-act="auth_signin">' + esc(t(signup ? "auth.signup_btn" : "auth.signin")) + "</button>" +
     "</form>" +
@@ -18826,11 +19015,13 @@ function submitAuth() {
   const ph = (document.getElementById("auth-phone") || {}).value || "";
   const stEl = document.getElementById("auth-store");
   const storeName = stEl ? String(stEl.value || "").trim() : "";
+  const ofertaEl = document.getElementById("auth-oferta");
+  const ofertaOk = !ofertaEl || !!ofertaEl.checked;
   const err = document.getElementById("auth-err");
   const signup = ui.authMode === "signup";
   const isDemoAccount = String(em).trim().toLowerCase() === DEMO_ACCOUNT;
   const mark = (ids) => {
-    ["auth-name", "auth-phone", "auth-email", "auth-pass", "auth-store"].forEach((id) => {
+    ["auth-name", "auth-phone", "auth-email", "auth-pass", "auth-store", "auth-oferta"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.classList.toggle("bad", ids.indexOf(id) >= 0);
     });
@@ -18858,6 +19049,8 @@ function submitAuth() {
     if (pw.trim().length < 6) return fail(t("auth.need_pass"), ["auth-pass"]);
     /* haqiqiy hisob: do'kon nomi serverga yuboriladi (demo hisobda shart emas) */
     if (!isDemoAccount && !storeName) return fail(t("live.need_store"), ["auth-store"]);
+    /* Ommaviy oferta roziligi — majburiy (Macho #65479) */
+    if (!isDemoAccount && !ofertaOk) return fail(t("auth.need_oferta"), ["auth-oferta"]);
     mark([]);
     if (err) err.textContent = "";
     if (isDemoAccount) {
@@ -19282,7 +19475,7 @@ function canonPage(p) { return PAGE_ALIAS[p] || p; }
 /* ---------------- Super-Admin manzillari ----------------
    #/admin · #/admin/stores · #/admin/finance · #/admin/settings
    Sahifa bitta ("admin"), ichidagi bo'lim `ui.admin.tab` da turadi. */
-const ADMIN_TABS = ["overview", "stores", "finance", "settings"];
+const ADMIN_TABS = ["overview", "stores", "reports", "finance", "settings"];
 function adminHash(tab) {
   const t = ADMIN_TABS.indexOf(tab) >= 0 ? tab : "overview";
   return "#/admin" + (t === "overview" ? "" : "/" + t);
@@ -19328,7 +19521,9 @@ function resetAdminState() {
       err: "", formOpen: false, busy: false, del: null,
       form: { kind: "inflow", category: "subscription", amount: "", note: "" }
     },
-    pnl: { data: null, month: "", loading: false, loaded: false, err: "" }
+    pnl: { data: null, month: "", loading: false, loaded: false, err: "" },
+    /* Xaridor shikoyatlari (#65479): yangi / hal qilindi / rad etildi */
+    reports: { items: [], counts: {}, total: 0, loaded: false, loading: false, err: "", status: "" }
   };
 }
 
@@ -26512,6 +26707,89 @@ function adminSettingsHTML() {
     "</section></div>";
 }
 
+/* ---------------- Shikoyatlar navbati (#65479) ---------------- */
+function svxAdminReports(status) {
+  const qs = status ? "?status=" + encodeURIComponent(status) : "";
+  return apiFetch(API_V1 + "/admin/reports" + qs, { store: false, timeout: 30000 });
+}
+function svxAdminReportDecide(id, status, note) {
+  return apiFetch(API_V1 + "/admin/reports/" + id, {
+    method: "PATCH", store: false, timeout: 30000,
+    body: { status: status, note: note || null }
+  });
+}
+async function svxAdminReportsLoad(force) {
+  const adm = ui.admin;
+  if (!adm) return;
+  const box = adm.reports = adm.reports || { items: [], counts: {}, total: 0, loaded: false, loading: false, err: "", status: "" };
+  if (box.loading) return;
+  if (box.loaded && !force) return;
+  box.loading = true; box.err = "";
+  if (ui.page === "admin" && admTabOf() === "reports") render();
+  try {
+    const data = await svxAdminReports(box.status || "");
+    box.items = (data && data.items) || [];
+    box.counts = (data && data.counts) || {};
+    box.total = (data && data.total) || 0;
+    box.loaded = true;
+  } catch (e) {
+    box.err = (e && e.message) || String(e);
+    box.loaded = true;
+    box.items = [];
+  }
+  box.loading = false;
+  if (ui.page === "admin" && admTabOf() === "reports") render();
+}
+async function admReportDecide(id, status) {
+  const box = ui.admin.reports;
+  if (!box) return;
+  try {
+    await svxAdminReportDecide(id, status, "");
+    toast(t(status === "resolved" ? "adm.rep_resolved_done" : status === "rejected" ? "adm.rep_rejected_done" : "adm.rep_open_done"));
+    await svxAdminReportsLoad(true);
+  } catch (e) {
+    toast((e && e.message) || t("live.signin_fail"), "err");
+  }
+}
+function adminReportRow(r, counts) {
+  const st = r.status || "open";
+  const chip = '<span class="chip ' + (st === "open" ? "amber" : st === "resolved" ? "green" : "slate") + '"><i></i>' + esc(t("adm.rep_st_" + st)) + "</span>";
+  const target = r.product_name
+    ? esc(t("adm.rep_product", { n: r.product_name }))
+    : esc(t("adm.rep_store_target", { n: r.store_name || r.store_slug }));
+  return '<div class="adm-store">' +
+    '<div class="adm-store-h">' + chip +
+      '<span class="adm-store-name">' + esc(r.store_name || r.store_slug || "") + "</span>" +
+      '<span class="adm-code">' + esc(r.store_code || "") + "</span>" +
+      '<div class="spacer"></div>' +
+      '<span class="adm-updated">' + esc(admDateTime(r.created_at)) + "</span></div>" +
+    '<div class="adm-meta"><span><b>' + esc(r.reason_label || r.reason) + "</b></span><span>" + target + "</span>" +
+      (r.reporter_ip ? "<span>IP: <b>" + esc(r.reporter_ip) + "</b></span>" : "") + "</div>" +
+    (r.details ? '<div class="adm-break">' + esc(r.details) + "</div>" : "") +
+    (r.admin_note ? '<div class="adm-break muted">' + esc(t("adm.rep_note")) + ": " + esc(r.admin_note) + "</div>" : "") +
+    '<div class="adm-acts">' +
+      (st !== "resolved" ? '<button type="button" class="btn btn-soft btn-sm" data-act="adm_report_decide" data-id="' + r.id + '" data-status="resolved">' + icon("check", 13) + esc(t("adm.rep_resolve")) + "</button>" : "") +
+      (st !== "rejected" ? '<button type="button" class="btn btn-ghost btn-sm" data-act="adm_report_decide" data-id="' + r.id + '" data-status="rejected">' + icon("x", 13) + esc(t("adm.rep_reject")) + "</button>" : "") +
+      (st !== "open" ? '<button type="button" class="btn btn-ghost btn-sm" data-act="adm_report_decide" data-id="' + r.id + '" data-status="open">' + icon("refresh", 13) + esc(t("adm.rep_reopen")) + "</button>" : "") +
+    "</div></div>";
+}
+function adminReportsHTML() {
+  const box = (ui.admin && ui.admin.reports) || { items: [], counts: {}, loaded: false, err: "", status: "" };
+  const counts = box.counts || {};
+  const filters = [["", "adm.rep_all", (counts.open || 0) + (counts.resolved || 0) + (counts.rejected || 0)],
+    ["open", "adm.rep_st_open", counts.open || 0],
+    ["resolved", "adm.rep_st_resolved", counts.resolved || 0],
+    ["rejected", "adm.rep_st_rejected", counts.rejected || 0]];
+  let h = '<div class="adm-toolbar"><div class="adm-filters"><span class="adm-f-lb">' + esc(t("adm.rep_filter")) + "</span>" +
+    filters.map((f) => '<button type="button" class="adm-chip' + ((box.status || "") === f[0] ? " on" : "") + '" data-act="adm_report_filter" data-status="' + f[0] + '">' + esc(t(f[1])) + " <em>" + f[2] + "</em></button>").join("") +
+    "</div>" +
+    '<button type="button" class="btn btn-ghost btn-sm" data-act="adm_report_reload" style="align-self:flex-start">' + icon("refresh", 14) + esc(t("adm.rep_refresh")) + "</button></div>";
+  if (box.err) h += '<div class="eco-empty">⚠️ ' + esc(box.err) + "</div>";
+  else if (!box.items.length) h += '<div class="eco-empty">' + esc(box.loaded ? t("adm.rep_empty") : t("eco.loading")) + "</div>";
+  else h += '<div class="adm-stores">' + box.items.map((r) => adminReportRow(r, counts)).join("") + "</div>";
+  return h;
+}
+
 /* ---------------- sahifa ---------------- */
 PAGES.admin = function () {
   if (!isSuperadmin()) return adminClosedHTML();
@@ -26521,7 +26799,14 @@ PAGES.admin = function () {
   }
   const tab = admTabOf();
   let body;
-  if (tab === "stores") body = adminStateHTML(adminStoresHTML());
+  if (tab === "reports") {
+    const rp = a.reports || {};
+    if (!rp.loaded && !rp.loading && typeof svxAdminReportsLoad === "function") {
+      setTimeout(() => { if (ui.page === "admin" && admTabOf() === "reports") svxAdminReportsLoad(); }, 30);
+    }
+    body = adminStateHTML(adminReportsHTML());
+  }
+  else if (tab === "stores") body = adminStateHTML(adminStoresHTML());
   else if (tab === "finance") body = adminStateHTML(adminFinanceHTML() + (typeof ecoAdminHTML === "function" ? ecoAdminHTML() : ""));
   else if (tab === "settings") body = adminStateHTML(adminSettingsHTML());
   else body = adminStateHTML(adminOverviewHTML());
@@ -26795,9 +27080,11 @@ PAGES.growth = function () {
 /* ------------------------------------------------------------------ */
 /* Bozor (Marketplace + buyer mode)                                    */
 /* ------------------------------------------------------------------ */
-function ecoProductCard(item, buyable) {
+function ecoProductCard(item, buyable, reportable) {
   const img = item.image ? '<img class="eco-pimg" src="' + esc(item.image) + '" alt="" loading="lazy">' : '<div class="eco-pimg eco-pimg-ph">' + icon("image", 26) + "</div>";
-  return '<article class="eco-prod">' + img +
+  return '<article class="eco-prod"><div class="eco-pimgwrap">' + img +
+    (reportable ? '<button type="button" class="eco-prep" data-act="eco_report" data-slug="' + esc((item.store && item.store.slug) || "") + '" data-pid="' + item.id + '" data-name="' + esc(item.name) + '" title="' + esc(t("eco.report.link")) + '" aria-label="' + esc(t("eco.report.link")) + '"><svg viewBox="0 0 24 24"><path d="M5 21V3.4"/><path d="M5 4.4h13.6l-2.1 4.6 2.1 4.6H5z" fill="currentColor" stroke="none"/></svg></button>' : "") +
+    "</div>" +
     '<div class="eco-pbody"><b>' + esc(item.name) + "</b>" +
     '<div class="tiny muted">' + esc((item.store && item.store.name) || "") + "</div>" +
     '<div class="eco-price">' + ecoMoney(item.price) +
@@ -26926,6 +27213,57 @@ async function ecoLoadShop(slug) {
   ecoPaintShop();
 }
 
+/* ---------------- «Shikoyat qilish» (Macho #65479) ---------------- */
+function ecoReportReasons() {
+  return [
+    ["fake", t("eco.report.fake")],
+    ["illegal", t("eco.report.illegal")],
+    ["fraud", t("eco.report.fraud")],
+    ["other", t("eco.report.other")]
+  ];
+}
+function ecoReportHTML() {
+  const r = ECO.report || {};
+  const target = r.pid
+    ? t("eco.report.productTarget", { n: r.name || "" })
+    : t("eco.report.storeTarget", { n: r.name || ("@" + (r.slug || "")) });
+  return '<div class="modal" role="dialog" aria-modal="true" data-stop="1">' +
+    '<div class="modal-h"><div><h2>' + esc(t("eco.report.title")) + "</h2><p>" + esc(target) + "</p></div>" +
+      '<button type="button" class="modal-x" data-act="modal_close">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b">' +
+      '<p class="tiny muted" style="margin:0 0 10px">' + esc(t("eco.report.sub")) + "</p>" +
+      '<div class="rpt-opts">' + ecoReportReasons().map((row) =>
+        '<button type="button" class="rpt-o' + (r.reason === row[0] ? " on" : "") + '" data-act="eco_report_reason" data-reason="' + row[0] + '">' + esc(row[1]) + "</button>").join("") +
+      "</div>" +
+      '<label class="field" style="margin-top:14px"><span>' + esc(t("eco.report.details")) + "</span>" +
+        '<textarea class="rpt-ta" id="eco-report-details" maxlength="1000" placeholder="' + esc(t("eco.report.detailsPh")) + '"></textarea></label>' +
+      '<p class="rpt-note">' + esc(t("eco.report.note")) + "</p>" +
+    "</div>" +
+    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.cancel")) + "</button>" +
+      '<button class="btn btn-primary" data-act="eco_report_send"' + (r.reason ? "" : " disabled") + ">" + esc(t("eco.report.send")) + "</button></div></div>";
+}
+async function ecoReportSend(el) {
+  const r = ECO.report || {};
+  if (!r.reason) { toast(t("eco.report.needReason"), "err"); return; }
+  const details = ((document.getElementById("eco-report-details") || {}).value || "").trim();
+  const btn = el || document.querySelector('[data-act="eco_report_send"]');
+  const label = btn ? btn.textContent : "";
+  if (btn) { btn.disabled = true; btn.textContent = t("eco.report.sending"); }
+  try {
+    await apiFetch("/api/v1/public/report", {
+      method: "POST",
+      auth: false,
+      store: false,
+      body: { store_slug: r.slug || null, product_id: r.pid || null, reason: r.reason, details: details || null }
+    });
+    closeModal();
+    toast(t("eco.report.sent"));
+  } catch (e) {
+    if (btn) { btn.disabled = false; btn.textContent = label; }
+    toast((e && e.message) || t("eco.report.fail"), "err");
+  }
+}
+
 function ecoPaintShop() {
   const slug = ecoShopSlug();
   if (!slug) return false;
@@ -26949,8 +27287,10 @@ function ecoShopHTML() {
   const cartCount = Object.values(ECO.cart || {}).reduce((a, b) => a + b, 0);
   return '<div class="shop-wrap">' + head +
     '<section class="shop-hero"><h1>' + esc(shop.store.name) + "</h1>" +
-    '<p class="tiny muted">' + esc(shop.store.address || "") + (shop.store.phone ? " · " + esc(shop.store.phone) : "") + "</p></section>" +
-    '<div class="eco-grid">' + (items.length ? items.map((item) => ecoProductCard(item, true)).join("") : '<div class="eco-empty">' + esc(t("eco.market.empty")) + "</div>") + "</div>" +
+    '<p class="tiny muted">' + esc(shop.store.address || "") + (shop.store.phone ? " · " + esc(shop.store.phone) : "") + "</p>" +
+    '<button type="button" class="shop-rep" data-act="eco_report" data-slug="' + esc(ECO.shopSlug || "") + '" data-name="' + esc(shop.store.name || "") + '" title="' + esc(t("eco.report.link")) + '" aria-label="' + esc(t("eco.report.link")) + '">' +
+      '<svg viewBox="0 0 24 24"><path d="M5 21V3.4"/><path d="M5 4.4h13.6l-2.1 4.6 2.1 4.6H5z" fill="currentColor" stroke="none"/></svg></button></section>' +
+    '<div class="eco-grid">' + (items.length ? items.map((item) => ecoProductCard(item, true, true)).join("") : '<div class="eco-empty">' + esc(t("eco.market.empty")) + "</div>") + "</div>" +
     '<section class="shop-cart"><h2>' + esc(t("eco.cart.title")) + ' <span class="chip green">' + cartCount + "</span></h2>" +
       '<div class="eco-form"><input id="shop-name" placeholder="' + esc(t("eco.cart.name")) + '" maxlength="80">' +
       '<input id="shop-phone" placeholder="+998 __ ___ __ __" maxlength="20"></div>' +
@@ -26989,6 +27329,31 @@ function ecoImagePicked(e) {
 async function ecoAct(act, el) {
   const id = el && el.getAttribute("data-id");
   try {
+    /* ---- «Shikoyat qilish» (Macho #65479) ----
+       Ommaviy do'kon sahifasidagi bayroqcha sababni tanlash oynasini ochadi;
+       yuborilganda `POST /public/report` — yozuv Super-Admin navbatiga tushadi. */
+    if (act === "eco_report") {
+      ECO.report = {
+        slug: (el && el.getAttribute("data-slug")) || ECO.shopSlug || "",
+        pid: Number((el && el.getAttribute("data-pid")) || 0) || null,
+        name: (el && el.getAttribute("data-name")) || "",
+        reason: ""
+      };
+      openModal(ecoReportHTML());
+      return;
+    }
+    if (act === "eco_report_reason") {
+      if (!ECO.report) return;
+      ECO.report.reason = el.getAttribute("data-reason") || "";
+      document.querySelectorAll('[data-act="eco_report_reason"]').forEach((b) => b.classList.toggle("on", b === el));
+      const send = document.querySelector('[data-act="eco_report_send"]');
+      if (send) send.disabled = !ECO.report.reason;
+      return;
+    }
+    if (act === "eco_report_send") {
+      await ecoReportSend(el);
+      return;
+    }
     if (act && act.indexOf("eco_meta_") === 0 && typeof conMetaAct === "function") {
       await conMetaAct(act, el);
       return;
@@ -33218,6 +33583,8 @@ function onClick(e) {
     case "voice_open": openVoice(); break;
     case "voice_tap": voiceTap(); break;
     case "auth_forgot": openForgot(); break;
+    case "oferta_open": openOfertaModal(); break;
+    case "oferta_accept": acceptOferta(); break;
     case "fg_send": fgSend(); break;
     case "fg_verify": fgVerify(); break;
     case "fg_save": fgSave(); break;
@@ -34174,6 +34541,17 @@ function onClick(e) {
       break;
     }
     case "adm_plan_filter": ui.admin.plan = el.getAttribute("data-plan") || "all"; ui.admin.confirm = null; render(); break;
+    /* Shikoyatlar (#65479): filtr, yangilash, qaror */
+    case "adm_report_filter": {
+      ui.admin.reports = ui.admin.reports || { items: [], counts: {}, loaded: false, loading: false, err: "", status: "" };
+      ui.admin.reports.status = el.getAttribute("data-status") || "";
+      ui.admin.reports.loaded = false;
+      render();
+      svxAdminReportsLoad(true);
+      break;
+    }
+    case "adm_report_reload": svxAdminReportsLoad(true); break;
+    case "adm_report_decide": admReportDecide(parseInt(el.getAttribute("data-id"), 10), el.getAttribute("data-status") || "resolved"); break;
     case "adm_status_filter": ui.admin.status = el.getAttribute("data-status") || "all"; ui.admin.confirm = null; render(); break;
     case "adm_confirm_no": ui.admin.confirm = null; refreshAdminViews(); break;
     /* batafsil karta — modal */
