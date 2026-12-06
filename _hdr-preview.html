@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>SAVRIX preview 390x844</title>
+<style>
+  html,body{margin:0;padding:0;background:#9aa4b4;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+  .wrap{width:390px;height:844px;overflow:hidden;background:#fff}
+  iframe{width:390px;height:844px;border:0;display:block}
+</style>
+</head>
+<body>
+<div class="wrap"><iframe id="fr" src="market/index.html" scrolling="no"></iframe></div>
+<script>
+  /* 390x844 ramka. y=N -> bosh sahifa N px pastga suriladi. stats=1 -> banner ichidagi
+     statistika kapsulasi haqiqiy sonlar bilan to'ldiriladi (backend CORS bu domenda ishlamaydi). */
+  var qs = new URLSearchParams(location.search);
+  var y = parseInt(qs.get("y") || "0", 10);
+  var withStats = qs.get("stats") === "1";
+  var VW = parseInt(qs.get("w") || "390", 10), VH = parseInt(qs.get("h") || "844", 10);
+  var wrap = document.querySelector(".wrap"), fr0 = document.getElementById("fr");
+  wrap.style.width = VW + "px"; wrap.style.height = VH + "px";
+  fr0.style.width = VW + "px"; fr0.style.height = VH + "px";
+  document.getElementById("fr").addEventListener("load", function(){
+    var d = this.contentDocument, w = this.contentWindow;
+    try {
+      /* splash / welcome qatlamini yopamiz */
+      d.querySelectorAll("#wsplash,#welcome,#welcome-splash,.wsplash,.welcome,.splash").forEach(function(e){ e.remove(); });
+      var p = d.querySelector(".splash .wsplash-btn"); if (p) p.click();
+      if (withStats) {
+        var box = d.getElementById("hstats");
+        if (box) {
+          var icon = function(pth){ return '<i class="hi"><svg viewBox="0 0 24 24">' + pth + '</svg></i>'; };
+          var cell = function(ic, n, label){
+            return '<div class="hstat">' + ic + '<div class="ht"><b>' + n + '</b><span>' + label + '</span></div></div>';
+          };
+          box.innerHTML =
+            cell(icon('<path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>'), 13, "ta mahsulot") +
+            cell(icon('<path d="M4 9.5V20h16V9.5"/><path d="M2.5 9.5 4.6 4h14.8l2.1 5.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/>'), 5, "ta do'kon") +
+            cell(icon('<path d="M3.5 7.5h17l-1.2 12.5H4.7Z"/><path d="M8.5 7.5a3.5 3.5 0 0 1 7 0"/>'), 11, "tasi sotuvda");
+          /* AI slaydini ko'rsatamiz — foydalanuvchi skrinshotidagi slayd */
+          var slides = d.querySelectorAll(".banner .slide.on");
+          if (slides.length && slides[1]) { slides[0].classList.remove("on"); slides[1].classList.add("on"); }
+        }
+      }
+      var v = d.querySelector(".view.on");
+      if (v) v.scrollTop = y;
+      if (window.__statTimer) clearInterval(window.__statTimer);
+      /* backend bu domenda javob bermaydi — banner'ni haqiqiy matn/markup bilan qayta quramiz (faqat o'lchov uchun) */
+      if (qs.get("build") === "1") {
+        var bind = function(){
+          var bx = d.getElementById("banner"); if (!bx) return;
+          if (bx.querySelector("#hstats")) return;
+          var icon = function(pth){ return '<i class="hi"><svg viewBox="0 0 24 24">' + pth + '</svg></i>'; };
+          var cell = function(ic, n, label){
+            return '<div class="hstat">' + ic + '<div class="ht"><b>' + n + '</b><span>' + label + '</span></div></div>';
+          };
+          bx.innerHTML =
+            '<div class="slide on"><h2>Barcha do\'konlar bir joyda</h2><p>Sevimli do\'konlaringizdan tez, ishonchli va qulay xarid qiling!</p><button class="bbtn">Xarid qilish \u203a</button></div>' +
+            '<div class="slide"><h2>AI bilan toping</h2><p>Rasm yuboring \u2014 AI o\'xshash mahsulotni darhol topib beradi!</p><button class="bbtn">\ud83d\udcf7 Rasm yuborish</button></div>' +
+            '<div class="hstats" id="hstats">' +
+              cell(icon('<path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>'), 13, "ta mahsulot") +
+              cell(icon('<path d="M4 9.5V20h16V9.5"/><path d="M2.5 9.5 4.6 4h14.8l2.1 5.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/>'), 5, "ta do\'kon") +
+              cell(icon('<path d="M3.5 7.5h17l-1.2 12.5H4.7Z"/><path d="M8.5 7.5a3.5 3.5 0 0 1 7 0"/>'), 11, "tasi sotuvda") +
+            '</div>' +
+            '<div class="dots"><i class="on"></i><i></i></div>';
+        };
+        bind();
+        var bn0 = 0;
+        window.__buildTimer = setInterval(function(){ bind(); if (++bn0 > 30) clearInterval(window.__buildTimer); }, 200);
+      }
+      if (withStats) {
+        var fill = function(){
+          var box = d.getElementById("hstats");
+          if (!box || box.children.length) return;
+          var icon = function(pth){ return '<i class="hi"><svg viewBox="0 0 24 24">' + pth + '</svg></i>'; };
+          var cell = function(ic, n, label){
+            return '<div class="hstat">' + ic + '<div class="ht"><b>' + n + '</b><span>' + label + '</span></div></div>';
+          };
+          box.innerHTML =
+            cell(icon('<path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>'), 13, "ta mahsulot") +
+            cell(icon('<path d="M4 9.5V20h16V9.5"/><path d="M2.5 9.5 4.6 4h14.8l2.1 5.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/>'), 5, "ta do'kon") +
+            cell(icon('<path d="M3.5 7.5h17l-1.2 12.5H4.7Z"/><path d="M8.5 7.5a3.5 3.5 0 0 1 7 0"/>'), 11, "tasi sotuvda");
+          var sl = d.querySelectorAll(".banner .slide");
+          if (sl.length > 1) { sl.forEach(function(x){ x.classList.remove("on"); }); sl[1].classList.add("on"); }
+        };
+        fill();
+        var n = 0;
+        window.__statTimer = setInterval(function(){ fill(); if (++n > 25) clearInterval(window.__statTimer); }, 200);
+      }
+      if (qs.get("slide")) {
+        var sIdx = parseInt(qs.get("slide"), 10);
+        var sl2 = d.querySelectorAll(".banner .slide");
+        if (sl2.length > sIdx) { sl2.forEach(function(x){ x.classList.remove("on"); }); sl2[sIdx].classList.add("on"); }
+      }
+      var bn = d.querySelector(".banner");
+      var rep = {};
+      if (bn) {
+        var br = bn.getBoundingClientRect();
+        rep.banner = { h: Math.round(br.height), w: Math.round(br.width),
+                       scrollH: bn.scrollHeight, clientH: bn.clientHeight,
+                       overflow: bn.scrollHeight - bn.clientHeight };
+        var hs = d.querySelector(".banner .hstats"), dd = d.querySelector(".banner .dots");
+        if (hs) rep.statsH = Math.round(hs.getBoundingClientRect().height);
+        if (dd) rep.dotsBottom = Math.round(dd.getBoundingClientRect().bottom - br.bottom);
+      }
+      var v0 = d.querySelector(".view.on");
+      if (v0) { rep.homeScroll = { scrollH: v0.scrollHeight, clientH: v0.clientHeight }; }
+      document.title = "ready " + y + " " + JSON.stringify(rep);
+    } catch(e){ document.title = "cross-origin: " + e.message; }
+  });
+</script>
+</body>
+</html>
