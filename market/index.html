@@ -4816,6 +4816,10 @@ function orderStatusCls(st){
   if (v === "CANCELLED" || v === "RETURNED" || v === "REFUNDED") return "dead";
   return "wait";
 }
+function orderStatusText(st){
+  const c = orderStatusCls(st);
+  return c === "ok" ? "Yetkazildi" : (c === "dead" ? "Bekor qilindi" : "Kutilmoqda");
+}
 function orderDate(o){
   const d = o.at || o.created_at || "";
   return d ? String(d).slice(0, 10) : "";
@@ -4861,7 +4865,7 @@ function renderOrdersList(){
     const qty = items.reduce((n, i) => n + (Number(i.qty) || 0), 0);
     return '<div class="ordcard">' +
       '<div class="ord-top"><b>' + esc(orderDate(o)) + '</b>' +
-        '<span class="ost ' + cls + '">' + esc(statusLabel(st)) + '</span></div>' +
+        '<span class="ost ' + cls + '">' + esc(orderStatusText(st)) + '</span></div>' +
       '<div class="ord-line">' +
         '<div class="othumb">' + (img ? '<img src="' + esc(img) + '" alt="" onerror="this.remove()">' : 'SVX') + '</div>' +
         '<div class="oin">' +
