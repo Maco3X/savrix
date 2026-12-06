@@ -279,19 +279,19 @@ img{display:block;max-width:100%}
 .sstats .srate b{color:var(--navy)}
 .sstats .srate i{font-style:normal;color:var(--muted);font-weight:600;font-size:11px}
 .sbio{padding:10px 16px 0;font-size:12.5px;line-height:1.6;color:#374151;white-space:pre-wrap;word-break:break-word}
-.slinks{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px 0}
-.slink{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:#fff;
-  border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--navy);max-width:100%}
-.slink:active{background:#f3f4f6}
-.slink svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 13px}
-.slink span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* asosiy havola — profilning eng tepasida ajralib turadi */
+/* Havola tugmalari — faqat logo (Instagram'dagi kabi yumaloq ikonkalar) */
+.slinks{display:flex;gap:9px;flex-wrap:wrap;align-items:center;padding:12px 16px 0}
+.slink{width:40px;height:40px;flex:0 0 40px;padding:0;border-radius:50%;display:grid;place-items:center;
+  background:#fff;border:1.5px solid var(--line);color:var(--navy);transition:transform .12s var(--ease-out, ease-out)}
+.slink:active{transform:scale(.94)}
+/* asosiy havola — to'q fon bilan ajralib turadi (profilning eng tepasida turadi) */
 .slink.primary{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 10px 20px -14px rgba(15,17,21,.85)}
 .slink.primary .slo svg{stroke:#fff}
-.slo{width:16px;height:16px;flex:0 0 16px;display:grid;place-items:center}
-.slo svg{width:15px;height:15px;stroke-width:1.9;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.slink.primary .slo svg [fill="currentColor"]{fill:#fff}
+.slo{width:22px;height:22px;flex:0 0 22px;display:grid;place-items:center}
+.slo svg{width:20px;height:20px;stroke-width:1.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .slo svg [fill="currentColor"]{fill:currentColor;stroke:none}
-.slo img{width:16px;height:16px;border-radius:5px;object-fit:cover}
+.slo img{width:24px;height:24px;border-radius:50%;object-fit:cover}
 /* Do'konlar ro'yxatidagi kichik Verified belgisi matn ichida */
 .store .sn .vbadge{width:14px;height:14px;vertical-align:-2px;margin-left:4px}
 /* SAVRIX Verified — Telegram uslubidagi jonli belgi: rozetka sekin aylanadi,
@@ -5536,11 +5536,13 @@ function renderStorePage(){
   if (links.length){
     /* «Asosiy havola» eng oldinda va ajralib turadi — Instagram'dagi kabi */
     const ordered = links.slice().sort((a, b) => (b.primary ? 1 : 0) - (a.primary ? 1 : 0));
-    h += '<div class="slinks">' + ordered.map(l =>
-      '<a class="slink' + (l.primary ? " primary" : "") + '" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' +
-        linkIconHTML(l) +
-        '<span>' + esc(l.label || linkLabel(l.url)) + '</span></a>').join("") +
-    '</div>';
+    h += '<div class="slinks">' + ordered.map(l => {
+      const name = l.label || linkLabel(l.url);
+      /* faqat logo: nom title/aria-label da (Macho #64897) */
+      return '<a class="slink' + (l.primary ? " primary" : "") + '" href="' + esc(l.url) +
+        '" target="_blank" rel="noopener noreferrer" title="' + esc(name) + '" aria-label="' + esc(name) + '">' +
+        linkIconHTML(l) + '</a>';
+    }).join("") + '</div>';
   }
 
   h += '<div class="sacts">';
