@@ -53,6 +53,9 @@ img{display:block;max-width:100%}
   background:rgba(236,240,245,.72);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
   pointer-events:none;
 }
+/* Telegram to'liq ekranda sahifa ustidagi «Yopish / v •••» paneli — pastki
+   oynalarning «tutqichi» shu panel ostida qolmasin */
+html.tg-fs .sheet::before{opacity:0}
 .hdr{
   position:sticky;top:0;z-index:30;
   background:rgba(236,240,245,.74);
@@ -1015,6 +1018,28 @@ img{display:block;max-width:100%}
 .set-foot{border-top:8px solid var(--line2);padding:14px 16px 26px;background:var(--card)}
 
 /* ---------- 2026-12-06: Sozlamalar / Manzillarim / Ilova rangi / Menyu (Macho #65875 #65902 #65915) ---------- */
+/* Mavzu: «Ko'rinish» — Yorug' / Tungi / Tizim (vizual mini-telefon kartalari) */
+.mode-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;padding:4px 0 2px}
+.mode-card{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:6px 6px 9px;
+  border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 .5px var(--sep);transition:.15s}
+.mode-card:active{transform:scale(.98)}
+.mode-card.on{box-shadow:inset 0 0 0 2px var(--blue)}
+.mode-prev{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;
+  height:88px;border-radius:11px;padding:9px;overflow:hidden;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.06)}
+.mode-prev.light{background:#F2F2F7}
+.mode-prev.dark{background:#000;box-shadow:none}
+.mode-prev .mp-bar{display:block;height:7px;border-radius:4px;background:#fff;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.05)}
+.mode-prev .mp-bar.s{width:66%}
+.mode-prev .mp-pill{display:block;height:13px;border-radius:7px;background:var(--blue);width:82%;margin-top:1px}
+.mode-prev.dark .mp-bar{background:#2C2C2E;box-shadow:none}
+.mode-prev.auto{flex-direction:row;padding:0;gap:0}
+.mode-prev .mp-half{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:9px}
+.mode-prev .mp-half.light{background:#F2F2F7}
+.mode-prev .mp-half.dark{background:#000}
+.mode-prev .mp-half .mp-bar{background:#fff}
+.mode-prev .mp-half.dark .mp-bar{background:#2C2C2E}
+.mode-lbl{font-size:12.5px;font-weight:600;letter-spacing:-.1px;color:var(--text);text-align:center}
+.set-group .set-note{color:var(--text3);font-size:12px;line-height:1.5}
 .set-group.set-first{border-top:none}
 .set-group:last-child{padding-bottom:22px}
 .set-gh-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
@@ -2074,10 +2099,56 @@ html[data-mode="dark"] .shopcard .sc-b{background:#fff;color:#0B0B0C}
 .ord-act button.prim{background:var(--blue);color:#fff}
 
 /* ---------------- savatcha ---------------- */
+.cart-hdr{padding-bottom:6px}
+.cart-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px}
+.cart-top .lt{flex:1;min-width:0;font-size:32px;line-height:38px;font-weight:700;letter-spacing:-.9px;color:var(--text);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-back{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--fill);display:grid;place-items:center;margin-right:2px}
+.cart-back svg{width:18px;height:18px;stroke:var(--text);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cart-edit{font-size:16px;font-weight:500;color:var(--blue);padding:6px 0 6px 8px}
+.cart-sub{display:flex;align-items:baseline;gap:5px;padding:6px 16px 10px}
+.cart-sub b{font-size:17px;font-weight:700;letter-spacing:-.3px;color:var(--text)}
+.cart-sub span{font-size:14px;color:var(--text2)}
+.citems{padding:0 16px}
+.citem2{position:relative;display:flex;gap:12px;padding:12px;background:var(--card);border-radius:18px;box-shadow:var(--shadow);margin-bottom:10px}
+.citem2 .cimg2{position:relative;width:78px;height:78px;flex:0 0 78px;border-radius:14px;overflow:hidden;background:var(--fill2)}
+.citem2 .cimg2 img{width:100%;height:100%;object-fit:cover}
+.cminus{position:absolute;top:6px;left:6px;z-index:2;width:26px;height:26px;border-radius:50%;background:#FF3B30;color:#fff;
+  display:grid;place-items:center;box-shadow:0 2px 6px rgba(255,59,48,.4)}
+.cminus svg{width:14px;height:14px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round}
+.citem2 .cin2{flex:1;min-width:0;display:flex;flex-direction:column}
+.citem2 .cnm{font-size:14.5px;font-weight:500;line-height:18px;letter-spacing:-.2px;color:var(--text);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.citem2 .cvar{font-size:12.5px;color:var(--text2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cflag{display:inline-block;align-self:flex-start;font-size:11px;font-weight:600;color:var(--orange);margin-top:3px}
+.cflag.out{color:var(--red)}
+.citem2 .cbot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
+.citem2 .cpr{font-size:15px;font-weight:700;letter-spacing:-.3px;color:var(--text);white-space:nowrap}
+.stepper{display:flex;align-items:center;background:var(--fill);border-radius:10px;height:30px;overflow:hidden;flex:0 0 auto}
+.stepper button{width:30px;height:30px;display:grid;place-items:center;color:var(--blue)}
+.stepper button:disabled{color:var(--text3)}
+.stepper button svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+.stepper span{min-width:22px;text-align:center;font-size:14px;font-weight:600;color:var(--text)}
+.csum{margin:6px 16px 16px;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:4px 14px}
+.csrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;font-size:15px;color:var(--text2)}
+.csrow + .csrow{border-top:.5px solid var(--sep)}
+.csrow b{font-weight:500;color:var(--text);font-size:15px}
+.csrow b.free{color:var(--green);font-weight:500}
+.csrow.total{font-weight:600;color:var(--text)}
+.csrow.total span{font-weight:600;color:var(--text);font-size:16px}
+.csrow.total b{font-size:18px;font-weight:700;letter-spacing:-.4px}
+.checkbar{flex-direction:row;align-items:center;gap:10px;padding:10px 12px}
+.checkbar.on{display:flex}
+.checkbar .cs{flex:1 1 auto;min-width:0;padding-left:4px}
+.checkbar .cs span{display:block;font-size:11.5px;color:var(--text2)}
+.checkbar .cs b{display:block;font-size:19px;font-weight:700;letter-spacing:-.5px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.checkbar .cbtn{flex:0 0 auto;width:auto;min-width:0;padding:0 16px;height:48px;font-size:15.5px;font-weight:600;letter-spacing:-.2px}
+body.cart-checkout .ai-fab{display:none}
 .ctabs{gap:18px;border-bottom:.5px solid var(--sep);margin-bottom:14px}
 .ctab{padding:0 0 10px;font-size:15px;font-weight:500;color:var(--text2);border-bottom-width:2px}
 .ctab.on{color:var(--text);font-weight:600;border-bottom-color:var(--blue)}
-.cart-body{padding:16px 16px 180px}
+.cart-body{padding:0 0 180px}
+#cart-body .often-item{margin:0 16px 10px}
+#cart-body .often-item:first-child{margin-top:14px}
 .cart-store b{font-size:14px;font-weight:600;color:var(--text)}
 .cart-store span{color:var(--text2)}
 .selall{font-size:14px;font-weight:500;color:var(--text)}
@@ -2176,6 +2247,36 @@ html[data-mode="dark"] .shopcard .sc-b{background:#fff;color:#0B0B0C}
 .paybtn{background:var(--blue);border-radius:12px;font-size:13px;font-weight:600;height:44px}
 .paybtn.ghost{background:var(--fill);color:var(--text);border:0}
 .paycard{border-top:.5px solid var(--sep)}
+/* Buyurtma berish — iOS 18 guruhlangan ro'yxat */
+.iosf{padding:2px 0 24px}
+.iosf-h{font-size:13px;font-weight:500;color:var(--text2);padding:18px 32px 7px}
+.iosf-hint{font-size:12px;color:var(--text3);padding:7px 32px 0;line-height:1.45}
+.iosf-card{margin:0 16px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.irow{display:flex;align-items:center;gap:10px;padding:0 16px;min-height:48px;position:relative;width:100%;text-align:left}
+.irow + .irow::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
+.irow .irl{font-size:16px;font-weight:400;color:var(--text);flex:0 0 84px;letter-spacing:-.2px}
+.irow .irl.grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.irow input,.irow textarea{flex:1;min-width:0;font-size:16px;color:var(--text);background:none;text-align:left;padding:13px 0}
+.irow input::placeholder,.irow textarea::placeholder{color:var(--text3)}
+.irow.tall{align-items:flex-start;padding-top:14px;padding-bottom:14px}
+.irow.tall .irl{padding-top:0;line-height:22px}
+.irow.tall textarea{min-height:22px;line-height:1.42;resize:none;padding:0}
+.irow.pick .icheck{width:22px;height:22px;flex:0 0 22px;display:grid;place-items:center;color:var(--blue)}
+.irow.pick .icheck svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.irow.pick.on .irl{color:var(--text);font-weight:500}
+.iosf-seg{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px 2px}
+.segbtn{flex:0 0 auto;height:36px;padding:0 15px;border-radius:18px;background:var(--fill);color:var(--text);font-size:14.5px;font-weight:500;letter-spacing:-.2px}
+.segbtn.on{background:var(--blue);color:#fff}
+.osum{padding:4px 14px 8px;margin-top:0}
+.osum-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 2px;font-size:16px;font-weight:600;letter-spacing:-.2px;color:var(--text)}
+.osum-h span{font-size:14px;font-weight:500;color:var(--text2);white-space:nowrap}
+.sline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px;font-size:14px;color:var(--text2)}
+.sline .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sline b{color:var(--text);font-weight:500;white-space:nowrap}
+.sline.total{border-top:.5px solid var(--sep);margin-top:2px;padding-top:10px;font-size:15px;font-weight:600;color:var(--text)}
+.sline.total b{font-size:17px;font-weight:700;letter-spacing:-.3px}
+.iosf-note{display:flex;gap:7px;margin:12px 20px 0;font-size:12px;color:var(--text3);line-height:1.5}
+.iosf-note svg{width:14px;height:14px;flex:0 0 14px;stroke:currentColor;fill:none;stroke-width:1.9;margin-top:1px}
 
 /* muvaffaqiyat */
 .done .ck{background:rgba(52,199,89,.14);width:80px;height:80px}
@@ -2246,8 +2347,39 @@ html[data-mode="dark"] .shopcard .sc-b{background:#fff;color:#0B0B0C}
 
 /* ---------------- do'kon sahifasi ---------------- */
 #sh-store .sh-head .t{flex:1}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.store-head{padding-left:12px;padding-right:12px;gap:8px}
+.store-head-grow{flex:1}
+.store-head .round, #sh-store .sh-head .round{width:34px;height:34px;background:var(--fill)}
+.store-head .round svg{width:19px;height:19px;stroke:var(--text);fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .sprof{background:var(--bg)}
 .scover{border-radius:0 0 24px 24px;height:178px;overflow:hidden}
+/* 👥 O'xshash do'konlar karuseli (doim ko'rinadi) */
+.ssim{padding:6px 0 2px;margin-top:14px}
+.ssim-h{display:flex;align-items:center;justify-content:space-between;padding:0 16px 10px;gap:10px}
+.ssim-h b{font-size:20px;font-weight:700;letter-spacing:-.4px;color:var(--text)}
+.ssim-more{font-size:13px;font-weight:500;color:var(--blue);padding:2px 0}
+#store-sim-row{display:flex;gap:10px;overflow-x:auto;padding:2px 16px 8px;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+#store-sim-row::-webkit-scrollbar{display:none}
+.sim-cd{flex:0 0 auto;display:flex;align-items:center;gap:10px;min-width:196px;max-width:230px;
+  padding:10px 14px 10px 10px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);
+  text-align:left;scroll-snap-align:start}
+.sim-cd:active{transform:scale(.97)}
+.sim-cd .sim-l{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:grid;place-items:center;
+  color:#fff;font-size:17px;font-weight:700;letter-spacing:-.3px;overflow:hidden}
+.sim-cd .sim-l img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.sim-cd .sim-tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+.sim-cd .sim-tx b{font-size:15px;font-weight:600;letter-spacing:-.2px;color:var(--text);
+  display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sim-cd .sim-tx b svg{width:13px;height:13px;flex:0 0 13px}
+.sim-cd .sim-tx span{font-size:12.5px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sim-empty{font-size:13px;color:var(--text2);padding:8px 4px}
+/* Shikoyat — sahifa oxirida kamtarona */
+.sreport-row{display:flex;justify-content:center;padding:2px 16px 34px}
+.sreport{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--text3);padding:6px 10px;border-radius:10px}
+.sreport svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.9}
+.sreport:active{background:var(--fill)}
 .scover-fade{background:linear-gradient(180deg,rgba(242,242,247,0) 0%,rgba(242,242,247,.5) 100%)}
 html[data-mode="dark"] .scover-fade{background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.6))}
 .sbial{background:rgba(0,0,0,.28);border:.5px solid rgba(255,255,255,.28);width:36px;height:36px}
@@ -2930,18 +3062,19 @@ html[data-mode="dark"] #v-home .hdr,html[data-mode="dark"] #v-prof .hdr,html[dat
 
   <!-- ================= CART ================= -->
   <section class="view" id="v-cart">
-    <div class="hdr">
-      <div class="topbar" style="margin-bottom:8px">
-        <div class="brand"><div class="name" id="cart-title">Savat</div></div>
-        <span class="muted-sm" id="cart-count"></span>
+    <div class="hdr cart-hdr">
+      <div class="cart-top">
+        <button type="button" class="cart-back" id="cart-back" data-act="cart-tab-items" aria-label="Orqaga" style="display:none"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <h1 id="cart-title" class="lt">Savatcha</h1>
+        <button type="button" class="cart-edit" id="cart-edit" data-act="cart-edit">Tahrirlash</button>
       </div>
-      <div class="ctabs" id="ctabs"></div>
     </div>
     <div class="cart-body" id="cart-body"></div>
   </section>
 
   <div class="checkbar" id="checkbar">
-    <button class="cbtn" id="checkout-btn" data-act="checkout">Mahsulotni tanlang</button>
+    <div class="cs"><span id="check-label">Jami</span><b id="check-sum">0 so'm</b></div>
+    <button class="cbtn" id="checkout-btn" data-act="checkout">Buyurtma berish</button>
   </div>
 
   <!-- ================= TABBAR ================= -->
@@ -3018,9 +3151,11 @@ html[data-mode="dark"] #v-home .hdr,html[data-mode="dark"] #v-prof .hdr,html[dat
 
   <!-- ================= STORE SHEET (do'kon sahifasi) ================= -->
   <div class="sheet" id="sh-store" aria-hidden="true">
-    <div class="sh-head">
+    <div class="sh-head store-head">
       <button class="round" data-act="close-sheet" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
-      <div class="t" id="store-title">Do'kon</div>
+      <span class="t sr-only" id="store-title">Do'kon</span>
+      <span class="store-head-grow"></span>
+      <button class="round" data-act="store-share" aria-label="Ulashish" title="Ulashish"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m8 8 4-4 4 4"/><path d="M5 13v6a1.6 1.6 0 0 0 1.6 1.6h10.8A1.6 1.6 0 0 0 19 19v-6"/></svg></button>
     </div>
     <div class="sh-body" id="store-body"></div>
   </div>
@@ -3171,7 +3306,7 @@ html[data-mode="dark"] #v-home .hdr,html[data-mode="dark"] #v-prof .hdr,html[dat
   <div class="sheet" id="sh-theme" aria-hidden="true">
     <div class="sh-head">
       <button class="round" data-act="close-sheet" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
-      <div class="t">Mavzu</div>
+      <div class="t" id="theme-title">Mavzu</div>
     </div>
     <div class="sh-body white" id="theme-body"></div>
   </div>
@@ -3391,8 +3526,8 @@ const DICT = {
     "prod.reviewsTitle": "Sharhlar", "prod.buyer": "Xaridor", "prod.failed": "Mahsulot yuklanmadi",
     "cart.title": "Savat", "cart.items": "Mahsulotlar ({n})", "cart.often": "Tez-tez",
     "cart.fav": "Sevimlilar ({n})", "cart.selectAll": "Barchasini tanlash",
-    "cart.delSelected": "Tanlanganni o'chirish", "cart.empty": "Savat bo'sh",
-    "cart.emptySub": "Mahsulotni ochib, savatga qo'shing.", "cart.checkout": "Buyurtma berish · {sum}",
+    "cart.delSelected": "Tanlanganni o'chirish", "cart.empty": "Savatcha bo'sh",
+    "cart.emptySub": "Mahsulotni tanlab, savatchaga qo'shing.", "cart.checkout": "Buyurtma berish · {sum}",
     "cart.selectItem": "Mahsulotni tanlang",
     "cart.lowWarn": "Ba'zi mahsulotlar oz qoldi yoki tugagan bo'lishi mumkin — buyurtma serverda qayta tekshiriladi.",
     "cart.serverCheck": "Buyurtma berilganda narx va qoldiq serverda qayta tekshiriladi.",
@@ -3717,6 +3852,52 @@ const DICT = {
     "status.CANCELLED": "Cancelled", "status.RETURNED": "Returned", "status.REFUNDED": "Refunded"
   }
 };
+/* ---- Mavzu (Ko'rinish + Ilova rangi), Savatcha, Buyurtma berish (2026-12-07) ---- */
+Object.assign(DICT.uz, {
+  "theme.title": "Mavzu", "theme.appearance": "Ko'rinish", "theme.light": "Yorug'", "theme.dark": "Tungi", "theme.auto": "Tizim",
+  "theme.accent": "Ilova rangi",
+  "theme.accentNote": "Tanlangan rang butun ilovaga qo'llanadi — darhol saqlanadi.",
+  "theme.note": "Tizim — qurilmaning kunduzgi/tungi rejimiga ergashadi.",
+  "cart.title": "Savatcha", "cart.edit": "Tahrirlash", "cart.done": "Tayyor",
+  "cart.checkoutBtn": "Buyurtma berish",
+  "cart.itemsN": "Mahsulotlar", "cart.pcs": "{n} dona",
+  "cart.sumItems": "Mahsulotlar ({n})", "cart.sumDelivery": "Yetkazish",
+  "cart.free": "Bepul", "cart.sumTotal": "Jami",
+  "cart.editHint": "O'chirish uchun − belgisini bosing",
+  "co.noteShort": "Izoh", "co.submit": "Buyurtma berish · {sum}",
+  "co.sContact": "Aloqa", "co.sDelivery": "Yetkazish", "co.sPayment": "To'lov usuli",
+  "co.sItems": "Buyurtma tarkibi", "co.savedAddr": "Saqlangan manzillar"
+});
+Object.assign(DICT.ru, {
+  "theme.title": "Оформление", "theme.appearance": "Оформление", "theme.light": "Светлая", "theme.dark": "Тёмная", "theme.auto": "Системная",
+  "theme.accent": "Цвет приложения",
+  "theme.accentNote": "Выбранный цвет применяется ко всему приложению — сохраняется сразу.",
+  "theme.note": "Системная — следует за дневным/ночным режимом устройства.",
+  "cart.title": "Корзина", "cart.edit": "Изменить", "cart.done": "Готово",
+  "cart.checkoutBtn": "Оформить заказ",
+  "cart.itemsN": "Товары", "cart.pcs": "{n} шт",
+  "cart.sumItems": "Товары ({n})", "cart.sumDelivery": "Доставка",
+  "cart.free": "Бесплатно", "cart.sumTotal": "Итого",
+  "cart.editHint": "Нажмите −, чтобы удалить",
+  "co.noteShort": "Коммент.", "co.submit": "Оформить заказ · {sum}",
+  "co.sContact": "Контакты", "co.sDelivery": "Доставка", "co.sPayment": "Способ оплаты",
+  "co.sItems": "Состав заказа", "co.savedAddr": "Сохранённые адреса"
+});
+Object.assign(DICT.en, {
+  "theme.title": "Appearance", "theme.appearance": "Appearance", "theme.light": "Light", "theme.dark": "Dark", "theme.auto": "System",
+  "theme.accent": "App colour",
+  "theme.accentNote": "The chosen colour applies across the app — saved instantly.",
+  "theme.note": "System follows your device's light/dark setting.",
+  "cart.title": "Cart", "cart.edit": "Edit", "cart.done": "Done",
+  "cart.checkoutBtn": "Checkout",
+  "cart.itemsN": "Products", "cart.pcs": "{n} items",
+  "cart.sumItems": "Products ({n})", "cart.sumDelivery": "Delivery",
+  "cart.free": "Free", "cart.sumTotal": "Total",
+  "cart.editHint": "Tap − to remove",
+  "co.noteShort": "Note", "co.submit": "Place order · {sum}",
+  "co.sContact": "Contact", "co.sDelivery": "Delivery", "co.sPayment": "Payment method",
+  "co.sItems": "Order summary", "co.savedAddr": "Saved addresses"
+});
 let LANG = (function(){
   const saved = lsGet("savrix_market_lang", "");
   if (LANGS.indexOf(saved) > -1) return saved;
@@ -4211,6 +4392,7 @@ const S = {
   recent: lsGet("savrix_market_recent", []),
   sel: {},
   cartTab: "items",
+  cartEdit: false,
   often: null,
   q: "",
   searchReqId: 0,
@@ -4332,7 +4514,7 @@ function updateBadges(){
   });
   const cc = $("cart-count");
   if (cc) cc.textContent = qty > 0 ? qty + " " + t("common.ta") : "";
-  renderCartTabs();
+  renderCartHeader();
 }
 
 /* ---------------------------- images ---------------------------- */
@@ -4361,6 +4543,7 @@ function discountPct(p){
 const VIEWS = { home: "v-home", cat: "v-cat", search: "v-search", prof: "v-prof", cart: "v-cart" };
 function showView(name){
   if (!VIEWS[name]) name = "home";
+  if (name !== "cart") S.cartEdit = false;
   S.view = name;
   Object.keys(VIEWS).forEach(k => {
     const el = $(VIEWS[k]);
@@ -4375,7 +4558,9 @@ function showView(name){
   });
   const pill = $("tab-pill");
   if (pill) pill.style.transform = `translateX(${activeIdx * 100}%)`;
-  $("checkbar").classList.toggle("on", name === "cart" && S.cartTab === "items" && S.cart.length > 0);
+  const cartBar = name === "cart" && S.cartTab === "items" && S.cart.length > 0;
+  $("checkbar").classList.toggle("on", cartBar);
+  document.body.classList.toggle("cart-checkout", cartBar);
   if (name === "cart") renderCart();
   if (name === "prof") renderProfile();
   if (name === "search"){ renderRecent(); renderTrending(); if (S.q || S.img || S.results) renderSearchState(); else setSearchIdle(); }
@@ -4420,32 +4605,56 @@ function syncBackButton(){
 }
 
 /* ---------------------------- telegram + safe area ---------------------------- */
+/* Telegram to'liq ekran rejimida «✕ Yopish» va «v •••» tugmalari sahifa USTIDA
+   suzib turadi (iOS'da ~52–56px). Bot API 8.0 ikkita inset beradi:
+     · safeAreaInset        — qurilma cheti (Dynamic Island / status bar),
+     · contentSafeAreaInset — Telegram'ning o'z tugmalari egallagan joy.
+   Ikkalasini QO'SHISH kerak (core.telegram.org/bots/webapps#contentsafeareainset),
+   aks holda 🔔 va 🌐 UZ tugmalari «v •••» ostiga kirib qoladi. Oddiy brauzerda
+   esa hech qanday bo'shliq qo'llanmaydi. */
+function tgInsetTop(obj, legacy){
+  if (obj && typeof obj === "object"){
+    const v = Number(obj.top);
+    if (Number.isFinite(v) && v > 0) return v;
+  }
+  const l = Number(legacy);
+  return Number.isFinite(l) && l > 0 ? l : 0;
+}
+function tgCssInsetTop(name){
+  try{
+    const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
+    return Number.isFinite(v) && v > 0 ? v : 0;
+  }catch(e){ return 0; }
+}
 function applySafeArea(){
   const tg = S.tg;
   const root = document.documentElement;
-  if (!tg){ root.style.setProperty("--tg-top", "0px"); return; }
-  const safeObj = tg.safeAreaInset || {};
-  const contentObj = tg.contentSafeAreaInset || {};
-  const safe = Number(safeObj.top ?? tg.safeAreaInsetTop ?? 0);
-  const content = Number(contentObj.top ?? tg.contentSafeAreaInsetTop ?? 0);
-  const isFs = tg.isFullscreen === true || S.fsRequested === true;
-  const platform = String(tg.platform || "");
-  const ios = /ios/i.test(platform) || /iPhone|iPad|iPod/.test(navigator.userAgent);
-  let top = 0;
-  if (isFs) {
-    if (safe > 0 && content > 0) {
-      top = (content < safe + 20) ? (safe + content) : content;
-    } else if (safe > 0 || content > 0) {
-      top = (safe || content) + (ios ? 44 : 36);
-    } else {
-      top = ios ? 98 : 72;
-    }
-  } else if (content > 0) {
-    top = content;
-  } else {
-    top = 0;
+  if (!tg){
+    root.style.setProperty("--tg-top", "0px");
+    root.classList.remove("in-tg", "tg-fs");
+    return;
   }
-  root.style.setProperty("--tg-top", Math.min(top, 140) + "px");
+  const platform = String(tg.platform || "");
+  const ios = /ios|macos/i.test(platform) || /iPhone|iPad|iPod/.test(navigator.userAgent || "");
+  const safe = Math.max(tgInsetTop(tg.safeAreaInset, tg.safeAreaInsetTop), tgCssInsetTop("--tg-safe-area-inset-top"));
+  let content = Math.max(tgInsetTop(tg.contentSafeAreaInset, tg.contentSafeAreaInsetTop), tgCssInsetTop("--tg-content-safe-area-inset-top"));
+  const fs = tg.isFullscreen === true;
+  let top = 0;
+  if (fs){
+    /* Bot API 8.0 ni bilmaydigan eski mijoz 0 qaytarsa — iOS'da panel 52px */
+    if (content <= 0) content = ios ? 52 : 44;
+    /* Odatda ikkalasi qo'shiladi. Ayrim mijozlar `content`ni status bar bilan
+       birga beradi — bunday holda ikki marta qo'shib, ortiqcha bo'shliq qoldirmaymiz.
+       +8px — panel ostida ko'zga tashlanadigan nafas bo'shlig'i (brief: +8px). */
+    top = ((safe > 0 && content > safe + 40) ? content : (safe + content)) + 8;
+  } else if (content > 0){
+    /* to'liq ekran bo'lmasa panel kontent ustida suzmaydi — faqat aniq inset */
+    top = content;
+  }
+  top = Math.max(0, Math.min(top, 180));
+  root.classList.add("in-tg");
+  root.classList.toggle("tg-fs", fs);
+  root.style.setProperty("--tg-top", top + "px");
 }
 function initTelegram(){
   const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -4481,15 +4690,20 @@ function initTelegram(){
   }catch(e){}
   try{
     if (tg.onEvent){
+      /* voqealar alohida keladi va qiymatlar kechikishi mumkin (tma.js #704),
+         shuning uchun har birida qayta hisoblaymiz */
       tg.onEvent("viewportChanged", applySafeArea);
       tg.onEvent("fullscreenChanged", applySafeArea);
       tg.onEvent("safeAreaChanged", applySafeArea);
       tg.onEvent("contentSafeAreaChanged", applySafeArea);
+      tg.onEvent("activated", applySafeArea);
     }
   }catch(e){}
   applySafeArea();
-  setTimeout(applySafeArea, 120);
-  setTimeout(applySafeArea, 450);
+  [60, 180, 450, 1000, 2000].forEach(ms => setTimeout(applySafeArea, ms));
+  try{
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", applySafeArea);
+  }catch(e){}
   syncBackButton();
 }
 function haptic(kind){
@@ -5416,84 +5630,93 @@ async function openProduct(slug, pid){
 }
 
 /* ---------------------------- cart ---------------------------- */
-function renderCartTabs(){
-  const box = $("ctabs");
-  if (!box) return;
-  box.innerHTML =
-    '<button class="ctab' + (S.cartTab === "items" ? " on" : "") + '" data-ctab="items">' + esc(t("cart.items", { n: cartQty() })) + '</button>' +
-    '<button class="ctab' + (S.cartTab === "often" ? " on" : "") + '" data-ctab="often">' + esc(t("cart.often")) + (S.often && S.often.length ? " (" + S.often.length + ")" : "") + '</button>' +
-    '<button class="ctab' + (S.cartTab === "fav" ? " on" : "") + '" data-ctab="fav">' + esc(t("cart.fav", { n: S.fav.length })) + '</button>';
+/* iOS 18 uslubidagi «Savatcha»: sarlavha + «Tahrirlash», «Mahsulotlar · N dona»,
+   chapda rasm / o'rtada nom·variant·narx / o'ngda «− 1 +», pastda jami. */
+function renderCartHeader(){
+  const title = $("cart-title");
+  if (title){
+    title.textContent = S.cartTab === "often" ? t("cart.often")
+      : S.cartTab === "fav" ? t("cart.fav", { n: S.fav.length })
+      : t("cart.title");
+  }
+  const ed = $("cart-edit");
+  if (ed){
+    const show = S.cartTab === "items" && S.cart.length > 0;
+    ed.style.display = show ? "" : "none";
+    ed.textContent = S.cartEdit ? t("cart.done") : t("cart.edit");
+  }
+  const back = $("cart-back");
+  if (back) back.style.display = S.cartTab === "items" ? "none" : "";
 }
 function cartImage(i){
   const p = findP(i.slug, i.pid);
   return (p && p.image) || i.img || "";
 }
-function selectedTotal(){
-  return S.cart.filter(i => S.sel[i.key]).reduce((s, i) => s + Number(i.price) * Number(i.qty), 0);
+function cartTotal(){
+  return S.cart.reduce((s, i) => s + Number(i.price) * Number(i.qty), 0);
 }
+function selectedTotal(){ return cartTotal(); }
 function refreshCheckoutBar(){
-  const keys = S.cart.filter(i => S.sel[i.key]);
   const btn = $("checkout-btn");
+  const sum = $("check-sum");
+  const lbl = $("check-label");
+  if (lbl) lbl.textContent = t("cart.sumTotal");
+  if (sum) sum.textContent = S.cart.length ? money(cartTotal(), "UZS") : "—";
   if (!btn) return;
-  if (keys.length){
-    btn.disabled = false;
-    btn.textContent = t("cart.checkout", { sum: money(selectedTotal(), "UZS") });
-  } else {
-    btn.disabled = true;
-    btn.textContent = t("cart.selectItem");
-  }
+  btn.disabled = !S.cart.length;
+  btn.textContent = t("cart.checkoutBtn");
 }
 function renderCart(){
-  renderCartTabs();
+  renderCartHeader();
   const body = $("cart-body");
   const bar = $("checkbar");
   if (!body) return;
+  refreshCheckoutBar();
   if (S.cartTab === "items"){
-    bar.classList.toggle("on", S.view === "cart" && S.cart.length > 0);
+    const barOn = S.view === "cart" && S.cart.length > 0;
+    bar.classList.toggle("on", barOn);
+    document.body.classList.toggle("cart-checkout", barOn);
     if (!S.cart.length){
       body.innerHTML = '<div class="empty"><span class="e">' + IC.cart + '</span><b>' + esc(t("cart.empty")) + '</b><br>' + esc(t("cart.emptySub")) + '</div>';
-      refreshCheckoutBar();
       return;
     }
-    const selectedKeys = S.cart.filter(i => S.sel[i.key]).map(i => i.key);
-    const lowWarn = S.cart.some(i => i.availability === "low" || i.availability === "out");
-    const groups = {};
-    S.cart.forEach(i => { (groups[i.slug] = groups[i.slug] || []).push(i); });
-    let h = "";
-    if (lowWarn) h += '<div class="cwarn">' + IC.warn + '<span>' + esc(t("cart.lowWarn")) + '</span></div>';
-    h += '<div class="selrow"><label class="selall"><span class="chk' + (selectedKeys.length === S.cart.length ? " on" : "") + '" id="selall-box">' +
-      '<input type="checkbox" id="selall" ' + (selectedKeys.length === S.cart.length ? "checked" : "") + '></span>' + esc(t("cart.selectAll")) + '</label>' +
-      '<button class="delsel" data-act="del-selected">' + esc(t("cart.delSelected")) + '</button></div>';
-    Object.keys(groups).forEach(slug => {
-      const items = groups[slug];
-      h += '<div class="cart-store">' + IC.shop + '<b>' + esc(items[0].store) + '</b><span>' + num(items.length) + ' ' + esc(t("common.ta")) + '</span></div>';
-      h += items.map(i => {
-        const p = findP(i.slug, i.pid);
-        const avail = p ? p.availability : i.availability;
-        const note = avail === "out" ? '<div class="pstock out" style="margin-top:2px">' + esc(t("prod.out")) + '</div>'
-          : (avail === "low" ? '<div class="pstock low" style="margin-top:2px">' + esc(t("prod.low")) + '</div>' : '');
-        return '<div class="cit">' +
-          '<div class="cimg">' + imgTag(cartImage(i)) + '</div>' +
-          '<div class="cb">' +
-            '<div style="display:flex;gap:6px;align-items:flex-start">' +
-              '<span class="chk' + (S.sel[i.key] ? " on" : "") + '"><input type="checkbox" data-sel="' + esc(i.key) + '" ' + (S.sel[i.key] ? "checked" : "") + '></span>' +
-              '<div class="cn" style="flex:1">' + esc(i.name) + '</div>' +
-              '<button class="cx" data-remove="' + esc(i.key) + '" aria-label="' + esc(t("common.delete")) + '">×</button>' +
+    const q = cartQty();
+    let h = '<div class="cart-sub"><b>' + esc(t("cart.itemsN")) + '</b><span>· ' + esc(t("cart.pcs", { n: q })) + '</span></div>';
+    h += '<div class="citems">' + S.cart.map(i => {
+      const p = findP(i.slug, i.pid);
+      const avail = p ? p.availability : i.availability;
+      const note = avail === "out" ? '<span class="cflag out">' + esc(t("prod.out")) + '</span>'
+        : (avail === "low" ? '<span class="cflag">' + esc(t("prod.low")) + '</span>' : '');
+      const meta = [i.variant, i.store].filter(Boolean).join(" · ");
+      return '<div class="citem2">' +
+        (S.cartEdit ? '<button type="button" class="cminus" data-remove="' + esc(i.key) + '" aria-label="' + esc(t("common.delete")) + '">' +
+          '<svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>' : '') +
+        '<div class="cimg2">' + imgTag(cartImage(i)) + '</div>' +
+        '<div class="cin2">' +
+          '<b class="cnm">' + esc(i.name) + '</b>' +
+          (meta ? '<div class="cvar">' + esc(meta) + '</div>' : '') + note +
+          '<div class="cbot">' +
+            '<b class="cpr">' + esc(money(Number(i.price) * Number(i.qty), i.currency)) + '</b>' +
+            '<div class="stepper">' +
+              '<button type="button" data-dec="' + esc(i.key) + '" aria-label="−"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>' +
+              '<span>' + i.qty + '</span>' +
+              '<button type="button" data-inc="' + esc(i.key) + '" aria-label="+"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>' +
             '</div>' +
-            (i.variant ? '<div class="cv">' + esc(i.variant) + '</div>' : '') + note +
-            '<div class="crow">' +
-              '<div class="qty"><button data-dec="' + esc(i.key) + '">−</button><span>' + i.qty + '</span><button data-inc="' + esc(i.key) + '">+</button></div>' +
-              '<div class="cp">' + esc(money(Number(i.price) * Number(i.qty), i.currency)) + '</div>' +
-            '</div>' +
-          '</div></div>';
-      }).join("");
-    });
+          '</div>' +
+        '</div></div>';
+    }).join("") + '</div>';
+    h += '<div class="csum">' +
+      '<div class="csrow"><span>' + esc(t("cart.sumItems", { n: q })) + '</span><b>' + esc(money(cartTotal(), "UZS")) + '</b></div>' +
+      '<div class="csrow"><span>' + esc(t("cart.sumDelivery")) + '</span><b class="free">' + esc(t("cart.free")) + '</b></div>' +
+      '<div class="csrow total"><span>' + esc(t("cart.sumTotal")) + '</span><b>' + esc(money(cartTotal(), "UZS")) + '</b></div>' +
+    '</div>';
     h += '<div class="cart-note">' + esc(t("cart.serverCheck")) + '</div>';
+    if (S.cartEdit) h += '<div class="cart-note" style="color:var(--text3)">' + esc(t("cart.editHint")) + '</div>';
     body.innerHTML = h;
-    refreshCheckoutBar();
     return;
   }
   bar.classList.remove("on");
+  document.body.classList.remove("cart-checkout");
   if (S.cartTab === "often"){ renderOften(); return; }
   renderFavTab();
 }
@@ -5531,7 +5754,7 @@ async function loadOften(){
   }
   S.often = out;
   if (S.cartTab === "often") renderOften();
-  renderCartTabs();
+  renderCartHeader();
 }
 function renderFavTab(){
   const body = $("cart-body");
@@ -5586,7 +5809,8 @@ function defaultAddress(){
   return addrs.find(a => a.isDefault) || addrs[0] || null;
 }
 function openCheckout(){
-  const items = S.cart.filter(i => S.sel[i.key]);
+  /* Savatchada tanlash yo'q — savatdagi hamma mahsulot buyurtmaga kiradi */
+  const items = S.cart.slice();
   if (!items.length){ toast(t("cart.selectItem")); return; }
   const def = defaultAddress();
   const savedName = (def && def.name) || lsGet("savrix_market_name", "");
@@ -5616,41 +5840,60 @@ function openCheckout(){
       ? [["cash", t("pay.cash")], ["transfer", t("pay.transfer")], ["online", t("pay.online")], ["online_card", t("pay.cardOnline")]]
       : [["cash", t("pay.cash")], ["click", t("pay.click")], ["payme", t("pay.payme")], ["uzum", "Uzum"], ["card", t("pay.card")], ["transfer", t("pay.transfer")]];
     if (!opts.some(x => x[0] === S.chk.pay)) S.chk.pay = "cash";
-    chip.innerHTML = opts.map(x => '<button class="fchip' + (x[0] === S.chk.pay ? " on" : "") + '" data-pay="' + x[0] + '">' + esc(x[1]) + '</button>').join("");
+    chip.innerHTML = opts.map(x => '<button type="button" class="segbtn' + (x[0] === S.chk.pay ? " on" : "") + '" data-pay="' + x[0] + '">' + esc(x[1]) + '</button>').join("");
   });
   const payOpts = [["cash", t("pay.cash")], ["click", t("pay.click")], ["payme", t("pay.payme")], ["uzum", "Uzum"], ["card", t("pay.card")], ["transfer", t("pay.transfer")]];
   const _paySel = getPayMethod();
   if (!payOpts.some(x => x[0] === _paySel)) S.chk.pay = "cash";
   const delOpts = [["courier", t("del.courier")], ["pickup", t("del.pickup")], ["taxi", t("del.taxi")], ["post", t("del.post")]];
   const addrs = getAddresses();
-  let h = '<div class="form">';
+  /* iOS 18 uslubi: guruhlangan oq kartalar, qatorlar, segmentlangan tanlov */
+  let h = '<div class="iosf">';
   if (addrs.length){
-    h += '<div class="fld"><label>Saqlangan manzillar</label><div class="fchips">' +
-      addrs.map((a, idx) => '<button type="button" class="fchip' + (a.isDefault ? ' on' : '') + '" data-pick-addr="' + idx + '">' + esc(tiny(a.name + ' · ' + a.address, 26)) + '</button>').join("") +
-    '</div></div>';
+    h += '<div class="iosf-h">' + esc(t("co.savedAddr")) + '</div>' +
+      '<div class="iosf-card">' + addrs.map((a, idx) =>
+        '<button type="button" class="irow pick' + (a.isDefault ? ' on' : '') + '" data-pick-addr="' + idx + '">' +
+          '<span class="irl grow">' + esc(tiny(a.name + ' · ' + a.address, 34)) + '</span>' +
+          '<span class="icheck">' + (a.isDefault ? IC.check : '') + '</span></button>').join("") + '</div>';
   }
-  h +=
-    '<div class="fld"><label>' + esc(t("co.name")) + '</label><div class="inp"><input id="co-name" placeholder="' + esc(t("co.namePh")) + '" value="' + esc(S.chk.name) + '" autocomplete="name"></div></div>' +
-    '<div class="fld"><label>' + esc(t("co.phone")) + '</label><div class="inp"><input id="co-phone" type="tel" inputmode="tel" placeholder="+998 90 000 00 00" value="' + esc(S.chk.phone) + '" autocomplete="tel"></div>' +
-      '<div class="hint">' + esc(t("co.phoneHint")) + '</div></div>' +
-    '<div class="fld"><label>' + esc(t("co.address")) + '</label><div class="inp"><textarea id="co-addr" rows="2" placeholder="' + esc(t("co.addrPh")) + '">' + esc(S.chk.address) + '</textarea></div></div>' +
-    '<div class="fld"><label>' + esc(t("co.note")) + '</label><div class="inp"><input id="co-note" placeholder="' + esc(t("co.notePh")) + '" maxlength="300"></div></div>' +
-    '<div class="fld"><label>' + esc(t("co.pay")) + '</label><div class="fchips" id="co-pay">' +
-      payOpts.map(x => '<button class="fchip' + (x[0] === S.chk.pay ? " on" : "") + '" data-pay="' + x[0] + '">' + esc(x[1]) + '</button>').join("") +
-    '</div></div>' +
-    '<div class="fld"><label>' + esc(t("co.delivery")) + '</label><div class="fchips" id="co-del">' +
-      delOpts.map(x => '<button class="fchip' + (x[0] === "courier" ? " on" : "") + '" data-del="' + x[0] + '">' + esc(x[1]) + '</button>').join("") +
-    '</div></div>' +
-    '<div class="set-gh" style="margin:18px 2px 9px">' + esc(t("co.items")) + '</div>';
+  h += '<div class="iosf-h">' + esc(t("co.sContact")) + '</div>' +
+    '<div class="iosf-card">' +
+      '<label class="irow"><span class="irl">' + esc(t("co.name")) + '</span>' +
+        '<input id="co-name" placeholder="' + esc(t("co.namePh")) + '" value="' + esc(S.chk.name) + '" autocomplete="name"></label>' +
+      '<label class="irow"><span class="irl">' + esc(t("co.phone")) + '</span>' +
+        '<input id="co-phone" type="tel" inputmode="tel" placeholder="+998 90 000 00 00" value="' + esc(S.chk.phone) + '" autocomplete="tel"></label>' +
+    '</div>' +
+    '<div class="iosf-hint">' + esc(t("co.phoneHint")) + '</div>' +
+
+    '<div class="iosf-h">' + esc(t("co.sDelivery")) + '</div>' +
+    '<div class="iosf-card">' +
+      '<label class="irow tall"><span class="irl">' + esc(t("co.address")) + '</span>' +
+        '<textarea id="co-addr" rows="1" placeholder="' + esc(t("co.addrPh")) + '">' + esc(S.chk.address) + '</textarea></label>' +
+      '<label class="irow"><span class="irl">' + esc(t("co.noteShort")) + '</span>' +
+        '<input id="co-note" placeholder="' + esc(t("co.notePh")) + '" maxlength="300"></label>' +
+    '</div>' +
+    '<div class="iosf-seg" id="co-del">' +
+      delOpts.map(x => '<button type="button" class="segbtn' + (x[0] === "courier" ? " on" : "") + '" data-del="' + x[0] + '">' + esc(x[1]) + '</button>').join("") +
+    '</div>' +
+
+    '<div class="iosf-h">' + esc(t("co.sPayment")) + '</div>' +
+    '<div class="iosf-seg" id="co-pay">' +
+      payOpts.map(x => '<button type="button" class="segbtn' + (x[0] === S.chk.pay ? " on" : "") + '" data-pay="' + x[0] + '">' + esc(x[1]) + '</button>').join("") +
+    '</div>' +
+
+    '<div class="iosf-h">' + esc(t("co.sItems")) + '</div>';
   Object.keys(groups).forEach(slug => {
     const list = groups[slug];
     const sum = list.reduce((s, i) => s + Number(i.price) * Number(i.qty), 0);
-    h += '<div class="cgroup"><div class="gh"><b>' + esc(list[0].store) + '</b><span>' + esc(money(sum, list[0].currency)) + '</span></div>' +
-      list.map(i => '<div class="cline"><span class="nm">' + esc(i.name) + (i.variant ? " · " + esc(i.variant) : "") + ' × ' + i.qty + '</span>' +
-        '<b>' + esc(money(Number(i.price) * Number(i.qty), i.currency)) + '</b></div>').join("") + '</div>';
+    h += '<div class="iosf-card osum">' +
+      '<div class="osum-h"><b>' + esc(list[0].store) + '</b><span>' + esc(money(sum, list[0].currency)) + '</span></div>' +
+      list.map(i => '<div class="sline"><span class="nm">' + esc(i.name) + (i.variant ? " · " + esc(i.variant) : "") + ' × ' + i.qty + '</span>' +
+        '<b>' + esc(money(Number(i.price) * Number(i.qty), i.currency)) + '</b></div>').join("") +
+      '<div class="sline total"><span>' + esc(t("cart.sumTotal")) + '</span><b>' + esc(money(sum, list[0].currency)) + '</b></div>' +
+    '</div>';
   });
   if (items.some(i => Number(i.price) <= 0)){
-    h += '<div class="paynote" style="margin-top:8px">' + IC.info + '<span>' + esc(t("cart.negotiableNote")) + '</span></div>';
+    h += '<div class="iosf-note">' + IC.info + '<span>' + esc(t("cart.negotiableNote")) + '</span></div>';
   }
   h += '</div>';
   $("co-body").innerHTML = h;
@@ -6830,7 +7073,15 @@ function currentTheme(){
   const id = lsGet("savrix_market_theme", "steel");
   return THEMES[id] || THEMES.steel;
 }
-function currentMode(){ return lsGet("savrix_market_mode", "light") === "dark" ? "dark" : "light"; }
+function modePref(){
+  const v = lsGet("savrix_market_mode", "light");
+  return (v === "dark" || v === "auto") ? v : "light";
+}
+function systemMode(){
+  try{ return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }catch(e){ return "light"; }
+}
+/* resolved ko'rinish: «Tizim» tanlangan bo'lsa qurilmaning rejimi ishlatiladi */
+function currentMode(){ const p = modePref(); return p === "auto" ? systemMode() : p; }
 function modeBg(){ return currentMode() === "dark" ? "#000000" : "#F2F2F7"; }
 function applyMode(){
   const m = currentMode();
@@ -6843,6 +7094,13 @@ function applyMode(){
       window.Telegram.WebApp.setBackgroundColor(m === "dark" ? "#000000" : "#F2F2F7");
     }
   }catch(e){}
+}
+function setModePref(v){
+  lsSet("savrix_market_mode", (v === "dark" || v === "auto") ? v : "light");
+  applyMode();
+  haptic();
+  if (openSheetId === "sh-theme") openThemePicker();
+  else if (openSheetId === "sh-settings") openSettings();
 }
 function toggleMode(){
   lsSet("savrix_market_mode", currentMode() === "dark" ? "light" : "dark");
@@ -7163,13 +7421,36 @@ function openLanguagePicker(){
   openSheet("sh-lang");
 }
 
-/* Ilova rangi — faqat palitralar */
+/* Ilova rangi — «Ko'rinish» (Yorug'/Tungi/Tizim) + «Ilova rangi» (palitralar) */
+function modeCardsHtml(){
+  const pref = modePref();
+  const card = (id, label) => {
+    const on = pref === id;
+    const prev = id === "auto"
+      ? '<span class="mode-prev auto"><span class="mp-half light"><i class="mp-bar"></i><i class="mp-bar s"></i><i class="mp-pill"></i></span>' +
+        '<span class="mp-half dark"><i class="mp-bar"></i><i class="mp-bar s"></i><i class="mp-pill"></i></span></span>'
+      : '<span class="mode-prev ' + (id === "dark" ? "dark" : "light") + '">' +
+        '<i class="mp-bar"></i><i class="mp-bar s"></i><i class="mp-pill"></i></span>';
+    return '<button type="button" class="mode-card' + (on ? ' on' : '') + '" data-act="mode-pick" data-v="' + id + '"' +
+      ' role="radio" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="' + esc(label) + '">' +
+      prev + '<span class="mode-lbl">' + esc(label) + '</span></button>';
+  };
+  return '<div class="mode-grid" role="radiogroup">' +
+    card("light", t("theme.light")) + card("dark", t("theme.dark")) + card("auto", t("theme.auto")) + '</div>';
+}
 function openThemePicker(){
+  const ttl = $("theme-title");
+  if (ttl) ttl.textContent = t("theme.title");
   $("theme-body").innerHTML =
     '<div class="set-group set-first">' +
-      '<div class="set-gh">Ilova rangi</div>' +
+      '<div class="set-gh">' + esc(t("theme.appearance")) + '</div>' +
+      modeCardsHtml() +
+      '<div class="set-note" style="padding-top:10px">' + esc(t("theme.note")) + '</div>' +
+    '</div>' +
+    '<div class="set-group">' +
+      '<div class="set-gh">' + esc(t("theme.accent")) + '</div>' +
       themeCardsHtml() +
-      '<div class="set-note" style="padding-top:11px">Tanlangan rang butun ilovaga qo\'llanadi — darhol saqlanadi.</div>' +
+      '<div class="set-note" style="padding-top:11px">' + esc(t("theme.accentNote")) + '</div>' +
     '</div>';
   openSheet("sh-theme");
 }
@@ -7259,7 +7540,7 @@ function handleAction(act, el){
       break;
     case "often-go":
       S.cartTab = "often";
-      if (S.often === null){ renderCartTabs(); }
+      if (S.often === null){ renderCartHeader(); }
       showView("cart");
       if (S.often === null) loadOften();
       renderCart();
@@ -7398,6 +7679,9 @@ function handleAction(act, el){
     case "addresses-go": addrFormOpen = false; openAddresses(); break;
     case "addr-form": { addrFormOpen = !addrFormOpen; if (addrFormOpen) addrEditIdx = -1; openAddresses(); break; }
     case "theme-go": openThemePicker(); break;
+    case "mode-pick": setModePref(el.getAttribute("data-v") || "light"); break;
+    case "cart-edit": S.cartEdit = !S.cartEdit; renderCart(); haptic(); break;
+    case "cart-tab-items": S.cartTab = "items"; S.cartEdit = false; renderCart(); break;
     case "notif-prefs": openNotifPrefs(); break;
     case "lang-go": openLanguagePicker(); break;
     case "mode-toggle": toggleMode(); break;
@@ -7559,7 +7843,12 @@ document.addEventListener("click", function(e){
     return;
   }
   const tab = el.closest("[data-tab]");
-  if (tab){ showView(tab.getAttribute("data-tab")); return; }
+  if (tab){
+    const tv = tab.getAttribute("data-tab");
+    if (tv === "cart" && S.cartTab !== "items"){ S.cartTab = "items"; S.cartEdit = false; renderCart(); }
+    showView(tv);
+    return;
+  }
 
   const notifTab = el.closest("[data-notif-tab]");
   if (notifTab){ openNotifications(notifTab.getAttribute("data-notif-tab")); return; }
@@ -8696,13 +8985,9 @@ function renderStorePage(){
       (st.banner_url ? '<img src="' + esc(st.banner_url) + '" alt="" onerror="this.remove()">' : '') +
       '<div class="scover-fade"></div>' +
       '<div class="scover-line"></div>' +
-      /* Macho #65585: ulashish bannerning o'ng yuqori burchagida — iOS Share
-         ikonkasi bilan, xaridorda ham, do'kon egasida ham shu joyda. */
-      '<div class="scover-act">' +
-        (!owner ? '<button type="button" class="sbial" data-act="store-report" title="' + esc(t("store.report")) + '" aria-label="' + esc(t("store.report")) + '">' + IC.flag + '</button>' : '') +
-        '<button type="button" class="sbial" data-act="store-share" title="' + esc(t("store.share")) + '" aria-label="' + esc(t("store.share")) + '">' + IC.share + '</button>' +
-      '</div>' +
     '</div>';
+  /* (Macho #67921: banner ustidagi 🚩 va 📤 tugmalari olib tashlandi — yuqorida
+     faqat ‹ va 📤 (sarlavha oynasida), shikoyat esa sahifa oxirida kamtarona.) */
 
   h += '<div class="shead"><div class="sinfo">' +
       '<div class="sname">' + esc(st.name || slug) + (st.verified ? verifyBadge() : '') + '</div>' +
@@ -8757,6 +9042,13 @@ function renderStorePage(){
   /* (Macho #65655: «Profilni tahrirlash» va «Verified» yuqoridagi qatorga
      ko'chdi — bu yerda takrorlanmaydi.) */
 
+  /* 👥 O'xshash do'konlar — endi DOIM ko'rinadi (avval faqat +👤 bosilganda
+     pastdan ochilardi). Gorizontal karusel, iOS kartochkalarida. */
+  h += '<div class="ssim">' +
+      '<div class="ssim-h"><b>' + esc(t("store.similar")) + '</b></div>' +
+      '<div class="sim-row" id="store-sim-row">' + similarSkeleton() + '</div>' +
+    '</div>';
+
   h += '<div class="sgridhead"><b>' + esc(t("store.products")) + '</b><span>' + num(numOr0(stats.products)) + ' ' + esc(t("common.ta")) + '</span></div>';
   if (owner){
     h += '<div class="saddwrap"><button class="sadd" data-act="store-add-product">' + IC.plus + '<span>' + esc(t("store.addProduct")) + '</span></button></div>';
@@ -8766,11 +9058,59 @@ function renderStorePage(){
     ? '<div class="grid" style="padding:2px 14px 26px">' + items.map(storeProductCard).join("") + '</div>'
     : '<div class="empty"><span class="e">' + IC.bag + '</span><b>' + esc(t("cat.empty")) + '</b>' +
       (owner ? '<div style="margin-top:10px">' + esc(t("store.emptyOwner")) + '</div>' : '') + '</div>';
+  /* Shikoyat — kamtarona, sahifaning eng pastida (banner ustida emas) */
+  if (!owner){
+    h += '<div class="sreport-row"><button type="button" class="sreport" data-act="store-report">' + IC.flag +
+      '<span>' + esc(t("store.report")) + '</span></button></div>';
+  }
   h += '</div>';
   /* do'kon rangi — Verified do'konning aksent rangi (badge/tugma) */
   const sheet = $("sh-store");
   if (sheet) sheet.style.setProperty("--shop", st.theme_color || "var(--ink-strong)");
   $("store-body").innerHTML = h;
+  loadStoreSimilar(slug);
+}
+
+/* ---- O'xshash do'konlar: sahifa ichidagi karusel ---- */
+function similarSkeleton(){
+  return '<div class="sim-cd sk" style="height:70px"></div><div class="sim-cd sk" style="height:70px"></div>';
+}
+function similarLogoColor(slug){
+  const pal = [["#FF6B3D", "#FF2D55"], ["#D4006B", "#AF52DE"], ["#0A84FF", "#5E5CE6"],
+    ["#34C759", "#30B0C7"], ["#FF9500", "#FF3B30"], ["#5E5CE6", "#B06AF8"]];
+  let n = 0;
+  const s = String(slug || "");
+  for (let i = 0; i < s.length; i++) n = (n * 31 + s.charCodeAt(i)) % 9973;
+  const p = pal[n % pal.length];
+  return "linear-gradient(150deg," + p[0] + "," + p[1] + ")";
+}
+function renderStoreSimilar(items){
+  const row = $("store-sim-row");
+  if (!row) return;
+  if (!items || !items.length){
+    row.innerHTML = '<div class="sim-empty">' + esc(t("similar.empty")) + '</div>';
+    return;
+  }
+  row.innerHTML = items.map(st => {
+    const name = st.name || st.slug;
+    const logo = st.logo_url
+      ? '<span class="sim-l"><img src="' + esc(st.logo_url) + '" alt="" onerror="this.remove()"></span>'
+      : '<span class="sim-l" style="background:' + similarLogoColor(st.slug) + '">' + esc(initials(name)) + '</span>';
+    const fol = numOr0(st.followers != null ? st.followers : st.follow_count);
+    return '<button type="button" class="sim-cd" data-similar="' + esc(st.slug) + '">' + logo +
+      '<span class="sim-tx"><b>' + esc(name) + (st.verified ? verifyBadge() : '') + '</b>' +
+      '<span>' + num(fol) + ' ' + esc(t("store.statFollowers")) + '</span></span></button>';
+  }).join("");
+}
+async function loadStoreSimilar(slug){
+  if (!slug) return;
+  try{
+    const res = await api("/public/market/stores/" + encodeURIComponent(slug) + "/similar?limit=10&visitor=" + encodeURIComponent(marketVisitorId()));
+    if (!ST.page || !ST.page.store || (ST.page.store.slug || ST.slug) !== String(slug)) return;
+    renderStoreSimilar(res.items || []);
+  }catch(err){
+    renderStoreSimilar([]);
+  }
 }
 
 function linkLabel(url){
@@ -9412,6 +9752,14 @@ function initStoreExtras(){
 function boot(){
   applyMode();
   applyTheme(lsGet("savrix_market_theme", "steel"), true);
+  /* «Tizim» tanlangan bo'lsa qurilma rejimi o'zgarganda darhol ergashadi */
+  try{
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function(){
+      if (modePref() !== "auto") return;
+      applyMode();
+      if (openSheetId === "sh-theme") openThemePicker();
+    });
+  }catch(e){}
   initTelegram();
   initWelcomeSplash();
   initScrollHeaders();
@@ -9422,7 +9770,7 @@ function boot(){
   updateBadges();
   renderProfile();
   renderRecent();
-  renderCartTabs();
+  renderCartHeader();
   showView("home");
   loadHome(true);
   loadCats();
