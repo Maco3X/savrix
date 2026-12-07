@@ -2989,22 +2989,11 @@ html[data-mode="dark"] #sh-settings .srow .ri{
 }
 #sh-settings .srow .ri svg,#sh-settings .srow .ri svg *{fill:currentColor;stroke:none}
 
-/* ---------------- Fon rasmlari (Macho #67609 / #67621 / #67632) ----------------
-   iOS Home Screen uslubidagi yumshoq blur: bg-light.jpg / bg-dark.jpg fixed
-   qatlamda, blur(24px) + scale, ustidan yengil kontrast qatlami. */
-html[data-mode="light"] body{background:#EFEFF4}
-html[data-mode="dark"] body{background:#000}
-/* fixed fon qatlami (iOS Home Screen blur effekti) */
-.bgfx{position:fixed;inset:-40px;z-index:0;pointer-events:none;
-  background-size:cover;background-position:center center;background-repeat:no-repeat}
-html[data-mode="light"] .bgfx{
-  background-image:linear-gradient(rgba(255,255,255,.04),rgba(255,255,255,.04)),url("assets/bg-light.jpg");
-  filter:blur(5px) saturate(1.08) contrast(1.5) brightness(1);
-}
-html[data-mode="dark"] .bgfx{
-  background-image:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)),url("assets/bg-dark.jpg");
-  filter:blur(6px) saturate(1.1) contrast(1.45) brightness(1.05);
-}
+/* ---------------- Fon (Macho #68627) ----------------
+   Fon rasmlari butunlay olib tashlandi: Yorug' — toza iOS #F2F2F7, Tungi — #000000. */
+html[data-mode="light"] body{background:#F2F2F7}
+html[data-mode="dark"] body{background:#000000}
+.bgfx{display:none !important}
 .app{position:relative;z-index:1;background:transparent}
 html[data-mode="light"] .view,html[data-mode="dark"] .view{background:transparent}
 html[data-mode="light"] .pbody2,html[data-mode="dark"] .pbody2{background:transparent}
@@ -7441,7 +7430,7 @@ function settingsHTML(){
     '<div class="set-gh2"><span>Ilova rangi</span></div>' +
     '<div class="set2-group">' +
       '<button type="button" class="srow" data-act="theme-go"><span class="ri sq-purple">' + SFI.palette + '</span>' +
-        '<span class="rl">Ilova rangi</span><span class="rv">' + esc(currentTheme().name) + '</span>' +
+        '<span class="rl">' + esc(t("theme.title")) + '</span><span class="rv">' + esc(t("theme." + modePref())) + '</span>' +
         '<span class="chev">' + IC.chev + '</span></button>' +
       '<div class="srow"><span class="ri sq-dark">' + SFI.moon + '</span>' +
         '<span class="rl">Tungi rejim</span>' +
@@ -7637,16 +7626,13 @@ function modeCardsHtml(){
 function openThemePicker(){
   const ttl = $("theme-title");
   if (ttl) ttl.textContent = t("theme.title");
+  /* Macho #68644: «Ilova rangi» bloki olib tashlandi — faqat «Ko'rinish» qoldi,
+     aksent rang standart iOS ko'k (#007AFF). */
   $("theme-body").innerHTML =
     '<div class="set-group set-first">' +
       '<div class="set-gh">' + esc(t("theme.appearance")) + '</div>' +
       modeCardsHtml() +
       '<div class="set-note" style="padding-top:10px">' + esc(t("theme.note")) + '</div>' +
-    '</div>' +
-    '<div class="set-group">' +
-      '<div class="set-gh">' + esc(t("theme.accent")) + '</div>' +
-      themeCardsHtml() +
-      '<div class="set-note" style="padding-top:11px">' + esc(t("theme.accentNote")) + '</div>' +
     '</div>';
   openSheet("sh-theme");
 }
@@ -10077,7 +10063,8 @@ function initStoreExtras(){
 
 function boot(){
   applyMode();
-  applyTheme(lsGet("savrix_market_theme", "steel"), true);
+  /* aksent rang endi tanlanmaydi — doim standart iOS ko'k (#007AFF) */
+  applyTheme("steel", true);
   /* «Tizim» tanlangan bo'lsa qurilma rejimi o'zgarganda darhol ergashadi */
   try{
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function(){
