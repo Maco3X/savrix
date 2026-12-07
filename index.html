@@ -7727,6 +7727,69 @@ body[data-page="onboarding"] .toasts{top:14px!important;bottom:auto!important;le
 .ob-pay-payme>svg:last-child{color:var(--ink-3)}
 .ob-pay-note{margin:8px 0 0;font-size:11.5px;line-height:1.5;color:var(--ink-3)}
 
+/* ===== AI Jamoa + Uzum import (Macho #68431, 2026-12-07) ===== */
+.aiteam-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:1100px){.aiteam-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.aiteam-grid{grid-template-columns:1fr;gap:9px}}
+.at-card{padding:15px 16px;display:flex;flex-direction:column;gap:8px}
+.at-head{display:flex;align-items:center;gap:9px}
+.at-head>div{min-width:0}
+.at-head b{display:block;font-size:13px;letter-spacing:-.01em;color:var(--ink)}
+.at-head span:not(.spacer):not(.chip){display:block;font-size:10.5px;color:var(--ink-4);letter-spacing:.02em}
+.at-ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:0 0 34px}
+.at-status{margin:0;font-size:12.5px;line-height:1.45;font-weight:620;color:var(--ink)}
+.at-detail{margin:0;font-size:11.5px;line-height:1.5;color:var(--ink-3)}
+.at-chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;
+  font-size:10.5px;font-weight:650;letter-spacing:.01em;white-space:nowrap}
+.aiteam-gate{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:30px 20px}
+.aiteam-gate b{font-size:15px;letter-spacing:-.02em;color:var(--ink)}
+.aiteam-gate p{margin:0;max-width:420px;font-size:12.5px;line-height:1.6;color:var(--ink-3)}
+.aiteam-gate .btn{margin-top:6px}
+.aip-list{display:flex;flex-direction:column;gap:10px}
+@media (min-width:1280px){.aip-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+.aip{border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:var(--surface)}
+.aip.done{background:var(--surface-2)}
+.aip-h{display:flex;align-items:center;gap:7px;margin-bottom:7px;flex-wrap:wrap}
+.aip-t{display:block;font-size:13.5px;line-height:1.35;letter-spacing:-.01em;margin:0 0 4px;color:var(--ink)}
+.aip-d{margin:0;font-size:12px;line-height:1.55;color:var(--ink-3)}
+.aip-nums{display:flex;align-items:center;gap:8px;margin:9px 0 0;font-size:12.5px;flex-wrap:wrap}
+.aip-nums em{font-style:normal;color:var(--ink-4);text-decoration:line-through}
+.aip-nums b{font-weight:700;color:var(--ink)}
+.aip-post{margin:9px 0 0;padding:9px 11px;border-radius:11px;background:var(--surface-2);
+  font-size:11.5px;line-height:1.55;color:var(--ink-2);white-space:pre-wrap}
+.aip-acts{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.empty p{margin:6px 0 0}
+/* telefon: Mahsulotlar qatoridagi 3 ta ikkilamchi tugma matni sig'maydi —
+   faqat ikonka qoladi (title/aria-label o'qib turadi), matn ustma-ust tushmaydi */
+@media (max-width:900px){
+  body[data-page="products"] .page-toolbar .pt-acts .btn .pt-tx{display:none}
+  body[data-page="products"] .page-toolbar .pt-acts .btn{padding:0 var(--space-3)}
+}
+#uzum-text{min-height:78px;resize:vertical}
+.uzum-hint{display:flex;align-items:center;gap:5px;margin:-4px 0 12px}
+.uzum-sub{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.uzum-sub .spacer{flex:1}
+.uzum-list{display:flex;flex-direction:column;gap:8px;margin-top:10px;max-height:44vh;overflow:auto;
+  -webkit-overflow-scrolling:touch}
+.uzum-row{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:13px;
+  padding:8px 10px;background:var(--surface)}
+.uzum-row img,.uzum-noimg{width:50px;height:50px;border-radius:10px;object-fit:cover;flex:0 0 50px;
+  background:var(--surface-2);border:1px solid var(--line-soft)}
+.uzum-noimg{display:grid;place-items:center;color:var(--ink-4)}
+.uzum-pick{width:22px;height:22px;flex:0 0 22px;border-radius:7px;border:1.5px solid var(--line-strong);
+  background:transparent;display:grid;place-items:center;color:transparent;cursor:pointer;transition:background .15s,border-color .15s}
+.uzum-pick.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.uzum-tx{min-width:0;flex:1}
+.uzum-tx b{display:block;font-size:12.5px;line-height:1.35;color:var(--ink);
+  overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.uzum-tx span{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.uzum-stock{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink-3)}
+.uzum-stock .input{width:74px;height:34px;text-align:center}
+.uzum-done{display:flex;align-items:center;gap:8px;padding:12px 2px;color:var(--ink)}
+.uzum-done svg{color:var(--pos,#0E8A4F)}
+.uzum-done b{font-size:14px;letter-spacing:-.01em}
+.mt12{margin-top:12px}
+
 </style>
 </head>
 <body>
@@ -18198,8 +18261,8 @@ const ROLES = [
 const STORE_ROLE_IDS = ["owner", "manager", "operator", "cashier", "warehouse"];
 /* Har rol uchun ochiq sahifalar (Do'kon egasi — hammasi) */
 const ROLE_PAGES = {
-  owner: ["dashboard", "inbox", "customers", "products", "orders", "pos", "payments", "delivery", "analytics", "growth", "market", "accountant", "ai", "connectors", "admin", "settings", "support", "more"],
-  manager: ["dashboard", "inbox", "customers", "products", "orders", "pos", "payments", "delivery", "analytics", "growth", "market", "accountant", "settings", "support", "more"],
+  owner: ["dashboard", "inbox", "customers", "aiteam", "products", "orders", "pos", "payments", "delivery", "analytics", "growth", "market", "accountant", "ai", "connectors", "admin", "settings", "support", "more"],
+  manager: ["dashboard", "inbox", "customers", "aiteam", "products", "orders", "pos", "payments", "delivery", "analytics", "growth", "market", "accountant", "settings", "support", "more"],
   operator: ["dashboard", "inbox", "customers", "orders", "products", "settings", "support", "more"],
   cashier: ["dashboard", "pos", "orders", "products", "settings", "support", "more"],
   /* omborchi pul ko'rsatkichlarini ko'rmaydi — bosh sahifasi Mahsulotlar (Ombor) */
@@ -18275,7 +18338,9 @@ const NAV = [
   { sec: "nav.main", items: [
     { id: "dashboard", icon: "dashboard", label: "nav.dashboard" },
     { id: "inbox", icon: "inbox", label: "nav.inbox" },
-    { id: "customers", icon: "users", label: "nav.customers" }
+    { id: "customers", icon: "users", label: "nav.customers" },
+    /* AI Jamoa: 4 AI-xodim va ularning tasdiqlash kutayotgan takliflari */
+    { id: "aiteam", icon: "spark", label: "nav.aiteam" }
   ] },
   { sec: "nav.catalog", items: [
     /* Mahsulotlar va Ombor — bitta bo'lim: katalog, qoldiq, rezerv va variantlar */
@@ -22230,6 +22295,8 @@ PAGES.products = function () {
         '<span class="pt-tx">' + esc(t("aia.cta")) + "</span></button>" +
       '<button class="btn btn-ghost" data-act="csv_export" title="' + esc(t("inv.export")) + '" aria-label="' + esc(t("inv.export")) + '">' +
         icon("download", 16) + '<span class="pt-tx">' + esc(t("inv.export")) + "</span></button>" +
+      '<button class="btn btn-soft" data-act="uzum_open" title="' + esc(t("uzum.btn")) + '" aria-label="' + esc(t("uzum.btn")) + '">' +
+        icon("globe", 16) + '<span class="pt-tx">' + esc(t("uzum.btn")) + "</span></button>" +
       '<button class="btn btn-primary" data-act="prod_add">' + icon("plus", 16) + esc(t("prod.add")) + "</button>" +
     "</div>"
   ) +
@@ -25119,6 +25186,7 @@ PAGES.more = function () {
     "</div>" +
     group("more-catalog", "more.group.catalog", [
       row("customers", "nav.customers", t("more.customers_d", { n: (state.customers || []).length }), "users", String((state.customers || []).length)),
+      row("aiteam", "nav.aiteam", t("more.aiteam_d"), "spark", ""),
       row("products", "nav.products", t("more.products_d", { n: state.products.length, v: variants }), "products", String(state.products.length)),
       row("pos", "nav.pos", t("more.pos_d"), "cash", ""),
       row("payments", "nav.payments", t("more.payments_d", { n: pendingPay }), "payments", pendingPay ? String(pendingPay) : "", !!pendingPay),
@@ -25139,7 +25207,7 @@ PAGES.more = function () {
 };
 
 /* ---------------- telefon: tezkor qidiruv oynasi (yuqori paneldagi 🔍) ---------------- */
-const QS_PAGES = ["customers", "products", "orders", "inbox", "payments", "delivery", "analytics", "pos", "ai", "connectors", "settings", "support"];
+const QS_PAGES = ["aiteam", "customers", "products", "orders", "inbox", "payments", "delivery", "analytics", "pos", "ai", "connectors", "settings", "support"];
 function pageIcon(id) {
   for (let i = 0; i < NAV.length; i++) {
     const it = NAV[i].items.filter((x) => x.id === id)[0];
@@ -33525,6 +33593,11 @@ function onClick(e) {
     mktAct(act, el, e);
     return;
   }
+  /* AI Jamoa + Uzum importi (Macho #68431) — o'z ishlovchisi */
+  if (act && (act.indexOf("aiteam_") === 0 || act.indexOf("uzum_") === 0) && typeof panelAct === "function") {
+    panelAct(act, el, e);
+    return;
+  }
 
   switch (act) {
     case "nav": {
@@ -38439,6 +38512,673 @@ function afterAuth() {
   bindPhone();
   if (ui.otpOpen && ui.otpState === "form") startOtpTimer();
   else if (ui.otpTimer) { clearInterval(ui.otpTimer); ui.otpTimer = null; }
+}
+
+/* ==========================================================================
+   AI JAMOA + UZUM MARKET IMPORTI  (Macho #68431, 2026-12-07)
+   ---------------------------------------------------------------------------
+   1) «AI Jamoa» — do'konning 4 AI-xodimi (Sotuvchi, Omborchi, Marketolog,
+      Tahlilchi). Takliflar serverda do'konning **haqiqiy** mahsulot, qoldiq
+      va buyurtmalaridan yasaladi (`POST /api/v1/ai-team/generate`).
+      **Hech narsa o'z-o'zidan o'zgarmaydi**: narx, chegirma, tavsif yoki post
+      faqat egasi «Qabul qilish»ni bosganda qo'llanadi
+      (`POST /api/v1/ai-team/proposals/{id}/approve`), «Rad etish» hech narsani
+      o'zgartirmaydi.
+   2) «Uzum'dan yuklash» — mahsulot havolasi (yoki bir nechta havola, yoki
+      CSV/JSON/matn) → preview (rasm, narx, variantlar) → bir bosishda
+      katalogga (`POST /api/v1/products/import-uzum`). Preview'da hech narsa
+      saqlanmaydi.
+
+   Demo rejimda ikkisi ham soxta ma'lumot ko'rsatmaydi: haqiqiy hisob kerak
+   (Macho qoidasi — demo bilan jonli ma'lumot aralashmaydi).
+   ========================================================================== */
+
+/* ---------- i18n ---------- */
+Object.assign(I18N.uz, {
+  "nav.aiteam": "AI Jamoa", "short.aiteam": "Jamoa",
+  "page.aiteam.title": "AI Jamoa", "page.aiteam.sub": "4 AI-xodim, ularning takliflari va tasdiqlash navbati",
+  "more.aiteam_d": "Takliflar va tasdiqlash navbati",
+  "aiteam.kicker": "AI-xodimlar",
+  "aiteam.agents_sub": "Har biri do'konning haqiqiy sonlarini kuzatadi",
+  "aiteam.pending": "Tasdiqlash kutayotgan takliflar",
+  "aiteam.pending_sub": "«Qabul qilish» bosilmaguncha hech narsa o'zgarmaydi",
+  "aiteam.pending_n": "{{n}} ta taklif",
+  "aiteam.generate": "Taklif tayyorlash",
+  "aiteam.generating": "Tayyorlanmoqda…",
+  "aiteam.refresh": "Yangilash",
+  "aiteam.empty_pending": "Hozircha tasdiqlash kutayotgan taklif yo'q",
+  "aiteam.empty_pending_sub": "«Taklif tayyorlash» bosilsa, xodimlar qoldiq, sotuv va narxni tekshirib yangi taklif beradi.",
+  "aiteam.history": "Ko'rib chiqilgan takliflar",
+  "aiteam.approve": "Qabul qilish",
+  "aiteam.reject": "Rad etish",
+  "aiteam.owner_only": "Qarorni faqat do'kon egasi qabul qiladi",
+  "aiteam.approved_one": "Taklif bajarildi",
+  "aiteam.rejected_one": "Taklif rad etildi",
+  "aiteam.gen_done": "{{n}} ta yangi taklif tayyorlandi",
+  "aiteam.gen_none": "Yangi taklif yo'q — hammasi ko'rib chiqilgan",
+  "aiteam.err": "Takliflarni yuklab bo'lmadi",
+  "aiteam.act.price": "Narx tuzatishi",
+  "aiteam.act.discount": "Chegirma",
+  "aiteam.act.post": "Post qoralamasi",
+  "aiteam.act.restock": "Kirim ogohlantirishi",
+  "aiteam.act.desc": "Tavsif",
+  "aiteam.act.report": "Haftalik hisobot",
+  "aiteam.role.sub": "AI-xodim",
+  "aiteam.agent.metric": "{{n}} ta ochiq masala",
+  "aiteam.status.approved": "Bajarildi",
+  "aiteam.status.rejected": "Rad etildi",
+  "aiteam.need_live": "AI Jamoa haqiqiy hisobda ishlaydi",
+  "aiteam.need_live_sub": "Takliflar do'koningizning haqiqiy mahsulot va buyurtmalaridan yasaladi. Hisobingizga kiring yoki yangisini yarating.",
+  "aiteam.price_from_to": "{{old}} → {{new}}",
+  "aiteam.no_data": "Ma'lumot yo'q",
+
+  "uzum.btn": "Uzum'dan yuklash",
+  "uzum.title": "Uzum Market'dan yuklash",
+  "uzum.sub": "Mahsulot havolasini tashlang — nomi, narxi, rasmi, tavsifi va variantlari o'zi olinadi",
+  "uzum.url": "Mahsulot havolasi",
+  "uzum.url_ph": "https://uzum.uz/ru/product/…",
+  "uzum.multi": "Bir nechta havolani yangi satrda qo'shsangiz bo'ladi.",
+  "uzum.text": "Yoki ro'yxatni qo'lda tashlang (CSV / JSON / matn)",
+  "uzum.text_ph": "name;price;description\nPolo futbolka;45000;Paxta;5",
+  "uzum.fetch": "Tekshirish",
+  "uzum.fetching": "Uzum o'qilmoqda…",
+  "uzum.found": "{{n}} ta mahsulot topildi",
+  "uzum.confirm": "Do'konga qo'shish ({{n}})",
+  "uzum.saving": "Saqlanmoqda…",
+  "uzum.stock": "Qoldiq (har bir variantga)",
+  "uzum.stock_hint": "Uzum qoldiq bermaydi — 0 qoldirsangiz, keyin omborga kirim qilasiz.",
+  "uzum.none": "Mahsulot topilmadi",
+  "uzum.select_all": "Hammasini tanlash",
+  "uzum.saved": "{{n}} ta mahsulot qo'shildi",
+  "uzum.skipped": "{{n}} ta o'tkazib yuborildi",
+  "uzum.variants_n": "{{n}} variant",
+  "uzum.out": "Uzum'da tugagan",
+  "uzum.url_missing": "Havola yoki ro'yxat kiriting",
+  "uzum.err": "Yuklab bo'lmadi",
+  "uzum.result": "Natija",
+  "uzum.to_products": "Mahsulotlarga o'tish",
+  "uzum.close": "Yopish",
+  "uzum.need_live": "Uzum importi haqiqiy hisobda ishlaydi",
+  "uzum.need_live_sub": "Mahsulot sizning do'koningizga yoziladi. Hisobingizga kiring yoki yangisini yarating.",
+  "uzum.no_stock_note": "Qoldiq: 0 — omborga kirim qiling"
+});
+Object.assign(I18N.en, {
+  "nav.aiteam": "AI Team", "short.aiteam": "Team",
+  "page.aiteam.title": "AI Team", "page.aiteam.sub": "Four AI employees, their proposals and the approval queue",
+  "more.aiteam_d": "Proposals and the approval queue",
+  "aiteam.kicker": "AI employees",
+  "aiteam.agents_sub": "Each one watches the store's real numbers",
+  "aiteam.pending": "Waiting for your approval",
+  "aiteam.pending_sub": "Nothing changes until you press Approve",
+  "aiteam.pending_n": "{{n}} proposals",
+  "aiteam.generate": "Prepare proposals",
+  "aiteam.generating": "Preparing…",
+  "aiteam.refresh": "Refresh",
+  "aiteam.empty_pending": "Nothing is waiting for approval",
+  "aiteam.empty_pending_sub": "Press «Prepare proposals» and the team will check stock, sales and prices again.",
+  "aiteam.history": "Reviewed proposals",
+  "aiteam.approve": "Approve",
+  "aiteam.reject": "Reject",
+  "aiteam.owner_only": "Only the store owner can decide",
+  "aiteam.approved_one": "Proposal applied",
+  "aiteam.rejected_one": "Proposal rejected",
+  "aiteam.gen_done": "{{n}} new proposals prepared",
+  "aiteam.gen_none": "No new proposals — everything is reviewed",
+  "aiteam.err": "Could not load the proposals",
+  "aiteam.act.price": "Price fix",
+  "aiteam.act.discount": "Discount",
+  "aiteam.act.post": "Post draft",
+  "aiteam.act.restock": "Restock alert",
+  "aiteam.act.desc": "Description",
+  "aiteam.act.report": "Weekly report",
+  "aiteam.role.sub": "AI employee",
+  "aiteam.agent.metric": "{{n}} open items",
+  "aiteam.status.approved": "Applied",
+  "aiteam.status.rejected": "Rejected",
+  "aiteam.need_live": "AI Team works on a real account",
+  "aiteam.need_live_sub": "Proposals are built from your store's real products and orders. Sign in or create an account.",
+  "aiteam.price_from_to": "{{old}} → {{new}}",
+  "aiteam.no_data": "No data",
+
+  "uzum.btn": "Import from Uzum",
+  "uzum.title": "Import from Uzum Market",
+  "uzum.sub": "Paste a product link — name, price, photos, description and variants are read for you",
+  "uzum.url": "Product link",
+  "uzum.url_ph": "https://uzum.uz/ru/product/…",
+  "uzum.multi": "You can add several links, one per line.",
+  "uzum.text": "Or paste a list by hand (CSV / JSON / text)",
+  "uzum.text_ph": "name;price;description\nPolo shirt;45000;Cotton;5",
+  "uzum.fetch": "Check",
+  "uzum.fetching": "Reading Uzum…",
+  "uzum.found": "{{n}} products found",
+  "uzum.confirm": "Add to store ({{n}})",
+  "uzum.saving": "Saving…",
+  "uzum.stock": "Stock (per variant)",
+  "uzum.stock_hint": "Uzum does not give stock — leave 0 and receive the goods later.",
+  "uzum.none": "No products found",
+  "uzum.select_all": "Select all",
+  "uzum.saved": "{{n}} products added",
+  "uzum.skipped": "{{n}} skipped",
+  "uzum.variants_n": "{{n}} variants",
+  "uzum.out": "Out of stock on Uzum",
+  "uzum.url_missing": "Enter a link or a list",
+  "uzum.err": "Could not load",
+  "uzum.result": "Result",
+  "uzum.to_products": "Go to products",
+  "uzum.close": "Close",
+  "uzum.need_live": "Uzum import works on a real account",
+  "uzum.need_live_sub": "The products are written into your store. Sign in or create an account.",
+  "uzum.no_stock_note": "Stock: 0 — receive it in the warehouse"
+});
+Object.assign(I18N.ru, {
+  "nav.aiteam": "AI Команда", "short.aiteam": "Команда",
+  "page.aiteam.title": "AI Команда", "page.aiteam.sub": "Четыре AI-сотрудника, их предложения и очередь на подтверждение",
+  "more.aiteam_d": "Предложения и очередь подтверждения",
+  "aiteam.kicker": "AI-сотрудники",
+  "aiteam.agents_sub": "Каждый следит за реальными цифрами магазина",
+  "aiteam.pending": "Ждут вашего подтверждения",
+  "aiteam.pending_sub": "Ничего не изменится, пока вы не нажмёте «Принять»",
+  "aiteam.pending_n": "{{n}} предложений",
+  "aiteam.generate": "Подготовить предложения",
+  "aiteam.generating": "Готовим…",
+  "aiteam.refresh": "Обновить",
+  "aiteam.empty_pending": "Пока нет предложений на подтверждение",
+  "aiteam.empty_pending_sub": "Нажмите «Подготовить предложения» — команда снова проверит остатки, продажи и цены.",
+  "aiteam.history": "Рассмотренные предложения",
+  "aiteam.approve": "Принять",
+  "aiteam.reject": "Отклонить",
+  "aiteam.owner_only": "Решение принимает только владелец магазина",
+  "aiteam.approved_one": "Предложение выполнено",
+  "aiteam.rejected_one": "Предложение отклонено",
+  "aiteam.gen_done": "Подготовлено новых предложений: {{n}}",
+  "aiteam.gen_none": "Новых предложений нет — всё рассмотрено",
+  "aiteam.err": "Не удалось загрузить предложения",
+  "aiteam.act.price": "Корректировка цены",
+  "aiteam.act.discount": "Скидка",
+  "aiteam.act.post": "Черновик поста",
+  "aiteam.act.restock": "Предупреждение о закупке",
+  "aiteam.act.desc": "Описание",
+  "aiteam.act.report": "Недельный отчёт",
+  "aiteam.role.sub": "AI-сотрудник",
+  "aiteam.agent.metric": "{{n}} открытых задач",
+  "aiteam.status.approved": "Выполнено",
+  "aiteam.status.rejected": "Отклонено",
+  "aiteam.need_live": "AI Команда работает на реальном аккаунте",
+  "aiteam.need_live_sub": "Предложения строятся из реальных товаров и заказов магазина. Войдите или создайте аккаунт.",
+  "aiteam.price_from_to": "{{old}} → {{new}}",
+  "aiteam.no_data": "Нет данных",
+
+  "uzum.btn": "Импорт из Uzum",
+  "uzum.title": "Импорт из Uzum Market",
+  "uzum.sub": "Вставьте ссылку на товар — название, цена, фото, описание и варианты загрузятся сами",
+  "uzum.url": "Ссылка на товар",
+  "uzum.url_ph": "https://uzum.uz/ru/product/…",
+  "uzum.multi": "Можно добавить несколько ссылок — по одной в строке.",
+  "uzum.text": "Или вставьте список вручную (CSV / JSON / текст)",
+  "uzum.text_ph": "name;price;description\nПоло;45000;Хлопок;5",
+  "uzum.fetch": "Проверить",
+  "uzum.fetching": "Читаем Uzum…",
+  "uzum.found": "Найдено товаров: {{n}}",
+  "uzum.confirm": "Добавить в магазин ({{n}})",
+  "uzum.saving": "Сохраняем…",
+  "uzum.stock": "Остаток (на каждый вариант)",
+  "uzum.stock_hint": "Uzum не даёт остаток — оставьте 0 и оформите поставку позже.",
+  "uzum.none": "Товары не найдены",
+  "uzum.select_all": "Выбрать все",
+  "uzum.saved": "Добавлено товаров: {{n}}",
+  "uzum.skipped": "Пропущено: {{n}}",
+  "uzum.variants_n": "{{n}} вариантов",
+  "uzum.out": "Нет в наличии на Uzum",
+  "uzum.url_missing": "Введите ссылку или список",
+  "uzum.err": "Не удалось загрузить",
+  "uzum.result": "Результат",
+  "uzum.to_products": "К товарам",
+  "uzum.close": "Закрыть",
+  "uzum.need_live": "Импорт из Uzum работает на реальном аккаунте",
+  "uzum.need_live_sub": "Товары записываются в ваш магазин. Войдите или создайте аккаунт.",
+  "uzum.no_stock_note": "Остаток: 0 — оформите поставку"
+});
+
+/* ---------- AI Jamoa: meta ---------- */
+const AGENT_META = {
+  Sotuvchi: { ic: "spark", tone: "blue" },
+  Omborchi: { ic: "box", tone: "amber" },
+  Marketolog: { ic: "trend", tone: "violet" },
+  Tahlilchi: { ic: "chart", tone: "green" }
+};
+const AITEAM_TONE = {
+  blue: ["#EFF6FF", "#1D4ED8"], amber: ["#FFFBEB", "#B45309"],
+  violet: ["#F5F3FF", "#6D28D9"], green: ["#ECFDF5", "#047857"]
+};
+const AITEAM_ACTION_KEY = {
+  price_change: "aiteam.act.price", discount: "aiteam.act.discount",
+  post_draft: "aiteam.act.post", restock_alert: "aiteam.act.restock",
+  description: "aiteam.act.desc", report: "aiteam.act.report"
+};
+
+function aiteamLive() { return typeof SVX !== "undefined" && !!SVX.live && !!SVX.token; }
+function aiteamS() {
+  if (!ui.aiteam) {
+    ui.aiteam = { loading: false, loaded: false, gen: false, busy: 0, error: "", items: [], agents: [], pending: 0, canDecide: false };
+  }
+  return ui.aiteam;
+}
+/* sahifa ochilganda — bir marta serverdan (har sinxronda qayta so'ralmaydi) */
+function aiteamEnsure() {
+  const s = aiteamS();
+  if (!aiteamLive() || s.loading || s.loaded) return;
+  aiteamLoad();
+}
+function aiteamLoad(force) {
+  const s = aiteamS();
+  if (!aiteamLive()) { s.loaded = true; return; }
+  if (force) s.loaded = false;
+  s.loading = true;
+  s.error = "";
+  if (ui.page === "aiteam") render();
+  apiFetch(API_V1 + "/ai-team/proposals?limit=80", { timeout: 45000 })
+    .then(function (res) {
+      s.loading = false;
+      s.loaded = true;
+      s.items = (res && res.items) || [];
+      s.agents = (res && res.agents) || [];
+      s.pending = (res && res.pending) || 0;
+      s.canDecide = !!(res && res.can_decide);
+      if (ui.page === "aiteam") render();
+    })
+    .catch(function (e) {
+      s.loading = false;
+      s.loaded = true;
+      s.error = (e && e.message) || t("aiteam.err");
+      if (ui.page === "aiteam") render();
+    });
+}
+function aiteamDate(value) {
+  if (!value) return "";
+  const ms = typeof value === "number" ? value : Date.parse(value);
+  return ms ? fmtDate(ms) : "";
+}
+function aiteamAgentCard(agent) {
+  const meta = AGENT_META[agent.role] || { ic: "spark", tone: "blue" };
+  const tone = AITEAM_TONE[meta.tone] || AITEAM_TONE.blue;
+  return '<article class="card at-card">' +
+    '<div class="at-head"><span class="at-ic" style="' + icTone(tone[0], tone[1]) + '">' + icon(meta.ic, 17) + "</span>" +
+      "<div><b>" + esc(agent.role) + "</b><span>" + esc(t("aiteam.role.sub")) + "</span></div>" +
+      '<span class="spacer"></span>' +
+      (agent.pending ? '<span class="chip amber"><i></i>' + agent.pending + "</span>" : "") +
+    "</div>" +
+    '<p class="at-status">' + esc(agent.status || t("aiteam.no_data")) + "</p>" +
+    '<p class="at-detail">' + esc(agent.detail || "") + "</p>" +
+  "</article>";
+}
+function aiteamMoney(value) {
+  return fmtMoney(Math.round(Number(value) || 0));
+}
+function aiteamProposalBody(p) {
+  const pl = p.payload || {};
+  let extra = "";
+  if (p.action_type === "discount" || p.action_type === "price_change") {
+    extra = '<div class="aip-nums"><em>' + esc(aiteamMoney(pl.old_price)) + "</em>" +
+      icon("chevright", 12) +
+      "<b>" + esc(aiteamMoney(pl.new_price)) + "</b>" +
+      (pl.discount_percent ? '<span class="chip green">−' + esc(pl.discount_percent) + "%</span>" : "") +
+      "</div>";
+  } else if (p.action_type === "restock_alert") {
+    extra = '<div class="aip-nums"><span class="chip amber">' + esc(t("c.available")) + ": " + esc(pl.stock) + "</span>" +
+      '<span class="chip slate">+' + esc(pl.suggested_qty) + "</span></div>";
+  } else if (p.action_type === "post_draft" && pl.text) {
+    extra = '<div class="aip-post">' + esc(String(pl.text).slice(0, 320)) + "</div>";
+  } else if (p.action_type === "description" && pl.suggested_description) {
+    extra = '<div class="aip-post">' + esc(String(pl.suggested_description).slice(0, 320)) + "</div>";
+  }
+  return extra;
+}
+function aiteamProposalCard(p, decided) {
+  const meta = AGENT_META[p.agent_role] || { ic: "spark", tone: "blue" };
+  const tone = AITEAM_TONE[meta.tone] || AITEAM_TONE.blue;
+  const s = aiteamS();
+  const canDecide = s.canDecide && !decided && p.status === "pending";
+  return '<article class="aip' + (decided ? " done" : "") + '">' +
+    '<div class="aip-h">' +
+      '<span class="at-chip" style="' + icTone(tone[0], tone[1]) + '">' + icon(meta.ic, 12) + esc(p.agent_role) + "</span>" +
+      '<span class="chip slate">' + esc(t(AITEAM_ACTION_KEY[p.action_type] || "aiteam.act.desc")) + "</span>" +
+      (decided ? '<span class="chip ' + (p.status === "approved" ? "green" : "slate") + '">' + esc(t("aiteam.status." + p.status)) + "</span>" : "") +
+      '<span class="spacer"></span>' +
+      '<span class="tiny muted">' + esc(aiteamDate(p.created_at)) + "</span>" +
+    "</div>" +
+    '<b class="aip-t">' + esc(p.title) + "</b>" +
+    '<p class="aip-d">' + esc(p.description) + "</p>" +
+    aiteamProposalBody(p) +
+    (canDecide
+      ? '<div class="aip-acts">' +
+          '<button type="button" class="btn btn-primary btn-sm" data-act="aiteam_approve" data-id="' + esc(p.id) + '"' +
+            (s.busy ? " disabled" : "") + ">" + icon("check", 14) + esc(t("aiteam.approve")) + "</button>" +
+          '<button type="button" class="btn btn-ghost btn-sm" data-act="aiteam_reject" data-id="' + esc(p.id) + '"' +
+            (s.busy ? " disabled" : "") + ">" + icon("x", 14) + esc(t("aiteam.reject")) + "</button>" +
+        "</div>"
+      : "") +
+  "</article>";
+}
+
+PAGES.aiteam = function () {
+  const s = aiteamS();
+  aiteamEnsure();
+  const live = aiteamLive();
+  /* demo rejimda oldingi jonli sessiyaning raqamlari ko'rinmaydi — soxta holat yo'q */
+  if (!live) {
+    return pageHead("", "") +
+      '<div class="card mt16"><div class="card-b aiteam-gate">' +
+        '<span class="at-ic" style="' + icTone("#F5F3FF", "#6D28D9") + '">' + icon("spark", 20) + "</span>" +
+        "<b>" + esc(t("aiteam.need_live")) + "</b>" +
+        "<p>" + esc(t("aiteam.need_live_sub")) + "</p>" +
+        '<button type="button" class="btn btn-primary" data-act="auth_start">' + icon("user", 15) + esc(t("live.demo_cta")) + "</button>" +
+      "</div></div>";
+  }
+  const head = pageHead(
+    '<span class="chip ' + (s.pending ? "slate" : "slate") + '">' + icon("clock", 13) + esc(t("aiteam.pending_n", { n: s.pending })) + "</span>",
+    '<div class="pt-acts">' +
+      '<button class="btn btn-ghost" data-act="aiteam_refresh" title="' + esc(t("aiteam.refresh")) + '">' +
+        icon("refresh", 16) + '<span class="pt-tx">' + esc(t("aiteam.refresh")) + "</span></button>" +
+      '<button class="btn btn-primary" data-act="aiteam_generate"' + (s.gen ? " disabled" : "") + ">" +
+        icon("spark", 16) + esc(s.gen ? t("aiteam.generating") : t("aiteam.generate")) + "</button>" +
+    "</div>"
+  );
+
+  const pending = s.items.filter(function (p) { return p.status === "pending"; });
+  const decided = s.items.filter(function (p) { return p.status !== "pending"; }).slice(0, 20);
+  const agents = s.agents && s.agents.length
+    ? s.agents
+    : ["Sotuvchi", "Omborchi", "Marketolog", "Tahlilchi"].map(function (role) {
+        return { role: role, status: "—", detail: "", pending: 0 };
+      });
+
+  return head +
+    (s.error ? '<div class="del-warn mt16">' + icon("alert", 16) + "<span>" + esc(s.error) + "</span></div>" : "") +
+    '<div class="card mt16"><div class="card-h"><div><h2>' + esc(t("aiteam.kicker")) + "</h2><p>" + esc(t("aiteam.agents_sub")) + "</p></div>" +
+      '<div class="spacer"></div>' + (s.loading ? '<span class="chip slate">' + esc(t("aiteam.generating")) + "</span>" : "") + "</div>" +
+      '<div class="card-b"><div class="aiteam-grid">' + agents.map(aiteamAgentCard).join("") + "</div></div></div>" +
+
+    '<div class="card mt16"><div class="card-h"><div><h2>' + esc(t("aiteam.pending")) + "</h2><p>" + esc(t("aiteam.pending_sub")) + "</p></div>" +
+      '<div class="spacer"></div><span class="chip ' + (pending.length ? "amber" : "slate") + '">' + pending.length + "</span></div>" +
+      '<div class="card-b">' +
+        (pending.length
+          ? '<div class="aip-list">' + pending.map(function (p) { return aiteamProposalCard(p, false); }).join("") + "</div>"
+          : '<div class="empty">' + esc(t("aiteam.empty_pending")) + "<p class=\"tiny muted\">" + esc(t("aiteam.empty_pending_sub")) + "</p></div>") +
+      "</div></div>" +
+
+    (decided.length
+      ? '<div class="card mt16"><div class="card-h"><div><h2>' + esc(t("aiteam.history")) + "</h2></div></div>" +
+          '<div class="card-b"><div class="aip-list">' + decided.map(function (p) { return aiteamProposalCard(p, true); }).join("") + "</div></div></div>"
+      : "") +
+    (!s.canDecide && !s.loading
+      ? '<div class="set-note mt16">' + icon("lock", 12) + esc(t("aiteam.owner_only")) + "</div>"
+      : "");
+};
+
+async function aiteamGenerate() {
+  const s = aiteamS();
+  if (!aiteamLive() || s.gen) return;
+  s.gen = true;
+  s.error = "";
+  render();
+  try {
+    const res = await apiFetch(API_V1 + "/ai-team/generate", { method: "POST", body: {}, timeout: 60000 });
+    s.gen = false;
+    s.loaded = false;
+    await aiteamLoad(true);
+    const n = (res && res.created) || 0;
+    toast(n ? t("aiteam.gen_done", { n: n }) : t("aiteam.gen_none"), n ? "ok" : "warn", true);
+  } catch (e) {
+    s.gen = false;
+    s.error = (e && e.message) || t("aiteam.err");
+    render();
+    toast(s.error, "err", true);
+  }
+}
+
+async function aiteamDecide(id, action) {
+  const s = aiteamS();
+  if (!aiteamLive() || s.busy) return;
+  s.busy = Number(id) || 1;
+  render();
+  try {
+    const res = await apiFetch(API_V1 + "/ai-team/proposals/" + encodeURIComponent(id) + "/" + action, {
+      method: "POST", body: {}, timeout: 45000
+    });
+    s.busy = 0;
+    s.loaded = false;
+    await aiteamLoad(true);
+    const applied = (res && res.applied) || {};
+    let msg = action === "approve" ? t("aiteam.approved_one") : t("aiteam.rejected_one");
+    if (action === "approve" && applied.new_price) {
+      msg += " · " + fmtMoney(applied.old_price) + " → " + fmtMoney(applied.new_price);
+      /* narx o'zgardi — katalog keyingi ochilishda yangi narx bilan ko'rinadi */
+      svxLoadData({ render: false });
+    }
+    if (action === "approve" && applied.note && applied.reason === "no_channel") msg += " · " + applied.note;
+    toast(msg, "ok", true);
+  } catch (e) {
+    s.busy = 0;
+    s.loaded = false;
+    await aiteamLoad(true);
+    toast((e && e.message) || t("aiteam.err"), "err", true);
+  }
+}
+
+/* ==========================================================================
+   UZUM IMPORT OYNASI
+   ========================================================================== */
+function uzumS() {
+  if (!ui.uzum) {
+    ui.uzum = { items: [], sel: {}, errors: [], busy: false, saving: false, error: "", note: "", result: null };
+  }
+  return ui.uzum;
+}
+function uzumSelected() {
+  const s = uzumS();
+  return s.items.filter(function (_, i) { return s.sel[i] !== false; });
+}
+function uzumPayloadItem(item) {
+  return {
+    name: String(item.name || "").slice(0, 200),
+    price: Number(item.price) || 0,
+    description: item.description || "",
+    category: item.category || "other",
+    images: (item.images || []).slice(0, 6),
+    source_url: item.source_url || "",
+    uzum_id: item.uzum_id || "",
+    variants: (item.variants || []).map(function (v) {
+      const attrs = Object.assign({}, v.attributes || {});
+      if (v.uzum_sku) attrs.uzum_sku = v.uzum_sku;
+      return {
+        name: v.name || "Standart",
+        price: v.price == null ? null : Number(v.price),
+        stock_qty: 0,
+        attributes: attrs
+      };
+    })
+  };
+}
+function uzumRow(item, index, picked) {
+  const imgs = item.images || [];
+  const n = (item.variants || []).length;
+  const out = item.in_stock === false;
+  return '<div class="uzum-row">' +
+    '<button type="button" class="uzum-pick' + (picked ? " on" : "") + '" data-act="uzum_pick" data-i="' + index + '"' +
+      ' aria-pressed="' + (picked ? "true" : "false") + '" aria-label="' + esc(item.name) + '">' + icon("check", 13) + "</button>" +
+    (imgs[0]
+      ? '<img src="' + esc(imgs[0]) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
+      : '<span class="uzum-noimg">' + icon("image", 18) + "</span>") +
+    '<span class="uzum-tx"><b>' + esc(item.name) + "</b>" +
+      "<span>" + fmtMoney(item.price) +
+        (n ? " · " + esc(t("uzum.variants_n", { n: n })) : "") +
+        (out ? " · " + esc(t("uzum.out")) : "") +
+      "</span>" +
+    "</span>" +
+  "</div>";
+}
+function uzumModal() {
+  const s = uzumS();
+  const picked = uzumSelected().length;
+  const head = '<div class="modal-h"><div><h3>' + esc(t("uzum.title")) + "</h3><p>" + esc(t("uzum.sub")) + "</p></div>" +
+    '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("uzum.close")) + '">' + icon("x", 18) + "</button></div>";
+
+  if (s.result) {
+    const created = s.result.created || [];
+    const skipped = s.result.skipped || [];
+    return '<div class="modal wide" role="dialog" aria-modal="true">' + head +
+      '<div class="modal-b">' +
+        '<div class="uzum-done">' + icon("check", 18) + "<b>" + esc(t("uzum.saved", { n: created.length })) + "</b></div>" +
+        (created.length
+          ? '<div class="uzum-list">' + created.map(function (row) {
+              return '<div class="uzum-row"><span class="uzum-tx"><b>' + esc(row.name) + "</b><span>" +
+                fmtMoney(row.price) + " · " + esc(row.product_code || "") + "</span></span></div>";
+            }).join("") + "</div>"
+          : "") +
+        (skipped.length
+          ? '<div class="uzum-sub mt12">' + esc(t("uzum.skipped", { n: skipped.length })) + "</div>" +
+            '<div class="uzum-list">' + skipped.map(function (row) {
+              return '<div class="uzum-row"><span class="uzum-tx"><b>' + esc(row.name) + "</b><span>" + esc(row.message) + "</span></span></div>";
+            }).join("") + "</div>"
+          : "") +
+      "</div>" +
+      '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("uzum.close")) + "</button>" +
+        '<button class="btn btn-primary" data-act="uzum_to_products">' + icon("products", 15) + esc(t("uzum.to_products")) + "</button></div></div>";
+  }
+
+  return '<div class="modal wide" role="dialog" aria-modal="true">' + head +
+    '<div class="modal-b">' +
+      '<label class="field"><span>' + esc(t("uzum.url")) + "</span>" +
+        '<input class="input" id="uzum-url" inputmode="url" autocomplete="off" value="' + esc(s.keepUrl || "") + '" placeholder="' + esc(t("uzum.url_ph")) + '"></label>' +
+      '<div class="tiny muted uzum-hint">' + icon("link", 12) + esc(t("uzum.multi")) + "</div>" +
+      '<label class="field"><span>' + esc(t("uzum.text")) + "</span>" +
+        '<textarea class="input" id="uzum-text" rows="3" spellcheck="false" placeholder="' + esc(t("uzum.text_ph")) + '">' + esc(s.keepText || "") + "</textarea></label>" +
+      (s.error ? '<div class="del-warn">' + icon("alert", 15) + "<span>" + esc(s.error) + "</span></div>" : "") +
+      (s.errors && s.errors.length
+        ? '<div class="uzum-sub">' + icon("alert", 12) + " " + esc(s.errors.map(function (e) { return e.message; }).slice(0, 3).join(" · ")) + "</div>"
+        : "") +
+      (s.items.length
+        ? '<div class="uzum-sub mt12"><b>' + esc(t("uzum.found", { n: s.items.length })) + "</b>" +
+            '<span class="spacer"></span>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-act="uzum_all">' + esc(t("uzum.select_all")) + "</button></div>" +
+          '<div class="uzum-list">' + s.items.map(function (item, i) { return uzumRow(item, i, s.sel[i] !== false); }).join("") + "</div>"
+        : "") +
+    "</div>" +
+    '<div class="modal-f">' +
+      '<label class="uzum-stock"><span>' + esc(t("uzum.stock")) + "</span>" +
+        '<input class="input" id="uzum-stock" type="number" min="0" step="1" value="0"></label>' +
+      '<span class="spacer"></span>' +
+      (s.items.length
+        ? '<button class="btn btn-primary" data-act="uzum_confirm"' + (s.saving || !picked ? " disabled" : "") + ">" +
+            icon("upload", 15) + esc(s.saving ? t("uzum.saving") : t("uzum.confirm", { n: picked })) + "</button>"
+        : '<button class="btn btn-primary" data-act="uzum_fetch"' + (s.busy ? " disabled" : "") + ">" +
+            icon("search", 15) + esc(s.busy ? t("uzum.fetching") : t("uzum.fetch")) + "</button>") +
+    "</div></div>";
+}
+function uzumGateModal() {
+  return '<div class="modal" role="dialog" aria-modal="true">' +
+    '<div class="modal-h"><div><h3>' + esc(t("uzum.need_live")) + "</h3></div>" +
+      '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("uzum.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b"><p class="aip-d">' + esc(t("uzum.need_live_sub")) + "</p></div>" +
+    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("uzum.close")) + "</button>" +
+      '<button class="btn btn-primary" data-act="auth_start">' + icon("user", 15) + esc(t("live.demo_cta")) + "</button></div></div>";
+}
+async function uzumFetch() {
+  const s = uzumS();
+  if (s.busy) return;
+  const urlEl = document.getElementById("uzum-url");
+  const textEl = document.getElementById("uzum-text");
+  const url = String((urlEl && urlEl.value) || "").trim();
+  const text = String((textEl && textEl.value) || "").trim();
+  s.keepUrl = url;
+  s.keepText = text;
+  if (!url && !text) { s.error = t("uzum.url_missing"); refreshModal(uzumModal()); return; }
+  s.busy = true;
+  s.error = "";
+  s.errors = [];
+  refreshModal(uzumModal());
+  try {
+    const body = {};
+    if (url) body.url = url;
+    if (text) body.text = text;
+    const res = await apiFetch(API_V1 + "/products/import-uzum", { method: "POST", body: body, timeout: 120000 });
+    s.busy = false;
+    s.items = (res && res.items) || [];
+    s.errors = (res && res.errors) || [];
+    s.sel = {};
+    s.items.forEach(function (_, i) { s.sel[i] = true; });
+    if (!s.items.length) s.error = t("uzum.none");
+  } catch (e) {
+    s.busy = false;
+    s.error = (e && e.message) || t("uzum.err");
+    if (e && e.details && e.details.errors) s.errors = e.details.errors;
+  }
+  refreshModal(uzumModal());
+}
+async function uzumConfirm() {
+  const s = uzumS();
+  if (s.saving) return;
+  const chosen = uzumSelected();
+  if (!chosen.length) return;
+  const stockEl = document.getElementById("uzum-stock");
+  const stock = Math.max(0, Math.round(Number((stockEl && stockEl.value) || 0)));
+  s.saving = true;
+  s.error = "";
+  refreshModal(uzumModal());
+  try {
+    const res = await apiFetch(API_V1 + "/products/import-uzum", {
+      method: "POST",
+      body: { items: chosen.map(uzumPayloadItem), confirm: true, stock_qty: stock },
+      timeout: 180000
+    });
+    s.saving = false;
+    s.result = { created: (res && res.created) || [], skipped: (res && res.skipped) || [] };
+    /* katalog orqada yangilanadi: yangi mahsulotlar Omborda darhol ko'rinadi */
+    svxLoadData({ render: false });
+  } catch (e) {
+    s.saving = false;
+    s.error = (e && e.message) || t("uzum.err");
+  }
+  refreshModal(uzumModal());
+}
+
+/* bitta ishlovchi: data-act="aiteam_*" va "uzum_*" */
+function panelAct(act, el, e) {
+  if (act === "aiteam_refresh") { aiteamLoad(true); return; }
+  if (act === "aiteam_generate") { e.preventDefault(); aiteamGenerate(); return; }
+  if (act === "aiteam_approve") { e.preventDefault(); aiteamDecide(el.getAttribute("data-id"), "approve"); return; }
+  if (act === "aiteam_reject") { e.preventDefault(); aiteamDecide(el.getAttribute("data-id"), "reject"); return; }
+  if (act === "uzum_open") {
+    e.preventDefault();
+    if (!aiteamLive()) { openModal(uzumGateModal()); return; }
+    ui.uzum = { items: [], sel: {}, errors: [], busy: false, saving: false, error: "", note: "", result: null };
+    openModal(uzumModal());
+    return;
+  }
+  if (act === "uzum_fetch") { e.preventDefault(); uzumFetch(); return; }
+  if (act === "uzum_confirm") { e.preventDefault(); uzumConfirm(); return; }
+  if (act === "uzum_pick") {
+    e.preventDefault();
+    const s = uzumS();
+    const i = Number(el.getAttribute("data-i"));
+    s.sel[i] = s.sel[i] === false;
+    refreshModal(uzumModal());
+    return;
+  }
+  if (act === "uzum_all") {
+    e.preventDefault();
+    const s = uzumS();
+    const anyOff = s.items.some(function (_, i) { return s.sel[i] === false; });
+    s.items.forEach(function (_, i) { s.sel[i] = anyOff; });
+    refreshModal(uzumModal());
+    return;
+  }
+  if (act === "uzum_to_products") {
+    e.preventDefault();
+    closeModal();
+    go("products");
+    return;
+  }
 }
 
 </script>
