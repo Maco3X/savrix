@@ -3004,6 +3004,16 @@ html[data-mode="dark"] #v-home .hdr,html[data-mode="dark"] #v-prof .hdr,html[dat
   background:rgba(16,16,17,.66);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
 }
 
+/* ---------------- Macho #68674 / #68694: gorizontal 2-qatorli bo'limlar ----------------
+   «Barchasi» va boshqa shelf'lar chap cheti — jami 15px (ota konteynerdagi
+   ortiqcha padding ham hisobga olinib, `!important` bilan qotiriladi). */
+#grid, .hcar, #home-secs .hcar, #v-home .grid, #v-cat .grid, .grid.hgrid{
+  padding-left:15px !important;
+  scroll-padding-left:15px !important;
+}
+@media (max-width:380px){
+  #grid, .hcar, #home-secs .hcar, #v-home .grid, #v-cat .grid, .grid.hgrid{padding-left:15px !important}
+}
 /* ---------------- kichik ekran tweaklari ---------------- */
 @media (max-width:360px){
   .lt{font-size:29px}
@@ -9367,7 +9377,7 @@ function renderStorePage(){
   }
   const items = pg.items || [];
   h += items.length
-    ? '<div class="grid" style="padding:2px 14px 26px">' + items.map(storeProductCard).join("") + '</div>'
+    ? '<div class="grid" style="padding:2px 15px 26px">' + items.map(storeProductCard).join("") + '</div>'
     : '<div class="empty"><span class="e">' + IC.bag + '</span><b>' + esc(t("cat.empty")) + '</b>' +
       (owner ? '<div style="margin-top:10px">' + esc(t("store.emptyOwner")) + '</div>' : '') + '</div>';
   /* Shikoyat — kamtarona, sahifaning eng pastida (banner ustida emas) */
