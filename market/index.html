@@ -1385,6 +1385,61 @@ html.tg-fs .sheet::before{opacity:0}
   background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border-top:1px solid rgba(15,17,21,.06);flex-shrink:0;
 }
+/* ---- 2026-12-07 (Macho #68464): menejer, mahsulot kartochkalari, chiplar, baho ---- */
+#sh-ai .ai-head{flex:1;min-width:0;gap:7px}
+#sh-ai .sh-head{gap:8px}
+#sh-ai .ai-head-av{width:32px;height:32px;flex:0 0 32px}
+#sh-ai .ai-title{font-size:14px;line-height:18px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sh-ai .ai-sub{font-size:11px;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-mgr{
+  display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border-radius:999px;
+  background:var(--card);border:.5px solid var(--sep);font-size:11.5px;font-weight:600;color:var(--text);
+  white-space:nowrap;flex:0 0 auto;box-shadow:0 1px 4px rgba(15,17,21,.06);
+}
+.ai-mgr:active{background:var(--fill)}
+.ai-mgr svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 14px}
+.ai-mgr span{max-width:118px;overflow:hidden;text-overflow:ellipsis}
+.ai-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 14px 8px;flex:0 0 auto;scrollbar-width:none;
+  background:transparent;-webkit-overflow-scrolling:touch}
+.ai-chips::-webkit-scrollbar{display:none}
+.ai-chip{flex:0 0 auto;height:34px;padding:0 15px;border-radius:999px;background:var(--card);
+  border:.5px solid var(--sep);font-size:13px;font-weight:500;color:var(--text);
+  box-shadow:0 1px 5px rgba(15,17,21,.07)}
+.ai-chip:active{background:var(--fill);transform:scale(.97)}
+/* AI javobidagi mahsulot kartochkalari: rasm · nom · narx · «Savatga» */
+.ai-items{display:flex;flex-direction:column;gap:8px;padding:2px 0 2px}
+.ai-pc{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:8px;
+  box-shadow:0 2px 10px rgba(15,17,21,.06);max-width:100%}
+.ai-pc-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left}
+.ai-pc-main img,.ai-pc-ph{width:54px;height:54px;flex:0 0 54px;border-radius:10px;object-fit:cover;background:var(--fill2)}
+.ai-pc-tx{min-width:0;display:flex;flex-direction:column;gap:3px}
+.ai-pc-tx b{font-size:13px;font-weight:600;line-height:1.28;color:var(--text);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ai-pc-pr{font-size:13px;font-weight:700;color:var(--text);letter-spacing:-.2px}
+.ai-pc-add{flex:0 0 auto;height:32px;padding:0 13px;border-radius:10px;background:var(--blue);color:#fff;
+  font-size:12.5px;font-weight:600;letter-spacing:-.1px}
+.ai-pc-add:active{background:var(--blue-d)}
+/* javob bahosi */
+.ai-fb{display:flex;align-items:center;gap:8px;padding:0 2px;margin-top:-6px;margin-bottom:2px;
+  font-size:11.5px;color:var(--text2)}
+.ai-fb span{margin-right:2px}
+.ai-fbb{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--text3);
+  background:transparent;transition:.15s}
+.ai-fbb svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ai-fbb.on{color:var(--blue);background:var(--blue-soft)}
+.ai-fbb:active{transform:scale(.92)}
+/* menejer kartasi */
+.ai-mgr-card{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:16px;padding:10px 12px;
+  box-shadow:0 2px 10px rgba(15,17,21,.06);max-width:100%}
+.ai-mgr-card .aim-av{width:36px;height:36px;flex:0 0 36px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(150deg,#AF52DE,#FF375F);color:#fff;font-size:14px;font-weight:700}
+.ai-mgr-card .aim-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ai-mgr-card .aim-tx b{font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-mgr-card .aim-tx span{font-size:11.5px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-mgr-card .aim-btn{flex:0 0 auto;height:30px;padding:0 11px;border-radius:9px;background:var(--fill);
+  color:var(--text);font-size:12px;font-weight:600;display:inline-flex;align-items:center}
+.ai-mgr-card .aim-btn.tg{background:var(--blue);color:#fff}
+.ai-mgr-card .aim-btn:active{opacity:.85}
 #sh-ai.kb-open .ai-foot{padding-bottom:10px}
 .ai-foot input{
   flex:1;min-width:0;height:42px;border-radius:21px;border:1px solid rgba(15,17,21,.08);
@@ -1715,52 +1770,66 @@ html[data-mode="dark"] .tg-top-scrim{background:rgba(0,0,0,.7)}
 .chip.on .cl{color:var(--card);font-weight:600}
 .chip.on .ci svg{stroke:var(--card)}
 
-/* ---------------- hero banner ---------------- */
+/* ---------------- hero banner (2026-12-07, Macho #68504) ----------------
+   f_01/f_03/f_05 namuna: 156px, radius 18px, chapda matn + oq «Ko'rish» pill,
+   o'ngda rasm; barmoq bilan suriladi (scroll-snap), indikator banner OSTIDA. */
+.bwrap{margin:8px 16px 2px}
 .banner{
-  margin:8px 16px 4px;border-radius:24px;height:auto;min-height:172px;padding:14px 16px 11px;
-  background:linear-gradient(135deg,#0A84FF 0%,#4E5FFF 45%,#8E44F5 100%);
-  box-shadow:0 14px 34px rgba(60,80,255,.26);overflow:hidden;
+  display:flex;align-items:stretch;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  height:156px;border-radius:18px;background:transparent;box-shadow:none;
+  padding:0;margin:0;touch-action:pan-x pan-y;color:#fff;
 }
-.banner::after{
-  background:radial-gradient(70% 90% at 92% 6%,rgba(255,255,255,.32) 0%,rgba(255,255,255,0) 62%),
-             radial-gradient(60% 80% at 4% 100%,rgba(255,214,10,.22) 0%,rgba(255,214,10,0) 70%);
+.banner::-webkit-scrollbar{display:none}
+.banner::after{display:none}
+.banner .slide{
+  position:relative;display:block;flex:0 0 100%;width:100%;height:156px;min-height:0;
+  border-radius:18px;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;
+  padding:0;justify-content:flex-start;background:linear-gradient(135deg,#0A84FF 0%,#4E5FFF 48%,#8E44F5 100%);
+  box-shadow:0 12px 28px -14px rgba(40,60,200,.55);
 }
-.banner .slide{justify-content:flex-start;padding-top:2px}
-.banner .slide.on{animation:bSlide .3s cubic-bezier(.32,.72,0,1) both}
-@keyframes bSlide{from{opacity:1;transform:translateX(10px)}to{opacity:1;transform:none}}
-/* Macho #67760: sarlavha va tugma har ikki rejimda ham qat'iy oq —
-   ko'k gradient ustida ko'k bo'lib xiralashmaydi (text-shadow bilan). */
-.banner h2{font-size:21px;line-height:25px;font-weight:800;letter-spacing:-.4px;margin-bottom:5px;max-width:88%;color:#fff;text-shadow:0 1px 3px rgba(18,26,90,.34)}
-.banner p{font-size:12px;line-height:16px;color:rgba(255,255,255,.9);margin-bottom:9px;max-width:86%;text-shadow:0 1px 2px rgba(18,26,90,.26)}
+.banner .slide.on{display:block;animation:none}
+.banner .slide.ad{background:linear-gradient(135deg,#0B1020 0%,#1B2236 55%,#3A2418 100%)}
+.banner .slide.ai{background:linear-gradient(135deg,#0B6E68 0%,#0E8E6A 52%,#0A84FF 100%)}
+.banner .bslide-img{
+  position:absolute;top:0;right:0;bottom:auto;width:57%;height:100%;object-fit:cover;
+  border-radius:0;opacity:1;box-shadow:none;
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,#000 42%);
+  mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,#000 42%);
+}
+.banner .bslide-shade{
+  position:absolute;inset:0;border-radius:18px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(6,12,28,.62) 0%,rgba(6,12,28,.34) 48%,rgba(6,12,28,0) 72%);
+}
+.banner .bslide-tx{
+  position:relative;z-index:2;height:100%;max-width:66%;padding:14px 16px;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+}
+.banner h2{
+  font-size:18px;line-height:22px;font-weight:800;letter-spacing:-.3px;margin:0 0 3px;
+  max-width:100%;color:#fff;text-shadow:0 1px 3px rgba(6,12,28,.35);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.banner p{
+  font-size:11.5px;line-height:15px;font-weight:500;color:rgba(255,255,255,.92);
+  margin:0 0 10px;max-width:100%;text-shadow:0 1px 2px rgba(6,12,28,.3);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
 .banner .bbtn{
-  background:rgba(255,255,255,.22);color:#fff;border:.5px solid rgba(255,255,255,.42);text-shadow:0 1px 2px rgba(18,26,90,.3);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  font-size:12px;font-weight:600;padding:7px 13px;border-radius:17px;box-shadow:none;
+  align-self:flex-start;background:#fff;color:#0B0B0C;border:0;border-radius:999px;
+  font-size:12.5px;font-weight:700;letter-spacing:-.1px;padding:8px 17px;box-shadow:0 6px 16px -8px rgba(0,0,0,.5);
 }
-.banner .bbtn:active{background:rgba(255,255,255,.3)}
-.banner .slide.ad .adbadge{
-  background:rgba(255,255,255,.22);color:#fff;font-size:9.5px;letter-spacing:.6px;padding:3px 9px;border-radius:999px;
+.banner .bbtn:active{transform:scale(.97);background:rgba(255,255,255,.92)}
+.banner .slide .adbadge{
+  position:absolute;top:10px;right:12px;z-index:3;margin:0;display:inline-flex;align-items:center;gap:4px;
+  background:rgba(255,255,255,.16);color:rgba(255,255,255,.9);border:.5px solid rgba(255,255,255,.22);
+  font-size:9.5px;font-weight:600;letter-spacing:.2px;padding:3px 8px;border-radius:999px;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-transform:none;
 }
-.banner img{
-  position:absolute;right:14px;bottom:12px;width:78px;height:78px;border-radius:18px;object-fit:cover;
-  opacity:1;mask-image:none;-webkit-mask-image:none;box-shadow:0 8px 20px rgba(0,0,0,.25);
-}
-/* 2026-12-06 (Macho #67364): statistika banner fonining ustida — hech qanday
-   quti/ramka/fon/blur yo'q, faqat toza oq yozuv. */
-.banner .hstats{
-  margin:10px 0 0;padding:0;border-radius:0;gap:0;
-  background:transparent;border:0;
-  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;
-}
-.banner .hstat+.hstat::before{display:none;content:none;background:none}
-.banner .hstat{justify-content:flex-start;gap:6px;padding:0}
-.banner .hstat+.hstat{padding-left:14px}
-.banner .hstat .hi svg{stroke:#fff;opacity:.95;filter:none}
-.banner .hstat b{font-size:15px;font-weight:700;letter-spacing:-.2px;color:#fff}
-.banner .hstat span{font-size:9px;font-weight:500;color:rgba(255,255,255,.78)}
-.banner .dots{margin-top:6px;justify-content:center;gap:6px}
-.banner .dots i{width:5px;height:5px;background:rgba(255,255,255,.4)}
-.banner .dots i.on{width:16px;border-radius:3px;background:#fff}
+/* indikator — banner TASHQARISIDA, 8px pastda */
+.bdots{display:flex;align-items:center;justify-content:center;gap:5px;margin:8px 0 0;height:6px}
+.bdots i{width:5px;height:5px;border-radius:50%;background:var(--fill3);transition:width .22s,background .22s}
+.bdots i.on{width:18px;height:5px;border-radius:99px;background:var(--text2)}
 
 /* ---------------- bo'lim sarlavhalari ---------------- */
 .sec{padding:0 16px}
@@ -1833,6 +1902,25 @@ html[data-mode="dark"] .fav{background:rgba(28,28,30,.72);color:#fff}
 .pline{order:2;margin-top:5px;gap:5px;padding-right:0}
 .pprice{font-size:16.5px;font-weight:700;letter-spacing:-.3px;color:var(--text)}
 .pold{font-size:11.5px;color:var(--text3)}
+/* Savatda bor mahsulot: «+» o'rnida ixcham «− 1 +» (Macho #68532) */
+.pc-act{position:absolute;right:9px;bottom:9px;z-index:4;display:flex;align-items:center}
+.pc-act .addbtn{position:static;right:auto;bottom:auto}
+.addstep{display:flex;align-items:center;height:30px;border-radius:10px;background:rgba(255,255,255,.96);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 12px -4px rgba(0,0,0,.35);
+  padding:0 2px;gap:1px}
+.addstep button{width:24px;height:24px;display:grid;place-items:center;color:var(--blue);border-radius:7px}
+.addstep button svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
+.addstep span{min-width:16px;text-align:center;font-size:12.5px;font-weight:700;color:var(--text)}
+.addstep button:active{background:var(--fill)}
+#grid .pc-act,.hcar .pc-act{right:8px;bottom:8px}
+#grid .addstep,.hcar .addstep{height:28px}
+/* Qoldig'i tugagan mahsulot (IMG_3369, Macho #68559) */
+.pcard.is-out .pimg img,.pcard.is-out .pimg .ph{filter:grayscale(1);opacity:.72}
+.pcard.is-out .pprice{color:var(--text3);text-decoration:line-through;text-decoration-thickness:1.5px}
+.pcard.is-out .pold{display:none}
+.pcard.is-out .pmeta,.pcard.is-out .pname{opacity:.72}
+.oos-band{position:absolute;left:0;right:0;bottom:0;z-index:3;height:27px;display:grid;place-items:center;
+  background:rgba(58,58,60,.9);color:#fff;font-size:10px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
 /* zaxira pill — chegirma pill bilan bir xil shakl (mahsulot kartochkasida endi
    matn sifatida emas, rasmning burchagida oq pill bo'lib chiqadi) */
 .pstock{order:4;font-size:10.5px;font-weight:600;margin-top:3px;color:var(--green)}
@@ -2136,6 +2224,12 @@ html[data-mode="dark"] .shopcard .sc-b{background:#fff;color:#0B0B0C}
 .csrow.total{font-weight:600;color:var(--text)}
 .csrow.total span{font-weight:600;color:var(--text);font-size:16px}
 .csrow.total b{font-size:18px;font-weight:700;letter-spacing:-.4px}
+.csrow.cash{border-top-style:dashed;border-top-color:var(--sep);font-size:13px;padding-top:10px;color:var(--text2)}
+.csrow.cash b{font-size:13.5px;font-weight:600;color:var(--blue);display:inline-flex;align-items:center;gap:4px}
+.csrow.cash b .cico{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cart-free-banner{margin:2px 16px 6px;background:#E6F7EC;color:#0B7A3B;border-radius:13px;padding:10px 13px;
+  font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px;line-height:1.3}
+html[data-mode="dark"] .cart-free-banner{background:rgba(48,209,88,.14);color:#30D158}
 .checkbar{flex-direction:row;align-items:center;gap:10px;padding:10px 12px}
 .checkbar.on{display:flex}
 .checkbar .cs{flex:1 1 auto;min-width:0;padding-left:4px}
@@ -2960,7 +3054,10 @@ html[data-mode="dark"] #v-home .hdr,html[data-mode="dark"] #v-prof .hdr,html[dat
     </div>
 
     <!-- hero banner: 1-slayd ichida (pastda) haqiqiy sonlar kapsulasi -->
-    <div class="banner" id="banner"></div>
+    <div class="bwrap">
+      <div class="banner" id="banner"></div>
+      <div class="bdots" id="bdots" aria-hidden="true"></div>
+    </div>
 
     <div id="home-rows"></div>
 
@@ -3328,14 +3425,19 @@ html[data-mode="dark"] #v-home .hdr,html[data-mode="dark"] #v-prof .hdr,html[dat
         <span class="ai-head-av" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9Z"/><path d="M18 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9Z"/></svg></span>
         <div style="min-width:0">
           <div class="ai-title">SAVRIX AI</div>
-          <div class="ai-sub">Savdo yordamchisi</div>
+          <div class="ai-sub" id="ai-sub" style="display:none">Savdo yordamchisi</div>
         </div>
       </div>
+      <button class="ai-mgr" id="ai-mgr" data-act="ai-manager" aria-label="Menejerni chaqirish" title="Menejerni chaqirish">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+        <span id="ai-mgr-tx">Menejerni chaqirish</span>
+      </button>
       <button class="round" data-act="ai-clear" aria-label="Tozalash" title="Suhbatni tozalash">
         <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
       </button>
     </div>
     <div class="sh-body" id="ai-body"></div>
+    <div class="ai-chips" id="ai-chips"></div>
     <div class="ai-foot">
       <div class="ai-inputwrap">
         <input id="ai-input" type="text" placeholder="Mahsulot yoki narx haqida so'rang..." autocomplete="off" />
@@ -3518,7 +3620,7 @@ const DICT = {
     "search.analyzing": "Rasm tahlil qilinmoqda…", "search.imageFail": "Rasmni tahlil qilib bo'lmadi",
     "search.minChars": "Kamida 2 harf yozing",
     "prod.title": "Mahsulot", "prod.add": "Savatga qo'shish", "prod.buy": "Hozir olish",
-    "prod.out": "Omborda yo'q", "prod.inStock": "Omborda mavjud", "prod.low": "Oz qoldi",
+    "prod.out": "Omborda yo'q", "prod.oos": "MAVJUD EMAS", "prod.inStock": "Omborda mavjud", "prod.low": "Oz qoldi",
     "prod.reviews": "{n} ta sharh", "prod.sold": "{n} ta sotilgan", "prod.color": "Rang",
     "prod.size": "O'lcham", "prod.seller": "Do'kon", "prod.orderInfo": "Buyurtma",
     "prod.orderInfoV": "Do'kon tasdiqlagach bog'lanadi",
@@ -3642,7 +3744,7 @@ const DICT = {
     "search.analyzing": "Анализируем фото…", "search.imageFail": "Не удалось распознать фото",
     "search.minChars": "Введите минимум 2 символа",
     "prod.title": "Товар", "prod.add": "В корзину", "prod.buy": "Купить сейчас",
-    "prod.out": "Нет в наличии", "prod.inStock": "В наличии", "prod.low": "Мало осталось",
+    "prod.out": "Нет в наличии", "prod.oos": "НЕТ В НАЛИЧИИ", "prod.inStock": "В наличии", "prod.low": "Мало осталось",
     "prod.reviews": "{n} отзывов", "prod.sold": "{n} продано", "prod.color": "Цвет",
     "prod.size": "Размер", "prod.seller": "Магазин", "prod.orderInfo": "Заказ",
     "prod.orderInfoV": "Магазин свяжется после подтверждения",
@@ -3766,7 +3868,7 @@ const DICT = {
     "search.analyzing": "Analyzing photo…", "search.imageFail": "Couldn't analyze the photo",
     "search.minChars": "Type at least 2 characters",
     "prod.title": "Product", "prod.add": "Add to cart", "prod.buy": "Buy now",
-    "prod.out": "Out of stock", "prod.inStock": "In stock", "prod.low": "Low stock",
+    "prod.out": "Out of stock", "prod.oos": "OUT OF STOCK", "prod.inStock": "In stock", "prod.low": "Low stock",
     "prod.reviews": "{n} reviews", "prod.sold": "{n} sold", "prod.color": "Color",
     "prod.size": "Size", "prod.seller": "Store", "prod.orderInfo": "Order",
     "prod.orderInfoV": "The store contacts you after confirming",
@@ -3854,12 +3956,26 @@ const DICT = {
 };
 /* ---- Mavzu (Ko'rinish + Ilova rangi), Savatcha, Buyurtma berish (2026-12-07) ---- */
 Object.assign(DICT.uz, {
+  "ai.manager": "Menejerni chaqirish", "ai.role": "Savdo yordamchisi",
+  "ai.hello": "Salom! Men SAVRIX AI yordamchisiman. Qanday mahsulot qidiryapsiz? Narx, chegirma yoki sovg'a bo'yicha so'rang.",
+  "ai.sugCheap": "Eng arzon mahsulotlar", "ai.sugNew": "Yangi qo'shilganlar", "ai.sugSale": "Chegirmalar",
+  "ai.addCart": "Savatga", "ai.helpful": "Javob foydali bo'ldimi?", "ai.thanksUp": "Rahmat! 👍",
+  "ai.thanksDown": "Fikringiz uchun rahmat — yaxshilaymiz",
+  "ai.call": "Qo'ng'iroq", "ai.mgrTgOnly": "Telegram orqali",
+  "ai.chipDelivery": "Yetkazib berish", "ai.chipPayment": "To'lov", "ai.chipPoints": "Keshbek",
+  "ai.qDelivery": "Yetkazib berish qanday?",
+  "ai.aDelivery": "Yetkazib berish usulini buyurtma berishda tanlaysiz: kuryer, olib ketish, taksi yoki pochta. Aniq narx va muddatni do'kon buyurtmani tasdiqlaganda aytadi.",
+  "ai.qPayment": "To'lov usullari qanday?",
+  "ai.aPayment": "To'lov usullari: naqd, Click, Payme, Uzum, karta yoki o'tkazma. Buyurtmadan so'ng do'kon tasdiqlash uchun qo'ng'iroq qiladi.",
+  "ai.qPoints": "Keshbek qanday ishlaydi?",
+  "ai.aPoints": "Har 1 000 so'mlik xaridga 1 Ball beriladi, 100 Ball = 1 000 so'm. Ballarni Profil → Ballarim bo'limida ko'rasiz.",
   "theme.title": "Mavzu", "theme.appearance": "Ko'rinish", "theme.light": "Yorug'", "theme.dark": "Tungi", "theme.auto": "Tizim",
   "theme.accent": "Ilova rangi",
   "theme.accentNote": "Tanlangan rang butun ilovaga qo'llanadi — darhol saqlanadi.",
   "theme.note": "Tizim — qurilmaning kunduzgi/tungi rejimiga ergashadi.",
   "cart.title": "Savatcha", "cart.edit": "Tahrirlash", "cart.done": "Tayyor",
   "cart.checkoutBtn": "Buyurtma berish",
+  "cart.freeBanner": "Yetkazib berish bepul!", "cart.cashback": "Keshbek qaytadi", "cart.points": "+{n} ball",
   "cart.itemsN": "Mahsulotlar", "cart.pcs": "{n} dona",
   "cart.sumItems": "Mahsulotlar ({n})", "cart.sumDelivery": "Yetkazish",
   "cart.free": "Bepul", "cart.sumTotal": "Jami",
@@ -3869,12 +3985,26 @@ Object.assign(DICT.uz, {
   "co.sItems": "Buyurtma tarkibi", "co.savedAddr": "Saqlangan manzillar"
 });
 Object.assign(DICT.ru, {
+  "ai.manager": "Вызвать менеджера", "ai.role": "Торговый помощник",
+  "ai.hello": "Здравствуйте! Я SAVRIX AI. Что ищете? Спросите о цене, скидках или подарке.",
+  "ai.sugCheap": "Самые дешёвые", "ai.sugNew": "Новинки", "ai.sugSale": "Скидки",
+  "ai.addCart": "В корзину", "ai.helpful": "Ответ был полезен?", "ai.thanksUp": "Спасибо! 👍",
+  "ai.thanksDown": "Спасибо за отзыв — станет лучше",
+  "ai.call": "Позвонить", "ai.mgrTgOnly": "Через Telegram",
+  "ai.chipDelivery": "Доставка", "ai.chipPayment": "Оплата", "ai.chipPoints": "Кешбэк",
+  "ai.qDelivery": "Как работает доставка?",
+  "ai.aDelivery": "Способ доставки выбираете при оформлении: курьер, самовывоз, такси или почта. Точную цену и срок магазин сообщит при подтверждении заказа.",
+  "ai.qPayment": "Какие способы оплаты?",
+  "ai.aPayment": "Способы оплаты: наличные, Click, Payme, Uzum, карта или перевод. После заказа магазин позвонит для подтверждения.",
+  "ai.qPoints": "Как работает кешбэк?",
+  "ai.aPoints": "За каждые 1 000 сум покупки — 1 балл, 100 баллов = 1 000 сум. Баллы — в разделе Профиль → Мои баллы.",
   "theme.title": "Оформление", "theme.appearance": "Оформление", "theme.light": "Светлая", "theme.dark": "Тёмная", "theme.auto": "Системная",
   "theme.accent": "Цвет приложения",
   "theme.accentNote": "Выбранный цвет применяется ко всему приложению — сохраняется сразу.",
   "theme.note": "Системная — следует за дневным/ночным режимом устройства.",
   "cart.title": "Корзина", "cart.edit": "Изменить", "cart.done": "Готово",
   "cart.checkoutBtn": "Оформить заказ",
+  "cart.freeBanner": "Доставка бесплатно!", "cart.cashback": "Вернётся кешбэк", "cart.points": "+{n} баллов",
   "cart.itemsN": "Товары", "cart.pcs": "{n} шт",
   "cart.sumItems": "Товары ({n})", "cart.sumDelivery": "Доставка",
   "cart.free": "Бесплатно", "cart.sumTotal": "Итого",
@@ -3884,12 +4014,26 @@ Object.assign(DICT.ru, {
   "co.sItems": "Состав заказа", "co.savedAddr": "Сохранённые адреса"
 });
 Object.assign(DICT.en, {
+  "ai.manager": "Call a manager", "ai.role": "Shopping assistant",
+  "ai.hello": "Hi! I am SAVRIX AI. What are you looking for? Ask about price, discounts or a gift.",
+  "ai.sugCheap": "Cheapest items", "ai.sugNew": "New arrivals", "ai.sugSale": "On sale",
+  "ai.addCart": "Add to cart", "ai.helpful": "Was this helpful?", "ai.thanksUp": "Thanks! 👍",
+  "ai.thanksDown": "Thanks for the feedback — we will improve",
+  "ai.call": "Call", "ai.mgrTgOnly": "Via Telegram",
+  "ai.chipDelivery": "Delivery", "ai.chipPayment": "Payment", "ai.chipPoints": "Cashback",
+  "ai.qDelivery": "How does delivery work?",
+  "ai.aDelivery": "You choose the delivery method at checkout: courier, pickup, taxi or post. The store confirms the exact price and time when it approves the order.",
+  "ai.qPayment": "What payment methods are there?",
+  "ai.aPayment": "Payment methods: cash, Click, Payme, Uzum, card or bank transfer. The store calls to confirm your order after checkout.",
+  "ai.qPoints": "How does cashback work?",
+  "ai.aPoints": "1 point for every 1 000 UZS spent, 100 points = 1 000 UZS. See your points in Profile → My points.",
   "theme.title": "Appearance", "theme.appearance": "Appearance", "theme.light": "Light", "theme.dark": "Dark", "theme.auto": "System",
   "theme.accent": "App colour",
   "theme.accentNote": "The chosen colour applies across the app — saved instantly.",
   "theme.note": "System follows your device's light/dark setting.",
   "cart.title": "Cart", "cart.edit": "Edit", "cart.done": "Done",
   "cart.checkoutBtn": "Checkout",
+  "cart.freeBanner": "Free delivery!", "cart.cashback": "Cashback back", "cart.points": "+{n} points",
   "cart.itemsN": "Products", "cart.pcs": "{n} items",
   "cart.sumItems": "Products ({n})", "cart.sumDelivery": "Delivery",
   "cart.free": "Free", "cart.sumTotal": "Total",
@@ -4425,6 +4569,32 @@ function saveRecent(){ lsSet("savrix_market_recent", S.recent.slice(0, 10)); }
 function cartQty(){ return S.cart.reduce((s, i) => s + (Number(i.qty) || 0), 0); }
 function cartItem(key){ return S.cart.find(i => i.key === key) || null; }
 function itemKey(slug, pid, vid){ return slug + "~" + pid + "~" + (vid == null ? 0 : vid); }
+/* Savatdagi mahsulot kartochkasi holati (Macho #68532): savatda bo'lsa + o'rniga «− 1 +» */
+function cartLinesFor(slug, pid){
+  return S.cart.filter(i => i.slug === String(slug) && String(i.pid) === String(pid));
+}
+function cartQtyFor(slug, pid){
+  return cartLinesFor(slug, pid).reduce((s, i) => s + (Number(i.qty) || 0), 0);
+}
+function cardActionHTML(slug, pid, ref){
+  const q = cartQtyFor(slug, pid);
+  const key = cartLinesFor(slug, pid)[0];
+  if (q > 0 && key){
+    return '<span class="addstep">' +
+      '<button type="button" data-dec="' + esc(key.key) + '" aria-label="−"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>' +
+      '<span>' + q + '</span>' +
+      '<button type="button" data-inc="' + esc(key.key) + '" aria-label="+"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>' +
+    '</span>';
+  }
+  return '<button class="addbtn" data-add="' + esc(ref) + '" aria-label="' + esc(t("prod.add")) + '">' + IC.plus + '</button>';
+}
+function syncCardSteppers(){
+  document.querySelectorAll("[data-card]").forEach(el => {
+    const ref = el.getAttribute("data-card") || "";
+    const parts = ref.split("~");
+    el.innerHTML = cardActionHTML(parts[0], parts[1], ref);
+  });
+}
 
 function addToCart(p, variant, qty){
   if (!p) return false;
@@ -4454,6 +4624,7 @@ function addToCart(p, variant, qty){
   }
   saveCart();
   updateBadges();
+  syncCardSteppers();
   if (S.view === "cart") renderCart();
   return true;
 }
@@ -4846,20 +5017,32 @@ function renderChips(){
   ).join("");
   box.innerHTML = h;
 }
+function bannerArt(){
+  /* banner o'ng tomonidagi rasm — eng yangi mahsulot suratlari (reklama slaydlari o'z suratini oladi) */
+  const imgs = [];
+  (S.all || []).forEach(p => { if (p.image && imgs.indexOf(p.image) < 0) imgs.push(p.image); });
+  return imgs;
+}
 function renderBanner(){
   const box = $("banner");
   if (!box) return;
+  const art = bannerArt();
+  const slide = (cls, h2, sub, btn, img, extra) =>
+    '<div class="slide ' + cls + '">' +
+      (img ? '<img class="bslide-img" src="' + esc(img) + '" alt="" onerror="this.remove()">' : '') +
+      '<span class="bslide-shade"></span>' +
+      (extra || '') +
+      '<div class="bslide-tx"><h2>' + esc(h2) + '</h2><p>' + esc(sub) + '</p>' + btn + '</div>' +
+    '</div>';
   const slides = [
-    '<div class="slide on">' +
-      '<h2>' + esc(t("home.heroTitle")) + '</h2>' +
-      '<p>' + esc(t("home.heroSub")) + '</p>' +
-      '<button class="bbtn" data-act="scroll-grid">' + esc(t("home.heroBtn")) + ' ›</button>' +
-    '</div>',
-    '<div class="slide">' +
-      '<h2>' + esc(t("home.aiTitle")) + '</h2>' +
-      '<p>' + esc(t("home.heroSub2")) + '</p>' +
-      '<button class="bbtn" data-act="image"><span style="display:inline-flex;width:15px;height:15px;margin-right:5px;vertical-align:-2px">' + IC.camera + '</span>' + esc(t("home.aiBtn")) + '</button>' +
-    '</div>'
+    slide("hero",
+      t("home.heroTitle"), t("home.heroSub"),
+      '<button class="bbtn" data-act="scroll-grid">' + esc(t("home.heroBtn")) + '</button>',
+      art[0] || ""),
+    slide("ai",
+      t("home.aiTitle"), t("home.heroSub2"),
+      '<button class="bbtn" data-act="image">' + esc(t("home.aiBtn")) + '</button>',
+      art[1] || art[0] || "")
   ];
   /* reklama slaydlari — faqat **Biznes** tarifidagi do'konlar, narxsiz (Macho #65282) */
   const seen = {};
@@ -4868,77 +5051,83 @@ function renderBanner(){
     if (String(st.plan || "") !== "business") return;
     if (!st.slug || seen[st.slug] || !p.image) return;
     seen[st.slug] = 1;
-    slides.push('<div class="slide ad">' +
-      '<img src="' + esc(p.image) + '" alt="" onerror="this.remove()">' +
-      '<span class="adbadge"><span style="display:inline-flex;width:12px;height:12px;margin-right:5px;vertical-align:-2px">' + IC.sparkle + '</span>' + esc(t("home.bizPartner")) + '</span>' +
-      '<h2>' + esc(tiny(st.name || p.name, 32)) + '</h2>' +
-      '<p>' + esc(tiny(p.name, 42)) + '</p>' +
-      '<button class="bbtn" data-open="' + esc(st.slug + "~" + p.id) + '">' + esc(t("home.view")) + ' ›</button>' +
-    '</div>');
+    slides.push(slide("ad",
+      tiny(st.name || p.name, 32), tiny(p.name, 42),
+      '<button class="bbtn" data-open="' + esc(st.slug + "~" + p.id) + '">' + esc(t("home.view")) + '</button>',
+      p.image,
+      '<span class="adbadge">' + esc(t("home.bizPartner")) + '</span>'));
   });
-  box.innerHTML = slides.join("") +
-    '<div class="hstats" id="hstats" aria-live="polite"></div>' +
-    '<div class="dots">' + slides.map((_, i) => '<i class="' + (i === 0 ? "on" : "") + '" data-bdot="' + i + '"></i>').join("") + '</div>';
-  startBanner();
+  box.innerHTML = slides.join("");
+  $("bdots").innerHTML = slides.map((_, i) => '<i class="' + (i === 0 ? "on" : "") + '"></i>').join("");
+  box.dataset.slide = "0";
+  try { box.scrollLeft = 0; } catch(e){}
   initBannerSwipe();
-  renderHeroStats();
+  startBanner();
 }
 let bannerTimer = 0;
-/* Banner: barmoq bilan o'ngga-chapga surish (Macho #67133) — reklama slaydlari ham. */
-function bannerGoTo(idx){
+let bannerTouchAt = 0;
+function setBannerDots(i){
+  const dots = $("bdots");
+  if (!dots) return;
+  dots.querySelectorAll("i").forEach((d, k) => d.classList.toggle("on", k === i));
+}
+function bannerCount(){
+  const box = $("banner");
+  return box ? box.querySelectorAll(".slide").length : 0;
+}
+function bannerIndex(){
+  const box = $("banner");
+  if (!box) return 0;
+  const w = box.clientWidth || 1;
+  const n = bannerCount();
+  return Math.max(0, Math.min(n - 1, Math.round(box.scrollLeft / w)));
+}
+function bannerGoTo(idx, smooth){
   const box = $("banner");
   if (!box) return;
-  const slides = box.querySelectorAll(".slide");
-  if (slides.length < 2) return;
-  const i = ((idx % slides.length) + slides.length) % slides.length;
-  slides.forEach((sl, k) => sl.classList.toggle("on", k === i));
-  box.querySelectorAll(".dots i").forEach((d, k) => d.classList.toggle("on", k === i));
+  const n = bannerCount();
+  if (!n) return;
+  const i = ((idx % n) + n) % n;
+  const w = box.clientWidth || 1;
+  try { box.scrollTo({ left: i * w, behavior: smooth === false ? "auto" : "smooth" }); }
+  catch(e){ box.scrollLeft = i * w; }
   box.dataset.slide = String(i);
+  setBannerDots(i);
   startBanner();
 }
+/* Banner: barmoq bilan surish — brauzerning o'z scroll-snap'i (Macho #68504).
+   JS faqat indikatorni yangilaydi va avtomatik aylanishni boshqaradi. */
 function initBannerSwipe(){
   const box = $("banner");
   if (!box || box.dataset.swipe) return;
   box.dataset.swipe = "1";
-  box.style.touchAction = "pan-y";
-  let x0 = null, y0 = 0, moved = false;
-  box.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button !== 0) return; x0 = e.clientX; y0 = e.clientY; moved = false; }, { passive: true });
-  box.addEventListener("pointermove", e => {
-    if (x0 == null) return;
-    if (Math.abs(e.clientX - x0) > 8 && Math.abs(e.clientX - x0) > Math.abs(e.clientY - y0)) moved = true;
+  let raf = 0;
+  box.addEventListener("scroll", () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => { raf = 0; setBannerDots(bannerIndex()); });
   }, { passive: true });
-  const end = e => {
-    if (x0 == null) return;
-    const dx = (e.clientX || 0) - x0;
-    const dy = Math.abs((e.clientY || 0) - y0);
-    x0 = null;
-    if (Math.abs(dx) < 40 || dy > 60) return;
-    const cur = Number(box.dataset.slide || 0);
-    bannerGoTo(cur + (dx < 0 ? 1 : -1));
-    haptic("light");
-  };
-  box.addEventListener("pointerup", end);
-  box.addEventListener("pointercancel", () => { x0 = null; });
-  box.addEventListener("click", e => {
-    if (moved){ moved = false; e.preventDefault(); e.stopPropagation(); }
-  }, true);
-  box.querySelectorAll(".dots i").forEach(d => {
-    d.style.pointerEvents = "auto";
-    d.addEventListener("click", () => bannerGoTo(Number(d.getAttribute("data-bdot") || 0)));
-  });
+  const touch = () => { bannerTouchAt = Date.now(); };
+  box.addEventListener("pointerdown", touch, { passive: true });
+  box.addEventListener("touchstart", touch, { passive: true });
+  box.addEventListener("wheel", touch, { passive: true });
+  const dots = $("bdots");
+  if (dots){
+    dots.addEventListener("click", e => {
+      const list = Array.prototype.slice.call(dots.children);
+      const i = list.indexOf(e.target);
+      if (i >= 0){ bannerGoTo(i); haptic("light"); }
+    });
+  }
 }
 function startBanner(){
   clearInterval(bannerTimer);
-  const slides = $("banner").querySelectorAll(".slide");
-  if (slides.length < 2) return;
-  let i = Math.max(0, Number($("banner").dataset.slide || 0));
+  const box = $("banner");
+  if (!box) return;
+  if (bannerCount() < 2) return;
   bannerTimer = setInterval(() => {
-    if (!document.body.contains(slides[0])){ clearInterval(bannerTimer); return; }
-    slides[i].classList.remove("on");
-    i = (i + 1) % slides.length;
-    slides[i].classList.add("on");
-    $("banner").dataset.slide = String(i);
-    $("banner").querySelectorAll(".dots i").forEach((d, k) => d.classList.toggle("on", k === i));
+    if (!document.body.contains(box)){ clearInterval(bannerTimer); return; }
+    if (Date.now() - bannerTouchAt < 6000) return;   /* foydalanuvchi endi surgan */
+    bannerGoTo(bannerIndex() + 1);
   }, 5200);
 }
 function renderQuickBar(){
@@ -5034,18 +5223,21 @@ function gridCardHTML(p){
   const d = discountPct(p);
   const key = p.store.slug + "~" + p.id;
   const fav = isFav(p.store.slug, p.id);
-  const stockTxt = p.availability === "out" ? t("prod.out") : (p.availability === "low" ? t("prod.low") : "");
+  const oos = p.availability === "out" || p.available === false;
+  const stockTxt = oos ? "" : (p.availability === "low" ? t("prod.low") : "");
   /* IMG_3351: rasmning chap tepa burchagida bitta oq pill — chegirma bo'lsa -22%,
-     bo'lmasa zaxira holati (Oz qoldi / Omborda yo'q). */
-  const pill = d
+     bo'lmasa zaxira holati (Oz qoldi). Qoldig'i tugagan mahsulotda (IMG_3369)
+     rasm oq-qora, pastda «MAVJUD EMAS» tasmasi — pill yuqorida takrorlanmaydi. */
+  const pill = oos ? "" : (d
     ? '<span class="disc">-' + d + '%</span>'
-    : (stockTxt ? '<span class="pstock ' + (p.availability === "out" ? "out" : "low") + '">' + esc(stockTxt) + '</span>' : '');
-  return '<article class="pcard" data-open="' + esc(key) + '">' +
+    : (stockTxt ? '<span class="pstock low">' + esc(stockTxt) + '</span>' : ''));
+  return '<article class="pcard' + (oos ? " is-out" : "") + '" data-open="' + esc(key) + '">' +
     '<div class="pimg">' + imgTag(p.image) +
       pill +
       '<button class="fav' + (fav ? " on" : "") + '" data-favbtn="' + esc(key) + '" aria-label="' + esc(t("prof.fav")) + '">' +
         '<svg viewBox="0 0 24 24"><path d="M20.6 13.4 12 22l-8.6-8.6a4.9 4.9 0 0 1 6.9-6.9l1.7 1.7 1.7-1.7a4.9 4.9 0 0 1 6.9 6.9Z"/></svg></button>' +
-      '<button class="addbtn" data-add="' + esc(key) + '" aria-label="' + esc(t("prod.add")) + '">' + IC.plus + '</button>' +
+      (oos ? '<span class="oos-band">' + esc(t("prod.oos")) + '</span>'
+           : '<span class="pc-act" data-card="' + esc(key) + '">' + cardActionHTML(p.store.slug, p.id, key) + '</span>') +
     '</div>' +
     '<div class="pinfo">' +
       '<div class="pname">' + esc(p.name) + '</div>' +
@@ -5681,7 +5873,9 @@ function renderCart(){
       return;
     }
     const q = cartQty();
-    let h = '<div class="cart-sub"><b>' + esc(t("cart.itemsN")) + '</b><span>· ' + esc(t("cart.pcs", { n: q })) + '</span></div>';
+    const pts = Math.floor(cartTotal() / 1000);
+    let h = '<div class="cart-free-banner"><span class="cfb-em">🎉</span>' + esc(t("cart.freeBanner")) + '</div>';
+    h += '<div class="cart-sub"><b>' + esc(t("cart.itemsN")) + '</b><span>· ' + esc(t("cart.pcs", { n: q })) + '</span></div>';
     h += '<div class="citems">' + S.cart.map(i => {
       const p = findP(i.slug, i.pid);
       const avail = p ? p.availability : i.availability;
@@ -5709,10 +5903,12 @@ function renderCart(){
       '<div class="csrow"><span>' + esc(t("cart.sumItems", { n: q })) + '</span><b>' + esc(money(cartTotal(), "UZS")) + '</b></div>' +
       '<div class="csrow"><span>' + esc(t("cart.sumDelivery")) + '</span><b class="free">' + esc(t("cart.free")) + '</b></div>' +
       '<div class="csrow total"><span>' + esc(t("cart.sumTotal")) + '</span><b>' + esc(money(cartTotal(), "UZS")) + '</b></div>' +
+      (pts > 0 ? '<div class="csrow cash"><span>' + esc(t("cart.cashback")) + '</span><b>' + IC.sparkle.replace("<svg", "<svg class=\"cico\"") + esc(t("cart.points", { n: num(pts) })) + '</b></div>' : '') +
     '</div>';
     h += '<div class="cart-note">' + esc(t("cart.serverCheck")) + '</div>';
     if (S.cartEdit) h += '<div class="cart-note" style="color:var(--text3)">' + esc(t("cart.editHint")) + '</div>';
     body.innerHTML = h;
+    syncCardSteppers();
     return;
   }
   bar.classList.remove("on");
@@ -7547,6 +7743,7 @@ function handleAction(act, el){
       break;
     case "notif-go": openNotifications("all"); break;
     case "ai-send": sendAiChat(); break;
+    case "ai-manager": aiManager(); break;
     case "ai-clear":
       S.aiChat = [];
       lsSet("savrix_ai_chat", []);
@@ -7983,6 +8180,24 @@ document.addEventListener("click", function(e){
     if (p && addToCart(p)) haptic();
     return;
   }
+  const aiAdd = el.closest("[data-aiadd]");
+  if (aiAdd){
+    e.preventDefault();
+    aiAddToCart(aiAdd.getAttribute("data-aiadd"));
+    return;
+  }
+  const aiFb = el.closest("[data-ai-fb]");
+  if (aiFb){
+    e.preventDefault();
+    aiFeedback(Number(aiFb.getAttribute("data-i")), aiFb.getAttribute("data-ai-fb"));
+    return;
+  }
+  const aiTopicEl = el.closest("[data-ai-topic]");
+  if (aiTopicEl){
+    e.preventDefault();
+    aiTopic(aiTopicEl.getAttribute("data-ai-topic"));
+    return;
+  }
   const ordEl = el.closest("[data-order]");
   if (ordEl){ openOrderTracking(ordEl.getAttribute("data-order")); return; }
   const prodedit = el.closest("[data-prodedit]");
@@ -8222,28 +8437,137 @@ if (window.visualViewport){
   window.visualViewport.addEventListener("scroll", syncAiViewport);
 }
 
+/* ---- AI chat: menejer, mahsulot kartochkalari, tezkor chiplar, baho ---- */
+const AI_TOPICS = {
+  delivery: { label: "ai.chipDelivery", q: "ai.qDelivery", a: "ai.aDelivery" },
+  payment: { label: "ai.chipPayment", q: "ai.qPayment", a: "ai.aPayment" },
+  points: { label: "ai.chipPoints", q: "ai.qPoints", a: "ai.aPoints" }
+};
+function renderAiChips(){
+  const box = $("ai-chips");
+  if (box){
+    box.innerHTML = Object.keys(AI_TOPICS).map(k =>
+      '<button type="button" class="ai-chip" data-ai-topic="' + k + '">' + esc(t(AI_TOPICS[k].label)) + '</button>').join("");
+  }
+  const mgr = $("ai-mgr-tx");
+  if (mgr) mgr.textContent = t("ai.manager");
+  const sub = $("ai-sub");
+  if (sub) sub.textContent = t("ai.role");
+}
+function saveAiChat(){
+  if (S.aiChat.length > 30) S.aiChat = S.aiChat.slice(-30);
+  lsSet("savrix_ai_chat", S.aiChat);
+}
+/* Menejer: do'kon konteksti bo'lsa — uning telefon/Telegram'i, bo'lmasa SAVRIX boti */
+function aiStoreContext(){
+  try{
+    if (ST.page && ST.page.store) return ST.page.store;
+    if (S.cur && S.cur.store) return S.cur.store;
+  }catch(e){}
+  return null;
+}
+function aiManager(){
+  const st = aiStoreContext();
+  let tg = "https://t.me/Savrixuzbot";
+  if (st && Array.isArray(st.bio_links)){
+    st.bio_links.forEach(l => { if (tg.indexOf("Savrixuzbot") > -1 && /t\.me|telegram/i.test(String(l.url || ""))) tg = l.url; });
+  }
+  S.aiChat.push({
+    role: "m",
+    text: st ? (st.name || st.slug) : "SAVRIX",
+    phone: st ? String(st.phone || "") : "",
+    tg: tg
+  });
+  saveAiChat();
+  renderAiChat();
+  haptic();
+}
+function aiTopic(key){
+  if (aiBusy) return;
+  const topic = AI_TOPICS[key];
+  if (!topic) return;
+  S.aiChat.push({ role: "u", text: t(topic.q) });
+  aiBusy = true;
+  saveAiChat();
+  renderAiChat();
+  setTimeout(() => {
+    S.aiChat.push({ role: "b", text: t(topic.a) });
+    aiBusy = false;
+    saveAiChat();
+    renderAiChat();
+    haptic("ok");
+  }, 450);
+}
+function aiFeedback(i, v){
+  const m = S.aiChat[i];
+  if (!m || m.role !== "b") return;
+  m.fb = (m.fb === v) ? "" : v;
+  saveAiChat();
+  renderAiChat();
+  if (m.fb) toast(m.fb === "up" ? t("ai.thanksUp") : t("ai.thanksDown"));
+}
+async function aiAddToCart(ref){
+  const parts = String(ref || "").split("~");
+  const slug = parts[0], pid = parts[1];
+  if (!slug || !pid) return;
+  let p = findP(slug, pid);
+  if (!p){
+    try{
+      p = await api("/public/stores/" + encodeURIComponent(slug) + "/products/" + encodeURIComponent(pid));
+      addIndex(p);
+    }catch(e){ toast(t("common.retry")); return; }
+  }
+  if (addToCart(p)) haptic("ok");
+}
+const AI_THUMB_UP = '<svg viewBox="0 0 24 24"><path d="M7 20V9.5l4.2-6.2a1.2 1.2 0 0 1 2.1.6l.4 3.4h4.3a2 2 0 0 1 2 2.3l-1 6.3a3 3 0 0 1-3 2.5H7Z"/><path d="M7 9.5H4.5a1 1 0 0 0-1 1V19a1 1 0 0 0 1 1H7"/></svg>';
+const AI_THUMB_DOWN = '<svg viewBox="0 0 24 24"><path d="M17 4v10.5l-4.2 6.2a1.2 1.2 0 0 1-2.1-.6l-.4-3.4H6a2 2 0 0 1-2-2.3l1-6.3a3 3 0 0 1 3-2.5h9Z"/><path d="M17 14.5h2.5a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H17"/></svg>';
+
 function renderAiChat(){
   const body = $("ai-body");
   if (!body) return;
+  renderAiChips();
   let h = '<div class="ai-chat">';
   if (!S.aiChat.length){
-    h += '<div class="ai-msg b">Salom! Men SAVRIX AI yordamchisiman. Qanday mahsulot qidiryapsiz? Narx, chegirma yoki sovg\'a bo\'yicha so\'rang.</div>';
+    h += '<div class="ai-msg b">' + esc(t("ai.hello")) + '</div>';
     h += '<div class="ai-sugs">' +
-      '<button class="ai-sug" data-ai-sug="Eng arzon mahsulotlar">Eng arzon mahsulotlar</button>' +
-      '<button class="ai-sug" data-ai-sug="Yangi qo\'shilgan mahsulotlar">Yangi qo\'shilganlar</button>' +
-      '<button class="ai-sug" data-ai-sug="Chegirmadagi mahsulotlar">Chegirmalar</button>' +
+      '<button class="ai-sug" data-ai-sug="Eng arzon mahsulotlar">' + esc(t("ai.sugCheap")) + '</button>' +
+      '<button class="ai-sug" data-ai-sug="Yangi qo\'shilgan mahsulotlar">' + esc(t("ai.sugNew")) + '</button>' +
+      '<button class="ai-sug" data-ai-sug="Chegirmadagi mahsulotlar">' + esc(t("ai.sugSale")) + '</button>' +
     '</div>';
   }else{
-    S.aiChat.forEach(m => {
+    S.aiChat.forEach((m, idx) => {
+      if (m.role === "m"){
+        const tel = String(m.phone || "").replace(/[^\d+]/g, "");
+        h += '<div class="ai-mgr-card">' +
+          '<span class="aim-av">' + esc(initials(m.text || "S")) + '</span>' +
+          '<span class="aim-tx"><b>' + esc(m.text) + '</b>' +
+            '<span>' + (tel ? esc(m.phone) : esc(t("ai.mgrTgOnly"))) + '</span></span>' +
+          (tel ? '<a class="aim-btn" href="tel:' + esc(tel) + '">' + esc(t("ai.call")) + '</a>' : '') +
+          '<a class="aim-btn tg" href="' + esc(m.tg || "https://t.me/Savrixuzbot") + '" target="_blank" rel="noopener noreferrer">Telegram</a>' +
+        '</div>';
+        return;
+      }
       h += '<div class="ai-msg ' + (m.role === "u" ? "u" : "b") + '">' + esc(m.text) + '</div>';
       if (m.items && m.items.length){
-        h += '<div class="ai-items">' + m.items.slice(0, 8).map(p => {
-          const img = p.image || ((p.images && p.images[0]) || "");
-          return '<button class="ai-it" data-open="' + esc(p.store ? p.store.slug : (p.store_slug || "")) + '~' + esc(p.id) + '">' +
-            (img ? '<img src="' + esc(img) + '" alt="">' : '<div style="height:100px;background:var(--fill2)"></div>') +
-            '<div class="in"><div class="nm">' + esc(p.name) + '</div>' +
-            '<div class="pr">' + (p.price ? num(p.price) + ' so\'m' : esc(t("common.negotiable"))) + '</div></div></button>';
+        h += '<div class="ai-items">' + m.items.slice(0, 8).map(pr => {
+          const img = pr.image || ((pr.images && pr.images[0]) || "");
+          const slug = pr.store ? pr.store.slug : (pr.store_slug || "");
+          const ref = esc(slug) + "~" + esc(pr.id);
+          return '<div class="ai-pc">' +
+            '<button type="button" class="ai-pc-main" data-open="' + ref + '">' +
+              (img ? '<img src="' + esc(img) + '" alt="">' : '<span class="ai-pc-ph"></span>') +
+              '<span class="ai-pc-tx"><b>' + esc(pr.name) + '</b>' +
+                '<span class="ai-pc-pr">' + (Number(pr.price) > 0 ? esc(money(pr.price, pr.currency)) : esc(t("common.negotiable"))) + '</span></span>' +
+            '</button>' +
+            '<button type="button" class="ai-pc-add" data-aiadd="' + ref + '">' + esc(t("ai.addCart")) + '</button>' +
+          '</div>';
         }).join("") + '</div>';
+      }
+      if (m.role === "b"){
+        h += '<div class="ai-fb"><span>' + esc(t("ai.helpful")) + '</span>' +
+          '<button type="button" class="ai-fbb' + (m.fb === "up" ? " on" : "") + '" data-ai-fb="up" data-i="' + idx + '" aria-label="Foydali">' + AI_THUMB_UP + '</button>' +
+          '<button type="button" class="ai-fbb down' + (m.fb === "down" ? " on" : "") + '" data-ai-fb="down" data-i="' + idx + '" aria-label="Foydali emas">' + AI_THUMB_DOWN + '</button>' +
+        '</div>';
       }
     });
   }
@@ -8940,18 +9264,20 @@ async function openStore(slug){
 function storeProductCard(p){
   const d = discountPct(p);
   const key = (p.store && p.store.slug ? p.store.slug : ST.slug) + "~" + p.id;
-  const stockTxt = p.availability === "out" ? t("prod.out") : (p.availability === "low" ? t("prod.low") : "");
+  const oos = p.availability === "out" || p.available === false;
+  const stockTxt = oos ? "" : (p.availability === "low" ? t("prod.low") : "");
   const owner = !!(ST.page && ST.page.viewer && ST.page.viewer.is_owner);
-  const pill = d
+  const pill = oos ? "" : (d
     ? '<span class="disc">-' + d + '%</span>'
-    : (stockTxt ? '<span class="pstock ' + (p.availability === "out" ? "out" : "low") + '">' + esc(stockTxt) + '</span>' : '');
-  return '<article class="pcard" data-open="' + esc(key) + '">' +
+    : (stockTxt ? '<span class="pstock low">' + esc(stockTxt) + '</span>' : ''));
+  return '<article class="pcard' + (oos ? " is-out" : "") + '" data-open="' + esc(key) + '">' +
     '<div class="pimg">' + imgTag(p.image) +
       pill +
       (owner ? '<button class="pedit" data-prodedit="' + esc(String(p.id)) + '" aria-label="' + esc(t("store.editProduct")) + '">' + IC.pencil + '</button>' : '') +
       '<button class="fav' + (isFav(p.store ? p.store.slug : ST.slug, p.id) ? " on" : "") + '" data-favbtn="' + esc(key) + '" aria-label="' + esc(t("prof.fav")) + '">' +
         '<svg viewBox="0 0 24 24"><path d="M20.6 13.4 12 22l-8.6-8.6a4.9 4.9 0 0 1 6.9-6.9l1.7 1.7 1.7-1.7a4.9 4.9 0 0 1 6.9 6.9Z"/></svg></button>' +
-      (owner ? '' : '<button class="addbtn" data-add="' + esc(key) + '" aria-label="' + esc(t("prod.add")) + '">' + IC.plus + '</button>') +
+      (oos ? '<span class="oos-band">' + esc(t("prod.oos")) + '</span>'
+           : (owner ? '' : '<span class="pc-act" data-card="' + esc(key) + '">' + cardActionHTML(p.store ? p.store.slug : ST.slug, p.id, key) + '</span>')) +
     '</div>' +
     '<div class="pinfo">' +
       '<div class="pname">' + esc(p.name) + '</div>' +
