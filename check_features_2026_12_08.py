@@ -113,8 +113,8 @@ with sync_playwright() as pw:
     p.click('[data-act="voice_open"]')
     p.wait_for_timeout(900)
     check("Ovoz: ovoz oynasi ochildi", p.locator("#voice-pane").count() == 1)
-    state = p.evaluate("() => (voiceState().status || '') + '|' + (document.getElementById('voice-hint')||{}).textContent")
-    check("Ovoz: brauzer rejimi holati", "listening" in state or "Tingla" in state, state)
+    state = p.evaluate("() => ({mode: VOICE_BR_MODE, br: !!VOICE_BR, hint: (document.getElementById('voice-hint')||{}).textContent})")
+    check("Ovoz: brauzer rejimi yoqildi", bool(state.get("mode")), state)
     shot(p, "83-voice-browser-390.png")
 
     # 390px ko'rinish

@@ -12858,6 +12858,7 @@ Object.assign(I18N.uz, {
   "voice.br_hint": "Mikrofonni bosing va gapiring — javobni ovozda eshitib, yana bosib gapirasiz.",
   "voice.br_unsupported": "Bu brauzer mikrofon bilan yozishni qo'llab-quvvatlamaydi. Quyidagi maydonga yozib yuboring — javobni baribir ovozda o'qib beraman.",
   "voice.br_free": "Javob brauzerdagi bepul ovoz bilan o'qiladi.",
+  "voice.br_text_hint": "Yozib yuboring — javobni ovoz bilan o'qib beraman.",
   "voice.br_no_speech": "Ovoz eshitilmadi — mikrofonni bosib qayta gapiring.",
   "ai.sales.title": "Savdo strategiyasi (Prompt)",
   "ai.sales.sub": "Boshqa AI'dan olgan ssenariyingizni shu yerga qo'ying — SAVRIX AI sotuvchisi shunga qarab gaplashadi.",
@@ -12990,6 +12991,7 @@ Object.assign(I18N.en, {
   "voice.br_hint": "Tap the mic and speak — hear the answer, then tap again to keep talking.",
   "voice.br_unsupported": "This browser cannot record from the microphone. Type below — I will still read the answer aloud.",
   "voice.br_free": "The answer is read with the browser's free voice.",
+  "voice.br_text_hint": "Type it below — I will read the answer aloud.",
   "voice.br_no_speech": "Nothing was heard — tap the mic and speak again.",
   "ai.sales.title": "Sales strategy (Prompt)",
   "ai.sales.sub": "Paste a scenario you got from another AI here — the SAVRIX AI seller will follow it.",
@@ -13122,6 +13124,7 @@ Object.assign(I18N.ru, {
   "voice.br_hint": "Нажмите микрофон и говорите — услышите ответ, затем нажмите снова.",
   "voice.br_unsupported": "Этот браузер не умеет записывать с микрофона. Напишите ниже — ответ всё равно прочитаю вслух.",
   "voice.br_free": "Ответ читается бесплатным голосом браузера.",
+  "voice.br_text_hint": "Напишите ниже — ответ прочитаю вслух.",
   "voice.br_no_speech": "Ничего не слышно — нажмите микрофон и скажите снова.",
   "ai.sales.title": "Стратегия продаж (Prompt)",
   "ai.sales.sub": "Вставьте сценарий, полученный от другого AI — AI-продавец SAVRIX будет говорить по нему.",
@@ -25708,8 +25711,8 @@ function shipRegionsCard() {
   const count = chosen.length;
   return '<div class="card mt16 ship-regions-card">' +
     '<div class="card-h"><div><h2>' + icon("truck", 15) + " " + esc(t("set.ship_title")) + '</h2><p>' + esc(t("set.ship_sub")) + "</p></div>" +
-      '<div class="spacer"></div><span class="chip ' + (count ? "green" : "slate") + '"><i></i>' +
-        esc(count ? t("set.ship_count", { n: count }) : t("set.ship_all")) + "</span></div>" +
+      '<div class="spacer"></div><span class="chip ' + (count ? "green" : "slate") + '" id="ship-chip"><i></i>' +
+        '<span id="ship-chip-tx">' + esc(count ? t("set.ship_count", { n: count }) : t("set.ship_all")) + "</span></span></div>" +
     '<div class="card-b">' +
       '<div class="ship-grid">' +
         UZ_REGIONS.map((region, i) =>
@@ -28503,7 +28506,10 @@ function chClaimErrText(err) {
 
 function chClaimModalHTML() {
   const c = CH_CLAIM;
-  const channel = ((document.getElementById("ch-input") || {}).value || c.channel || "").trim();
+  /* modal ichidagi maydon qiymati ustuvor — xatodan keyin yozilgan manzil yo'qolmasin */
+  const modalInput = document.getElementById("ch-code-channel");
+  const pageInput = document.getElementById("ch-input");
+  const channel = ((modalInput && modalInput.value) || (pageInput && pageInput.value) || c.channel || "").trim();
   const codeBox = c.code
     ? '<div class="ch-code"><b id="ch-code">' + esc(c.code) + '</b>' +
       '<button type="button" class="btn btn-soft btn-sm" data-act="eco_ch_copy" data-copy="' + esc(c.code) + '">' + icon("copy", 13) + esc(t("ch.code.copy")) + "</button></div>"
@@ -28546,6 +28552,7 @@ async function chSetupConfirm() {
   const input = document.getElementById("ch-code-channel");
   const channel = ((input && input.value) || CH_CLAIM.channel || "").trim();
   if (!channel) { toast(t("ch.need_link"), "warn"); return; }
+  CH_CLAIM.channel = channel;
   CH_CLAIM.busy = true;
   CH_CLAIM.err = "";
   refreshModal(chClaimModalHTML());
@@ -37165,6 +37172,16 @@ function onClick(e) {
 function onChange(e) {
   const el = e.target;
   const act = el.getAttribute && el.getAttribute("data-act");
+  /* Yetkazib berish hududlari: chip darhol yangilanadi (Macho #70725) — sahifa
+     qayta chizilmaydi, shuning uchun tanlangan son o'sha joyda ko'rinadi. */
+  if (el && el.classList && el.classList.contains("ship-cb")) {
+    const n = document.querySelectorAll(".ship-cb:checked").length;
+    const chip = document.getElementById("ship-chip");
+    const tx = document.getElementById("ship-chip-tx");
+    if (tx) tx.textContent = n ? t("set.ship_count", { n: n }) : t("set.ship_all");
+    if (chip) chip.className = "chip " + (n ? "green" : "slate");
+    return;
+  }
   /* kassa skaneri: rasmdan o'qish fayli */
   if (e.target && e.target.id === "pos-scan-file" && e.target.files && e.target.files[0]) {
     posScanFile(e.target.files[0]);
@@ -39502,6 +39519,8 @@ const VOICE_WATCHDOG_MS = 15000;
 let VOICE_RT = null;
 /*: brauzer ovozi (Web Speech API) — serverdagi kalit kerak emas, 0 so'm */
 let VOICE_BR = null;
+/*: brauzer ovoz rejimi tanlangan (mikrofon ruxsati bo'lmasa ham matn ishlaydi) */
+let VOICE_BR_MODE = false;
 const VOICE_BR_LANGS = { uz: "uz-UZ", ru: "ru-RU", en: "en-US" };
 /*: model ovozi chiqadigan `<audio>` — iOS uni birinchi bosish ichida ko'rishi shart */
 let VOICE_OUT = null;
@@ -39567,9 +39586,9 @@ async function voiceBrowserAsk(text) {
   const st = VOICE_BR;
   const v = voiceState();
   const said = String(text || "").trim();
-  if (!st || !said) return;
-  st.busy = true;
-  try { st.rec.stop(); } catch (e) { /* jim */ }
+  if (!said) return;
+  if (st) st.busy = true;
+  try { if (st) st.rec.stop(); } catch (e) { /* jim */ }
   v.line = "";
   voiceMsgAdd("user", said);
   voiceSet("thinking", "");
@@ -39581,26 +39600,33 @@ async function voiceBrowserAsk(text) {
     const out = await aiGenerate(turns, aiSystemPrompt());
     reply = String((out && out.text) || "").trim();
   } catch (e) {
-    st.busy = false;
+    if (st) st.busy = false;
     voiceFail((e && e.code) || "net", (e && e.message) || t("voice.err"));
     return;
   }
   if (!reply) reply = t("voice.err");
   voiceMsgAdd("assistant", reply);
   voiceSet("speaking");
-  st.busy = false;
+  if (st) st.busy = false;
   voiceBrowserSpeak(reply, function () {
-    if (VOICE_BR !== st || st.closed) return;
+    if (VOICE_BR !== st || (st && st.closed)) {
+      if (!st && VOICE_BR_MODE) voiceSet("idle", v.notice);
+      return;
+    }
     if (v.status === "speaking") voiceSet("listening");
     try { st.rec.start(); } catch (e) { /* allaqachon tinglayapti */ }
   });
 }
 
 function voiceBrowserStart() {
-  if (VOICE_RT) return;
-  if (VOICE_BR) return;
+  if (VOICE_RT || VOICE_BR) return;
+  VOICE_BR_MODE = true;
   const Ctor = voiceBrowserCtor();
-  if (!Ctor) { voiceFail("unsupported", t("voice.br_unsupported")); return; }
+  if (!Ctor) {
+    /* mikrofon umuman yo'q: yozib yuborish mumkin — javob ovozda o'qiladi */
+    voiceSet("idle", t("voice.br_unsupported"));
+    return;
+  }
   const v = voiceState();
   v.msgs = [];
   v.line = "";
@@ -39608,7 +39634,7 @@ function voiceBrowserStart() {
   v.code = "";
   v.lat = "";
   let rec;
-  try { rec = new Ctor(); } catch (e) { voiceFail("unsupported", t("voice.br_unsupported")); return; }
+  try { rec = new Ctor(); } catch (e) { voiceSet("idle", t("voice.br_unsupported")); return; }
   rec.lang = voiceBrowserLang();
   rec.continuous = true;
   rec.interimResults = true;
@@ -39646,8 +39672,11 @@ function voiceBrowserStart() {
       return;
     }
     if (code === "not-allowed" || code === "service-not-allowed") {
-      voiceBrowserStop(true);
-      voiceFail("mic_denied", t("voice.mic_denied"));
+      /* mikrofon ruxsati yo'q — rejim qoladi: yozib yuborilsa javob ovozda o'qiladi */
+      st.closed = true;
+      try { st.rec.onend = null; st.rec.abort(); } catch (err) { /* jim */ }
+      VOICE_BR = null;
+      voiceSet("idle", t("voice.mic_denied") + " " + t("voice.br_text_hint"));
     }
     /* «aborted» — o'zimiz to'xtatganmiz, xato emas */
   };
@@ -39661,7 +39690,7 @@ function voiceBrowserStart() {
     rec.start();
   } catch (e) {
     VOICE_BR = null;
-    voiceFail("unsupported", t("voice.br_unsupported"));
+    voiceSet("idle", t("voice.br_unsupported"));
     return;
   }
   voiceSet("listening", t("voice.br_free"));
@@ -39671,6 +39700,7 @@ function voiceBrowserStart() {
 function voiceBrowserStop(silent) {
   const st = VOICE_BR;
   VOICE_BR = null;
+  VOICE_BR_MODE = false;
   try { if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel(); } catch (e) { /* jim */ }
   if (st) {
     st.closed = true;
@@ -39788,8 +39818,9 @@ function voiceStateText(v) {
 
 function voiceHintText(v) {
   if (!v) v = voiceState();
-  if (VOICE_BR) {
+  if (VOICE_BR || VOICE_BR_MODE) {
     if (v.muted) return t("voice.muted");
+    if (!VOICE_BR) return t("voice.br_text_hint");
     return v.status === "listening" ? t("voice.br_hint") : t("voice.tap_end");
   }
   if (!VOICE_RT) return v.status === "error" ? "" : t("voice.hint");
@@ -39930,7 +39961,7 @@ function voiceFail(code, fallback) {
 /* ---------- sessiya: ochish -------------------------------------------- */
 async function voiceStart() {
   const v = voiceState();
-  if (VOICE_RT || VOICE_BR) return;
+  if (VOICE_RT || VOICE_BR || VOICE_BR_MODE) return;
   if (!voiceLive()) { toast(t("rcpt.demo_only"), "warn"); return; }
   if (!voiceSupported()) { voiceFail("unsupported", t("voice.unsupported")); return; }
   /* 2026-12-08 (#70725): serverdagi ovoz kaliti yo'q bo'lsa — brauzer ovozi.
@@ -40320,7 +40351,7 @@ function voiceSendText() {
   const v = voiceState();
   const text = String((input && input.value) || "").trim();
   if (!text) return;
-  if (VOICE_BR) {
+  if (VOICE_BR || VOICE_BR_MODE) {
     /* brauzer ovozi rejimida — yozilgan matn ham o'sha AI'ga ketadi */
     if (input) input.value = "";
     voiceBrowserAsk(text);
@@ -40368,7 +40399,7 @@ function voiceReleaseStream(stream) {
 }
 
 function voiceRelease() {
-  if (VOICE_BR) voiceBrowserStop(true);
+  if (VOICE_BR || VOICE_BR_MODE) voiceBrowserStop(true);
   const rt = VOICE_RT;
   VOICE_RT = null;
   voiceTickStop();
@@ -40385,7 +40416,7 @@ function voiceRelease() {
 
 /* suhbatni yakunlash: serverga daqiqa/navbat yuboriladi (xarajat hisobi) */
 function voiceStop() {
-  if (VOICE_BR) { voiceBrowserStop(); return; }
+  if (VOICE_BR || VOICE_BR_MODE) { voiceBrowserStop(); return; }
   const rt = VOICE_RT;
   if (!rt) return;
   const seconds = Math.min(VOICE_MAX_REPORT_S, Math.round((Date.now() - rt.startedAt) / 1000));
@@ -40407,7 +40438,7 @@ function voiceStop() {
 
 /* Rejim almashganda chaqiriladi (modal ichida) — xato bo'lsa ham tozalanadi */
 function voiceLeave() {
-  if (VOICE_BR) { voiceBrowserStop(); return; }
+  if (VOICE_BR || VOICE_BR_MODE) { voiceBrowserStop(); return; }
   if (VOICE_RT) voiceStop();
   else {
     const v = voiceState();
@@ -40481,7 +40512,7 @@ function voiceBackToText() {
 function voiceTap() {
   const v = voiceState();
   if (v.status === "error" || v.code) { voiceRetry(); return; }
-  if (VOICE_BR) { voiceBrowserStop(); voiceRecord("ended_by_tap", {}); return; }
+  if (VOICE_BR || VOICE_BR_MODE) { voiceBrowserStop(); voiceRecord("ended_by_tap", {}); return; }
   if (!VOICE_RT) { voiceStart(); return; }
   voiceStop();
   voiceRecord("ended_by_tap", {});
@@ -40489,7 +40520,7 @@ function voiceTap() {
 
 /* «Qayta urinish» — xato holatidan toza qayta ulanish (#44373 item 8) */
 function voiceRetry() {
-  if (VOICE_BR) voiceBrowserStop(true);
+  if (VOICE_BR || VOICE_BR_MODE) voiceBrowserStop(true);
   voiceRelease();
   const v = voiceState();
   v.notice = "";
