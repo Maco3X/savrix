@@ -27804,7 +27804,7 @@ function chFormHTML(savedCh) {
       (savedCh ? '<span class="chip green ch-chip"><i></i>' + esc(t("ch.saved.badge")) + "</span>" : "") +
     "</div>" +
     '<div class="ch-form">' +
-      '<input id="ch-input" class="ch-input" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="140" placeholder="' + esc(t("ch.input.ph")) + '" value="' + esc(value) + '">' +
+      '<input id="ch-input" class="ch-input" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="140" aria-label="' + esc(t("ch.hero.title")) + '" placeholder="' + esc(t("ch.input.ph")) + '" value="' + esc(value) + '">' +
       '<button type="button" class="btn btn-primary ch-go" data-act="eco_ch_analyze"' + (ECO.channelBusy ? " disabled" : "") + ">" + icon("search", 15) + esc(t("ch.analyze")) + "</button>" +
       '<button type="button" class="btn btn-soft ch-save" data-act="eco_ch_save"' + (ECO.channelBusy ? " disabled" : "") + ">" + icon("check", 15) + esc(t("ch.save")) + "</button>" +
     "</div>" +
