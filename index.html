@@ -15182,12 +15182,14 @@ async function svxLoadData(opts) {
         /* 2026-12-06: ro'yxatda Telegram bot **va** Instagram/Facebook (Meta)
            suhbatlari birga keladi — demo suhbat yo'q. */
         const isMeta = t.source === "meta";
+        /* Telegram Business (eganing shaxsiy akkaunti) — alohida kanal va badge */
+        const isBiz = t.source === "telegram_business" || t.channel === "telegram_business";
         return {
-          id: (isMeta ? "meta_" : "tg_") + t.id,
-          apiId: t.id,
-          source: isMeta ? "meta" : "telegram",
-          channel: isMeta ? "instagram" : "telegram",
-          customer: t.customer_name || (isMeta ? "Instagram" : "Telegram #" + t.chat_id),
+          id: (isMeta ? "meta_" : isBiz ? "tgb_" : "tg_") + t.id,
+          apiId: t.chat_id != null ? t.chat_id : t.id,
+          source: isMeta ? "meta" : isBiz ? "telegram_business" : "telegram",
+          channel: isMeta ? "instagram" : isBiz ? "telegrambiz" : "telegram",
+          customer: t.customer_name || (isMeta ? "Instagram" : isBiz ? "Telegram #" + t.chat_id : "Telegram #" + t.chat_id),
           phone: t.customer_phone || "",
           preview: t.last_message || "",
           unread: t.unread || 0,
