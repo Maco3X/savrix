@@ -4004,6 +4004,8 @@ const DICT = {
     "cart.noStock": "Bu mahsulot omborda yo'q", "cart.variantOut": "Bu variant omborda yo'q",
     "cart.limitStock": "Omborda yetarli emas", "cart.inCart": "Savatda {n} ta",
     "cart.stockLimit": "Tugadi", "cart.deliveryNote": "Do'kon bilan kelishiladi",
+    "prof.favAdded": "Sevimlilarga qo'shildi", "prof.favRemoved": "Sevimlilardan olib tashlandi",
+    "pay.transferHint": "Kartaga o'tkazma qiling va to'lov chekini do'konga yuboring.",
     "c.edit": "Tahrirlash",
     "co.cashback": "Keshbek qaytadi: +{n} ball", "co.usePoints": "Ball ishlatish",
     "co.pointsHint": "Mavjud: {n} ball", "co.pointsMax": "Ko'pi bilan {n} ball",
@@ -4142,6 +4144,8 @@ const DICT = {
     "cart.noStock": "Товара нет в наличии", "cart.variantOut": "Этого варианта нет в наличии",
     "cart.limitStock": "Недостаточно на складе", "cart.inCart": "В корзине {n}",
     "cart.stockLimit": "Закончилось", "cart.deliveryNote": "По договорённости с магазином",
+    "prof.favAdded": "Добавлено в избранное", "prof.favRemoved": "Удалено из избранного",
+    "pay.transferHint": "Переведите сумму на карту и отправьте чек магазину.",
     "c.edit": "Изменить",
     "co.cashback": "Вернётся кешбэк: +{n} баллов", "co.usePoints": "Использовать баллы",
     "co.pointsHint": "Доступно: {n} баллов", "co.pointsMax": "Не более {n} баллов",
@@ -4280,6 +4284,8 @@ const DICT = {
     "cart.noStock": "This product is out of stock", "cart.variantOut": "This option is out of stock",
     "cart.limitStock": "Not enough stock", "cart.inCart": "{n} in cart",
     "cart.stockLimit": "Out of stock", "cart.deliveryNote": "Agreed with the store",
+    "prof.favAdded": "Added to favourites", "prof.favRemoved": "Removed from favourites",
+    "pay.transferHint": "Transfer to the card and send the receipt to the store.",
     "c.edit": "Edit",
     "co.cashback": "Cashback: +{n} points", "co.usePoints": "Use points",
     "co.pointsHint": "Available: {n} points", "co.pointsMax": "Up to {n} points",
@@ -5195,7 +5201,7 @@ let favPopTimer = null;
 function showFavPop(added){
   const el = $("fav-pop");
   if (!el) return;
-  $("fav-pop-txt").textContent = added ? "Sevimlilarga qo'shildi" : "Sevimlilardan olib tashlandi";
+  $("fav-pop-txt").textContent = added ? t("prof.favAdded") : t("prof.favRemoved");
   el.classList.add("on");
   clearTimeout(favPopTimer);
   favPopTimer = setTimeout(() => el.classList.remove("on"), 1050);
@@ -7209,7 +7215,7 @@ function p2pHTML(){
   });
   if (!rows.length) return "";
   return '<div class="iosf-card osum"><div class="osum-h"><b>' + esc(t("pay.transfer")) + '</b></div>' + rows.join("") +
-    '<div class="iosf-hint">' + esc(t("pay.cardHint")) + '</div></div>';
+    '<div class="iosf-hint">' + esc(t("pay.transferHint")) + '</div></div>';
 }
 function loyaltyConfig(slug){
   /* do'konning ball qoidasi + (kirgan bo'lsa) xaridorning balansi */
