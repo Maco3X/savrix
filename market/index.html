@@ -3246,7 +3246,8 @@ button.bst-card:active{background:var(--fill2)}
 .bu-m{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:7px}
 .bu-id{padding:3px 8px;border-radius:8px;background:var(--fill2);color:var(--text2);
   font-size:10.5px;font-weight:700;white-space:nowrap}
-.bu-m em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--text3)}
+.bu-m em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--text3);white-space:nowrap}
+.bu-m .bu-id{margin-right:2px}
 .bu-empty{margin-top:26px;text-align:center;font-size:12.5px;font-weight:600;color:var(--text3);line-height:1.55}
 .bu-skel{height:68px;border-radius:14px;background:var(--fill2);margin-bottom:8px;animation:bstShimmer 1.2s linear infinite}
 .bu-note{margin-top:12px;text-align:center;font-size:11px;font-weight:500;color:var(--text3);line-height:1.45}
@@ -6183,11 +6184,9 @@ function buRowHTML(u){
   const link = uname
     ? '<a class="bu-u" href="https://t.me/' + encodeURIComponent(uname) + '" target="_blank" rel="noopener">@' + esc(uname) + '</a>'
     : '<span class="bu-u mut">' + esc(t("bst.noUsername")) + '</span>';
-  const stamps = [];
-  if (u.first_seen_at) stamps.push(t("bst.joined") + " " + buDate(u.first_seen_at));
-  if (u.last_seen_at) stamps.push(t("bst.lastSeen") + " " + buDate(u.last_seen_at));
   let meta = '<span class="bu-id" data-act="bu-copy" data-copy="' + esc(String(u.telegram_id)) + '">ID ' + esc(String(u.telegram_id)) + '</span>';
-  if (stamps.length) meta += '<em>' + esc(stamps.join(" · ")) + '</em>';
+  if (u.first_seen_at) meta += '<em>' + esc(t("bst.joined")) + ' ' + esc(buDate(u.first_seen_at)) + '</em>';
+  if (u.last_seen_at) meta += '<em>' + esc(t("bst.lastSeen")) + ' ' + esc(buDate(u.last_seen_at)) + '</em>';
   return '<div class="bu-row">' +
     '<div class="bu-av' + (u.online ? ' on' : '') + '">' + esc(buInitials(u.name)) + '<i></i></div>' +
     '<div class="bu-t">' +
