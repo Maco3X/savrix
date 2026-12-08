@@ -39619,10 +39619,12 @@ async function voiceBrowserAsk(text) {
   voiceSet("speaking");
   if (st) st.busy = false;
   voiceBrowserSpeak(reply, function () {
-    if (VOICE_BR !== st || (st && st.closed)) {
-      if (!st && VOICE_BR_MODE) voiceSet("idle", v.notice);
+    if (!st) {
+      /* mikrofon yo'q — matn bilan davom etiladi (holat «tinglayapman» bo'lib qolmasin) */
+      if (VOICE_BR_MODE) voiceSet("idle", t("voice.br_text_hint"));
       return;
     }
+    if (VOICE_BR !== st || st.closed) return;
     if (v.status === "speaking") voiceSet("listening");
     try { st.rec.start(); } catch (e) { /* allaqachon tinglayapti */ }
   });
