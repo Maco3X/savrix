@@ -3172,6 +3172,45 @@ html[data-mode="dark"] .pd-off{background:rgba(229,72,77,.16)}
 .co-ready .irv.tr{white-space:normal;text-align:right;line-height:1.35;padding:10px 0}
 .co-editbtn{display:block;width:100%;height:42px;border-top:.5px solid var(--sep);background:none;border-left:0;border-right:0;border-bottom:0;
   font-size:15px;font-weight:600;color:var(--blue)}
+
+/* ================= BOT STATISTIKASI (Macho #70077) — iOS 18 ================= */
+#sh-botstats .sh-body{padding:14px 14px calc(24px + var(--safe-b))}
+.bst-hero{position:relative;overflow:hidden;border-radius:22px;padding:19px 18px 18px;color:#fff;
+  background:linear-gradient(135deg,#0B192C 0%,#123A5A 52%,#007AFF 135%);
+  box-shadow:0 18px 36px -24px rgba(11,25,44,.9)}
+.bst-hero::after{content:"";position:absolute;right:-46px;top:-56px;width:176px;height:176px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 70%);pointer-events:none}
+.bst-hero .k{font-size:12.5px;font-weight:600;opacity:.84;letter-spacing:.1px}
+.bst-hero .v{font-size:46px;font-weight:800;letter-spacing:-1.8px;line-height:1.02;margin:8px 0 4px}
+.bst-hero .s{font-size:11.5px;font-weight:600;opacity:.72}
+.bst-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.bst-card{background:var(--card);border:0;border-radius:20px;padding:14px;box-shadow:var(--shadow)}
+.bst-card .k{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--text2);line-height:1.3}
+.bst-card .v{font-size:28px;font-weight:800;letter-spacing:-1px;color:var(--text);line-height:1.12;margin-top:8px}
+.bst-card .s{font-size:11px;font-weight:600;color:var(--text3);margin-top:4px}
+.bst-live{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--green)}
+.bst-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:0 0 8px;
+  animation:bstPulse 2.6s ease-out infinite}
+@keyframes bstPulse{
+  0%{box-shadow:0 0 0 0 rgba(52,199,89,.42)}
+  70%{box-shadow:0 0 0 7px rgba(52,199,89,0)}
+  100%{box-shadow:0 0 0 0 rgba(52,199,89,0)}
+}
+html.no-anim .bst-dot{animation:none}
+.bst-extras{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.bst-mini{background:var(--fill2);border-radius:14px;padding:11px 6px;text-align:center}
+.bst-mini b{display:block;font-size:17px;font-weight:800;color:var(--text);letter-spacing:-.5px}
+.bst-mini span{display:block;font-size:10px;font-weight:600;color:var(--text2);margin-top:3px;line-height:1.25}
+.bst-foot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.bst-foot .fbtn{height:48px;border-radius:14px;font-size:15px;display:flex;align-items:center;justify-content:center;gap:7px}
+.bst-foot .fbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bst-note{text-align:center;font-size:11px;font-weight:500;color:var(--text3);margin-top:11px;line-height:1.4}
+.bst-info{margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--fill2);
+  font-size:11.5px;font-weight:500;color:var(--text2);line-height:1.45;text-align:center}
+.bst-err{margin-top:10px;padding:13px 14px;border-radius:16px;background:var(--card);box-shadow:var(--shadow);
+  font-size:12.5px;font-weight:600;color:var(--text2);line-height:1.45;text-align:center}
+.bst-skel{height:120px;border-radius:22px;background:var(--fill);margin-bottom:10px;animation:bstShimmer 1.2s linear infinite}
+@keyframes bstShimmer{0%{opacity:.55}50%{opacity:.9}100%{opacity:.55}}
 </style>
 </head>
 <body>
@@ -3612,6 +3651,22 @@ html[data-mode="dark"] .pd-off{background:rgba(229,72,77,.16)}
         </button>
       </div>
     </div>
+  </div>
+
+  <!-- ================= BOT STATISTIKASI (Macho #70077, #70082, #70222) =================
+       Qidiruvga 68610716 yozilib qidirilganda shu oyna ochiladi.
+       Raqamlar /public/market/bot-stats dan — hammasi haqiqiy baza. -->
+  <div class="sheet" id="sh-botstats" aria-hidden="true">
+    <div class="sh-head">
+      <button class="round" data-act="bst-close" aria-label="Yopish">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="t" id="bst-title">Bot statistikasi</div>
+      <button class="round" data-act="bst-refresh" id="bst-refresh" aria-label="Yangilash">
+        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+      </button>
+    </div>
+    <div class="sh-body" id="bst-body"></div>
   </div>
 
   <button class="ai-fab" id="ai-fab" aria-label="SAVRIX AI yordamchi" title="SAVRIX AI">
@@ -4544,6 +4599,68 @@ Object.assign(DICT.en, {
   "similar.sub": "You may like these", "similar.empty": "No similar stores yet."
 });
 
+/* ---------------- Bot statistikasi (Macho #70077) ---------------- */
+Object.assign(DICT.uz, {
+  "bst.title": "Bot statistikasi",
+  "bst.total": "Botdan foydalanuvchilar (jami)",
+  "bst.allTime": "butun vaqt",
+  "bst.newToday": "Yangi qo'shilganlar",
+  "bst.new7d": "7 kunda +{n}",
+  "bst.online": "Hozir Mini App'da",
+  "bst.onlineLive": "Online",
+  "bst.onlineIdle": "Hozir hech kim yo'q",
+  "bst.stores": "Faol do'konlar",
+  "bst.products": "Sotuvdagi mahsulot",
+  "bst.orders": "Bugungi buyurtma",
+  "bst.refresh": "Yangilash",
+  "bst.loading": "Yangilanmoqda…",
+  "bst.close": "Yopish",
+  "bst.updated": "Oxirgi yangilanish: {t}",
+  "bst.auto": "Har 10 soniyada avtomatik yangilanadi",
+  "bst.error": "Statistika yuklanmadi. Qayta urinib ko'ring.",
+  "bst.note": "Raqamlar @Savrixuzbot va Mini App'dan real vaqtda hisoblanadi — demo yoki taxminiy qiymat yo'q."
+});
+Object.assign(DICT.ru, {
+  "bst.title": "Статистика бота",
+  "bst.total": "Пользователи бота (всего)",
+  "bst.allTime": "за всё время",
+  "bst.newToday": "Новые",
+  "bst.new7d": "за 7 дней +{n}",
+  "bst.online": "Сейчас в Mini App",
+  "bst.onlineLive": "Онлайн",
+  "bst.onlineIdle": "Сейчас никого нет",
+  "bst.stores": "Активные магазины",
+  "bst.products": "Товары в продаже",
+  "bst.orders": "Заказы сегодня",
+  "bst.refresh": "Обновить",
+  "bst.loading": "Обновляется…",
+  "bst.close": "Закрыть",
+  "bst.updated": "Обновлено в {t}",
+  "bst.auto": "Обновляется каждые 10 секунд автоматически",
+  "bst.error": "Статистика не загрузилась. Попробуйте ещё раз.",
+  "bst.note": "Цифры считаются в реальном времени из @Savrixuzbot и Mini App — без демо и примерных значений."
+});
+Object.assign(DICT.en, {
+  "bst.title": "Bot statistics",
+  "bst.total": "Bot users (total)",
+  "bst.allTime": "all time",
+  "bst.newToday": "New users",
+  "bst.new7d": "7 days +{n}",
+  "bst.online": "In the Mini App now",
+  "bst.onlineLive": "Online",
+  "bst.onlineIdle": "Nobody right now",
+  "bst.stores": "Active stores",
+  "bst.products": "Products on sale",
+  "bst.orders": "Orders today",
+  "bst.refresh": "Refresh",
+  "bst.loading": "Refreshing…",
+  "bst.close": "Close",
+  "bst.updated": "Updated at {t}",
+  "bst.auto": "Refreshes automatically every 10 seconds",
+  "bst.error": "Statistics did not load. Try again.",
+  "bst.note": "Numbers are counted live from @Savrixuzbot and the Mini App — no demo or estimated values."
+});
+
 /* ---------------- «Shikoyat qilish» (Macho #65479) ----------------
    Do'kon profilidagi va mahsulot kartasidagi bayroqcha shu oynani ochadi:
    sabab tanlanadi → `POST /public/report` → Super-Admin navbatiga tushadi.
@@ -4625,6 +4742,7 @@ function applyStatic(){
   set(".crop-hint", t("store.cropHint"));
   set("#similar-sub", t("similar.sub"));
   set("#dash-title", t("dash.title"));
+  set("#bst-title", t("bst.title"));
   const ph = (sel, txt) => { const el = qs(sel); if (el) el.setAttribute("placeholder", txt); };
   set('[data-tab="home"] span', t("nav.home"));
   set('[data-tab="cat"] span', t("nav.cat"));
@@ -5766,6 +5884,189 @@ async function aiAsk(){
     toast(err.message);
     runSearch(query);
   }
+}
+
+/* ---------------------------- bot statistikasi (68610716) ----------------------------
+   Macho #70077 / #70082 / #70222: Qidiruvga 68610716 yozilib qidirilganda darhol
+   «Bot statistikasi» oynasi ochiladi. Kod o'zi parol — alohida kirish yo'q.
+   Raqamlar /public/market/bot-stats dan; demo yoki taxminiy qiymat yo'q. */
+const BOT_STATS_CODE = "68610716";
+const BST_REFRESH_MS = 10000;
+let bstData = null, bstBusy = false, bstErr = "", bstTimer = 0;
+
+function isBotStatsCode(v){ return String(v || "").trim() === BOT_STATS_CODE; }
+
+/* Bir qurilma — bir sessiya: belgi localStorage'da saqlanadi. */
+function marketSessionId(){
+  let sid = "";
+  try { sid = localStorage.getItem("svx_sid") || ""; } catch(e){}
+  if (!/^[A-Za-z0-9._-]{8,64}$/.test(sid)){
+    sid = "svx-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+    try { localStorage.setItem("svx_sid", sid); } catch(e){}
+  }
+  return sid;
+}
+/* Mini App ochiq turganini bildirish — ochilganda va har 30 soniyada. */
+function marketPing(){
+  const body = { session_id: marketSessionId() };
+  const u = S.tgUser;
+  if (u && u.id) body.telegram_user_id = u.id;
+  return api("/public/market/ping", { method: "POST", body: JSON.stringify(body) })
+    .catch(() => null);
+}
+function startMarketPresence(){
+  marketPing();
+  setInterval(marketPing, 30000);
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "visible") marketPing();
+  });
+  /* Sahifa haqiqatan yopilganda sessiya darhol ro'yxatdan chiqadi.
+     Ilova fonda qolganda (persisted) chaqirilmaydi — u yerda 90 soniyalik
+     oyna o'zi yetadi va qaytganda yangi qator yaratilmaydi. */
+  window.addEventListener("pagehide", function(e){
+    if (e && e.persisted) return;
+    try{
+      const body = JSON.stringify({ session_id: marketSessionId() });
+      fetch(API + "/public/market/leave", {
+        method: "POST", body: body, keepalive: true,
+        headers: { "Content-Type": "application/json" }
+      }).catch(function(){});
+    }catch(err){}
+  });
+}
+
+function bstClock(iso){
+  const d = iso ? new Date(iso) : new Date();
+  if (isNaN(d.getTime())) return "";
+  const p = (x) => (x < 10 ? "0" : "") + x;
+  return p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+}
+
+/* Oyna bir marta quriladi; avtomatik yangilanish faqat qiymatlarni joyida
+   almashtiradi — 10 soniyada bir marta butun DOM qayta chizilib lipillamaydi. */
+function bstCell(key, value){
+  const el = document.querySelector('#bst-body [data-bst="' + key + '"]');
+  if (el) el.textContent = value;
+}
+function bstBuild(){
+  const box = $("bst-body");
+  if (!box) return;
+  const d = bstData || {};
+  let h = '';
+  h += '<div class="bst-hero">' +
+       '<div class="k">' + esc(t("bst.total")) + '</div>' +
+       '<div class="v" data-bst="total">' + esc(num(d.total_bot_users)) + '</div>' +
+       '<div class="s">@Savrixuzbot · ' + esc(t("bst.allTime")) + '</div></div>';
+  h += '<div class="bst-grid">' +
+       '<div class="bst-card"><div class="k">' + esc(t("bst.newToday")) + '</div>' +
+       '<div class="v" data-bst="today">' + esc(num(d.new_today)) + '</div>' +
+       '<div class="s" data-bst="week">' + esc(t("bst.new7d", { n: num(d.new_7d) })) + '</div></div>' +
+       '<div class="bst-card"><div class="k">' + esc(t("bst.online")) + '</div>' +
+       '<div class="v" data-bst="online">' + esc(num(d.online_now)) + '</div>' +
+       '<div class="s"><span class="bst-live"><i class="bst-dot"></i>' +
+       '<span data-bst="live">' + esc(t("bst.onlineIdle")) + '</span></span></div></div>' +
+       '</div>';
+  h += '<div class="bst-extras">' +
+       '<div class="bst-mini"><b data-bst="stores">' + esc(num(d.active_stores)) + '</b><span>' + esc(t("bst.stores")) + '</span></div>' +
+       '<div class="bst-mini"><b data-bst="products">' + esc(num(d.products)) + '</b><span>' + esc(t("bst.products")) + '</span></div>' +
+       '<div class="bst-mini"><b data-bst="orders">' + esc(num(d.orders_today)) + '</b><span>' + esc(t("bst.orders")) + '</span></div>' +
+       '</div>';
+  h += '<div class="bst-info">' + esc(t("bst.note")) + '</div>';
+  h += '<div class="bst-foot">' +
+       '<button class="fbtn" data-act="bst-refresh" id="bst-refresh-btn">' +
+       '<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>' +
+       '<span data-bst="rlabel">' + esc(t("bst.refresh")) + '</span></button>' +
+       '<button class="fbtn on" data-act="bst-close">' + esc(t("bst.close")) + '</button></div>';
+  h += '<div class="bst-note"><span data-bst="time">' + esc(t("bst.updated", { t: bstClock(d.generated_at) })) + '</span><br>' +
+       esc(t("bst.auto")) + '</div>';
+  box.innerHTML = h;
+  bstPatch();
+}
+function bstPatch(){
+  if (!bstData) return;
+  const d = bstData;
+  const online = Number(d.online_now || 0);
+  bstCell("total", num(d.total_bot_users));
+  bstCell("today", num(d.new_today));
+  bstCell("week", t("bst.new7d", { n: num(d.new_7d) }));
+  bstCell("online", num(online));
+  bstCell("live", online > 0 ? t("bst.onlineLive") : t("bst.onlineIdle"));
+  bstCell("stores", num(d.active_stores));
+  bstCell("products", num(d.products));
+  bstCell("orders", num(d.orders_today));
+  bstCell("time", t("bst.updated", { t: bstClock(d.generated_at) }));
+  bstCell("rlabel", bstBusy ? t("bst.loading") : t("bst.refresh"));
+  const btn = $("bst-refresh-btn");
+  if (btn) btn.disabled = !!bstBusy;
+}
+function renderBotStats(){
+  const box = $("bst-body");
+  if (!box) return;
+  if (bstData){
+    if (!box.querySelector('[data-bst="total"]')) bstBuild(); else bstPatch();
+    return;
+  }
+  if (bstErr){
+    box.innerHTML = '<div class="bst-err">' + esc(bstErr) + '</div>' +
+      '<div class="bst-foot">' +
+      '<button class="fbtn" data-act="bst-refresh">' + esc(t("bst.refresh")) + '</button>' +
+      '<button class="fbtn on" data-act="bst-close">' + esc(t("bst.close")) + '</button></div>';
+    return;
+  }
+  box.innerHTML = '<div class="bst-skel"></div>' +
+    '<div class="bst-grid"><div class="bst-skel" style="height:104px;margin:0"></div>' +
+    '<div class="bst-skel" style="height:104px;margin:0"></div></div>';
+}
+
+async function loadBotStats(){
+  if (bstBusy) return;
+  bstBusy = true;
+  bstPatch();
+  try{
+    bstData = await api("/public/market/bot-stats?code=" + encodeURIComponent(BOT_STATS_CODE));
+    bstErr = "";
+  }catch(err){
+    bstErr = (err && err.message) || t("bst.error");
+    if (!bstData) haptic("err");
+  }finally{
+    bstBusy = false;
+    renderBotStats();
+  }
+}
+
+function stopBotStatsTimer(){
+  if (bstTimer){ clearInterval(bstTimer); bstTimer = 0; }
+}
+
+function openBotStats(){
+  bstData = null; bstErr = "";
+  openSheet("sh-botstats");
+  renderBotStats();
+  loadBotStats();
+  haptic("ok");
+  stopBotStatsTimer();
+  bstTimer = setInterval(function(){
+    if (openSheetId !== "sh-botstats"){ stopBotStatsTimer(); return; }
+    loadBotStats();
+  }, BST_REFRESH_MS);
+}
+
+function closeBotStats(){
+  stopBotStatsTimer();
+  closeSheet();
+}
+
+/* Kod yozilib qidiruv bosilganda: oddiy natija o'rniga oyna ochiladi. */
+function maybeOpenBotStats(raw){
+  if (!isBotStatsCode(raw)) return false;
+  const inp = $("q-main");
+  if (inp){ inp.value = ""; try { inp.blur(); } catch(e){} }
+  const clr = $("q-clear");
+  if (clr) clr.classList.remove("on");
+  S.q = ""; S.results = null; S.searching = false; S.aiReply = "";
+  setSearchIdle();
+  openBotStats();
+  return true;
 }
 
 /* ---------------------------- image search ---------------------------- */
@@ -8082,6 +8383,9 @@ function handleAction(act, el){
       /* sh-list ichidagi ichki ekran (Kuzatish) — ‹ orqaga qaytaradi */
       if (listBack){ const f = listBack; listBack = null; f(); break; }
       closeSheet(); break;
+    /* Bot statistikasi oynasi (68610716) */
+    case "bst-refresh": loadBotStats(); break;
+    case "bst-close": closeBotStats(); break;
     case "settings": openSettings(); break;
     case "myinfo": openMyInfo(); break;
     case "set-edit": settingsEditing = true; renderSettingsScreen(); break;
@@ -8583,6 +8887,8 @@ document.addEventListener("input", function(e){
     if (clr) clr.classList.toggle("on", !!v);
     S.aiReply = "";
     if (!v.trim() && S.img) S.img = null;
+    /* 68610716 — bot statistikasi kodi: oddiy qidiruv o'rniga oyna ochiladi */
+    if (maybeOpenBotStats(v)) return;
     runSearch(v);
   }
   /* Buyurtmalarim: qidiruv jonli filtrlaydi */
@@ -8604,6 +8910,7 @@ document.addEventListener("keydown", function(e){
   if (e.key === "Escape" && openSheetId) closeSheet();
   if (e.key === "Enter" && e.target && e.target.id === "q-main"){
     e.preventDefault();
+    if (maybeOpenBotStats(e.target.value)) return;
     aiAsk();
   }
 });
@@ -10417,6 +10724,8 @@ function boot(){
   }catch(e){}
   initTelegram();
   initWelcomeSplash();
+  /* Mini App onlayn kuzatuvi: ochilganda va har 30 soniyada ping (Macho #70077) */
+  startMarketPresence();
   initScrollHeaders();
   initAiFab();
   initStoreExtras();
