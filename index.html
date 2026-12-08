@@ -4546,6 +4546,7 @@ html[data-theme] .auth-card .field .hint{display:block;font-size:10.5px;font-wei
 .lpv-pays span{flex:1;height:28px;display:grid;place-items:center;border-radius:8px;background:var(--surface-2);
   border:1px solid var(--line-soft);font-size:10.5px;font-weight:700;color:var(--ink-3)}
 .lpv-pays span.on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.land-plan .lp-tags{min-height:23px}
 .land-plan .lp-who{font-size:11px;line-height:1.45;color:var(--ink-3);margin-top:6px}
 .land-plan .lp-sec{margin-top:11px;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}
 .land-plan .lp-sec.no{color:#9A5B00}
@@ -19907,7 +19908,7 @@ const LAND_FEATS = [
 ];
 /* Kichik «jonli» dashboard ko'rinishi — bosh sahifadagi preview bloki */
 function landPreviewHTML() {
-  const tab = (id, label, on) => '<button type="button" class="lpv-tab' + (on ? " on" : "") + '" data-land-pv="' + id + '" aria-selected="' + (on ? "true" : "false") + '">' + esc(label) + "</button>";
+  const tab = (id, label, on) => '<button type="button" class="lpv-tab' + (on ? " on" : "") + '" data-act="land_pv" data-land-pv="' + id + '" aria-selected="' + (on ? "true" : "false") + '">' + esc(label) + "</button>";
   const panelBody =
       '<div class="lpv-pane on" data-pv-pane="panel">' +
         '<div class="lp-kpis">' +
@@ -19971,7 +19972,7 @@ function landPlanCard(pid, hot) {
   const tier = PLAN_TIERS[pid] || { yes: pl.features || [], no: [] };
   return '<article class="land-plan land-plan-' + esc(pid) + (hot ? " hot" : "") + '">' +
     '<div class="lp-name"><b>' + esc(t("planname." + pid)) + '</b><span class="spacer"></span>' + planInfoBtn(pid) + "</div>" +
-    (hot ? '<div class="lp-tags"><span class="chip green">' + esc(t("plan.business.note")) + "</span></div>" : "") +
+    '<div class="lp-tags">' + (hot ? '<span class="chip green">' + esc(t("plan.business.note")) + "</span>" : "") + "</div>" +
     '<div class="lp-who">' + esc(t("pland.who." + pid)) + "</div>" +
     '<div class="lp-price"><b>' + esc(fmtNum(pl.price || 0)) + '</b><span>' + esc(t("land.per_month")) + "</span></div>" +
     '<div class="lp-year"><b>' + esc(fmtNum(year)) + " " + esc(CUR[state.lang] || "so'm") + " / " + esc(t("plan.word.month")) + "</b> · " + esc(t("land.year_note")) + "</div>" +
