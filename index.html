@@ -37,6 +37,8 @@
    #0F1115 · #2A2F36 · #4B5563 · #9CA3AF · #D1D5DB · #F3F4F6
    Analitika bundan mustasno: o'sish — yashil (--pos), pasayish — qizil (--neg). */
 :root{
+  /* iPhone pastki «home» zonasi — Chat inputi pastki kapsula ostiga kirmasin */
+  --safe-b:env(safe-area-inset-bottom,0px);
   /* canvas + surfaces */
   --canvas:#F3F4F6;
   --surface:#FFFFFF;
@@ -3166,11 +3168,11 @@ html[data-theme="dark"] .rc-steps li.bad svg{color:var(--danger)}
   .overlay.on{display:block}
   .shell{margin-left:0}
   .hamburger{display:grid}
-  .content{padding-bottom:104px}
+  .content{padding-bottom:calc(104px + var(--safe-b))}
 
   .mpill{
     position:fixed;left:50%;transform:translateX(-50%);
-    bottom:calc(12px + env(safe-area-inset-bottom,0px));
+    bottom:calc(12px + var(--safe-b));
     z-index:70;display:flex;align-items:center;gap:2px;
     padding:var(--space-2);border-radius:999px;
     background:var(--surface-2);
@@ -5630,7 +5632,7 @@ html.no-anim .page.anim-in,html.no-anim .page.anim-in *{animation:none!important
   .page-inbox .chatpane{flex:1;min-height:0;height:auto;display:flex;flex-direction:column}
   .page-inbox .chat-head{flex:0 0 auto}
   .page-inbox .thread{flex:1;min-height:0;overscroll-behavior:contain}
-  .page-inbox .composer{flex:0 0 auto;border-radius:0}
+  .page-inbox .composer{flex:0 0 auto;border-radius:0;padding-bottom:calc(var(--space-3) + 2px)}
   .page-inbox .composer-tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   .page-inbox .composer-tools::-webkit-scrollbar{display:none}
   .page-inbox .quick{flex:0 0 auto;white-space:nowrap}
@@ -5712,7 +5714,7 @@ html.no-anim .page.anim-in,html.no-anim .page.anim-in *{animation:none!important
      (chiplar balandligi --inbox-top-h da, sahifa chizilganda JS o'lchaydi).
      Shunda telefon Chat sahifasi aynan ekranga sig'adi va sahifa aylanmaydi. */
   body[data-page="inbox"] .inbox-card{
-    flex:0 0 auto;height:calc(100dvh - 194px - var(--inbox-top-h,72px));min-height:520px}
+    flex:0 0 auto;height:calc(100dvh - 194px - var(--inbox-top-h,72px) - var(--safe-b));min-height:520px}
   /* juda past ekranlarda (masalan 360×640) karta o'z minimal balandligini saqlaydi:
      sahifa ozgina aylanadi, pastdagi 104px bo'shliq esa yozish maydonini pastki menyu ustida tutadi.
      Agar baribir aylantirish kerak bo'lsa, chiplar sarlavha ostida yopishib turadi. */
@@ -8596,7 +8598,7 @@ const I18N = {
     "live.store_name_hint": "Mijozlar botda shu nomni ko'radi",
     "live.need_store": "Do'kon nomini kiriting",
     "live.demo_btn": "Demo rejim",
-    "live.empty_inbox": "Hozircha mijoz suhbatlari yo'q. Mijoz @Savrixuzbot ni ochganda xabarlar shu yerga tushadi.",
+    "live.empty_inbox": "Hozircha suhbat yo'q — Telegram bot yoki Telegram Business ulanganda xabarlar shu yerda chiqadi.",
     "live.refresh": "Serverdan yangilash",
     "live.no_undo": "Serverda orqaga qaytarish yo'q — holat oldinga o'zgaradi",
     "live.new_variant_soon": "Yangi variant serverda hali qo'shilmadi — yangi mahsulot sifatida kiriting",
@@ -9333,7 +9335,7 @@ const I18N = {
 
     /* --- Mobil pastki menyu va «Boshqa» sahifasi --- */
     "mbar.aria": "Asosiy menyu",
-    "mbar.panel": "Panel", "mbar.chat": "Chat", "mbar.order": "Buyurtma", "mbar.more": "Boshqa", "mbar.pos": "Kassa",
+    "mbar.panel": "Panel", "mbar.chat": "Suhbat", "mbar.order": "Buyurtma", "mbar.more": "Boshqa", "mbar.pos": "Kassa",
     "mbar.chat_tip": "{{n}} ta o'qilmagan xabar",
     "page.more.title": "Boshqa bo'limlar", "page.more.sub": "Qolgan barcha bo'limlar — bitta ro'yxatda",
     "short.more": "Boshqa",
@@ -10039,7 +10041,7 @@ const I18N = {
     "live.store_name_hint": "Customers see this name in the bot",
     "live.need_store": "Enter your store name",
     "live.demo_btn": "Demo mode",
-    "live.empty_inbox": "No customer chats yet. When a customer opens @Savrixuzbot their messages land here.",
+    "live.empty_inbox": "No conversations yet — messages appear here once the Telegram bot or Telegram Business is connected.",
     "live.refresh": "Refresh from server",
     "live.no_undo": "The server does not move orders backwards",
     "live.new_variant_soon": "New variants are not supported yet — enter it as a new product",
@@ -11479,7 +11481,7 @@ const I18N = {
     "live.store_name_hint": "Клиенты видят это название в боте",
     "live.need_store": "Введите название магазина",
     "live.demo_btn": "Демо-режим",
-    "live.empty_inbox": "Пока нет чатов с клиентами. Как только клиент откроет @Savrixuzbot, сообщения появятся здесь.",
+    "live.empty_inbox": "Чатов пока нет — сообщения появятся здесь, когда подключатся Telegram-бот или Telegram Business.",
     "live.refresh": "Обновить с сервера",
     "live.no_undo": "Сервер не возвращает заказ назад",
     "live.new_variant_soon": "Новые варианты пока не поддерживаются — добавьте как новый товар",
@@ -15256,6 +15258,7 @@ function svxBuildState() {
   s.orders = [];
   s.payments = [];
   s.conversations = [];
+  s.chats = [];
   s.customers = [];
   s.couriers = [];
   s.staff = [];
@@ -15305,6 +15308,43 @@ function svxBuildState() {
   ensurePosState(s);
   ensureProductAttrs(s);
   return s;
+}
+
+/* Serverdan kelgan suhbatlar (Telegram bot, Meta, Telegram Business) — Chat
+   sahifasining yagona ro'yxati. Demo suhbatlar jonli hisobda bu yerga hech
+   qachon tushmaydi (2026-12-08). */
+function svxChatConversations(chats) {
+  return (chats || []).map(function (t) {
+    const ch = t.source === "meta"
+      ? (t.channel === "facebook" ? "instagram" : (t.channel || "instagram"))
+      : t.source === "telegram_business" ? "telegrambiz" : "telegram";
+    return {
+      id: t.id,
+      apiId: t.apiId,
+      source: t.source,
+      channel: ch,
+      name: t.customer || "—",
+      handle: t.phone || (t.source === "telegram_business" ? "Telegram Business" : "@" + SVX_BOT),
+      unread: t.unread || 0,
+      mode: t.mode || "ai",
+      messages: [],
+      preview: t.preview || "",
+      updatedAt: t.updatedAt || ts(),
+      live: true
+    };
+  });
+}
+
+/* BotSession tarixi (Telegram bot) — {role, text, at} yoki {direction, text, created_at} */
+function svxThreadMessages(thread) {
+  const rows = (thread && (thread.messages || thread.items)) || [];
+  return rows.map(function (m) {
+    const out = m.direction === "outbound" || m.role === "ai" || m.role === "assistant" || m.role === "model";
+    const text = m.text || m.content || "";
+    const at = m.created_at || m.at || m.ts;
+    const ms = at ? (typeof at === "number" ? at : Date.parse(at)) : ts();
+    return { role: out ? "ai" : "in", text: String(text || ""), ts: ms || ts() };
+  }).filter(function (m) { return !!m.text; });
 }
 
 function svxPatchState(products, orders, movements) {
@@ -15672,6 +15712,7 @@ async function svxLoadData(opts) {
           messages: []
         };
       });
+      state.conversations = svxChatConversations(state.chats);
     }
     /* ovozli rejim holati: serverda kalit bormi (tugma «Tez kunda» bo'lib turmasin
        yoki yolg'on va'da bermasin — Macho #45691) */
@@ -15883,6 +15924,8 @@ function svxLogout() {
 function svxBoot() {
   if (!svxRemembered()) return false;
   if (!state || !state.live) state = svxBuildState();
+  /* eski saqlangan holatda qolgan demo suhbatlar bir zum ham ko'rinmasin */
+  else state.conversations = svxChatConversations(state.chats);
   ui.authed = true;
   ui.user = { name: (SVX.user && SVX.user.full_name) || ui.user.name, email: (SVX.user && SVX.user.email) || ui.user.email };
   /* sessiya tiklanishi: tasdiqlangan platforma egasi do'kon paneliga tushmaydi */
@@ -17864,7 +17907,7 @@ function load() {
         migrateStores(s);
         migrateBranchesRemoved(s);
         migrateStaff(s);
-        if (s.conversations) migrateReels(s);
+        if (s.conversations && !s.live) migrateReels(s);
         migrateFraud(s);
         migrateConnectorTruth(s);
         /* POS: ballar, ogohlantirishlar va kam qoldiq sozlamalari (eski holatda bo'lmasa) */
@@ -18018,6 +18061,8 @@ function migratePlans(s) {
 
 /* avvalgi localStorage holatiga Reels demosini qo'shadi: yangi mahsulot va ikkita suhbat */
 function migrateReels(s) {
+  /* jonli hisobda demo mahsulot va suhbat aralashmaydi (2026-12-08) */
+  if (s.live) return;
   if (!s.products.some((p) => p.id === "p11")) {
     const seedP = SEED.products.find((p) => p.id === "p11");
     if (seedP) s.products.push(clone(seedP));
@@ -18036,10 +18081,14 @@ function migrateReels(s) {
 
 /* eski saqlangan holatga P2P chek nazorati blokini qo'shadi */
 function migrateFraud(s) {
-  if (!s.fraud) s.fraud = clone(SEED.fraud);
+  if (!s.fraud || !Array.isArray(s.fraud.checks)) s.fraud = { checks: [], sms: [], seq: 1 };
   if (!s.fraud.seq) s.fraud.seq = 905513;
-  if (!Array.isArray(s.fraud.sms)) s.fraud.sms = clone(SEED.fraud.sms);
-  if (!Array.isArray(s.fraud.checks)) s.fraud.checks = clone(SEED.fraud.checks);
+  if (!Array.isArray(s.fraud.sms)) s.fraud.sms = [];
+  if (!Array.isArray(s.fraud.checks)) s.fraud.checks = [];
+  /* jonli hisobda demo chek, SMS va P2P suhbati (cvP1) ko'rinmaydi */
+  if (s.live) return;
+  if (!s.fraud.sms.length) s.fraud.sms = clone(SEED.fraud.sms);
+  if (!s.fraud.checks.length) s.fraud.checks = clone(SEED.fraud.checks);
   const seed = SEED.conversations.find((c) => c.id === "cvP1");
   if (seed && !s.conversations.some((c) => c.id === "cvP1")) {
     const c = clone(seed);
@@ -18995,7 +19044,12 @@ const NAV = [
   ] }
 ];
 
-function unreadTotal() { return state.conversations.reduce((a, c) => a + (c.unread || 0), 0); }
+function unreadTotal() {
+  const live = typeof SVX !== "undefined" && SVX.live;
+  return (state.conversations || [])
+    .filter((c) => !live || c.live)
+    .reduce((a, c) => a + (c.unread || 0), 0);
+}
 function pendingOrders() { return state.orders.filter((o) => o.status === "pending_payment").length; }
 
 function navCount(id) {
@@ -21606,11 +21660,13 @@ function fitChatInput(el) {
 function chatPane() {
   const c = currentConv();
   const isDemo = c.id === "cv0";
+  const liveConv = typeof SVX !== "undefined" && SVX.live;
   const quick = [t("inbox.quick1"), t("inbox.quick2"), t("inbox.quick3")];
-  const reelsBtn = c.mode === "ai"
+  /* «Reels skrinshot yuborish (Demo)» va «Limit sinovi» — faqat demo rejimda */
+  const reelsBtn = (c.mode === "ai" && !liveConv)
     ? '<button class="quick reels" data-act="reels_demo" data-id="' + c.id + '" title="' + esc(t("reels.demo_hint")) + '">📸 ' + esc(t("reels.demo_btn")) + "</button>"
     : "";
-  const limitBtn = '<button class="quick limit" data-act="limit_demo" title="' + esc(t("limit.demo_hint")) + '">🚦 ' + esc(t("limit.demo_btn")) + "</button>";
+  const limitBtn = liveConv ? "" : '<button class="quick limit" data-act="limit_demo" title="' + esc(t("limit.demo_hint")) + '">🚦 ' + esc(t("limit.demo_btn")) + "</button>";
   const li = limitInfo(c);
   const limitChip = !li.limit ? ""
     : c.limitHit
@@ -21649,7 +21705,11 @@ function chatPane() {
 }
 
 PAGES.inbox = function () {
-  /* jonli rejimda chat hali ulanmagan: bo'sh holat ko'rsatiladi (soxta suhbat yo'q) */
+  /* jonli hisobda faqat serverdan kelgan suhbatlar; demo (Aziza R., Madina Q.)
+     hech qachon ko'rinmaydi — bo'lmasa toza bo'sh holat (2026-12-08) */
+  if (typeof SVX !== "undefined" && SVX.live) {
+    state.conversations = (state.conversations || []).filter((c) => c.live);
+  }
   if (!(state.conversations || []).length) {
     return inboxVoiceBar() + '<section class="card svx-empty-card"><div class="svx-empty-ic">' + icon("inbox", 22) + "</div>" +
       '<h3>' + esc(t("page.inbox.title")) + "</h3><p>" + esc(t("live.empty_inbox")) + "</p>" +
@@ -35723,6 +35783,19 @@ function onClick(e) {
       if (c) c.unread = 0;
       save(); render();
       /* Meta suhbati: xabarlar hali yuklanmagan bo'lsa — serverdan olamiz */
+      /* Telegram Business va Telegram bot: tarix serverdan bir marta olinadi */
+      if (c && c.source === "telegram_business" && c.apiId != null && !(c.messages || []).length) {
+        apiFetch(API_V1 + "/inbox/telegram-business/" + encodeURIComponent(String(c.apiId).replace(/^tgb-/, "")), { timeout: 30000 })
+          .then(function (thread) {
+            const msgs = svxThreadMessages(thread);
+            if (msgs.length) { c.messages = msgs; save(); render(); }
+          }).catch(function () {});
+      } else if (c && c.source === "telegram" && c.apiId != null && !(c.messages || []).length) {
+        svxInboxThread(c.apiId).then(function (thread) {
+          const msgs = svxThreadMessages(thread);
+          if (msgs.length) { c.messages = msgs; save(); render(); }
+        }).catch(function () {});
+      }
       if (c && c.source === "meta" && c.apiId && !(c.messages || []).length) {
         svxInboxMetaThread(c.apiId).then(function (thread) {
           if (!thread || !Array.isArray(thread.messages)) return;
