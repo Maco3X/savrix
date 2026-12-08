@@ -15282,26 +15282,36 @@ async function svxPollOrders(opts) {
   __svxOrdersBusy = true;
   try {
     const since = svxOrdersCursor();
-    /* birinchi marta: faqat oxirgi buyurtma (cursor olinadi) */
     const q = since
       ? "/orders?since_id=" + since + "&limit=50&_t=" + Date.now()
       : "/orders?limit=1&_t=" + Date.now();
     const page = await apiFetch(API_V1 + q, { timeout: 30000 });
     const items = (page && page.items) || [];
+    const known = (state.orders || []).length;
+    const total = page && typeof page.total === "number" ? page.total : known;
+
     if (!since) {
+      /* birinchi so'rov — kursor olinadi; ro'yxat serverga mos bo'lmasa yangilanadi */
+      if (total !== known) {
+        markChromeStale();
+        await svxLoadData({ render: true, silent: true });
+      }
       const ids = items.map((o) => Number(o.id)).filter(Boolean);
-      if (ids.length) SVX.ordersCursor = Math.max.apply(null, ids);
+      if (ids.length) SVX.ordersCursor = Math.max(since, Math.max.apply(null, ids));
       return 0;
-    }
-    if (page && page.last_id) {
-      SVX.ordersCursor = Math.max(since, Number(page.last_id) || 0);
     }
     if (!items.length) return 0;
     const last = items[items.length - 1];
     SVX.unseenOrders = (SVX.unseenOrders || 0) + items.length;
     svxOrdersToast(last.order_code, last.total_amount);
     markChromeStale();
-    await svxLoadData({ render: true, silent: true });
+    const ok = await svxLoadData({ render: true, silent: true });
+    if (ok) {
+      /* kursor faqat holat haqiqatan yangilangandan keyin suriladi */
+      SVX.ordersCursor = Math.max(since, Number(last.id) || since);
+    } else {
+      SVX.unseenOrders = Math.max(0, (SVX.unseenOrders || 0) - items.length);
+    }
     return items.length;
   } catch (e) {
     /* tarmoq yoki Render uyqusi — keyingi urinishda o'zi tiklanadi */
@@ -15322,6 +15332,7 @@ function svxRefreshOnOpen(page) {
 
 function svxOrdersTimerStart() {
   if (__svxOrdersPoll) return;
+  setTimeout(function () { svxPollOrders({}); }, 3000);
   __svxOrdersPoll = setInterval(function () {
     if (!SVX.live || !SVX.token || !ui.authed) return;
     if (SVX_ORDERS_PAGES.indexOf(ui.page) < 0) return;

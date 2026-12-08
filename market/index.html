@@ -3223,7 +3223,7 @@ html[data-mode="dark"] .pd-off{background:rgba(229,72,77,.16)}
          faqat haqiqiy API do'konlari (demo yo'q). -->
     <div class="sec" id="home-stores-sec" style="display:none">
       <div class="sech"><h3 id="home-stores-title">Do'konlar</h3>
-        <span class="more" data-act="stores-all"><span id="home-stores-all">Barchasi</span> ›</span></div>
+        <span class="more" data-act="stores-all" id="home-stores-all">Barchasi ›</span></div>
     </div>
     <div class="stores" id="home-stores" style="display:none"></div>
 
@@ -4633,7 +4633,7 @@ function applyStatic(){
   set('[data-tab="cart"] span', t("nav.cart"));
   set("#cats-all", t("common.all") + " ›");
   set("#home-stores-title", t("home.storesTitle"));
-  set("#home-stores-all", t("common.all"));
+  set("#home-stores-all", t("common.all") + " ›");
   ph("#q-home", t("home.searchPh"));
   ph("#q-main", t("search.ph"));
   ph("#v-cat .search input", t("search.ph"));
