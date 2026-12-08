@@ -3211,6 +3211,45 @@ html.no-anim .bst-dot{animation:none}
   font-size:12.5px;font-weight:600;color:var(--text2);line-height:1.45;text-align:center}
 .bst-skel{height:120px;border-radius:22px;background:var(--fill);margin-bottom:10px;animation:bstShimmer 1.2s linear infinite}
 @keyframes bstShimmer{0%{opacity:.55}50%{opacity:.9}100%{opacity:.55}}
+
+/* Tepa xavfsiz hudud (Macho #70447, IMG_3542): iPhone'da sarlavha status bar /
+   Dynamic Island ostiga kirib qolmasin. Telegram to'liq ekranda --tg-top,
+   qurilmada env(safe-area-inset-top) keladi; ikkalasi ham 0 bo'lsa 54px. */
+#sh-botstats .sh-head,#sh-botusers .sh-head{padding-top:calc(max(var(--safe-t), 54px) + 6px)}
+
+/* Kartochka bosiladi — o'ngida › belgisi */
+button.bst-hero{display:block;width:100%;text-align:left;border:0;font:inherit;cursor:pointer}
+button.bst-hero:active{transform:scale(.988)}
+button.bst-card{display:block;width:100%;text-align:left;border:0;font:inherit;cursor:pointer;position:relative}
+button.bst-card:active{background:var(--fill2)}
+.bst-more{margin-left:auto;font-size:16px;font-weight:700;opacity:.5;line-height:1}
+.bst-hero .bst-more{position:absolute;right:16px;top:18px;opacity:.75;font-size:19px}
+
+/* ---------------- Foydalanuvchilar ro'yxati (bot statistikasi kartochkalari) ---------------- */
+#sh-botusers .sh-body{padding:8px 14px calc(24px + var(--safe-b))}
+.bu-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:14px 4px 10px}
+.bu-head b{font-size:20px;font-weight:800;letter-spacing:-.5px;color:var(--text)}
+.bu-head span{font-size:12px;font-weight:700;color:var(--text2)}
+.bu-list{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.bu-row{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-bottom:.5px solid var(--sep);position:relative}
+.bu-row:last-child{border-bottom:0}
+.bu-av{position:relative;width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,#0B192C 0%,#007AFF 140%);color:#fff;font-size:15px;font-weight:800;letter-spacing:-.3px}
+.bu-av i{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;
+  background:var(--green);border:2.5px solid var(--card);display:none}
+.bu-av.on i{display:block}
+.bu-t{flex:1;min-width:0}
+.bu-n{font-size:15px;font-weight:700;color:var(--text);letter-spacing:-.2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bu-u{display:inline-block;font-size:12.5px;font-weight:600;color:var(--blue);margin-top:2px}
+.bu-u.mut{color:var(--text3);font-weight:500}
+.bu-m{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:7px}
+.bu-id{padding:3px 8px;border-radius:8px;background:var(--fill2);color:var(--text2);
+  font-size:10.5px;font-weight:700;white-space:nowrap}
+.bu-m em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--text3)}
+.bu-empty{margin-top:26px;text-align:center;font-size:12.5px;font-weight:600;color:var(--text3);line-height:1.55}
+.bu-skel{height:68px;border-radius:14px;background:var(--fill2);margin-bottom:8px;animation:bstShimmer 1.2s linear infinite}
+.bu-note{margin-top:12px;text-align:center;font-size:11px;font-weight:500;color:var(--text3);line-height:1.45}
 </style>
 </head>
 <body>
@@ -3667,6 +3706,20 @@ html.no-anim .bst-dot{animation:none}
       </button>
     </div>
     <div class="sh-body" id="bst-body"></div>
+  </div>
+
+  <!-- Foydalanuvchilar ro'yxati — statistikadagi kartochka bosilganda (Macho #70447) -->
+  <div class="sheet" id="sh-botusers" aria-hidden="true">
+    <div class="sh-head">
+      <button class="round" data-act="bu-back" aria-label="Orqaga">
+        <svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <div class="t" id="bu-title">Foydalanuvchilar</div>
+      <button class="round" data-act="bu-refresh" id="bu-refresh" aria-label="Yangilash">
+        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+      </button>
+    </div>
+    <div class="sh-body" id="bu-body"></div>
   </div>
 
   <button class="ai-fab" id="ai-fab" aria-label="SAVRIX AI yordamchi" title="SAVRIX AI">
@@ -4618,7 +4671,15 @@ Object.assign(DICT.uz, {
   "bst.updated": "Oxirgi yangilanish: {t}",
   "bst.auto": "Har 10 soniyada avtomatik yangilanadi",
   "bst.error": "Statistika yuklanmadi. Qayta urinib ko'ring.",
-  "bst.note": "Raqamlar @Savrixuzbot va Mini App'dan real vaqtda hisoblanadi — demo yoki taxminiy qiymat yo'q."
+  "bst.note": "Raqamlar @Savrixuzbot va Mini App'dan real vaqtda hisoblanadi — demo yoki taxminiy qiymat yo'q.",
+  "bst.fAll": "Jami foydalanuvchilar", "bst.fToday": "Bugun qo'shilganlar",
+  "bst.fWeek": "7 kunda qo'shilganlar", "bst.fOnline": "Hozir Mini App'da",
+  "bst.count": "{n} ta", "bst.listEmpty": "Bu toifada hozir hech kim yo'q.",
+  "bst.noName": "Telegram foydalanuvchi", "bst.noUsername": "@username yo'q",
+  "bst.joined": "Qo'shilgan:", "bst.lastSeen": "Oxirgi faol:",
+  "bst.todayAt": "bugun {t}", "bst.copied": "ID nusxalandi",
+  "bst.moreRows": "yana {n} ta", "bst.back": "Orqaga",
+  "bst.listTitle": "Foydalanuvchilar"
 });
 Object.assign(DICT.ru, {
   "bst.title": "Статистика бота",
@@ -4638,7 +4699,15 @@ Object.assign(DICT.ru, {
   "bst.updated": "Обновлено в {t}",
   "bst.auto": "Обновляется каждые 10 секунд автоматически",
   "bst.error": "Статистика не загрузилась. Попробуйте ещё раз.",
-  "bst.note": "Цифры считаются в реальном времени из @Savrixuzbot и Mini App — без демо и примерных значений."
+  "bst.note": "Цифры считаются в реальном времени из @Savrixuzbot и Mini App — без демо и примерных значений.",
+  "bst.fAll": "Все пользователи", "bst.fToday": "Пришли сегодня",
+  "bst.fWeek": "За 7 дней", "bst.fOnline": "Сейчас в Mini App",
+  "bst.count": "{n}", "bst.listEmpty": "В этой категории сейчас никого нет.",
+  "bst.noName": "Пользователь Telegram", "bst.noUsername": "@username нет",
+  "bst.joined": "Добавлен:", "bst.lastSeen": "Активен:",
+  "bst.todayAt": "сегодня {t}", "bst.copied": "ID скопирован",
+  "bst.moreRows": "ещё {n}", "bst.back": "Назад",
+  "bst.listTitle": "Пользователи"
 });
 Object.assign(DICT.en, {
   "bst.title": "Bot statistics",
@@ -4658,7 +4727,15 @@ Object.assign(DICT.en, {
   "bst.updated": "Updated at {t}",
   "bst.auto": "Refreshes automatically every 10 seconds",
   "bst.error": "Statistics did not load. Try again.",
-  "bst.note": "Numbers are counted live from @Savrixuzbot and the Mini App — no demo or estimated values."
+  "bst.note": "Numbers are counted live from @Savrixuzbot and the Mini App — no demo or estimated values.",
+  "bst.fAll": "All users", "bst.fToday": "Joined today",
+  "bst.fWeek": "Joined in 7 days", "bst.fOnline": "In the Mini App now",
+  "bst.count": "{n}", "bst.listEmpty": "Nobody in this category right now.",
+  "bst.noName": "Telegram user", "bst.noUsername": "no @username",
+  "bst.joined": "Joined:", "bst.lastSeen": "Last active:",
+  "bst.todayAt": "today {t}", "bst.copied": "ID copied",
+  "bst.moreRows": "{n} more", "bst.back": "Back",
+  "bst.listTitle": "Users"
 });
 
 /* ---------------- «Shikoyat qilish» (Macho #65479) ----------------
@@ -4743,6 +4820,7 @@ function applyStatic(){
   set("#similar-sub", t("similar.sub"));
   set("#dash-title", t("dash.title"));
   set("#bst-title", t("bst.title"));
+  set("#bu-title", t("bst.listTitle"));
   const ph = (sel, txt) => { const el = qs(sel); if (el) el.setAttribute("placeholder", txt); };
   set('[data-tab="home"] span', t("nav.home"));
   set('[data-tab="cat"] span', t("nav.cat"));
@@ -5954,18 +6032,21 @@ function bstBuild(){
   if (!box) return;
   const d = bstData || {};
   let h = '';
-  h += '<div class="bst-hero">' +
+  h += '<button type="button" class="bst-hero" data-act="bst-users" data-filter="all">' +
        '<div class="k">' + esc(t("bst.total")) + '</div>' +
        '<div class="v" data-bst="total">' + esc(num(d.total_bot_users)) + '</div>' +
-       '<div class="s">@Savrixuzbot · ' + esc(t("bst.allTime")) + '</div></div>';
+       '<div class="s">@Savrixuzbot · ' + esc(t("bst.allTime")) + '</div>' +
+       '<span class="bst-more">›</span></button>';
   h += '<div class="bst-grid">' +
-       '<div class="bst-card"><div class="k">' + esc(t("bst.newToday")) + '</div>' +
+       '<button type="button" class="bst-card" data-act="bst-users" data-filter="today">' +
+       '<div class="k">' + esc(t("bst.newToday")) + '<span class="bst-more">›</span></div>' +
        '<div class="v" data-bst="today">' + esc(num(d.new_today)) + '</div>' +
-       '<div class="s" data-bst="week">' + esc(t("bst.new7d", { n: num(d.new_7d) })) + '</div></div>' +
-       '<div class="bst-card"><div class="k">' + esc(t("bst.online")) + '</div>' +
+       '<div class="s" data-bst="week">' + esc(t("bst.new7d", { n: num(d.new_7d) })) + '</div></button>' +
+       '<button type="button" class="bst-card" data-act="bst-users" data-filter="online">' +
+       '<div class="k">' + esc(t("bst.online")) + '<span class="bst-more">›</span></div>' +
        '<div class="v" data-bst="online">' + esc(num(d.online_now)) + '</div>' +
        '<div class="s"><span class="bst-live"><i class="bst-dot"></i>' +
-       '<span data-bst="live">' + esc(t("bst.onlineIdle")) + '</span></span></div></div>' +
+       '<span data-bst="live">' + esc(t("bst.onlineIdle")) + '</span></span></div></button>' +
        '</div>';
   h += '<div class="bst-extras">' +
        '<div class="bst-mini"><b data-bst="stores">' + esc(num(d.active_stores)) + '</b><span>' + esc(t("bst.stores")) + '</span></div>' +
@@ -6068,6 +6149,113 @@ function maybeOpenBotStats(raw){
   setSearchIdle();
   openBotStats();
   return true;
+}
+
+/* ---------------- Foydalanuvchilar ro'yxati (Macho #70447) ----------------
+   Statistikadagi kartochka bosilganda ochiladi: ism, @username (t.me havolasi),
+   Telegram ID (bosilsa nusxalanadi), qo'shilgan va oxirgi faol vaqti.
+   Ma'lumot /public/market/bot-stats/users dan — faqat haqiqiy baza. */
+const BU_FILTER_TITLE = {
+  all: "bst.fAll", today: "bst.fToday", week: "bst.fWeek", online: "bst.fOnline"
+};
+let buFilter = "all", buData = null, buBusy = false, buErr = "";
+
+function buInitials(name){
+  const s = String(name || "").trim();
+  if (!s) return "?";
+  return s.split(/\s+/).slice(0, 2).map(p => p.charAt(0).toUpperCase()).join("");
+}
+function buDate(iso){
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return "";
+  const p = (x) => (x < 10 ? "0" : "") + x;
+  const today = new Date();
+  const sameDay = d.getFullYear() === today.getFullYear() && d.getMonth() === today.getMonth() &&
+    d.getDate() === today.getDate();
+  const time = p(d.getHours()) + ":" + p(d.getMinutes());
+  if (sameDay) return t("bst.todayAt", { t: time });
+  return p(d.getDate()) + "." + p(d.getMonth() + 1) + "." + d.getFullYear() + ", " + time;
+}
+function buRowHTML(u){
+  const name = u.name || t("bst.noName");
+  const uname = u.username ? String(u.username) : "";
+  const link = uname
+    ? '<a class="bu-u" href="https://t.me/' + encodeURIComponent(uname) + '" target="_blank" rel="noopener">@' + esc(uname) + '</a>'
+    : '<span class="bu-u mut">' + esc(t("bst.noUsername")) + '</span>';
+  const stamps = [];
+  if (u.first_seen_at) stamps.push(t("bst.joined") + " " + buDate(u.first_seen_at));
+  if (u.last_seen_at) stamps.push(t("bst.lastSeen") + " " + buDate(u.last_seen_at));
+  let meta = '<span class="bu-id" data-act="bu-copy" data-copy="' + esc(String(u.telegram_id)) + '">ID ' + esc(String(u.telegram_id)) + '</span>';
+  if (stamps.length) meta += '<em>' + esc(stamps.join(" · ")) + '</em>';
+  return '<div class="bu-row">' +
+    '<div class="bu-av' + (u.online ? ' on' : '') + '">' + esc(buInitials(u.name)) + '<i></i></div>' +
+    '<div class="bu-t">' +
+      '<div class="bu-n">' + esc(name) + '</div>' + link +
+      '<div class="bu-m">' + meta + '</div>' +
+    '</div></div>';
+}
+function renderBotUsers(){
+  const box = $("bu-body");
+  if (!box) return;
+  if (!buData){
+    if (buErr){
+      box.innerHTML = '<div class="bu-empty">' + esc(buErr) + '</div>' +
+        '<div class="bst-foot"><button class="fbtn" data-act="bu-refresh">' + esc(t("bst.refresh")) +
+        '</button><button class="fbtn on" data-act="bu-back">' + esc(t("bst.back")) + '</button></div>';
+      return;
+    }
+    box.innerHTML = '<div class="bu-skel"></div><div class="bu-skel"></div><div class="bu-skel"></div>';
+    return;
+  }
+  const items = buData.items || [];
+  let h = '<div class="bu-head"><b>' + esc(t(BU_FILTER_TITLE[buFilter] || "bst.fAll")) + '</b>' +
+          '<span>' + esc(t("bst.count", { n: num(buData.total) })) + '</span></div>';
+  if (!items.length){
+    h += '<div class="bu-empty">' + esc(t("bst.listEmpty")) + '</div>';
+  } else {
+    h += '<div class="bu-list">' + items.map(buRowHTML).join("") + '</div>';
+    if (Number(buData.total) > items.length){
+      h += '<div class="bu-note">' + esc(t("bst.moreRows", { n: num(Number(buData.total) - items.length) })) + '</div>';
+    }
+  }
+  box.innerHTML = h;
+}
+async function loadBotUsers(){
+  if (buBusy) return;
+  buBusy = true;
+  if (!buData) renderBotUsers();
+  try{
+    buData = await api("/public/market/bot-stats/users?code=" + encodeURIComponent(BOT_STATS_CODE) +
+      "&filter=" + encodeURIComponent(buFilter) + "&limit=100");
+    buErr = "";
+  }catch(err){
+    buErr = (err && err.message) || t("bst.error");
+    if (!buData) haptic("err");
+  }finally{
+    buBusy = false;
+    renderBotUsers();
+  }
+}
+function openBotUsers(filter){
+  buFilter = BU_FILTER_TITLE[filter] ? filter : "all";
+  buData = null; buErr = "";
+  openSheet("sh-botusers");
+  renderBotUsers();
+  loadBotUsers();
+  haptic("light");
+}
+function copyText(value){
+  const text = String(value || "");
+  if (!text) return;
+  const done = () => { haptic("light"); toast(t("bst.copied")); };
+  try{
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(() => toast(text));
+      return;
+    }
+  }catch(e){}
+  toast(text);
 }
 
 /* ---------------------------- image search ---------------------------- */
@@ -8387,6 +8575,11 @@ function handleAction(act, el){
     /* Bot statistikasi oynasi (68610716) */
     case "bst-refresh": loadBotStats(); break;
     case "bst-close": closeBotStats(); break;
+    /* Kartochka bosildi — o'sha toifadagi foydalanuvchilar ro'yxati */
+    case "bst-users": openBotUsers(el.getAttribute("data-filter") || "all"); break;
+    case "bu-back": openBotStats(); break;
+    case "bu-refresh": loadBotUsers(); break;
+    case "bu-copy": copyText(el.getAttribute("data-copy")); break;
     case "settings": openSettings(); break;
     case "myinfo": openMyInfo(); break;
     case "set-edit": settingsEditing = true; renderSettingsScreen(); break;
