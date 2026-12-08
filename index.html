@@ -18162,8 +18162,11 @@ function t(key, params) {
 
 function fmtNum(v) {
   const lang = (state && state.lang) || "uz";
-  const loc = lang === "en" ? "en-US" : lang === "ru" ? "ru-RU" : "uz-UZ";
-  try { return new Intl.NumberFormat(loc).format(Math.round(v)); } catch (e) { return String(Math.round(v)); }
+  const n = Math.round(Number(v) || 0);
+  /* o'zbekcha: mingliklar probel bilan — «120 000 so'm» (Macho #71274 matnlari) */
+  if (lang === "uz") return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  const loc = lang === "en" ? "en-US" : "ru-RU";
+  try { return new Intl.NumberFormat(loc).format(n); } catch (e) { return String(n); }
 }
 function fmtMoney(v) {
   return fmtNum(v) + " " + CUR[(state && state.lang) || "uz"];
@@ -19900,8 +19903,7 @@ const LAND_FEATS = [
   { n: 2, icon: "inventory" },
   { n: 3, icon: "delivery" },
   { n: 4, icon: "box" },
-  { n: 5, icon: "chart" },
-  { n: 6, icon: "shield" }
+  { n: 5, icon: "chart" }
 ];
 /* Kichik «jonli» dashboard ko'rinishi — bosh sahifadagi preview bloki */
 function landPreviewHTML() {
