@@ -5,11 +5,11 @@
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAVRIX — Do'konlar uchun 24/7 AI savdo platformasi</title>
-<meta name="description" content="SAVRIX: Instagram va Telegram chatlari, AI savdo agenti, ombor, buyurtma, to'lov va yetkazib berish bir platformada.">
+<meta name="description" content="SAVRIX: Telegram chati va AI savdo agenti, ombor, buyurtma, P2P/karta hamda Payme/Click/Uzum Bank to'lovi, Yandex Go yetkazish — bir platformada.">
 <meta name="theme-color" content="#F3F4F6">
 <meta name="color-scheme" content="light">
 <meta property="og:title" content="SAVRIX — Do'konlar uchun 24/7 AI savdo platformasi">
-<meta property="og:description" content="AI sotuvchi, ombor, buyurtma, HumoCard to'lovi va Yandex yetkazish — bitta veb-ilovada. O'zbek, rus va ingliz tilida.">
+<meta property="og:description" content="AI sotuvchi, ombor va buyurtma; to'lov P2P/karta, Payme/Click/Uzum Bank orqali; yetkazish Yandex Go bilan — bitta veb-ilovada. O'zbek, rus va ingliz tilida.">
 <!-- Telegram Mini App: window.Telegram.WebApp va initData.
      `async` YO'Q: skript 44 KB va bir zumda yuklanadi, lekin async bo'lsa
      api.js undan oldin ishga tushib, `tg.ready()`/`tg.expand()`/
@@ -4449,6 +4449,134 @@ html[data-theme] .auth-card .field .hint{display:block;font-size:10.5px;font-wei
 
 /* ===== BOSH SAHIFA · STATISTIKA · VARIANT JADVALI · AI OMBOR · TOGGLE ===== */
 /* Faqat mavjud tokenlar: --surface*, --line*, --accent*, --ink*, 4px shkala. */
+
+
+
+
+/* 2026-12-08 (Macho #71377): mahsulot kartochkasi — rasm tili + 2–3 variant */
+.pf-cards{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px;background:linear-gradient(170deg,rgba(15,17,21,.02),transparent)}
+.pf-cards .pfc-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pf-cards .pfc-h b{font-size:12.5px;color:var(--ink)}
+.pf-cards .pfc-h span{font-size:11px;color:var(--ink-3)}
+.pfc-langs{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.pfc-lang{height:30px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);
+  font-size:11.5px;font-weight:600;color:var(--ink-2);cursor:pointer}
+.pfc-lang.on{border-color:var(--accent-line);background:var(--accent-soft);color:var(--accent)}
+.pfc-actions{display:flex;align-items:center;gap:9px;margin-top:10px;flex-wrap:wrap}
+.pfc-hint{font-size:10.5px;color:var(--ink-4)}
+.pfc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:11px}
+.pfc-var{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--surface-2);display:flex;flex-direction:column}
+.pfc-var.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.pfc-var img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.pfc-var .pfc-pick{height:30px;border:0;background:transparent;font-size:11px;font-weight:700;color:var(--ink-2);cursor:pointer}
+.pfc-var.on .pfc-pick{color:var(--accent)}
+@media (max-width:600px){.pfc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== 2026-12-08: Kassa nazorati va Talab tahlili (Macho #71201) ===== */
+.pos-ctl .pctl-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pctl-kpi{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:11px;padding:9px 10px;min-width:0}
+.pctl-kpi em{display:block;font-style:normal;font-size:9.5px;letter-spacing:.02em;color:var(--ink-4)}
+.pctl-kpi b{display:block;font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.pctl-kpi.warn b{color:#B45309}
+.pctl-kpi.bad b{color:#B91C1C}
+.pctl-rows{margin-top:12px;display:grid;gap:2px}
+.pctl-row{display:flex;align-items:center;gap:10px;padding:8px 2px;border-top:1px solid var(--line-soft);font-size:12px}
+.pctl-row:first-child{border-top:0}
+.pctl-row .t{font-variant-numeric:tabular-nums;color:var(--ink-4);font-size:11px;flex:0 0 44px}
+.pctl-row .n{flex:1;min-width:0;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pctl-row .a{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
+.pctl-row.warn{background:rgba(192,57,43,.045);border-radius:8px;padding:8px 8px}
+.pctl-row.warn .n{color:#8C2F1F;font-weight:600}
+.pctl-row.warn .a{color:#B91C1C}
+.pctl-row.ok .a{color:var(--ink)}
+.pctl-empty{font-size:12px;color:var(--ink-4);padding:10px 0}
+.pctl-shift{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px;background:linear-gradient(170deg,rgba(15,17,21,.02),transparent)}
+.pctl-shift .sh-h{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-4)}
+.pctl-shift .sh-b{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-top:10px}
+.pctl-shift label{display:grid;gap:4px;font-size:10.5px;color:var(--ink-3)}
+.pctl-shift input{height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);padding:0 10px;font-size:13px;color:var(--ink);width:170px;font-variant-numeric:tabular-nums}
+.pctl-shift .exp{font-size:12px;color:var(--ink-2)}
+.pctl-shift .exp b{font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+.pctl-diff{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:12px;font-weight:700;padding:8px 10px;border-radius:10px}
+.pctl-diff.bad{background:rgba(192,57,43,.08);color:#B91C1C}
+.pctl-diff.good{background:var(--accent-soft);color:var(--accent)}
+.pos-dmd .dmd-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dmd-top{margin-top:12px;display:grid;gap:8px}
+.dmd-row{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:12px}
+.dmd-row .rk{font-size:10px;color:var(--ink-4);font-variant-numeric:tabular-nums}
+.dmd-row .q{min-width:0}
+.dmd-row .q b{display:block;font-size:12px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dmd-bar{height:5px;border-radius:3px;background:var(--surface-3);margin-top:4px;overflow:hidden}
+.dmd-bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.dmd-row .c{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
+.dmd-row .c em{display:block;font-style:normal;font-size:10px;font-weight:700;color:var(--accent)}
+.dmd-row .c em.down{color:var(--ink-4)}
+.dmd-zero{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dmd-zero .chip{font-size:11px}
+.dmd-adv{margin-top:12px;display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55;color:var(--ink-2);
+  background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:11px;padding:10px 12px}
+.dmd-adv svg{flex:0 0 14px;color:var(--accent);margin-top:2px}
+@media (max-width:900px){.pos-ctl .pctl-kpis,.pos-dmd .dmd-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== 2026-12-08: bosh sahifa (Tariflar ✓/✗, kanal holati, taqqoslash, demo tab) ===== */
+.plan li.no{color:var(--ink-4);text-decoration:line-through;text-decoration-color:rgba(192,57,43,.35)}
+.plan li.no svg{color:#C0392B}
+
+.land-proof{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.land-proof span{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;
+  background:var(--surface-2);border:1px solid var(--line-soft);font-size:11px;font-weight:600;color:var(--ink-2)}
+.land-proof svg{color:var(--accent)}
+.lpv-tabs{display:flex;gap:4px;padding:8px 2px 2px}
+.lpv-tab{height:28px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-3);
+  font-size:11.5px;font-weight:700;cursor:pointer;transition:.18s var(--ease-out)}
+.lpv-tab:hover{background:var(--surface-3);color:var(--ink)}
+.lpv-tab.on{background:var(--surface-2);color:var(--ink);box-shadow:0 0 0 1px var(--line) inset}
+.lpv-pane{display:none;gap:10px}
+.lpv-pane.on{display:grid}
+.lpv-note{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--ink-3)}
+.lpv-note svg{color:var(--accent)}
+.lpv-pos-h{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink)}
+.lpv-badge{margin-left:auto;font-size:9px;font-weight:800;letter-spacing:.08em;color:var(--accent);
+  background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:2px 6px}
+.lpv-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--ink-2);
+  padding:7px 0;border-bottom:1px dashed var(--line-soft)}
+.lpv-row b{font-variant-numeric:tabular-nums;color:var(--ink)}
+.lpv-row.sep{border-bottom:0;font-weight:700;color:var(--ink)}
+.lpv-pays{display:flex;gap:6px}
+.lpv-pays span{flex:1;height:28px;display:grid;place-items:center;border-radius:8px;background:var(--surface-2);
+  border:1px solid var(--line-soft);font-size:10.5px;font-weight:700;color:var(--ink-3)}
+.lpv-pays span.on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.land-plan .lp-who{font-size:11px;line-height:1.45;color:var(--ink-3);margin-top:6px}
+.land-plan .lp-sec{margin-top:11px;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}
+.land-plan .lp-sec.no{color:#9A5B00}
+.land-plan ul.lp-yes{margin:6px 0 0}
+.land-plan ul.lp-no{margin:6px 0 10px}
+.land-plan ul.lp-no li{color:var(--ink-4)}
+.land-plan ul.lp-no li svg{color:#C0392B}
+.land-plan ul.lp-no li span{text-decoration:line-through;text-decoration-color:rgba(192,57,43,.45)}
+.land-plan .lp-ai-line{display:flex;align-items:center;gap:6px;margin-top:9px;font-size:11px;font-weight:700;color:var(--accent)}
+.land-chans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.land-chan-col{background:linear-gradient(160deg,#FFFFFF,#F4F6F5);border:1px solid var(--line);border-radius:16px;padding:16px}
+.land-chan-col.wait{background:linear-gradient(160deg,#FFFFFF,#FAF7F1);border-color:#EFE6D6}
+.land-chan-col .lc-h{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.land-chan-col.wait .lc-h{color:#9A5B00}
+.land-chan{padding:9px 0;border-top:1px solid var(--line-soft)}
+.land-chan:first-of-type{border-top:0}
+.land-chan b{display:block;font-size:13px;color:var(--ink)}
+.land-chan p{margin:3px 0 0;font-size:11.5px;line-height:1.5;color:var(--ink-3)}
+.land-vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.land-vs-col{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--surface-2)}
+.land-vs-col.auto{border-color:var(--accent-line);background:linear-gradient(160deg,rgba(14,138,79,.06),#FFFFFF)}
+.land-vs-col .vs-h{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4);margin-bottom:8px}
+.land-vs-col.auto .vs-h{color:var(--accent)}
+.vs-row{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line-soft);font-size:12px;line-height:1.5;color:var(--ink-2)}
+.vs-row:first-of-type{border-top:0}
+.land-vs-col.manual .vs-row svg{color:#C0392B;flex:0 0 12px;margin-top:2px}
+.land-vs-col.auto .vs-row svg{color:var(--accent);flex:0 0 12px;margin-top:2px}
+@media (max-width:760px){
+  .land-chans,.land-vs{grid-template-columns:minmax(0,1fr)}
+}
 
 /* ---------- 1. Kirishdan oldingi SaaS bosh sahifasi ---------- */
 html[data-theme] .auth.land,html[data-theme] .auth.auth--form{display:block}
@@ -9020,7 +9148,7 @@ const I18N = {
     "pay.merchant": "Merchant ID", "pay.mode": "Rejim", "pay.test": "Test",
 
     "dlv.type.taxi": "Taksi", "dlv.type.courier": "Kuryer", "dlv.type.pickup": "O'zi olib ketadi",
-    "dlv.type.yandex": "Yandex Delivery",
+    "dlv.type.yandex": "Yandex Delivery · qo'lda",
     "dlv.svc_yandex": "Yandex kuryeri buyurtmani omborga borib olib ketadi", "dlv.svc_taxi": "Taksi chaqirish — haydovchi pochtani olib ketadi",
     "dlv.eta_yandex": "60–90 daqiqa", "dlv.eta_taxi": "15–25 daqiqa", "dlv.connected": "Yandex ulangan",
     "dlv.active_n": "{{n}} yo'lda", "dlv.taxi_call": "Taksi chaqirish", "dlv.delivered_btn": "Yetkazildi",
@@ -9273,7 +9401,7 @@ const I18N = {
     "plan.money": "so'm", "plan.month": "oy", "plan.per_month": "/oy",
     "plan.p.week": "Haftalik", "plan.p.month": "Oylik", "plan.p.year": "Yillik",
     "plan.word.week": "hafta", "plan.word.month": "oy",
-    "plan.year_save": "-7%", "plan.year_total": "Yiliga {{sum}}", "plan.week_total": "Yiliga {{sum}} (haftalab)", "plan.try3": "3 kun bepul sinab ko'rish", "plan.try3_note": "Tarifni 3 kun bepul sinab ko'rish — butun hisobingizda bir marta. Sinov tugagach faqat to'lov bilan davom etadi.", "plan.try3_title": "{{plan}} tarifini sinab ko'rish", "plan.try3_text": "{{plan}} tarifi 3 kunga ochiladi. Bu imkoniyat butun hisobingizda faqat bir marta beriladi — 3 kundan keyin davom etish uchun tarifni to'laysiz.", "plan.try3_go": "3 kun bepul boshlash", "plan.try3_started": "{{plan}} tarifi 3 kunga ochildi", "plan.trial3_name": "3 kunlik tarif sinovi", "ob.trial_used": "Sinov allaqachon ishlatilgan — pullik tarifni tanlang",
+    "plan.year_save": "-7%", "plan.year_total": "Yiliga {{sum}}", "plan.week_total": "Yiliga {{sum}} (haftalab)", "plan.trial3_name": "3 kunlik tarif sinovi", "ob.trial_used": "Sinov allaqachon ishlatilgan — pullik tarifni tanlang",
     "plan.ai_per": "{{n}} ta AI javob / {{period}}", "plan.used_month": "Bu oy ishlatilgan",
     "plan.cur_limit": "Joriy limit", "plan.ai_used_short": "AI javob ishlatildi",
     "plan.rollover": "O'tgan oydan o'tgan: +{{n}} ta javob", "plan.f.rollover": "Ishlatilmagan javoblar keyingi oyga o'tadi",
@@ -10312,6 +10440,7 @@ const I18N = {
     "hc.pay_payme": "Pay with Payme",
     "hc.pay_claim": "I've paid",
     "hc.pay_receipt": "Send receipt",
+    "hc.pay_uploading": "Sending…",
     "hc.pay_review": "Payment is being checked — the plan switches on once confirmed",
     "hc.pay_receipt_ok": "Receipt received — checking",
     "hc.pay_receipt_bad": "Could not send the receipt — try again",
@@ -10462,7 +10591,7 @@ const I18N = {
     "pay.merchant": "Merchant ID", "pay.mode": "Mode", "pay.test": "Test",
 
     "dlv.type.taxi": "Taxi", "dlv.type.courier": "Courier", "dlv.type.pickup": "Self pickup",
-    "dlv.type.yandex": "Yandex Delivery",
+    "dlv.type.yandex": "Yandex Delivery · manually",
     "dlv.svc_yandex": "Yandex courier picks the parcel up at your warehouse", "dlv.svc_taxi": "Call a taxi — the driver takes the parcel",
     "dlv.eta_yandex": "60–90 min", "dlv.eta_taxi": "15–25 min", "dlv.connected": "Yandex connected",
     "dlv.active_n": "{{n}} on the way", "dlv.taxi_call": "Call a taxi", "dlv.delivered_btn": "Delivered",
@@ -10713,7 +10842,7 @@ const I18N = {
     "plan.money": "UZS", "plan.month": "mo", "plan.per_month": "/mo",
     "plan.p.week": "Weekly", "plan.p.month": "Monthly", "plan.p.year": "Yearly",
     "plan.word.week": "week", "plan.word.month": "mo",
-    "plan.year_save": "-7%", "plan.year_total": "{{sum}} per year", "plan.week_total": "{{sum}} per year (weekly)", "plan.try3": "Try free for 3 days", "plan.try3_note": "Try a plan free for 3 days — once per account. After it ends, only a paid plan continues.", "plan.try3_title": "Try the {{plan}} plan", "plan.try3_text": "The {{plan}} plan opens for 3 days. This chance is given once per account — after 3 days you pay to continue.", "plan.try3_go": "Start 3 free days", "plan.try3_started": "{{plan}} is open for 3 days", "plan.trial3_name": "3-day plan trial", "ob.trial_used": "The trial has already been used — choose a paid plan",
+    "plan.year_save": "-7%", "plan.year_total": "{{sum}} per year", "plan.week_total": "{{sum}} per year (weekly)", "plan.trial3_name": "3-day plan trial", "ob.trial_used": "The trial has already been used — choose a paid plan",
     "plan.ai_per": "{{n}} AI replies / {{period}}", "plan.used_month": "Used this month",
     "plan.cur_limit": "Current limit", "plan.ai_used_short": "AI replies used",
     "plan.rollover": "Rolled over from last month: +{{n}} replies", "plan.f.rollover": "Unused replies roll over to the next month",
@@ -11903,7 +12032,7 @@ const I18N = {
     "pay.merchant": "Merchant ID", "pay.mode": "Режим", "pay.test": "Тест",
 
     "dlv.type.taxi": "Такси", "dlv.type.courier": "Курьер", "dlv.type.pickup": "Самовывоз",
-    "dlv.type.yandex": "Yandex Delivery",
+    "dlv.type.yandex": "Yandex Delivery · вручную",
     "dlv.svc_yandex": "Курьер Yandex забирает заказ с вашего склада", "dlv.svc_taxi": "Вызвать такси — водитель забирает посылку",
     "dlv.eta_yandex": "60–90 минут", "dlv.eta_taxi": "15–25 минут", "dlv.connected": "Yandex подключён",
     "dlv.active_n": "{{n}} в пути", "dlv.taxi_call": "Вызвать такси", "dlv.delivered_btn": "Доставлено",
@@ -12154,7 +12283,7 @@ const I18N = {
     "plan.money": "сум", "plan.month": "мес", "plan.per_month": "/мес",
     "plan.p.week": "Недельный", "plan.p.month": "Месячный", "plan.p.year": "Годовой",
     "plan.word.week": "нед", "plan.word.month": "мес",
-    "plan.year_save": "-7%", "plan.year_total": "{{sum}} в год", "plan.week_total": "{{sum}} в год (по неделям)", "plan.try3": "3 дня бесплатно", "plan.try3_note": "Попробуйте тариф 3 дня бесплатно — один раз на аккаунт. После окончания — только оплата.", "plan.try3_title": "Попробовать тариф {{plan}}", "plan.try3_text": "Тариф {{plan}} открывается на 3 дня. Эта возможность даётся один раз на аккаунт — через 3 дня для продолжения нужна оплата.", "plan.try3_go": "Начать 3 дня бесплатно", "plan.try3_started": "Тариф {{plan}} открыт на 3 дня", "plan.trial3_name": "3-дневный триал тарифа", "ob.trial_used": "Пробный период уже использован — выберите платный тариф",
+    "plan.year_save": "-7%", "plan.year_total": "{{sum}} в год", "plan.week_total": "{{sum}} в год (по неделям)", "plan.trial3_name": "3-дневный триал тарифа", "ob.trial_used": "Пробный период уже использован — выберите платный тариф",
     "plan.ai_per": "{{n}} AI-ответов / {{period}}", "plan.used_month": "Использовано за месяц",
     "plan.cur_limit": "Текущий лимит", "plan.ai_used_short": "AI-ответов использовано",
     "plan.rollover": "Перенос с прошлого месяца: +{{n}} ответов", "plan.f.rollover": "Неиспользованные ответы переносятся на следующий месяц",
@@ -12838,7 +12967,7 @@ Object.assign(I18N.uz, {
   "voice.soon_title": "Bu brauzerda ovoz ochilmagan",
   "voice.soon_text": "Brauzeringiz mikrofon bilan yozishni qo'llab-quvvatlamaydi. Chrome, Safari yoki Edge'da ochsangiz ovozli suhbat bepul ishlaydi — matnli AI chat hozir ham to'liq ishlaydi.",
   "voice.plan_locked_title": "Ovozli AI — Biznes va Pro tarifida",
-  "voice.plan_locked_text": "Matnli AI chat hamma tarifda ishlaydi. Ovoz bilan gaplashish Biznes (149 900) yoki Pro (299 900) tarifida ochiladi.",
+  "voice.plan_locked_text": "Matnli AI chat hamma tarifda ishlaydi. Ovoz bilan gaplashish Biznes (249 000) yoki Pro (550 000) tarifida ochiladi.",
   "voice.soon_chip": "Ovoz · Tez kunda",
 
   "ai.cold_wait": "Server uyg'onmoqda — javob 20–40 soniya olishi mumkin…",
@@ -12971,7 +13100,7 @@ Object.assign(I18N.en, {
   "voice.soon_title": "Voice is not available in this browser",
   "voice.soon_text": "Your browser cannot record from the microphone. Open SAVRIX in Chrome, Safari or Edge and voice chat works for free — text AI chat already works here.",
   "voice.plan_locked_title": "Voice AI — on Biznes and Pro",
-  "voice.plan_locked_text": "Text AI chat works on every plan. Talking to the AI opens on Biznes (149,900) or Pro (299,900).",
+  "voice.plan_locked_text": "Text AI chat works on every plan. Talking to the AI opens on Business (249,000) or Pro (550,000).",
   "voice.soon_chip": "Voice · Coming soon",
 
   "ai.cold_wait": "Waking the server up — a reply can take 20–40 seconds…",
@@ -13104,7 +13233,7 @@ Object.assign(I18N.ru, {
   "voice.soon_title": "В этом браузере голос недоступен",
   "voice.soon_text": "Браузер не умеет записывать с микрофона. Откройте SAVRIX в Chrome, Safari или Edge — голосовой чат работает бесплатно; текстовый AI-чат уже работает.",
   "voice.plan_locked_title": "Голосовой AI — на Бизнес и Про",
-  "voice.plan_locked_text": "Текстовый AI-чат работает на всех тарифах. Голосовое общение открывается на Бизнес (149 900) или Про (299 900).",
+  "voice.plan_locked_text": "Текстовый AI-чат работает на всех тарифах. Голосовое общение открывается на тарифе Бизнес (249 000) или Про (550 000).",
   "voice.soon_chip": "Голос · Скоро",
 
   "ai.cold_wait": "Сервер просыпается — ответ может занять 20–40 секунд…",
@@ -14362,6 +14491,221 @@ Object.assign(I18N.ru, { "mkt.brand_short": "Маркет" });
 Object.assign(I18N.uz, { "mkt.store_others": "+{{n}} ta boshqa do'kon" });
 Object.assign(I18N.en, { "mkt.store_others": "+{{n}} more stores" });
 Object.assign(I18N.ru, { "mkt.store_others": "ещё магазинов: {{n}}" });
+
+/* ============ 2026-12-08 (Macho #71274/#71279/#71284): bosh sahifa ============
+   Tarif kartalari ✓/✗ bilan, kanal holati (ishlaydi / kutmoqda), «qo'lda vs
+   SAVRIX» taqqoslash va interaktiv demo (Panel / Chat / Kassa).  Narxlar bitta
+   joyda — `SEED.plans` (120 000 / 249 000 / 550 000). */
+Object.assign(I18N.uz, {
+  "pland.who.start": "Yangi boshlagan kichik do'kon uchun",
+  "pland.who.business": "O'sayotgan do'kon va jamoa uchun",
+  "pland.who.pro": "Tarmoq va yuqori savdo uchun",
+  "pland.incl": "Nimalar bor",
+  "pland.excl": "Nimalar yo'q",
+  "pland.f.voice": "Ovozli AI (30–60 daqiqa)",
+  "pland.f.tgbiz": "Telegram Business",
+  "pland.f.web": "Veb-sayt (mini-do'kon)",
+  "pland.f.adv": "Kengaytirilgan analitika",
+  "pland.f.igtarget": "IG Target (reklama)",
+  "pland.year_eq": "{{sum}} so'm / oy · yillik to'lovda",
+  "land.proof1": "3 tilda: UZ / RU / EN",
+  "land.proof2": "Telegram bot bugundan",
+  "land.proof3": "Karta bilan to'lov, chek bilan tasdiq",
+  "land.pv.tab_panel": "Panel", "land.pv.tab_chat": "Chat", "land.pv.tab_pos": "Kassa",
+  "land.pv.pos_title": "Kassa · bugungi chek", "land.pv.pos_total": "Jami",
+  "land.pv.pos_cash": "Naqd", "land.pv.pos_card": "Karta", "land.pv.pos_debt": "Qarz",
+  "land.pv.pos_item1": "Qishki kurtka · M", "land.pv.pos_item2": "Termos 1 l",
+  "land.ch_kicker": "Kanallar holati",
+  "land.ch_title": "Nima hozir ishlaydi, nima kutmoqda",
+  "land.ch_sub": "Har bir kanalning bugungi holati — va'da emas, aniq holat.",
+  "land.ch_live": "Hozir ishlaydi", "land.ch_wait": "Ruxsat / kalit kutmoqda",
+  "land.ch.tg": "Telegram bot (@Savrixuzbot)",
+  "land.ch.tg_d": "Mijoz xabari, AI javob, buyurtma va chek — hozir.",
+  "land.ch.pos": "Kassa (POS) va shtrix-kod",
+  "land.ch.pos_d": "Kamera bilan skanerlash, naqd/karta/qarz to'lovi va chek.",
+  "land.ch.ai": "AI chat va mahsulot qo'shish",
+  "land.ch.ai_d": "Matnli AI javob; rasm yoki videodan tovarni tanish.",
+  "land.ch.p2p": "P2P chek tekshiruvi",
+  "land.ch.p2p_d": "HumoCard / Card Xabar xabari bilan avtomatik tasdiq.",
+  "land.ch.ig": "Instagram Direct",
+  "land.ch.ig_d": "Meta App Review ruxsati kutilmoqda — tasdiqlangach shu oynada.",
+  "land.ch.tgb": "Telegram Business",
+  "land.ch.tgb_d": "Shaxsiy akkaunt uchun qo'shimcha Telegram kaliti kutilmoqda.",
+  "land.ch.voice": "Ovozli AI",
+  "land.ch.voice_d": "Biznes va Pro'da; serverda OpenAI kaliti kutilmoqda.",
+  "land.ch.web": "Veb-sayt (mini-do'kon)",
+  "land.ch.web_d": "Pro tarifida — keyingi yangilanishda.",
+  "land.vs_kicker": "Bitta ish. Ikki xil kun",
+  "land.vs_title": "Qo'lda yuritish va SAVRIX bilan",
+  "land.vs_sub": "Chapda — odatdagi tartib, o'ngda — xuddi shu ish SAVRIX bilan.",
+  "land.vs_manual": "Qo'lda", "land.vs_auto": "SAVRIX bilan",
+  "land.vs.m1": "Mijozga javobni kutish: kechqurun, dam olish kunlari",
+  "land.vs.s1": "AI 24/7 javob beradi, qoldiqni o'zi aytadi",
+  "land.vs.m2": "Qoldiqni daftar yoki Excelda yuritish",
+  "land.vs.s2": "Kassa sotuvida ombor bir soniyada kamayadi",
+  "land.vs.m3": "Buyurtmani qo'lda ko'chirish, adashish",
+  "land.vs.s3": "Buyurtma chatdan kassaga o'zi tushadi",
+  "land.f6t": "Kassa nazorati va talab tahlili", "land.f6d": "Kamomad, qaytarish va ruxsatsiz chegirma ko'rinadi; xaridor nima qidirayotgani 30 kunlik tahlilda",
+  "land.f6a": "Smena yopilganda naqd pul sanaladi — kamomad darhol", "land.f6b": "Nol natijali qidiruvlar: talab bor, tovar yo'q",
+  "short.accountant": "Moliya", "short.growth": "O'sish", "short.market": "Bozor",
+  "pf.card.title": "Kartochka yaratish", "pf.card.lang": "Rasmdagi matn tili:",
+  "pf.card.gen": "2–3 variant yaratish", "pf.card.loading": "Chizilmoqda…", "pf.card.chosen": "Tanlandi",
+  "pf.card.hint": "Rasm + nom + narx → 3 tayyor kartochka (AI limiti yemaydi)",
+  "pf.card.demo": "Kartochka jonli do'konda yasaladi — demo rejimda o'chirilgan",
+  "pf.card.need_photo": "Avval bitta rasm yuklang", "pf.card.picked": "Kartochka tanlandi — ombor va botga shu ketadi",
+  "pf.card.fail": "Kartochka yasalmadi — boshqa surat bilan urinib ko'ring",
+  "pos.ctl.title": "Kassa nazorati", "pos.ctl.sub": "Naqd, qaytarish, chegirma va smenadagi kamomad — bugun",
+  "pos.ctl.today": "Bugun", "pos.ctl.cash": "Naqd savdo", "pos.ctl.card": "Karta", "pos.ctl.debt": "Qarz",
+  "pos.ctl.returns": "Qaytarish", "pos.ctl.shift": "Smena yopilishi", "pos.ctl.expected": "Kutilgan naqd",
+  "pos.ctl.counted": "Kassadagi naqd", "pos.ctl.close": "Smenani yopish",
+  "pos.ctl.disc_warn": "{{n}} ta ruxsatsiz chegirma: {{sum}} — egasi tasdig'i kerak",
+  "pos.dmd.title": "Talab tahlili", "pos.dmd.sub": "Xaridor nima qidirdi va talab qayerda kuchli — oxirgi 30 kun",
+  "pos.dmd.chip": "30 kun", "pos.dmd.empty": "Hali qidiruv yig'ilmagan — Market'da qidiruv boshlanganda bu blok o'zi to'ladi.",
+  "pos.dmd.searches": "Qidiruv so'rovlari", "pos.dmd.people": "Qidirgan odamlar",
+  "pos.dmd.zero": "Nol natija", "pos.dmd.found": "Topilgan", "pos.dmd.advice": "SAVRIX tavsiyasi",
+  "land.vs.m4": "Kun oxirida hisobni qo'lda yig'ish",
+  "land.vs.s4": "Tushum, qaytarish va chegirma — bitta ekranda"
+});
+Object.assign(I18N.en, {
+  "pland.who.start": "For a small shop just starting out",
+  "pland.who.business": "For a growing shop and its team",
+  "pland.who.pro": "For a chain and high volume",
+  "pland.incl": "Included",
+  "pland.excl": "Not included",
+  "pland.f.voice": "Voice AI (30–60 minutes)",
+  "pland.f.tgbiz": "Telegram Business",
+  "pland.f.web": "Website (mini-store)",
+  "pland.f.adv": "Advanced analytics",
+  "pland.f.igtarget": "IG Target (ads)",
+  "pland.year_eq": "{{sum}} UZS / mo · yearly billing",
+  "land.proof1": "Three languages: UZ / RU / EN",
+  "land.proof2": "Telegram bot from day one",
+  "land.proof3": "Card payment, receipt confirmation",
+  "land.pv.tab_panel": "Panel", "land.pv.tab_chat": "Chat", "land.pv.tab_pos": "POS",
+  "land.pv.pos_title": "POS · today's receipt", "land.pv.pos_total": "Total",
+  "land.pv.pos_cash": "Cash", "land.pv.pos_card": "Card", "land.pv.pos_debt": "Credit",
+  "land.pv.pos_item1": "Winter jacket · M", "land.pv.pos_item2": "Thermos 1 l",
+  "land.ch_kicker": "Channel status",
+  "land.ch_title": "What works today and what is waiting",
+  "land.ch_sub": "Every channel's status today — not a promise.",
+  "land.ch_live": "Live today", "land.ch_wait": "Waiting for approval / key",
+  "land.ch.tg": "Telegram bot (@Savrixuzbot)",
+  "land.ch.tg_d": "Customer messages, AI replies, orders and receipts — now.",
+  "land.ch.pos": "POS and barcode",
+  "land.ch.pos_d": "Camera scanning, cash/card/credit payment and a receipt.",
+  "land.ch.ai": "AI chat and product entry",
+  "land.ch.ai_d": "Text AI replies; recognise a product from a photo or video.",
+  "land.ch.p2p": "P2P receipt check",
+  "land.ch.p2p_d": "Automatic confirmation from HumoCard / Card Xabar messages.",
+  "land.ch.ig": "Instagram Direct",
+  "land.ch.ig_d": "Meta App Review pending — it joins this inbox once approved.",
+  "land.ch.tgb": "Telegram Business",
+  "land.ch.tgb_d": "Waiting for the extra Telegram key for a personal account.",
+  "land.ch.voice": "Voice AI",
+  "land.ch.voice_d": "On Business and Pro; waiting for an OpenAI key on the server.",
+  "land.ch.web": "Website (mini-store)",
+  "land.ch.web_d": "On the Pro plan — next release.",
+  "land.vs_kicker": "One job. Two kinds of day",
+  "land.vs_title": "Doing it by hand vs with SAVRIX",
+  "land.vs_sub": "Left: the usual routine. Right: the same job with SAVRIX.",
+  "land.vs_manual": "By hand", "land.vs_auto": "With SAVRIX",
+  "land.vs.m1": "Waiting to answer customers: evenings, weekends",
+  "land.vs.s1": "AI answers 24/7 and quotes stock itself",
+  "land.vs.m2": "Stock kept in a notebook or Excel",
+  "land.vs.s2": "Stock drops the second the till sells",
+  "land.vs.m3": "Copying orders by hand, mistakes follow",
+  "land.vs.s3": "The order goes from chat to till by itself",
+  "land.f6t": "Till control and demand insight", "land.f6d": "Shortfalls, refunds and unauthorised discounts are visible; a 30-day view shows what shoppers search for",
+  "land.f6a": "Cash counted at shift close — a shortfall shows at once", "land.f6b": "Zero-result searches: demand exists, stock does not",
+  "short.accountant": "Finance", "short.growth": "Growth", "short.market": "Market",
+  "pf.card.title": "Create a product card", "pf.card.lang": "Text language on the card:",
+  "pf.card.gen": "Create 2–3 variants", "pf.card.loading": "Rendering…", "pf.card.chosen": "Selected",
+  "pf.card.hint": "Photo + name + price → 3 ready cards (does not use AI replies)",
+  "pf.card.demo": "Cards are made on a live store — switched off in demo mode",
+  "pf.card.need_photo": "Upload a photo first", "pf.card.picked": "Card selected — it goes to stock and the bot",
+  "pf.card.fail": "The card could not be made — try another photo",
+  "pos.ctl.title": "Till control", "pos.ctl.sub": "Cash, refunds, discounts and the shift shortfall — today",
+  "pos.ctl.today": "Today", "pos.ctl.cash": "Cash sales", "pos.ctl.card": "Card", "pos.ctl.debt": "Credit",
+  "pos.ctl.returns": "Refunds", "pos.ctl.shift": "Shift close", "pos.ctl.expected": "Expected cash",
+  "pos.ctl.counted": "Cash counted", "pos.ctl.close": "Close the shift",
+  "pos.ctl.disc_warn": "{{n}} unauthorised discount(s): {{sum}} — needs the owner's approval",
+  "pos.dmd.title": "Demand insight", "pos.dmd.sub": "What shoppers searched and where demand is strong — last 30 days",
+  "pos.dmd.chip": "30 days", "pos.dmd.empty": "No searches yet — this block fills up once shoppers search in the Market.",
+  "pos.dmd.searches": "Search requests", "pos.dmd.people": "People searching",
+  "pos.dmd.zero": "Zero results", "pos.dmd.found": "Found", "pos.dmd.advice": "SAVRIX advice",
+  "land.vs.m4": "Adding up the day by hand at closing",
+  "land.vs.s4": "Revenue, returns and discounts on one screen"
+});
+Object.assign(I18N.ru, {
+  "pland.who.start": "Для небольшого магазина на старте",
+  "pland.who.business": "Для растущего магазина и команды",
+  "pland.who.pro": "Для сети и больших объёмов",
+  "pland.incl": "Что входит",
+  "pland.excl": "Чего нет",
+  "pland.f.voice": "Голосовой AI (30–60 минут)",
+  "pland.f.tgbiz": "Telegram Business",
+  "pland.f.web": "Сайт (мини-магазин)",
+  "pland.f.adv": "Расширенная аналитика",
+  "pland.f.igtarget": "IG Target (реклама)",
+  "pland.year_eq": "{{sum}} сум / мес · при годовой оплате",
+  "land.proof1": "Три языка: UZ / RU / EN",
+  "land.proof2": "Telegram-бот с первого дня",
+  "land.proof3": "Оплата картой, подтверждение чеком",
+  "land.pv.tab_panel": "Панель", "land.pv.tab_chat": "Чат", "land.pv.tab_pos": "Касса",
+  "land.pv.pos_title": "Касса · чек за сегодня", "land.pv.pos_total": "Итого",
+  "land.pv.pos_cash": "Наличные", "land.pv.pos_card": "Карта", "land.pv.pos_debt": "Долг",
+  "land.pv.pos_item1": "Зимняя куртка · M", "land.pv.pos_item2": "Термос 1 л",
+  "land.ch_kicker": "Статус каналов",
+  "land.ch_title": "Что уже работает, а что ждёт",
+  "land.ch_sub": "Статус каждого канала на сегодня — без обещаний.",
+  "land.ch_live": "Работает сейчас", "land.ch_wait": "Ждёт разрешения / ключа",
+  "land.ch.tg": "Telegram-бот (@Savrixuzbot)",
+  "land.ch.tg_d": "Сообщения клиентов, ответы AI, заказы и чеки — уже сейчас.",
+  "land.ch.pos": "Касса (POS) и штрих-код",
+  "land.ch.pos_d": "Сканирование камерой, наличные/карта/долг и чек.",
+  "land.ch.ai": "AI-чат и добавление товаров",
+  "land.ch.ai_d": "Текстовые ответы AI; распознавание товара по фото или видео.",
+  "land.ch.p2p": "Проверка P2P-чека",
+  "land.ch.p2p_d": "Автоподтверждение по сообщению HumoCard / Card Xabar.",
+  "land.ch.ig": "Instagram Direct",
+  "land.ch.ig_d": "Ждёт одобрения Meta App Review — после него попадёт в этот инбокс.",
+  "land.ch.tgb": "Telegram Business",
+  "land.ch.tgb_d": "Ждёт дополнительного ключа Telegram для личного аккаунта.",
+  "land.ch.voice": "Голосовой AI",
+  "land.ch.voice_d": "На Бизнес и Pro; ждёт ключа OpenAI на сервере.",
+  "land.ch.web": "Сайт (мини-магазин)",
+  "land.ch.web_d": "На тарифе Pro — в следующем обновлении.",
+  "land.vs_kicker": "Одна работа. Два разных дня",
+  "land.vs_title": "Вручную и с SAVRIX",
+  "land.vs_sub": "Слева — обычный порядок, справа — та же работа с SAVRIX.",
+  "land.vs_manual": "Вручную", "land.vs_auto": "С SAVRIX",
+  "land.vs.m1": "Ждать, чтобы ответить клиенту: вечером, в выходные",
+  "land.vs.s1": "AI отвечает 24/7 и сам называет остаток",
+  "land.vs.m2": "Остатки в блокноте или Excel",
+  "land.vs.s2": "На кассе остаток уменьшается в ту же секунду",
+  "land.vs.m3": "Заказ переписывают вручную, бывают ошибки",
+  "land.vs.s3": "Заказ из чата попадает на кассу сам",
+  "land.f6t": "Контроль кассы и анализ спроса", "land.f6d": "Видно недостачу, возвраты и несогласованные скидки; 30-дневный отчёт показывает, что ищут покупатели",
+  "land.f6a": "При закрытии смены пересчитывают нал — недостача видна сразу", "land.f6b": "Запросы без результата: спрос есть, товара нет",
+  "short.accountant": "Финансы", "short.growth": "Рост", "short.market": "Маркет",
+  "pf.card.title": "Создать карточку товара", "pf.card.lang": "Язык текста на карточке:",
+  "pf.card.gen": "Создать 2–3 варианта", "pf.card.loading": "Рисуется…", "pf.card.chosen": "Выбрано",
+  "pf.card.hint": "Фото + название + цена → 3 готовые карточки (лимит AI не расходуется)",
+  "pf.card.demo": "Карточки создаются в живом магазине — в демо-режиме отключено",
+  "pf.card.need_photo": "Сначала загрузите фото", "pf.card.picked": "Карточка выбрана — она уйдёт на склад и в бота",
+  "pf.card.fail": "Карточку не удалось создать — попробуйте другое фото",
+  "pos.ctl.title": "Контроль кассы", "pos.ctl.sub": "Наличные, возвраты, скидки и недостача за смену — сегодня",
+  "pos.ctl.today": "Сегодня", "pos.ctl.cash": "Наличные", "pos.ctl.card": "Карта", "pos.ctl.debt": "Долг",
+  "pos.ctl.returns": "Возвраты", "pos.ctl.shift": "Закрытие смены", "pos.ctl.expected": "Ожидаемые наличные",
+  "pos.ctl.counted": "Наличные в кассе", "pos.ctl.close": "Закрыть смену",
+  "pos.ctl.disc_warn": "Несогласованных скидок: {{n}} на {{sum}} — нужно подтверждение владельца",
+  "pos.dmd.title": "Анализ спроса", "pos.dmd.sub": "Что искали покупатели и где спрос сильнее — последние 30 дней",
+  "pos.dmd.chip": "30 дней", "pos.dmd.empty": "Поисков пока нет — блок заполнится, когда покупатели начнут искать в Маркете.",
+  "pos.dmd.searches": "Поисковые запросы", "pos.dmd.people": "Искали люди",
+  "pos.dmd.zero": "Ноль результатов", "pos.dmd.found": "Найдено", "pos.dmd.advice": "Совет SAVRIX",
+  "land.vs.m4": "Вечером считают выручку вручную",
+  "land.vs.s4": "Выручка, возвраты и скидки на одном экране"
+});
 
 /* ============ SAVRIX — jonli API bilan aloqa ============
    Demo rejim o'zgarishsiz qoladi: bu qatlam faqat haqiqiy hisob bilan ishlaganda
@@ -16741,7 +17085,7 @@ const SEED = {
     { id: "o2", num: "#1043", customer: "Jasur T.", channel: "telegram", status: "preparing",
       items: [{ pid: "p2", vid: "p2v1", qty: 2 }, { pid: "p4", vid: "p4v1", qty: 1 }], delivery: 30000, discount: 200000,
       mins: 88, aiClosed: true, payment: { provider: "click", status: "paid" },
-      deliveryType: "courier", deliveryAddress: "Toshkent, Mirzo Ulug'bek, Buyuk Ipak Yo'li 45",
+      deliveryType: "taxi", deliveryAddress: "Toshkent, Mirzo Ulug'bek, Buyuk Ipak Yo'li 45",
       taxiInfo: taxiInfo("ABC Kuryer", "Dilshod R.", "+998 93 118 62 40", "Mototsikl", "01 M 448 BB", "Chorsu ombori", "Buyuk Ipak Yo'li") },
     { id: "o3", num: "#1044", customer: "Malika R.", channel: "instagram", status: "pending_payment",
       items: [{ pid: "p5", vid: "p5v2", qty: 1 }], delivery: 25000, discount: 0,
@@ -16756,17 +17100,17 @@ const SEED = {
     { id: "o5", num: "#1046", customer: "Nodira Y.", channel: "instagram", status: "delivered",
       items: [{ pid: "p3", vid: "p3v1", qty: 1 }], delivery: 25000, discount: 100000,
       mins: 1520, aiClosed: true, payment: { provider: "payme", status: "paid" },
-      deliveryType: "courier", deliveryAddress: "Toshkent, Yakkasaroy, Shota Rustaveli 8",
+      deliveryType: "taxi", deliveryAddress: "Toshkent, Yakkasaroy, Shota Rustaveli 8",
       taxiInfo: taxiInfo("ABC Kuryer", "Jasur T.", "+998 94 220 18 36", "Mototsikl", "01 M 772 CK", "Chorsu ombori", "Shota Rustaveli") },
     { id: "o6", num: "#1047", customer: "Bekzod M.", channel: "telegram", status: "courier_assigned",
       items: [{ pid: "p2", vid: "p2v2", qty: 3 }], delivery: 40000, discount: 0,
       mins: 58, aiClosed: true, payment: { provider: "click", status: "paid" },
-      deliveryType: "courier", deliveryAddress: "Toshkent, Sergeli, Yangi Sergeli 19-uy",
+      deliveryType: "taxi", deliveryAddress: "Toshkent, Sergeli, Yangi Sergeli 19-uy",
       taxiInfo: taxiInfo("ABC Kuryer", "Sardor K.", "+998 91 512 09 44", "Avtomobil", "01 D 305 FA", "Chorsu ombori", "Yangi Sergeli") },
     { id: "o7", num: "#1048", customer: "Aziza S.", channel: "instagram", status: "delivered",
       items: [{ pid: "p8", vid: "p8v1", qty: 1 }, { pid: "p10", vid: "p10v1", qty: 1 }], delivery: 25000, discount: 0,
       mins: 1700, aiClosed: false, payment: { provider: "uzum", status: "paid" },
-      deliveryType: "courier", deliveryAddress: "Toshkent, Uchtepa, Chorsu 3-uy",
+      deliveryType: "taxi", deliveryAddress: "Toshkent, Uchtepa, Chorsu 3-uy",
       taxiInfo: taxiInfo("ABC Kuryer", "Kamola N.", "+998 90 908 31 75", "Mototsikl", "01 M 118 EG", "Chorsu ombori", "Uchtepa") },
     { id: "o8", num: "#1049", customer: "Rustam B.", channel: "telegram", status: "cancelled",
       items: [{ pid: "p1", vid: "p1v2", qty: 1 }], delivery: 25000, discount: 0,
@@ -16791,13 +17135,13 @@ const SEED = {
     { id: "o12", num: "#1053", customer: "Malika R.", channel: "instagram", status: "picked_up",
       items: [{ pid: "p7", vid: "p7v2", qty: 2 }], delivery: 30000, discount: 0,
       mins: 74, aiClosed: false, payment: { provider: "uzum", status: "paid" },
-      deliveryType: "courier", deliveryAddress: "Toshkent, Chilonzor 9-mavze, 21-uy",
+      deliveryType: "taxi", deliveryAddress: "Toshkent, Chilonzor 9-mavze, 21-uy",
       taxiInfo: taxiInfo("ABC Kuryer", "Dilshod R.", "+998 93 118 62 40", "Mototsikl", "01 M 448 BB", "Chorsu ombori", "Chilonzor 9-mavze") },
     /* ochiq jo'natma: kuryer hali qabul qilmagan — «Yaqin kuryerlarga signal» va «Qabul qilish» shu kartada */
     { id: "o20", num: "#1055", customer: "Zulfiya M.", channel: "instagram", status: "ready_for_pickup",
       items: [{ pid: "p6", vid: "p6v3", qty: 1 }], delivery: 25000, discount: 0,
       mins: 96, aiClosed: true, payment: { provider: "uzum", status: "paid" },
-      deliveryType: "courier", deliveryAddress: "Toshkent, Yashnobod, Temur yo'li 64",
+      deliveryType: "taxi", deliveryAddress: "Toshkent, Yashnobod, Temur yo'li 64",
       taxiInfo: taxiInfo("ABC Kuryer", "Bekzod M.", "+998 99 812 30 66", "Mototsikl", "01 M 118 EG", "Chorsu ombori", "Yashnobod") },
     /* veb-sayt kanali (eski buyurtmalar) — kanal hisoboti va maqsad barida uchinchi segment bo'lishi uchun */
     { id: "o18", num: "#1035", customer: "Bekzod M.", channel: "web", status: "delivered",
@@ -16819,7 +17163,7 @@ const SEED = {
     { id: "o15", num: "#1038", customer: "Otabek H.", channel: "instagram", status: "delivered",
       items: [{ pid: "p8", vid: "p8v2", qty: 2 }], delivery: 25000, discount: 0,
       mins: 5600, aiClosed: false, payment: { provider: "uzum", status: "paid" },
-      deliveryType: "courier", deliveryAddress: "Toshkent, Mirobod, Afrosiyob 5",
+      deliveryType: "taxi", deliveryAddress: "Toshkent, Mirobod, Afrosiyob 5",
       taxiInfo: taxiInfo("ABC Kuryer", "Sardor K.", "+998 91 512 09 44", "Avtomobil", "01 D 305 FA", "Chorsu ombori", "Mirobod") },
     { id: "o16", num: "#1039", customer: "Zulfiya M.", channel: "instagram", status: "delivered",
       items: [{ pid: "p4", vid: "p4v1", qty: 1 }], delivery: 0, discount: 0,
@@ -17007,9 +17351,9 @@ const SEED = {
 
   /* Xodimlar: o'z roli, emaili va paroli bilan kiradi — do'kon tarifi ostida ishlaydi */
   staff: [
-    { id: "st1", name: "Oybek Usmonov", role: "operator", email: "oybekusmonov@gmail.com", password: "oybek07", phone: "+998 90 234 56 78", active: true },
-    { id: "st2", name: "Nilufar Qodirova", role: "cashier", email: "nilufar.qodirova@gmail.com", password: "nilufar01", phone: "+998 91 345 67 89", active: true },
-    { id: "st3", name: "Dilshod Rahimov", role: "courier", email: "dilshod.r@abcshop.uz", password: "dilshod01", phone: "+998 93 456 78 90", active: true }
+    { id: "st1", name: "Oybek Usmonov", role: "operator", email: "oybekusmonov@gmail.com", password: "namuna-parol-1", phone: "+998 90 234 56 78", active: true },
+    { id: "st2", name: "Nilufar Qodirova", role: "cashier", email: "nilufar.qodirova@gmail.com", password: "namuna-parol-2", phone: "+998 91 345 67 89", active: true },
+    { id: "st3", name: "Dilshod Rahimov", role: "courier", email: "dilshod.r@abcshop.uz", password: "namuna-parol-3", phone: "+998 93 456 78 90", active: true }
   ],
 
   tools: [
@@ -17058,11 +17402,11 @@ const SEED = {
      keyingi oyga o'tmaydi (#42467). Qo'shimcha paket: 500 · 1 000 · 5 000 · 10 000.
      2026-12-04: Pro 12 000 → 8 000 javob; ovoz Biznes 30 / Pro 60 daqiqa. */
   plans: [
-    { id: "start", name: "Start", price: 49900, weekly: 14970, yearly: 46407, aiLimit: 1500, voiceMin: 0, weeklyLimit: 375, used: 0, rollover: 0, extra: 0,
+    { id: "start", name: "Start", price: 120000, weekly: 36000, yearly: 111600, aiLimit: 1500, voiceMin: 0, weeklyLimit: 375, used: 0, rollover: 0, extra: 0,
       features: ["plan.start.f2", "plan.start.f3", "plan.start.f4"], current: false },
-    { id: "business", name: "Biznes", price: 149900, weekly: 44970, yearly: 139407, aiLimit: 4000, voiceMin: 30, weeklyLimit: 1750, used: 0, rollover: 0, extra: 0,
+    { id: "business", name: "Biznes", price: 249000, weekly: 74700, yearly: 231570, aiLimit: 4000, voiceMin: 30, weeklyLimit: 1750, used: 0, rollover: 0, extra: 0,
       features: ["plan.biz.f2", "plan.biz.f3", "plan.biz.f4", "plan.adv"], current: true },
-    { id: "pro", name: "Pro", price: 299900, weekly: 89970, yearly: 278907, aiLimit: 8000, voiceMin: 60, weeklyLimit: 5000, used: 0, rollover: 0, extra: 0,
+    { id: "pro", name: "Pro", price: 550000, weekly: 165000, yearly: 511500, aiLimit: 8000, voiceMin: 60, weeklyLimit: 5000, used: 0, rollover: 0, extra: 0,
       features: ["plan.pro.f2", "plan.pro.f3", "plan.pro.f4", "plan.pro.f5", "plan.adv"], current: false }
   ],
 
@@ -18184,11 +18528,12 @@ function migrateCouriers(s) {
 }
 
 /* avvalgi localStorage holatiga yangi tariflarni, balans hamyonini va limit sozlamalarini qo'shadi */
-/* Tariflar bir marta yangilanadi: 2026-12-04 dagi yagona ro'yxat
-   (Start 49 900 / Biznes 149 900 / Pro 299 900; Pro 8 000 javob, ovoz Biznes
-   30 / Pro 60 daqiqa).  Eski brauzerda saqlanib qolgan eski narxlar, eski
-   limitlar, «Balans» yoki olib tashlangan «Free» qatori shu yerda yo'qoladi. */
-const PLANS_VERSION = 20261205;
+/* Tariflar bir marta yangilanadi: 2026-12-08 dagi yagona ro'yxat
+   (Start 120 000 / Biznes 249 000 / Pro 550 000 — Macho #71274; Pro 8 000
+   javob, ovoz Biznes 30 / Pro 60 daqiqa).  Eski brauzerda saqlanib qolgan
+   eski narxlar, eski limitlar, «Balans» yoki olib tashlangan «Free» qatori shu
+   yerda yo'qoladi. */
+const PLANS_VERSION = 20261208;
 function canonicalPlans(keepId) {
   const list = clone(SEED.plans).map((p) => Object.assign({}, p, { used: 0, extra: 0, rollover: 0 }));
   const keep = list.find((p) => p.id === keepId) || list[0];
@@ -18196,7 +18541,7 @@ function canonicalPlans(keepId) {
   return list;
 }
 function migratePlans(s) {
-  const prices = [49900, 149900, 299900];
+  const prices = [120000, 249000, 550000];
   const limits = [1500, 4000, 8000];
   const badPrice = !Array.isArray(s.plans) || s.plans.length !== SEED.plans.length ||
     s.plans.some((p) => prices.indexOf(p.price) < 0 || limits.indexOf(p.aiLimit) < 0 ||
@@ -19555,50 +19900,86 @@ const LAND_FEATS = [
   { n: 2, icon: "inventory" },
   { n: 3, icon: "delivery" },
   { n: 4, icon: "box" },
-  { n: 5, icon: "chart" }
+  { n: 5, icon: "chart" },
+  { n: 6, icon: "shield" }
 ];
 /* Kichik «jonli» dashboard ko'rinishi — bosh sahifadagi preview bloki */
 function landPreviewHTML() {
+  const tab = (id, label, on) => '<button type="button" class="lpv-tab' + (on ? " on" : "") + '" data-land-pv="' + id + '" aria-selected="' + (on ? "true" : "false") + '">' + esc(label) + "</button>";
+  const panelBody =
+      '<div class="lpv-pane on" data-pv-pane="panel">' +
+        '<div class="lp-kpis">' +
+          '<div class="lp-kpi"><em>' + esc(t("land.pv.rev")) + '</em><b>4,82 mln</b><i>+18%</i></div>' +
+          '<div class="lp-kpi"><em>' + esc(t("land.pv.ord")) + '</em><b>38</b><i>+6</i></div>' +
+          '<div class="lp-kpi"><em>' + esc(t("land.pv.ai")) + '</em><b>26</b><i class="flat">68%</i></div>' +
+        '</div>' +
+        '<div class="lp-chart"><div class="lp-chart-h"><b>' + esc(t("land.pv.chart")) + '</b><span>' + esc(t("land.pv.week")) + '</span></div>' +
+          '<svg viewBox="0 0 300 64" width="100%" height="64" aria-hidden="true">' +
+            '<defs><linearGradient id="lpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E8A4F" stop-opacity=".28"/><stop offset="1" stop-color="#0E8A4F" stop-opacity="0"/></linearGradient></defs>' +
+            '<path d="M4 50 L46 42 L88 46 L130 28 L172 33 L214 18 L256 22 L296 8 L296 62 L4 62 Z" fill="url(#lpg)"/>' +
+            '<path d="M4 50 L46 42 L88 46 L130 28 L172 33 L214 18 L256 22 L296 8" fill="none" stroke="#0E8A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<circle cx="296" cy="8" r="3.2" fill="#FFFFFF" stroke="#0E8A4F" stroke-width="2"/>' +
+          '</svg></div>' +
+      '</div>';
+  const chatBody =
+      '<div class="lpv-pane" data-pv-pane="chat">' +
+        '<div class="lp-chat">' +
+          '<div class="lp-msg"><span class="av">AZ</span><span class="lp-bub">Assalomu alaykum! Qora hudi M o\'lchami bormi?</span></div>' +
+          '<div class="lp-msg ai"><span class="av">S</span><span class="lp-bub"><b>' + esc(t("land.pv.ai_name")) + '</b> ' + esc(t("land.pv.ai_msg")) + '</span></div>' +
+          '<div class="lp-msg"><span class="av">AZ</span><span class="lp-bub">Ha, olaman. Yetkazib berasizmi?</span></div>' +
+          '<div class="lp-msg ai"><span class="av">S</span><span class="lp-bub"><b>' + esc(t("land.pv.ai_name")) + '</b> Buyurtma #1739 yaratildi ✅ · Yetkazish: Yandex Go</span></div>' +
+        '</div>' +
+        '<div class="lpv-note">' + icon("check", 12) + '<span>' + esc(t("land.pv.badge_sub")) + "</span></div>" +
+      '</div>';
+  const posBody =
+      '<div class="lpv-pane" data-pv-pane="pos">' +
+        '<div class="lpv-pos-h"><b>' + esc(t("land.pv.pos_title")) + '</b><span class="lpv-badge">POS</span></div>' +
+        '<div class="lpv-row"><span>' + esc(t("land.pv.pos_item1")) + '</span><b>489 000</b></div>' +
+        '<div class="lpv-row"><span>' + esc(t("land.pv.pos_item2")) + '</span><b>129 000</b></div>' +
+        '<div class="lpv-row sep"><span>' + esc(t("land.pv.pos_total")) + '</span><b>618 000</b></div>' +
+        '<div class="lpv-pays"><span class="on">' + esc(t("land.pv.pos_cash")) + '</span><span>' + esc(t("land.pv.pos_card")) + '</span><span>' + esc(t("land.pv.pos_debt")) + '</span></div>' +
+        '<div class="lpv-note">' + icon("check", 12) + '<span>' + esc(t("land.pv.badge")) + "</span></div>" +
+      '</div>';
   return '<div class="land-shot">' +
-    '<div class="land-shot-top"><i></i><i></i><i></i><b>SAVRIX · Boshqaruv paneli</b><span class="land-demo-tag">' + esc(t("land.pv.demo")) + "</span></div>" +
-    '<div class="land-shot-body">' +
-      '<div class="lp-kpis">' +
-        '<div class="lp-kpi"><em>' + esc(t("land.pv.rev")) + '</em><b>4,82 mln</b><i>+18%</i></div>' +
-        '<div class="lp-kpi"><em>' + esc(t("land.pv.ord")) + '</em><b>38</b><i>+6</i></div>' +
-        '<div class="lp-kpi"><em>' + esc(t("land.pv.ai")) + '</em><b>26</b><i class="flat">68%</i></div>' +
-      '</div>' +
-      '<div class="lp-chart"><div class="lp-chart-h"><b>' + esc(t("land.pv.chart")) + '</b><span>' + esc(t("land.pv.week")) + '</span></div>' +
-        '<svg viewBox="0 0 300 64" width="100%" height="64" aria-hidden="true">' +
-          '<defs><linearGradient id="lpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E8A4F" stop-opacity=".28"/><stop offset="1" stop-color="#0E8A4F" stop-opacity="0"/></linearGradient></defs>' +
-          '<path d="M4 50 L46 42 L88 46 L130 28 L172 33 L214 18 L256 22 L296 8 L296 62 L4 62 Z" fill="url(#lpg)"/>' +
-          '<path d="M4 50 L46 42 L88 46 L130 28 L172 33 L214 18 L256 22 L296 8" fill="none" stroke="#0E8A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
-          '<circle cx="296" cy="8" r="3.2" fill="#FFFFFF" stroke="#0E8A4F" stroke-width="2"/>' +
-        '</svg></div>' +
-      '<div class="lp-chat">' +
-        '<div class="lp-msg"><span class="av">AZ</span><span class="lp-bub">Assalomu alaykum! Qora hudi M o\'lchami bormi?</span></div>' +
-        '<div class="lp-msg ai"><span class="av">S</span><span class="lp-bub"><b>' + esc(t("land.pv.ai_name")) + '</b> ' + esc(t("land.pv.ai_msg")) + '</span></div>' +
-      '</div>' +
-    '</div>' +
+    '<div class="land-shot-top"><i></i><i></i><i></i><b>SAVRIX</b><span class="land-demo-tag">' + esc(t("land.pv.demo")) + "</span></div>" +
+    '<div class="lpv-tabs" role="tablist">' + tab("panel", t("land.pv.tab_panel"), true) + tab("chat", t("land.pv.tab_chat"), false) + tab("pos", t("land.pv.tab_pos"), false) + "</div>" +
+    '<div class="land-shot-body">' + panelBody + chatBody + posBody + '</div>' +
     '<div class="land-badge-float">' + icon("check", 15) + '<span><b>' + esc(t("land.pv.badge")) + '</b><em>' + esc(t("land.pv.badge_sub")) + '</em></span></div>' +
   "</div>";
 }
+/* Tarif kartasi — har bir tarif kimga mosligi, ✓ bor va ✗ yo'q imkoniyatlar
+   bilan (dukon-ai.uz uslubi; Macho #71274).  Narx `SEED.plans` dan — bitta manba. */
+const PLAN_TIERS = {
+  start: {
+    yes: ["plan.start.f2", "plan.start.f3", "plan.start.f4"],
+    no: ["pland.f.voice", "pland.f.tgbiz", "pland.f.adv", "pland.f.web"]
+  },
+  business: {
+    yes: ["plan.biz.f2", "plan.biz.f3", "plan.biz.f4", "plan.adv"],
+    no: ["pland.f.web", "pland.f.igtarget"]
+  },
+  pro: {
+    yes: ["plan.pro.f2", "plan.pro.f3", "plan.pro.f4", "plan.pro.f5", "plan.adv"],
+    no: []
+  }
+};
 function landPlanCard(pid, hot) {
   const pl = (state.plans || []).find((x) => x.id === pid) || { price: 0 };
   const year = pl.yearly || Math.round((pl.price || 0) * 0.93);
-  const feats = pl.features || [];
-  /* Tarif kartasi faqat tarifning o'zini ko'rsatadi — sinov nishoni yo'q
-     (bepul sinov 2026-12-04 da olib tashlandi). */
+  const tier = PLAN_TIERS[pid] || { yes: pl.features || [], no: [] };
   return '<article class="land-plan land-plan-' + esc(pid) + (hot ? " hot" : "") + '">' +
-    /* nom + ℹ️ bitta qatorda, chip ostida — tugma hech qachon chipni bosmaydi (Masho #45744) */
     '<div class="lp-name"><b>' + esc(t("planname." + pid)) + '</b><span class="spacer"></span>' + planInfoBtn(pid) + "</div>" +
-    '<div class="lp-tags">' +
-      (hot ? '<span class="chip green">' + esc(t("plan.business.note")) + "</span>" : '<span class="chip slate">' + esc(t("plan." + (pid === "start" ? "start" : pid) + ".note")) + "</span>") +
-    "</div>" +
+    (hot ? '<div class="lp-tags"><span class="chip green">' + esc(t("plan.business.note")) + "</span></div>" : "") +
+    '<div class="lp-who">' + esc(t("pland.who." + pid)) + "</div>" +
     '<div class="lp-price"><b>' + esc(fmtNum(pl.price || 0)) + '</b><span>' + esc(t("land.per_month")) + "</span></div>" +
-    /* yillik to'lovda oylik ekvivalent aniq ko'rinadi: «46 407 so'm / oy · Yillik to'lovda −7%» */
     '<div class="lp-year"><b>' + esc(fmtNum(year)) + " " + esc(CUR[state.lang] || "so'm") + " / " + esc(t("plan.word.month")) + "</b> · " + esc(t("land.year_note")) + "</div>" +
-    '<ul><li class="lp-ai-line">' + icon("ai", 15) + "<span>" + esc(t("plan.ai_per", { n: fmtNum(pl.aiLimit || 0), period: t("plan.word.month") })) + "</span></li>" +
-    feats.slice(0, 5).map((f) => "<li>" + icon("check", 13) + "<span>" + esc(t(f)) + "</span></li>").join("") + "</ul>" +
+    '<div class="lp-ai-line">' + icon("ai", 14) + "<span>" + esc(t("plan.ai_per", { n: fmtNum(pl.aiLimit || 0), period: t("plan.word.month") })) + "</span></div>" +
+    '<div class="lp-sec">' + esc(t("pland.incl")) + "</div>" +
+    '<ul class="lp-yes">' + tier.yes.map((f) => "<li>" + icon("check", 13) + "<span>" + esc(t(f)) + "</span></li>").join("") + "</ul>" +
+    (tier.no.length
+      ? '<div class="lp-sec no">' + esc(t("pland.excl")) + "</div>" +
+        '<ul class="lp-no">' + tier.no.map((f) => "<li>" + icon("x", 12) + "<span>" + esc(t(f)) + "</span></li>").join("") + "</ul>"
+      : "") +
     '<button type="button" class="btn ' + (hot ? "btn-primary" : "btn-ghost") + ' btn-block" data-act="auth_start">' + esc(t("land.start")) + "</button>" +
   "</article>";
 }
@@ -19627,6 +20008,11 @@ function landingHTML() {
         '<div class="land-eyebrow">' + esc(t("land.eyebrow")) + "</div>" +
         '<h1 class="land-h1">' + esc(t("land.head")) + "</h1>" +
         '<p class="land-lead">' + esc(t("land.lead")) + "</p>" +
+        '<div class="land-proof">' +
+          '<span>' + icon("check", 12) + esc(t("land.proof1")) + "</span>" +
+          '<span>' + icon("check", 12) + esc(t("land.proof2")) + "</span>" +
+          '<span>' + icon("check", 12) + esc(t("land.proof3")) + "</span>" +
+        "</div>" +
         '<div class="land-cta">' +
           '<button type="button" class="btn btn-primary land-cta-main" data-act="auth_start">' + esc(t("land.start")) + icon("chevright", 16) + "</button>" +
           '<button type="button" class="btn btn-ghost" data-act="auth_demo">' + icon("eye", 15) + esc(t("land.demo")) + "</button>" +
@@ -19643,8 +20029,10 @@ function landingHTML() {
           '<ul class="lf-list"><li>' + icon("check", 12) + "<span>" + esc(t("land.f" + f.n + "a")) + "</span></li>" +
             "<li>" + icon("check", 12) + "<span>" + esc(t("land.f" + f.n + "b")) + "</span></li></ul>" +
         "</article>").join("") +
-        '<article class="land-feat"><span class="lf-ic">' + icon("zap", 17) + "</span>" +
-          "<b>" + esc(t("land.try_t")) + "</b><p>" + esc(t("land.try_d")) + "</p>" +
+        '<article class="land-feat"><span class="lf-ic">' + icon("shield", 17) + "</span>" +
+          "<b>" + esc(t("land.f6t")) + "</b><p>" + esc(t("land.f6d")) + "</p>" +
+          '<ul class="lf-list"><li>' + icon("check", 12) + "<span>" + esc(t("land.f6a")) + "</span></li>" +
+            "<li>" + icon("check", 12) + "<span>" + esc(t("land.f6b")) + "</span></li></ul>" +
           '<button type="button" class="btn btn-soft btn-sm mt12" data-act="auth_demo">' + icon("eye", 14) + esc(t("land.demo")) + "</button></article>" +
       "</div>" +
     "</section>" +
@@ -19653,6 +20041,28 @@ function landingHTML() {
       '<div class="land-plans">' + landPlanCard("start") + landPlanCard("business", true) + landPlanCard("pro") + "</div>" +
       '<p class="land-plans-common">' + icon("check", 12) + "<span>" + esc(t("plan.common")) + "</span></p>" +
       '<p class="land-plans-common">' + icon("clock", 12) + "<span>" + esc(t("land.plans_note")) + "</span></p>" +
+    "</section>" +
+    '<section class="land-sec" id="land-channels">' +
+      '<div class="land-sec-h"><span>' + esc(t("land.ch_kicker")) + "</span><h2>" + esc(t("land.ch_title")) + "</h2><p>" + esc(t("land.ch_sub")) + "</p></div>" +
+      '<div class="land-chans">' +
+        '<div class="land-chan-col live"><div class="lc-h">' + icon("check", 14) + "<b>" + esc(t("land.ch_live")) + "</b></div>" +
+          ["tg", "pos", "ai", "p2p"].map((id) => '<div class="land-chan"><b>' + esc(t("land.ch." + id)) + "</b><p>" + esc(t("land.ch." + id + "_d")) + "</p></div>").join("") +
+        "</div>" +
+        '<div class="land-chan-col wait"><div class="lc-h">' + icon("clock", 14) + "<b>" + esc(t("land.ch_wait")) + "</b></div>" +
+          ["ig", "tgb", "voice", "web"].map((id) => '<div class="land-chan"><b>' + esc(t("land.ch." + id)) + "</b><p>" + esc(t("land.ch." + id + "_d")) + "</p></div>").join("") +
+        "</div>" +
+      "</div>" +
+    "</section>" +
+    '<section class="land-sec" id="land-vs">' +
+      '<div class="land-sec-h"><span>' + esc(t("land.vs_kicker")) + "</span><h2>" + esc(t("land.vs_title")) + "</h2><p>" + esc(t("land.vs_sub")) + "</p></div>" +
+      '<div class="land-vs">' +
+        '<div class="land-vs-col manual"><div class="vs-h">' + esc(t("land.vs_manual")) + "</div>" +
+          ["m1", "m2", "m3", "m4"].map((k) => '<div class="vs-row">' + icon("x", 12) + "<span>" + esc(t("land.vs." + k)) + "</span></div>").join("") +
+        "</div>" +
+        '<div class="land-vs-col auto"><div class="vs-h">' + esc(t("land.vs_auto")) + "</div>" +
+          ["s1", "s2", "s3", "s4"].map((k) => '<div class="vs-row">' + icon("check", 12) + "<span>" + esc(t("land.vs." + k)) + "</span></div>").join("") +
+        "</div>" +
+      "</div>" +
     "</section>" +
     '<section class="land-sec" id="land-about">' +
       '<div class="land-sec-h"><span>' + esc(t("land.about_kicker")) + "</span><h2>" + esc(t("land.about_title")) + "</h2><p>" + esc(t("land.about_sub")) + "</p></div>" +
@@ -19728,25 +20138,6 @@ function nicheBlock(big) {
     "</div></div>";
 }
 
-/* Kirishda rol tanlash: kim bo'lib kirayotgani (do'kon egasi yoki xodim) */
-function rolePickerHTML() {
-  return '<div class="role-pick"><div class="rp-h"><b>' + esc(t("role.who")) + '</b><span>' + esc(t("role.who_hint")) + "</span></div>" +
-    '<div class="rp-grid">' + ROLES.map((r) =>
-      '<button type="button" class="role-chip' + (ui.loginRole === r.id ? " on" : "") + '" data-act="login_role" data-role="' + r.id +
-        '" aria-pressed="' + (ui.loginRole === r.id ? "true" : "false") + '">' + icon(r.icon, 14) + esc(t(r.label)) + "</button>").join("") + "</div></div>";
-}
-function staffForRole(role) {
-  return (state.staff || []).filter((x) => x.role === role && x.active !== false);
-}
-function demoStaffHint() {
-  const role = ui.loginRole;
-  if (!role || role === "owner") return "";
-  const list = staffForRole(role);
-  if (!list.length) return "";
-  const st = list[0];
-  return '<div class="staff-demo">' + icon("user", 12) + "<span>" + esc(t("role.demo_hint")) + " <b>" + esc(st.email) + "</b> · <b>" + esc(st.password) + "</b></span>" +
-    '<button type="button" class="link-btn" data-act="login_fill" data-id="' + esc(st.id) + '">' + esc(t("role.fill")) + "</button></div>";
-}
 /* ---------------- Ommaviy oferta (majburiy rozilik, #65479) --------------
    Ro'yxatdan o'tish formasidagi havola qisqa matnni modalda ochadi; to'liq
    hujjat savrix.uz/terms da turadi. Checkbox bosilmasa forma yuborilmaydi. */
@@ -19785,7 +20176,8 @@ function authCardHTML(signup) {
       (signup ? '<span class="chip slate">' + esc(t("land.step", { n: 2 })) + "</span>" : "") + authLangSeg() + "</div>" +
     '<h1>' + esc(t(signup ? "auth.signup_title" : "auth.title")) + "</h1>" +
     '<p class="auth-sub">' + esc(t(signup ? "land.signup_sub" : "land.signin_sub")) + "</p>" +
-    (signup ? "" : '<div id="auth-roles">' + rolePickerHTML() + demoStaffHint() + "</div>") +
+    /* 2026-12-08: rolni server o'zi aniqlaydi (do'kon a'zoligi bo'yicha) —
+       kirish oynasida rol tanlash yo'q. */
     '<form id="auth-form" autocomplete="on">' +
     (signup ? '<label class="field"><span>' + esc(t("auth.name")) + '</span><input class="input" id="auth-name" placeholder="Mako A." autocomplete="name"></label>' : "") +
     (signup ? '<label class="field"><span>' + esc(t("live.store_name")) + '</span><input class="input" id="auth-store" placeholder="' + esc(t("live.store_name_ph")) + '" autocomplete="organization"><span class="hint">' + esc(t("live.store_name_hint")) + "</span></label>" : "") +
@@ -20466,6 +20858,7 @@ function go(page) {
   if (page === "orders") SVX.unseenOrders = 0;
   render();
   if (typeof svxRefreshOnOpen === "function") svxRefreshOnOpen(page);
+  if (page === "pos" && typeof loadPosCtl === "function") loadPosCtl(false);
 }
 
 /* ---------------- dashboard ---------------- */
@@ -22670,10 +23063,63 @@ function syncProdDraft() {
   }
 }
 
+
+/* Mahsulot kartochkasi paneli (Macho #71377): rasm tili → 2–3 variant → tanlash.
+   Faqat jonli hisobda: variantlar serverda (PIL) chiziladi, AI limiti yemaydi. */
+function pfCardPanelHTML(d) {
+  const cg = ui.cardGen || { lang: "uz", loading: false, variants: [], chosen: "" };
+  const langs = [["uz", "🇺🇿 O'zbekcha"], ["ru", "🇷🇺 Русский"], ["en", "🇬🇧 English"]];
+  const hasPhoto = !!(d.photos && d.photos.length);
+  let body = '<div class="pfc-actions">' +
+    '<button type="button" class="btn btn-soft btn-sm" data-act="pf_card_gen"' + (cg.loading || !hasPhoto ? " disabled" : "") + ">" +
+      icon("spark", 14) + esc(cg.loading ? t("pf.card.loading") : t("pf.card.gen")) + "</button>" +
+    '<span class="pfc-hint">' + esc(SVX.live ? t("pf.card.hint") : t("pf.card.demo")) + "</span></div>";
+  if (cg.variants && cg.variants.length) {
+    body += '<div class="pfc-grid">' + cg.variants.map((v, i) =>
+      '<div class="pfc-var' + (cg.chosen === v.style ? " on" : "") + '"><img src="' + esc(v.data_url) + '" alt="' + esc(v.title) + '">' +
+        '<button type="button" class="pfc-pick" data-act="pf_card_pick" data-i="' + i + '">' + esc(cg.chosen === v.style ? "✓ " + t("pf.card.chosen") : v.title) + "</button></div>").join("") + "</div>";
+  }
+  if (cg.error) body += '<div class="pfc-hint" style="color:#B91C1C;margin-top:8px">' + esc(cg.error) + "</div>";
+  return '<div class="pf-cards"><div class="pfc-h">' + icon("image", 14) + "<b>" + esc(t("pf.card.title")) + "</b><span>" + esc(t("pf.card.lang")) + "</span></div>" +
+    '<div class="pfc-langs">' + langs.map((l) =>
+      '<button type="button" class="pfc-lang' + (cg.lang === l[0] ? " on" : "") + '" data-act="pf_card_lang" data-lang="' + l[0] + '">' + esc(l[1]) + "</button>").join("") + "</div>" +
+    body + "</div>";
+}
+async function pfGenerateCards() {
+  syncProdDraft();
+  const d = ui.prodDraft;
+  if (!d) return;
+  if (!SVX.live || !SVX.token) { toast(t("pf.card.demo"), "warn"); return; }
+  const photos = d.photos || [];
+  if (!photos.length) { toast(t("pf.card.need_photo"), "warn"); return; }
+  const lang = (ui.cardGen && ui.cardGen.lang) || "uz";
+  ui.cardGen = { lang: lang, loading: true, variants: [], chosen: "" };
+  refreshModal(productModal(d.id));
+  try {
+    const res = await apiFetch(API_V1 + "/products/card-variants", {
+      method: "POST", store: true, timeout: 90000,
+      body: {
+        image_base64: photos[0],
+        name: String(d.name || "").trim(),
+        price: Number(d.price) || 0,
+        lang: lang,
+        styles: ["studio", "graphite", "banner"]
+      }
+    });
+    ui.cardGen = { lang: lang, loading: false, variants: (res && res.variants) || [], chosen: "" };
+  } catch (e) {
+    ui.cardGen = { lang: lang, loading: false, variants: [], chosen: "", error: (e && e.message) || t("pf.card.fail") };
+  }
+  if (ui.prodDraft) refreshModal(productModal(ui.prodDraft.id));
+}
+
 function productModal(pid) {
   const p = pid ? productById(pid) : null;
   if (pid && !p) return "";
-  if (!ui.prodDraft || ui.prodDraft.id !== (pid || null)) ui.prodDraft = pid ? draftFromProduct(p) : emptyDraft();
+  if (!ui.prodDraft || ui.prodDraft.id !== (pid || null)) {
+    ui.prodDraft = pid ? draftFromProduct(p) : emptyDraft();
+    ui.cardGen = null; /* boshqa mahsulot: eski kartochka variantlari ko'rinmaydi */
+  }
   const d = ui.prodDraft;
   const isNew = !pid;
   const nicheOpts = NICHES.map((n) => '<option value="' + n.id + '"' + (d.niche === n.id ? " selected" : "") + ">" + esc(t("niche." + n.id)) + "</option>").join("");
@@ -22710,6 +23156,7 @@ function productModal(pid) {
             "</div>").join("") + "</div>" : "") +
         "</div>" +
       "</div>" +
+      pfCardPanelHTML(d) +
       '<div class="form-grid">' +
         '<label class="field"><span>' + esc(t("prod.intake.name")) + '</span><input class="input" id="pf-name" value="' + esc(d.name) + '" placeholder="Krossovka"></label>' +
         '<label class="field"><span>' + esc(t("prod.intake.category")) + '</span><select class="select" id="pf-cat">' + catOpts + "</select></label>" +
@@ -22859,6 +23306,8 @@ function saveProductDraft() {
       if (!cur || !cur.api_id) { closeModal(); return; }
       const patch = { name: name, price: price, cost: cost, description: String(d.desc || "").trim(), category: d.cat };
       if (imgs.length) patch.images = imgs;
+      /* kartochka tanlangan bo'lsa — asl surat kanal posti uchun saqlanadi */
+      if (d.originalImage) patch.original_image = d.originalImage;
       /* shtrix-kod o'zgargan bo'lsa — birinchi variantga yoziladi (server 409 bilan dublikatni to'sadi) */
       const firstVariant = cur.variants && cur.variants[0];
       if (firstVariant && svxVidOf(firstVariant) != null) {
@@ -22886,6 +23335,7 @@ function saveProductDraft() {
       category: d.cat, images: imgs, attributes: attrs, status: "active",
       variants: liveVars
     };
+    if (d.originalImage) create.original_image = d.originalImage;
     ui.prodDraft = null;
     if (ui.prodFilter !== "all") ui.prodFilter = "all";
     closeModal();
@@ -26002,19 +26452,6 @@ function planInfoBtn(pid) {
     icon("info", 12) + "<span>" + esc(t("plan.info_btn")) + "</span></button>";
 }
 
-/* 3 kunlik tarif sinovi — butun hisobda bir marta, shuning uchun tasdiq oynasi */
-function planTry3Modal(planId) {
-  const plan = state.plans.find((p) => p.id === planId);
-  if (!plan) return "";
-  const name = t("planname." + plan.id);
-  return '<div class="modal" role="dialog" aria-modal="true" aria-label="' + esc(t("plan.try3_title", { plan: name })) + '">' +
-    '<div class="modal-h"><div><h3>' + esc(t("plan.try3_title", { plan: name })) + "</h3><p>" + esc(t("plan.try3_note")) + "</p></div>" +
-      '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
-    '<div class="modal-b"><div class="pay-note">' + icon("clock", 13) + "<span>" + esc(t("plan.try3_text", { plan: name })) + "</span></div></div>" +
-    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.cancel")) + "</button>" +
-      '<button class="btn btn-primary" data-act="plan_trial_go" data-id="' + esc(plan.id) + '">' + icon("clock", 15) + esc(t("plan.try3_go")) + "</button></div></div>";
-}
-
 /* Demo to'lov ko'rsatmasi: server yo'q, lekin oqim bir xil — karta, summa,
    15 daqiqa va «to'lov kutilmoqda» holati (Macho #45186). */
 function demoPayIntent(opts) {
@@ -26047,7 +26484,6 @@ function settingsBilling() {
   /* serverdagi joriy do'kon qatori: sinov huquqi maydonlari shu yerda */
   const liveRow = (typeof svxActiveStore === "function") ? svxActiveStore() : null;
   const onPlanTrial = !!(liveRow && liveRow.trial_kind === "plan" && liveRow.subscription_active);
-  const canTryPlan = liveRow ? !!liveRow.plan_trial_available : state.demoPlanTrialUsed !== true;
   const liveQ = state.aiQuota && state.aiQuota.live ? state.aiQuota : null;
   const period = ui.planPeriod || "monthly";
   const periodWord = period === "weekly" ? t("plan.word.week") : t("plan.word.month");
@@ -26085,7 +26521,10 @@ function settingsBilling() {
     }
     const limitLine = p.payg ? ""
       : '<li class="plan-ai-line">' + icon("ai", 15) + esc(t("plan.ai_per", { n: fmtNum(periodLimit), period: periodWord })) + "</li>";
-    const feats = p.features.map((f) => "<li>" + icon("check", 15) + esc(t(f)) + "</li>").join("");
+    /* 2026-12-08: tarif kartasi ✓ bor / ✗ yo'q ko'rinishida (bosh sahifa bilan bir xil) */
+    const tier = PLAN_TIERS[p.id] || { yes: p.features || [], no: [] };
+    const feats = tier.yes.map((f) => "<li>" + icon("check", 15) + esc(t(f)) + "</li>").join("") +
+      tier.no.map((f) => '<li class="no">' + icon("x", 13) + esc(t(f)) + "</li>").join("");
     return '<div class="plan' + (isCur ? " current" : "") + " plan-" + p.id + '">' + (isCur ? '<div class="ribbon">' + esc(t("set.current")) + "</div>" : "") +
       planInfoBtn(p.id) +
       "<h3>" + esc(t("planname." + p.id)) + "</h3>" +
@@ -26095,9 +26534,6 @@ function settingsBilling() {
         (isStoreOwner()
           ? (p.payg && !(typeof SVX !== "undefined" && SVX.live)
               ? '<button class="btn btn-soft" data-act="wallet_topup">' + icon("plus", 14) + esc(t("plan.topup", { sum: fmtMoney(30000) })) + "</button>"
-              : "") +
-            (canTryPlan && !isCur
-              ? '<button class="btn btn-soft btn-sm plan-try3" data-act="plan_trial" data-id="' + p.id + '">' + icon("clock", 14) + esc(t("plan.try3")) + "</button>"
               : "") +
             '<button class="btn ' + (isCur ? "btn-ghost" : "btn-primary") + '" data-act="plan" data-id="' + p.id + '">' + esc(isCur ? t("set.current") : t("set.choose")) + "</button>"
           : '<span class="chip green staff-plan"><i></i>' + esc(t("plan.staff_active")) + "</span>") +
@@ -26138,7 +26574,7 @@ function settingsBilling() {
     '<div class="card plans-card"><div class="card-b">' + limitCard +
       '<div class="grid g3 plan-grid" style="gap:14px">' + plans + "</div>" +
       '<p class="land-plans-common" style="margin-top:14px">' + icon("check", 12) + "<span>" + esc(t("plan.common")) + "</span></p></div></div>" +
-    (canTryPlan ? '<p class="tiny muted plan-try3-note" style="display:flex;gap:6px;align-items:flex-start;margin:8px 2px 0">' + icon("clock", 12) + "<span>" + esc(t("plan.try3_note")) + "</span></p>" : "");
+    "";
 }
 
 function settingsNotif() {
@@ -27315,7 +27751,7 @@ const ADMIN_PLANS = ["free", "start", "business", "pro"];
 const ADMIN_PLAN_FILTERS = ["all", "trial", "free", "start", "business", "pro"];
 const ADMIN_STATUS_FILTERS = ["all", "active", "blocked", "dormant"];
 /* Oylik narxlar — Sozlamalar bo'limidagi ma'lumot kartasi uchun (serverdagi bilan bir xil) */
-const ADMIN_PLAN_PRICES = { trial: 0, free: 0, start: 49900, business: 149900, pro: 299900 };
+const ADMIN_PLAN_PRICES = { trial: 0, free: 0, start: 120000, business: 249000, pro: 550000 };
 const ADMIN_PLAN_REPLIES = { trial: 3000, free: 150, start: 1500, business: 4000, pro: 8000 };
 const ADMIN_FIN_CATS = ["subscription", "server", "api", "ai", "refund", "salary", "other"];
 
@@ -34300,6 +34736,133 @@ function posTodayRows() {
     }).join("") + "</tbody></table></div>";
 }
 
+
+/* ============ 2026-12-08 (Macho #71201): Kassa nazorati va Talab tahlili ============
+   Jonli hisobda server (`/analytics/pos-control`, `/analytics/demand`); demo
+   rejimda nazorat `state.orders` (haqiqiy demo buyurtmalar) dan hisoblanadi,
+   talab tahlili esa halol «hali ma'lumot yo'q» deydi — o'ylab topilgan raqam yo'q. */
+function posCtlOrders(){
+  return (state.orders || []).filter((o) => o.channel === "pos" && sameDay(o.createdAt, ts()));
+}
+function posControlLocal(){
+  const dead = ["cancelled", "returned", "refunded"];
+  const list = posCtlOrders();
+  const sales = list.filter((o) => dead.indexOf(o.status) < 0);
+  const returns = list.filter((o) => o.status === "returned" || o.status === "refunded");
+  const sum = (arr) => arr.reduce((a, o) => a + orderTotal(o), 0);
+  const pay = (p) => sales.filter((o) => (o.payment && o.payment.provider ? o.payment.provider : "cash") === p);
+  const discounts = sales.filter((o) => (o.discount || 0) > 0);
+  const rows = list.slice().sort((a, b) => b.createdAt - a.createdAt).slice(0, 6).map((o) => {
+    if (o.status === "returned" || o.status === "refunded") return { at: o.createdAt, title: "Qaytarish", amount: -orderTotal(o), flag: "warn" };
+    if ((o.discount || 0) > 0) {
+      const sub = o.subtotal || (orderTotal(o) + o.discount);
+      const pct = Math.round((o.discount * 100) / Math.max(1, sub));
+      return { at: o.createdAt, title: "Chegirma " + pct + "%" + (pct > 10 ? " · ruxsatsiz" : ""), amount: orderTotal(o), flag: pct > 10 ? "warn" : "ok" };
+    }
+    const m = { cash: "Naqd", card: "Karta", debt: "Qarz" }[o.payment && o.payment.provider ? o.payment.provider : "cash"] || "Naqd";
+    return { at: o.createdAt, title: "Sotuv · " + m, amount: orderTotal(o), flag: "ok" };
+  });
+  const flagged = discounts.filter((o) => Math.round((o.discount * 100) / Math.max(1, o.subtotal || orderTotal(o) + o.discount)) > 10);
+  const cash = sum(pay("cash"));
+  const cashBack = sum(returns.filter((o) => (o.payment && o.payment.provider) === "cash"));
+  return {
+    days: 1, live: false,
+    sales: { count: sales.length, total: sum(sales), cash: cash, card: sum(pay("card")), debt: sum(pay("debt")) },
+    returns: { count: returns.length, amount: sum(returns) },
+    discounts: { count: discounts.length, flagged_count: flagged.length, flagged_amount: flagged.reduce((a, o) => a + (o.discount || 0), 0), limit_percent: 10 },
+    shift: { expected_cash: Math.max(0, cash - cashBack), closed: ui.posShiftLocal || null },
+    rows: rows
+  };
+}
+function posControlData(){
+  return ui.posCtl && ui.posCtl.data ? ui.posCtl.data : posControlLocal();
+}
+async function loadPosCtl(force){
+  if (!SVX.live || !SVX.token) return;
+  if (!force && ui.posCtl && Date.now() - (ui.posCtl.at || 0) < 60000) return;
+  ui.posCtl = Object.assign({}, ui.posCtl, { loading: true });
+  try {
+    const data = await apiFetch(API_V1 + "/analytics/pos-control?days=1", { store: true, timeout: 30000 });
+    ui.posCtl = { data: data, at: Date.now(), loading: false };
+  } catch (e) {
+    ui.posCtl = Object.assign({}, ui.posCtl, { loading: false });
+  }
+  try {
+    const dmd = await apiFetch(API_V1 + "/analytics/demand?days=30", { store: true, timeout: 30000 });
+    ui.posDemand = { data: dmd, at: Date.now() };
+  } catch (e) { /* talab tahlili — ixtiyoriy blok */ }
+  if (ui.page === "pos") render(true);
+}
+function money0(n){ return fmtNum(Math.abs(Math.round(Number(n) || 0))) + " so'm"; }
+function posRowTime(at){
+  const d = at ? new Date(at) : new Date();
+  return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+}
+function posControlHTML(){
+  const d = posControlData();
+  const kpi = (label, value, cls) => '<div class="pctl-kpi' + (cls ? " " + cls : "") + '"><em>' + esc(label) + "</em><b>" + esc(value) + "</b></div>";
+  const rows = (d.rows || []).length
+    ? d.rows.map((r) => '<div class="pctl-row ' + esc(r.flag || "ok") + '"><span class="t">' + esc(posRowTime(r.at)) + '</span><span class="n">' + esc(r.title) + '</span><span class="a">' + (r.amount < 0 ? "−" : "") + esc(money0(r.amount)) + "</span></div>").join("")
+    : '<div class="pctl-empty">Bugun kassada hali sotuv yo&#39;q.</div>';
+  const sh = d.shift || {};
+  const closed = sh.closed;
+  const diffRow = closed
+    ? '<div class="pctl-diff ' + (closed.diff < 0 ? "bad" : "good") + '">' + icon(closed.diff < 0 ? "alert" : "check", 14) +
+      "<span>" + (closed.diff < 0 ? "Kamomad: " : "Ortiqcha: ") + esc(money0(closed.diff)) + " · " + esc(t("pos.ctl.counted")) + " " + esc(money0(closed.counted_cash)) + "</span></div>"
+    : "";
+  return '<div class="card mt16 pos-ctl" id="pos-ctl">' +
+    '<div class="card-h"><div><h2>' + esc(t("pos.ctl.title")) + "</h2><p>" + esc(t("pos.ctl.sub")) + "</p></div>" +
+      '<span class="spacer"></span><span class="chip slate">' + esc(t("pos.ctl.today")) + "</span></div>" +
+    '<div class="card-b">' +
+      '<div class="pctl-kpis">' +
+        kpi(t("pos.ctl.cash"), money0(d.sales.cash)) +
+        kpi(t("pos.ctl.card"), money0(d.sales.card)) +
+        kpi(t("pos.ctl.debt"), money0(d.sales.debt)) +
+        kpi(t("pos.ctl.returns"), money0(d.returns.amount), d.returns.count ? "warn" : "") +
+      "</div>" +
+      '<div class="pctl-rows">' + rows + "</div>" +
+      '<div class="pctl-shift">' +
+        '<div class="sh-h">' + icon("cash", 13) + "<span>" + esc(t("pos.ctl.shift")) + "</span></div>" +
+        '<div class="sh-b"><span class="exp">' + esc(t("pos.ctl.expected")) + "<br><b>" + esc(money0(sh.expected_cash)) + "</b></span>" +
+          '<label>' + esc(t("pos.ctl.counted")) + '<input id="pos-ctl-cash" inputmode="numeric" placeholder="0" value="' + (closed ? esc(String(closed.counted_cash)) : "") + '"></label>' +
+          '<button type="button" class="btn btn-soft btn-sm" data-act="pos_shift_close">' + icon("check", 14) + esc(t("pos.ctl.close")) + "</button></div>" +
+        diffRow +
+      "</div>" +
+      (d.discounts && d.discounts.flagged_count
+        ? '<div class="pctl-diff bad" style="margin-top:10px">' + icon("alert", 14) + "<span>" + esc(t("pos.ctl.disc_warn", { n: d.discounts.flagged_count, sum: money0(d.discounts.flagged_amount) })) + "</span></div>"
+        : "") +
+    "</div></div>";
+}
+function posDemandHTML(){
+  const d = ui.posDemand && ui.posDemand.data ? ui.posDemand.data : null;
+  const head = '<div class="card-h"><div><h2>' + esc(t("pos.dmd.title")) + "</h2><p>" + esc(t("pos.dmd.sub")) + "</p></div>" +
+    '<span class="spacer"></span><span class="chip slate">' + esc(t("pos.dmd.chip")) + "</span></div>";
+  if (!d || d.empty) {
+    return '<div class="card mt16 pos-dmd" id="pos-demand">' + head +
+      '<div class="card-b"><div class="pctl-empty">' + esc(t("pos.dmd.empty")) + "</div></div></div>";
+  }
+  const s = d.searches || {};
+  const kpi = (label, value, cls) => '<div class="pctl-kpi' + (cls ? " " + cls : "") + '"><em>' + esc(label) + "</em><b>" + esc(value) + "</b></div>";
+  const max = Math.max.apply(null, (d.top || []).map((x) => x.count).concat([1]));
+  const top = (d.top || []).map((x, i) => '<div class="dmd-row"><span class="rk">' + (i + 1) + '</span><div class="q"><b>' + esc(x.query) + '</b><div class="dmd-bar"><i style="width:' + Math.max(6, Math.round(x.count * 100 / max)) + '%"></i></div></div>' +
+    '<span class="c">' + esc(fmtNum(x.count)) + (x.growth == null ? "" : '<em class="' + (x.growth < 0 ? "down" : "") + '">' + (x.growth > 0 ? "▲ " : x.growth < 0 ? "▼ " : "") + esc(Math.abs(x.growth)) + "%</em>") + "</span></div>").join("");
+  const zero = (d.zero_queries || []).length
+    ? '<div class="dmd-zero">' + d.zero_queries.map((z) => '<span class="chip slate">' + esc(z.query) + " · " + esc(fmtNum(z.count)) + "</span>").join("") + "</div>"
+    : "";
+  return '<div class="card mt16 pos-dmd" id="pos-demand">' + head +
+    '<div class="card-b">' +
+      '<div class="dmd-kpis">' +
+        kpi(t("pos.dmd.searches"), fmtNum(s.total || 0)) +
+        kpi(t("pos.dmd.people"), fmtNum(s.people || 0)) +
+        kpi(t("pos.dmd.zero"), (s.zero_percent == null ? "0" : s.zero_percent) + "%", (s.zero_percent || 0) >= 25 ? "warn" : "") +
+        kpi(t("pos.dmd.found"), (s.found_percent == null ? "0" : s.found_percent) + "%") +
+      "</div>" +
+      '<div class="dmd-top">' + top + "</div>" +
+      zero +
+      (d.advice ? '<div class="dmd-adv">' + icon("zap", 14) + "<span><b>" + esc(t("pos.dmd.advice")) + ":</b> " + esc(d.advice) + "</span></div>" : "") +
+    "</div></div>";
+}
+
 PAGES.pos = function () {
   const list = posProductList();
   const tiles = list.map(posTileHTML).join("");
@@ -34334,6 +34897,8 @@ PAGES.pos = function () {
       '<div class="card mt16 pos-today"><div class="card-h"><div><h2>' + esc(t("pos.today")) + "</h2><p>" + esc(t("pos.today_sub")) + "</p></div>" +
         '<span class="spacer"></span><span class="chip slate">' + state.orders.filter((o) => o.channel === "pos" && sameDay(o.createdAt, ts())).length + "</span></div>" +
         '<div class="card-b pos-today-b">' + posTodayRows() + "</div></div>" +
+      posControlHTML() +
+      posDemandHTML() +
     "</section>" +
     '<aside class="pos-right">' + posCartHTML() + "</aside>" +
   "</div>";
@@ -35871,6 +36436,19 @@ function onClick(e) {
     case "auth_continue": ui.authStep = "form"; render(); break;
     case "auth_step_back": ui.authStep = "niche"; render(); break;
     case "auth_land": ui.authView = "land"; ui.authStep = "form"; render(); break;
+    case "land_pv": {
+      /* interaktiv demo: Panel / Chat / Kassa — DOM joyida almashadi */
+      const pv = el.getAttribute("data-land-pv") || "panel";
+      document.querySelectorAll(".lpv-tab").forEach((b) => {
+        const on = b.getAttribute("data-land-pv") === pv;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      document.querySelectorAll("[data-pv-pane]").forEach((p) => {
+        p.classList.toggle("on", p.getAttribute("data-pv-pane") === pv);
+      });
+      break;
+    }
     case "land_go": {
       /* bosh sahifadagi bo'lim havolasi: Imkoniyatlar / Tariflar */
       const sec = document.getElementById("land-" + (el.getAttribute("data-sec") || "feats"));
@@ -35898,29 +36476,6 @@ function onClick(e) {
     case "fg_resend": fgSend(); break;
     case "auth_signin": submitAuth(); break;
     /* rol tanlash va demo xodim ma'lumotlarini to'ldirish */
-    case "login_role": {
-      /* faqat rol tanlagichi joyida yangilanadi — karta qayta chizilmaydi,
-         shuning uchun ekran qoraymaydi va kiritilgan matn yo'qolmaydi */
-      const nextRole = el.getAttribute("data-role") || "owner";
-      if (nextRole === ui.loginRole) break;
-      ui.loginRole = nextRole;
-      ui.role = ui.loginRole;
-      const wrap = document.getElementById("auth-roles");
-      if (wrap) wrap.innerHTML = rolePickerHTML() + demoStaffHint();
-      else render(true);
-      break;
-    }
-    case "login_fill": {
-      const st = (state.staff || []).find((x) => x.id === el.getAttribute("data-id"));
-      if (!st) break;
-      const em = document.getElementById("auth-email");
-      const pw = document.getElementById("auth-pass");
-      if (em) em.value = st.email;
-      if (pw) pw.value = st.password;
-      const err = document.getElementById("auth-err");
-      if (err) err.textContent = t("role.filled", { email: st.email });
-      break;
-    }
     case "auth_google": finishLogin("maco@gmail.com", "Mako A."); toast(t("auth.google_ok")); break;
     case "auth_demo": finishLogin("demo@abcshop.uz", "Macho"); toast(t("auth.demo_ok")); break;
     case "live_copy": svxCopyCode(el.getAttribute("data-code") || SVX.storeCode || ""); break;
@@ -36377,6 +36932,29 @@ function onClick(e) {
       if (f) f.click();
       break;
     }
+    case "pf_card_lang": {
+      syncProdDraft();
+      const lang = el.getAttribute("data-lang") || "uz";
+      ui.cardGen = Object.assign({ lang: "uz", loading: false, variants: [], chosen: "" }, ui.cardGen, { lang: lang });
+      if (ui.prodDraft) refreshModal(productModal(ui.prodDraft.id));
+      break;
+    }
+    case "pf_card_gen": pfGenerateCards(); break;
+    case "pf_card_pick": {
+      syncProdDraft();
+      const d = ui.prodDraft;
+      const i = parseInt(el.getAttribute("data-i"), 10) || 0;
+      const v = ((ui.cardGen && ui.cardGen.variants) || [])[i];
+      if (!d || !v) break;
+      /* asl surat — Telegram kanal postiga; tanlangan kartochka — ombor va botga */
+      d.originalImage = (d.photos || [])[0] || d.originalImage || "";
+      d.photos = [v.data_url].concat((d.photos || []).filter((x) => x !== v.data_url)).slice(0, MAX_PHOTOS);
+      d.photo = v.data_url;
+      ui.cardGen.chosen = v.style;
+      refreshModal(productModal(d.id));
+      toast(t("pf.card.picked"));
+      break;
+    }
     case "pf_photo_del": {
       syncProdDraft();
       const i = parseInt(el.getAttribute("data-i"), 10) || 0;
@@ -36775,6 +37353,32 @@ function onClick(e) {
       toast(t("goal.saved", { sum: fmtMoney(n) }));
       break;
     }
+    case "pos_shift_close": {
+      const input = document.getElementById("pos-ctl-cash");
+      const raw = input ? String(input.value || "").replace(/[^0-9]/g, "") : "";
+      if (!raw) { toast(t("pos.ctl.counted"), "warn"); break; }
+      const counted = Number(raw);
+      (async () => {
+        try {
+          if (SVX.live && SVX.token) {
+            await apiFetch(API_V1 + "/analytics/pos-shift", { method: "POST", store: true, body: { counted_cash: counted } });
+            ui.posCtl = null;
+            await loadPosCtl(true);
+          } else {
+            const d = posControlLocal();
+            const diff = counted - (d.shift.expected_cash || 0);
+            ui.posShiftLocal = { counted_cash: counted, expected_cash: d.shift.expected_cash || 0, diff: diff };
+            render();
+          }
+          const last = ui.posShiftLocal || ((ui.posCtl && ui.posCtl.data) || {}).shift || {};
+          const closed = last.closed || last;
+          toast((closed.diff < 0 ? "Kamomad: " : "Ortiqcha: ") + money0(closed.diff || 0), closed.diff < 0 ? "warn" : "", true);
+        } catch (e) {
+          toast(e && e.message ? e.message : t("ob.err_net"), "err");
+        }
+      })();
+      break;
+    }
     case "plan": {
       const id = el.getAttribute("data-id");
       if (!isStoreOwner()) { toast(t("plan.staff_locked"), "warn"); break; }
@@ -36786,13 +37390,6 @@ function onClick(e) {
       openModal(planPayModal(id));
       break;
     }
-    case "plan_trial": {
-      const id = el.getAttribute("data-id");
-      if (!isStoreOwner()) { toast(t("plan.staff_locked"), "warn"); break; }
-      openModal(planTry3Modal(id));
-      break;
-    }
-    case "plan_trial_go": startPlanTrial(el.getAttribute("data-id")); break;
     case "hc_save": saveHumoCard(); break;
     case "hc_edit": ui.hcEdit = true; ui.hcSaving = false; render(); break;
     case "hc_cancel": ui.hcEdit = false; render(); break;
@@ -37569,36 +38166,6 @@ async function startRepliesBankPayment(n) {
     /* platforma kartasi hali kiritilmagan — to'lovni qo'lda tugatish oynasi */
     if (e && e.code === "platform_card_missing") { openModal(manualPayModal("pack", n)); return; }
     toast(e && e.message ? e.message : t("hc.pay_err"), "err");
-  }
-}
-
-/* 3 kunlik tarif sinovi — serverda bir marta (demo rejimda tarif shu qurilmada). */
-async function startPlanTrial(planId) {
-  if (!planId) return;
-  const btn = document.querySelector('[data-act="plan_trial_go"]');
-  if (btn) { btn.classList.add("busy"); btn.setAttribute("aria-busy", "true"); }
-  try {
-    if (isLiveAccount()) {
-      const row = await svxStartPlanTrial(SVX.storeCode, planId);
-      const list = SVX.stores || [];
-      const i = list.findIndex((s) => s.store_code === (row && row.store_code));
-      if (i >= 0) list[i] = Object.assign({}, list[i], row);
-      else if (row) list.push(row);
-      SVX.stores = list;
-      await svxLoadData({ render: true, silent: true });
-    } else {
-      choosePlan(planId);
-      /* demo: imkoniyat bir marta — keyingi safar tugma ko'rinmaydi */
-      state.demoPlanTrialUsed = true;
-      save();
-    }
-    closeModal();
-    render();
-    toast(t("plan.try3_started", { plan: t("planname." + planId) }));
-  } catch (e) {
-    closeModal();
-    render();
-    toast(e && e.message ? e.message : t("ob.err_net"), "err");
   }
 }
 

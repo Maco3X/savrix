@@ -2048,6 +2048,24 @@ html[data-mode="dark"] .hdisc{background:rgba(28,28,30,.82);color:#fff}
 .tab.on{color:var(--blue)}
 .tab.on span{font-weight:600}
 .tab.on svg{stroke-width:2;transform:none}
+/* 2026-12-08 (Macho #71201, Reels BAcasD-3gU): «+» bosilganda mahsulot rasmi
+   savat ikonkasiga uchib tushadi, badge sakrab yangilanadi. */
+.fly-item{
+  position:fixed;z-index:9999;pointer-events:none;border-radius:12px;overflow:hidden;
+  background:#fff;box-shadow:0 12px 28px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.04);
+  will-change:transform,opacity;display:grid;place-items:center;
+}
+.fly-item img{width:100%;height:100%;object-fit:cover;display:block}
+.fly-item .fly-ph{font-size:13px;font-weight:800;color:#fff;background:var(--ink-strong);width:100%;height:100%;display:grid;place-items:center}
+@keyframes svx-badge-bump{
+  0%{transform:scale(1)}
+  35%{transform:scale(1.45)}
+  70%{transform:scale(.9)}
+  100%{transform:scale(1)}
+}
+.ibtn .badge.bump,.tb.bump,.badge.bump{animation:svx-badge-bump .42s ease-out}
+@media (prefers-reduced-motion:reduce){.fly-item{display:none!important}}
+
 /* #70126: savat badge ikonkaning O'NG YUQORI burchagida (yozuv ostiga tushmasin) */
 .tab .tb{position:absolute;top:2px;right:calc(50% - 25px);min-width:16px;height:16px;padding:0 4px;
   border-radius:9px;background:var(--red);color:#fff;border:2px solid var(--bg);font-weight:700;
@@ -4948,6 +4966,9 @@ function searchProducts(params){
     const v = params[k];
     if (v !== undefined && v !== null && v !== "") p.set(k, v);
   });
+  /* 2026-12-08 (Macho #71201): qidiruv jurnali — do'kon panelidagi «Talab tahlili»
+     shu yozuvlardan hisoblanadi. Faqat brauzer belgisi, shaxsiy ma'lumot yo'q. */
+  try { if (!p.get("visitor")) p.set("visitor", marketVisitorId()); } catch(e) {}
   return api("/public/market/search?" + p.toString());
 }
 
@@ -5030,6 +5051,66 @@ function syncCardSteppers(){
     const parts = ref.split("~");
     el.innerHTML = cardActionHTML(parts[0], parts[1], ref);
   });
+}
+
+/* «+» → savatga uchish (fly-to-cart).  Manba — kartadagi rasm, nishon — eng
+   yaqin ko'rinadigan savat ikonkasi (pastdagi tabbar yoki yuqoridagi badge). */
+function flyCartTarget(){
+  const pick = [
+    document.querySelector('.tabbar [data-tab="cart"] svg'),
+    document.querySelector('#v-cat .ibtn svg'),
+    document.querySelector('#prod-cart-badge')
+  ];
+  for (const el of pick){
+    if (!el) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight) return el;
+  }
+  return null;
+}
+function bumpCartBadge(){
+  ["badge-home", "badge-cat", "tb-cart", "prod-cart-badge"].forEach(id => {
+    const el = $(id);
+    if (!el || !el.classList.contains("on")) return;
+    el.classList.remove("bump");
+    void el.offsetWidth;
+    el.classList.add("bump");
+    setTimeout(() => el.classList.remove("bump"), 460);
+  });
+}
+function flyToCart(fromEl, imgSrc){
+  if (!fromEl) return;
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || document.documentElement.classList.contains("no-anim")){ bumpCartBadge(); return; }
+  const target = flyCartTarget();
+  if (!target){ bumpCartBadge(); return; }
+  const a = fromEl.getBoundingClientRect();
+  const b = target.getBoundingClientRect();
+  const size = Math.max(34, Math.min(54, a.width));
+  const fly = document.createElement("div");
+  fly.className = "fly-item";
+  fly.style.width = size + "px";
+  fly.style.height = size + "px";
+  fly.style.left = a.left + "px";
+  fly.style.top = a.top + "px";
+  if (imgSrc){
+    const img = document.createElement("img");
+    img.src = imgSrc;
+    img.alt = "";
+    fly.appendChild(img);
+  } else {
+    fly.innerHTML = '<span class="fly-ph">+</span>';
+  }
+  document.body.appendChild(fly);
+  const dx = (b.left + b.width / 2) - (a.left + size / 2);
+  const dy = (b.top + b.height / 2) - (a.top + size / 2);
+  const anim = fly.animate([
+    { transform: "translate(0,0) scale(1)", opacity: 1, offset: 0 },
+    { transform: "translate(" + (dx * 0.55) + "px," + (dy * 0.42 - 46) + "px) scale(.86)", opacity: .98, offset: .55 },
+    { transform: "translate(" + dx + "px," + dy + "px) scale(.22)", opacity: .25, offset: 1 }
+  ], { duration: 560, easing: "cubic-bezier(.35,.02,.28,1)" });
+  anim.onfinish = () => { fly.remove(); bumpCartBadge(); haptic(); };
+  anim.oncancel = () => fly.remove();
 }
 
 function addToCart(p, variant, qty){
@@ -7822,6 +7903,19 @@ function openAbout(){
     '<img src="assets/logo-wide.jpg" alt="SAVRIX" style="width:100%;border-radius:14px;display:block;margin-bottom:12px">' +
     '<b style="font-size:15px;color:var(--text)">SAVRIX Marketplace</b>' +
     '<div style="font-size:11.5px;color:var(--text2);margin-top:6px;line-height:1.6">Smart Commerce · AI Powered<br>@savrixuzbot</div></div>';
+  /* 2026-12-08 (Macho #71454): tarif ma'lumoti ham shu yerda — bitta manba,
+     yangi narxlar (Start 120 000 / Biznes 249 000 / Pro 550 000, yillik −7%). */
+  const aboutText = {
+    uz: { title: "SAVRIX — do'konlar uchun", plans: "Start 120 000 · Biznes 249 000 · Pro 550 000 so'm/oy", note: "Yillik to'lovda −7%. Batafsil:", link: "Foydalanish shartlari" },
+    ru: { title: "SAVRIX — для магазинов", plans: "Старт 120 000 · Бизнес 249 000 · Про 550 000 сум/мес", note: "При годовой оплате −7%. Подробнее:", link: "Условия использования" },
+    en: { title: "SAVRIX — for stores", plans: "Start 120,000 · Business 249,000 · Pro 550,000 UZS/mo", note: "Yearly billing −7%. Details:", link: "Terms of use" }
+  }[LANG] || null;
+  if (aboutText){
+    h += '<div class="pcard3" style="padding:13px 16px">' +
+      '<b style="font-size:12.5px;color:var(--text);display:block">' + esc(aboutText.title) + '</b>' +
+      '<div style="font-size:11.5px;color:var(--text2);margin-top:5px;line-height:1.55">' + esc(aboutText.plans) + '<br>' +
+      esc(aboutText.note) + ' <a href="../terms/" style="color:var(--acc);text-decoration:none;font-weight:600">' + esc(aboutText.link) + '</a></div></div>';
+  }
   h += '<div class="pcard3" style="padding:0">' +
     '<div class="prow"><span style="font-size:12.5px;color:var(--text2)">Do\'konlar</span><b style="margin-left:auto;font-size:12.5px;color:var(--text)">' + num(Object.keys(stores).length) + '</b></div>' +
     '<div class="prow"><span style="font-size:12.5px;color:var(--text2)">Mahsulotlar</span><b style="margin-left:auto;font-size:12.5px;color:var(--text)">' + num(S.all.length) + '</b></div>' +
@@ -9009,7 +9103,12 @@ document.addEventListener("click", function(e){
     e.stopPropagation();
     const parts = addBtn.getAttribute("data-add").split("~");
     const p = findP(parts[0], parts[1]);
-    if (p && addToCart(p)) haptic();
+    if (p && addToCart(p)){
+      // rasm kartadan olinadi; yo'q bo'lsa — mahsulotning o'z rasmi
+      const card = addBtn.closest(".pcard, .pc, .hcard, .grid > *, .hcar > *, .sprod");
+      const pic = (card && card.querySelector("img")) || null;
+      flyToCart(addBtn, (pic && pic.src) || (p && p.image) || "");
+    }
     return;
   }
   const aiAdd = el.closest("[data-aiadd]");
