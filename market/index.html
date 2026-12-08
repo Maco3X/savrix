@@ -5678,12 +5678,15 @@ function renderQuickBar(){
 }
 function storeList(){
   if (S.stores && S.stores.length){
-    return S.stores.map(st => ({ slug: st.slug, name: st.name, count: st.count, img: st.img || "", logo: st.logo || "", verified: !!st.verified }));
+    return S.stores.map(st => ({ slug: st.slug, name: st.name, count: st.count, img: st.img || "", logo: st.logo || "", verified: !!st.verified, delivery_regions: st.delivery_regions || [] }));
   }
   const map = {};
   S.all.forEach(p => {
     const k = p.store.slug;
-    if (!map[k]) map[k] = { slug: k, name: p.store.name || k, count: 0, img: "" };
+    /* 2026-12-08 (150-persona testi): hudud filtri do'kon kartasida ham ishlashi
+       uchun `delivery_regions` saqlanadi — avval tashlab yuborilardi va
+       yetkazmaydigan do'kon boshqa viloyatda ham ko'rinardi. */
+    if (!map[k]) map[k] = { slug: k, name: p.store.name || k, count: 0, img: "", delivery_regions: (p.store && p.store.delivery_regions) || [] };
     map[k].count += 1;
     if (!map[k].img && p.image) map[k].img = p.image;
   });
@@ -10911,7 +10914,11 @@ async function loadStoreList(){
     const res = await api("/public/market/stores?min_products=0&limit=40");
     S.stores = (res.items || []).map(st => ({
       slug: st.slug, name: st.name, count: st.products, img: st.banner_url || "",
-      logo: st.logo_url || "", verified: !!st.verified, followers: st.followers || 0
+      logo: st.logo_url || "", verified: !!st.verified, followers: st.followers || 0,
+      /* 2026-12-08 (150-persona testi): hudud filtri uchun shart — avval bu
+         ro'yxatda `delivery_regions` yo'q edi va do'kon kartasi har viloyatda
+         ko'rinardi (mahsulotlar esa to'g'ri filtrlanardi). */
+      delivery_regions: st.delivery_regions || []
     }));
     renderHomeStores();
     renderHomeRows();
