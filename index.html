@@ -4141,7 +4141,8 @@ html[data-theme="dark"] .mini-tag.pos{background:var(--accent-soft);color:var(--
 }
 @media (max-width:820px){
   .pos-scan-b{grid-template-columns:minmax(0,1fr);gap:var(--space-3)}
-  .pos-scan-stage{aspect-ratio:3/4;max-height:36vh}
+  .pos-scan-stage{aspect-ratio:auto;height:min(38vh,320px);width:100%}
+  .pos-scan-frame{width:82%;height:42%}
 }
 @media (max-width:640px){
   .pos-debt-f{grid-template-columns:1fr}
