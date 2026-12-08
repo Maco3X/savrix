@@ -8324,6 +8324,7 @@ const I18N = {
     "live.bad_transition": "Bu holatga o'tib bo'lmaydi — bosqichma-bosqich o'zgartiring",
     "live.bad_items": "Buyurtma pozitsiyalari server katalogida topilmadi",
     "live.std_variant": "Standart",
+    "live.new_order": "🆕 Yangi buyurtma: {{num}} · {{sum}}",
     "live.err_http": "Server xatosi ({{n}})",
     "live.err_timeout": "Server 60 soniyada javob bermadi — qayta urinib ko'ring",
     "live.err_network": "Internet yoki server bilan aloqa yo'q",
@@ -9143,6 +9144,8 @@ const I18N = {
     "prod.photo.added": "{{n}} ta rasm qo'shildi", "prod.photo.removed": "Rasm o'chirildi", "prod.photo.is_main": "Asosiy rasm o'zgartirildi", "prod.photo.picked": "Rasm yuklandi: {{name}}",
     "prod.photo.bad": "Bu fayl rasm emas — JPG yoki PNG tanlang",
     "prod.edit": "Tahrirlash", "prod.edited": "{{name}} saqlandi", "prod.created": "{{name}} qo'shildi",
+    "prod.del_failed": "Mahsulotni o'chirib bo'lmadi — qayta urinib ko'ring",
+    "ord.demo_card": "Bu demo kartochka — haqiqiy buyurtma formasini to'ldiring",
     "prod.deleted": "{{name}} o'chirildi",
     "prod.del_title": "Mahsulotni o'chirish", "prod.del_btn": "O'chirish",
     "prod.del_confirm": "«{{name}}» katalogdan butunlay o'chiriladi. Bu amalni qaytarib bo'lmaydi.",
@@ -9749,6 +9752,7 @@ const I18N = {
     "live.bad_transition": "That status change is not allowed — move step by step",
     "live.bad_items": "The order lines are not in the server catalog",
     "live.std_variant": "Standard",
+    "live.new_order": "🆕 New order: {{num}} · {{sum}}",
     "live.err_http": "Server error ({{n}})",
     "live.err_timeout": "No answer from the server in 60 seconds — try again",
     "live.err_network": "No connection to the internet or the server",
@@ -10565,6 +10569,8 @@ const I18N = {
     "prod.photo.added": "{{n}} photos added", "prod.photo.removed": "Photo removed", "prod.photo.is_main": "Main photo changed", "prod.photo.picked": "Photo uploaded: {{name}}",
     "prod.photo.bad": "That file is not an image — choose JPG or PNG",
     "prod.edit": "Edit", "prod.edited": "{{name}} saved", "prod.created": "{{name}} added",
+    "prod.del_failed": "Could not delete the product — try again",
+    "ord.demo_card": "This is a demo card — fill in the real order form",
     "prod.deleted": "{{name}} deleted",
     "prod.del_title": "Delete product", "prod.del_btn": "Delete",
     "prod.del_confirm": "“{{name}}” will be removed from the catalog for good. This cannot be undone.",
@@ -11171,6 +11177,7 @@ const I18N = {
     "live.bad_transition": "Такой переход невозможен — меняйте по шагам",
     "live.bad_items": "Позиции заказа не найдены в каталоге сервера",
     "live.std_variant": "Стандарт",
+    "live.new_order": "🆕 Новый заказ: {{num}} · {{sum}}",
     "live.err_http": "Ошибка сервера ({{n}})",
     "live.err_timeout": "Сервер не ответил за 60 секунд — повторите",
     "live.err_network": "Нет связи с интернетом или сервером",
@@ -11988,6 +11995,8 @@ const I18N = {
     "prod.photo.added": "Добавлено фото: {{n}}", "prod.photo.removed": "Фото удалено", "prod.photo.is_main": "Основное фото изменено", "prod.photo.picked": "Фото загружено: {{name}}",
     "prod.photo.bad": "Это не изображение — выберите JPG или PNG",
     "prod.edit": "Редактировать", "prod.edited": "{{name}} сохранён", "prod.created": "{{name}} добавлен",
+    "prod.del_failed": "Не удалось удалить товар — попробуйте ещё раз",
+    "ord.demo_card": "Это демо-карточка — заполните настоящую форму заказа",
     "prod.deleted": "{{name}} удалён",
     "prod.del_title": "Удалить товар", "prod.del_btn": "Удалить",
     "prod.del_confirm": "«{{name}}» будет удалён из каталога навсегда. Отменить это нельзя.",
@@ -13770,6 +13779,9 @@ const SVX = {
   slow: false,
   lastSync: 0,
   lastError: "",
+  /* 2.1: buyurtma polling kursori va ko'rilmagan yangi buyurtmalar soni */
+  ordersCursor: 0,
+  unseenOrders: 0,
   health: null,
   busy: false,
   /* Telegram: { linked, telegram_username, linked_at, bot_username } */
@@ -15142,6 +15154,11 @@ async function svxLoadData(opts) {
     /* telegram holati ma'lum bo'lgach yana bir marta: «Ulangan» faqat haqiqiy bog'lanishda */
     if (typeof svxNormalizeConnectors === "function") svxNormalizeConnectors();
     svxPatchState(prods.items || [], ords.items || [], moves || []);
+    /* 2.1: polling kursori — eng katta buyurtma id (yangi so'rov shundan keyin) */
+    (ords.items || []).forEach((o) => {
+      const id = Number(o.id) || 0;
+      if (id > (SVX.ordersCursor || 0)) SVX.ordersCursor = id;
+    });
     if (receiptPage) state.receipts = receiptPage.items || [];
     if (quota) {
       state.aiQuota = Object.assign({}, state.aiQuota, {
@@ -15236,6 +15253,82 @@ async function svxLoadData(opts) {
   }
 }
 
+/* ---------- 2026-12-08 (Macho, 2.1): yangi buyurtma sotuvchiga DARHOL yetib boradi ----------
+   Muammo: panel ma'lumotni faqat bir marta (boot'da) o'qirdi; #/orders, #/dashboard,
+   #/customers ga o'tilganda serverdan qayta so'ramasdi va poll ham yo'q edi — Render
+   sovuq bo'lsa boot so'rovi jim yiqilib, buyurtma «keyinroq, F5 dan keyin» ko'rinardi.
+   Yechim: (1) sahifa ochilganda keshsiz yangi ro'yxat; (2) har 12 soniyada yengil
+   `?since_id=` so'rovi; (3) yangi buyurtmada toast + yon menyudagi badge. */
+const SVX_ORDERS_POLL_MS = 12000;
+const SVX_ORDERS_PAGES = ["orders", "dashboard", "customers", "inbox", "pos", "payments"];
+let __svxOrdersPoll = 0;
+let __svxOrdersBusy = false;
+
+/* serverdagi oxirgi ko'rilgan buyurtma id (cursor) */
+function svxOrdersCursor() {
+  return Number(SVX.ordersCursor) || 0;
+}
+function svxOrdersToast(code, total) {
+  try {
+    toast(t("live.new_order", { num: code, sum: fmtMoney(Number(total) || 0) }), "", true);
+  } catch (e) {}
+}
+
+/* Yangi buyurtmalarni serverdan olish; yangi bo'lsa — butun holat qayta o'qiladi */
+async function svxPollOrders(opts) {
+  opts = opts || {};
+  if (!SVX.live || !SVX.token || __svxOrdersBusy) return 0;
+  if (document.visibilityState === "hidden" && !opts.force) return 0;
+  __svxOrdersBusy = true;
+  try {
+    const since = svxOrdersCursor();
+    /* birinchi marta: faqat oxirgi buyurtma (cursor olinadi) */
+    const q = since
+      ? "/orders?since_id=" + since + "&limit=50&_t=" + Date.now()
+      : "/orders?limit=1&_t=" + Date.now();
+    const page = await apiFetch(API_V1 + q, { timeout: 30000 });
+    const items = (page && page.items) || [];
+    if (!since) {
+      const ids = items.map((o) => Number(o.id)).filter(Boolean);
+      if (ids.length) SVX.ordersCursor = Math.max.apply(null, ids);
+      return 0;
+    }
+    if (page && page.last_id) {
+      SVX.ordersCursor = Math.max(since, Number(page.last_id) || 0);
+    }
+    if (!items.length) return 0;
+    const last = items[items.length - 1];
+    SVX.unseenOrders = (SVX.unseenOrders || 0) + items.length;
+    svxOrdersToast(last.order_code, last.total_amount);
+    markChromeStale();
+    await svxLoadData({ render: true, silent: true });
+    return items.length;
+  } catch (e) {
+    /* tarmoq yoki Render uyqusi — keyingi urinishda o'zi tiklanadi */
+    return 0;
+  } finally {
+    __svxOrdersBusy = false;
+  }
+}
+
+/* Sahifa ochilganda keshsiz yangi ro'yxat (2.1) */
+function svxRefreshOnOpen(page) {
+  if (!SVX.live || !SVX.token) return;
+  if (SVX_ORDERS_PAGES.indexOf(page) < 0) return;
+  if (Date.now() - (SVX.lastSync || 0) < 1200) return;
+  if (SVX.syncing) return;
+  svxLoadData({ render: true, silent: true });
+}
+
+function svxOrdersTimerStart() {
+  if (__svxOrdersPoll) return;
+  __svxOrdersPoll = setInterval(function () {
+    if (!SVX.live || !SVX.token || !ui.authed) return;
+    if (SVX_ORDERS_PAGES.indexOf(ui.page) < 0) return;
+    svxPollOrders({});
+  }, SVX_ORDERS_POLL_MS);
+}
+
 /* Jamoa ro'yxati (Jamoa va rollar sahifasi) — faqat serverdagi haqiqiy a'zolar */
 async function svxLoadTeam() {
   if (!SVX.live || !SVX.token || !SVX.storeCode) return false;
@@ -15286,6 +15379,7 @@ async function svxFinishLive(auth) {
   } catch (e) {}
   render();
   await svxLoadData({ render: true });
+  if (typeof svxOrdersTimerStart === "function") svxOrdersTimerStart();
 }
 function svxLeaveLive(keepPage) {
   if (typeof markChromeStale === "function") markChromeStale();
@@ -15330,6 +15424,7 @@ function svxBoot() {
     try { history.replaceState(null, "", adminHash("overview")); } catch (e) { location.hash = adminHash("overview"); }
   }
   setTimeout(() => svxLoadData({ silent: true }), 60);
+  setTimeout(() => { if (typeof svxOrdersTimerStart === "function") svxOrdersTimerStart(); }, 800);
   return true;
 }
 
@@ -18393,6 +18488,8 @@ function pendingOrders() { return state.orders.filter((o) => o.status === "pendi
 
 function navCount(id) {
   if (id === "inbox" && unreadTotal()) return '<span class="nav-badge">' + unreadTotal() + "</span>";
+  /* 2.1: poll topgan yangi buyurtmalar — qizil badge */
+  if (id === "orders" && SVX.unseenOrders) return '<span class="nav-badge">' + SVX.unseenOrders + "</span>";
   if (id === "orders" && pendingOrders()) return '<span class="nav-badge muted">' + pendingOrders() + "</span>";
   return "";
 }
@@ -19620,7 +19717,9 @@ function go(page) {
   /* admin maydoni o'z manzillarida yuradi: #/admin, #/admin/stores, … */
   const h = page === "admin" ? adminHash(admTabOf()) : "#/" + page;
   if (location.hash !== h) location.hash = h;
+  if (page === "orders") SVX.unseenOrders = 0;
   render();
+  if (typeof svxRefreshOnOpen === "function") svxRefreshOnOpen(page);
 }
 
 /* ---------------- dashboard ---------------- */
@@ -21320,9 +21419,21 @@ function reelsDemo(convId) {
 function reelsOrder(pid, vid) {
   const conv = currentConv();
   if (!conv) return;
-  const prod = productById(pid);
-  const v = prod ? prod.variants.find((x) => x.id === vid) : null;
-  if (!prod || !v) return;
+  const live = typeof SVX !== "undefined" && SVX.live && SVX.token;
+  /* AI kartochkasi mahsuloti demo katalogdan bo'lishi mumkin — jonli hisobda
+     bunday kartochka haqiqiy buyurtma yarata olmaydi (2.5), shuning uchun
+     haqiqiy buyurtma formasi ochiladi. */
+  const prod = productById(pid) || demoProductById(pid);
+  const v = prod ? (prod.variants || []).find((x) => x.id === vid) || (prod.variants || [])[0] : null;
+  if (!prod || !v) {
+    if (live) { openModal(newOrderModal()); }
+    return;
+  }
+  if (live && String(v.id).indexOf("svxv") !== 0) {
+    openModal(newOrderModal());
+    toast(t("ord.demo_card"), "warn");
+    return;
+  }
   const avail = availableOf(v.id);
   if (avail <= 0) { toast(t("ai.found_out", { name: prod.name }), "err"); return; }
   const fee = 25000;
@@ -22059,15 +22170,35 @@ function confirmProductDeleteModal(pid) {
 function deleteProduct(pid) {
   const p = productById(pid);
   if (!p) { closeModal(); return; }
-  /* serverda o'chirish yo'q: mahsulot arxivlanadi (katalogdan yashiriladi) */
+  /* 2026-12-08 (2.4): serverda o'chirish = arxivlash.  DELETE so'rovi asosiy yo'l
+     (eski serverda 405/404 bo'lsa PATCH status=archived ga qaytadi).  Ro'yxat
+     darhol yangilanadi, xato bo'lsa mahsulot joyiga qaytadi. */
   if (typeof SVX !== "undefined" && SVX.live && p.api_id) {
     closeModal();
+    const snapshot = (state.products || []).slice();
+    state.products = state.products.filter((x) => x.id !== pid);
+    ui.prodDraft = null;
+    render();
     (async () => {
       try {
-        await apiFetch(API_V1 + "/products/" + p.api_id, { method: "PATCH", body: { status: "archived" } });
-        await svxLoadData({ render: true });
+        let res = null;
+        try {
+          res = await apiFetch(API_V1 + "/products/" + p.api_id, { method: "DELETE" });
+        } catch (e) {
+          if (e && (e.status === 405 || e.status === 404 || e.status === 422)) {
+            res = await apiFetch(API_V1 + "/products/" + p.api_id, { method: "PATCH", body: { status: "archived" } });
+          } else { throw e; }
+        }
+        if (!res || (res.status && res.status !== "archived")) {
+          throw new Error(t("prod.del_failed"));
+        }
         toast(t("prod.deleted", { name: p.name }));
-      } catch (e) { svxErrorToast(e); }
+        if (typeof svxLoadData === "function") svxLoadData({ render: true, silent: true });
+      } catch (e) {
+        state.products = snapshot;
+        render();
+        svxErrorToast(e);
+      }
     })();
     return;
   }
@@ -34124,7 +34255,17 @@ function onClick(e) {
       c.mode = el.getAttribute("data-mode");
       save(); render(); break;
     }
-    case "quick": sendChat(el.getAttribute("data-text")); break;
+    case "quick": {
+      const txt = el.getAttribute("data-text") || "";
+      /* 2.5: jonli hisobda «Yangi buyurtma yaratish» demo dvigatelga emas,
+         haqiqiy buyurtma formasiga olib boradi */
+      if (txt === t("inbox.quick3") && typeof SVX !== "undefined" && SVX.live && SVX.token) {
+        openModal(newOrderModal());
+        break;
+      }
+      sendChat(txt);
+      break;
+    }
     case "reels_demo": reelsDemo(el.getAttribute("data-id")); break;
     case "reels_order": reelsOrder(el.getAttribute("data-pid"), el.getAttribute("data-vid")); break;
     case "limit_demo": limitDemo(); break;
@@ -34637,7 +34778,14 @@ function onClick(e) {
     /* Tizim ko'rsatmasini tiklash (kalit va model endi egasiga ko'rinmaydi) */
     case "ai_prompt_reset": resetAiPrompt(); break;
     /* AI Boshqaruv Markazi: tab va ruxsat rejimi (suhbat va tarix kartalari 2026-12-04 da olib tashlandi) */
-    case "ai_tab": ui.aiTab = el.getAttribute("data-tab") === "settings" ? "settings" : "center"; ui.aiEdit = false; render(); break;
+    case "ai_tab": {
+      /* 2.7: tab almashganda sahifa to'liq qayta chiziladi (soft-diff tabni tashlab ketmasin) */
+      ui.aiTab = el.getAttribute("data-tab") === "settings" ? "settings" : "center";
+      ui.aiEdit = false;
+      if (typeof markChromeStale === "function") markChromeStale();
+      render(true);
+      break;
+    }
     case "ai_perm": setAgentPerm(el.getAttribute("data-p"), el.getAttribute("data-m")); break;
     case "settings_save": saveBusiness(); break;
     /* oylik maqsad: tez tanlov, pencildan oyna va saqlash */
@@ -36191,7 +36339,12 @@ function boot() {
       render();
       return;
     }
-    if (PAGES[p] && (p !== ui.page || adminTab)) { ui.page = p; render(); }
+    if (PAGES[p] && (p !== ui.page || adminTab)) {
+      if (p === "orders") SVX.unseenOrders = 0;
+      ui.page = p;
+      render();
+      if (typeof svxRefreshOnOpen === "function") svxRefreshOnOpen(p);
+    }
   });
   render();
 }
