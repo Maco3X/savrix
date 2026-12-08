@@ -17549,16 +17549,22 @@ function aiHttpError(status) {
   return t("ai.err.http", { n: status });
 }
 
-/* turns: [{role:"user"|"model", text}] — system: aiSystemPrompt() */
-async function aiGenerate(turns, system) {
+/* turns: [{role:"user"|"model", text}] — system: aiSystemPrompt()
+   `opts` — qo'shimcha: `{ scope: "owner", voice: true, lang }` (Macho #70725).
+     Kabinetdagi ovozli suhbat **egasining yordamchisi**: server o'z savdo
+     raqamlari bilan ko'rsatma quradi, sotuvchi prompti berilmaydi. */
+async function aiGenerate(turns, system, opts) {
   const a = state.aiSettings || {};
+  const extra = (opts && typeof opts === "object") ? opts : null;
   const historyTurns = (turns || []).filter((x) => x && x.text).slice(-12);
   /* Haqiqiy hisob: kalit serverda — javob savrix-api orqali keladi va shu
      javob tarif limitidan bittasini sarflaydi. */
   if (typeof SVX !== "undefined" && SVX.live && SVX.token && typeof svxAiChat === "function") {
     const out = await svxAiChat(
       historyTurns.map((x) => ({ role: x.role === "model" ? "model" : "user", text: String(x.text) })),
-      system
+      system,
+      extra && extra.scope ? extra.scope : undefined,
+      extra
     );
     if (out && out.quota && typeof state !== "undefined") {
       state.aiQuota = Object.assign({}, state.aiQuota, {
@@ -39597,7 +39603,11 @@ async function voiceBrowserAsk(text) {
   });
   let reply = "";
   try {
-    const out = await aiGenerate(turns, aiSystemPrompt());
+    const out = await aiGenerate(turns, null, {
+      scope: "owner",
+      voice: true,
+      lang: (state && state.lang) || "uz"
+    });
     reply = String((out && out.text) || "").trim();
   } catch (e) {
     if (st) st.busy = false;
