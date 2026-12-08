@@ -2365,6 +2365,112 @@ html[data-theme] .tg-card .btn-primary[disabled]{opacity:1;cursor:not-allowed;bo
   .eco-grid2{grid-template-columns:1fr}
 }
 
+/* ---- Kanal tahlili (@70476): Telegram kanal — raqamlar, kamchiliklar, tavsiya ----
+   Brend palitrasi o'zgarmaydi: monoxrom kartalar, raqamlar ink'da; qizil faqat
+   haqiqiy xavf (kamchilik critical), yashil faqat o'sish uchun. */
+.ch-wrap{display:flex;flex-direction:column;gap:14px;max-width:960px}
+.ch-hero{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:15px 16px 13px;box-shadow:var(--sh-1)}
+.ch-hero-h{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.ch-logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);flex:0 0 40px}
+.ch-hero-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ch-hero-t b{font-size:14px;letter-spacing:-.01em}
+.ch-hero-t span{font-size:12px;color:var(--ink-3);line-height:1.4}
+.ch-chip{margin-left:auto;flex:0 0 auto}
+.ch-form{display:flex;gap:8px;flex-wrap:wrap}
+.ch-input{flex:1;min-width:190px;height:42px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:0 13px;font:inherit;font-size:13.5px;outline:none;transition:border-color .15s ease,background .15s ease}
+.ch-input::placeholder{color:var(--ink-4)}
+.ch-input:focus{border-color:var(--ink);background:var(--surface)}
+.ch-go,.ch-save{height:42px;border-radius:12px;padding:0 15px;font-size:13px}
+.ch-hint{margin:9px 0 0;font-size:11.5px;color:var(--ink-3);display:flex;gap:6px;align-items:center;line-height:1.45}
+.ch-hint svg{flex:0 0 auto;opacity:.65}
+.ch-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ch-kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 14px;display:flex;flex-direction:column;gap:3px;box-shadow:var(--sh-1);min-width:0}
+.ch-kpi .k{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-4)}
+.ch-kpi b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.15}
+.ch-kpi b .ch-u{font-size:12px;font-weight:600;font-style:normal;color:var(--ink-3);letter-spacing:0;margin-left:4px}
+.ch-kpi em{font-style:normal;font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-kpi em.pos{color:var(--pos);font-weight:600}
+.ch-kpi em.neg{color:var(--neg);font-weight:600}
+.ch-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:15px 16px;box-shadow:var(--sh-1)}
+.ch-card-h{display:flex;align-items:baseline;gap:8px;margin-bottom:11px;flex-wrap:wrap}
+.ch-card-h b{font-size:13px;letter-spacing:-.01em}
+.ch-card-h span{font-size:11.5px;color:var(--ink-3)}
+.ch-card-h .chip{margin-left:auto}
+.ch-id{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ch-id-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+.ch-av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px;background:var(--surface-3);border:1px solid var(--line);flex:0 0 46px}
+.ch-id-tx{min-width:0;flex:1}
+.ch-id-tx b{display:block;font-size:14.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-id-tx span{font-size:11.5px;color:var(--ink-3)}
+.ch-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--surface-3);gap:2px}
+.ch-bar i{display:block;height:100%;border-radius:2px}
+.ch-seg-photo{background:#0F1115}.ch-seg-video{background:#4B5563}
+.ch-seg-text{background:#9CA3AF}.ch-seg-other{background:#D1D5DB}
+.ch-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.ch-leg{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-3)}
+.ch-leg b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:650}
+.ch-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.ch-hours{display:grid;grid-template-columns:repeat(24,1fr);gap:4px;align-items:end;height:94px;margin-top:2px}
+.ch-hcol{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.ch-hcol i{display:block;width:100%;border-radius:5px 5px 3px 3px;background:var(--line);min-height:4px;transition:background .15s ease}
+.ch-hcol.on i{background:var(--ink-4)}
+.ch-hcol.best i{background:var(--accent)}
+.ch-axis{display:grid;grid-template-columns:repeat(24,1fr);gap:4px;margin-top:6px;font-size:9px;color:var(--ink-4);text-align:center}
+.ch-find{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2);margin-bottom:7px}
+.ch-find:last-child{margin-bottom:0}
+.ch-find .ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:0 0 22px;background:var(--surface-4);color:var(--ink-2)}
+.ch-find b{font-size:12.5px;font-weight:600;line-height:1.45}
+.ch-find.critical{border-color:var(--neg-line);background:var(--neg-soft)}
+.ch-find.critical .ic{background:var(--neg);color:#fff}
+.ch-find.warn{border-color:var(--warn-line);background:var(--surface-2)}
+.ch-find.warn .ic{background:var(--warn-line);color:var(--ink)}
+.ch-ok{display:flex;gap:9px;align-items:center;padding:11px 12px;border:1px solid var(--pos-line);border-radius:13px;background:var(--pos-soft);font-size:12.5px}
+.ch-ok .ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:0 0 22px;background:var(--pos);color:#fff}
+.ch-adv{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.ch-adv:last-child{border-bottom:0;padding-bottom:0}
+.ch-adv .n{width:20px;height:20px;border-radius:50%;background:var(--surface-3);display:grid;place-items:center;font-size:10.5px;font-weight:700;flex:0 0 20px;margin-top:1px;font-variant-numeric:tabular-nums}
+.ch-adv p{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.ch-post{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.ch-post:last-child{border-bottom:0;padding-bottom:0}
+.ch-post .tx{min-width:0;flex:1}
+.ch-post b{display:block;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-post span{font-size:11px;color:var(--ink-3)}
+.ch-post .num{font-size:12.5px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.ch-post .num em{display:block;font-style:normal;font-size:11px;color:var(--ink-3)}
+.ch-load{display:flex;flex-direction:column;gap:12px}
+.ch-load-top{display:flex;gap:12px;align-items:center}
+.ch-spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--surface-4);border-top-color:var(--accent);animation:chSpin .9s linear infinite;flex:0 0 34px}
+@keyframes chSpin{to{transform:rotate(360deg)}}
+.ch-load-top b{font-size:13.5px;display:block}
+.ch-load-top span{font-size:11.5px;color:var(--ink-3)}
+.ch-bar-run{height:3px;border-radius:999px;background:var(--surface-3);overflow:hidden}
+.ch-bar-run i{display:block;height:100%;width:36%;background:var(--accent);border-radius:999px;animation:chRun 1.3s ease-in-out infinite}
+@keyframes chRun{0%{transform:translateX(-110%)}100%{transform:translateX(320%)}}
+.ch-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ch-steps li{display:flex;gap:7px;align-items:center;font-size:11.5px;color:var(--ink-4)}
+.ch-steps li.on{color:var(--ink);font-weight:600}
+.ch-steps li .ic{width:15px;height:15px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;flex:0 0 15px}
+.ch-steps li.on .ic{border-color:var(--ink)}
+.ch-err{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--neg-line);background:var(--neg-soft);border-radius:16px;padding:14px 15px}
+.ch-err .ic{width:26px;height:26px;border-radius:50%;background:var(--neg);color:#fff;display:grid;place-items:center;flex:0 0 26px}
+.ch-err b{font-size:13px;display:block}
+.ch-err p{margin:3px 0 0;font-size:12px;color:var(--ink-3);line-height:1.5}
+.ch-intro ul{margin:2px 0 0;padding-left:18px;font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+.ch-foot{font-size:11px;color:var(--ink-4);display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:0 2px}
+@media (max-width:900px){.ch-kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+  .ch-wrap{max-width:none}
+  .ch-form{flex-direction:column;align-items:stretch}
+  .ch-go,.ch-save{width:100%}
+  .ch-hero-h{flex-wrap:wrap}
+  .ch-hero-t{flex:1 1 62%}
+  .ch-chip{margin-left:0;order:3}
+  .ch-kpi b{font-size:19px}
+  .ch-hours{height:76px;gap:3px}
+  .ch-axis{font-size:8px;gap:3px}
+  .ch-steps{grid-template-columns:1fr}
+}
+
 
 /* ============================================================
    ✨ FROSTED GLASSMORPHISM + AMBIENT ORBS  (yangi qatlam)
@@ -12823,6 +12929,50 @@ Object.assign(I18N.uz, {
   "page.growth.title": "O'sish", "page.growth.sub": "Instagram, Telegram, katalog, moderatsiya, ball va taklif",
   "page.market.title": "Bozor", "page.market.sub": "Barcha do'konlardan qidiruv va xaridor rejimi",
   "page.accountant.title": "AI Buxgalter", "page.accountant.sub": "Real buyurtma va xarajatlardan hisoblangan moliya",
+  /* ---- Kanal tahlili (@70476) ---- */
+  "nav.channel": "Kanal tahlili", "short.channel": "Kanal", "more.channel_d": "Havola yuboring — oxirgi postlardan haqiqiy statistika",
+  "page.channel.title": "Kanal tahlili", "page.channel.sub": "Telegram kanalingizni o'qib: raqamlar, kamchiliklar va tavsiyalar",
+  "ch.hero.title": "Telegram kanal", "ch.hero.sub": "Ochiq kanal havolasini yuboring — oxirgi postlardan haqiqiy raqamlar",
+  "ch.input.ph": "t.me/kanal yoki @kanal", "ch.analyze": "Tahlil qilish", "ch.save": "Kanalni sozlash",
+  "ch.hint": "Faqat ochiq kanal. Havola t.me/kanal yoki @kanal ko'rinishida bo'lsin.",
+  "ch.need_link": "Avval kanal havolasini yozing", "ch.saved.badge": "Sozlangan", "ch.saved.toast": "Kanal sozlandi",
+  "ch.loading.title": "Kanal o'qilmoqda…", "ch.loading.sub": "Telegram'dan ochiq postlar olinmoqda — 5–10 soniya.",
+  "ch.step.posts": "Postlar o'qilmoqda", "ch.step.views": "Ko'rish va reaksiyalar",
+  "ch.step.gaps": "Kamchiliklar aniqlanmoqda", "ch.step.advice": "Tavsiyalar tayyorlanadi",
+  "ch.intro.title": "Nima ko'rsatiladi?",
+  "ch.intro.li1": "Obunachilar, o'rtacha ko'rish va reaksiyalar",
+  "ch.intro.li2": "Post chastotasi va faol soatlar (Toshkent vaqti)",
+  "ch.intro.li3": "Kontent turlari: rasm / video / matn",
+  "ch.intro.li4": "Kamchiliklar va aniq tavsiyalar",
+  "ch.subs_n": "{{n}} obunachi", "ch.open": "Kanaldan ochish",
+  "ch.kpi.subs": "Obunachilar", "ch.kpi.views": "O'rtacha ko'rish", "ch.kpi.freq": "Post chastotasi", "ch.kpi.hour": "Faol soat",
+  "ch.kpi.reach": "qamrov {{pct}}%", "ch.kpi.hour_sub": "o'rt. {{n}} ko'rish", "ch.per_day": " / kun", "ch.per_week": "/ hafta",
+  "ch.trend.up": "ko'rish +{{pct}}%", "ch.trend.down": "ko'rish −{{pct}}%",
+  "ch.content.title": "Kontent turlari", "ch.content.sub": "oxirgi postlar bo'yicha",
+  "ch.type.photo": "Rasm", "ch.type.video": "Video", "ch.type.text": "Matn", "ch.type.other": "Boshqa",
+  "ch.hours.title": "Faol soatlar", "ch.hours.sub": "soat bo'yicha o'rtacha ko'rish (Toshkent)",
+  "ch.hours.tip": "{{n}} ko'rish · {{c}} post",
+  "ch.issues.title": "Kamchiliklar", "ch.issues.sub": "{{n}} post tahlil qilindi · {{date}}",
+  "ch.issues.none": "Kamchilik topilmadi — chastota va qamrov joyida.",
+  "ch.advice.title": "Tavsiyalar", "ch.top.title": "Eng ko'p ko'rilgan postlar", "ch.top.sub": "oxirgi postlardan", "ch.top.views": "ko'rish",
+  "ch.foot": "Tahlil {{date}} · vaqt Toshkent (UTC+5)", "ch.err.title": "Tahlil qilib bo'lmadi",
+  "ch.err.invalid": "Havola noto'g'ri. t.me/kanal yoki @kanal ko'rinishida yozing.",
+  "ch.err.channel_not_found": "Kanal topilmadi. Manzil xato yoki kanal ochiq (public) emas.",
+  "ch.err.channel_private": "Kanal postlari ochiq ko'rinmaydi — kanal yopiq (private) bo'lishi mumkin.",
+  "ch.err.channel_rate_limited": "Juda ko'p so'rov. Bir daqiqadan keyin qayta urinib ko'ring.",
+  "ch.err.channel_unreachable": "Telegram bilan aloqa uzildi. Bir oz keyin urinib ko'ring.",
+  "ch.iss.posts_low": "Postlar kam: haftasiga {{n}} ta", "ch.iss.views_down": "Ko'rishlar {{pct}}% ga tushgan",
+  "ch.iss.no_post_best_hour": "Eng faol soatda post yo'q: {{hour}}:00", "ch.iss.reach_low": "Obunachilarning {{pct}}% postni ko'radi",
+  "ch.iss.content_same": "Kontent bir xil: {{pct}}% {{type}}", "ch.iss.reactions_low": "Reaksiyalar kam: ko'rishning {{pct}}%",
+  "ch.iss.stale": "Oxirgi post {{days}} kun oldin", "ch.iss.irregular": "Postlar tartibsiz — eng katta tanaffus {{days}} kun",
+  "ch.adv.post_more": "Haftada kamida {{n}} ta post qo'ying — jadval tuzib qo'ying.",
+  "ch.adv.check_recent": "Oxirgi postlarni solishtiring: ko'rish {{pct}}% tushgan.",
+  "ch.adv.views_up": "Ko'rishlar {{pct}}% o'sgan — shu formatda davom eting.",
+  "ch.adv.mix_content": "Rasm, video va matnni aralashtiring — hozir {{type}} ko'p.",
+  "ch.adv.ask_reaction": "Savol bering yoki reaksiya so'rang — javob {{pct}}%.",
+  "ch.adv.post_at_best": "{{hour}}:00 da post qo'ying — o'rtacha {{avg}} ko'rish.",
+  "ch.adv.repeat_top": "Eng ko'p ko'rilgan tur: {{type}} — shu formatda davom eting.",
+  "ch.adv.healthy": "Hammasi joyida: chastota va qamrov yaxshi.",
   "eco.loading": "Yuklanmoqda…", "eco.offline": "Bu bo'lim faqat jonli hisobda ishlaydi.",
   "eco.add": "Qo'shish", "eco.save": "Saqlash", "eco.saved": "Saqlandi", "eco.copy": "Nusxalash",
   "eco.copied": "Nusxalandi", "eco.open": "Ochish", "eco.search": "Qidirish", "eco.send": "Yuborish",
@@ -12900,6 +13050,50 @@ Object.assign(I18N.en, {
   "page.growth.title": "Growth", "page.growth.sub": "Instagram, Telegram, catalogue, moderation, points and referrals",
   "page.market.title": "Market", "page.market.sub": "Search every shop and buyer mode",
   "page.accountant.title": "AI Accountant", "page.accountant.sub": "Finances computed from real orders and expenses",
+  /* ---- Channel analysis (@70476) ---- */
+  "nav.channel": "Channel analysis", "short.channel": "Channel", "more.channel_d": "Send a link — real stats from the latest posts",
+  "page.channel.title": "Channel analysis", "page.channel.sub": "Read your Telegram channel: numbers, gaps and advice",
+  "ch.hero.title": "Telegram channel", "ch.hero.sub": "Send a public channel link — real numbers from its latest posts",
+  "ch.input.ph": "t.me/channel or @channel", "ch.analyze": "Analyze", "ch.save": "Set up channel",
+  "ch.hint": "Public channels only. Use t.me/channel or @channel.",
+  "ch.need_link": "Enter the channel link first", "ch.saved.badge": "Set up", "ch.saved.toast": "Channel set up",
+  "ch.loading.title": "Reading the channel…", "ch.loading.sub": "Fetching public posts from Telegram — 5–10 seconds.",
+  "ch.step.posts": "Reading posts", "ch.step.views": "Views and reactions",
+  "ch.step.gaps": "Finding gaps", "ch.step.advice": "Preparing advice",
+  "ch.intro.title": "What you get",
+  "ch.intro.li1": "Subscribers, average views and reactions",
+  "ch.intro.li2": "Posting frequency and best hours (Tashkent time)",
+  "ch.intro.li3": "Content mix: photo / video / text",
+  "ch.intro.li4": "Gaps and concrete advice",
+  "ch.subs_n": "{{n}} subscribers", "ch.open": "Open in channel",
+  "ch.kpi.subs": "Subscribers", "ch.kpi.views": "Average views", "ch.kpi.freq": "Posting", "ch.kpi.hour": "Best hour",
+  "ch.kpi.reach": "reach {{pct}}%", "ch.kpi.hour_sub": "avg {{n}} views", "ch.per_day": " / day", "ch.per_week": "/ week",
+  "ch.trend.up": "views +{{pct}}%", "ch.trend.down": "views −{{pct}}%",
+  "ch.content.title": "Content types", "ch.content.sub": "across the latest posts",
+  "ch.type.photo": "Photo", "ch.type.video": "Video", "ch.type.text": "Text", "ch.type.other": "Other",
+  "ch.hours.title": "Best hours", "ch.hours.sub": "average views by hour (Tashkent)",
+  "ch.hours.tip": "{{n}} views · {{c}} posts",
+  "ch.issues.title": "Gaps", "ch.issues.sub": "{{n}} posts analysed · {{date}}",
+  "ch.issues.none": "No gaps found — frequency and reach look good.",
+  "ch.advice.title": "Advice", "ch.top.title": "Top viewed posts", "ch.top.sub": "from the latest posts", "ch.top.views": "views",
+  "ch.foot": "Analysed {{date}} · Tashkent time (UTC+5)", "ch.err.title": "Analysis failed",
+  "ch.err.invalid": "The link is wrong. Use t.me/channel or @channel.",
+  "ch.err.channel_not_found": "Channel not found. The address is wrong or the channel is not public.",
+  "ch.err.channel_private": "The channel's posts are not public — it may be private.",
+  "ch.err.channel_rate_limited": "Too many requests. Try again in a minute.",
+  "ch.err.channel_unreachable": "Telegram could not be reached. Try again shortly.",
+  "ch.iss.posts_low": "Few posts: {{n}} per week", "ch.iss.views_down": "Views fell by {{pct}}%",
+  "ch.iss.no_post_best_hour": "No post at the best hour: {{hour}}:00", "ch.iss.reach_low": "Only {{pct}}% of subscribers see a post",
+  "ch.iss.content_same": "Same content: {{pct}}% {{type}}", "ch.iss.reactions_low": "Few reactions: {{pct}}% of views",
+  "ch.iss.stale": "Last post {{days}} days ago", "ch.iss.irregular": "Irregular posting — longest pause {{days}} days",
+  "ch.adv.post_more": "Post at least {{n}} times a week — put it on a schedule.",
+  "ch.adv.check_recent": "Compare your latest posts: views fell by {{pct}}%.",
+  "ch.adv.views_up": "Views grew {{pct}}% — keep this format.",
+  "ch.adv.mix_content": "Mix photos, video and text — right now {{type}} dominates.",
+  "ch.adv.ask_reaction": "Ask a question or ask for a reaction — response is {{pct}}%.",
+  "ch.adv.post_at_best": "Post at {{hour}}:00 — an average of {{avg}} views.",
+  "ch.adv.repeat_top": "Most watched format: {{type}} — keep going with it.",
+  "ch.adv.healthy": "All good: frequency and reach are healthy.",
   "eco.loading": "Loading…", "eco.offline": "This section works on a live account only.",
   "eco.add": "Add", "eco.save": "Save", "eco.saved": "Saved", "eco.copy": "Copy", "eco.copied": "Copied",
   "eco.open": "Open", "eco.search": "Search", "eco.send": "Send",
@@ -12974,6 +13168,50 @@ Object.assign(I18N.ru, {
   "page.growth.title": "Рост", "page.growth.sub": "Instagram, Telegram, каталог, модерация, баллы и приглашения",
   "page.market.title": "Рынок", "page.market.sub": "Поиск по всем магазинам и режим покупателя",
   "page.accountant.title": "AI Бухгалтер", "page.accountant.sub": "Финансы по реальным заказам и расходам",
+  /* ---- Анализ канала (@70476) ---- */
+  "nav.channel": "Анализ канала", "short.channel": "Канал", "more.channel_d": "Отправьте ссылку — реальная статистика по последним постам",
+  "page.channel.title": "Анализ канала", "page.channel.sub": "Читаем ваш Telegram-канал: цифры, недочёты и советы",
+  "ch.hero.title": "Telegram-канал", "ch.hero.sub": "Отправьте ссылку на открытый канал — реальные цифры по последним постам",
+  "ch.input.ph": "t.me/kanal или @kanal", "ch.analyze": "Анализировать", "ch.save": "Настроить канал",
+  "ch.hint": "Только открытые каналы. Формат: t.me/kanal или @kanal.",
+  "ch.need_link": "Сначала введите ссылку на канал", "ch.saved.badge": "Настроен", "ch.saved.toast": "Канал настроен",
+  "ch.loading.title": "Читаем канал…", "ch.loading.sub": "Загружаем открытые посты из Telegram — 5–10 секунд.",
+  "ch.step.posts": "Читаем посты", "ch.step.views": "Просмотры и реакции",
+  "ch.step.gaps": "Ищем недочёты", "ch.step.advice": "Готовим советы",
+  "ch.intro.title": "Что вы увидите",
+  "ch.intro.li1": "Подписчики, средние просмотры и реакции",
+  "ch.intro.li2": "Частота постов и активные часы (время Ташкента)",
+  "ch.intro.li3": "Типы контента: фото / видео / текст",
+  "ch.intro.li4": "Недочёты и конкретные советы",
+  "ch.subs_n": "{{n}} подписчиков", "ch.open": "Открыть в канале",
+  "ch.kpi.subs": "Подписчики", "ch.kpi.views": "Средние просмотры", "ch.kpi.freq": "Частота постов", "ch.kpi.hour": "Активный час",
+  "ch.kpi.reach": "охват {{pct}}%", "ch.kpi.hour_sub": "в среднем {{n}}", "ch.per_day": " / день", "ch.per_week": "/ нед.",
+  "ch.trend.up": "просмотры +{{pct}}%", "ch.trend.down": "просмотры −{{pct}}%",
+  "ch.content.title": "Типы контента", "ch.content.sub": "по последним постам",
+  "ch.type.photo": "Фото", "ch.type.video": "Видео", "ch.type.text": "Текст", "ch.type.other": "Другое",
+  "ch.hours.title": "Активные часы", "ch.hours.sub": "средние просмотры по часам (Ташкент)",
+  "ch.hours.tip": "{{n}} просмотров · {{c}} постов",
+  "ch.issues.title": "Недочёты", "ch.issues.sub": "проанализировано {{n}} постов · {{date}}",
+  "ch.issues.none": "Недочётов нет — частота и охват в порядке.",
+  "ch.advice.title": "Советы", "ch.top.title": "Самые просматриваемые посты", "ch.top.sub": "из последних постов", "ch.top.views": "просмотры",
+  "ch.foot": "Анализ {{date}} · время Ташкента (UTC+5)", "ch.err.title": "Не удалось проанализировать",
+  "ch.err.invalid": "Ссылка неверная. Формат: t.me/kanal или @kanal.",
+  "ch.err.channel_not_found": "Канал не найден. Адрес неверный или канал не открытый (public).",
+  "ch.err.channel_private": "Посты канала не видны — возможно, канал закрытый (private).",
+  "ch.err.channel_rate_limited": "Слишком много запросов. Повторите через минуту.",
+  "ch.err.channel_unreachable": "Связь с Telegram прервалась. Попробуйте позже.",
+  "ch.iss.posts_low": "Постов мало: {{n}} в неделю", "ch.iss.views_down": "Просмотры упали на {{pct}}%",
+  "ch.iss.no_post_best_hour": "В активный час нет постов: {{hour}}:00", "ch.iss.reach_low": "Пост видят {{pct}}% подписчиков",
+  "ch.iss.content_same": "Контент однотипный: {{pct}}% {{type}}", "ch.iss.reactions_low": "Мало реакций: {{pct}}% от просмотров",
+  "ch.iss.stale": "Последний пост {{days}} дн. назад", "ch.iss.irregular": "Посты нерегулярны — перерыв до {{days}} дн.",
+  "ch.adv.post_more": "Ставьте минимум {{n}} постов в неделю — составьте расписание.",
+  "ch.adv.check_recent": "Сравните последние посты: просмотры упали на {{pct}}%.",
+  "ch.adv.views_up": "Просмотры выросли на {{pct}}% — держите этот формат.",
+  "ch.adv.mix_content": "Смешивайте фото, видео и текст — сейчас много {{type}}.",
+  "ch.adv.ask_reaction": "Задавайте вопрос или просите реакцию — отклик {{pct}}%.",
+  "ch.adv.post_at_best": "Публикуйте в {{hour}}:00 — в среднем {{avg}} просмотров.",
+  "ch.adv.repeat_top": "Чаще смотрят {{type}} — продолжайте в этом формате.",
+  "ch.adv.healthy": "Всё в порядке: частота и охват хорошие.",
   "eco.loading": "Загрузка…", "eco.offline": "Этот раздел работает только на живом аккаунте.",
   "eco.add": "Добавить", "eco.save": "Сохранить", "eco.saved": "Сохранено", "eco.copy": "Копировать",
   "eco.copied": "Скопировано", "eco.open": "Открыть", "eco.search": "Поиск", "eco.send": "Отправить",
@@ -18399,8 +18637,8 @@ const ROLES = [
 const STORE_ROLE_IDS = ["owner", "manager", "operator", "cashier", "warehouse"];
 /* Har rol uchun ochiq sahifalar (Do'kon egasi — hammasi) */
 const ROLE_PAGES = {
-  owner: ["dashboard", "inbox", "customers", "aiteam", "products", "orders", "pos", "payments", "delivery", "analytics", "growth", "market", "accountant", "ai", "connectors", "admin", "settings", "support", "more"],
-  manager: ["dashboard", "inbox", "customers", "aiteam", "products", "orders", "pos", "payments", "delivery", "analytics", "growth", "market", "accountant", "settings", "support", "more"],
+  owner: ["dashboard", "inbox", "customers", "aiteam", "products", "orders", "pos", "payments", "delivery", "analytics", "channel", "growth", "market", "accountant", "ai", "connectors", "admin", "settings", "support", "more"],
+  manager: ["dashboard", "inbox", "customers", "aiteam", "products", "orders", "pos", "payments", "delivery", "analytics", "channel", "growth", "market", "accountant", "settings", "support", "more"],
   operator: ["dashboard", "inbox", "customers", "orders", "products", "settings", "support", "more"],
   cashier: ["dashboard", "pos", "orders", "products", "settings", "support", "more"],
   /* omborchi pul ko'rsatkichlarini ko'rmaydi — bosh sahifasi Mahsulotlar (Ombor) */
@@ -18497,6 +18735,7 @@ const NAV = [
     { id: "aiteam", icon: "spark", label: "nav.aiteam" },
     { id: "ai", icon: "ai", label: "nav.ai" },
     { id: "analytics", icon: "chart", label: "nav.analytics" },
+    { id: "channel", icon: "send", label: "nav.channel" },
     { id: "market", icon: "grid", label: "nav.market" },
     { id: "growth", icon: "trend", label: "nav.growth" },
     { id: "accountant", icon: "cash", label: "nav.accountant" }
@@ -25544,6 +25783,7 @@ PAGES.more = function () {
       row("aiteam", "nav.aiteam", t("more.aiteam_d"), "spark", ""),
       row("ai", "nav.ai", t("more.ai_d", { open: h.open, close: h.close, tone: t("ai.tone." + (a.tone || "friendly")) }), "ai", ""),
       row("analytics", "nav.analytics", t("more.analytics_d"), "chart", ""),
+      row("channel", "nav.channel", t("more.channel_d"), "send", ""),
       row("market", "nav.market", t("more.market_d"), "grid", ""),
       row("growth", "nav.growth", t("more.growth_d"), "trend", ""),
       row("accountant", "nav.accountant", t("more.accountant_d"), "cash", "")
@@ -25563,7 +25803,7 @@ PAGES.more = function () {
 
 /* ---------------- telefon: tezkor qidiruv oynasi (yuqori paneldagi 🔍) ---------------- */
 /* tezkor qidiruv (🔍) — «Boshqa» sahifasidagi bilan bir xil to'plam va tartib */
-const QS_PAGES = ["customers", "products", "orders", "inbox", "pos", "payments", "delivery", "aiteam", "ai", "analytics", "market", "growth", "accountant", "connectors", "settings", "support"];
+const QS_PAGES = ["customers", "products", "orders", "inbox", "pos", "payments", "delivery", "aiteam", "ai", "analytics", "channel", "market", "growth", "accountant", "connectors", "settings", "support"];
 function pageIcon(id) {
   for (let i = 0; i < NAV.length; i++) {
     const it = NAV[i].items.filter((x) => x.id === id)[0];
@@ -27257,6 +27497,12 @@ const ECO = {
   market: null,
   buyer: null,
   accountant: null,
+  /* Kanal tahlili (@70476): oxirgi natija, saqlangan kanal va yuklanish holati */
+  channel: null,
+  channelSaved: null,
+  channelBusy: false,
+  channelErr: null,
+  channelQuery: "",
   answer: null,
   adminPnl: null,
   adminTop: null,
@@ -27322,6 +27568,10 @@ async function ecoFetchPage(page) {
     } else if (page === "accountant") {
       await ecoLoad("accountant", "/api/v1/accountant/summary?period=month");
       ECO.ready.accountant = true;
+    } else if (page === "channel") {
+      /* faqat saqlangan kanal holati — tahlil tugma bilan boshlanadi */
+      await ecoLoad("channelSaved", "/api/v1/channel-analyze");
+      ECO.ready.channel = true;
     }
   } finally {
     ECO.busy[page] = false;
@@ -27345,7 +27595,7 @@ function ecoAfterRender() {
     }
   }
   if (!ui.authed || !ecoLive()) return;
-  if (["growth", "market", "accountant"].indexOf(ui.page) >= 0 && !ECO.ready[ui.page]) {
+  if (["growth", "market", "accountant", "channel"].indexOf(ui.page) >= 0 && !ECO.ready[ui.page]) {
     ecoFetchPage(ui.page);
     return;
   }
@@ -27504,6 +27754,183 @@ PAGES.growth = function () {
       ecoCard(t("eco.ref.title"), ecoReferralHTML(), t("eco.ref.sub")) +
     "</div>";
 };
+
+/* ------------------------------------------------------------------ */
+/* Kanal tahlili — Telegram (@70476)                                   */
+/* ------------------------------------------------------------------ */
+/* Havola serverga yuboriladi; server `t.me/s/<username>` ochiq sahifasini
+   o'qib haqiqiy raqamlarni qaytaradi. Bu yerda faqat ko'rsatish: raqamlar
+   serverdan keladi, uch til matni frontendda. */
+function chHourLabel(h) {
+  return h == null || h === "" ? "—" : String(h).padStart(2, "0") + ":00";
+}
+function chCompact(v) {
+  return v == null || isNaN(v) ? "—" : fmtCompact(v);
+}
+function chTypeName(type) {
+  return t("ch.type." + (type || "other"));
+}
+function chParams(params) {
+  const out = Object.assign({}, params || {});
+  if (out.type != null) out.type = chTypeName(out.type);
+  if (out.hour != null) out.hour = String(out.hour).padStart(2, "0");
+  return out;
+}
+/* kod bo'yicha tarjima; tarjima yo'q bo'lsa serverning o'zbekcha matni */
+function chFindingText(item) {
+  const key = "ch.iss." + (item.code || "");
+  const s = t(key, chParams(item.params));
+  return s === key ? item.text || "" : s;
+}
+function chAdviceText(item) {
+  const key = "ch.adv." + (item.code || "");
+  const s = t(key, chParams(item.params));
+  return s === key ? item.text || "" : s;
+}
+function chFormHTML(savedCh) {
+  const analyzed = ECO.channel && ECO.channel.channel ? "@" + ECO.channel.channel.username : "";
+  const value = ECO.channelQuery || analyzed || (savedCh && savedCh.username ? "@" + savedCh.username : "");
+  return '<section class="ch-hero">' +
+    '<div class="ch-hero-h"><span class="ch-logo">' + icon("send", 19) + "</span>" +
+      '<div class="ch-hero-t"><b>' + esc(t("ch.hero.title")) + "</b><span>" + esc(t("ch.hero.sub")) + "</span></div>" +
+      (savedCh ? '<span class="chip green ch-chip"><i></i>' + esc(t("ch.saved.badge")) + "</span>" : "") +
+    "</div>" +
+    '<div class="ch-form">' +
+      '<input id="ch-input" class="ch-input" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="140" placeholder="' + esc(t("ch.input.ph")) + '" value="' + esc(value) + '">' +
+      '<button type="button" class="btn btn-primary ch-go" data-act="ch_analyze"' + (ECO.channelBusy ? " disabled" : "") + ">" + icon("search", 15) + esc(t("ch.analyze")) + "</button>" +
+      '<button type="button" class="btn btn-soft ch-save" data-act="ch_save"' + (ECO.channelBusy ? " disabled" : "") + ">" + icon("check", 15) + esc(t("ch.save")) + "</button>" +
+    "</div>" +
+    '<p class="ch-hint">' + icon("info", 12) + esc(t("ch.hint")) + "</p>" +
+  "</section>";
+}
+function chLoadingHTML() {
+  const steps = [t("ch.step.posts"), t("ch.step.views"), t("ch.step.gaps"), t("ch.step.advice")];
+  return '<section class="ch-card ch-load">' +
+    '<div class="ch-load-top"><span class="ch-spin"></span><div><b>' + esc(t("ch.loading.title")) + "</b>" +
+      '<span>' + esc(t("ch.loading.sub")) + "</span></div></div>" +
+    '<div class="ch-bar-run"><i></i></div>' +
+    '<ul class="ch-steps">' + steps.map((s, i) => '<li class="' + (i < 2 ? "on" : "") + '"><span class="ic">' +
+      (i === 0 ? icon("check", 9) : "") + "</span>" + esc(s) + "</li>").join("") + "</ul>" +
+  "</section>";
+}
+function chErrHTML() {
+  const err = ECO.channelErr || {};
+  const hint = t("ch.err." + (err.code || "http"));
+  const extra = hint === "ch.err." + (err.code || "http") ? "" : hint;
+  return '<section class="ch-err"><span class="ic">' + icon("alert", 14) + "</span><div><b>" +
+    esc(t("ch.err.title")) + "</b><p>" + esc(err.message || "") + "</p>" +
+    (extra ? "<p>" + esc(extra) + "</p>" : "") + "</div></section>";
+}
+function chIntroHTML() {
+  return '<section class="ch-card ch-intro"><div class="ch-card-h"><b>' + esc(t("ch.intro.title")) + "</b></div><ul>" +
+    [t("ch.intro.li1"), t("ch.intro.li2"), t("ch.intro.li3"), t("ch.intro.li4")].map((x) => "<li>" + esc(x) + "</li>").join("") +
+  "</ul></section>";
+}
+function chHoursHTML(a) {
+  const hours = a.hours || [];
+  if (!hours.length) return "";
+  const max = Math.max.apply(null, hours.map((h) => h.avg_views || 0).concat([1]));
+  const best = a.best_hours && a.best_hours.length ? a.best_hours[0].hour : null;
+  let cols = "";
+  let axis = "";
+  for (let h = 0; h < 24; h++) {
+    const row = hours.filter((x) => x.hour === h)[0];
+    const pct = row ? Math.max(7, Math.round((row.avg_views / max) * 100)) : 0;
+    cols += '<div class="ch-hcol ' + (row ? (h === best ? "on best" : "on") : "") + '" title="' +
+      esc(chHourLabel(h) + (row ? " · " + t("ch.hours.tip", { n: fmtNum(row.avg_views), c: row.posts }) : "")) + '">' +
+      '<i style="height:' + pct + '%"></i></div>';
+    axis += "<span>" + (h % 3 === 0 ? String(h).padStart(2, "0") : "") + "</span>";
+  }
+  return '<section class="ch-card"><div class="ch-card-h"><b>' + esc(t("ch.hours.title")) + "</b><span>" + esc(t("ch.hours.sub")) + "</span></div>" +
+    '<div class="ch-hours">' + cols + "</div>" + '<div class="ch-axis">' + axis + "</div></section>";
+}
+function chResultHTML(res) {
+  const ch = res.channel || {};
+  const a = res.analysis || {};
+  const isSaved = !!(res.saved && res.saved.username === ch.username);
+  const issues = res.issues || [];
+  const advice = res.advice || [];
+  const top = res.top_posts || [];
+  const content = a.content || {};
+  const best = a.best_hours && a.best_hours.length ? a.best_hours[0] : null;
+  const trend = a.view_trend_pct;
+  const kpi = (k, v, sub, cls, unit) => '<div class="ch-kpi"><span class="k">' + esc(k) + "</span><b>" + esc(v) +
+    (unit ? '<em class="ch-u">' + esc(unit) + "</em>" : "") + "</b>" +
+    (sub ? '<em class="' + (cls || "") + '">' + esc(sub) + "</em>" : "") + "</div>";
+  const segs = ["photo", "video", "text", "other"];
+  const dateText = res.analyzed_at ? fmtDate(new Date(res.analyzed_at).getTime()) : "";
+  const bar = segs.map((k) => (content[k + "_pct"] || 0) > 0
+    ? '<i class="ch-seg-' + k + '" style="width:' + content[k + "_pct"] + '%"></i>' : "").join("");
+  const legend = segs.map((k) => '<span class="ch-leg"><i class="ch-dot ch-seg-' + k + '"></i>' +
+    esc(chTypeName(k)) + " <b>" + (content[k + "_pct"] || 0) + "%</b></span>").join("");
+  const trendChip = trend == null ? "" : '<span class="chip ' + (trend < 0 ? "red" : trend > 0 ? "green" : "slate") + '">' +
+    icon(trend < 0 ? "arrowdown" : "arrowup", 11) + esc(t(trend < 0 ? "ch.trend.down" : "ch.trend.up", { pct: Math.abs(trend) })) + "</span>";
+  return '<section class="ch-card"><div class="ch-id">' +
+      '<span class="ch-av">' + esc(String(ch.title || ch.username || "?").trim().charAt(0).toUpperCase()) + "</span>" +
+      '<div class="ch-id-tx"><b>' + esc(ch.title || "@" + ch.username) + "</b><span>@" + esc(ch.username) + " · " +
+        esc(t("ch.subs_n", { n: chCompact(ch.subscribers) })) + "</span></div>" +
+      '<div class="ch-id-acts">' + trendChip +
+        '<a class="btn btn-ghost btn-sm" href="' + esc(ch.url) + '" target="_blank" rel="noopener">' + icon("external", 14) + esc(t("ch.open")) + "</a>" +
+      "</div>" +
+    "</div>" +
+  "</section>" +
+  '<div class="ch-kpis">' +
+    kpi(t("ch.kpi.subs"), chCompact(ch.subscribers), "@" + ch.username) +
+    kpi(t("ch.kpi.views"), chCompact(a.avg_views), a.reach_pct == null ? "" : t("ch.kpi.reach", { pct: a.reach_pct })) +
+    kpi(t("ch.kpi.freq"), a.posts_per_week == null ? "—" : fmtNum(a.posts_per_week), a.posts_per_day == null ? "" : fmtNum(a.posts_per_day) + t("ch.per_day"), "", t("ch.per_week")) +
+    kpi(t("ch.kpi.hour"), best ? chHourLabel(best.hour) : "—", best ? t("ch.kpi.hour_sub", { n: fmtNum(best.avg_views) }) : "") +
+  "</div>" +
+  '<section class="ch-card"><div class="ch-card-h"><b>' + esc(t("ch.content.title")) + "</b><span>" + esc(t("ch.content.sub")) + "</span></div>" +
+    '<div class="ch-bar">' + bar + "</div>" +
+    '<div class="ch-legend">' + legend + "</div>" +
+  "</section>" +
+  chHoursHTML(a) +
+  '<section class="ch-card"><div class="ch-card-h"><b>' + esc(t("ch.issues.title")) + "</b>" +
+    '<span>' + esc(t("ch.issues.sub", { n: a.posts_total || 0, date: dateText })) + "</span></div>" +
+    (issues.length ? issues.map((item) => '<div class="ch-find ' + esc(item.severity || "warn") + '">' +
+      '<span class="ic">' + icon("alert", 12) + "</span><b>" + esc(chFindingText(item)) + "</b></div>").join("")
+      : '<div class="ch-ok"><span class="ic">' + icon("check", 12) + "</span>" + esc(t("ch.issues.none")) + "</div>") +
+  "</section>" +
+  (advice.length ? '<section class="ch-card"><div class="ch-card-h"><b>' + esc(t("ch.advice.title")) + "</b></div>" +
+    advice.map((item, i) => '<div class="ch-adv"><span class="n">' + (i + 1) + "</span><p>" + esc(chAdviceText(item)) + "</p></div>").join("") + "</section>" : "") +
+  (top.length ? '<section class="ch-card"><div class="ch-card-h"><b>' + esc(t("ch.top.title")) + "</b><span>" + esc(t("ch.top.sub")) + "</span></div>" +
+    top.map((p) => '<div class="ch-post"><div class="tx"><b>' + esc(p.text || ("#" + p.id)) + "</b><span>" +
+      esc(chTypeName(p.kind)) + " · " + esc(p.at ? fmtDate(new Date(p.at).getTime()) : "") + "</span></div>" +
+      '<div class="num">' + esc(fmtNum(p.views || 0)) + "<em>" + esc(t("ch.top.views")) + (p.reactions == null ? "" : " · " + esc(fmtNum(p.reactions))) + "</em></div>" +
+      '<a class="eco-ic" href="' + esc(p.url) + '" target="_blank" rel="noopener" aria-label="' + esc(t("ch.open")) + '">' + icon("external", 14) + "</a></div>").join("") + "</section>" : "") +
+  '<p class="ch-foot">' + icon("clock", 12) + esc(t("ch.foot", { n: a.posts_total || 0, date: dateText })) + "</p>";
+}
+PAGES.channel = function () {
+  if (!ecoLive()) return ecoOfflineHTML();
+  const savedCh = (ECO.channelSaved && ECO.channelSaved.channel) || null;
+  /* sahifa sarlavhasi yuqori panelda allaqachon bor — crumb takrorlanmaydi */
+  return '<div class="ch-wrap">' + chFormHTML(savedCh) +
+    (ECO.channelBusy ? chLoadingHTML() : ECO.channelErr ? chErrHTML() : ECO.channel ? chResultHTML(ECO.channel) : chIntroHTML()) +
+  "</div>";
+};
+/* «Tahlil qilish» / «Kanalni sozlash» — ikkalasi ham serverdan o'qiydi,
+   farqi: sozlashda `save: true` va kanal do'kon sozlamasiga yoziladi. */
+async function chRun(save) {
+  const input = document.getElementById("ch-input");
+  const value = ((input && input.value) || "").trim();
+  if (!value) { toast(t("ch.need_link"), "warn"); return; }
+  ECO.channelQuery = value;
+  ECO.channelBusy = true;
+  ECO.channelErr = null;
+  render();
+  try {
+    const res = await apiFetch("/api/v1/channel-analyze", { body: { channel: value, save: !!save }, timeout: 60000 });
+    ECO.channel = res;
+    ECO.channelSaved = { channel: res.saved || null, saved: !!res.saved };
+    if (save) toast(t("ch.saved.toast"));
+  } catch (e) {
+    ECO.channel = null;
+    ECO.channelErr = { message: (e && e.message) || String(e), code: (e && e.code) || "http" };
+  } finally {
+    ECO.channelBusy = false;
+    render();
+  }
+}
 
 /* ------------------------------------------------------------------ */
 /* Bozor (Marketplace + buyer mode)                                    */
@@ -27806,6 +28233,8 @@ async function ecoAct(act, el) {
     }
     if (act === "eco_channel_del") { await apiFetch("/api/v1/telegram/channels/" + id, { method: "DELETE" }); ECO.ready.growth = false; render(); return; }
     if (act === "eco_channel_verify") { await apiFetch("/api/v1/telegram/channels/" + id + "/verify", { body: {} }); ECO.ready.growth = false; render(); return; }
+    /* Kanal tahlili (@70476): tahlil va «Kanalni sozlash» */
+    if (act === "ch_analyze" || act === "ch_save") { await chRun(act === "ch_save"); return; }
     if (act === "eco_copy") {
       const text = el.getAttribute("data-copy") || "";
       try { await navigator.clipboard.writeText(text); toast(t("eco.copied")); } catch (e) { toast(text); }
