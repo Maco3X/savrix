@@ -27604,6 +27604,14 @@ function ecoAfterRender() {
     img.dataset.bound = "1";
     img.addEventListener("change", ecoImagePicked);
   }
+  /* Kanal tahlili: maydonda Enter — «Tahlil qilish» (telefonda klaviatura qulayligi) */
+  const chInput = document.getElementById("ch-input");
+  if (chInput && !chInput.dataset.bound) {
+    chInput.dataset.bound = "1";
+    chInput.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter") { ev.preventDefault(); chRun(false); }
+    });
+  }
   if (ui.page === "admin" && isSuperadmin() && !ECO.ready.admin) {
     ECO.ready.admin = true;
     Promise.all([
@@ -27797,8 +27805,8 @@ function chFormHTML(savedCh) {
     "</div>" +
     '<div class="ch-form">' +
       '<input id="ch-input" class="ch-input" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="140" placeholder="' + esc(t("ch.input.ph")) + '" value="' + esc(value) + '">' +
-      '<button type="button" class="btn btn-primary ch-go" data-act="ch_analyze"' + (ECO.channelBusy ? " disabled" : "") + ">" + icon("search", 15) + esc(t("ch.analyze")) + "</button>" +
-      '<button type="button" class="btn btn-soft ch-save" data-act="ch_save"' + (ECO.channelBusy ? " disabled" : "") + ">" + icon("check", 15) + esc(t("ch.save")) + "</button>" +
+      '<button type="button" class="btn btn-primary ch-go" data-act="eco_ch_analyze"' + (ECO.channelBusy ? " disabled" : "") + ">" + icon("search", 15) + esc(t("ch.analyze")) + "</button>" +
+      '<button type="button" class="btn btn-soft ch-save" data-act="eco_ch_save"' + (ECO.channelBusy ? " disabled" : "") + ">" + icon("check", 15) + esc(t("ch.save")) + "</button>" +
     "</div>" +
     '<p class="ch-hint">' + icon("info", 12) + esc(t("ch.hint")) + "</p>" +
   "</section>";
@@ -28234,7 +28242,7 @@ async function ecoAct(act, el) {
     if (act === "eco_channel_del") { await apiFetch("/api/v1/telegram/channels/" + id, { method: "DELETE" }); ECO.ready.growth = false; render(); return; }
     if (act === "eco_channel_verify") { await apiFetch("/api/v1/telegram/channels/" + id + "/verify", { body: {} }); ECO.ready.growth = false; render(); return; }
     /* Kanal tahlili (@70476): tahlil va «Kanalni sozlash» */
-    if (act === "ch_analyze" || act === "ch_save") { await chRun(act === "ch_save"); return; }
+    if (act === "eco_ch_analyze" || act === "eco_ch_save") { await chRun(act === "eco_ch_save"); return; }
     if (act === "eco_copy") {
       const text = el.getAttribute("data-copy") || "";
       try { await navigator.clipboard.writeText(text); toast(t("eco.copied")); } catch (e) { toast(text); }
