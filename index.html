@@ -5122,9 +5122,10 @@ html.no-anim .page,html.no-anim .auth-card{opacity:1!important;transform:none!im
   .ai-save-bar.is-editing .btn{width:100%;margin-left:0}
 }
 @media(max-width:520px){
-  .inbox-voicebar{margin-bottom:10px;gap:8px}
-  .inbox-voicebar .chip.voice-launch{height:32px;padding:0 12px;font-size:12px}
-  .inbox-voicebar .voicebar-tx{font-size:11px}
+  .inbox-voicebar{margin-bottom:10px;gap:8px;flex-wrap:wrap;row-gap:4px}
+  .inbox-voicebar .chip.voice-launch{height:32px;padding:0 12px;font-size:12px;max-width:100%;white-space:normal;line-height:1.2}
+  /* telefonda chip izohi ekrandan chiqib ketmasin — chip o'zi yetarli */
+  .inbox-voicebar .voicebar-tx{display:none}
 }
 
 /* --- modal: joyida yangilashda kirish animatsiyasi qayta o'ynamaydi --- */
