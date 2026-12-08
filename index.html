@@ -646,6 +646,18 @@ input[type=range]{width:100%;accent-color:var(--emerald);height:5px}
 .con-meta-ic{width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;color:#fff;
   background:linear-gradient(135deg,#F58529 0%,#DD2A7B 52%,#8134AF 100%);box-shadow:0 6px 16px rgba(221,42,123,.22)}
 .con-meta-ic svg{width:24px;height:24px}
+/* Telegram Business kartasi: Instagram gradienti o'rniga Telegram ko'ki */
+.con-meta-ic.con-tgb-ic{background:linear-gradient(135deg,#37AEE2 0%,#1E96C8 58%,#0F1115 100%);box-shadow:0 6px 16px rgba(30,150,200,.22)}
+.con-meta + .con-meta{margin-top:18px;padding-top:18px;border-top:1px solid var(--line-soft)}
+.con-tgb-num.done{background:var(--emerald-soft,#E7F6EE);border-color:transparent;color:var(--emerald-dark)}
+.con-tgb-steps{display:grid;gap:2px}
+.con-tgb-step{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line-soft)}
+.con-tgb-step:first-child{border-top:0;padding-top:2px}
+.con-tgb-num{width:22px;height:22px;flex:0 0 22px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--ink-2)}
+.con-tgb-step>div{min-width:0;flex:1}
+.con-tgb-step b{display:block;font-size:13px;font-weight:620;letter-spacing:-.01em}
+.con-tgb-step p{margin:2px 0 0;font-size:11.5px;color:var(--ink-3);line-height:1.5}
+.con-tgb-step p a{color:var(--info);text-decoration:none;font-weight:600}
 .con-meta-head .cmh-tx{min-width:0;flex:1}
 .con-meta-head h2{margin:0;font-size:16px;font-weight:660;letter-spacing:-.01em}
 .con-meta-head p{margin:2px 0 0;font-size:12px;color:var(--ink-3);line-height:1.45}
@@ -17775,7 +17787,11 @@ function statusChip(status) {
   };
   return '<span class="chip ' + (map[status] || "slate") + '"><i></i>' + esc(t("st." + status)) + "</span>";
 }
+/* Server kanal nomi `telegram_business`, interfeys esa qisqa `telegrambiz`
+   ishlatadi — Chat Inbox badge'i va nomi ikkalasida ham bir xil chiqadi. */
+function chanNorm(ch) { return ch === "telegram_business" ? "telegrambiz" : ch; }
 function chanName(ch) {
+  ch = chanNorm(ch);
   if (ch === "instagram") return "Instagram Direct";
   if (ch === "telegram") return "Telegram Bot";
   if (ch === "telegrambiz") return t("ch.telegrambiz");
@@ -17784,6 +17800,7 @@ function chanName(ch) {
   return t("ch.web");
 }
 function chanColor(ch) {
+  ch = chanNorm(ch);
   return ch === "instagram" ? "var(--ch-ig)" : ch === "telegram" ? "var(--ch-tg)" : ch === "telegrambiz" ? "var(--ch-tgb)" : ch === "pos" ? "var(--accent)" : "var(--ink-3)";
 }
 /* ---- kanal belgilari: brend SVG logotiplari (Simple Icons, CC0) ----
@@ -20783,7 +20800,7 @@ function convAvatar(c) {
   const initials = nm.split(" ").map((x) => x[0]).slice(0, 2).join("");
   const src = c.channel === "instagram" ? '<span class="src" style="background:var(--ch-ig);color:var(--paper)">IG</span>'
     : c.channel === "telegram" ? '<span class="src" style="background:var(--ch-tg);color:var(--paper)">TG</span>'
-    : c.channel === "telegrambiz" ? '<span class="src" style="background:var(--ch-tgb);color:var(--paper)">TB</span>'
+    : chanNorm(c.channel) === "telegrambiz" ? '<span class="src" style="background:var(--ch-tgb);color:var(--paper)">TB</span>'
     : '<span class="src" style="background:var(--info-strong);color:var(--paper)">AI</span>';
   return '<div class="ch-av" style="background:' + color + '">' + esc(initials) + src + "</div>";
 }
@@ -20895,7 +20912,7 @@ function conversationList() {
     if (f === "all") return true;
     if (f === "ig") return c.channel === "instagram";
     if (f === "tg") return c.channel === "telegram";
-    if (f === "tgb") return c.channel === "telegrambiz";
+    if (f === "tgb") return chanNorm(c.channel) === "telegrambiz";
     if (f === "mine") return c.mode === "human";
     return true;
   });
@@ -20910,7 +20927,7 @@ function conversationList() {
       '<div class="conv-prev">' + esc(preview.slice(0, 64)) + "</div>" +
       '<div class="conv-tags">' + (c.reels ? '<span class="mini-tag reels">Reels</span>' : "") +
       (c.channel === "demo" ? '<span class="mini-tag ai">AI demo</span>' : '') +
-      (c.channel === "telegrambiz" ? '<span class="mini-tag tgb">Business</span>' : '') +
+      (chanNorm(c.channel) === "telegrambiz" ? '<span class="mini-tag tgb">Business</span>' : '') +
       (c.limitHit ? '<span class="mini-tag limit">' + esc(t("limit.tag", { limit: li.limit })) + "</span>" : "") +
       '<span class="mini-tag ' + (c.mode === "human" ? "human" : "ai") + '">' + (c.mode === "human" ? "Operator" : "AI") + "</span>" +
       (c.unread ? '<span class="unread">' + c.unread + "</span>" : "") +
@@ -24038,7 +24055,7 @@ function aiSettingsBody() {
    Hali yozilmagan provayderlar (Click, Uzum Bank, POS/ERP, AI, Instagram, Telegram
    Business) «Tez kunda» chiplari bilan o'chiq ko'rinadi — «Ulash»/«Uzish» tugmasi
    umuman chiqmaydi, shunda soxta ulanish taassuroti qolmaydi. */
-const CONNECTOR_SOON = ["gemini", "groq", "openai", "claude", "instagram", "telegrambiz",
+const CONNECTOR_SOON = ["gemini", "groq", "openai", "claude", "instagram",
   "payme", "click", "uzum", "pos"];
 function connectorSoon(c) {
   if (!c || c.custom) return false;
@@ -24289,6 +24306,171 @@ async function conMetaAct(act, el) {
   }
 }
 
+/* ---------------- Telegram Business (eganing shaxsiy akkaunti) ----------------
+   Telegram Premium → Sozlamalar → Telegram Business → Chatbots orqali
+   @Savrixuzbot egasining o'z chatlariga ulanadi.  Holat serverdan olinadi
+   (`GET /api/v1/integrations/telegram-business/status`) — qurilmada saqlangan
+   «ulangan» yozuvi emas, shuning uchun soxta holat ko'rinmaydi. */
+const CON_TGB = { data: null, ready: false, loading: false, err: "", busy: false };
+
+async function conTgbLoad(force) {
+  if (typeof SVX === "undefined" || !SVX.live || !SVX.token || !SVX.storeCode) return;
+  if (CON_TGB.loading) return;
+  if (CON_TGB.ready && !force) return;
+  CON_TGB.loading = true;
+  CON_TGB.err = "";
+  try {
+    CON_TGB.data = await apiFetch("/api/v1/integrations/telegram-business/status", { timeout: 30000 });
+  } catch (e) {
+    CON_TGB.err = (e && e.message) || String(e);
+  } finally {
+    CON_TGB.loading = false;
+    CON_TGB.ready = true;
+    if (ui.page === "connectors") render();
+  }
+}
+
+function conTgbIcon() {
+  return '<span class="con-meta-ic con-tgb-ic" aria-hidden="true">' + icon("send", 24) + "</span>";
+}
+
+function conTgbHead(statusHtml) {
+  return '<div class="con-meta-head">' + conTgbIcon() +
+    '<div class="cmh-tx"><h2>' + esc(t("con.tgb.title")) + "</h2><p>" + esc(t("con.tgb.sub")) + "</p>" +
+    (statusHtml ? '<div class="cmh-status">' + statusHtml + "</div>" : "") + "</div></div>";
+}
+
+/* Uch qadam — ilovadagi aniq yo'l; 1-qadam egasining Telegram hisobi
+   SAVRIX'ga bog'langanini tekshiradi (bog'lanmasa Business ulanishi qaysi
+   do'konga tegishli ekanini bilishning yo'li yo'q). */
+function conTgbStepsHTML(m) {
+  m = m || {};
+  const linked = !!m.telegram_linked;
+  const user = m.owner_telegram_username ? "@" + m.owner_telegram_username : "";
+  const step1 = linked
+    ? '<b>' + esc(t("con.tgb.step1_done", { user: user })) + "</b>"
+    : '<b>' + esc(t("con.tgb.step1")) + "</b>" +
+      '<button type="button" class="btn btn-soft btn-sm" style="margin-top:8px" data-act="eco_tgb_goto_link">' +
+      icon("send", 13) + esc(t("con.tgb.step1_btn")) + "</button>";
+  const bot = (m.bot_url || "https://t.me/Savrixuzbot");
+  return '<div class="con-tgb-steps">' +
+    '<div class="con-tgb-step"><span class="con-tgb-num' + (linked ? " done" : "") + '">' + (linked ? "✓" : "1") + "</span><div>" + step1 +
+      "<p>" + esc(t("con.tgb.step1_d")) + "</p></div></div>" +
+    '<div class="con-tgb-step"><span class="con-tgb-num">2</span><div><b>' + esc(t("con.tgb.step2")) + "</b>" +
+      "<p>" + esc(t("con.tgb.step2_d")) + "</p></div></div>" +
+    '<div class="con-tgb-step"><span class="con-tgb-num">3</span><div><b>' + esc(t("con.tgb.step3")) + "</b>" +
+      '<p><a href="' + esc(bot) + '" target="_blank" rel="noopener">@' + esc(m.bot_username || "Savrixuzbot") + "</a> — " +
+      esc(t("con.tgb.step3_d")) + "</p></div></div></div>";
+}
+
+function tgbModal() {
+  const m = CON_TGB.data || {};
+  const on = !!m.connected;
+  return '<div class="modal" role="dialog" aria-modal="true">' +
+    '<div class="modal-h"><div><h3>' + esc(t("con.tgb.title")) + "</h3><p>" + esc(t("con.tgb.modal_sub")) + "</p></div>" +
+    '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b">' + conTgbStepsHTML(m) +
+      (on ? '<div class="con-meta-stat"><span class="dot"></span>' +
+        esc(t("con.tgb.on_note", { user: m.username ? "@" + m.username : "" })) + "</div>" : "") +
+      '<p class="eco-note">' + esc(t("con.tgb.premium_note")) + "</p></div>" +
+    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.close")) + "</button>" +
+    '<button class="btn btn-primary" data-act="eco_tgb_check"' + (CON_TGB.busy ? " disabled" : "") + ">" +
+    icon("refresh", 15) + esc(CON_TGB.busy ? t("con.tgb.checking") : t("con.tgb.check")) + "</button></div></div>";
+}
+
+function conTgbHTML() {
+  if (typeof SVX === "undefined" || !SVX.live || !SVX.token) {
+    return '<div class="con-meta">' +
+      conTgbHead('<span class="chip slate"><i></i>' + esc(t("con.tgb.not_connected")) + "</span>") +
+      '<div class="con-meta-lock">' + icon("lock", 14) + "<span>" + esc(t("con.meta.offline")) + "</span></div></div>";
+  }
+  if (CON_TGB.err) {
+    return '<div class="con-meta">' +
+      conTgbHead('<span class="chip amber"><i></i>' + esc(t("con.meta.error")) + "</span>") +
+      '<div class="con-meta-lock"><span>' + esc(CON_TGB.err) + "</span></div>" +
+      '<div class="con-meta-acts"><button class="btn btn-soft" data-act="eco_tgb_reload">' +
+      icon("refresh", 14) + esc(t("con.meta.retry")) + "</button></div></div>";
+  }
+  const m = CON_TGB.data;
+  if (!m) {
+    return '<div class="con-meta">' + conTgbHead('<span class="chip slate"><i></i>…</span>') +
+      '<div class="con-meta-lock"><span>' + esc(t("con.tgb.loading")) + "</span></div></div>";
+  }
+  const on = !!m.connected;
+  const chip = on
+    ? '<span class="chip green"><i></i>' + esc(t("con.tgb.connected")) + "</span>"
+    : '<span class="chip slate"><i></i>' + esc(t("con.tgb.not_connected")) + "</span>";
+  let body = conTgbHead(chip);
+  body += '<div class="con-meta-lock">' + icon("shield", 14) + "<span>" + esc(t("con.tgb.lock")) + "</span></div>";
+  if (on) {
+    let rows = '<div class="con-meta-row"><span class="cmr-ic" style="background:var(--ch-tgb);color:var(--paper)">TB</span>' +
+      '<div class="cmr-tx"><b>@' + esc(m.username || "telegram") + "</b><span>" + esc(t("con.tgb.kind")) + "</span></div>" +
+      '<span class="chip green" style="font-size:9.5px">' + esc(t("con.meta.live")) + "</span></div>";
+    rows += '<div class="con-meta-row"><span class="cmr-ic" style="background:var(--surface-2);color:var(--ink-2)">AI</span>' +
+      '<div class="cmr-tx"><b>' + esc(m.can_reply ? t("con.tgb.can_reply_on") : t("con.tgb.can_reply_off")) + "</b><span>" +
+      esc(m.telegram_linked ? t("con.tgb.account_linked") : t("con.tgb.account_unlinked")) + "</span></div></div>";
+    body += '<div class="con-meta-rows">' + rows + "</div>";
+  } else {
+    body += '<p class="eco-note">' + esc(t("con.tgb.off_note")) + "</p>";
+  }
+  if (!on) {
+    body += '<button class="btn btn-primary btn-block" data-act="eco_tgb_open">' + icon("link", 15) +
+      esc(t("con.tgb.connect")) + "</button>";
+  } else {
+    body += '<div class="con-meta-acts">' +
+      '<button class="btn btn-ghost" data-act="eco_tgb_check">' + icon("refresh", 14) + esc(t("con.tgb.check")) + "</button>" +
+      '<button class="btn btn-ghost" data-act="eco_tgb_disconnect">' + icon("x", 14) + esc(t("con.tgb.disconnect")) + "</button></div>";
+  }
+  return '<div class="con-meta">' + body + "</div>";
+}
+
+async function conTgbAct(act, el) {
+  if (CON_TGB.busy && act !== "eco_tgb_reload") return;
+  try {
+    if (act === "eco_tgb_reload") {
+      CON_TGB.ready = false; CON_TGB.loading = false;
+      await conTgbLoad(true);
+      return;
+    }
+    if (act === "eco_tgb_open") {
+      CON_TGB.busy = true;
+      await conTgbLoad(true);
+      CON_TGB.busy = false;
+      openModal(tgbModal());
+      return;
+    }
+    if (act === "eco_tgb_goto_link") {
+      closeModal();
+      ui.setSection = "telegram";
+      if (ui.page !== "settings") { ui.page = "settings"; if (location.hash !== "#/settings") location.hash = "#/settings"; }
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (act === "eco_tgb_check") {
+      CON_TGB.busy = true;
+      if (ui.modal) refreshModal(tgbModal());
+      await conTgbLoad(true);
+      CON_TGB.busy = false;
+      if (ui.modal) refreshModal(tgbModal());
+      toast(CON_TGB.data && CON_TGB.data.connected ? t("con.tgb.ok_toast") : t("con.tgb.not_yet"), CON_TGB.data && CON_TGB.data.connected ? "" : "warn");
+      return;
+    }
+    if (act === "eco_tgb_disconnect") {
+      CON_TGB.busy = true; render();
+      await apiFetch("/api/v1/integrations/telegram-business/disconnect", { body: {} });
+      CON_TGB.busy = false;
+      await conTgbLoad(true);
+      toast(t("con.tgb.disconnected"));
+      return;
+    }
+  } catch (e) {
+    CON_TGB.busy = false;
+    toast((e && e.message) || String(e), "err");
+    if (ui.page === "connectors") render();
+  }
+}
+
 /* Integratsiyalar: faqat messenjer kanallari ko'rinadi (#42355, #42382).
    Payme / Click / Uzum / POS-ERP kartalari, bo'sh filtr chiplari va pastdagi
    texnik chiplar qatori olib tashlandi — sahifada bo'sh joy qolmaydi. */
@@ -24296,7 +24478,8 @@ PAGES.connectors = function () {
   const q = norm(ui.conQuery || "");
   /* Instagram alohida Meta kartasida (parolsiz OAuth) — ro'yxatda takrorlanmaydi */
   const list = state.connectors.filter((c) => {
-    if (c.cat !== "channels" || c.id === "instagram") return false;
+    /* Instagram Meta kartasida, Telegram Business esa o'z kartasida — ro'yxatda takrorlanmaydi */
+    if (c.cat !== "channels" || c.id === "instagram" || c.id === "telegrambiz") return false;
     if (ui.conFilter === "connected" && !connectorOn(c)) return false;
     if (q && norm(c.name + " " + (t(c.custom ? c.desc : "con." + c.id))).indexOf(q) < 0) return false;
     return true;
@@ -24308,10 +24491,11 @@ PAGES.connectors = function () {
     '<button class="btn btn-primary" data-act="con_add_open">' + icon("plus", 16) + esc(t("con.add")) + "</button>"
   ) +
   '<div class="card"><div class="card-h"><div><h2>' + esc(t("con.title")) + "</h2><p>" + esc(t("con.sub")) + "</p></div>" +
-    '<div class="spacer"></div><span class="chip green"><i></i>' + (state.connectors.filter(connectorOn).length + (typeof CON_META !== "undefined" && CON_META.data && CON_META.data.status === "connected" ? 1 : 0)) + " " + esc(t("c.connected").toLowerCase()) + "</span></div>" +
+    '<div class="spacer"></div><span class="chip green"><i></i>' + (state.connectors.filter(connectorOn).length + (typeof CON_META !== "undefined" && CON_META.data && CON_META.data.status === "connected" ? 1 : 0) + (typeof CON_TGB !== "undefined" && CON_TGB.data && CON_TGB.data.connected ? 1 : 0)) + " " + esc(t("c.connected").toLowerCase()) + "</span></div>" +
     '<div class="card-b"><div class="pills mb12">' + pills.map((p) =>
       '<button class="pill' + (ui.conFilter === p[0] ? " on" : "") + '" data-act="con_filter" data-f="' + p[0] + '">' + esc(t(p[1])) + "</button>").join("") + "</div>" +
       conMetaHTML() +
+      conTgbHTML() +
       '<div class="connector-grid" style="margin-top:var(--space-4)">' + (list.length ? list.map(connectorCard).join("") : '<div class="empty">' + esc(t("con.no_results")) + "</div>") + "</div></div></div>";
 };
 
@@ -26983,6 +27167,10 @@ function ecoAfterRender() {
     if (ui.page === "connectors" && typeof conMetaLoad === "function") {
       try { conMetaLoad(false); } catch (e) {}
     }
+    /* Telegram Business holati ham har safar serverdan (soxta «ulangan» yo'q) */
+    if (ui.page === "connectors" && typeof conTgbLoad === "function") {
+      try { conTgbLoad(false); } catch (e) {}
+    }
   }
   if (!ui.authed || !ecoLive()) return;
   if (["growth", "market", "accountant"].indexOf(ui.page) >= 0 && !ECO.ready[ui.page]) {
@@ -27424,6 +27612,11 @@ async function ecoAct(act, el) {
     }
     if (act && act.indexOf("eco_meta_") === 0 && typeof conMetaAct === "function") {
       await conMetaAct(act, el);
+      return;
+    }
+    /* Telegram Business (shaxsiy akkaunt) kartasi — o'z ishlovchisi */
+    if (act && act.indexOf("eco_tgb_") === 0 && typeof conTgbAct === "function") {
+      await conTgbAct(act, el);
       return;
     }
     if (act === "eco_ig_connect") {
@@ -39180,6 +39373,97 @@ function panelAct(act, el, e) {
     return;
   }
 }
+
+/* ============ Telegram Business (shaxsiy akkaunt) — kartadagi matnlar ============
+   2026-12-08, Macho #69868: «tez kunda» yozuvi olib tashlandi; karta endi
+   serverdagi haqiqiy ulanish holatini va 3 qadamli ulash oynasini ko'rsatadi. */
+Object.assign(I18N.uz, {
+  "con.telegrambiz": "Telegram Business: shaxsiy akkauntingizdagi chatlarda AI sotuvchi javob beradi",
+  "con.tgb.title": "Telegram Shaxsiy / Business",
+  "con.tgb.sub": "Shaxsiy Telegram akkauntingizdagi mijozlarga AI sotuvchi javob beradi",
+  "con.tgb.connected": "Ulangan", "con.tgb.not_connected": "Ulanmagan",
+  "con.tgb.kind": "Shaxsiy akkaunt · Telegram Business",
+  "con.tgb.can_reply_on": "AI javob berishga ruxsat bor",
+  "con.tgb.can_reply_off": "Javob berish ruxsati o'chirilgan — Telegram'dan yoqing",
+  "con.tgb.account_linked": "Telegram hisobi SAVRIX'ga bog'langan",
+  "con.tgb.account_unlinked": "Telegram hisobi SAVRIX'ga hali bog'lanmagan",
+  "con.tgb.lock": "Parol so'ralmaydi — chatbotni Telegram'ning o'zida qo'shasiz, ulanish serverga o'zi keladi.",
+  "con.tgb.off_note": "Ulash uchun 3 qadam bor: Telegram hisobni bog'lash, Botni Chatbots bo'limiga qo'shish va holatni tekshirish.",
+  "con.tgb.connect": "Ulash", "con.tgb.check": "Holatni tekshirish", "con.tgb.checking": "Tekshirilmoqda…",
+  "con.tgb.disconnect": "Uzish", "con.tgb.disconnected": "Telegram Business uzildi",
+  "con.tgb.loading": "Telegram Business holati yuklanmoqda…",
+  "con.tgb.modal_sub": "Telegram ilovasida uch qadam — keyin holatni tekshiring",
+  "con.tgb.step1": "Telegram hisobingizni SAVRIX'ga bog'lang",
+  "con.tgb.step1_done": "Telegram hisobi bog'langan — {{user}}",
+  "con.tgb.step1_d": "@Savrixuzbot'ga kirib hisobni bir marta bog'lang — shunda Business ulanishi qaysi do'konga tegishli ekani aniqlanadi.",
+  "con.tgb.step1_btn": "Sozlamalar → Telegram",
+  "con.tgb.step2": "Telegram Business → Chatbots",
+  "con.tgb.step2_d": "Telegram ilovasida: Sozlamalar → Telegram Business → Chatbots (Telegram Premium tarifi kerak).",
+  "con.tgb.step3": "@Savrixuzbot'ni qo'shing",
+  "con.tgb.step3_d": "ro'yxatga qo'shib, «Chatbotni ulash»ni bosing. Keyin shu oynada «Holatni tekshirish»ni bosing.",
+  "con.tgb.premium_note": "Telegram Business faqat Telegram Premium'da ochiladi. Ulangandan keyin shaxsiy chatingizdagi mijozlarga AI shu do'kon nomidan javob beradi; o'zingiz yozgan xabarga AI javob bermaydi.",
+  "con.tgb.on_note": "Faol: {{user}} — AI javob Chat Inbox'da «Telegram Business» sifatida ko'rinadi.",
+  "con.tgb.ok_toast": "Telegram Business ulandi ✅",
+  "con.tgb.not_yet": "Hali ulanmagan — Telegram'da @Savrixuzbot'ni Chatbots ro'yxatiga qo'shdingizmi?"
+});
+Object.assign(I18N.en, {
+  "con.telegrambiz": "Telegram Business: the AI seller answers in your personal account chats",
+  "con.tgb.title": "Telegram Personal / Business",
+  "con.tgb.sub": "The AI seller answers customers in your personal Telegram account",
+  "con.tgb.connected": "Connected", "con.tgb.not_connected": "Not connected",
+  "con.tgb.kind": "Personal account · Telegram Business",
+  "con.tgb.can_reply_on": "The AI is allowed to reply",
+  "con.tgb.can_reply_off": "Replies are turned off — enable them in Telegram",
+  "con.tgb.account_linked": "Telegram account is linked to SAVRIX",
+  "con.tgb.account_unlinked": "Telegram account is not linked to SAVRIX yet",
+  "con.tgb.lock": "No password is asked — you add the chatbot inside Telegram and the connection arrives on the server.",
+  "con.tgb.off_note": "Three steps: link your Telegram account, add the bot under Chatbots, then check the status.",
+  "con.tgb.connect": "Connect", "con.tgb.check": "Check status", "con.tgb.checking": "Checking…",
+  "con.tgb.disconnect": "Disconnect", "con.tgb.disconnected": "Telegram Business disconnected",
+  "con.tgb.loading": "Loading Telegram Business status…",
+  "con.tgb.modal_sub": "Three steps in the Telegram app — then check the status",
+  "con.tgb.step1": "Link your Telegram account to SAVRIX",
+  "con.tgb.step1_done": "Telegram account linked — {{user}}",
+  "con.tgb.step1_d": "Open @Savrixuzbot and link the account once — that is how the Business connection is matched to your store.",
+  "con.tgb.step1_btn": "Settings → Telegram",
+  "con.tgb.step2": "Telegram Business → Chatbots",
+  "con.tgb.step2_d": "In the Telegram app: Settings → Telegram Business → Chatbots (requires Telegram Premium).",
+  "con.tgb.step3": "Add @Savrixuzbot",
+  "con.tgb.step3_d": "add it to the list and press “Connect chatbot”. Then press “Check status” in this window.",
+  "con.tgb.premium_note": "Telegram Business is available with Telegram Premium. Once connected, the AI answers customers in your personal chats under the store's name; it never answers a message you wrote yourself.",
+  "con.tgb.on_note": "Live: {{user}} — AI replies appear in Chat Inbox as “Telegram Business”.",
+  "con.tgb.ok_toast": "Telegram Business connected ✅",
+  "con.tgb.not_yet": "Not connected yet — did you add @Savrixuzbot under Chatbots in Telegram?"
+});
+Object.assign(I18N.ru, {
+  "con.telegrambiz": "Telegram Business: AI-продавец отвечает в чатах вашего личного аккаунта",
+  "con.tgb.title": "Telegram Личный / Business",
+  "con.tgb.sub": "AI-продавец отвечает клиентам в вашем личном аккаунте Telegram",
+  "con.tgb.connected": "Подключён", "con.tgb.not_connected": "Не подключён",
+  "con.tgb.kind": "Личный аккаунт · Telegram Business",
+  "con.tgb.can_reply_on": "AI разрешено отвечать",
+  "con.tgb.can_reply_off": "Ответы отключены — включите их в Telegram",
+  "con.tgb.account_linked": "Аккаунт Telegram привязан к SAVRIX",
+  "con.tgb.account_unlinked": "Аккаунт Telegram ещё не привязан к SAVRIX",
+  "con.tgb.lock": "Пароль не запрашивается — чат-бота вы добавляете в самом Telegram, подключение приходит на сервер.",
+  "con.tgb.off_note": "Три шага: привязать аккаунт Telegram, добавить бота в раздел «Чат-боты» и проверить статус.",
+  "con.tgb.connect": "Подключить", "con.tgb.check": "Проверить статус", "con.tgb.checking": "Проверяем…",
+  "con.tgb.disconnect": "Отключить", "con.tgb.disconnected": "Telegram Business отключён",
+  "con.tgb.loading": "Загружаем статус Telegram Business…",
+  "con.tgb.modal_sub": "Три шага в приложении Telegram — затем проверьте статус",
+  "con.tgb.step1": "Привяжите аккаунт Telegram к SAVRIX",
+  "con.tgb.step1_done": "Аккаунт Telegram привязан — {{user}}",
+  "con.tgb.step1_d": "Откройте @Savrixuzbot и привяжите аккаунт один раз — так подключение Business будет сопоставлено с вашим магазином.",
+  "con.tgb.step1_btn": "Настройки → Telegram",
+  "con.tgb.step2": "Telegram Business → Чат-боты",
+  "con.tgb.step2_d": "В приложении Telegram: Настройки → Telegram Business → Чат-боты (нужен Telegram Premium).",
+  "con.tgb.step3": "Добавьте @Savrixuzbot",
+  "con.tgb.step3_d": "добавьте его в список и нажмите «Подключить чат-бота». Затем нажмите «Проверить статус» в этом окне.",
+  "con.tgb.premium_note": "Telegram Business доступен с Telegram Premium. После подключения AI отвечает клиентам в ваших личных чатах от имени магазина; на ваше собственное сообщение AI не отвечает.",
+  "con.tgb.on_note": "Активно: {{user}} — ответы AI видны в Chat Inbox как «Telegram Business».",
+  "con.tgb.ok_toast": "Telegram Business подключён ✅",
+  "con.tgb.not_yet": "Пока не подключён — вы добавили @Savrixuzbot в раздел «Чат-боты»?"
+});
 
 </script>
 </body>
