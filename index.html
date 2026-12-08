@@ -21770,7 +21770,8 @@ function kpiBento(k, delta) {
       '<span class="ka-val"><span data-count="' + k.revenue + '">' + fmtNum(k.revenue) + "</span><small>" + CUR[state.lang] + "</small></span>" +
       '<span class="ka-foot">' + (delta == null
         ? '<span class="ka-flat">' + esc(t("dash.kpi.no_compare")) + "</span>"
-        : '<span class="' + (delta >= 0 ? "ka-up" : "ka-down") + '">' + (delta >= 0 ? "▲ " : "▼ ") + Math.abs(delta) + "%</span>" + esc(t("dash.kpi.revenue_hint"))) + "</span>" +
+        : '<span class="' + (delta >= 0 ? "ka-up" : "ka-down") + '">' + (delta >= 0 ? "▲ " : "▼ ") + Math.abs(delta) + "%</span>" + esc(t("dash.kpi.revenue_hint"))) +
+        (k.debt ? '<span class="ka-flat" style="margin-left:8px">· ' + esc(t("dash.kpi.debt")) + ": " + fmtCompact(k.debt) + "</span>" : "") + "</span>" +
     "</button>" +
     tile("orders", "orders", "dash.kpi.orders", '<span data-count="' + k.orders + '">' + k.orders + "</span>", "<b>" + k.aiClosed + "</b> " + esc(t("dash.kpi.orders_hint")), "var(--ic-blue-soft)", "var(--ic-blue-fg)") +
     tile("ai", "ai", "dash.kpi.ai", '<span data-count="' + k.aiClosed + '">' + k.aiClosed + '</span> <small>/ ' + k.orders + "</small>", "<b>" + rate + "%</b> " + esc(t("dash.kpi.ai_hint")), "var(--ic-violet-soft)", "var(--ic-violet-fg)") +
