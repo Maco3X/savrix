@@ -5141,6 +5141,9 @@ function openSheet(id){
 function closeSheet(){
   if (S.pay && S.pay.timer){ clearInterval(S.pay.timer); S.pay.timer = null; }
   if (!openSheetId) return;
+  /* Foydalanuvchilar ro'yxati — statistikadan ochilgan ichki ekran:
+     Telegram «orqaga» va Escape ham statistikaga qaytaradi. */
+  if (openSheetId === "sh-botusers"){ openBotStats(); return; }
   if (openSheetId === "sh-botstats") stopBotStatsTimer();
   const el = $(openSheetId);
   if (el){ el.classList.remove("on"); el.setAttribute("aria-hidden", "true"); }
