@@ -7889,6 +7889,8 @@ const I18N = {
     "app.plan_left": "oyiga 3 kanal · {{n}} / {{limit}} xabar",
     "app.plan_btn": "Tarifni ko'rish",
     "nav.main": "Asosiy", "nav.catalog": "Katalog", "nav.system": "Tizim",
+    /* yon menyu va «Boshqa» sahifasi bir xil guruhlarda (2026-12-08) */
+    "nav.trade": "Savdo", "nav.ai_growth": "AI va Analitika",
     "short.dashboard": "Panel", "short.inbox": "Chat", "short.customers": "Mijoz", "short.products": "Mahsulotlar",
     "short.inventory": "Ombor", "short.orders": "Buyurtma", "short.payments": "To'lov",
     "short.delivery": "Yetkazish", "short.ai": "AI", "short.connectors": "Integratsiya", "short.settings": "Sozlama",
@@ -9200,7 +9202,10 @@ const I18N = {
     "more.analytics_d": "Tezkor hisobot · onlayn va kassa",
     "more.store": "Do'kon", "more.store_current": "Joriy", "more.change_store": "Almashtirish",
     "more.add_store": "Yangi do'kon", "more.plan_status": "Tarif", "more.view_plan": "Tarifni ko'rish",
-    "more.hint": "Panel, Chat va Buyurtma pastdagi menyuda — qolgan hamma bo'lim shu ro'yxatda",
+    "more.hint": "Panel, Chat, Kassa va Buyurtma pastdagi menyuda — qolgan hamma bo'lim shu ro'yxatda",
+    "more.growth_d": "Kanaldagi postlar, chegirma va mijoz fikrlari",
+    "more.market_d": "Marketpleys: qidiruv, rasm va xaridlar",
+    "more.accountant_d": "Xarajat, tannarx va sof foyda",
     "more.products_d": "{{n}} ta mahsulot · {{v}} ta variant, qoldiq va rezerv",
     "more.inventory_d": "{{n}} ta variant · qoldiq va rezerv",
     "more.payments_d": "{{n}} ta to'lov kutilmoqda",
@@ -9317,6 +9322,7 @@ const I18N = {
     "app.plan_left": "3 channels · {{n}} / {{limit}} messages this month",
     "app.plan_btn": "View plans",
     "nav.main": "Main", "nav.catalog": "Catalog", "nav.system": "System",
+    "nav.trade": "Sales", "nav.ai_growth": "AI & Analytics",
     "short.dashboard": "Panel", "short.inbox": "Chat", "short.customers": "Customer", "short.products": "Products",
     "short.inventory": "Inventory", "short.orders": "Orders", "short.payments": "Payments",
     "short.delivery": "Delivery", "short.ai": "AI", "short.connectors": "Integrations", "short.settings": "Settings",
@@ -10625,7 +10631,10 @@ const I18N = {
     "more.analytics_d": "Live report · online and till",
     "more.store": "Store", "more.store_current": "Current", "more.change_store": "Switch",
     "more.add_store": "New store", "more.plan_status": "Plan", "more.view_plan": "View plan",
-    "more.hint": "Home, Chat and Orders live in the bottom bar — every other section is listed here",
+    "more.hint": "Home, Chat, Register and Orders live in the bottom bar — every other section is listed here",
+    "more.growth_d": "Channel posts, discounts and customer reviews",
+    "more.market_d": "Marketplace: search, photo and purchases",
+    "more.accountant_d": "Expenses, cost of goods and net profit",
     "more.products_d": "{{n}} products · {{v}} variants, stock and reservations",
     "more.inventory_d": "{{n}} variants · stock and reservations",
     "more.payments_d": "{{n}} payments pending",
@@ -10742,6 +10751,7 @@ const I18N = {
     "app.plan_left": "3 канала · {{n}} / {{limit}} сообщений за месяц",
     "app.plan_btn": "Посмотреть тарифы",
     "nav.main": "Основное", "nav.catalog": "Каталог", "nav.system": "Система",
+    "nav.trade": "Продажи", "nav.ai_growth": "AI и аналитика",
     "short.dashboard": "Панель", "short.inbox": "Чат", "short.customers": "Клиент", "short.products": "Товары",
     "short.inventory": "Склад", "short.orders": "Заказы", "short.payments": "Платежи",
     "short.delivery": "Доставка", "short.ai": "AI", "short.connectors": "Интеграции", "short.settings": "Настройки",
@@ -12051,7 +12061,10 @@ const I18N = {
     "more.analytics_d": "Быстрый отчёт · онлайн и касса",
     "more.store": "Магазин", "more.store_current": "Текущий", "more.change_store": "Сменить",
     "more.add_store": "Новый магазин", "more.plan_status": "Тариф", "more.view_plan": "Смотреть тариф",
-    "more.hint": "Панель, Чат и Заказы — в нижней панели, все остальные разделы — в этом списке",
+    "more.hint": "Панель, Чат, Касса и Заказы — в нижней панели, все остальные разделы — в этом списке",
+    "more.growth_d": "Посты в каналах, скидки и отзывы клиентов",
+    "more.market_d": "Маркетплейс: поиск, фото и покупки",
+    "more.accountant_d": "Расходы, себестоимость и чистая прибыль",
     "more.products_d": "{{n}} товаров · {{v}} вариантов, остаток и резерв",
     "more.inventory_d": "{{n}} вариантов · остаток и резерв",
     "more.payments_d": "{{n}} платежей ожидают",
@@ -18459,31 +18472,36 @@ function myOrders() {
   return state.orders.filter((o) => o.courier === cid || (o.courierCall && o.courierCall.courierId === cid));
 }
 
+/* Navigatsiya — bitta mantiqiy tartib (2026-12-08). Yon menyu ham, telefonda
+   «••• Boshqa» sahifasi ham **aynan shu guruhlarni** chizadi: har bo'lim o'z
+   joyida bo'lsin, bitta narsa ikki joyda ko'rinmasin. Pastdagi kapsulada
+   turgan Panel · Chat · Kassa · Buyurtma telefonda ro'yxatda takrorlanmaydi. */
 const NAV = [
   { sec: "nav.main", items: [
     { id: "dashboard", icon: "dashboard", label: "nav.dashboard" },
-    { id: "inbox", icon: "inbox", label: "nav.inbox" },
-    { id: "customers", icon: "users", label: "nav.customers" },
-    /* AI Jamoa: 4 AI-xodim va ularning tasdiqlash kutayotgan takliflari */
-    { id: "aiteam", icon: "spark", label: "nav.aiteam" }
+    { id: "inbox", icon: "inbox", label: "nav.inbox" }
   ] },
-  { sec: "nav.catalog", items: [
+  /* Savdo — kunlik savdo oqimi: katalog, mijoz, buyurtma, kassa, pul, yetkazish */
+  { sec: "nav.trade", items: [
+    { id: "customers", icon: "users", label: "nav.customers" },
     /* Mahsulotlar va Ombor — bitta bo'lim: katalog, qoldiq, rezerv va variantlar */
     { id: "products", icon: "products", label: "nav.products" },
     { id: "orders", icon: "orders", label: "nav.orders" },
     /* do'kon kassasi: onlayn oqimdan alohida, lekin ombor va hisobot bilan bitta */
     { id: "pos", icon: "cash", label: "nav.pos" },
     { id: "payments", icon: "payments", label: "nav.payments" },
-    { id: "delivery", icon: "delivery", label: "nav.delivery" },
-    { id: "analytics", icon: "chart", label: "nav.analytics" }
+    { id: "delivery", icon: "delivery", label: "nav.delivery" }
   ] },
-  { sec: "nav.growth_sec", items: [
-    { id: "growth", icon: "trend", label: "nav.growth" },
+  /* AI va Analitika — AI-xodimlar, agent sozlamalari, raqamlar, o'sish, buxgalter */
+  { sec: "nav.ai_growth", items: [
+    { id: "aiteam", icon: "spark", label: "nav.aiteam" },
+    { id: "ai", icon: "ai", label: "nav.ai" },
+    { id: "analytics", icon: "chart", label: "nav.analytics" },
     { id: "market", icon: "grid", label: "nav.market" },
+    { id: "growth", icon: "trend", label: "nav.growth" },
     { id: "accountant", icon: "cash", label: "nav.accountant" }
   ] },
   { sec: "nav.system", items: [
-    { id: "ai", icon: "ai", label: "nav.ai" },
     { id: "connectors", icon: "connectors", label: "nav.connectors" },
     { id: "settings", icon: "settings", label: "nav.settings" },
     { id: "support", icon: "help", label: "nav.support" }
@@ -25437,7 +25455,8 @@ function moreRow(page, titleKey, desc, ic, val, badge) {
     '<span class="srow-chev">' + icon("chevright", 16) + "</span></button>";
 }
 /* Telefon navigatsiyasi: yon menyu yo'q — do'kon, profil va barcha bo'limlar shu sahifada.
-   Panel · Chat · Buyurtma pastdagi kapsulada, qolgan hammasi shu yerda (#rail/mobil).
+   Panel · Chat · Kassa · Buyurtma pastdagi kapsulada, qolgan hammasi shu yerda (#rail/mobil)
+   va **yon menyu bilan bir xil guruhlarda** (Savdo · AI va Analitika · Tizim).
    Faqat rolga ruxsat etilgan bo'lim chiqadi: operator/kassir taqiqlangan bo'limni
    (Kassa, To'lovlar, Yetkazib berish, Analitika, AI, Integratsiyalar) va ularning
    sonlarini umuman ko'rmaydi — yon menyu NAV bilan bir xil qoida. */
@@ -25512,17 +25531,25 @@ PAGES.more = function () {
         "</div>" +
       "</div>" +
     "</div>" +
-    group("more-catalog", "more.group.catalog", [
-      row("customers", "nav.customers", t("more.customers_d", { n: (state.customers || []).length }), "users", String((state.customers || []).length)),
-      row("aiteam", "nav.aiteam", t("more.aiteam_d"), "spark", ""),
+    /* 1) Savdo — kunlik savdo oqimi. Kassa va Buyurtma pastdagi kapsulada
+       turgani uchun bu yerda takrorlanmaydi. */
+    group("more-trade", "nav.trade", [
       row("products", "nav.products", t("more.products_d", { n: state.products.length, v: variants }), "products", String(state.products.length)),
-      row("pos", "nav.pos", t("more.pos_d"), "cash", ""),
+      row("customers", "nav.customers", t("more.customers_d", { n: (state.customers || []).length }), "users", String((state.customers || []).length)),
       row("payments", "nav.payments", t("more.payments_d", { n: pendingPay }), "payments", pendingPay ? String(pendingPay) : "", !!pendingPay),
-      row("delivery", "nav.delivery", t("more.delivery_d", { n: jobs, online: dlvActive }), "delivery", jobs ? String(jobs) : "", !!jobs),
-      row("analytics", "nav.analytics", t("more.analytics_d"), "chart", "")
+      row("delivery", "nav.delivery", t("more.delivery_d", { n: jobs, online: dlvActive }), "delivery", jobs ? String(jobs) : "", !!jobs)
     ]) +
-    group("more-system", "more.group.system", [
+    /* 2) AI va Analitika — AI-xodimlar, agent, raqamlar va o'sish */
+    group("more-ai", "nav.ai_growth", [
+      row("aiteam", "nav.aiteam", t("more.aiteam_d"), "spark", ""),
       row("ai", "nav.ai", t("more.ai_d", { open: h.open, close: h.close, tone: t("ai.tone." + (a.tone || "friendly")) }), "ai", ""),
+      row("analytics", "nav.analytics", t("more.analytics_d"), "chart", ""),
+      row("market", "nav.market", t("more.market_d"), "grid", ""),
+      row("growth", "nav.growth", t("more.growth_d"), "trend", ""),
+      row("accountant", "nav.accountant", t("more.accountant_d"), "cash", "")
+    ]) +
+    /* 3) Tizim — ulanish, sozlama va yordam */
+    group("more-system", "nav.system", [
       row("connectors", "nav.connectors", t("more.connectors_d", { n: connected }), "connectors", String(connected)),
       row("settings", "nav.settings", t("more.settings_d", { plan: planName }), "settings", ""),
       row("support", "nav.support", t("more.support_d", { n: openTickets }), "help", openTickets ? String(openTickets) : "", !!openTickets)
@@ -25535,7 +25562,8 @@ PAGES.more = function () {
 };
 
 /* ---------------- telefon: tezkor qidiruv oynasi (yuqori paneldagi 🔍) ---------------- */
-const QS_PAGES = ["aiteam", "customers", "products", "orders", "inbox", "payments", "delivery", "analytics", "pos", "ai", "connectors", "settings", "support"];
+/* tezkor qidiruv (🔍) — «Boshqa» sahifasidagi bilan bir xil to'plam va tartib */
+const QS_PAGES = ["customers", "products", "orders", "inbox", "pos", "payments", "delivery", "aiteam", "ai", "analytics", "market", "growth", "accountant", "connectors", "settings", "support"];
 function pageIcon(id) {
   for (let i = 0; i < NAV.length; i++) {
     const it = NAV[i].items.filter((x) => x.id === id)[0];
