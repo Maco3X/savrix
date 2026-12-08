@@ -1,0 +1,6 @@
+# Python tekshiruv skriptlari
+__pycache__/
+*.pyc
+
+# Katta generatsiya fayllari (check/capture skriptlari o'zi yasaydi)
+preview/cam.y4m
