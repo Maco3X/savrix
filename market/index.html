@@ -3886,6 +3886,14 @@ function initials(name){
   if (!s) return "?";
   return s.split(/\s+/).slice(0, 2).map(p => p.charAt(0).toUpperCase()).join("");
 }
+/* 2026-12-08 (150-persona testi): mahsulot xususiyatlari sarlavhasi uchun
+   `capitalize()` chaqirilardi, lekin u e'lon qilinmagan edi — `attributes`li
+   har qanday mahsulotda detal sahifasi «capitalize is not defined» bilan
+   ochilmasdan qolardi. */
+function capitalize(s){
+  const v = String(s == null ? "" : s);
+  return v ? v.charAt(0).toUpperCase() + v.slice(1) : "";
+}
 function stripDataUri(url){
   const s = String(url || "");
   return s.length > 400 ? "" : s;

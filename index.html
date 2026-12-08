@@ -5790,7 +5790,10 @@ html.no-anim .page.anim-in,html.no-anim .page.anim-in *{animation:none!important
   .land-top-in .lang-seg button{padding:0 5px;min-width:0;height:24px;font-size:10px;letter-spacing:0}
   .land-top-in .btn{height:30px;padding:0 8px;font-size:11px;gap:4px;border-radius:8px}
   .land-top-in .btn svg{width:11px;height:11px}
-  .land-login svg{display:none}
+  /* 2026-12-08 (150-persona testi): telefonda «Kirish» tugmasida matn ham,
+     ikonka ham yashirilib bo'sh oq kvadrat qolgan edi — endi ikonka ko'rinadi. */
+  .land-top-in .btn.land-login{width:32px;padding:0;justify-content:center;flex:0 0 auto}
+  .land-top-in .btn.land-login svg{display:block;width:16px;height:16px;flex:0 0 16px}
   .land-brand{gap:5px}
   .land-brand .land-s{width:21px;height:21px}
   .land-brand b{font-size:12.5px;letter-spacing:.05em}
