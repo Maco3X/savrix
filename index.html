@@ -11191,7 +11191,7 @@ const I18N = {
     "adm.backup_err": "Не удалось скачать копию ({{n}})",
     "app.tagline": "Операционная платформа продаж",
     "app.slogan": "Продажи в одном месте. Управление в ваших руках.",
-    "app.plan": "Тариф Business",
+    "app.plan": "Тариф Бизнес",
     "app.plan_left": "3 канала · {{n}} / {{limit}} сообщений за месяц",
     "app.plan_btn": "Посмотреть тарифы",
     "nav.main": "Основное", "nav.catalog": "Каталог", "nav.system": "Система",
@@ -11225,7 +11225,7 @@ const I18N = {
     "con.live_unavailable": "{{name}} пока не подключён — скоро", "con.custom_soon": "Свои подключения пока не работают — скоро",
     "nav.platform": "Платформа", "nav.admin": "Админ-панель", "short.admin": "Админ",
     "page.admin.title": "Управление платформой", "page.admin.sub": "Магазины, подписки, финансы и настройки",
-    "planname.trial": "Trial",
+    "planname.trial": "Пробный",
     "more.group.platform": "Платформа",
     "more.admin_d": "Магазины, финансы и настройки платформы",
 
@@ -24182,7 +24182,7 @@ function fraudDemoRun() {
     c.status = "blocked";
     c.alert = true;
     ui.fraudBusy = null;
-    /* bloklangan P2P to'lov: Paid'ga o'tmaydi */
+    /* bloklangan P2P to'lov: «To'langan» holatiga o'tmaydi */
     state.payments.unshift({
       id: "pay_" + Date.now(), provider: "payme", orderNum: "—", amount: c.amount,
       status: "blocked", verified: false, createdAt: ts(), txn: "p2p_" + randHex(6), p2p: id
