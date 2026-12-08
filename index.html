@@ -17550,12 +17550,12 @@ function aiHttpError(status) {
 }
 
 /* turns: [{role:"user"|"model", text}] — system: aiSystemPrompt()
-   `opts` — qo'shimcha: `{ scope: "owner", voice: true, lang }` (Macho #70725).
+   `aiOpts` — qo'shimcha: `{ scope: "owner", voice: true, lang }` (Macho #70725).
      Kabinetdagi ovozli suhbat **egasining yordamchisi**: server o'z savdo
      raqamlari bilan ko'rsatma quradi, sotuvchi prompti berilmaydi. */
-async function aiGenerate(turns, system, opts) {
+async function aiGenerate(turns, system, aiOpts) {
   const a = state.aiSettings || {};
-  const extra = (opts && typeof opts === "object") ? opts : null;
+  const extra = (aiOpts && typeof aiOpts === "object") ? aiOpts : null;
   const historyTurns = (turns || []).filter((x) => x && x.text).slice(-12);
   /* Haqiqiy hisob: kalit serverda — javob savrix-api orqali keladi va shu
      javob tarif limitidan bittasini sarflaydi. */
