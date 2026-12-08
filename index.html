@@ -33022,7 +33022,10 @@ function posScanAccept(raw) {
   if (!code) return false;
   const s = posScanCtx();
   const now = Date.now();
-  if (code === s.last && now - s.lastAt < 1400) return false;
+  s.lastSeenAt = now;
+  /* Bitta tovar kadrda turganda takror qo'shilmaydi: kod ko'zdan yo'qolgach
+     (1,1 s) yana skanerlanadi — kassir tovarni olib, qaytadan tutadi. */
+  if (code === s.last) return false;
   s.last = code;
   s.lastAt = now;
   const hit = posFindByCode(code);
@@ -33097,6 +33100,8 @@ async function posScanLoop() {
     }
   }
   if (s.mode === "zxing") await posScanZxingStart(video);
+  /* kod 1,1 s davomida ko'rinmasa — keyingi tutishda yana qo'shiladi */
+  if (s.last && s.lastSeenAt && Date.now() - s.lastSeenAt > 1100) { s.last = ""; }
   if (!s.stop) s.timer = setTimeout(posScanLoop, s.mode === "native" ? 160 : 500);
 }
 async function posScanZxingStart(video) {
