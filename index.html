@@ -21180,6 +21180,9 @@ function advisorHTML() {
 }
 
 /* ---------------- dashboard: Bento Grid + animatsiyalar ---------------- */
+/* REVENUE_STATUSES o'rniga yagona qoida: tushum = to'langan (payment_status) va
+   bekor qilinmagan buyurtma — `isPaidOrder()` (10-mutaxassis, 3-band).
+   Bu ro'yxat faqat eski kod uchun qoldirilgan. */
 const REVENUE_STATUSES = ["paid", "preparing", "ready_for_pickup", "courier_assigned", "picked_up", "delivered"];
 const DASH_MONTH_GOAL = 200000000;
 /* Oylik maqsad bari — kanallar bo'yicha bo'laklar (iPhone Storage uslubi) */
@@ -21193,7 +21196,7 @@ function goalSegments() {
   const now = new Date();
   const out = { instagram: 0, telegram: 0, web: 0 };
   state.orders.forEach((o) => {
-    if (!REVENUE_STATUSES.includes(o.status)) return;
+    if (!isPaidOrder(o)) return;
     const d = new Date(o.createdAt);
     if (d.getFullYear() !== now.getFullYear() || d.getMonth() !== now.getMonth()) return;
     const key = o.channel === "instagram" ? "instagram" : (o.channel === "telegram" || o.channel === "telegrambiz") ? "telegram" : "web";
@@ -21300,13 +21303,13 @@ function dashName() {
   return raw.split(" ")[0] || "Macho";
 }
 function dashTotalRevenue() {
-  const base = state.orders.filter((o) => REVENUE_STATUSES.includes(o.status)).reduce((a, o) => a + orderTotal(o), 0);
+  const base = state.orders.filter((o) => isPaidOrder(o)).reduce((a, o) => a + orderTotal(o), 0);
   return sc(base, storeF().rev);
 }
 function dashMonthRevenue() {
   const now = new Date();
   return state.orders.filter((o) => {
-    if (!REVENUE_STATUSES.includes(o.status)) return false;
+    if (!isPaidOrder(o)) return false;
     const d = new Date(o.createdAt);
     return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
   }).reduce((a, o) => a + orderTotal(o), 0);
@@ -21500,7 +21503,7 @@ function splitByWeights(total, weights) {
 /* kunlik qatorlar (bugungi kun real buyurtmalardan olinadi) */
 function dailyRows() {
   const k = computeKPIs();
-  const revRows = k.todays.filter((o) => REVENUE_STATUSES.includes(o.status));
+  const revRows = k.todays.filter((o) => isPaidOrder(o));
   const aiToday = revRows.filter((o) => o.aiClosed).reduce((a, o) => a + orderTotal(o), 0);
   return state.dailyRevenue.slice().sort((a, b) => a.d - b.d).map((d) => {
     const today = d.d === 0;
@@ -21523,7 +21526,7 @@ function dashSeriesRaw(period) {
 
   if (p === "day") {
     const k = computeKPIs();
-    const revRows = k.todays.filter((o) => REVENUE_STATUSES.includes(o.status));
+    const revRows = k.todays.filter((o) => isPaidOrder(o));
     const revenue = revRows.reduce((a, o) => a + orderTotal(o), 0);
     const aiTotal = revRows.filter((o) => o.aiClosed).reduce((a, o) => a + orderTotal(o), 0);
     const pendTotal = k.todays.filter((o) => o.status === "pending_payment" || o.status === "draft").reduce((a, o) => a + orderTotal(o), 0);
@@ -24060,7 +24063,7 @@ function customerTotals(c) {
   const mine = key ? (state.orders || []).filter((o) => norm(o.customer || "") === key &&
     ["cancelled", "returned", "refunded"].indexOf(o.status) < 0) : [];
   if (!mine.length) return { orderCount: c.orderCount || 0, totalSpent: c.totalSpent || 0 };
-  const paid = mine.filter((o) => REVENUE_STATUSES.indexOf(o.status) >= 0);
+  const paid = mine.filter((o) => isPaidOrder(o));
   return { orderCount: mine.length, totalSpent: paid.reduce((a, o) => a + orderTotal(o), 0) };
 }
 function customerRowHTML(c) {
@@ -24871,7 +24874,7 @@ function drillListRow(o) {
 function channelModal(key) {
   const chs = CHANNEL_SRC[key] || [key];
   const rows = state.orders.filter((o) => chs.includes(o.channel)).slice().sort((a, b) => b.createdAt - a.createdAt);
-  const revRows = rows.filter((o) => REVENUE_STATUSES.includes(o.status));
+  const revRows = rows.filter((o) => isPaidOrder(o));
   const rev = revRows.reduce((a, o) => a + orderTotal(o), 0);
   const avg = revRows.length ? Math.round(rev / revRows.length) : 0;
   const aiN = rows.filter((o) => o.aiClosed).length;
@@ -24899,14 +24902,14 @@ function kpiModal(kind) {
   const todays = state.orders.filter((o) => sameDay(o.createdAt, ts()));
   let rows = todays, title = t("dash.kpi.orders"), sum = 0, showSum = false;
   if (kind === "revenue" || kind === "total") {
-    rows = (kind === "revenue" ? todays : state.orders).filter((o) => REVENUE_STATUSES.includes(o.status));
+    rows = (kind === "revenue" ? todays : state.orders).filter((o) => isPaidOrder(o));
     title = t(kind === "revenue" ? "dash.kpi.revenue" : "dash.balance");
     sum = rows.reduce((a, o) => a + orderTotal(o), 0);
     showSum = true;
   } else if (kind === "ai") {
     rows = todays.filter((o) => o.aiClosed);
     title = t("dash.kpi.ai");
-    sum = rows.filter((o) => REVENUE_STATUSES.includes(o.status)).reduce((a, o) => a + orderTotal(o), 0);
+    sum = rows.filter((o) => isPaidOrder(o)).reduce((a, o) => a + orderTotal(o), 0);
     showSum = true;
   } else if (kind === "pending") {
     rows = state.orders.filter((o) => ["draft", "pending_payment"].includes(o.status));
@@ -24967,7 +24970,7 @@ function customerModal(name) {
   const info = customerInfo(name);
   const orders = customerOrders(name);
   const conv = customerConv(name);
-  const paid = orders.filter((o) => REVENUE_STATUSES.includes(o.status));
+  const paid = orders.filter((o) => isPaidOrder(o));
   const spent = paid.reduce((a, o) => a + orderTotal(o), 0);
   const chans = [];
   orders.forEach((o) => { if (!chans.includes(o.channel)) chans.push(o.channel); });
@@ -33869,7 +33872,7 @@ function posSeedPoints(s) {
   rows.forEach((o) => names.push(o.customer));
   names.filter(Boolean).forEach((name) => {
     if (out[name] != null) return;
-    const total = rows.filter((o) => o.customer === name && REVENUE_STATUSES.indexOf(o.status) >= 0)
+    const total = rows.filter((o) => o.customer === name && isPaidOrder(o))
       .reduce((a, o) => a + posOrderTotalIn(s, o), 0);
     out[name] = Math.floor(total / POS_EARN_PER) * POS_EARN_POINTS;
   });
@@ -35041,7 +35044,7 @@ function posCustomerModal() {
 
 /* ================= Analitika: tezkor hisobot ================= */
 function reportRows() {
-  return state.orders.filter((o) => REVENUE_STATUSES.indexOf(o.status) >= 0)
+  return state.orders.filter((o) => isPaidOrder(o))
     .slice().sort((a, b) => b.createdAt - a.createdAt);
 }
 function reportDaily(days) {
@@ -35050,7 +35053,7 @@ function reportDaily(days) {
      dailyRows d bo'yicha o'sadi (d=0 — bugun), shu sabab birinchi `days` tasi olinib,
      eskidan yangiga qarab teskari aylantiriladi. */
   const rows = dailyRows().slice(0, days).reverse();
-  const posAll = state.orders.filter((o) => o.channel === "pos" && REVENUE_STATUSES.indexOf(o.status) >= 0);
+  const posAll = state.orders.filter((o) => o.channel === "pos" && isPaidOrder(o));
   return rows.map((r) => {
     const d = new Date(r.date);
     d.setHours(0, 0, 0, 0);
@@ -35204,7 +35207,7 @@ function productFunnel(p) {
   const live = !!(typeof SVX !== "undefined" && SVX.live && SVX.token);
   const seed = p.id + "|" + p.sku;
   const rows = state.orders.filter((o) => o.items.some((it) => it.pid === p.id));
-  const sold = rows.filter((o) => REVENUE_STATUSES.indexOf(o.status) >= 0);
+  const sold = rows.filter((o) => isPaidOrder(o));
   let units = 0, revenue = 0;
   sold.forEach((o) => o.items.forEach((it) => {
     if (it.pid !== p.id) return;
