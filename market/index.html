@@ -5078,13 +5078,15 @@ function bumpCartBadge(){
     setTimeout(() => el.classList.remove("bump"), 460);
   });
 }
-function flyToCart(fromEl, imgSrc){
-  if (!fromEl) return;
+function flyToCart(fromEl, imgSrc, rectOverride){
+  if (!fromEl && !rectOverride) return;
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || document.documentElement.classList.contains("no-anim")){ bumpCartBadge(); return; }
   const target = flyCartTarget();
   if (!target){ bumpCartBadge(); return; }
-  const a = fromEl.getBoundingClientRect();
+  /* savatga qo'shilgach «+» tugmasi stepperga almashadi — shuning uchun
+     bosishdan oldingi o'lcham tashqaridan beriladi */
+  const a = rectOverride || fromEl.getBoundingClientRect();
   const b = target.getBoundingClientRect();
   const size = Math.max(34, Math.min(54, a.width));
   const fly = document.createElement("div");
@@ -9103,12 +9105,11 @@ document.addEventListener("click", function(e){
     e.stopPropagation();
     const parts = addBtn.getAttribute("data-add").split("~");
     const p = findP(parts[0], parts[1]);
-    if (p && addToCart(p)){
-      // rasm kartadan olinadi; yo'q bo'lsa — mahsulotning o'z rasmi
-      const card = addBtn.closest(".pcard, .pc, .hcard, .grid > *, .hcar > *, .sprod");
-      const pic = (card && card.querySelector("img")) || null;
-      flyToCart(addBtn, (pic && pic.src) || (p && p.image) || "");
-    }
+    const startRect = addBtn.getBoundingClientRect();
+    const card = addBtn.closest(".pcard, .pc, .hcard, .grid > *, .hcar > *, .sprod");
+    const pic = (card && card.querySelector("img")) || null;
+    const imgSrc = (pic && pic.src) || (p && p.image) || "";
+    if (p && addToCart(p)) flyToCart(addBtn, imgSrc, startRect);
     return;
   }
   const aiAdd = el.closest("[data-aiadd]");
