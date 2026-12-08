@@ -4005,6 +4005,149 @@ html[data-theme="dark"] .mini-tag.pos{background:var(--accent-soft);color:var(--
   .pos-prod,.ana-col-bars i{transition:none}
 }
 
+/* ===== KASSA: kamera skaneri · tezkor to'lov · chek (2026-12-08, Macho #70573) ===== */
+/* ---- to'lov turi: Naqd / Karta / Qarz ---- */
+.pos-payseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-1);
+  padding:var(--space-1);border:1px solid var(--line);border-radius:12px;background:var(--surface-3)}
+.pos-payseg button{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);
+  height:34px;border:0;border-radius:9px;background:transparent;color:var(--ink-3);font-size:11.5px;font-weight:650;
+  cursor:pointer;transition:background .2s var(--ease-out),color .2s var(--ease-out)}
+.pos-payseg button svg{opacity:.72}
+.pos-payseg button:hover{color:var(--ink)}
+.pos-payseg button.on{background:var(--accent);color:var(--accent-ink);box-shadow:var(--sh-1)}
+.pos-payseg button.on svg{opacity:1}
+
+.pos-paidbox{margin-top:var(--space-2);display:flex;flex-direction:column;gap:var(--space-2)}
+.pos-paid-l{display:flex;align-items:center;gap:var(--space-2);height:42px;padding:0 var(--space-3);
+  border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.pos-paid-l:focus-within{border-color:var(--accent-line);box-shadow:var(--ring-accent)}
+.pos-paid-l span{font-size:10.5px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+.pos-paid-l .input{flex:1;min-width:0;border:0;background:transparent;text-align:right;font-size:14px;font-weight:700;color:var(--ink)}
+.pos-paid-l .input:focus{box-shadow:none}
+.pos-quick{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+.pos-qbtn{height:26px;padding:0 var(--space-2);border:1px solid var(--line);border-radius:7px;background:var(--surface-2);
+  color:var(--ink-2);font-size:10.5px;font-weight:700;cursor:pointer}
+.pos-qbtn:hover{border-color:var(--accent-line);color:var(--ink)}
+.pos-paid-foot{display:flex;justify-content:space-between;gap:var(--space-2);font-size:10.5px;color:var(--ink-3)}
+.pos-paid-foot b{color:var(--ink);font-weight:750}
+.pos-paid-foot .ok b{color:var(--accent)}
+
+.pos-debt{margin-top:var(--space-2);display:flex;flex-direction:column;gap:var(--space-2)}
+.pos-debt-f{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2)}
+.pos-debt-f .btn{grid-column:1 / -1;justify-self:start}
+.pos-debt-f .input{height:38px;font-size:12px}
+.pos-debt-cust{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2);
+  border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.pos-debt-row{display:flex;justify-content:space-between;align-items:center;padding:var(--space-2) var(--space-3);
+  border-radius:10px;background:var(--accent-soft);font-size:11px;color:var(--ink-2)}
+.pos-debt-row b{font-size:13px;font-weight:750;color:var(--ink)}
+.pos-debt.need .pos-debt-row b{color:var(--ink-3)}
+.pos-debt-hint{display:flex;gap:var(--space-1);margin:0;font-size:10px;color:var(--ink-3);line-height:1.35}
+.pos-debt-hint svg{flex:0 0 11px;margin-top:1px}
+.pos-cta.locked{opacity:.6}
+
+/* ---- skaner oynasi ---- */
+.modal.pos-scan-modal{max-width:820px}
+.pos-scan-b{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:var(--space-4);padding-top:0;overflow:auto}
+.pos-scan-stage{position:relative;border-radius:16px;overflow:hidden;background:#0F1115;aspect-ratio:4/3;display:grid;place-items:center}
+.pos-scan-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pos-scan-stage.off video{display:none}
+.pos-scan-frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76%;height:46%;
+  border-radius:12px;border:1.5px solid rgba(255,255,255,.55);box-shadow:0 0 0 9999px rgba(8,10,14,.34);pointer-events:none}
+.pos-scan-frame i{position:absolute;left:6%;right:6%;top:50%;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,#fff,transparent);box-shadow:0 0 12px rgba(255,255,255,.85);
+  animation:posScanLine 2.2s var(--ease-out) infinite}
+@keyframes posScanLine{0%{top:10%;opacity:.15}45%{top:90%;opacity:1}55%{top:90%;opacity:1}100%{top:10%;opacity:.15}}
+.pos-scan-badge{position:absolute;top:var(--space-2);left:var(--space-2);display:inline-flex;align-items:center;gap:4px;
+  height:22px;padding:0 var(--space-2);border-radius:7px;background:rgba(8,10,14,.62);color:#fff;font-size:10px;font-weight:700}
+.pos-scan-status{position:absolute;left:50%;bottom:var(--space-3);transform:translateX(-50%);
+  display:inline-flex;align-items:center;gap:6px;max-width:92%;padding:5px var(--space-3);border-radius:999px;
+  background:rgba(8,10,14,.7);color:#fff;font-size:10.5px;font-weight:650;white-space:nowrap}
+.pos-scan-status i{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#7CE0A0;box-shadow:0 0 0 3px rgba(124,224,160,.22)}
+.pos-scan-status.loading i{background:#F5C451;animation:posPulse 1.1s infinite}
+.pos-scan-status.error i{background:#F07B7B}
+.pos-scan-status.error{white-space:normal;text-align:left;border-radius:10px}
+@keyframes posPulse{0%,100%{opacity:1}50%{opacity:.35}}
+.pos-scan-stop{position:absolute;top:var(--space-2);right:var(--space-2);height:26px;padding:0 var(--space-2);
+  display:inline-flex;align-items:center;gap:4px;border:0;border-radius:7px;background:rgba(8,10,14,.62);
+  color:#fff;font-size:10.5px;font-weight:700;cursor:pointer}
+.pos-scan-side{display:flex;flex-direction:column;gap:var(--space-3);min-width:0}
+.pos-scan-last{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:var(--space-3)}
+.psl-empty{display:flex;align-items:center;gap:var(--space-2);color:var(--ink-3);font-size:11px}
+.psl-chip{display:flex;align-items:center;gap:var(--space-2)}
+.psl-ic{width:26px;height:26px;flex:0 0 26px;border-radius:8px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink)}
+.psl-t{min-width:0;flex:1}
+.psl-t b{display:block;font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.psl-t i{display:block;font-style:normal;font-size:10px;color:var(--ink-3)}
+.psl-q{font-size:11.5px;font-weight:750;color:var(--ink)}
+.psl-sub{margin-top:var(--space-2);padding-top:var(--space-2);border-top:1px dashed var(--line);font-size:10.5px;color:var(--ink-3)}
+.pos-scan-nf{border:1px solid var(--accent-line);border-radius:12px;padding:var(--space-3);background:var(--accent-soft)}
+.psn-h{display:flex;align-items:center;gap:var(--space-1);font-size:11.5px;color:var(--ink)}
+.pos-scan-nf p{margin:var(--space-1) 0 var(--space-2);font-size:10.5px;color:var(--ink-2);line-height:1.4}
+.pos-scan-manualbox{display:flex;flex-direction:column;gap:var(--space-2)}
+.pos-scan-actions{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.pos-scan-hint{margin:0;font-size:10px;color:var(--ink-3)}
+.pos-scan-f{flex-wrap:wrap;gap:var(--space-2)}
+.pos-scan-sum{font-size:11px;font-weight:700;color:var(--ink-2)}
+
+/* ---- chek ---- */
+.modal.pos-rcpt-modal{max-width:440px}
+.pos-rcpt-b{padding-top:0;display:flex;justify-content:center;min-width:0}
+.pr-paper{width:100%;min-width:0;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;
+  padding:var(--space-4) var(--space-4) var(--space-3);font-variant-numeric:tabular-nums}
+.pr-top{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding-bottom:var(--space-3);border-bottom:1px dashed var(--line)}
+.pr-logo{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;
+  font-weight:800;font-size:15px;margin-bottom:var(--space-1)}
+.pr-top b{font-size:14px;font-weight:750;color:var(--ink)}
+.pr-top em{font-style:normal;font-size:10px;color:var(--ink-3)}
+.pr-code{margin-top:4px;font-size:10px;letter-spacing:.06em;color:var(--ink-3)}
+.pr-meta{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2) var(--space-3);padding:var(--space-3) 0;border-bottom:1px dashed var(--line)}
+.pr-meta div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.pr-meta span{font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.pr-meta b{font-size:11.5px;font-weight:650;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr-lines{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-3) 0;border-bottom:1px dashed var(--line)}
+.pr-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px var(--space-2);align-items:baseline}
+.pr-l-main{min-width:0}
+.pr-l-main b{display:block;font-size:11.5px;font-weight:650;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr-l-main i{display:block;font-style:normal;font-size:9.5px;color:var(--ink-3)}
+.pr-l-num{font-size:9.5px;color:var(--ink-3);text-align:right}
+.pr-l-sum{grid-column:2;font-size:11.5px;font-weight:700;color:var(--ink);text-align:right}
+.pr-totals{display:flex;flex-direction:column;gap:3px;padding:var(--space-3) 0;border-bottom:1px dashed var(--line)}
+.pr-trow{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--ink-2)}
+.pr-trow b{font-size:11.5px;font-weight:700;color:var(--ink)}
+.pr-trow.disc b{color:var(--ink-2)}
+.pr-trow.total{margin-top:var(--space-1);padding-top:var(--space-2);border-top:1px solid var(--line);font-size:12px}
+.pr-trow.total b{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.pr-pay{display:flex;flex-direction:column;gap:4px;padding:var(--space-3) 0;border-bottom:1px dashed var(--line)}
+.pr-payrow{display:flex;justify-content:space-between;align-items:baseline;font-size:10.5px;color:var(--ink-3)}
+.pr-payrow b{font-size:11.5px;font-weight:700;color:var(--ink)}
+.pr-foot{display:flex;flex-direction:column;align-items:center;gap:var(--space-2);padding-top:var(--space-3);
+  font-size:10.5px;color:var(--ink-3);text-align:center}
+.pr-brand{font-size:9px;font-weight:800;letter-spacing:.22em;color:var(--ink-2)}
+.pos-rcpt-f{flex-wrap:wrap;gap:var(--space-2);justify-content:flex-end}
+.pos-rcpt-f .btn{flex:0 1 auto}
+@media (max-width:520px){
+  .pos-rcpt-f .btn{flex:1 1 100%;justify-content:center}
+  .pr-l-main b{white-space:normal}
+}
+#pos-print{display:none}
+@media print{
+  body.printing > *:not(#pos-print){display:none!important}
+  body.printing #pos-print{display:block;width:80mm;margin:0;padding:0}
+  #pos-print .pr-paper{border:0;border-radius:0;background:#fff;width:80mm;padding:4mm 2mm;color:#000}
+  #pos-print .pr-logo{background:#000;color:#fff}
+  @page{size:80mm auto;margin:0}
+}
+@media (max-width:820px){
+  .pos-scan-b{grid-template-columns:minmax(0,1fr);gap:var(--space-3)}
+  .pos-scan-stage{aspect-ratio:3/4;max-height:36vh}
+}
+@media (max-width:640px){
+  .pos-debt-f{grid-template-columns:1fr}
+  .pr-trow.total b{font-size:16px}
+  .pos-scan-f .btn{flex:1}
+}
+
 
 /* ===== YIG'ILADIGAN YON MENYU (RAIL) + MOBIL NAVIGATSIYA ===== */
 /* Faqat mavjud tokenlar: --surface*, --line*, --accent*, --ink*, 4px shkala.
@@ -8560,6 +8703,8 @@ const I18N = {
     "prod.intake.size": "O'lcham", "prod.intake.color": "Rang",
     "prod.intake.price": "Sotuv narxi (so'm)", "prod.intake.cost": "Tannarx (so'm)",
     "prod.intake.sku": "Mahsulot kodi (avtomatik)", "prod.intake.category": "Kategoriya",
+    "prod.barcode": "Shtrix-kod (EAN-13)", "prod.barcode_ph": "Qutidagi kodni yozing yoki skanerlang",
+    "prod.barcode_hint": "Kassa kamera bilan shu kodni o'qiydi — bir kod bir marta ishlatiladi",
     "prod.intake.submit": "Omborga qo'shish",
     "prod.intake.hint": "Variant mavjud bo'lsa qoldiqqa qo'shiladi, bo'lmasa yangi mahsulot yaratiladi.",
     "prod.intake.parsed_ok": "Matn tahlil qilindi — ma'lumotlarni tekshiring",
@@ -9992,6 +10137,8 @@ const I18N = {
     "prod.intake.size": "Size", "prod.intake.color": "Color",
     "prod.intake.price": "Sale price (UZS)", "prod.intake.cost": "Cost price (UZS)",
     "prod.intake.sku": "SKU (auto)", "prod.intake.category": "Category",
+    "prod.barcode": "Barcode (EAN-13)", "prod.barcode_ph": "Type or scan the code from the box",
+    "prod.barcode_hint": "The POS camera reads this code — one code per product",
     "prod.intake.submit": "Add to inventory",
     "prod.intake.hint": "If the variant exists the stock is increased, otherwise a new product is created.",
     "prod.intake.parsed_ok": "Text parsed — please check the values",
@@ -11421,6 +11568,8 @@ const I18N = {
     "prod.intake.size": "Размер", "prod.intake.color": "Цвет",
     "prod.intake.price": "Цена продажи (UZS)", "prod.intake.cost": "Закупка (UZS)",
     "prod.intake.sku": "SKU (авто)", "prod.intake.category": "Категория",
+    "prod.barcode": "Штрихкод (EAN-13)", "prod.barcode_ph": "Введите или сканируйте код с упаковки",
+    "prod.barcode_hint": "Камера кассы читает этот код — один код на товар",
     "prod.intake.submit": "Добавить на склад",
     "prod.intake.hint": "Если вариант есть — остаток увеличится, иначе создастся новый товар.",
     "prod.intake.parsed_ok": "Текст разобран — проверьте данные",
@@ -14962,7 +15111,7 @@ function svxMapOrder(o, skuIdx) {
     pickupNote: dlv === "pickup" ? { branch: state.business.name, address: o.delivery_address || "", when: "" } : null,
     courier: null,
     aiNote: "",
-    posPay: o.payment_method === "card" ? "card" : "cash"
+    posPay: o.payment_method === "card" ? "card" : o.payment_method === "debt" ? "debt" : "cash"
   };
 }
 
@@ -15836,8 +15985,8 @@ function svxOrderPayload(o) {
   return {
     items: items,
     customer: o.customer && o.customer !== t("pos.walkin") ? { name: o.customer, phone: o.customerPhone || null } : null,
-    payment_method: (o.payMethod === "card" ? "card" : "cash"),
-    payment_status: paid ? "paid" : "unpaid",
+    payment_method: (o.payMethod === "card" ? "card" : o.payMethod === "debt" ? "debt" : "cash"),
+    payment_status: (o.payMethod === "debt" ? "unpaid" : (o.paidNow ? "paid" : "unpaid")),
     delivery_method: SVX_DLV[o.deliveryType] || "courier",
     delivery_address: o.deliveryAddress || null,
     note: o.note || null,
@@ -15917,30 +16066,59 @@ async function svxPosCheckout() {
   if (!ui.posCart.length) return;
   const total = posTotal();
   const items = ui.posCart.map((l) => ({ vid: l.vid, qty: l.qty }));
+  /* chek uchun mahsulot nomi va narxi savat bo'shashdan oldin saqlanadi */
+  const receiptItems = ui.posCart.map((l) => {
+    const p = productById(l.pid);
+    const f = variantById(l.vid);
+    return {
+      name: p ? p.name : "",
+      variant: f ? variantLabel(f.variant) : "",
+      qty: l.qty,
+      price: p ? p.price : 0
+    };
+  });
+  const pay = ui.posPay === "card" ? "card" : ui.posPay === "debt" ? "debt" : "cash";
+  const debt = pay === "debt" ? posDebtContact() : null;
+  const customer = ui.posCustomer || (debt && debt.name ? debt.name : null);
+  const paid = pay === "debt" ? 0 : posPaidNum();
+  const change = pay === "debt" ? 0 : Math.max(0, paid - total);
+  /* chekdagi izoh: qaytim va qarz kimga — serverda ham qoladi */
+  const noteBits = [t("pos.rcpt.live_note")];
+  if (pay !== "debt" && change) noteBits.push(t("pos.rcpt.change") + ": " + fmtMoney(change));
+  if (debt) noteBits.push(t("pos.rcpt.debt") + ": " + (debt.name || "") + (debt.phone ? " · " + debt.phone : ""));
   try {
     const created = await apiFetch(API_V1 + "/orders", {
       method: "POST",
       body: {
         items: items.map((it) => ({ variant_id: svxVidToApi(it.vid), qty: it.qty })).filter((x) => x.variant_id),
-        customer: ui.posCustomer ? { name: ui.posCustomer } : null,
-        payment_method: ui.posPay === "card" ? "card" : "cash",
-        payment_status: "paid",
+        customer: customer ? { name: customer, phone: (debt && debt.phone) || null } : null,
+        payment_method: pay,
+        payment_status: pay === "debt" ? "unpaid" : "paid",
         delivery_method: "pickup",
         source: "pos",
-        note: t("pos.live_note")
+        note: noteBits.join(" · "),
+        discount_amount: posDiscount()
       }
     });
-    try { await svxAdvance(created.order_code, "delivered", true); } catch (e2) { /* holat zanjiri bo'lmasa ham sotuv saqlangan */ }
+    /* to'landi belgisi faqat pul tushgan sotuvda qo'yiladi — qarz «unpaid» qoladi */
+    try { await svxAdvance(created.order_code, "delivered", pay !== "debt"); } catch (e2) { /* holat zanjiri bo'lmasa ham sotuv saqlangan */ }
     ui.posLast = {
       id: "svxo_" + created.order_code, num: created.order_code,
-      total: Number(created.total_amount) || total, pay: ui.posPay,
-      points: 0, spent: 0, customer: ui.posCustomer, pointsAfter: 0
+      total: Number(created.total_amount) || total, pay: pay,
+      paid: paid, change: change, debt: debt, items: receiptItems,
+      subtotal: posSubtotal(), discountSpent: posDiscount(),
+      points: 0, spent: 0, customer: customer, at: ts(),
+      live: true, api_code: created.order_code, pointsAfter: 0
     };
     ui.posCart = [];
     ui.posRedeem = false;
     ui.posCustomer = null;
+    ui.posPaid = "";
+    ui.posDebtName = "";
+    ui.posDebtPhone = "";
     await svxLoadData({ render: true });
     toast(t("pos.done") + " · " + created.order_code + " · " + fmtMoney(total), "", true);
+    openModal(posReceiptModal());
   } catch (e) {
     svxErrorToast(e);
     await svxLoadData({ render: true, silent: true });
@@ -17436,6 +17614,7 @@ const P = {
   ai: '<path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/><path d="M5 15l.7 1.6 1.6.7-1.6.7L5 19.6l-.7-1.6L2.7 17.3l1.6-.7z"/>',
   connectors: '<path d="M9 2v6"/><path d="M15 2v6"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v5"/>',
   settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13.5" r="3.6"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   bell: '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
@@ -18306,7 +18485,7 @@ function createOrder(o) {
       customer: tmp.customer, customerPhone: o.customerPhone || "", channel: tmp.channel,
       items: tmp.items, delivery: tmp.delivery, discount: tmp.discount,
       paidNow: o.status === "paid" || (o.payment && o.payment.status === "paid"),
-      payMethod: o.payment && o.payment.provider === "card" ? "card" : "cash",
+      payMethod: o.payment && o.payment.provider === "card" ? "card" : o.payment && o.payment.provider === "debt" ? "debt" : "cash",
       deliveryType: dlv, deliveryAddress: tmp.deliveryAddress, note: o.note || "",
       wantStatus: o.status || "draft"
     });
@@ -22086,6 +22265,7 @@ function emptyDraft() {
     id: null, name: "", sku: "", cat: cat, price: "", cost: "", desc: "",
     photo: "", photos: [], niche: businessNiche(), nameEdited: false,
     attrs: {}, free: [], variants: [{ id: "", color: "black", size: "", on_hand: 0, low: 3 }],
+    barcode: "",
     vm: { colors: ["black"], sizes: cb.sizes.slice(0, 3), qty: {}, low: 3 },
     phone: { brand: "iphone", model: "iPhone 15", type: "Asl o'zi", storage: "256GB", colors: ["ip15_pink"], qty: {} }
   };
@@ -22097,7 +22277,8 @@ function draftFromProduct(p) {
     desc: p.desc || "", photo: p.photo, photos: productPhotos(p), niche: productNiche(p), nameEdited: true,
     attrs: clone(p.attrs || {}),
     free: clone(p.free || []),
-    variants: p.variants.map((v) => ({ id: v.id, color: v.color, size: v.size, on_hand: v.on_hand, low: v.low || 3, dp: v.dp || 0 }))
+    variants: p.variants.map((v) => ({ id: v.id, color: v.color, size: v.size, on_hand: v.on_hand, low: v.low || 3, dp: v.dp || 0 })),
+    barcode: (p.variants && p.variants[0] && p.variants[0].barcode) || ""
   };
   const kind = catBuilder(d.cat).kind;
   if (kind === "matrix") d.vm = vmFromVariants(d);
@@ -22116,6 +22297,7 @@ function syncProdDraft() {
   const val = (id) => { const el = document.getElementById(id); return el ? el.value : null; };
   if (val("pf-name") != null) d.name = val("pf-name");
   if (val("pf-sku") != null) d.sku = val("pf-sku");
+  if (val("pf-barcode") != null) d.barcode = String(val("pf-barcode") || "").trim();
   if (val("pf-cat") != null) d.cat = val("pf-cat");
   if (val("pf-price") != null) d.price = val("pf-price");
   if (val("pf-cost") != null) d.cost = val("pf-cost");
@@ -22208,7 +22390,11 @@ function productModal(pid) {
       "</div>" +
       '<div class="form-grid">' +
         '<label class="field"><span>' + esc(t("prod.intake.sku")) + '</span><input class="input mono" id="pf-sku" value="' + esc(d.sku) + '" placeholder="auto"></label>' +
+        '<label class="field"><span>' + esc(t("prod.barcode")) + '</span><input class="input mono" id="pf-barcode" value="' + esc(d.barcode || "") + '" inputmode="numeric" autocomplete="off" placeholder="' + esc(t("prod.barcode_ph")) + '"></label>' +
+      "</div>" +
+      '<div class="form-grid">' +
         '<label class="field"><span>' + esc(t("prod.niche")) + '</span><select class="select" id="pf-niche">' + nicheOpts + "</select></label>" +
+        '<label class="field"><span>&nbsp;</span><span class="tiny muted">' + esc(t("prod.barcode_hint")) + "</span></label>" +
       "</div>" +
       '<label class="field"><span>' + esc(t("prod.desc")) + '</span><textarea class="input pf-desc" id="pf-desc" rows="2" placeholder="' + esc(t("prod.desc_ph")) + '">' + esc(d.desc) + "</textarea></label>" +
       '<div id="pf-builder">' + prodBuilderHTML(d) + "</div>" +
@@ -22336,11 +22522,21 @@ function saveProductDraft() {
       stock_qty: parseInt(v.on_hand, 10) || 0,
       attributes: { color: v.color || "", size: String(v.size || "") }
     }));
+    const barcodeIn = String(d.barcode || "").trim();
+    if (barcodeIn && liveVars.length) liveVars[0].barcode = barcodeIn;
     if (d.id) {
       const cur = productById(d.id);
       if (!cur || !cur.api_id) { closeModal(); return; }
       const patch = { name: name, price: price, cost: cost, description: String(d.desc || "").trim(), category: d.cat };
       if (imgs.length) patch.images = imgs;
+      /* shtrix-kod o'zgargan bo'lsa — birinchi variantga yoziladi (server 409 bilan dublikatni to'sadi) */
+      const firstVariant = cur.variants && cur.variants[0];
+      if (firstVariant && svxVidOf(firstVariant) != null) {
+        const barcodeIn = String(d.barcode || "").trim();
+        if (barcodeIn !== String(firstVariant.barcode || "")) {
+          patch.variants = [{ id: svxVidOf(firstVariant), barcode: barcodeIn || null }];
+        }
+      }
       const adjust = [];
       const missing = [];
       liveVars.forEach((v) => {
@@ -22395,6 +22591,8 @@ function saveProductDraft() {
       };
     });
     const after = p.variants.reduce((a, v) => a + v.on_hand, 0);
+    /* shtrix-kod: kassadagi kamera skaneri shu kodni topadi (birinchi variantga yoziladi) */
+    if (p.variants[0]) p.variants[0].barcode = String(d.barcode || "").trim();
     if (after !== before) {
       pushMove(after > before ? "in" : "adjust", p.variants[0].id, Math.abs(after - before), t("prod.edit") + " · " + p.sku);
     }
@@ -22414,7 +22612,8 @@ function saveProductDraft() {
     photos: (d.photos || []).slice(0, MAX_PHOTOS),
     kw: norm(name).split(" ").filter((x) => x.length > 2),
     niche: d.niche, attrs: attrs, free: free,
-    variants: vars.map((v, i) => ({ id: id + "v" + (i + 1), color: v.color, size: v.size, on_hand: v.on_hand, low: v.low, dp: v.dp }))
+    variants: vars.map((v, i) => ({ id: id + "v" + (i + 1), color: v.color, size: v.size, on_hand: v.on_hand, low: v.low, dp: v.dp,
+      barcode: i === 0 ? String(d.barcode || "").trim() : "" }))
   };
   state.products.unshift(prod);
   pushMove("create", prod.variants[0].id, prod.variants[0].on_hand, prod.sku);
@@ -25944,6 +26143,8 @@ function refreshModal(html) {
   if (typeof bindChartTips === "function") bindChartTips();
 }
 function closeModal() {
+  /* kamera skaneri ochiq bo'lsa — oqim albatta to'xtatiladi (kamera chirog'i yonib qolmasin) */
+  if (ui.posScan && !ui.posScan.stop) { try { posScanRelease(); } catch (e) {} }
   /* ovozli rejim ochiq bo'lsa — mikrofon va ulanish ham yopiladi (#44395) */
   if (typeof voiceLeave === "function") { try { voiceLeave(); } catch (e) {} }
   ui.modal = null;
@@ -26119,7 +26320,7 @@ function orderModal(id) {
               ? '<button type="button" class="btn btn-soft btn-sm" data-act="hc_fast_pay" data-order="' + esc(o.api_code) + '">' + icon("card", 12) + esc(t("hc.pay_order")) + "</button>"
               : '<button type="button" class="btn btn-soft btn-sm" data-act="order_pay_demo" data-id="' + o.id + '">' + icon("zap", 12) + esc(t("ord.pay_demo")) + "</button>")
           : "") + "</div></div>" +
-        '<div class="stat-line"><span class="muted">' + esc(t("c.provider")) + "</span><b>" + esc(o.channel === "pos" ? t((o.posPay || "cash") === "card" ? "pos.pay.card" : "pos.pay.cash") : (o.payment.provider ? capitalize(o.payment.provider) : "—")) + "</b></div>" +
+        '<div class="stat-line"><span class="muted">' + esc(t("c.provider")) + "</span><b>" + esc(o.channel === "pos" ? posPayLabel(o.posPay || "cash") : (o.payment.provider ? capitalize(o.payment.provider) : "—")) + "</b></div>" +
         (payRec ? '<div class="stat-line"><span class="muted">' + esc(t("pay.col.id")) + "</span><span class=\"mono tiny\">" + esc(payRec.txn) + "</span></div>" : "") +
         "</div></div>" +
       orderReceiptBlock(o) +
@@ -32195,7 +32396,17 @@ const I18N_POS = {
     "ch.pos": "Kassa (Oflayn)",
     "pos.kicker": "Oflayn rejim · Kassa №1", "pos.cashier": "Kassir",
     "pos.search_ph": "Mahsulot nomi yoki kodi bo'yicha qidirish", "pos.code_ph": "Shtrix-kod / mahsulot kodi",
-    "pos.scan": "Skanerlash", "pos.scan_tip": "Demo: ombordagi mahsulotning shtrix-kodi skanerlanadi",
+    "pos.scan": "Skanerlash", "pos.scan_tip": "Kamera bilan haqiqiy shtrix-kodni skanerlash",
+    "pos.scan_title": "Shtrix-kod skaneri", "pos.scan_sub": "Mahsulot qutisidagi kodni kameraga tuting — savatga darhol tushadi",
+    "pos.scan_live": "Jonli kamera", "pos.scan_starting": "Kamera ochilmoqda…", "pos.scan_ready": "Kodni ramka ichiga tuting",
+    "pos.scan_stop": "To'xtatish", "pos.scan_manual": "Kodni qo'lda kiritish", "pos.scan_manual_ph": "EAN-13 / SKU / nom",
+    "pos.scan_file": "Rasmdan o'qish", "pos.scan_file_err": "Rasmda shtrix-kod topilmadi",
+    "pos.scan_denied": "Kamera ochilmadi — brauzerda ruxsat bering yoki kodni qo'lda kiriting",
+    "pos.scan_last": "Oxirgi skan", "pos.scan_none": "Hali hech narsa skanerlanmadi",
+    "pos.scan_added": "{{name}} · savatda {{n}} dona", "pos.scan_total": "Savatda {{n}} dona · {{sum}}",
+    "pos.scan_notfound_h": "Topilmadi: {{code}}", "pos.scan_notfound_d": "Bu kod do'kon mahsulotlarida yo'q. Tez qo'shish bilan mahsulot yaratib, kodni biriktiring.",
+    "pos.scan_add": "Tez qo'shish", "pos.scan_badge": "Kamera", "pos.scan_close": "Skanerni yopish",
+    "pos.scan_hint": "Shtrix-kod, SKU yoki mahsulot nomi — Enter bilan qo'shiladi",
     "pos.scanning": "Skanerlanmoqda...",
     "pos.found": "Skanerlandi: {{code}} · {{name}}", "pos.not_found": "Shtrix-kod topilmadi: {{code}}",
     "pos.no_stock": "{{name}} — qoldiqda yo'q", "pos.max_qty": "{{name}} — faqat {{n}} dona qoldi",
@@ -32205,10 +32416,22 @@ const I18N_POS = {
     "pos.customer": "Mijoz", "pos.customer_pick": "Mijoz tanlash", "pos.customer_none": "Mehmon mijoz",
     "pos.walkin": "Mehmon mijoz", "pos.customer_ph": "Telefon yoki @handle", "pos.customer_empty": "Mijoz topilmadi",
     "pos.customer_clear": "Mijozni olib tashlash",
-    "pos.points": "Ballar", "pos.points_unit": "ball", "pos.points_hint": "Har {{sum}} so'mga {{n}} ball · chegirma chekning 50% igacha",
+    "pos.points": "Ballar", "pos.points_unit": "ball", "pos.points_hint": "Har {{sum}}ga {{n}} ball · chegirma chekning 50% igacha",
     "pos.points_earn": "Bu xaridda +{{n}} ball", "pos.use_points": "Ball bilan to'lash (−{{sum}})",
     "pos.points_used": "{{n}} ball ishlatildi",
-    "pos.pay": "To'lov turi", "pos.pay.cash": "Naqd", "pos.pay.card": "Karta",
+    "pos.pay": "To'lov turi", "pos.pay.cash": "Naqd", "pos.pay.card": "Karta", "pos.pay.debt": "Qarz",
+    "pos.paid": "To'langan summa", "pos.change": "Qaytim", "pos.debt_due": "Qarzga qoldi", "pos.pay.quick": "Tezkor summa",
+    "pos.debt_need": "Qarz uchun mijozni tanlang yoki ism va telefonni kiriting",
+    "pos.debt_who": "Qarz kimga", "pos.debt_name_ph": "Mijoz ismi", "pos.debt_phone_ph": "Telefon raqami",
+    "pos.debt_hint": "Qarz shu mijozga yoziladi — buyurtmalarda «Qarz» holatida turadi",
+    "pos.rcpt.title": "Chek", "pos.rcpt.sale": "Sotuv", "pos.rcpt.date": "Sana", "pos.rcpt.seller": "Sotuvchi",
+    "pos.rcpt.customer": "Mijoz", "pos.rcpt.guest": "Mehmon", "pos.rcpt.items": "Mahsulotlar",
+    "pos.rcpt.subtotal": "Oraliq jami", "pos.rcpt.total": "To'lanadi", "pos.rcpt.paid": "To'landi",
+    "pos.rcpt.change": "Qaytim", "pos.rcpt.debt": "Qarz", "pos.rcpt.piece": "dona",
+    "pos.rcpt.print": "Chop etish", "pos.rcpt.send": "Telegramga yuborish",
+    "pos.rcpt.sent": "Chek Telegramga yuborildi", "pos.rcpt.send_fail": "Telegramga yuborilmadi — bot bog'langanini tekshiring",
+    "pos.rcpt.send_demo": "Demo rejim: chek faqat ekranda qoldi", "pos.rcpt.thanks": "Xaridingiz uchun rahmat!",
+    "pos.rcpt.close": "Yopish", "pos.rcpt.live_note": "Kassa sotuvi",
     "pos.checkout": "Sotuvni yakunlash", "pos.done": "Sotuv yakunlandi", "pos.new_sale": "Yangi savdo",
     "pos.mini_cart": "Savat: {{n}} ta", "pos.mini_go": "Savatni ochish",
     "pos.receipt": "Chek", "pos.open_order": "Buyurtmada ochish", "pos.clear": "Tozalash",
@@ -32244,7 +32467,17 @@ const I18N_POS = {
     "ch.pos": "POS (offline)",
     "pos.kicker": "Offline mode · Register #1", "pos.cashier": "Cashier",
     "pos.search_ph": "Product name or SKU...", "pos.code_ph": "Barcode / SKU",
-    "pos.scan": "Scan", "pos.scan_tip": "Demo: scans the barcode of an in-stock product",
+    "pos.scan": "Scan", "pos.scan_tip": "Scan a real barcode with the camera",
+    "pos.scan_title": "Barcode scanner", "pos.scan_sub": "Point the camera at the code on the product — it lands in the cart",
+    "pos.scan_live": "Live camera", "pos.scan_starting": "Opening the camera…", "pos.scan_ready": "Hold the code inside the frame",
+    "pos.scan_stop": "Stop", "pos.scan_manual": "Enter the code", "pos.scan_manual_ph": "EAN-13 / SKU / name",
+    "pos.scan_file": "Read from a photo", "pos.scan_file_err": "No barcode found in the photo",
+    "pos.scan_denied": "The camera did not open — allow it in the browser or type the code",
+    "pos.scan_last": "Last scan", "pos.scan_none": "Nothing scanned yet",
+    "pos.scan_added": "{{name}} · {{n}} in the cart", "pos.scan_total": "Cart: {{n}} items · {{sum}}",
+    "pos.scan_notfound_h": "Not found: {{code}}", "pos.scan_notfound_d": "This code is not in the catalog. Quick add creates the product with the code attached.",
+    "pos.scan_add": "Quick add", "pos.scan_badge": "Camera", "pos.scan_close": "Close the scanner",
+    "pos.scan_hint": "Barcode, SKU or product name — Enter adds it",
     "pos.scanning": "Scanning...",
     "pos.found": "Scanned: {{code}} · {{name}}", "pos.not_found": "Barcode not found: {{code}}",
     "pos.no_stock": "{{name}} — out of stock", "pos.max_qty": "{{name}} — only {{n}} left",
@@ -32257,7 +32490,19 @@ const I18N_POS = {
     "pos.points": "Points", "pos.points_unit": "pts", "pos.points_hint": "{{n}} points per {{sum}} · up to 50% of the receipt",
     "pos.points_earn": "+{{n}} points on this sale", "pos.use_points": "Pay with points (−{{sum}})",
     "pos.points_used": "{{n}} points used",
-    "pos.pay": "Payment type", "pos.pay.cash": "Cash", "pos.pay.card": "Card",
+    "pos.pay": "Payment type", "pos.pay.cash": "Cash", "pos.pay.card": "Card", "pos.pay.debt": "Debt",
+    "pos.paid": "Amount received", "pos.change": "Change", "pos.debt_due": "Left as debt", "pos.pay.quick": "Quick amount",
+    "pos.debt_need": "Choose a customer or type name and phone for the debt",
+    "pos.debt_who": "Debt for", "pos.debt_name_ph": "Customer name", "pos.debt_phone_ph": "Phone number",
+    "pos.debt_hint": "The debt is attached to this customer and stays as a Debt order",
+    "pos.rcpt.title": "Receipt", "pos.rcpt.sale": "Sale", "pos.rcpt.date": "Date", "pos.rcpt.seller": "Cashier",
+    "pos.rcpt.customer": "Customer", "pos.rcpt.guest": "Walk-in", "pos.rcpt.items": "Items",
+    "pos.rcpt.subtotal": "Subtotal", "pos.rcpt.total": "To pay", "pos.rcpt.paid": "Paid",
+    "pos.rcpt.change": "Change", "pos.rcpt.debt": "Debt", "pos.rcpt.piece": "pcs",
+    "pos.rcpt.print": "Print", "pos.rcpt.send": "Send to Telegram",
+    "pos.rcpt.sent": "Receipt sent to Telegram", "pos.rcpt.send_fail": "Not sent — check that the bot is linked",
+    "pos.rcpt.send_demo": "Demo mode: the receipt stayed on screen", "pos.rcpt.thanks": "Thank you for your purchase!",
+    "pos.rcpt.close": "Close", "pos.rcpt.live_note": "POS sale",
     "pos.checkout": "Complete sale", "pos.done": "Sale completed", "pos.new_sale": "New sale",
     "pos.mini_cart": "Cart: {{n}}", "pos.mini_go": "Open the cart",
     "pos.receipt": "Receipt", "pos.open_order": "Open in orders", "pos.clear": "Clear",
@@ -32293,7 +32538,17 @@ const I18N_POS = {
     "ch.pos": "Касса (офлайн)",
     "pos.kicker": "Офлайн-режим · Касса №1", "pos.cashier": "Кассир",
     "pos.search_ph": "Название товара или SKU...", "pos.code_ph": "Штрихкод / SKU",
-    "pos.scan": "Сканировать", "pos.scan_tip": "Демо: сканируется штрихкод товара в наличии",
+    "pos.scan": "Сканировать", "pos.scan_tip": "Сканировать настоящий штрихкод камерой",
+    "pos.scan_title": "Сканер штрихкода", "pos.scan_sub": "Наведите камеру на код на упаковке — товар сразу попадёт в корзину",
+    "pos.scan_live": "Живая камера", "pos.scan_starting": "Камера открывается…", "pos.scan_ready": "Держите код в рамке",
+    "pos.scan_stop": "Остановить", "pos.scan_manual": "Ввести код", "pos.scan_manual_ph": "EAN-13 / SKU / название",
+    "pos.scan_file": "Из фото", "pos.scan_file_err": "На фото штрихкод не найден",
+    "pos.scan_denied": "Камера не открылась — разрешите её в браузере или введите код",
+    "pos.scan_last": "Последний скан", "pos.scan_none": "Ещё ничего не сканировано",
+    "pos.scan_added": "{{name}} · в корзине {{n}} шт.", "pos.scan_total": "В корзине {{n}} шт. · {{sum}}",
+    "pos.scan_notfound_h": "Не найдено: {{code}}", "pos.scan_notfound_d": "Этого кода нет в каталоге. Быстрое добавление создаст товар и прикрепит код.",
+    "pos.scan_add": "Быстро добавить", "pos.scan_badge": "Камера", "pos.scan_close": "Закрыть сканер",
+    "pos.scan_hint": "Штрихкод, SKU или название — Enter добавит",
     "pos.scanning": "Сканирование...",
     "pos.found": "Отсканировано: {{code}} · {{name}}", "pos.not_found": "Штрихкод не найден: {{code}}",
     "pos.no_stock": "{{name}} — нет в наличии", "pos.max_qty": "{{name}} — осталось только {{n}} шт.",
@@ -32306,7 +32561,19 @@ const I18N_POS = {
     "pos.points": "Баллы", "pos.points_unit": "балл", "pos.points_hint": "{{n}} баллов за {{sum}} · скидка до 50% чека",
     "pos.points_earn": "+{{n}} баллов за покупку", "pos.use_points": "Оплатить баллами (−{{sum}})",
     "pos.points_used": "Использовано {{n}} баллов",
-    "pos.pay": "Способ оплаты", "pos.pay.cash": "Наличные", "pos.pay.card": "Карта",
+    "pos.pay": "Способ оплаты", "pos.pay.cash": "Наличные", "pos.pay.card": "Карта", "pos.pay.debt": "Долг",
+    "pos.paid": "Получено", "pos.change": "Сдача", "pos.debt_due": "В долг", "pos.pay.quick": "Быстрая сумма",
+    "pos.debt_need": "Выберите клиента или введите имя и телефон для долга",
+    "pos.debt_who": "Долг кому", "pos.debt_name_ph": "Имя клиента", "pos.debt_phone_ph": "Номер телефона",
+    "pos.debt_hint": "Долг записывается на клиента и остаётся заказом «Долг»",
+    "pos.rcpt.title": "Чек", "pos.rcpt.sale": "Продажа", "pos.rcpt.date": "Дата", "pos.rcpt.seller": "Кассир",
+    "pos.rcpt.customer": "Клиент", "pos.rcpt.guest": "Гость", "pos.rcpt.items": "Товары",
+    "pos.rcpt.subtotal": "Промежуточный итог", "pos.rcpt.total": "К оплате", "pos.rcpt.paid": "Оплачено",
+    "pos.rcpt.change": "Сдача", "pos.rcpt.debt": "Долг", "pos.rcpt.piece": "шт.",
+    "pos.rcpt.print": "Печать", "pos.rcpt.send": "Отправить в Telegram",
+    "pos.rcpt.sent": "Чек отправлен в Telegram", "pos.rcpt.send_fail": "Не отправлено — проверьте привязку бота",
+    "pos.rcpt.send_demo": "Демо-режим: чек остался на экране", "pos.rcpt.thanks": "Спасибо за покупку!",
+    "pos.rcpt.close": "Закрыть", "pos.rcpt.live_note": "Продажа в кассе",
     "pos.checkout": "Завершить продажу", "pos.done": "Продажа завершена", "pos.new_sale": "Новая продажа",
     "pos.mini_cart": "Корзина: {{n}}", "pos.mini_go": "Открыть корзину",
     "pos.receipt": "Чек", "pos.open_order": "Открыть в заказах", "pos.clear": "Очистить",
@@ -32346,6 +32613,11 @@ ui.posCat = "all";
 ui.posRedeem = false;
 ui.posLast = null;
 ui.posCustQuery = "";
+/* 2026-12-08 (Macho #70573): tezkor to'lov va kamera skaneri holati */
+ui.posPaid = "";          /* kassir kiritgan to'langan summa (matn) */
+ui.posDebtName = "";       /* qarz — mijoz ismi (ro'yxatda bo'lmasa) */
+ui.posDebtPhone = "";      /* qarz — telefon raqami */
+ui.posScan = null;         /* ochiq skaner: {stream, stop, last, lastAt, found} */
 
 const POS_EARN_PER = 10000;   /* har 10 000 so'mga ... */
 const POS_EARN_POINTS = 100;  /* ... 100 ball */
@@ -32362,17 +32634,40 @@ function posVariantBarcode(p, v) {
 function posProductBarcodes(p) {
   return (p.variants || []).map((v) => posVariantBarcode(p, v));
 }
-/* Kod bo'yicha topish: shtrix-kod → SKU (mahsulot yoki variant) → mahsulot nomi */
+/* Kod bo'yicha topish: haqiqiy shtrix-kod (EAN-13/8, UPC-A, Code-128) → avtomatik kod → SKU → nom */
+function posCodeDigits(raw) { return String(raw || "").replace(/[^0-9]/g, ""); }
+/* BarcodeDetector/UPC va EAN bir xil tovarni beradi: 13 xonali kodning boshidagi 0 tashlanadi */
+function posBarcodeMatch(stored, code) {
+  const a = String(stored || "").trim();
+  const b = String(code || "").trim();
+  if (!a || !b) return false;
+  if (a === b || a.toUpperCase() === b.toUpperCase()) return true;
+  const da = posCodeDigits(a);
+  const db = posCodeDigits(b);
+  if (!da || !db) return false;
+  if (da === db) return true;
+  if (da.length === 13 && da.charAt(0) === "0" && da.slice(1) === db) return true;
+  if (db.length === 13 && db.charAt(0) === "0" && db.slice(1) === da) return true;
+  return false;
+}
 function posFindByCode(raw) {
   const code = String(raw || "").trim();
   if (!code) return null;
-  const digits = code.replace(/[^0-9]/g, "");
+  /* 1) egasi kiritgan haqiqiy shtrix-kod — qutidagi EAN */
+  for (const p of state.products) {
+    for (const v of p.variants || []) {
+      if (v.barcode && posBarcodeMatch(v.barcode, code)) return { product: p, variant: v };
+    }
+  }
+  /* 2) avtomatik kod (eski ma'lumot buzilmasin) */
+  const digits = posCodeDigits(code);
   for (const p of state.products) {
     for (const v of p.variants || []) {
       const bar = posVariantBarcode(p, v);
-      if (digits && (bar === digits || bar.indexOf(digits) === 0)) return { product: p, variant: v };
+      if (digits && bar === digits) return { product: p, variant: v };
     }
   }
+  /* 3) SKU (mahsulot yoki variant) */
   const up = code.toUpperCase();
   for (const p of state.products) {
     if (String(p.sku || "").toUpperCase() === up) {
@@ -32499,10 +32794,14 @@ function posAddByCode(raw) {
   if (!hit) { toast(t("pos.not_found", { code: code }), "err", true); return false; }
   const ok = posAdd(hit.product.id, hit.variant.id, 1);
   if (ok) {
-    toast(t("pos.found", { code: posVariantBarcode(hit.product, hit.variant), name: hit.product.name }));
+    toast(t("pos.found", { code: posCodeLabel(hit.product, hit.variant), name: hit.product.name }));
     render();
   }
   return ok;
+}
+/* Katalogda ko'rsatiladigan kod: haqiqiy shtrix-kod bo'lsa — o'sha, aks holda avtomatik */
+function posCodeLabel(p, v) {
+  return (v && v.barcode) ? String(v.barcode) : posVariantBarcode(p, v);
 }
 function posDec(vid) {
   const line = posLineOf(vid);
@@ -32511,32 +32810,480 @@ function posDec(vid) {
   if (line.qty <= 0) ui.posCart = ui.posCart.filter((l) => l.vid !== vid);
   render();
 }
-/* demo skaner: omborda bor, savatda hali yo'q mahsulotning shtrix-kodi */
-function posScanDemo() {
-  const candidates = [];
-  state.products.forEach((p) => p.variants.forEach((v) => {
-    if (v.on_hand - reservedFor(v.id) > 0 && !posLineOf(v.id)) candidates.push({ p: p, v: v });
-  }));
-  const pool = candidates.length ? candidates
-    : state.products.reduce((a, p) => a.concat(p.variants.map((v) => ({ p: p, v: v }))), []);
-  if (!pool.length) return;
-  const pick = pool[Math.floor(Math.random() * pool.length)];
-  const code = posVariantBarcode(pick.p, pick.v);
-  posAdd(pick.p.id, pick.v.id, 1);
-  render();
-  /* skaner maydoni yangi render'da qayta yaratiladi — kod va yorug'lik shundan keyin qo'yiladi */
-  const input = document.getElementById("pos-code");
-  if (input) {
-    input.value = code;
-    input.classList.add("scanning");
-    setTimeout(() => { const el = document.getElementById("pos-code"); if (el) el.classList.remove("scanning"); }, 760);
+/* ================= tezkor to'lov: Naqd / Karta / Qarz =================
+   2026-12-08 (Macho #70573): Hisora kassasidagi kabi — to'lov turi savat ostida,
+   kassir summa termaydi (10% / 50% / 100% va dumaloq summalar), qaytim o'zi
+   hisoblanadi; Qarz tanlansa mijoz (yoki ism + telefon) majburiy. */
+function posPaidNum() {
+  const raw = String(ui.posPaid == null ? "" : ui.posPaid).replace(/[^0-9]/g, "");
+  if (!raw) return posTotal();
+  return parseInt(raw, 10) || 0;
+}
+function posChangeNum() { return Math.max(0, posPaidNum() - posTotal()); }
+/* yozayotganda faqat qaytim qatori yangilanadi — savat qayta chizilmaydi */
+function posPaidRepaint() {
+  const box = document.querySelector(".pos-paid-foot");
+  if (!box) return;
+  box.innerHTML = '<span>' + esc(t("pos.paid")) + ': <b>' + fmtMoney(posPaidNum()) + '</b></span>' +
+    (posChangeNum() ? '<span class="ok">' + esc(t("pos.change")) + ': <b>' + fmtMoney(posChangeNum()) + '</b></span>' : '');
+}
+function posDebtRepaint() {
+  const box = document.querySelector(".pos-debt");
+  if (box) box.classList.toggle("need", !posDebtReady());
+  const cta = document.querySelector(".pos-cta");
+  if (cta) cta.classList.toggle("locked", !posDebtReady());
+}
+function posDebtContact() {
+  return {
+    name: String(ui.posCustomer || ui.posDebtName || "").trim(),
+    phone: String(ui.posDebtPhone || "").trim()
+  };
+}
+function posDebtReady() {
+  if (ui.posPay !== "debt") return true;
+  const c = posDebtContact();
+  if (!c.name) return false;
+  if (ui.posCustomer) return true;
+  return c.phone.replace(/[^0-9]/g, "").length >= 6;
+}
+function posPayLabel(pay) {
+  return t(pay === "card" ? "pos.pay.card" : pay === "debt" ? "pos.pay.debt" : "pos.pay.cash");
+}
+function posPaidQuickHTML(total) {
+  const pcts = [10, 50, 100].map((pct) =>
+    '<button type="button" class="pos-qbtn" data-act="pos_paid_pct" data-p="' + pct + '">' + pct + '%</button>');
+  /* dumaloq summalar: aniq summa va yuqoriga yaxlitlangan 10 000 / 50 000 */
+  const sums = [Math.max(0, total)];
+  [10000, 50000].forEach((step) => {
+    const v = Math.ceil(Math.max(0, total) / step) * step;
+    if (v > total && sums.indexOf(v) < 0 && sums.length < 3) sums.push(v);
+  });
+  const round = sums.map((v) =>
+    '<button type="button" class="pos-qbtn" data-act="pos_paid_set" data-v="' + v + '">' + fmtMoney(v) + '</button>');
+  return '<div class="pos-quick">' + pcts.join('') + round.join('') + '</div>';
+}
+
+/* ================= kamera skaneri (Macho #70573) =================
+   BarcodeDetector (Android Chrome) → @zxing/browser CDN (iOS Safari va boshqa
+   brauzerlar) → rasm → qo'lda kod. Kamera ochilmasa ham kassa to'xtamaydi. */
+const POS_SCAN_FORMATS = ["ean_13", "ean_8", "upc_a", "upc_e", "code_128", "code_39", "qr_code"];
+const POS_ZXING_CDN = "https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/umd/zxing-browser.min.js";
+
+function posScanCtx() {
+  if (!ui.posScan) {
+    ui.posScan = {
+      stream: null, stop: false, mode: "native", det: null, zxing: null, controls: null,
+      timer: null, last: "", lastAt: 0, status: "idle", lastItem: null, zxingBusy: false
+    };
   }
-  toast(t("pos.found", { code: code, name: pick.p.name }));
+  return ui.posScan;
+}
+/* tovush: kassir ekranga qaramasdan ham eshitadi (AudioContext faqat bosishdan keyin) */
+function posScanBeep(ok) {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!posScanBeep.ctx) posScanBeep.ctx = new AC();
+    const ctx = posScanBeep.ctx;
+    if (ctx.state === "suspended") ctx.resume();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = ok === false ? 240 : 1180;
+    gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(ok === false ? 0.09 : 0.14, ctx.currentTime + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + (ok === false ? 0.2 : 0.1));
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.24);
+  } catch (e) { /* ovoz bo'lmasa ham skan ishlaydi */ }
+}
+function posScanVibrate() {
+  try { if (navigator.vibrate) navigator.vibrate(55); } catch (e) {}
+}
+/* tashqi kutubxona faqat kerak bo'lganda yuklanadi (sahifa tez ochiladi) */
+function posLoadScript(src) {
+  if (!posLoadScript.cache) posLoadScript.cache = {};
+  if (posLoadScript.cache[src]) return posLoadScript.cache[src];
+  posLoadScript.cache[src] = new Promise((resolve, reject) => {
+    const el = document.createElement("script");
+    el.src = src;
+    el.async = true;
+    el.onload = () => resolve(true);
+    el.onerror = () => reject(new Error("script_failed"));
+    document.head.appendChild(el);
+    setTimeout(() => reject(new Error("script_timeout")), 12000);
+  });
+  return posLoadScript.cache[src];
+}
+
+function posScanStatus(kind, text) {
+  const s = posScanCtx();
+  s.status = kind;
+  const box = document.getElementById("pos-scan-status");
+  if (!box) return;
+  box.className = "pos-scan-status " + kind;
+  box.innerHTML = '<i></i>' + esc(text || t(kind === "ready" ? "pos.scan_ready" : kind === "error" ? "pos.scan_denied" : "pos.scan_starting"));
+}
+function posScanFail(text) {
+  const s = posScanCtx();
+  s.mode = "manual";
+  const stage = document.getElementById("pos-scan-stage");
+  if (stage) stage.classList.add("off");
+  posScanStatus("error", text);
+  const input = document.getElementById("pos-scan-code");
+  if (input) { try { input.focus(); } catch (e) {} }
+}
+function posScanRelease() {
+  const s = posScanCtx();
+  s.stop = true;
+  if (s.timer) { clearTimeout(s.timer); s.timer = null; }
+  try { if (s.controls && s.controls.stop) s.controls.stop(); } catch (e) {}
+  s.controls = null;
+  s.zxing = null;
+  try { if (s.stream) s.stream.getTracks().forEach((tr) => tr.stop()); } catch (e) {}
+  s.stream = null;
+  s.det = null;
+  const video = document.getElementById("pos-scan-video");
+  if (video) { try { video.pause(); video.srcObject = null; } catch (e) {} }
+}
+/* «To'xtatish» / ×: kamera ajratiladi va oyna yopiladi */
+function posScanClose() {
+  posScanRelease();
+  const root = document.getElementById("modal-root");
+  if (root && root.querySelector(".pos-scan-modal")) closeModal();
+}
+
+function posScanModalHTML() {
+  return '<div class="modal pos-scan-modal" role="dialog" aria-modal="true" aria-label="' + esc(t("pos.scan_title")) + '">' +
+    '<div class="modal-h"><div><h3>' + esc(t("pos.scan_title")) + '</h3><p>' + esc(t("pos.scan_sub")) + '</p></div>' +
+      '<button class="modal-x" data-act="pos_scan_close" aria-label="' + esc(t("pos.scan_close")) + '">' + icon("x", 18) + '</button></div>' +
+    '<div class="modal-b pos-scan-b">' +
+      '<div class="pos-scan-stage" id="pos-scan-stage">' +
+        '<video id="pos-scan-video" playsinline muted autoplay></video>' +
+        '<div class="pos-scan-frame"><i></i></div>' +
+        '<span class="pos-scan-badge">' + icon("camera", 12) + esc(t("pos.scan_live")) + '</span>' +
+        '<div class="pos-scan-status loading" id="pos-scan-status"><i></i>' + esc(t("pos.scan_starting")) + '</div>' +
+        '<button type="button" class="pos-scan-stop" data-act="pos_scan_close">' + icon("x", 13) + esc(t("pos.scan_stop")) + '</button>' +
+      '</div>' +
+      '<div class="pos-scan-side">' +
+        '<div class="pos-scan-last" id="pos-scan-last">' + posScanLastHTML() + '</div>' +
+        '<div class="pos-scan-nf" id="pos-scan-nf" hidden></div>' +
+        '<div class="pos-scan-manualbox">' +
+          '<label class="field"><span>' + esc(t("pos.scan_manual")) + '</span>' +
+            '<input class="input mono" id="pos-scan-code" inputmode="numeric" autocomplete="off" enterkeyhint="go" placeholder="' + esc(t("pos.scan_manual_ph")) + '" aria-label="' + esc(t("pos.scan_manual")) + '"></label>' +
+          '<div class="pos-scan-actions">' +
+            '<button type="button" class="btn btn-soft btn-sm" data-act="pos_scan_manual">' + icon("check", 14) + esc(t("c.add")) + '</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-act="pos_scan_file">' + icon("image", 14) + esc(t("pos.scan_file")) + '</button>' +
+          '</div>' +
+          '<input type="file" id="pos-scan-file" accept="image/*" capture="environment" hidden>' +
+          '<p class="pos-scan-hint">' + esc(t("pos.scan_hint")) + '</p>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="modal-f pos-scan-f">' +
+      '<span class="pos-scan-sum" id="pos-scan-sum">' + esc(t("pos.scan_total", { n: posCartCount(), sum: fmtMoney(posTotal()) })) + '</span>' +
+      '<span class="spacer"></span>' +
+      '<button class="btn btn-ghost" data-act="pos_scan_close">' + esc(t("pos.scan_stop")) + '</button>' +
+      '<button class="btn btn-primary" data-act="pos_scan_done">' + icon("check", 15) + esc(t("pos.cart")) + '</button>' +
+    '</div></div>';
+}
+function posScanLastHTML() {
+  const s = posScanCtx();
+  if (!s.lastItem) return '<div class="psl-empty">' + icon("camera", 16) + '<span>' + esc(t("pos.scan_none")) + '</span></div>';
+  const it = s.lastItem;
+  return '<div class="psl-chip"><span class="psl-ic">' + icon("check", 13) + '</span>' +
+    '<div class="psl-t"><b>' + esc(it.name) + '</b><i class="mono">' + esc(it.code) + '</i></div>' +
+    '<span class="psl-q">×' + it.qty + '</span></div>' +
+    '<div class="psl-sub">' + esc(t("pos.scan_total", { n: posCartCount(), sum: fmtMoney(posTotal()) })) + '</div>';
+}
+function posScanRepaint() {
+  const last = document.getElementById("pos-scan-last");
+  if (last) last.innerHTML = posScanLastHTML();
+  const sum = document.getElementById("pos-scan-sum");
+  if (sum) sum.textContent = t("pos.scan_total", { n: posCartCount(), sum: fmtMoney(posTotal()) });
+}
+function posScanNotFound(code) {
+  const box = document.getElementById("pos-scan-nf");
+  if (!box) { toast(t("pos.scan_notfound_h", { code: code }), "err", true); return; }
+  box.hidden = false;
+  box.innerHTML = '<div class="psn-h">' + icon("alert", 14) + '<b>' + esc(t("pos.scan_notfound_h", { code: code })) + '</b></div>' +
+    '<p>' + esc(t("pos.scan_notfound_d")) + '</p>' +
+    '<button type="button" class="btn btn-soft btn-sm" data-act="pos_scan_add" data-code="' + esc(code) + '">' + icon("plus", 14) + esc(t("pos.scan_add")) + '</button>';
+}
+function posScanClearNotFound() {
+  const box = document.getElementById("pos-scan-nf");
+  if (box) { box.hidden = true; box.innerHTML = ""; }
+}
+/* Bitta o'qilgan kod: takror himoyasi → qidirish → savatga → chip */
+function posScanAccept(raw) {
+  const code = String(raw || "").trim();
+  if (!code) return false;
+  const s = posScanCtx();
+  const now = Date.now();
+  if (code === s.last && now - s.lastAt < 1400) return false;
+  s.last = code;
+  s.lastAt = now;
+  const hit = posFindByCode(code);
+  if (!hit) {
+    s.lastItem = null;
+    posScanBeep(false);
+    posScanNotFound(code);
+    posScanRepaint();
+    return false;
+  }
+  posScanClearNotFound();
+  const ok = posAdd(hit.product.id, hit.variant.id, 1);
+  if (!ok) { posScanBeep(false); posScanRepaint(); return false; }
+  posScanBeep(true);
+  posScanVibrate();
+  const line = posLineOf(hit.variant.id);
+  s.lastItem = { name: hit.product.name, code: posCodeLabel(hit.product, hit.variant), qty: line ? line.qty : 1 };
+  refreshPosCart();
+  posScanRepaint();
+  return true;
+}
+/* kamera oqimi: iOS Safari autoplay uchun muted + playsinline */
+async function posScanStart() {
+  const s = posScanCtx();
+  s.stop = false;
+  const video = document.getElementById("pos-scan-video");
+  if (!video) return;
+  if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) {
+    posScanFail(t("pos.scan_denied"));
+    return;
+  }
+  posScanStatus("loading", t("pos.scan_starting"));
+  try {
+    s.stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } },
+      audio: false
+    });
+  } catch (e) {
+    posScanFail(t("pos.scan_denied"));
+    return;
+  }
+  if (s.stop) { posScanRelease(); return; }
+  video.srcObject = s.stream;
+  video.muted = true;
+  try { await video.play(); } catch (e) { /* iOS ba'zi holatda o'zi boshlaydi */ }
+  const stage = document.getElementById("pos-scan-stage");
+  if (stage) stage.classList.remove("off");
+  posScanStatus("ready", t("pos.scan_ready"));
+  posScanLoop();
+}
+async function posScanLoop() {
+  const s = posScanCtx();
+  if (s.stop) return;
+  const video = document.getElementById("pos-scan-video");
+  if (!video) return;
+  if (s.mode === "native") {
+    try {
+      if (!s.det) {
+        let formats = POS_SCAN_FORMATS;
+        try {
+          const supported = await window.BarcodeDetector.getSupportedFormats();
+          const filtered = POS_SCAN_FORMATS.filter((f) => supported.indexOf(f) >= 0);
+          if (filtered.length) formats = filtered;
+        } catch (e) { /* ro'yxat bermasa standart formatlar */ }
+        s.det = new window.BarcodeDetector({ formats: formats });
+      }
+      const codes = await s.det.detect(video);
+      if (codes && codes.length && codes[0]) posScanAccept(codes[0].rawValue);
+    } catch (e) {
+      /* BarcodeDetector yo'q yoki video tayyor emas — zaxira kutubxonaga o'tamiz */
+      s.mode = "zxing";
+    }
+  }
+  if (s.mode === "zxing") await posScanZxingStart(video);
+  if (!s.stop) s.timer = setTimeout(posScanLoop, s.mode === "native" ? 160 : 500);
+}
+async function posScanZxingStart(video) {
+  const s = posScanCtx();
+  if (s.zxing || s.zxingBusy) return;
+  s.zxingBusy = true;
+  try {
+    await posLoadScript(POS_ZXING_CDN);
+    if (!(window.ZXingBrowser && window.ZXingBrowser.BrowserMultiFormatReader)) throw new Error("zxing_missing");
+    if (s.stop) return;
+    s.zxing = new window.ZXingBrowser.BrowserMultiFormatReader(null, { delayBetweenScanAttempts: 160 });
+    s.controls = await s.zxing.decodeFromVideoElement(video, (result) => {
+      if (!result) return;
+      const text = result.getText ? result.getText() : String(result.text || "");
+      posScanAccept(text);
+    });
+    posScanStatus("ready", t("pos.scan_ready"));
+  } catch (e) {
+    s.zxing = null;
+    if (s.mode === "zxing") posScanFail(t("pos.scan_denied"));
+  } finally {
+    s.zxingBusy = false;
+  }
+}
+/* rasmdan o'qish: Telegram WebView'da kamera ishlamasa ham kod qabul qilinadi */
+async function posScanFile(file) {
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  try {
+    if ("BarcodeDetector" in window) {
+      const img = new Image();
+      img.src = url;
+      try { await img.decode(); } catch (e) { await new Promise((r) => { img.onload = r; setTimeout(r, 400); }); }
+      let formats = POS_SCAN_FORMATS;
+      try {
+        const supported = await window.BarcodeDetector.getSupportedFormats();
+        const filtered = POS_SCAN_FORMATS.filter((f) => supported.indexOf(f) >= 0);
+        if (filtered.length) formats = filtered;
+      } catch (e) {}
+      const det = new window.BarcodeDetector({ formats: formats });
+      const codes = await det.detect(img);
+      if (codes && codes.length && codes[0]) { posScanAccept(codes[0].rawValue); return; }
+    }
+    await posLoadScript(POS_ZXING_CDN);
+    if (window.ZXingBrowser && window.ZXingBrowser.BrowserMultiFormatReader) {
+      const reader = new window.ZXingBrowser.BrowserMultiFormatReader();
+      const result = await reader.decodeFromImageUrl(url);
+      const text = result && (result.getText ? result.getText() : String(result.text || ""));
+      if (text) { posScanAccept(text); return; }
+    }
+    toast(t("pos.scan_file_err"), "err", true);
+  } catch (e) {
+    toast(t("pos.scan_file_err"), "err", true);
+  } finally {
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+}
+function posScanOpen() {
+  ui.posScan = null;
+  posScanCtx();
+  openModal(posScanModalHTML());
+  const input = document.getElementById("pos-scan-code");
+  if (input) { try { input.focus(); } catch (e) {} }
+  posScanStart();
+}
+/* «Topilmadi» → tez qo'shish: mahsulot formasi kod bilan ochiladi */
+function posScanQuickAdd(code) {
+  posScanClose();
+  if (typeof roleCan === "function" && !roleCan("products")) {
+    toast(t("plan.staff_locked"), "warn", true);
+    return;
+  }
+  ui.prodDraft = null;
+  if (ui.prodFilter !== "all") ui.prodFilter = "all";
+  openModal(productModal());
+  if (ui.prodDraft) {
+    ui.prodDraft.barcode = String(code || "");
+    refreshModal(productModal());
+  }
+  const nameEl = document.getElementById("pf-name");
+  if (nameEl) { try { nameEl.focus(); } catch (e) {} }
+}
+
+/* ================= chek preview (sotuvdan keyin) ================= */
+function posReceiptData() {
+  const r = ui.posLast || {};
+  const items = r.items || [];
+  const sub = items.reduce((a, it) => a + (Number(it.price) || 0) * (Number(it.qty) || 0), 0);
+  return {
+    num: r.num || "—",
+    at: r.at || ts(),
+    items: items,
+    code: r.api_code || "",
+    subtotal: r.subtotal != null ? r.subtotal : sub,
+    discount: r.discountSpent || 0,
+    total: r.total || 0,
+    pay: r.pay || "cash",
+    paid: r.paid || 0,
+    change: r.change || 0,
+    debt: r.debt || null,
+    customer: r.customer || "",
+    live: !!(r.live && r.api_code)
+  };
+}
+function posReceiptPaper(data) {
+  const store = state.business && state.business.name ? state.business.name : "SAVRIX";
+  const addr = state.business && state.business.address ? state.business.address : "";
+  const rows = data.items.map((it) =>
+    '<div class="pr-line"><div class="pr-l-main"><b>' + esc(it.name) + '</b>' +
+      (it.variant ? '<i>' + esc(it.variant) + '</i>' : '') + '</div>' +
+      '<div class="pr-l-num">' + it.qty + ' × ' + fmtMoney(it.price) + '</div>' +
+      '<div class="pr-l-sum">' + fmtMoney((Number(it.price) || 0) * (Number(it.qty) || 0)) + '</div></div>').join('');
+  const payLine = '<div class="pr-payrow"><span>' + esc(t("pos.pay")) + '</span><b>' + esc(posPayLabel(data.pay)) + '</b></div>';
+  let moneyBlock = '';
+  if (data.pay === "debt") {
+    moneyBlock = '<div class="pr-payrow"><span>' + esc(t("pos.rcpt.debt")) + '</span><b>' + fmtMoney(data.total) + '</b></div>' +
+      (data.debt && data.debt.phone ? '<div class="pr-payrow"><span>' + esc(data.debt.phone) + '</span><span></span></div>' : '');
+  } else {
+    moneyBlock = '<div class="pr-payrow"><span>' + esc(t("pos.rcpt.paid")) + '</span><b>' + fmtMoney(data.paid) + '</b></div>' +
+      (data.change ? '<div class="pr-payrow"><span>' + esc(t("pos.rcpt.change")) + '</span><b>' + fmtMoney(data.change) + '</b></div>' : '');
+  }
+  return '<div class="pr-paper">' +
+    '<div class="pr-top">' +
+      '<span class="pr-logo">S</span>' +
+      '<b>' + esc(store) + '</b>' +
+      (addr ? '<em>' + esc(addr) + '</em>' : '') +
+      (data.code ? '<span class="pr-code mono">' + esc(data.code) + '</span>' : '') +
+    '</div>' +
+    '<div class="pr-meta">' +
+      '<div><span>' + esc(t("pos.rcpt.sale")) + '</span><b class="mono">' + esc(data.num) + '</b></div>' +
+      '<div><span>' + esc(t("pos.rcpt.date")) + '</span><b>' + esc(fmtDate(data.at)) + '</b></div>' +
+      '<div><span>' + esc(t("pos.rcpt.seller")) + '</span><b>' + esc(ui.user ? ui.user.name : '') + '</b></div>' +
+      '<div><span>' + esc(t("pos.rcpt.customer")) + '</span><b>' + esc(data.customer || t("pos.rcpt.guest")) + '</b></div>' +
+    '</div>' +
+    '<div class="pr-lines">' + rows + '</div>' +
+    '<div class="pr-totals">' +
+      '<div class="pr-trow"><span>' + esc(t("pos.rcpt.subtotal")) + '</span><b>' + fmtMoney(data.subtotal) + '</b></div>' +
+      (data.discount ? '<div class="pr-trow disc"><span>' + esc(t("pos.discount")) + '</span><b>−' + fmtMoney(data.discount) + '</b></div>' : '') +
+      '<div class="pr-trow total"><span>' + esc(t("pos.rcpt.total")) + '</span><b>' + fmtMoney(data.total) + '</b></div>' +
+    '</div>' +
+    '<div class="pr-pay">' + payLine + moneyBlock + '</div>' +
+    '<div class="pr-foot">' + esc(t("pos.rcpt.thanks")) + '<span class="pr-brand">SAVRIX</span></div>' +
+    '</div>';
+}
+function posReceiptModal() {
+  const data = posReceiptData();
+  return '<div class="modal pos-rcpt-modal" role="dialog" aria-modal="true" aria-label="' + esc(t("pos.rcpt.title")) + '">' +
+    '<div class="modal-h"><div><h3>' + esc(t("pos.rcpt.title")) + '</h3><p>' + esc(t("pos.done")) + ' · ' + esc(data.num) + '</p></div>' +
+      '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("pos.rcpt.close")) + '">' + icon("x", 18) + '</button></div>' +
+    '<div class="modal-b pos-rcpt-b">' + posReceiptPaper(data) + '</div>' +
+    '<div class="modal-f pos-rcpt-f">' +
+      '<button class="btn btn-ghost" data-act="pos_rcpt_print">' + icon("download", 14) + esc(t("pos.rcpt.print")) + '</button>' +
+      '<button class="btn btn-soft" data-act="pos_rcpt_send">' + icon("send", 14) + esc(t("pos.rcpt.send")) + '</button>' +
+      '<button class="btn btn-primary" data-act="pos_rcpt_next">' + icon("plus", 14) + esc(t("pos.new_sale")) + '</button>' +
+    '</div></div>';
+}
+function posReceiptPrint() {
+  const data = posReceiptData();
+  let box = document.getElementById("pos-print");
+  if (!box) { box = document.createElement("div"); box.id = "pos-print"; document.body.appendChild(box); }
+  box.innerHTML = posReceiptPaper(data);
+  document.body.classList.add("printing");
+  try { window.print(); } catch (e) {}
+  setTimeout(() => document.body.classList.remove("printing"), 1200);
+}
+async function posReceiptSend() {
+  const data = posReceiptData();
+  if (!data.live) { toast(t("pos.rcpt.send_demo"), "warn", true); return; }
+  try {
+    const res = await apiFetch(API_V1 + "/orders/" + encodeURIComponent(data.code) + "/send-receipt", { method: "POST" });
+    if (res && res.sent) toast(t("pos.rcpt.sent"));
+    else toast(t("pos.rcpt.send_fail"), "err", true);
+  } catch (e) {
+    toast((e && e.message) || t("pos.rcpt.send_fail"), "err", true);
+  }
 }
 
 /* ---------------- sotuvni yakunlash ---------------- */
 function posCheckout() {
   if (!ui.posCart.length) return;
+  /* Qarz: mijozsiz qarz yozilmaydi — kassirga aniq yo'l ko'rsatiladi */
+  if (!posDebtReady()) {
+    toast(t("pos.debt_need"), "warn", true);
+    ui.posCustQuery = "";
+    openModal(posCustomerModal());
+    return;
+  }
   /* jonli rejim: sotuv serverda yaratiladi va DELIVERED bosqichiga o'tadi */
   if (typeof SVX !== "undefined" && SVX.live) { svxPosCheckout(); return; }
   /* qoldiqni yana bir marta tekshiramiz: savat ochiq turganda rezerv o'zgargan bo'lishi mumkin */
@@ -32551,12 +33298,31 @@ function posCheckout() {
   }
   const num = nextOrderNum();
   const items = ui.posCart.map((l) => ({ pid: l.pid, vid: l.vid, qty: l.qty }));
-  const customer = ui.posCustomer || null;
+  /* chek uchun mahsulot nomi va narxi saqlanadi (savat keyin bo'shaydi) */
+  const receiptItems = ui.posCart.map((l) => {
+    const p = productById(l.pid);
+    const f = variantById(l.vid);
+    return {
+      name: p ? p.name : "",
+      variant: f ? variantLabel(f.variant) : "",
+      qty: l.qty,
+      price: p ? p.price : 0
+    };
+  });
+  const debt = ui.posPay === "debt" ? posDebtContact() : null;
+  const customer = ui.posCustomer || (debt && debt.name ? debt.name : null);
   const before = customer ? pointsOf(customer) : 0;
   const discount = posDiscount();
   const total = posTotal();
+  const paid = ui.posPay === "debt" ? 0 : posPaidNum();
+  const change = ui.posPay === "debt" ? 0 : Math.max(0, paid - total);
   const spent = Math.min(discount, before);
-  const earned = posEarnFor(total);
+  const earned = ui.posPay === "debt" ? 0 : posEarnFor(total);
+  /* qarz mijoz ro'yxatda bo'lmasa — mijozlar daftariga qo'shiladi */
+  if (debt && debt.name && !(state.customers || []).some((c) => c.name === debt.name)) {
+    state.customers = state.customers || [];
+    state.customers.push({ name: debt.name, phone: debt.phone || "", handle: "", address: "", tier: "new" });
+  }
 
   const order = {
     id: "pos_" + Date.now() + "_" + Math.floor(Math.random() * 900),
@@ -32569,7 +33335,7 @@ function posCheckout() {
     discount: spent,
     createdAt: ts(),
     aiClosed: false,
-    payment: { provider: ui.posPay === "card" ? "card" : "cash", status: "paid" },
+    payment: { provider: ui.posPay, status: ui.posPay === "debt" ? "unpaid" : "paid" },
     address: state.business.address || "",
     deliveryType: "pickup",
     deliveryAddress: state.business.address || "",
@@ -32578,6 +33344,9 @@ function posCheckout() {
     aiNote: "",
     posOffline: true,
     posPay: ui.posPay,
+    posPaid: paid,
+    posChange: change,
+    posDebt: debt,
     posPoints: { earned: earned, spent: spent }
   };
   /* ombor: sotilgan dona qoldiqdan ayriladi (rezerv emas — tovar do'kondan chiqdi) */
@@ -32587,21 +33356,31 @@ function posCheckout() {
     pushMove("sale", it.vid, it.qty, num);
   });
   state.orders.unshift(order);
-  if (customer) setPoints(customer, before - spent + earned);
+  if (customer && ui.posPay !== "debt") setPoints(customer, before - spent + earned);
 
   save();
   /* kam qoldiq ogohlantirishi — sotuvdan keyin darhol (render'dan oldin, badge yangilansin) */
   stockAlertAfterSale(order);
   ui.posLast = {
-    id: order.id, num: num, total: total, pay: order.posPay,
-    points: earned, spent: spent, customer: customer, pointsAfter: customer ? pointsOf(customer) : 0
+    id: order.id, num: num, total: total, pay: ui.posPay,
+    paid: paid, change: change, debt: debt, items: receiptItems,
+    subtotal: posSubtotal(), discountSpent: spent,
+    points: earned, spent: spent, customer: customer, at: order.createdAt,
+    live: false, api_code: "",
+    pointsAfter: customer ? pointsOf(customer) : 0
   };
+  const last = ui.posLast;
   ui.posCart = [];
   ui.posRedeem = false;
   ui.posCustomer = null;
+  ui.posPaid = "";
+  ui.posDebtName = "";
+  ui.posDebtPhone = "";
   render();
   toast(t("pos.done") + " · " + num + " · " + fmtMoney(total), "", true);
   if (customer && earned) toast(t("pos.points_earn", { n: fmtNum(earned) }), "warn", true);
+  ui.posLast = last;
+  openModal(posReceiptModal());
 }
 
 /* ---------------- kam qoldiq ogohlantirishlari ---------------- */
@@ -32742,7 +33521,11 @@ function posProductList() {
     if (!q) return true;
     if (norm(p.name).indexOf(q) >= 0) return true;
     if (norm(p.sku).indexOf(q) >= 0) return true;
-    if (code && posProductBarcodes(p).some((b) => b.indexOf(code.replace(/[^0-9]/g, "")) === 0 && /[0-9]/.test(code))) return true;
+    if (code) {
+      if ((p.variants || []).some((v) => v.barcode && posBarcodeMatch(v.barcode, code))) return true;
+      const digits = posCodeDigits(code);
+      if (digits && posProductBarcodes(p).some((b) => b.indexOf(digits) === 0)) return true;
+    }
     return (p.kw || []).some((k) => norm(k).indexOf(q) >= 0);
   });
 }
@@ -32760,7 +33543,7 @@ function posTileHTML(p) {
     '<div class="pos-prod-img"><img src="' + (p.photo || "") + '" alt="' + esc(p.name) + '" loading="lazy">' +
       '<span class="chip ' + st.cls + ' pos-prod-st"><i></i>' + avail + "</span></div>" +
     '<div class="pos-prod-b"><b>' + esc(p.name) + "</b>" +
-      '<span class="pos-prod-sku mono">' + esc(p.sku) + " · " + esc(posVariantBarcode(p, def)) + "</span>" +
+      '<span class="pos-prod-sku mono">' + esc(p.sku) + " · " + esc(posCodeLabel(p, def)) + "</span>" +
       "<strong>" + fmtMoney(p.price) + "</strong>" +
       '<div class="pos-vars">' + vars + "</div></div></article>";
 }
@@ -32802,7 +33585,7 @@ function posCartHTML() {
   const done = ui.posLast
     ? '<div class="pos-done"><span class="pos-done-ic">' + icon("check", 16) + "</span>" +
         '<div class="pos-done-t"><b>' + esc(t("pos.done")) + "</b>" +
-          '<span class="mono">' + esc(ui.posLast.num) + " · " + fmtMoney(ui.posLast.total) + " · " + esc(t(ui.posLast.pay === "card" ? "pos.pay.card" : "pos.pay.cash")) + "</span>" +
+          '<span class="mono">' + esc(ui.posLast.num) + " · " + fmtMoney(ui.posLast.total) + " · " + esc(posPayLabel(ui.posLast.pay)) + "</span>" +
           (ui.posLast.points ? "<i>" + esc(t("pos.points_earn", { n: fmtNum(ui.posLast.points) })) + "</i>" : "") +
           (ui.posLast.spent ? "<i>" + esc(t("pos.points_used", { n: fmtNum(ui.posLast.spent) })) + "</i>" : "") + "</div>" +
         '<div class="pos-done-act"><button type="button" class="btn btn-primary btn-sm" data-act="pos_new">' + icon("plus", 13) + esc(t("pos.new_sale")) + "</button>" +
@@ -32826,12 +33609,38 @@ function posCartHTML() {
       '<div class="pos-t-row"><span>' + esc(t("pos.items")) + " (" + posCartCount() + ")</span><b>" + fmtMoney(posSubtotal()) + "</b></div>" +
       (disc ? '<div class="pos-t-row disc"><span>' + esc(t("pos.discount")) + "</span><b>−" + fmtMoney(disc) + "</b></div>" : "") +
       '<div class="pos-t-row total"><span>' + esc(t("pos.total")) + "</span><b>" + fmtMoney(total) + "</b></div></div>";
-  const payBlock = '<div class="pos-pay"><span class="kpi-label">' + esc(t("pos.pay")) + "</span>" +
-      '<div class="seg-slide pos-seg"><span class="seg-pill"></span>' +
-        '<button type="button" class="' + (ui.posPay === "cash" ? "on" : "") + '" data-act="pos_pay" data-v="cash">' + icon("cash", 13) + esc(t("pos.pay.cash")) + "</button>" +
-        '<button type="button" class="' + (ui.posPay === "card" ? "on" : "") + '" data-act="pos_pay" data-v="card">' + icon("card", 13) + esc(t("pos.pay.card")) + "</button>" +
-      "</div></div>";
-  const ctaBlock = '<button type="button" class="btn btn-primary pos-cta" data-act="pos_checkout"' + (ui.posCart.length ? "" : " disabled") + ">" +
+  /* to'lov turi: Naqd / Karta / Qarz + tezkor summalar (Hisora oqimi) */
+  const paidNum = posPaidNum();
+  const changeNum = posChangeNum();
+  const paidBlock = '<div class="pos-paidbox">' +
+      '<label class="pos-paid-l"><span>' + esc(t("pos.paid")) + '</span>' +
+        '<input id="pos-paid" class="input mono" inputmode="numeric" autocomplete="off" value="' + esc(ui.posPaid) +
+          '" placeholder="' + esc(fmtMoney(total)) + '" aria-label="' + esc(t("pos.paid")) + '"></label>' +
+      posPaidQuickHTML(total) +
+      '<div class="pos-paid-foot"><span>' + esc(t("pos.paid")) + ': <b>' + fmtMoney(paidNum) + '</b></span>' +
+        (changeNum ? '<span class="ok">' + esc(t("pos.change")) + ': <b>' + fmtMoney(changeNum) + '</b></span>' : '') +
+      '</div></div>';
+  const debtBlock = '<div class="pos-debt' + (posDebtReady() ? '' : ' need') + '">' +
+      (cust
+        ? '<div class="pos-debt-cust"><span class="pos-cust-av">' +
+            esc(String(cust).split(" ").map((x) => x[0]).slice(0, 2).join("")) + '</span>' +
+            '<div class="pos-cust-t"><b>' + esc(cust) + '</b><i>' + esc((info && info.phone) || '') + '</i></div></div>'
+        : '<div class="pos-debt-f">' +
+            '<input class="input" id="pos-debt-name" autocomplete="off" value="' + esc(ui.posDebtName) +
+              '" placeholder="' + esc(t("pos.debt_name_ph")) + '" aria-label="' + esc(t("pos.debt_name_ph")) + '">' +
+            '<input class="input mono" id="pos-debt-phone" inputmode="tel" autocomplete="off" value="' + esc(ui.posDebtPhone) +
+              '" placeholder="' + esc(t("pos.debt_phone_ph")) + '" aria-label="' + esc(t("pos.debt_phone_ph")) + '">' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-act="pos_cust">' + icon("users", 13) + esc(t("pos.customer_pick")) + '</button>' +
+          '</div>') +
+      '<div class="pos-debt-row"><span>' + esc(t("pos.debt_due")) + '</span><b>' + fmtMoney(total) + '</b></div>' +
+      '<p class="pos-debt-hint">' + icon("info", 11) + esc(t("pos.debt_hint")) + '</p></div>';
+  const payBlock = '<div class="pos-pay"><span class="kpi-label">' + esc(t("pos.pay")) + '</span>' +
+      '<div class="pos-payseg">' +
+        ["cash", "card", "debt"].map((v) =>
+          '<button type="button" class="' + (ui.posPay === v ? "on" : "") + '" data-act="pos_pay" data-v="' + v + '">' +
+            icon(v === "cash" ? "cash" : v === "card" ? "card" : "users", 13) + esc(t("pos.pay." + v)) + '</button>').join('') +
+      '</div>' + (ui.posPay === "debt" ? debtBlock : paidBlock) + '</div>';
+  const ctaBlock = '<button type="button" class="btn btn-primary pos-cta' + (posDebtReady() ? "" : " locked") + '" data-act="pos_checkout"' + (ui.posCart.length ? "" : " disabled") + ">" +
       icon("check", 17) + "<span>" + esc(t("pos.checkout")) + "</span>" +
       (ui.posCart.length ? '<i class="pos-cta-sum">' + fmtMoney(total) + "</i>" : "") + "</button>";
 
@@ -32875,7 +33684,7 @@ function posTodayRows() {
         '<td><b class="mono">' + esc(o.num) + "</b></td>" +
         "<td>" + esc(p ? p.name + (rest ? " +" + rest : "") : "—") + '<div class="cell-sub">' + esc(t("ord.items_count", { n: o.items.reduce((a, i) => a + i.qty, 0) })) + "</div></td>" +
         "<td>" + esc(o.customer) + "</td>" +
-        "<td>" + esc(t((o.posPay || "cash") === "card" ? "pos.pay.card" : "pos.pay.cash")) + "</td>" +
+        "<td>" + esc(posPayLabel(o.posPay || "cash")) + "</td>" +
         '<td class="right">' + (pts ? '<span class="chip violet"><i></i>+' + fmtNum(pts) + "</span>" : "—") + "</td>" +
         '<td class="right b">' + fmtMoney(orderTotal(o)) + "</td></tr>";
     }).join("") + "</tbody></table></div>";
@@ -32902,7 +33711,7 @@ PAGES.pos = function () {
           '<label class="pos-code">' + icon("tag", 16) +
             '<input id="pos-code" class="input mono" placeholder="' + esc(t("pos.code_ph")) + '" autocomplete="off" inputmode="numeric" aria-label="' + esc(t("pos.code_ph")) + '">' +
             '<span class="pos-code-hint">Enter ↵</span></label>' +
-          '<button type="button" class="btn btn-soft pos-scan-btn" data-act="pos_scan" title="' + esc(t("pos.scan_tip")) + '">' + icon("zap", 16) + "<span>" + esc(t("pos.scan")) + "</span></button>" +
+          '<button type="button" class="btn btn-soft pos-scan-btn" data-act="pos_scan" title="' + esc(t("pos.scan_tip")) + '">' + icon("zap", 16) + '<span>' + esc(t("pos.scan")) + '</span></button>' +
         "</div>" +
         '<div class="pos-search">' + icon("search", 15) +
           '<input id="pos-search" placeholder="' + esc(t("pos.search_ph")) + '" value="' + esc(ui.posQuery) + '" aria-label="' + esc(t("pos.search_ph")) + '">' +
@@ -33075,7 +33884,7 @@ function anaTableHTML() {
         "<td>" + (o.channel === "pos" ? '<span class="chip green"><i></i>' + esc(t("ch.pos")) + "</span>" : channelTag(o.channel, { label: true })) + "</td>" +
         "<td>" + esc(o.customer) + "</td>" +
         "<td>" + esc(p ? p.name + (rest ? " +" + rest : "") : "—") + '<div class="cell-sub">' + esc(t("ord.items_count", { n: o.items.reduce((a, i) => a + i.qty, 0) })) + "</div></td>" +
-        '<td class="tiny muted">' + esc(t((o.posPay || o.payment.provider || "") === "card" ? "pos.pay.card" : (o.channel === "pos" ? "pos.pay.cash" : capitalize(o.payment.provider || "—")))) + "</td>" +
+        '<td class="tiny muted">' + esc(o.channel === "pos" ? posPayLabel(o.posPay || "cash") : capitalize((o.payment && o.payment.provider) || "—")) + "</td>" +
         '<td class="right b">' + fmtMoney(orderTotal(o)) + "</td></tr>";
     }).join("") + "</tbody></table></div>" +
     (rows.length > 40 ? '<div class="ana-more">' + esc(t("ana.count", { n: fmtNum(rows.length) })) + " · " + esc(t("ana.csv")) + "</div>" : "");
@@ -33481,9 +34290,7 @@ function reportCSVText() {
     }).join(", ");
     const qty = o.items.reduce((a, it) => a + it.qty, 0);
     const ch = o.channel === "pos" ? "Kassa (Oflayn)" : "Onlayn · " + chanName(o.channel);
-    const pay = o.channel === "pos"
-      ? ((o.posPay || "cash") === "card" ? "Karta" : "Naqd")
-      : capitalize((o.payment && o.payment.provider) || "—");
+    const pay = o.channel === "pos" ? posPayLabel(o.posPay || "cash") : capitalize((o.payment && o.payment.provider) || "—");
     const pts = o.posPoints ? (o.posPoints.earned || 0) - (o.posPoints.spent || 0) : "";
     [o.num, csvDate(o.createdAt), ch, o.customer, items, qty, o.discount || 0, orderTotal(o), pay, pts]
       .map(csvCell).join(";");
@@ -34777,8 +35584,44 @@ function onClick(e) {
     case "pos_dec": posDec(el.getAttribute("data-vid")); break;
     case "pos_rm": ui.posCart = ui.posCart.filter((l) => l.vid !== el.getAttribute("data-vid")); render(); break;
     case "pos_clear": ui.posCart = []; ui.posRedeem = false; render(); break;
-    case "pos_scan": posScanDemo(); break;
-    case "pos_pay": ui.posPay = el.getAttribute("data-v") === "card" ? "card" : "cash"; render(); break;
+    case "pos_scan": posScanOpen(); break;
+    case "pos_scan_close": posScanClose(); break;
+    case "pos_scan_done": posScanClose(); break;
+    case "pos_scan_manual": {
+      const inp = document.getElementById("pos-scan-code");
+      const v = inp ? String(inp.value || "").trim() : "";
+      if (!v) { if (inp) inp.focus(); break; }
+      posScanAccept(v);
+      if (inp) { inp.value = ""; inp.focus(); }
+      break;
+    }
+    case "pos_scan_file": {
+      const f = document.getElementById("pos-scan-file");
+      if (f) f.click();
+      break;
+    }
+    case "pos_scan_add": posScanQuickAdd(el.getAttribute("data-code") || ""); break;
+    case "pos_pay": {
+      const v = el.getAttribute("data-v");
+      ui.posPay = v === "card" ? "card" : v === "debt" ? "debt" : "cash";
+      if (ui.posPay === "debt") ui.posPaid = "";
+      render();
+      break;
+    }
+    case "pos_paid_pct": {
+      const pct = parseInt(el.getAttribute("data-p"), 10) || 0;
+      ui.posPaid = String(Math.round(posTotal() * pct / 100));
+      refreshPosCart();
+      break;
+    }
+    case "pos_paid_set": {
+      ui.posPaid = String(parseInt(el.getAttribute("data-v"), 10) || 0);
+      refreshPosCart();
+      break;
+    }
+    case "pos_rcpt_print": posReceiptPrint(); break;
+    case "pos_rcpt_send": posReceiptSend(); break;
+    case "pos_rcpt_next": closeModal(); ui.posLast = null; ui.posPay = "cash"; render(); break;
     case "pos_redeem": ui.posRedeem = !ui.posRedeem; render(); break;
     case "pos_cat": ui.posCat = el.getAttribute("data-c") || "all"; render(); break;
     case "pos_cust": ui.posCustQuery = ""; openModal(posCustomerModal()); break;
@@ -35693,6 +36536,12 @@ function onClick(e) {
 function onChange(e) {
   const el = e.target;
   const act = el.getAttribute && el.getAttribute("data-act");
+  /* kassa skaneri: rasmdan o'qish fayli */
+  if (e.target && e.target.id === "pos-scan-file" && e.target.files && e.target.files[0]) {
+    posScanFile(e.target.files[0]);
+    try { e.target.value = ""; } catch (e2) {}
+    return;
+  }
   /* AI sozlamalari: toggle, til chipi, slayd va select qulflanmaydi (Macho #44274).
      Qulflangan holatda ham bosiladi va darhol qo'llanadi — «Saqlash» kutilmaydi,
      aks holda o'zgarish faqat ekranda qolib, qayta yuklashda yo'qoladi. */
@@ -36602,6 +37451,14 @@ function onInput(e) {
     return;
   }
   if (el.id === "pos-cust-q") { ui.posCustQuery = el.value; refreshPosCustomers(); return; }
+  /* kassa: to'langan summa — har harfda qaytim yangilanadi (savat qayta chizilmaydi) */
+  if (el.id === "pos-paid") {
+    ui.posPaid = String(el.value || "").replace(/[^0-9]/g, "");
+    posPaidRepaint();
+    return;
+  }
+  if (el.id === "pos-debt-name") { ui.posDebtName = String(el.value || ""); posDebtRepaint(); return; }
+  if (el.id === "pos-debt-phone") { ui.posDebtPhone = String(el.value || ""); posDebtRepaint(); return; }
 }
 
 function onKey(e) {
@@ -36649,6 +37506,18 @@ function onKey(e) {
       const box = document.getElementById("pos-code");
       if (box) { box.value = ""; box.focus(); }
     }
+  }
+  /* skaner oynasidagi qo'lda kiritish maydoni */
+  if (e.target && e.target.id === "pos-scan-code" && e.key === "Enter") {
+    e.preventDefault();
+    const v = String(e.target.value || "").trim();
+    if (!v) return;
+    posScanAccept(v);
+    e.target.value = "";
+  }
+  if (e.target && e.target.id === "pos-paid" && e.key === "Enter") {
+    e.preventDefault();
+    posCheckout();
   }
 }
 
