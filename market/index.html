@@ -1778,6 +1778,26 @@ html[data-mode="dark"] .tg-top-scrim{background:rgba(0,0,0,.7)}
    f_01/f_03/f_05 namuna: 156px, radius 18px, chapda matn + oq «Ko'rish» pill,
    o'ngda rasm; barmoq bilan suriladi (scroll-snap), indikator banner OSTIDA. */
 .bwrap{margin:8px 16px 2px}
+/* Yetkazib berish hududi tugmasi (Macho #70725) */
+.rgn-row{margin:4px 16px 0;display:flex}
+.rgn-btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:999px;
+  border:1px solid var(--sep,#e5e7eb);background:var(--card,#fff);color:var(--text);
+  font-size:12.5px;font-weight:600;letter-spacing:-.1px;font-family:inherit;cursor:pointer;
+  box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.rgn-btn svg{width:15px;height:15px;fill:none;stroke:var(--blue,#2563eb);stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;flex:0 0 15px}
+.rgn-btn svg.chev{width:13px;height:13px;stroke:var(--text3,#8b9099);stroke-width:2;margin-left:1px}
+.rgn-btn span{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rgn-intro{margin:2px 16px 12px;font-size:12px;line-height:1.5;color:var(--text3,#8b9099)}
+.rgn-item{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:9px 16px;
+  background:none;border:0;border-bottom:.5px solid var(--sep,#eee);font-family:inherit;
+  font-size:15px;color:var(--text);text-align:left;letter-spacing:-.2px;cursor:pointer}
+.rgn-item:last-child{border-bottom:0}
+.rgn-item .ck{width:20px;height:20px;flex:0 0 20px;display:grid;place-items:center;color:var(--blue,#2563eb);opacity:0}
+.rgn-item.on .ck{opacity:1}
+.rgn-item.on{font-weight:600}
+.rgn-item .ck svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;
+  stroke-linecap:round;stroke-linejoin:round}
 .banner{
   display:flex;align-items:stretch;flex-wrap:nowrap;flex-direction:row;overflow-x:auto;overflow-y:hidden;
   scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;
@@ -3291,6 +3311,16 @@ button.bst-card:active{background:var(--fill2)}
       <div class="bdots" id="bdots" aria-hidden="true"></div>
     </div>
 
+    <!-- Yetkazib berish hududi (Macho #70725): tanlangan hududga yetkazadigan
+         do'konlar ko'rinadi — Coupang'dagi manzil tanlagich kabi. -->
+    <div class="rgn-row">
+      <button class="rgn-btn" type="button" data-act="region-sheet" aria-label="Yetkazib berish hududi">
+        <svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <span id="rgn-label">Barcha hududlar</span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+
     <div id="home-rows"></div>
 
     <div class="sec">
@@ -3437,6 +3467,15 @@ button.bst-card:active{background:var(--fill2)}
       <span>Profil</span>
     </button>
   </nav>
+
+  <!-- ================= DELIVERY REGION SHEET ================= -->
+  <div class="sheet" id="sh-region" aria-hidden="true">
+    <div class="sh-head">
+      <button class="round" data-act="close-sheet" aria-label="Yopish"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="t" id="rgn-title">Yetkazib berish hududi</div>
+    </div>
+    <div class="sh-body" id="rgn-body"></div>
+  </div>
 
   <!-- ================= PRODUCT SHEET ================= -->
   <div class="sheet" id="sh-product" aria-hidden="true">
@@ -3887,6 +3926,11 @@ const DICT = {
     "home.filterEmptySub": "Boshqa bo'limni tanlab ko'ring.",
     "home.failed": "Mahsulotlar yuklanmadi",
     "home.cats": "Kategoriyalar",
+    "region.title": "Yetkazib berish hududi", "region.sub": "Qaysi hududga yetkazib berilishini tanlang",
+    "region.all": "Barcha hududlar", "region.btn": "Hudud",
+    "region.note": "Faqat shu hududga yetkazadigan do'konlar ko'rinadi. Do'kon hududlarini SAVRIX panelida o'zi belgilaydi.",
+    "region.empty": "Bu hududga yetkazadigan mahsulot topilmadi.",
+    "region.emptySub": "«Barcha hududlar»ni tanlab, boshqa do'konlarni ko'ring.",
     "home.sNew": "Yangi", "home.sTop": "Talab kuchli", "home.sDeal": "Chegirma", "home.sForYou": "Qiziqishlar", "home.sAll": "Barchasi",
     "cat.all": "Barcha bo'limlar", "cat.count": "{n} ta", "cat.products": "Mahsulotlar",
     "cat.allProducts": "Barcha mahsulotlar",
@@ -4016,6 +4060,11 @@ const DICT = {
     "home.filterEmptySub": "Попробуйте другой раздел.",
     "home.failed": "Не удалось загрузить товары",
     "home.cats": "Категории",
+    "region.title": "Регион доставки", "region.sub": "Выберите, куда доставляют магазины",
+    "region.all": "Все регионы", "region.btn": "Регион",
+    "region.note": "Показываются только магазины, доставляющие в этот регион. Магазин указывает свои регионы в панели SAVRIX.",
+    "region.empty": "В этот регион доставки нет товаров.",
+    "region.emptySub": "Выберите «Все регионы», чтобы увидеть другие магазины.",
     "home.sNew": "Новинки", "home.sTop": "Популярные", "home.sDeal": "Скидки", "home.sForYou": "Для вас", "home.sAll": "Все товары",
     "cat.all": "Все категории", "cat.count": "{n} шт.", "cat.products": "Товары",
     "cat.allProducts": "Все товары",
@@ -4145,6 +4194,11 @@ const DICT = {
     "home.filterEmptySub": "Try another section.",
     "home.failed": "Couldn't load products",
     "home.cats": "Categories",
+    "region.title": "Delivery region", "region.sub": "Choose where stores deliver",
+    "region.all": "All regions", "region.btn": "Region",
+    "region.note": "Only stores that deliver to this region are shown. Each store sets its regions in the SAVRIX panel.",
+    "region.empty": "No products deliver to this region.",
+    "region.emptySub": "Pick “All regions” to see other stores.",
     "home.sNew": "New", "home.sTop": "Trending", "home.sDeal": "On sale", "home.sForYou": "For you", "home.sAll": "All products",
     "cat.all": "All categories", "cat.count": "{n} items", "cat.products": "Products",
     "cat.allProducts": "All products",
@@ -4818,6 +4872,7 @@ function applyStatic(){
   document.documentElement.lang = LANG;
   const set = (sel, txt) => { const el = qs(sel); if (el) el.textContent = txt; };
   set(".crop-hint", t("store.cropHint"));
+  if (typeof renderRegionBtn === "function") renderRegionBtn();
   set("#similar-sub", t("similar.sub"));
   set("#dash-title", t("dash.title"));
   set("#bst-title", t("bst.title"));
@@ -5378,7 +5433,8 @@ async function loadHome(force){
     S.home = S.all.slice();
     addIndexAll(S.all);
     S.loaded = true;
-    renderChips(); renderBanner(); renderHomeRows(); renderHomeSections(); renderGrid(); renderTrending();
+    renderRegionBtn();
+    renderChips(); renderBanner(); renderHomeRows(); renderHomeStores(); renderHomeSections(); renderGrid(); renderTrending();
     loadMarketStats();
     if (S.view === "cat"){ renderCatRail(); renderCatPane(); }
   }catch(err){
@@ -5577,7 +5633,7 @@ function renderHomeSections(){
   const box = $("home-secs");
   if (!box) return;
   if (S.homeCat){ box.innerHTML = ""; return; }
-  const all = S.all || [];
+  const all = deliverable(S.all);
   const fresh = all.slice().sort((a, b) => Number(b.id) - Number(a.id));
   const top = all.slice().sort((a, b) =>
     (Number(b.sold_count || 0) * 3 + Number(b.rating_count || 0)) -
@@ -5668,8 +5724,54 @@ function personalizedForYou(list){
     return score(b) - score(a) || (b.id - a.id);
   });
 }
+/* ---------- Yetkazib berish hududi (Macho #70725) ----------
+   Xaridor hududni tanlaydi; faqat shu hududga yetkazadigan do'kon mahsulotlari
+   ko'rinadi. `store.delivery_regions` bo'sh bo'lsa — do'kon hamma joyga
+   yetkazadi deb hisoblanadi (eski do'konlar yashirilib qolmaydi). */
+const REGION_KEY = "savrix_market_delivery_region";
+function rgnValue(){ return String(lsGet(REGION_KEY, "") || ""); }
+function rgnLabel(){ return rgnValue() || t("region.all"); }
+function deliverable(list){
+  const items = list || [];
+  const r = rgnValue();
+  if (!r) return items;
+  return items.filter(p => {
+    const regs = (p && p.store && p.store.delivery_regions) || [];
+    return !regs.length || regs.indexOf(r) >= 0;
+  });
+}
+function renderRegionBtn(){
+  const label = $("rgn-label");
+  if (label) label.textContent = rgnLabel();
+  const title = $("rgn-title");
+  if (title) title.textContent = t("region.title");
+  const btn = document.querySelector(".rgn-btn");
+  if (btn) btn.setAttribute("aria-label", t("region.title") + ": " + rgnLabel());
+}
+function renderRegionSheet(){
+  const cur = rgnValue();
+  const row = (val, label, on) =>
+    '<button class="rgn-item' + (on ? " on" : "") + '" data-act="region-pick" data-region="' + esc(val) + '">' +
+      '<span class="ck"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>' + esc(label) + '</button>';
+  const body = $("rgn-body");
+  if (body){
+    body.innerHTML = '<p class="rgn-intro">' + esc(t("region.note")) + '</p>' +
+      row("", t("region.all"), !cur) + REGIONS.map(r => row(r, r, cur === r)).join("");
+  }
+}
+function openRegionSheet(){ renderRegionSheet(); openSheet("sh-region"); }
+function setRegion(val){
+  lsSet(REGION_KEY, String(val || ""));
+  renderRegionBtn();
+  closeSheet();
+  renderHomeStores();
+  renderHomeSections();
+  if (S.view === "cat"){ renderCatRail(); renderCatPane(); }
+  renderGrid();
+}
+
 function filteredHome(){
-  let list = S.home && S.home.length ? S.home : S.all;
+  let list = deliverable(S.home && S.home.length ? S.home : S.all);
   if (S.homeFilter === "new") list = list.slice().sort((a, b) => b.id - a.id);
   else if (S.homeFilter === "cheap") list = list.filter(p => Number(p.price) > 0).sort((a, b) => a.price - b.price);
   else if (S.homeFilter === "stock") list = list.filter(p => p.available);
@@ -5686,12 +5788,13 @@ function renderGrid(){
   const gridEl = $("grid");
   if (gridEl) gridEl.classList.remove("hgrid");
   cnt.textContent = list.length ? num(list.length) + " " + t("common.ta") : "";
+  let emptyMsg;
+  if (!S.all.length){ emptyMsg = '<b>' + esc(t("home.empty")) + '</b><br>' + esc(t("home.emptySub")); }
+  else if (rgnValue() && !list.length){ emptyMsg = '<b>' + esc(t("region.empty")) + '</b><br>' + esc(t("region.emptySub")); }
+  else { emptyMsg = esc(t("home.filterEmpty")) + '<br>' + esc(t("home.filterEmptySub")); }
   $("grid").innerHTML = list.length
     ? list.map(gridCardHTML).join("")
-    : '<div class="empty" style="grid-column:1/-1"><span class="e">' + IC.bag + '</span>' +
-      (S.all.length
-        ? esc(t("home.filterEmpty")) + '<br>' + esc(t("home.filterEmptySub"))
-        : '<b>' + esc(t("home.empty")) + '</b><br>' + esc(t("home.emptySub"))) + '</div>';
+    : '<div class="empty" style="grid-column:1/-1"><span class="e">' + IC.bag + '</span>' + emptyMsg + '</div>';
   document.querySelectorAll(".qbar button").forEach(b => b.classList.toggle("on", b.getAttribute("data-filter") === S.homeFilter));
 }
 async function filterHome(catId){
@@ -5810,7 +5913,7 @@ async function renderCatPane(){
       '<button class="cp-item" data-rail="' + esc(c.id) + '"><div class="cp-ic">' + (IC[CAT_ICON[c.id]] || IC.bag) + '</div>' +
       '<span>' + esc(c.label) + '</span></button>').join("") + '</div></div>';
   S.cats.forEach(c => {
-    const items = S.all.filter(p => p.category === c.id || p.category_id === c.id);
+    const items = deliverable(S.all).filter(p => p.category === c.id || p.category_id === c.id);
     const subs = c.children || [];
     h += '<div class="cp-sec-block" id="catsec-' + esc(c.id) + '" data-catsec="' + esc(c.id) + '">' +
       '<div class="cp-head" data-cat="' + esc(c.id) + '"><b>' + esc(c.label) + ' ›</b><span>' + num(items.length) + ' ' + esc(t("common.ta")) + '</span></div>';
@@ -8427,6 +8530,8 @@ function openExternal(url){
 function handleAction(act, el){
   switch(act){
     case "search-go": showView("search"); break;
+    case "region-sheet": openRegionSheet(); break;
+    case "region-pick": setRegion(el.getAttribute("data-region") || ""); break;
     case "back-home": showView("home"); break;
     case "image": pickImage(); break;
     case "ai-ask": aiAsk(); break;
@@ -10740,7 +10845,13 @@ function renderHomeStores(){
   if (!stores.length){ sec.style.display = "none"; box.style.display = "none"; return; }
   sec.style.display = "";
   box.style.display = "";
-  box.innerHTML = stores.map(st =>
+  const rgn = rgnValue();
+  const shown = rgn ? stores.filter(st => {
+    const regs = st.delivery_regions || [];
+    return !regs.length || regs.indexOf(rgn) >= 0;
+  }) : stores;
+  if (!shown.length){ sec.style.display = "none"; box.style.display = "none"; return; }
+  box.innerHTML = shown.map(st =>
     '<button class="store" data-store="' + esc(st.slug) + '">' + storeAvatarBig(st) +
       '<div class="si"><div class="sn">' + esc(st.name) + '</div>' +
       '<div class="sr">' + esc(t("home.storeCount", { n: num(st.count) })) + '</div></div></button>').join("");

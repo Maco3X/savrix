@@ -8065,6 +8065,29 @@ body[data-page="onboarding"] .toasts{top:14px!important;bottom:auto!important;le
 .uzum-done b{font-size:14px;letter-spacing:-.01em}
 .mt12{margin-top:12px}
 
+/* ===== Yetkazib berish hududlari (Macho #70725) ===== */
+.ship-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ship-pill{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid var(--line);
+  border-radius:11px;background:var(--surface);font-size:12.5px;font-weight:600;color:var(--ink-2);
+  cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.ship-pill:has(input:checked){border-color:var(--accent);background:var(--accent-soft,var(--surface-2));color:var(--ink)}
+.ship-pill input{width:16px;height:16px;flex:0 0 16px;accent-color:var(--accent)}
+.ship-pill span{min-width:0;line-height:1.25}
+@media (max-width:520px){.ship-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .ship-pill{padding:8px 9px;font-size:11.5px}}
+/* ===== Kanal tasdiqlash kodi (Macho #70735) ===== */
+.ch-code{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 12px}
+.ch-code b{font-family:var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:22px;
+  letter-spacing:.14em;padding:10px 16px;border-radius:12px;border:1px dashed var(--line-strong);
+  background:var(--surface-2);color:var(--ink)}
+.ch-code-list{margin:0 0 12px;padding-left:18px;font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+.ch-code-list li{margin-bottom:6px}
+/* ===== Instagram Bio matni (Macho #70725) ===== */
+.ig-bio-tx{white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.6;padding:12px 14px;
+  border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
+.ig-steps{margin:12px 0 0;padding-left:18px;font-size:12px;line-height:1.55;color:var(--ink-2)}
+.ig-steps li{margin-bottom:5px}
+
 </style>
 </head>
 <body>
@@ -9368,7 +9391,7 @@ const I18N = {
     "land.feat_kicker": "Platforma", "land.feat_title": "Bitta oynada butun savdo",
     "land.feat_sub": "Suhbatdan to kuryergacha — har qadam bir joyda, har raqam jonli.",
     "land.f5t": "AI ombor tahlili", "land.f5d": "AI har variantni tekshiradi: qaysi rang, qaysi o'lcham, nechta qoldi",
-    "land.f1a": "Telegram bugun; Instagram va Telegram Business yo'l xaritasida", "land.f1b": "AI narx, qoldiq va manzilni o'zi aytadi",
+    "land.f1a": "Telegram bugun; Instagram Direct yo'l xaritasida", "land.f1b": "AI narx, qoldiq va manzilni o'zi aytadi",
     "land.f2a": "Kassada sotuv — ombor bir soniyada kamayadi", "land.f2b": "Har variant: rang, o'lcham, xotira bo'yicha qoldiq",
     "land.f3a": "Kuryer va manzil buyurtmaga biriktiriladi", "land.f3b": "Naqd, karta o'tkazma va P2P chek — bitta oynada",
     "land.f4a": "Tugagan va kam qolgan variantlar bir jadvalda", "land.f4b": "To'ldirish tavsiyasi bilan aniq hisobot",
@@ -9381,10 +9404,10 @@ const I18N = {
     "land.trust_sub": "Do'koningiz ma'lumotlari himoyalangan, Telegram bot esa bir necha daqiqada ulanadi.",
     "land.t1t": "Telegram bot — bugundan faol", "land.t1d": "Mijozlar bilan suhbat, AI javoblar va buyurtma qabul qilish hozirdanoq ishlaydi.",
     "land.t2t": "Email OTP va 2FA himoya", "land.t2d": "HTTPS shifrlash, Email OTP tasdiqlash kodi va rollar bo'yicha ruxsat nazorati.",
-    "land.t3t": "Instagram Direct — yo'l xaritasida", "land.t3d": "Meta ruxsatidan so'ng Instagram Direct va Telegram Business ham shu oynaga ulanadi.",
+    "land.t3t": "Instagram Direct — yo'l xaritasida", "land.t3d": "Meta ruxsatidan so'ng Instagram Direct ham shu oynaga ulanadi.",
     "land.faq_title": "Tez-tez so'raladigan savollar",
     "land.q1": "To'lovdan keyin do'kon darhol ochiladimi?", "land.a1": "Ha. Tarifni tanlab, to'lovni kartaga o'tkazasiz — pul tasdiqlangach tarif darhol yoqiladi va panel ochiladi.",
-    "land.q2": "Telegram botni ulash qiyinmi?", "land.a2": "Yo'q — sozlamalarda bot tokenini kiritsangiz kifoya, AI sotuvchi katalogingiz asosida javob bera boshlaydi.",
+    "land.q2": "Telegram botni ulash qiyinmi?", "land.a2": "Yo'q — umumiy @Savrixuzbot ishlatiladi: Sozlamalar → Telegram'da hisobingizni bir marta bog'laysiz, bot tokeni so'ralmaydi. Shaxsiy Telegram chatingizni AI'ga ulash uchun @BotFather'da Secretary Mode'ni yoqasiz.",
     "land.q3": "Tarifni keyin o'zgartirsam bo'ladimi?", "land.a3": "Ha — yuqori tarifga istalgan vaqtda o'tasiz, farq summasi keyingi to'lovga qo'shiladi.",
     "land.about_kicker": "SAVRIX haqida", "land.about_title": "O'zbekiston do'konlari uchun bitta savdo paneli",
     "land.about_sub": "SAVRIX — Instagram, Telegram va kassa savdosini bir joyda boshqaradigan platforma.",
@@ -10808,7 +10831,7 @@ const I18N = {
     "land.feat_kicker": "Platform", "land.feat_title": "All your sales in one window",
     "land.feat_sub": "From the chat to the courier — every step in one place, every number live.",
     "land.f5t": "AI inventory analysis", "land.f5d": "AI checks every variant: which color, which size, how many are left",
-    "land.f1a": "Telegram today; Instagram and Telegram Business on the roadmap", "land.f1b": "AI quotes price, stock and address itself",
+    "land.f1a": "Telegram today; Instagram Direct on the roadmap", "land.f1b": "AI quotes price, stock and address itself",
     "land.f2a": "Sell at the till — stock drops the same second", "land.f2b": "Stock per variant: color, size, storage",
     "land.f3a": "A courier and address are attached to the order", "land.f3b": "Cash, card transfer and P2P receipts — one window",
     "land.f4a": "Out-of-stock and low-stock variants in one table", "land.f4b": "A clear report with restock advice",
@@ -10821,10 +10844,10 @@ const I18N = {
     "land.trust_sub": "Your store data stays protected, and your Telegram bot connects in minutes.",
     "land.t1t": "Telegram bot — live today", "land.t1d": "Customer chats, AI replies, and order capture work right away.",
     "land.t2t": "Email OTP & 2FA protection", "land.t2d": "HTTPS encryption, Email OTP verification, and role-based access control.",
-    "land.t3t": "Instagram Direct — on the roadmap", "land.t3d": "After Meta approval, Instagram Direct and Telegram Business join the same inbox.",
+    "land.t3t": "Instagram Direct — on the roadmap", "land.t3d": "After Meta approval, Instagram Direct joins the same inbox.",
     "land.faq_title": "Frequently asked questions",
     "land.q1": "Does the store open right after payment?", "land.a1": "Yes. Pick a plan and transfer the payment to the card — once it is confirmed the plan turns on and the panel opens.",
-    "land.q2": "Is it hard to connect a Telegram bot?", "land.a2": "Not at all — paste your bot token in settings and your AI seller replies using your catalog.",
+    "land.q2": "Is it hard to connect a Telegram bot?", "land.a2": "No — every shop uses the shared @Savrixuzbot: link your account once in Settings → Telegram, no bot token needed. To let AI answer your personal Telegram chats, turn on Secretary Mode in @BotFather.",
     "land.q3": "Can I change the plan later?", "land.a3": "Yes — you can move to a higher plan any time; the difference is added to the next payment.",
     "land.about_kicker": "About SAVRIX", "land.about_title": "One sales panel for shops in Uzbekistan",
     "land.about_sub": "SAVRIX brings Instagram, Telegram and counter sales into one place.",
@@ -12249,7 +12272,7 @@ const I18N = {
     "land.feat_kicker": "Платформа", "land.feat_title": "Вся торговля в одном окне",
     "land.feat_sub": "От чата до курьера — каждый шаг в одном месте, каждая цифра живая.",
     "land.f5t": "AI-анализ склада", "land.f5d": "AI проверяет каждый вариант: какой цвет, какой размер, сколько осталось",
-    "land.f1a": "Telegram сегодня; Instagram и Telegram Business — в плане", "land.f1b": "AI сам называет цену, остаток и адрес",
+    "land.f1a": "Telegram сегодня; Instagram Direct — в плане", "land.f1b": "AI сам называет цену, остаток и адрес",
     "land.f2a": "Продажа на кассе — остаток падает в ту же секунду", "land.f2b": "Остаток по вариантам: цвет, размер, память",
     "land.f3a": "Курьер и адрес прикрепляются к заказу", "land.f3b": "Наличные, перевод на карту и P2P-чеки — одно окно",
     "land.f4a": "Закончившиеся и заканчивающиеся варианты в одной таблице", "land.f4b": "Точный отчёт с советом по пополнению",
@@ -12262,10 +12285,10 @@ const I18N = {
     "land.trust_sub": "Данные магазина защищены, а Telegram-бот подключается за несколько минут.",
     "land.t1t": "Telegram-бот — работает сегодня", "land.t1d": "Диалоги с клиентами, AI-ответы и приём заказов доступны уже сейчас.",
     "land.t2t": "Email OTP и 2FA", "land.t2d": "HTTPS-шифрование, одноразовый Email OTP и контроль доступа по ролям.",
-    "land.t3t": "Instagram Direct — в планах", "land.t3d": "После одобрения Meta Instagram Direct и Telegram Business появятся в том же окне.",
+    "land.t3t": "Instagram Direct — в планах", "land.t3d": "После одобрения Meta Instagram Direct тоже появится в этом окне.",
     "land.faq_title": "Частые вопросы",
     "land.q1": "Магазин открывается сразу после оплаты?", "land.a1": "Да. Выберите тариф и переведите оплату на карту — после подтверждения тариф включается и панель открывается.",
-    "land.q2": "Сложно ли подключить Telegram-бота?", "land.a2": "Нет — достаточно вставить токен бота в настройках, и AI начнёт отвечать по каталогу.",
+    "land.q2": "Сложно ли подключить Telegram-бота?", "land.a2": "Нет — все магазины используют общий @Savrixuzbot: в Настройках → Telegram вы один раз привязываете аккаунт, токен бота не нужен. Чтобы AI отвечал в вашем личном Telegram, включите Secretary Mode в @BotFather.",
     "land.q3": "Можно ли сменить тариф позже?", "land.a3": "Да — перейти на старший тариф можно в любой момент, разница добавится к следующей оплате.",
     "land.about_kicker": "О SAVRIX", "land.about_title": "Одна панель продаж для магазинов Узбекистана",
     "land.about_sub": "SAVRIX объединяет продажи в Instagram, Telegram и на кассе в одном месте.",
@@ -12812,8 +12835,8 @@ Object.assign(I18N.uz, {
   "staff.loading": "Xodimlar yuklanmoqda…",
 
   "voice.soon": "Tez kunda",
-  "voice.soon_title": "Ovozli suhbat tayyorlanmoqda",
-  "voice.soon_text": "Serverda OpenAI kaliti hali ulanmagan. Hozircha matnli AI chat to'liq ishlaydi — ovoz shu tugmada keyinroq ochiladi.",
+  "voice.soon_title": "Bu brauzerda ovoz ochilmagan",
+  "voice.soon_text": "Brauzeringiz mikrofon bilan yozishni qo'llab-quvvatlamaydi. Chrome, Safari yoki Edge'da ochsangiz ovozli suhbat bepul ishlaydi — matnli AI chat hozir ham to'liq ishlaydi.",
   "voice.plan_locked_title": "Ovozli AI — Biznes va Pro tarifida",
   "voice.plan_locked_text": "Matnli AI chat hamma tarifda ishlaydi. Ovoz bilan gaplashish Biznes (149 900) yoki Pro (299 900) tarifida ochiladi.",
   "voice.soon_chip": "Ovoz · Tez kunda",
@@ -12829,7 +12852,52 @@ Object.assign(I18N.uz, {
   "limit.title": "{{plan}} tarifining chegarasi",
   "plan.locked_title": "Bu imkoniyat boshqa tarifda",
   "limit.cta": "Tariflarni ko'rish",
-  "limit.modal_note": "Limitni oshirish uchun tarifni ko'taring — chegara darhol ochiladi."
+  "limit.modal_note": "Limitni oshirish uchun tarifni ko'taring — chegara darhol ochiladi.",
+
+  /* 2026-12-08 (Macho #70725): brauzer ovozi, savdo strategiyasi, hududlar, kanal kodi, IG Bio */
+  "voice.br_hint": "Mikrofonni bosing va gapiring — javobni ovozda eshitib, yana bosib gapirasiz.",
+  "voice.br_unsupported": "Bu brauzer mikrofon bilan yozishni qo'llab-quvvatlamaydi. Quyidagi maydonga yozib yuboring — javobni baribir ovozda o'qib beraman.",
+  "voice.br_free": "Javob brauzerdagi bepul ovoz bilan o'qiladi.",
+  "voice.br_no_speech": "Ovoz eshitilmadi — mikrofonni bosib qayta gapiring.",
+  "ai.sales.title": "Savdo strategiyasi (Prompt)",
+  "ai.sales.sub": "Boshqa AI'dan olgan ssenariyingizni shu yerga qo'ying — SAVRIX AI sotuvchisi shunga qarab gaplashadi.",
+  "ai.sales.ph": "Masalan: har mijozga avval eng arzon variantni taklif qil; 2 dona olsa 5% chegirma ayt; javobni doim savol bilan tugat…",
+  "ai.sales.hint": "Bu matn AI sotuvchi, Telegram bot va ovozli yordamchi javoblariga qo'shiladi. Narx va qoldiq baribir faqat katalogdan olinadi.",
+  "ai.sales.empty": "Bo'sh — strategiya qo'shilmagan",
+  "ai.sales.chars": "{{n}} belgi",
+  "set.ship_title": "Yetkazib berish hududlari",
+  "set.ship_sub": "Qaysi viloyatlarga yetkazib berasiz — Market'da xaridor shu bo'yicha filtrlaydi.",
+  "set.ship_hint": "Hech biri tanlanmasa — O'zbekiston bo'ylab yetkazib beriladi deb hisoblanadi.",
+  "set.ship_all": "Barcha hududlar",
+  "set.ship_count": "{{n}} ta hudud tanlangan",
+  "set.ship_clear": "Hammasini olib tashlash",
+  "ch.setup": "Kanalni sozlash",
+  "ch.code.title": "Kanalni tasdiqlang",
+  "ch.code.sub": "Kanal sizga tegishli ekanini isbotlash uchun bir martalik kod",
+  "ch.code.li1": "Quyidagi kodni nusxalang.",
+  "ch.code.li2": "Kanalga vaqtincha post qilib qo'ying (bir daqiqa yetadi).",
+  "ch.code.li3": "«Tasdiqlash»ni bosing — kod topilsa kanal ulanadi, keyin postni o'chirsangiz bo'ladi.",
+  "ch.code.copy": "Kodni nusxalash",
+  "ch.code.copied": "Kod nusxalandi",
+  "ch.code.confirm": "Tasdiqlash",
+  "ch.code.checking": "Tekshirilyapti…",
+  "ch.code.expires": "Kod {{h}} soat amal qiladi. Bitta kanal faqat bitta do'konga ulanadi.",
+  "ch.code.ok": "Kanal tasdiqlandi va ulandi ✅",
+  "ch.code.input_ph": "t.me/kanal yoki @kanal",
+  "ch.err.channel_code_required": "Kod olinmagan — «Kanalni sozlash»ni qaytadan bosing.",
+  "ch.err.channel_code_not_found": "Kanalda kod topilmadi — kodni kanalga post qilib qo'ying.",
+  "ch.err.channel_taken": "Bu kanal allaqachon boshqa do'konga ulangan.",
+  "con.ig.setup": "Instagramni sozlash",
+  "con.ig.setup_d": "Bio'ga qo'yiladigan tayyor matn va havola",
+  "con.ig.title": "Instagram Bio'ni sozlash",
+  "con.ig.sub": "Bio'ning pastki qismiga shu matnni qo'ying — mijoz havolani bosganda do'koningiz shu botda ochiladi.",
+  "con.ig.copy": "Matnni nusxalash",
+  "con.ig.copied": "Nusxalandi",
+  "con.ig.open": "Instagram profilini ochish",
+  "con.ig.step1": "Matnni nusxalang.",
+  "con.ig.step2": "Instagram → Profilni tahrirlash → Bio ga qo'ying.",
+  "con.ig.step3": "Saqlang — havola darhol ishlaydi.",
+  "con.ig.link_note": "Havola @Savrixuzbot orqali to'g'ridan-to'g'ri do'koningizni ochadi."
 });
 Object.assign(I18N.en, {
   "land.plans_note": "Instagram Direct and the personal website are still waiting for Meta approval and rollout — marked “Coming soon” on the plan cards. The Telegram bot works today.",
@@ -12899,8 +12967,8 @@ Object.assign(I18N.en, {
   "staff.loading": "Loading staff…",
 
   "voice.soon": "Coming soon",
-  "voice.soon_title": "Voice chat is being prepared",
-  "voice.soon_text": "The OpenAI key is not connected on the server yet. Text AI chat works fully — voice will open on this button later.",
+  "voice.soon_title": "Voice is not available in this browser",
+  "voice.soon_text": "Your browser cannot record from the microphone. Open SAVRIX in Chrome, Safari or Edge and voice chat works for free — text AI chat already works here.",
   "voice.plan_locked_title": "Voice AI — on Biznes and Pro",
   "voice.plan_locked_text": "Text AI chat works on every plan. Talking to the AI opens on Biznes (149,900) or Pro (299,900).",
   "voice.soon_chip": "Voice · Coming soon",
@@ -12916,7 +12984,52 @@ Object.assign(I18N.en, {
   "limit.title": "{{plan}} plan limit",
   "plan.locked_title": "This feature is on another plan",
   "limit.cta": "See plans",
-  "limit.modal_note": "Raise your plan to lift the limit — it opens immediately."
+  "limit.modal_note": "Raise your plan to lift the limit — it opens immediately.",
+
+  /* 2026-12-08 (#70725): browser voice, sales prompt, regions, channel code, IG bio */
+  "voice.br_hint": "Tap the mic and speak — hear the answer, then tap again to keep talking.",
+  "voice.br_unsupported": "This browser cannot record from the microphone. Type below — I will still read the answer aloud.",
+  "voice.br_free": "The answer is read with the browser's free voice.",
+  "voice.br_no_speech": "Nothing was heard — tap the mic and speak again.",
+  "ai.sales.title": "Sales strategy (Prompt)",
+  "ai.sales.sub": "Paste a scenario you got from another AI here — the SAVRIX AI seller will follow it.",
+  "ai.sales.ph": "For example: offer the cheapest option first; say 5% off for two items; always end with a question…",
+  "ai.sales.hint": "This text is added to the AI seller, Telegram bot and voice assistant replies. Prices and stock still come only from the catalogue.",
+  "ai.sales.empty": "Empty — no strategy added",
+  "ai.sales.chars": "{{n}} characters",
+  "set.ship_title": "Delivery regions",
+  "set.ship_sub": "Which regions you deliver to — buyers filter by this in Market.",
+  "set.ship_hint": "If none is selected, the store is treated as delivering across Uzbekistan.",
+  "set.ship_all": "All regions",
+  "set.ship_count": "{{n}} regions selected",
+  "set.ship_clear": "Clear all",
+  "ch.setup": "Set up the channel",
+  "ch.code.title": "Verify the channel",
+  "ch.code.sub": "A one-time code that proves the channel belongs to you",
+  "ch.code.li1": "Copy the code below.",
+  "ch.code.li2": "Post it in the channel for a minute.",
+  "ch.code.li3": "Press “Verify” — once the code is found the channel is linked; then you can delete the post.",
+  "ch.code.copy": "Copy the code",
+  "ch.code.copied": "Code copied",
+  "ch.code.confirm": "Verify",
+  "ch.code.checking": "Checking…",
+  "ch.code.expires": "The code works for {{h}} hours. One channel links to one store only.",
+  "ch.code.ok": "Channel verified and linked ✅",
+  "ch.code.input_ph": "t.me/channel or @channel",
+  "ch.err.channel_code_required": "No code yet — press “Set up the channel” again.",
+  "ch.err.channel_code_not_found": "The code is not in the channel — post it there first.",
+  "ch.err.channel_taken": "This channel is already linked to another store.",
+  "con.ig.setup": "Set up Instagram",
+  "con.ig.setup_d": "Ready bio text and the store link",
+  "con.ig.title": "Set up your Instagram bio",
+  "con.ig.sub": "Put this text at the end of your bio — tapping the link opens your store in the bot.",
+  "con.ig.copy": "Copy the text",
+  "con.ig.copied": "Copied",
+  "con.ig.open": "Open Instagram profile",
+  "con.ig.step1": "Copy the text.",
+  "con.ig.step2": "Instagram → Edit profile → paste it into Bio.",
+  "con.ig.step3": "Save — the link works right away.",
+  "con.ig.link_note": "The link opens your store directly through @Savrixuzbot."
 });
 Object.assign(I18N.ru, {
   "land.plans_note": "Instagram Direct и личный сайт пока ждут проверки Meta и запуска — на карточках тарифов отмечено «Скоро». Telegram-бот работает уже сегодня.",
@@ -12986,8 +13099,8 @@ Object.assign(I18N.ru, {
   "staff.loading": "Загружаем сотрудников…",
 
   "voice.soon": "Скоро",
-  "voice.soon_title": "Голосовой режим готовится",
-  "voice.soon_text": "Ключ OpenAI на сервере пока не подключён. Текстовый AI-чат работает полностью — голос откроется на этой кнопке позже.",
+  "voice.soon_title": "В этом браузере голос недоступен",
+  "voice.soon_text": "Браузер не умеет записывать с микрофона. Откройте SAVRIX в Chrome, Safari или Edge — голосовой чат работает бесплатно; текстовый AI-чат уже работает.",
   "voice.plan_locked_title": "Голосовой AI — на Бизнес и Про",
   "voice.plan_locked_text": "Текстовый AI-чат работает на всех тарифах. Голосовое общение открывается на Бизнес (149 900) или Про (299 900).",
   "voice.soon_chip": "Голос · Скоро",
@@ -13003,7 +13116,52 @@ Object.assign(I18N.ru, {
   "limit.title": "Лимит тарифа {{plan}}",
   "plan.locked_title": "Эта функция на другом тарифе",
   "limit.cta": "Посмотреть тарифы",
-  "limit.modal_note": "Повысьте тариф, чтобы снять лимит — он откроется сразу."
+  "limit.modal_note": "Повысьте тариф, чтобы снять лимит — он откроется сразу.",
+
+  /* 2026-12-08 (#70725): голос браузера, стратегия, регионы, код канала, IG Bio */
+  "voice.br_hint": "Нажмите микрофон и говорите — услышите ответ, затем нажмите снова.",
+  "voice.br_unsupported": "Этот браузер не умеет записывать с микрофона. Напишите ниже — ответ всё равно прочитаю вслух.",
+  "voice.br_free": "Ответ читается бесплатным голосом браузера.",
+  "voice.br_no_speech": "Ничего не слышно — нажмите микрофон и скажите снова.",
+  "ai.sales.title": "Стратегия продаж (Prompt)",
+  "ai.sales.sub": "Вставьте сценарий, полученный от другого AI — AI-продавец SAVRIX будет говорить по нему.",
+  "ai.sales.ph": "Например: сначала предлагай самый дешёвый вариант; за две штуки скажи о скидке 5%; всегда заканчивай вопросом…",
+  "ai.sales.hint": "Текст добавляется к ответам AI-продавца, Telegram-бота и голосового помощника. Цены и остатки берутся только из каталога.",
+  "ai.sales.empty": "Пусто — стратегия не добавлена",
+  "ai.sales.chars": "{{n}} символов",
+  "set.ship_title": "Регионы доставки",
+  "set.ship_sub": "В какие области вы доставляете — по этому фильтруют покупатели в Market.",
+  "set.ship_hint": "Если ничего не выбрано, магазин считается доставляющим по всему Узбекистану.",
+  "set.ship_all": "Все регионы",
+  "set.ship_count": "Выбрано регионов: {{n}}",
+  "set.ship_clear": "Снять все",
+  "ch.setup": "Настроить канал",
+  "ch.code.title": "Подтвердите канал",
+  "ch.code.sub": "Одноразовый код, который доказывает, что канал ваш",
+  "ch.code.li1": "Скопируйте код ниже.",
+  "ch.code.li2": "Опубликуйте его в канале на минуту.",
+  "ch.code.li3": "Нажмите «Подтвердить» — если код найден, канал подключится; потом пост можно удалить.",
+  "ch.code.copy": "Скопировать код",
+  "ch.code.copied": "Код скопирован",
+  "ch.code.confirm": "Подтвердить",
+  "ch.code.checking": "Проверяем…",
+  "ch.code.expires": "Код действует {{h}} часов. Один канал — только один магазин.",
+  "ch.code.ok": "Канал подтверждён и подключён ✅",
+  "ch.code.input_ph": "t.me/канал или @канал",
+  "ch.err.channel_code_required": "Кода ещё нет — нажмите «Настроить канал» снова.",
+  "ch.err.channel_code_not_found": "Код не найден в канале — сначала опубликуйте его.",
+  "ch.err.channel_taken": "Этот канал уже подключён к другому магазину.",
+  "con.ig.setup": "Настроить Instagram",
+  "con.ig.setup_d": "Готовый текст для bio и ссылка магазина",
+  "con.ig.title": "Настройка bio в Instagram",
+  "con.ig.sub": "Добавьте этот текст в конец bio — по ссылке откроется ваш магазин в боте.",
+  "con.ig.copy": "Скопировать текст",
+  "con.ig.copied": "Скопировано",
+  "con.ig.open": "Открыть профиль Instagram",
+  "con.ig.step1": "Скопируйте текст.",
+  "con.ig.step2": "Instagram → Редактировать профиль → вставьте в Bio.",
+  "con.ig.step3": "Сохраните — ссылка сразу работает.",
+  "con.ig.link_note": "Ссылка открывает ваш магазин через @Savrixuzbot."
 });
 
 /* ============ 2026-12-04: P&L — foyda va zarar (06–07 vazifalari) ============ */
@@ -15428,6 +15586,8 @@ function svxStoreProfilePayload() {
   const a = state.aiSettings || {};
   payload.operator_phone = a.operatorPhone ? String(a.operatorPhone).slice(0, 40) : null;
   payload.operator_username = a.operatorUsername ? String(a.operatorUsername).slice(0, 80) : null;
+  /* yetkazib berish hududlari (Macho #70725) — Market filtri shu ro'yxatdan */
+  payload.delivery_regions = Array.isArray(state.deliveryRegions) ? state.deliveryRegions.slice() : [];
   return payload;
 }
 
@@ -15436,7 +15596,9 @@ function svxAiSettingsPayload() {
   const a = (state && state.aiSettings) || null;
   if (!a) return null;
   const out = {};
-  Object.keys(a).forEach((k) => { if (k !== "apiKey" && k !== "keyVerified") out[k] = a[k]; });
+  /* `salesPrompt` alohida yuqori darajadagi maydon bo'lib ketadi (`sales_prompt`)
+     — `stores.settings` ichida ikki nusxa qolmasin (Macho #70725) */
+  Object.keys(a).forEach((k) => { if (k !== "apiKey" && k !== "keyVerified" && k !== "salesPrompt") out[k] = a[k]; });
   /* AI vositalarining yoniq/o'chir holati ham serverga (nom bo'yicha) */
   if (Array.isArray(state.tools)) {
     out.tools = state.tools.map((tool) => ({ name: tool.name, on: !!tool.on }));
@@ -15486,6 +15648,10 @@ function svxApplyStoreProfile(s, store) {
   if (s.aiSettings) {
     if (store.operator_phone) s.aiSettings.operatorPhone = store.operator_phone;
     if (store.operator_username) s.aiSettings.operatorUsername = store.operator_username;
+    /* savdo strategiyasi — `stores.settings.sales_prompt` (Macho #70725) */
+    if (typeof store.sales_prompt === "string") s.aiSettings.salesPrompt = store.sales_prompt;
+    /* yetkazib berish hududlari — do'kon sozlamalari va Market filtri bir manbadan */
+    if (Array.isArray(store.delivery_regions)) s.deliveryRegions = store.delivery_regions.slice();
     const remote = store.ai_settings;
     if (remote && typeof remote === "object" && Object.keys(remote).length) {
       const keepKey = s.aiSettings.apiKey || "";
@@ -19292,15 +19458,10 @@ function brandS(size, cls) {
       '<path d="' + BRAND_S_D + '" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"/></g></svg>';
 }
 function logoAnim() {
-  return '<svg class="logo-anim" viewBox="0 0 120 120" role="img" aria-label="SAVRIX">' +
-    '<defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A2F36"/><stop offset="1" stop-color="#0F1115"/></linearGradient></defs>' +
-    '<circle class="la-ring" cx="60" cy="60" r="52" fill="none" stroke="url(#lgA)" stroke-width="2" stroke-dasharray="10 14" stroke-linecap="round" opacity=".85"/>' +
-    '<circle class="la-ring-2" cx="60" cy="60" r="41" fill="none" stroke="url(#lgA)" stroke-width="1.5" opacity=".45"/>' +
-    '<rect x="28" y="28" width="64" height="64" rx="19" fill="url(#lgA)"/>' +
-    '<g transform="translate(60 60) scale(0.9) translate(-24 -25)">' +
-      '<path d="' + BRAND_S_D + '" fill="none" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>' +
-    "</g>" +
-    "</svg>";
+  /* 2026-12-08 (Macho #71377): yangi metall SAVRIX logotipi (market bilan bir xil).
+     Eski yashil aravacha va ichki «S» chizig'i butunlay olib tashlandi. */
+  return '<img class="logo-anim" src="assets/savrix-mark-512.png" alt="SAVRIX" ' +
+    'width="84" height="84" decoding="async">';
 }
 function authLangSeg() {
   const langs = [["uz", "O'zb"], ["en", "EN"], ["ru", "РУС"]];
@@ -24578,14 +24739,15 @@ PAGES.ai = function () {
 
 /* Yuqori panel: AI tarifga kiradi — oyning qolgan javoblari ko'rinadi (kalit yo'q) */
 /* 🎤 Jonli suhbat — ovozli rejimni ochadi (ChatGPT Voice uslubi).
-   Halol holat (Macho #45691): ovoz faqat Biznes/Pro'da va serverda OpenAI kaliti
-   ulanganda ishlaydi. Aks holda tugma «Tez kunda» bo'lib, bosilganda sabab aytiladi. */
+   Halol holat (Macho #45691): serverdagi OpenAI ovoz kaliti ulanganda — Realtime;
+   2026-12-08 (Macho #70725): kalit yo'q bo'lsa ham **brauzerning o'z ovozi**
+   (Web Speech API) bilan jonli suhbat ishlaydi — 0 so'm, «Tez kunda» yo'q. */
 function voiceAvailability() {
   const live = typeof SVX !== "undefined" && SVX.live && SVX.token;
   if (!live) return "ok";               /* demo: brauzer ovozi bilan ishlaydi */
   const f = state.planFeatures || {};
   if (f.voice === false) return "plan";
-  if (state.voiceReady === false) return "soon";
+  if (state.voiceReady === false) return voiceBrowserSupported() ? "ok" : "soon";
   return "ok";
 }
 function voiceLaunchHTML() {
@@ -24702,6 +24864,25 @@ function aiQuotaCard() {
     "</div></div>";
 }
 
+/* Savdo strategiyasi (Macho #70725): egasi boshqa AI'dan olgan ssenariysini
+   shu yerga qo'yadi — AI sotuvchi, bot va ovozli yordamchi shunga qarab gaplashadi.
+   Narx/qoldiq baribir faqat katalogdan olinadi (server tomonda ham shu qoida). */
+function aiSalesCard() {
+  const a = state.aiSettings || {};
+  const value = String(a.salesPrompt || "");
+  const LK = aiLockAttr();
+  return '<div class="card mt16 ai-sales-card">' +
+    '<div class="card-h"><div><h2>' + icon("spark", 15) + " " + esc(t("ai.sales.title")) + '</h2><p>' + esc(t("ai.sales.sub")) + '</p></div>' +
+      '<div class="spacer"></div><span class="chip ' + (value.trim() ? "violet" : "slate") + '">' +
+        esc(value.trim() ? t("ai.prompt_custom") : t("ai.sales.empty")) + "</span></div>" +
+    '<div class="card-b">' +
+      '<textarea class="textarea ai-prompt-area" id="ai-sales-prompt" rows="8" spellcheck="false" ' +
+        'placeholder="' + esc(t("ai.sales.ph")) + '" aria-label="' + esc(t("ai.sales.title")) + '"' + LK + '>' + esc(value) + "</textarea>" +
+      '<div class="row wrap ai-prompt-foot"><span class="tiny muted">' + icon("info", 11) + " " + esc(t("ai.sales.hint")) +
+        " · <b id=\"ai-sales-count\">" + esc(t("ai.sales.chars", { n: fmtNum(value.length) })) + "</b></span></div>" +
+    "</div></div>";
+}
+
 /* Tizim ko'rsatmasi: standart matn (do'kon nomi + katalog to'ldirilgan) yoki egasi tahriri */
 function aiPromptCard() {
   const prompt = aiEffectivePrompt(state.lang);
@@ -24744,7 +24925,7 @@ function aiSettingsBody() {
   const chosenLangs = Array.isArray(a.langs) ? a.langs : [];
   const handoffOn = a.handoff && typeof a.handoff === "object" ? a.handoff : {};
   const handoffs = [["angry", "ai.handoff.angry"], ["price", "ai.handoff.price"], ["refund", "ai.handoff.refund"], ["unknown", "ai.handoff.unknown"]];
-  return '<div class="ai-settings-body' + (aiIsEditing() ? " is-editing" : " is-locked") + '">' + aiQuotaCard() + aiPromptCard() + aiMemoryCard() +
+  return '<div class="ai-settings-body' + (aiIsEditing() ? " is-editing" : " is-locked") + '">' + aiQuotaCard() + aiPromptCard() + aiSalesCard() + aiMemoryCard() +
     '<div class="dash-split" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">' +
     '<div class="card"><div class="card-h"><div><h2>' + esc(t("aic.tab.settings")) + "</h2><p>" + esc(t("aic.settings.sub")) + "</p></div>" +
       '<div class="spacer"></div>' + (aiIsEditing() ? "" : aiSavedBadge()) + "</div>" +
@@ -24972,6 +25153,40 @@ function conMetaHead(statusHtml) {
     (statusHtml ? '<div class="cmh-status">' + statusHtml + "</div>" : "") + "</div></div>";
 }
 
+/* ---------------- Instagram Bio'ni sozlash (Macho #70725) ----------------
+   Meta ulanishidan mustaqil: havola `@Savrixuzbot` orqali do'konni ochadi, ya'ni
+   Instagram'dan kelgan xaridor bir bosishda botga tushadi. Tayyor matn +
+   bir bosishda nusxalash va Instagram profil sozlamalarini ochish. */
+function igStoreSlug() {
+  const code = (typeof SVX !== "undefined" && SVX.storeCode) || "";
+  const rows = (typeof SVX !== "undefined" && Array.isArray(SVX.stores)) ? SVX.stores : [];
+  const row = rows.filter((x) => x && x.store_code === code)[0] || null;
+  return (row && row.slug) || "";
+}
+function igBioText() {
+  const slug = igStoreSlug();
+  const link = slug
+    ? "https://t.me/Savrixuzbot?start=store_" + encodeURIComponent(slug)
+    : (typeof storeCustomerLink === "function" ? storeCustomerLink() : "https://t.me/Savrixuzbot");
+  return "Sotib olish 🔻\n" + link;
+}
+function igSetupModal() {
+  const text = igBioText();
+  return '<div class="modal" role="dialog" aria-modal="true" aria-label="' + esc(t("con.ig.title")) + '">' +
+    '<div class="modal-h"><div><h3>' + esc(t("con.ig.title")) + "</h3><p>" + esc(t("con.ig.sub")) + "</p></div>" +
+      '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b">' +
+      '<div class="ig-bio-tx" id="ig-bio-text">' + esc(text) + "</div>" +
+      '<div class="row wrap" style="gap:8px;margin-top:12px">' +
+        '<button type="button" class="btn btn-primary" data-act="ig_copy" data-copy="' + esc(text) + '">' + icon("copy", 15) + esc(t("con.ig.copy")) + "</button>" +
+        '<button type="button" class="btn btn-soft" data-act="ig_open">' + icon("link", 15) + esc(t("con.ig.open")) + "</button>" +
+      "</div>" +
+      '<ol class="ig-steps"><li>' + esc(t("con.ig.step1")) + "</li><li>" + esc(t("con.ig.step2")) + "</li><li>" + esc(t("con.ig.step3")) + "</li></ol>" +
+      '<p class="tiny muted" style="margin-top:10px;display:flex;gap:6px">' + icon("info", 11) + "<span>" + esc(t("con.ig.link_note")) + "</span></p>" +
+    "</div>" +
+    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.close")) + "</button></div></div>";
+}
+
 function conMetaHTML() {
   if (!SVX.live || !SVX.token) {
     return '<div class="con-meta">' +
@@ -25051,6 +25266,10 @@ function conMetaHTML() {
       body += '<p class="eco-note">' + esc(t("con.meta.expires", { d: String(m.token_expires_at).slice(0, 10) })) + "</p>";
     }
   }
+  /* Instagram Bio'ni sozlash — Meta ulanishidan mustaqil (Macho #70725) */
+  body += '<div class="con-meta-acts" style="margin-top:12px">' +
+    '<button class="btn btn-soft btn-block" data-act="ig_setup">' + icon("edit", 15) + esc(t("con.ig.setup")) + "</button></div>" +
+    '<p class="eco-note">' + esc(t("con.ig.setup_d")) + "</p>";
   return '<div class="con-meta">' + body + "</div>";
 }
 
@@ -25476,6 +25695,32 @@ function saveGoal(n) {
   return true;
 }
 
+/* O'zbekiston hududlari — 14 ta (API: `app/services/regions.py` bilan aynan bir xil) */
+const UZ_REGIONS = [
+  "Toshkent shahri", "Toshkent viloyati", "Andijon", "Buxoro", "Farg'ona", "Jizzax", "Xorazm",
+  "Namangan", "Navoiy", "Qashqadaryo", "Qoraqalpog'iston", "Samarqand", "Sirdaryo", "Surxondaryo"
+];
+
+/* Yetkazib berish hududlari (Macho #70725): belgilangan viloyatlar Market'da
+   xaridorga filtr bo'lib chiqadi; hech biri tanlanmasa — hamma joyga yetkaziladi. */
+function shipRegionsCard() {
+  const chosen = Array.isArray(state.deliveryRegions) ? state.deliveryRegions : [];
+  const count = chosen.length;
+  return '<div class="card mt16 ship-regions-card">' +
+    '<div class="card-h"><div><h2>' + icon("truck", 15) + " " + esc(t("set.ship_title")) + '</h2><p>' + esc(t("set.ship_sub")) + "</p></div>" +
+      '<div class="spacer"></div><span class="chip ' + (count ? "green" : "slate") + '"><i></i>' +
+        esc(count ? t("set.ship_count", { n: count }) : t("set.ship_all")) + "</span></div>" +
+    '<div class="card-b">' +
+      '<div class="ship-grid">' +
+        UZ_REGIONS.map((region, i) =>
+          '<label class="ship-pill"><input type="checkbox" class="ship-cb" id="ship-region-' + i + '" value="' + esc(region) + '"' +
+            (chosen.indexOf(region) >= 0 ? " checked" : "") + '> <span>' + esc(region) + "</span></label>"
+        ).join("") +
+      "</div>" +
+      '<p class="hint" style="margin-top:10px">' + icon("info", 11) + " " + esc(t("set.ship_hint")) + "</p>" +
+    "</div></div>";
+}
+
 function settingsProfile() {
   const b = state.business;
   const a = state.aiSettings;
@@ -25504,7 +25749,8 @@ function settingsProfile() {
         GOAL_PRESETS.map((n) => '<button type="button" class="gq-btn" data-act="goal_set" data-v="' + n + '">' + esc(goalPresetLabel(n)) + "</button>").join("") + "</div>" +
       '<div class="form-grid"><label class="field"><span>' + esc(t("ai.op_phone")) + '</span><input class="input" id="set-op-phone" value="' + esc(a.operatorPhone || "") + '" placeholder="+998 90 123 45 67"></label>' +
       '<label class="field"><span>' + esc(t("limit.username")) + '</span><input class="input" id="set-op-username" value="' + esc(a.operatorUsername || "") + '" placeholder="@maco_operator"></label></div>' +
-      "</div></div>";
+      "</div></div>" +
+      shipRegionsCard();
 }
 
 function settingsStores() {
@@ -28237,10 +28483,86 @@ function chFormHTML(savedCh) {
     '<div class="ch-form">' +
       '<input id="ch-input" class="ch-input" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="140" aria-label="' + esc(t("ch.hero.title")) + '" placeholder="' + esc(t("ch.input.ph")) + '" value="' + esc(value) + '">' +
       '<button type="button" class="btn btn-primary ch-go" data-act="eco_ch_analyze"' + (ECO.channelBusy ? " disabled" : "") + ">" + icon("search", 15) + esc(t("ch.analyze")) + "</button>" +
-      '<button type="button" class="btn btn-soft ch-save" data-act="eco_ch_save"' + (ECO.channelBusy ? " disabled" : "") + ">" + icon("check", 15) + esc(t("ch.save")) + "</button>" +
+      /* 2026-12-08 (Macho #70735): «Saqlash» o'rniga bir martalik kod bilan tasdiqlash */
+      '<button type="button" class="btn btn-soft ch-save" data-act="eco_ch_setup"' + (ECO.channelBusy ? " disabled" : "") + ">" + icon("check", 15) + esc(t("ch.setup")) + "</button>" +
     "</div>" +
     '<p class="ch-hint">' + icon("info", 12) + esc(t("ch.hint")) + "</p>" +
   "</section>";
+}
+
+/* ---- «Kanalni sozlash»: bir martalik kod va tasdiqlash (Macho #70735) ---- */
+const CH_CLAIM = { channel: "", code: "", ttl: 24, busy: false, loading: false, err: "" };
+
+function chClaimErrText(err) {
+  const code = (err && err.code) || "";
+  const key = "ch.err." + code;
+  const text = t(key);
+  if (text && text !== key) return text;
+  return (err && err.message) || t("ch.err.title");
+}
+
+function chClaimModalHTML() {
+  const c = CH_CLAIM;
+  const channel = ((document.getElementById("ch-input") || {}).value || c.channel || "").trim();
+  const codeBox = c.code
+    ? '<div class="ch-code"><b id="ch-code">' + esc(c.code) + '</b>' +
+      '<button type="button" class="btn btn-soft btn-sm" data-act="eco_ch_copy" data-copy="' + esc(c.code) + '">' + icon("copy", 13) + esc(t("ch.code.copy")) + "</button></div>"
+    : '<div class="ch-code"><b>…</b></div>';
+  return '<div class="modal" role="dialog" aria-modal="true" aria-label="' + esc(t("ch.code.title")) + '">' +
+    '<div class="modal-h"><div><h3>' + esc(t("ch.code.title")) + "</h3><p>" + esc(t("ch.code.sub")) + "</p></div>" +
+      '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
+    '<div class="modal-b">' +
+      codeBox +
+      '<ol class="ch-code-list"><li>' + esc(t("ch.code.li1")) + "</li><li>" + esc(t("ch.code.li2")) + "</li><li>" + esc(t("ch.code.li3")) + "</li></ol>" +
+      (c.code ? '<p class="tiny muted" style="display:flex;gap:6px;margin:-4px 0 10px">' + icon("clock", 11) + "<span>" + esc(t("ch.code.expires", { h: c.ttl })) + "</span></p>" : "") +
+      '<label class="field"><span>' + esc(t("ch.hero.title")) + '</span>' +
+        '<input class="input" id="ch-code-channel" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="140" placeholder="' + esc(t("ch.code.input_ph")) + '" value="' + esc(channel) + '"></label>' +
+      (c.err ? '<div class="pay-note" style="margin-top:10px">' + icon("alert", 14) + "<span>" + esc(c.err) + "</span></div>" : "") +
+    "</div>" +
+    '<div class="modal-f"><button class="btn btn-ghost" data-act="modal_close">' + esc(t("c.cancel")) + "</button>" +
+      '<button class="btn btn-primary" data-act="eco_ch_confirm"' + (c.busy || !c.code ? " disabled" : "") + ">" +
+        icon("check", 15) + esc(c.busy ? t("ch.code.checking") : t("ch.code.confirm")) + "</button></div></div>";
+}
+
+async function chSetupOpen() {
+  const input = document.getElementById("ch-input");
+  CH_CLAIM.channel = ((input && input.value) || "").trim();
+  CH_CLAIM.code = "";
+  CH_CLAIM.err = "";
+  CH_CLAIM.busy = false;
+  openModal(chClaimModalHTML());
+  try {
+    const out = await apiFetch("/api/v1/channel-verify/start", { body: {} });
+    CH_CLAIM.code = String((out && out.code) || "");
+    CH_CLAIM.ttl = (out && out.ttl_hours) || 24;
+  } catch (e) {
+    CH_CLAIM.err = chClaimErrText(e);
+  }
+  refreshModal(chClaimModalHTML());
+}
+
+async function chSetupConfirm() {
+  if (CH_CLAIM.busy) return;
+  const input = document.getElementById("ch-code-channel");
+  const channel = ((input && input.value) || CH_CLAIM.channel || "").trim();
+  if (!channel) { toast(t("ch.need_link"), "warn"); return; }
+  CH_CLAIM.busy = true;
+  CH_CLAIM.err = "";
+  refreshModal(chClaimModalHTML());
+  try {
+    const res = await apiFetch("/api/v1/channel-verify/confirm", { body: { channel: channel }, timeout: 60000 });
+    ECO.channel = res;
+    ECO.channelSaved = { channel: res.saved || null, saved: !!res.saved };
+    ECO.channelQuery = "@" + ((res.channel && res.channel.username) || "");
+    CH_CLAIM.busy = false;
+    closeModal();
+    toast(t("ch.code.ok"));
+    render();
+  } catch (e) {
+    CH_CLAIM.busy = false;
+    CH_CLAIM.err = chClaimErrText(e);
+    refreshModal(chClaimModalHTML());
+  }
 }
 function chLoadingHTML() {
   const steps = [t("ch.step.posts"), t("ch.step.views"), t("ch.step.gaps"), t("ch.step.advice")];
@@ -28349,7 +28671,7 @@ PAGES.channel = function () {
 };
 /* «Tahlil qilish» / «Kanalni sozlash» — ikkalasi ham serverdan o'qiydi,
    farqi: sozlashda `save: true` va kanal do'kon sozlamasiga yoziladi. */
-async function chRun(save) {
+async function chRun() {
   const input = document.getElementById("ch-input");
   const value = ((input && input.value) || "").trim();
   if (!value) { toast(t("ch.need_link"), "warn"); return; }
@@ -28358,10 +28680,10 @@ async function chRun(save) {
   ECO.channelErr = null;
   render();
   try {
-    const res = await apiFetch("/api/v1/channel-analyze", { body: { channel: value, save: !!save }, timeout: 60000 });
+    /* faqat tahlil — kanalni ulash «Kanalni sozlash» → kod orqali (Macho #70735) */
+    const res = await apiFetch("/api/v1/channel-analyze", { body: { channel: value }, timeout: 60000 });
     ECO.channel = res;
     ECO.channelSaved = { channel: res.saved || null, saved: !!res.saved };
-    if (save) toast(t("ch.saved.toast"));
   } catch (e) {
     ECO.channel = null;
     ECO.channelErr = { message: (e && e.message) || String(e), code: (e && e.code) || "http" };
@@ -28704,7 +29026,15 @@ async function ecoAct(act, el) {
     if (act === "eco_channel_del") { await apiFetch("/api/v1/telegram/channels/" + id, { method: "DELETE" }); ECO.channels = null; ECO.ready.growth = false; ecoLoad("channels", "/api/v1/telegram/channels").then(function () { render(); }); render(); return; }
     if (act === "eco_channel_verify") { await apiFetch("/api/v1/telegram/channels/" + id + "/verify", { body: {} }); ECO.channels = null; ECO.ready.growth = false; ecoLoad("channels", "/api/v1/telegram/channels").then(function () { render(); }); render(); return; }
     /* Kanal tahlili (@70476): tahlil va «Kanalni sozlash» */
-    if (act === "eco_ch_analyze" || act === "eco_ch_save") { await chRun(act === "eco_ch_save"); return; }
+    if (act === "eco_ch_analyze") { await chRun(false); return; }
+    if (act === "eco_ch_setup") { await chSetupOpen(); return; }
+    if (act === "eco_ch_confirm") { await chSetupConfirm(); return; }
+    if (act === "eco_ch_copy") {
+      const code = el.getAttribute("data-copy") || "";
+      try { await navigator.clipboard.writeText(code); toast(t("ch.code.copied")); }
+      catch (e) { toast(code); }
+      return;
+    }
     if (act === "eco_copy") {
       const text = el.getAttribute("data-copy") || "";
       try { await navigator.clipboard.writeText(text); toast(t("eco.copied")); } catch (e) { toast(text); }
@@ -34795,6 +35125,11 @@ function syncAiFormFromState() {
   if (pr) pr.value = aiEffectivePrompt(state.lang);
   const cnt = document.getElementById("ai-prompt-count");
   if (cnt && pr) cnt.textContent = t("ai.prompt_chars", { n: fmtNum(pr.value.length) });
+  /* savdo strategiyasi (Macho #70725) */
+  const sp = document.getElementById("ai-sales-prompt");
+  if (sp) sp.value = String(a.salesPrompt || "");
+  const spc = document.getElementById("ai-sales-count");
+  if (spc) spc.textContent = t("ai.sales.chars", { n: fmtNum(((sp && sp.value) || "").length) });
 }
 
 function saveAISettings(opts) {
@@ -34815,6 +35150,9 @@ function saveAISettings(opts) {
     const val = aiPromptCanon(prEl.value);
     a.promptCustom = (!val || val === aiPromptCanon(aiDefaultPrompt(state.lang))) ? null : prEl.value;
   }
+  /* Savdo strategiyasi — alohida maydon (Macho #70725) */
+  const spEl = el("ai-sales-prompt");
+  if (spEl) a.salesPrompt = String(spEl.value || "").trim().slice(0, 4000);
   a.storeName = v("ai-store", a.storeName) || a.storeName;
   a.tone = v("ai-tone", a.tone) || a.tone;
   a.langs = a.langs || [];
@@ -34855,7 +35193,7 @@ function saveAISettings(opts) {
      ko'rinadi, deploydan keyin yo'qolmaydi. */
   if (typeof SVX !== "undefined" && SVX.live && typeof svxSaveStoreSettings === "function" &&
       typeof svxAiSettingsPayload === "function") {
-    svxSaveStoreSettings({ ai_settings: svxAiSettingsPayload() })
+    svxSaveStoreSettings({ ai_settings: svxAiSettingsPayload(), sales_prompt: String(a.salesPrompt || "") })
       .catch((e) => { if (typeof svxErrorToast === "function") svxErrorToast(e); });
   }
   /* saqlangach forma darhol yana qulflanadi: «✓ Saqlandi» + «O'zgartirish» */
@@ -34916,6 +35254,13 @@ function saveBusiness() {
   if (opu) state.aiSettings.operatorUsername = opu;
   const cur = curStore();
   if (cur) { cur.name = state.business.name; cur.address = state.business.address; }
+  /* Yetkazib berish hududlari — faqat karta ekranda bo'lsa (Macho #70725) */
+  const shipBoxes = document.querySelectorAll(".ship-cb");
+  if (shipBoxes.length) {
+    state.deliveryRegions = Array.prototype.slice.call(shipBoxes)
+      .filter((cb) => cb.checked)
+      .map((cb) => cb.value);
+  }
   save();
   const closing = (ui.page === "settings" && !!ui.setSection);
   if (closing) ui.setSection = null;
@@ -35703,6 +36048,10 @@ function onClick(e) {
       break;
     case "provider_all": closeModal(); go("payments"); break;
     case "channel_open": openModal(channelModal(el.getAttribute("data-ch"))); break;
+    /* Instagram Bio'ni sozlash (Macho #70725) */
+    case "ig_setup": openModal(igSetupModal()); break;
+    case "ig_copy": { const txt = el.getAttribute("data-copy") || igBioText(); copyText(txt); toast(t("con.ig.copied")); break; }
+    case "ig_open": try { window.open("https://www.instagram.com/accounts/edit/", "_blank", "noopener"); } catch (e) { toast("instagram.com/accounts/edit/"); } break;
     case "stock_open": {
       const f = el.getAttribute("data-f");
       ui.stockQuery = "";
@@ -39151,6 +39500,9 @@ const VOICE_WATCHDOG_MS = 15000;
 
 /*: bitta jonli sessiya — RTCPeerConnection, data channel, mikrofon, audio */
 let VOICE_RT = null;
+/*: brauzer ovozi (Web Speech API) — serverdagi kalit kerak emas, 0 so'm */
+let VOICE_BR = null;
+const VOICE_BR_LANGS = { uz: "uz-UZ", ru: "ru-RU", en: "en-US" };
 /*: model ovozi chiqadigan `<audio>` — iOS uni birinchi bosish ichida ko'rishi shart */
 let VOICE_OUT = null;
 /*: o'lchangan vaqtlar (oxirgi 40 navbat) — hisobot va konsol uchun */
@@ -39173,6 +39525,160 @@ function voiceLang() { return VOICE_LANGS[(state && state.lang) || "uz"] || "uz"
 function voiceSupported() {
   return typeof RTCPeerConnection !== "undefined" &&
     !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+}
+
+/* ---------- brauzer ovozi: Web Speech API (0 so'm, Macho #70725) ----------
+   `SpeechRecognition` (gapirganini matnga) + `speechSynthesis` (javobni ovozda).
+   Serverdagi OpenAI kaliti kerak emas; AI javobining o'zi esa oddiy matnli
+   `aiGenerate` orqali keladi — ya'ni hamma tarifda ishlaydi. */
+function voiceBrowserCtor() {
+  if (typeof window === "undefined") return null;
+  return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+}
+function voiceBrowserSupported() {
+  return !!voiceBrowserCtor();
+}
+function voiceBrowserLang() {
+  return VOICE_BR_LANGS[(state && state.lang) || "uz"] || "uz-UZ";
+}
+function voiceBrowserSpeak(text, done) {
+  const finish = function () { if (typeof done === "function") done(); };
+  const v = voiceState();
+  if (v.muted || !text || typeof speechSynthesis === "undefined") { finish(); return; }
+  try { speechSynthesis.cancel(); } catch (e) { /* jim */ }
+  let utter;
+  try { utter = new SpeechSynthesisUtterance(String(text).slice(0, 1200)); } catch (e) { finish(); return; }
+  const lang = voiceBrowserLang();
+  utter.lang = lang;
+  try {
+    const voices = (speechSynthesis.getVoices && speechSynthesis.getVoices()) || [];
+    const short = lang.slice(0, 2).toLowerCase();
+    const match = voices.filter(function (item) {
+      return String(item.lang || "").toLowerCase().indexOf(short) === 0;
+    })[0];
+    if (match) utter.voice = match;
+  } catch (e) { /* ovoz tanlanmasa — brauzer o'zi tanlaydi */ }
+  utter.onend = finish;
+  utter.onerror = finish;
+  try { speechSynthesis.speak(utter); } catch (e) { finish(); }
+}
+
+async function voiceBrowserAsk(text) {
+  const st = VOICE_BR;
+  const v = voiceState();
+  const said = String(text || "").trim();
+  if (!st || !said) return;
+  st.busy = true;
+  try { st.rec.stop(); } catch (e) { /* jim */ }
+  v.line = "";
+  voiceMsgAdd("user", said);
+  voiceSet("thinking", "");
+  const turns = (v.msgs || []).map(function (m) {
+    return { role: m.role === "user" ? "user" : "model", text: m.text };
+  });
+  let reply = "";
+  try {
+    const out = await aiGenerate(turns, aiSystemPrompt());
+    reply = String((out && out.text) || "").trim();
+  } catch (e) {
+    st.busy = false;
+    voiceFail((e && e.code) || "net", (e && e.message) || t("voice.err"));
+    return;
+  }
+  if (!reply) reply = t("voice.err");
+  voiceMsgAdd("assistant", reply);
+  voiceSet("speaking");
+  st.busy = false;
+  voiceBrowserSpeak(reply, function () {
+    if (VOICE_BR !== st || st.closed) return;
+    if (v.status === "speaking") voiceSet("listening");
+    try { st.rec.start(); } catch (e) { /* allaqachon tinglayapti */ }
+  });
+}
+
+function voiceBrowserStart() {
+  if (VOICE_RT) return;
+  if (VOICE_BR) return;
+  const Ctor = voiceBrowserCtor();
+  if (!Ctor) { voiceFail("unsupported", t("voice.br_unsupported")); return; }
+  const v = voiceState();
+  v.msgs = [];
+  v.line = "";
+  v.notice = "";
+  v.code = "";
+  v.lat = "";
+  let rec;
+  try { rec = new Ctor(); } catch (e) { voiceFail("unsupported", t("voice.br_unsupported")); return; }
+  rec.lang = voiceBrowserLang();
+  rec.continuous = true;
+  rec.interimResults = true;
+  const st = { rec: rec, listening: false, busy: false, closed: false, final: "" };
+  VOICE_BR = st;
+  rec.onstart = function () {
+    if (VOICE_BR !== st || st.closed) return;
+    st.listening = true;
+    if (!st.busy) voiceSet("listening");
+  };
+  rec.onresult = function (ev) {
+    if (VOICE_BR !== st || st.closed || st.busy) return;
+    let interim = "";
+    const results = (ev && ev.results) || [];
+    for (let i = (ev && ev.resultIndex) || 0; i < results.length; i++) {
+      const result = results[i];
+      const piece = (result && result[0] && result[0].transcript) || "";
+      if (result && result.isFinal) st.final += piece;
+      else interim += piece;
+    }
+    v.line = (st.final + " " + interim).trim();
+    voicePaint();
+    const said = String(st.final || "").trim();
+    if (said) {
+      st.final = "";
+      voiceBrowserAsk(said);
+    }
+  };
+  rec.onerror = function (ev) {
+    if (VOICE_BR !== st || st.closed) return;
+    const code = String((ev && ev.error) || "");
+    if (code === "no-speech") {
+      v.notice = t("voice.br_no_speech");
+      voicePaint();
+      return;
+    }
+    if (code === "not-allowed" || code === "service-not-allowed") {
+      voiceBrowserStop(true);
+      voiceFail("mic_denied", t("voice.mic_denied"));
+    }
+    /* «aborted» — o'zimiz to'xtatganmiz, xato emas */
+  };
+  rec.onend = function () {
+    st.listening = false;
+    if (VOICE_BR !== st || st.closed || st.busy) return;
+    /* Chrome jim turganda sessiyani yopadi — oyna ochiq turganicha qayta boshlaymiz */
+    try { rec.start(); } catch (e) { /* jim */ }
+  };
+  try {
+    rec.start();
+  } catch (e) {
+    VOICE_BR = null;
+    voiceFail("unsupported", t("voice.br_unsupported"));
+    return;
+  }
+  voiceSet("listening", t("voice.br_free"));
+  voiceRecord("browser_start", { lang: rec.lang });
+}
+
+function voiceBrowserStop(silent) {
+  const st = VOICE_BR;
+  VOICE_BR = null;
+  try { if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel(); } catch (e) { /* jim */ }
+  if (st) {
+    st.closed = true;
+    try { st.rec.onend = null; st.rec.onresult = null; st.rec.onerror = null; } catch (e) { /* jim */ }
+    try { st.rec.abort(); } catch (e) { /* jim */ }
+    voiceRecord("browser_stop", { turns: (voiceState().msgs || []).length });
+  }
+  if (!silent) voiceSet("idle", "");
 }
 
 /* ---------- vaqt o'lchovi -------------------------------------------------- */
@@ -39277,11 +39783,15 @@ function voiceStateText(v) {
   if (v.status === "speaking") return t("voice.speaking");
   /* xato matni alohida `.voice-notice` da — bu yerda takrorlanmaydi */
   if (v.status === "error") return "";
-  return VOICE_RT ? t("voice.listening") : t("voice.hint");
+  return (VOICE_RT || VOICE_BR) ? t("voice.listening") : t("voice.hint");
 }
 
 function voiceHintText(v) {
   if (!v) v = voiceState();
+  if (VOICE_BR) {
+    if (v.muted) return t("voice.muted");
+    return v.status === "listening" ? t("voice.br_hint") : t("voice.tap_end");
+  }
   if (!VOICE_RT) return v.status === "error" ? "" : t("voice.hint");
   if (v.muted) return t("voice.muted");
   if (v.status === "listening") return t("voice.live_hint");
@@ -39420,9 +39930,12 @@ function voiceFail(code, fallback) {
 /* ---------- sessiya: ochish -------------------------------------------- */
 async function voiceStart() {
   const v = voiceState();
-  if (VOICE_RT) return;
+  if (VOICE_RT || VOICE_BR) return;
   if (!voiceLive()) { toast(t("rcpt.demo_only"), "warn"); return; }
   if (!voiceSupported()) { voiceFail("unsupported", t("voice.unsupported")); return; }
+  /* 2026-12-08 (#70725): serverdagi ovoz kaliti yo'q bo'lsa — brauzer ovozi.
+     Kalit bor bo'lsa — avvalgidek jonli Realtime suhbat. */
+  if (state.voiceReady === false) { voiceBrowserStart(); return; }
 
   v.msgs = [];
   v.line = "";
@@ -39457,6 +39970,12 @@ async function voiceStart() {
     v.busy = false;
     const code = (ses.error && ses.error.code) || "net";
     voiceRecord("session_failed", { ms: ses.ms, code: code });
+    /* server kaliti yo'q — brauzer ovozi bilan davom etamiz (0 so'm) */
+    if (code === "openai_not_configured" || code === "openai_auth_error") {
+      state.voiceReady = false;
+      voiceBrowserStart();
+      return;
+    }
     voiceFail(code, (ses.error && ses.error.message) || t("voice.err_connect"));
     return;
   }
@@ -39801,6 +40320,12 @@ function voiceSendText() {
   const v = voiceState();
   const text = String((input && input.value) || "").trim();
   if (!text) return;
+  if (VOICE_BR) {
+    /* brauzer ovozi rejimida — yozilgan matn ham o'sha AI'ga ketadi */
+    if (input) input.value = "";
+    voiceBrowserAsk(text);
+    return;
+  }
   if (!VOICE_RT || !VOICE_RT.dc || VOICE_RT.dc.readyState !== "open") {
     /* jonli sessiya yo'q — xabar yo'qolmasin: matn rejimiga o'tkazamiz */
     v.notice = t("voice.err_net");
@@ -39828,6 +40353,9 @@ function voiceToggleMute() {
   if (rt && rt.stream) {
     rt.stream.getAudioTracks().forEach(function (track) { track.enabled = !v.muted; });
   }
+  if (VOICE_BR && v.muted && typeof speechSynthesis !== "undefined") {
+    try { speechSynthesis.cancel(); } catch (e) { /* jim */ }
+  }
   voicePaint();
 }
 
@@ -39840,6 +40368,7 @@ function voiceReleaseStream(stream) {
 }
 
 function voiceRelease() {
+  if (VOICE_BR) voiceBrowserStop(true);
   const rt = VOICE_RT;
   VOICE_RT = null;
   voiceTickStop();
@@ -39856,6 +40385,7 @@ function voiceRelease() {
 
 /* suhbatni yakunlash: serverga daqiqa/navbat yuboriladi (xarajat hisobi) */
 function voiceStop() {
+  if (VOICE_BR) { voiceBrowserStop(); return; }
   const rt = VOICE_RT;
   if (!rt) return;
   const seconds = Math.min(VOICE_MAX_REPORT_S, Math.round((Date.now() - rt.startedAt) / 1000));
@@ -39877,6 +40407,7 @@ function voiceStop() {
 
 /* Rejim almashganda chaqiriladi (modal ichida) — xato bo'lsa ham tozalanadi */
 function voiceLeave() {
+  if (VOICE_BR) { voiceBrowserStop(); return; }
   if (VOICE_RT) voiceStop();
   else {
     const v = voiceState();
@@ -39950,6 +40481,7 @@ function voiceBackToText() {
 function voiceTap() {
   const v = voiceState();
   if (v.status === "error" || v.code) { voiceRetry(); return; }
+  if (VOICE_BR) { voiceBrowserStop(); voiceRecord("ended_by_tap", {}); return; }
   if (!VOICE_RT) { voiceStart(); return; }
   voiceStop();
   voiceRecord("ended_by_tap", {});
@@ -39957,6 +40489,7 @@ function voiceTap() {
 
 /* «Qayta urinish» — xato holatidan toza qayta ulanish (#44373 item 8) */
 function voiceRetry() {
+  if (VOICE_BR) voiceBrowserStop(true);
   voiceRelease();
   const v = voiceState();
   v.notice = "";
@@ -39964,6 +40497,7 @@ function voiceRetry() {
   v.status = "idle";
   v.lat = "";
   voicePaint();
+  if (state.voiceReady === false) { voiceBrowserStart(); return; }
   voiceStart();
 }
 
