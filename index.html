@@ -20,6 +20,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="assets/savrix-mark-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/savrix-mark-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="canonical" href="https://savrix.uz/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://savrix.uz/">
 <meta property="og:site_name" content="SAVRIX">
@@ -29,6 +30,16 @@
 <meta property="og:image:alt" content="SAVRIX — Smart commerce, AI powered">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://savrix.uz/assets/savrix-og.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SAVRIX",
+ "applicationCategory":"BusinessApplication","operatingSystem":"Web, Telegram Mini App, iOS, Android",
+ "url":"https://savrix.uz/","inLanguage":["uz","ru","en"],
+ "description":"SAVRIX — O'zbekiston do'konlari uchun AI savdo platformasi: Telegram bot, AI sotuvchi, ombor, buyurtma, kassa va P2P to'lov bitta panelda.",
+ "offers":[{"@type":"Offer","name":"Start","price":"120000","priceCurrency":"UZS","category":"monthly"},
+           {"@type":"Offer","name":"Biznes","price":"249000","priceCurrency":"UZS","category":"monthly"},
+           {"@type":"Offer","name":"Pro","price":"550000","priceCurrency":"UZS","category":"monthly"}],
+ "publisher":{"@type":"Organization","name":"SAVRIX","url":"https://savrix.uz/","email":"support@savrix.uz"}}
+</script>
 <style>
 
 /* Hallmark v2.0.0 | app | modern-minimal | obsidian + emerald */
@@ -783,6 +794,12 @@ body[data-page="onboarding"] .toasts{bottom:auto;top:14px}
 .offline-dot{width:7px;height:7px;border-radius:50%;background:var(--slate-300);display:inline-block;margin-right:var(--space-1)}
 .job{border:1px solid var(--line);border-radius:12px;background:var(--surface-3);padding:var(--space-4);color:var(--ink)}
 .job-top{display:flex;align-items:center;gap:var(--space-2);margin-bottom:var(--space-3)}
+/* Kuryer kunlik hisob-kitobi (Yetkazib berish sahifasi ichida) */
+.cd-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cd-cell{background:var(--surface-2,#F4F6F8);border:1px solid var(--line,rgba(0,0,0,.06));border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.cd-cell span{font-size:11px;color:var(--ink-3)}
+.cd-cell b{font-size:20px;font-weight:700;line-height:1.1}
+@media (max-width:520px){.cd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .job-top b{font-size:13px}
 .job-line{display:flex;gap:var(--space-2);align-items:flex-start;font-size:12px;color:var(--ink-3);padding:var(--space-1) 0}
 .job-line svg{flex:0 0 14px;margin-top:2px;color:var(--ink-3)}
@@ -8553,6 +8570,7 @@ const I18N = {
     "ord.status_line": "Buyurtma holati: {{cur}} ({{n}}/{{total}})",
 
     "dash.kpi.revenue": "Bugungi tushum", "dash.kpi.revenue_hint": "kechagiga nisbatan",
+    "dash.kpi.no_compare": "kechaga nisbatan ma'lumot yo'q", "dash.kpi.debt": "Qarzga sotuv",
     "dash.kpi.orders": "Bugungi buyurtmalar", "dash.kpi.orders_hint": "shundan AI yopgan",
     "dash.kpi.ai": "AI yopgan savdo", "dash.kpi.ai_hint": "umumiy buyurtmadan",
     "dash.kpi.pending": "To'lov kutilmoqda", "dash.kpi.pending_hint": "so'm to'lov kutilmoqda",
@@ -9174,6 +9192,9 @@ const I18N = {
     "dlv.pickup_line_short": "{{branch}} · o'zi olib ketadi",
     "dlv.couriers": "Kuryerlar", "dlv.couriers_sub": "Platforma kuryerlari va mustaqil taksilar",
     "dlv.jobs": "Jo'natmalar", "dlv.jobs_sub": "Ochiq e'londa manzil va telefon yashirin",
+    "dlv.day_title": "Kuryer kunlik hisob-kitobi", "dlv.day_sub": "Bugungi buyurtmalardan hisoblanadi",
+    "dlv.day_handed": "Berildi", "dlv.day_delivered": "Yetkazildi", "dlv.day_returned": "Qaytdi", "dlv.day_left": "Qoldi",
+    "pos.stage_failed": "Sotuv saqlandi, lekin «Yetkazildi» bosqichiga o'tmadi: {{msg}}",
     "dlv.accept": "Qabul qilish", "dlv.accepted": "Jo'natma qabul qilindi — manzil ochildi",
     "dlv.assign": "Kuryer biriktirish", "dlv.assigned": "{{courier}} biriktirildi",
     "dlv.mask_note": "Telefon va to'liq manzil kuryer qabul qilgandan keyin ochiladi",
@@ -9541,12 +9562,12 @@ const I18N = {
     "land.trust_kicker": "Ishonch va xavfsizlik", "land.trust_title": "Ishonchli infratuzilma va tezkor ulanish",
     "land.trust_sub": "Do'koningiz ma'lumotlari himoyalangan, Telegram bot esa bir necha daqiqada ulanadi.",
     "land.t1t": "Telegram bot — bugundan faol", "land.t1d": "Mijozlar bilan suhbat, AI javoblar va buyurtma qabul qilish hozirdanoq ishlaydi.",
-    "land.t2t": "Email OTP va 2FA himoya", "land.t2d": "HTTPS shifrlash, Email OTP tasdiqlash kodi va rollar bo'yicha ruxsat nazorati.",
+    "land.t2t": "Email kod bilan tasdiqlash", "land.t2d": "HTTPS shifrlash, email kod bilan tasdiqlash va rollar bo'yicha ruxsat nazorati.",
     "land.t3t": "Instagram Direct — yo'l xaritasida", "land.t3d": "Meta ruxsatidan so'ng Instagram Direct ham shu oynaga ulanadi.",
     "land.faq_title": "Tez-tez so'raladigan savollar",
-    "land.q1": "To'lovdan keyin do'kon darhol ochiladimi?", "land.a1": "Ha. Tarifni tanlab, to'lovni kartaga o'tkazasiz — pul tasdiqlangach tarif darhol yoqiladi va panel ochiladi.",
+    "land.q1": "To'lovdan keyin do'kon darhol ochiladimi?", "land.a1": "Tarifni tanlab, to'lovni kartaga o'tkazasiz. To'lov tasdiqlangach tarif avtomatik yoqiladi va panel ochiladi — odatda bir necha daqiqada.",
     "land.q2": "Telegram botni ulash qiyinmi?", "land.a2": "Yo'q — umumiy @Savrixuzbot ishlatiladi: Sozlamalar → Telegram'da hisobingizni bir marta bog'laysiz, bot tokeni so'ralmaydi. Shaxsiy Telegram chatingizni AI'ga ulash uchun @BotFather'da Secretary Mode'ni yoqasiz.",
-    "land.q3": "Tarifni keyin o'zgartirsam bo'ladimi?", "land.a3": "Ha — yuqori tarifga istalgan vaqtda o'tasiz, farq summasi keyingi to'lovga qo'shiladi.",
+    "land.q3": "Tarifni keyin o'zgartirsam bo'ladimi?", "land.a3": "Ha — istalgan vaqtda boshqa tarifga o'tasiz. Yangi tarif to'liq narxda olinadi, qolgan kunlar yo'qolmaydi: muddat ustiga qo'shiladi.",
     "land.about_kicker": "SAVRIX haqida", "land.about_title": "O'zbekiston do'konlari uchun bitta savdo paneli",
     "land.about_sub": "SAVRIX — Instagram, Telegram va kassa savdosini bir joyda boshqaradigan platforma.",
     "land.about1t": "Nima uchun yaratilgan", "land.about1d": "Kichik do'konlar katalog, ombor, buyurtma va mijozlarga javobni bitta joyda yuritishi uchun. AI sotuvchi savollarga javob beradi, egasi esa faqat qaror qabul qiladi.",
@@ -9996,6 +10017,7 @@ const I18N = {
     "ord.status_line": "Order status: {{cur}} ({{n}}/{{total}})",
 
     "dash.kpi.revenue": "Today's revenue", "dash.kpi.revenue_hint": "vs yesterday",
+    "dash.kpi.no_compare": "no comparison with yesterday yet", "dash.kpi.debt": "Credit sales",
     "dash.kpi.orders": "Orders today", "dash.kpi.orders_hint": "closed by AI",
     "dash.kpi.ai": "AI-closed sales", "dash.kpi.ai_hint": "of all orders",
     "dash.kpi.pending": "Pending payments", "dash.kpi.pending_hint": "awaiting payment",
@@ -10617,6 +10639,9 @@ const I18N = {
     "dlv.pickup_line_short": "{{branch}} · self pickup",
     "dlv.couriers": "Couriers", "dlv.couriers_sub": "Platform couriers and independent drivers",
     "dlv.jobs": "Dispatches", "dlv.jobs_sub": "Address and phone are hidden in the open listing",
+    "dlv.day_title": "Courier daily settlement", "dlv.day_sub": "Calculated from today's orders",
+    "dlv.day_handed": "Handed", "dlv.day_delivered": "Delivered", "dlv.day_returned": "Returned", "dlv.day_left": "Left",
+    "pos.stage_failed": "Sale saved, but the DELIVERED step failed: {{msg}}",
     "dlv.accept": "Accept", "dlv.accepted": "Dispatch accepted — address unlocked",
     "dlv.assign": "Assign courier", "dlv.assigned": "{{courier}} assigned",
     "dlv.mask_note": "Phone and full address unlock once the courier accepts",
@@ -10982,12 +11007,12 @@ const I18N = {
     "land.trust_kicker": "Trust & security", "land.trust_title": "Reliable infrastructure and fast setup",
     "land.trust_sub": "Your store data stays protected, and your Telegram bot connects in minutes.",
     "land.t1t": "Telegram bot — live today", "land.t1d": "Customer chats, AI replies, and order capture work right away.",
-    "land.t2t": "Email OTP & 2FA protection", "land.t2d": "HTTPS encryption, Email OTP verification, and role-based access control.",
+    "land.t2t": "Email code verification", "land.t2d": "HTTPS encryption, email code verification, and role-based access control.",
     "land.t3t": "Instagram Direct — on the roadmap", "land.t3d": "After Meta approval, Instagram Direct joins the same inbox.",
     "land.faq_title": "Frequently asked questions",
     "land.q1": "Does the store open right after payment?", "land.a1": "Yes. Pick a plan and transfer the payment to the card — once it is confirmed the plan turns on and the panel opens.",
     "land.q2": "Is it hard to connect a Telegram bot?", "land.a2": "No — every shop uses the shared @Savrixuzbot: link your account once in Settings → Telegram, no bot token needed. To let AI answer your personal Telegram chats, turn on Secretary Mode in @BotFather.",
-    "land.q3": "Can I change the plan later?", "land.a3": "Yes — you can move to a higher plan any time; the difference is added to the next payment.",
+    "land.q3": "Can I change the plan later?", "land.a3": "Yes — any time. The new plan is charged at its full price and the remaining days are not lost: they are added on top of the period.",
     "land.about_kicker": "About SAVRIX", "land.about_title": "One sales panel for shops in Uzbekistan",
     "land.about_sub": "SAVRIX brings Instagram, Telegram and counter sales into one place.",
     "land.about1t": "Why it exists", "land.about1d": "So a small shop can keep its catalogue, stock, orders and customer replies in one place. The AI seller answers questions; the owner makes the decisions.",
@@ -11437,6 +11462,7 @@ const I18N = {
     "ord.status_line": "Статус заказа: {{cur}} ({{n}}/{{total}})",
 
     "dash.kpi.revenue": "Выручка за сегодня", "dash.kpi.revenue_hint": "к вчерашнему дню",
+    "dash.kpi.no_compare": "пока нет данных за вчера", "dash.kpi.debt": "Продажи в долг",
     "dash.kpi.orders": "Заказы за сегодня", "dash.kpi.orders_hint": "закрыто AI",
     "dash.kpi.ai": "Продажи AI", "dash.kpi.ai_hint": "от всех заказов",
     "dash.kpi.pending": "Ожидают оплаты", "dash.kpi.pending_hint": "ожидает оплаты",
@@ -12058,6 +12084,9 @@ const I18N = {
     "dlv.pickup_line_short": "{{branch}} · самовывоз",
     "dlv.couriers": "Курьеры", "dlv.couriers_sub": "Курьеры платформы и независимые водители",
     "dlv.jobs": "Отправления", "dlv.jobs_sub": "В открытом объявлении адрес и телефон скрыты",
+    "dlv.day_title": "Дневной расчёт курьера", "dlv.day_sub": "Считается по сегодняшним заказам",
+    "dlv.day_handed": "Выдано", "dlv.day_delivered": "Доставлено", "dlv.day_returned": "Возврат", "dlv.day_left": "Осталось",
+    "pos.stage_failed": "Продажа сохранена, но переход в «Доставлено» не удался: {{msg}}",
     "dlv.accept": "Принять", "dlv.accepted": "Отправление принято — адрес открыт",
     "dlv.assign": "Назначить курьера", "dlv.assigned": "Назначен {{courier}}",
     "dlv.mask_note": "Телефон и полный адрес открываются после принятия курьером",
@@ -12423,12 +12452,12 @@ const I18N = {
     "land.trust_kicker": "Надёжность и безопасность", "land.trust_title": "Надёжная инфраструктура и быстрый запуск",
     "land.trust_sub": "Данные магазина защищены, а Telegram-бот подключается за несколько минут.",
     "land.t1t": "Telegram-бот — работает сегодня", "land.t1d": "Диалоги с клиентами, AI-ответы и приём заказов доступны уже сейчас.",
-    "land.t2t": "Email OTP и 2FA", "land.t2d": "HTTPS-шифрование, одноразовый Email OTP и контроль доступа по ролям.",
+    "land.t2t": "Подтверждение кодом на email", "land.t2d": "HTTPS-шифрование, подтверждение кодом на email и контроль доступа по ролям.",
     "land.t3t": "Instagram Direct — в планах", "land.t3d": "После одобрения Meta Instagram Direct тоже появится в этом окне.",
     "land.faq_title": "Частые вопросы",
     "land.q1": "Магазин открывается сразу после оплаты?", "land.a1": "Да. Выберите тариф и переведите оплату на карту — после подтверждения тариф включается и панель открывается.",
     "land.q2": "Сложно ли подключить Telegram-бота?", "land.a2": "Нет — все магазины используют общий @Savrixuzbot: в Настройках → Telegram вы один раз привязываете аккаунт, токен бота не нужен. Чтобы AI отвечал в вашем личном Telegram, включите Secretary Mode в @BotFather.",
-    "land.q3": "Можно ли сменить тариф позже?", "land.a3": "Да — перейти на старший тариф можно в любой момент, разница добавится к следующей оплате.",
+    "land.q3": "Можно ли сменить тариф позже?", "land.a3": "Да — в любой момент. Новый тариф оплачивается по полной цене, оставшиеся дни не теряются: срок продлевается.",
     "land.about_kicker": "О SAVRIX", "land.about_title": "Одна панель продаж для магазинов Узбекистана",
     "land.about_sub": "SAVRIX объединяет продажи в Instagram, Telegram и на кассе в одном месте.",
     "land.about1t": "Зачем создан", "land.about1d": "Чтобы небольшой магазин вёл каталог, склад, заказы и ответы клиентам в одном месте. AI-продавец отвечает на вопросы, а владелец принимает решения.",
@@ -15679,15 +15708,14 @@ function svxMapOrder(o, skuIdx) {
 
 function svxDailyFromOrders(orders) {
   const now = ts();
-  const paidStatuses = ["paid", "preparing", "ready_for_pickup", "courier_assigned", "picked_up", "delivered"];
   const out = [];
   for (let d = 0; d < 365; d++) {
     const dayStart = new Date(now - d * 86400000);
     dayStart.setHours(0, 0, 0, 0);
     const from = dayStart.getTime(), to = from + 86400000;
     const list = orders.filter((o) => o.createdAt >= from && o.createdAt < to);
-    const rev = list.filter((o) => paidStatuses.indexOf(o.status) >= 0)
-      .reduce((a, o) => a + (o.subtotal != null ? o.subtotal : orderSubtotal(o)), 0);
+    /* grafik va KPI bir xil manbadan: to'langan buyurtma + orderTotal */
+    const rev = list.reduce((a, o) => a + revenueOf(o), 0);
     out.push({ d: d, revenue: rev, orders: list.length, ai: list.filter((o) => o.aiClosed).length, date: from });
   }
   return out;
@@ -15880,7 +15908,8 @@ function svxPatchState(products, orders, movements) {
   state.payments = state.orders
     .filter((o) => deadPay.indexOf(o.status) < 0)
     .map((o) => {
-      const paid = paidStatuses.indexOf(o.status) >= 0;
+      /* «To'langan» — faqat pul holati bo'yicha; yetkazilgan degani to'langan emas */
+      const paid = isPaidOrder(o);
       return {
         id: "svxpay_" + o.api_code, provider: o.payment.provider, orderNum: o.num,
         amount: orderTotal(o), status: paid ? "paid" : "pending", verified: paid,
@@ -16724,8 +16753,12 @@ async function svxPosCheckout() {
         discount_amount: posDiscount()
       }
     });
-    /* to'landi belgisi faqat pul tushgan sotuvda qo'yiladi — qarz «unpaid» qoladi */
-    try { await svxAdvance(created.order_code, "delivered", pay !== "debt"); } catch (e2) { /* holat zanjiri bo'lmasa ham sotuv saqlangan */ }
+    /* to'landi belgisi faqat pul tushgan sotuvda qo'yiladi — qarz «unpaid» qoladi.
+       Holatni DELIVERED ga o'tkazishda xato bo'lsa YASHIRILMAYDI: kassir ko'radi
+       (sotuv baribir saqlangan, keyin «Buyurtmalar»dan tuzatiladi). */
+    let stageError = null;
+    try { await svxAdvance(created.order_code, "delivered", pay !== "debt"); }
+    catch (e2) { stageError = (e2 && e2.message) ? e2.message : String(e2 || ""); }
     ui.posLast = {
       id: "svxo_" + created.order_code, num: created.order_code,
       total: Number(created.total_amount) || total, pay: pay,
@@ -16743,6 +16776,7 @@ async function svxPosCheckout() {
     ui.posPay = "cash";
     await svxLoadData({ render: true });
     toast(t("pos.done") + " · " + created.order_code + " · " + fmtMoney(total), "", true);
+    if (stageError) toast(t("pos.stage_failed", { msg: stageError }), "warn");
     openModal(posReceiptModal());
   } catch (e) {
     svxErrorToast(e);
@@ -18933,10 +18967,12 @@ function reservedFor(vid) {
   const extra = found && found.variant ? (parseInt(found.variant.reserved_extra, 10) || 0) : 0;
   return orderReservedFor(vid) + Math.max(0, extra);
 }
-/* Kam qoldi chegarasi (standart 3) */
+/* Kam qoldi chegarasi — YAGONA manba (5). Variantda alohida chegara bo'lsa,
+   o'sha ishlatiladi; Ombor, Panel va AI Jamoa bir xil raqamni ko'rsatadi. */
+const LOW_STOCK_DEFAULT = 5;
 function lowLimit(v) {
   const n = v ? parseInt(v.low, 10) : NaN;
-  return isNaN(n) || n < 0 ? 3 : n;
+  return isNaN(n) || n < 0 ? LOW_STOCK_DEFAULT : n;
 }
 function availableOf(vid) {
   const found = variantById(vid);
@@ -18962,9 +18998,29 @@ function orderSubtotal(o) {
    uchun subtotal + yetkazish − chegirma. Shu bilan Panel, Analitika, To'lovlar
    va Mijozlar bir xil summani ko'rsatadi (2026-12-08 audit). */
 function orderTotal(o) {
+  /* YAGONA formula: Jami = mahsulotlar + yetkazish − chegirma. KPI, grafik,
+     hisobot va «eng katta kun» hammasi shu funksiyadan foydalanadi. */
   if (o && o.total != null && isFinite(Number(o.total))) return Math.max(0, Number(o.total));
   return Math.max(0, orderSubtotal(o) + (o.delivery || 0) - (o.discount || 0));
 }
+/* O'lik holatlar: bekor/qaytarilgan buyurtma hech qanday tushumga kirmaydi */
+const DEAD_ORDER_STATUSES = ["cancelled", "returned", "refunded"];
+/* To'langanmi — faqat pul holati bo'yicha (yetkazilgan bo'lishi shart emas) */
+function isPaidOrder(o) {
+  if (!o) return false;
+  if (DEAD_ORDER_STATUSES.indexOf(o.status) >= 0) return false;
+  if (o.payment && o.payment.status) return o.payment.status === "paid";
+  return String(o.payment_status || "") === "paid";
+}
+/* Qarzga sotuv (unpaid / debt): tushumga QO'SHILMAYDI, alohida ko'rsatiladi */
+function isDebtOrder(o) {
+  if (!o || DEAD_ORDER_STATUSES.indexOf(o.status) >= 0) return false;
+  const st = o.payment ? o.payment.status : (String(o.payment_status || "") === "paid" ? "paid" : "none");
+  return st === "none" || st === "pending";
+}
+/* Tushum: faqat to'langan buyurtma, orderTotal bilan */
+function revenueOf(o) { return isPaidOrder(o) ? orderTotal(o) : 0; }
+function debtOf(o) { return isDebtOrder(o) ? orderTotal(o) : 0; }
 function statusChip(status) {
   const map = {
     draft: "slate", pending_payment: "amber", paid: "blue", preparing: "violet",
@@ -19991,7 +20047,7 @@ function landPlanCard(pid, hot) {
       ? '<div class="lp-sec no">' + esc(t("pland.excl")) + "</div>" +
         '<ul class="lp-no">' + tier.no.map((f) => "<li>" + icon("x", 12) + "<span>" + esc(t(f)) + "</span></li>").join("") + "</ul>"
       : "") +
-    '<button type="button" class="btn ' + (hot ? "btn-primary" : "btn-ghost") + ' btn-block" data-act="auth_start">' + esc(t("land.start")) + "</button>" +
+    '<button type="button" class="btn ' + (hot ? "btn-primary" : "btn-ghost") + ' btn-block" data-act="auth_start" data-plan="' + esc(pid) + '">' + esc(t("land.start")) + "</button>" +
   "</article>";
 }
 function landingHTML() {
@@ -20877,7 +20933,9 @@ function computeKPIs() {
   const today = ts();
   const paidStatuses = ["paid", "preparing", "ready_for_pickup", "courier_assigned", "picked_up", "delivered"];
   const todays = state.orders.filter((o) => sameDay(o.createdAt, today));
-  const revenue = todays.filter((o) => paidStatuses.includes(o.status)).reduce((a, o) => a + orderTotal(o), 0);
+  const revenue = todays.reduce((a, o) => a + revenueOf(o), 0);
+  /* qarzga sotuv alohida — tushumga qo'shilmaydi */
+  const debt = todays.reduce((a, o) => a + debtOf(o), 0);
   const aiClosed = todays.filter((o) => o.aiClosed).length;
   const pending = state.orders.filter((o) => o.status === "pending_payment" || o.status === "draft");
   const pendingSum = pending.reduce((a, o) => a + orderTotal(o), 0);
@@ -20897,6 +20955,7 @@ function computeKPIs() {
   const f = storeF();
   return {
     revenue: sc(revenue, f.rev), orders: sc(todays.length, f.ord), aiClosed: sc(aiClosed, f.ai),
+    debt: sc(debt, f.rev),
     pending: sc(pending.length, f.ord), pendingSum: sc(pendingSum, f.rev),
     low, out, lowAll: low.concat(out), yest: sc(yest.revenue, f.rev), todays
   };
@@ -21684,7 +21743,9 @@ function heroBento(k, delta) {
       '<span class="spacer"></span><span class="chip slate">UZS</span></div>' +
     '<button type="button" class="hero-amt" data-act="kpi_open" data-k="total" aria-label="' + esc(t("dash.balance") + " — " + t("dash.pay.open")) + '">' +
       '<span data-count="' + dashTotalRevenue() + '">' + fmtNum(dashTotalRevenue()) + "</span><small>" + CUR[state.lang] + '</small><span class="hero-go">' + icon("chevright", 14) + "</span></button>" +
-    '<div class="hero-delta"><span class="' + (delta >= 0 ? "up" : "down") + '">' + (delta >= 0 ? "▲ " : "▼ ") + Math.abs(delta) + "%</span><span>" + esc(t("dash.balance.hint")) + "</span></div>" +
+    '<div class="hero-delta">' + (delta == null
+      ? '<span>' + esc(t("dash.kpi.no_compare")) + "</span>"
+      : '<span class="' + (delta >= 0 ? "up" : "down") + '">' + (delta >= 0 ? "▲ " : "▼ ") + Math.abs(delta) + "%</span><span>" + esc(t("dash.balance.hint")) + "</span>") + "</div>" +
     sparkSVG() +
     '<div class="hero-actions">' +
       '<button class="pill-btn dark" data-act="nav" data-page="inbox">' + icon("inbox", 15) + esc(t("dash.hero.chat")) + "</button>" +
@@ -21707,7 +21768,9 @@ function kpiBento(k, delta) {
     '<button type="button" class="kpi-accent" data-act="kpi_open" data-k="revenue" aria-label="' + esc(t("dash.kpi.revenue") + " — " + t("dash.pay.open")) + '">' +
       '<span class="ka-top"><span class="kpi-label">' + esc(t("dash.kpi.revenue")) + '</span><span class="ka-ic">' + icon("cash", 14) + "</span></span>" +
       '<span class="ka-val"><span data-count="' + k.revenue + '">' + fmtNum(k.revenue) + "</span><small>" + CUR[state.lang] + "</small></span>" +
-      '<span class="ka-foot"><span class="' + (delta >= 0 ? "ka-up" : "ka-down") + '">' + (delta >= 0 ? "▲ " : "▼ ") + Math.abs(delta) + "%</span>" + esc(t("dash.kpi.revenue_hint")) + "</span>" +
+      '<span class="ka-foot">' + (delta == null
+        ? '<span class="ka-flat">' + esc(t("dash.kpi.no_compare")) + "</span>"
+        : '<span class="' + (delta >= 0 ? "ka-up" : "ka-down") + '">' + (delta >= 0 ? "▲ " : "▼ ") + Math.abs(delta) + "%</span>" + esc(t("dash.kpi.revenue_hint"))) + "</span>" +
     "</button>" +
     tile("orders", "orders", "dash.kpi.orders", '<span data-count="' + k.orders + '">' + k.orders + "</span>", "<b>" + k.aiClosed + "</b> " + esc(t("dash.kpi.orders_hint")), "var(--ic-blue-soft)", "var(--ic-blue-fg)") +
     tile("ai", "ai", "dash.kpi.ai", '<span data-count="' + k.aiClosed + '">' + k.aiClosed + '</span> <small>/ ' + k.orders + "</small>", "<b>" + rate + "%</b> " + esc(t("dash.kpi.ai_hint")), "var(--ic-violet-soft)", "var(--ic-violet-fg)") +
@@ -22058,7 +22121,10 @@ function paywallHTML() {
 PAGES.dashboard = function () {
   if (!isOwner()) return staffHomeHTML();
   const k = computeKPIs();
-  const delta = k.yest ? Math.round(((k.revenue - k.yest) / k.yest) * 100) : 0;
+  /* kechagiga nisbatan: kun tugamagan yoki bugun hali sotuv 0 bo'lsa
+     chalg'ituvchi «▼100%» chiqmasin — delta yo'q (null) deb ko'rsatiladi */
+  const delta = (!k.yest || !k.revenue) ? null
+    : Math.round(((k.revenue - k.yest) / k.yest) * 100);
   return trialBannerHTML() + greetBento() +
     '<div class="bento-top">' + heroBento(k, delta) + kpiBento(k, delta) + chartBento(k) + "</div>" +
     svxStoreCardHTML() +
@@ -22428,7 +22494,7 @@ function limitDemo() {
     ["Salom, Nike Pegasus 41 bormi?", "Assalomu alaykum! Ha, Nike Air Zoom Pegasus 41 bor — 1 290 000 so'm. Qaysi o'lcham kerak?"],
     ["42 o'lcham bormi?", "42 o'lcham: qora 8 dona, oq 5 dona. Qaysi rangni olaylik?"],
     ["Qorasidan. Yetkazish qancha?", "Toshkent bo'ylab yetkazish 25 000 so'm, 2 soat ichida."],
-    ["Yana bir savol: kafolat bormi?", "Ha, 12 oy rasmiy kafolat. Chek chatga yuboriladi."],
+    ["Yana bir savol: kafolat bormi?", "Kafolat shartini do'konning o'zi belgilaydi — buyurtma tasdiqlanganda aytiladi. Chek chatga yuboriladi."],
     ["To'lov qanday?", "Payme, Click yoki Uzum Bank — to'lov havolasi chatga keladi."],
     ["Rahmat, o'ylab ko'raman", "Albatta! Band qilib qo'yaymi yoki keyinroq yozasizmi?"],
     ["Yana narxini aytingchi?", "Nike Air Zoom Pegasus 41 — 1 290 000 so'm. Bugun buyurtma qilsangiz 2 soatda yetkazamiz."],
@@ -25076,6 +25142,32 @@ function dlvJobCard(o) {
           '<button class="btn btn-ghost btn-sm" data-act="dlv_delivered" data-id="' + o.id + '">' + icon("check", 14) + esc(t("dlv.delivered_btn")) + "</button>") + "</div>" +
     "</div>";
 }
+/* Kuryer kunlik hisob-kitobi — mavjud buyurtmalardan (yangi bo'lim ochilmaydi,
+   «Yetkazib berish» sahifasi ichida ixcham blok nima 72219). */
+function courierDayStats() {
+  const today = ts();
+  const list = state.orders.filter((o) => sameDay(o.createdAt, today) && deliveryTypeOf(o) !== "pickup");
+  const dead = ["cancelled", "returned", "refunded"];
+  const handed = list.filter((o) => o.deliveryInfo || ["courier_assigned", "picked_up", "delivered"].indexOf(o.status) >= 0);
+  const delivered = list.filter((o) => o.status === "delivered");
+  const returned = list.filter((o) => dead.indexOf(o.status) >= 0 && (o.deliveryInfo || ["picked_up", "courier_assigned"].indexOf(o.status) >= 0));
+  const left = Math.max(0, handed.length - delivered.length - returned.length);
+  return { handed: handed.length, delivered: delivered.length, returned: returned.length, left: left };
+}
+function courierDayBlock() {
+  const d = courierDayStats();
+  const cell = (label, value, tone) =>
+    '<div class="cd-cell"><span>' + esc(t(label)) + "</span><b" + (tone ? ' style="color:' + tone + '"' : "") + ">" + value + "</b></div>";
+  return '<div class="card mt16 cd-card"><div class="card-h"><div><h2>' + esc(t("dlv.day_title")) +
+    "</h2><p>" + esc(t("dlv.day_sub")) + '</p></div><div class="spacer"></div><span class="chip slate">' +
+    esc(t("dlv.day_left")) + " · " + d.left + "</span></div>" +
+    '<div class="card-b"><div class="cd-grid">' +
+      cell("dlv.day_handed", d.handed) +
+      cell("dlv.day_delivered", d.delivered, "var(--pos)") +
+      cell("dlv.day_returned", d.returned, d.returned ? "var(--neg)" : "") +
+      cell("dlv.day_left", d.left, d.left ? "var(--warn-strong)" : "") +
+    "</div></div></div>";
+}
 PAGES.delivery = function () {
   const jobs = state.orders.filter((o) => ["paid", "preparing", "ready_for_pickup", "courier_assigned", "picked_up"].includes(o.status) && deliveryTypeOf(o) !== "pickup");
   const active = jobs.filter((o) => o.deliveryInfo && ["courier_assigned", "picked_up"].includes(o.status)).length;
@@ -25096,6 +25188,7 @@ PAGES.delivery = function () {
           ? '<span class="chip amber"><i></i>' + esc(t("pay.soon")) + "</span>"
           : '<span class="chip slate"><i></i>' + esc(t("c.not_connected")) + "</span>") + "</div>" +
       "<p>" + esc(sv.sub) + "</p><div class=\"foot\"><span class=\"chip slate\">" + esc(sv.eta) + "</span></div></div></div>").join("") + "</div>" +
+  courierDayBlock() +
   '<div class="card mt16"><div class="card-h"><div><h2>' + esc(t("dlv.jobs")) + "</h2><p>" + esc(t("dlv.jobs_sub")) + "</p></div>" +
     '<div class="spacer"></div><span class="chip amber"><i></i>' + jobs.length + " " + esc(t("dlv.available")) + "</span></div>" +
     '<div class="card-b"><div class="grid g3" style="gap:12px">' + (jobs.length ? jobs.map(dlvJobCard).join("") : '<div class="empty">' + esc(t("dlv.no_jobs")) + "</div>") + "</div></div></div>";
@@ -34971,11 +35064,12 @@ function reportStats() {
   const count = rows.length;
   let maxOrder = null;
   rows.forEach((o) => { if (!maxOrder || orderTotal(o) > orderTotal(maxOrder)) maxOrder = o; });
-  const days = reportDaily(30);
+  /* «Eng katta kun» — panel grafigi bilan 1:1 (state.dailyRevenue, oxirgi 30 kun) */
+  const series = (state.dailyRevenue || []).slice(0, 30);
   let bestDay = null;
-  days.forEach((d) => {
-    const sum = d.online + d.pos;
-    if (!bestDay || sum > bestDay.sum) bestDay = { sum: sum, date: d.date };
+  series.forEach((d) => {
+    const sum = Number(d.revenue) || 0;
+    if (!bestDay || sum > bestDay.sum) bestDay = { sum: sum, date: new Date(d.date) };
   });
   return {
     rows: rows, count: count, total: total,
@@ -36443,7 +36537,13 @@ function onClick(e) {
     }
     /* bosh sahifa → Kirish / Boshlash, soha qadami va 2-qadam orasidagi o'tishlar */
     case "auth_login": ui.authMode = "signin"; ui.authView = "signin"; ui.authStep = "form"; render(); break;
-    case "auth_start": ui.authMode = "signup"; ui.authView = "signup"; ui.authStep = "niche"; render(); break;
+    case "auth_start": {
+      /* tanlangan tarif onboarding'gacha saqlanadi — mijoz tanlovini qaytadan
+         qilmaydi (10-mutaxassis, 2.1/2) */
+      const wantPlan = el.getAttribute("data-plan");
+      if (wantPlan && OB_PLANS.indexOf(wantPlan) >= 0) ui.pendingPlan = wantPlan;
+      ui.authMode = "signup"; ui.authView = "signup"; ui.authStep = "niche"; render(); break;
+    }
     case "auth_continue": ui.authStep = "form"; render(); break;
     case "auth_step_back": ui.authStep = "niche"; render(); break;
     case "auth_land": ui.authView = "land"; ui.authStep = "form"; render(); break;
@@ -39247,6 +39347,8 @@ function obInit() {
   let draft = null;
   try { draft = JSON.parse(svxLS(OB_DRAFT_KEY) || "null"); } catch (e) { draft = null; }
   OB.name = info.name || (draft && draft.name) || row.name || (SVX.user && SVX.user.full_name) || "";
+  /* bosh sahifadan tanlangan tarif — onboarding'da oldindan belgilangan */
+  if (ui && OB_PLANS.indexOf(ui.pendingPlan) >= 0) OB.planId = ui.pendingPlan;
   OB.niche = info.niche || (draft && draft.niche) || row.niche || "other";
   OB.err = "";
   OB.busy = false;
@@ -39392,10 +39494,17 @@ function obTgHTML() {
   return '<div class="ob-tg' + (linked ? " is-on" : "") + '" id="ob-tg">' + head + body + "</div>";
 }
 function obStoreHTML() {
+  /* do'kon nomi ro'yxatdan o'tishda kiritilgan — bu yerda faqat tasdiq ko'rinadi
+     (10-mutaxassis, 2.1: bitta maydon ikki marta so'ralmasin) */
+  const preset = String(OB.name || "").trim();
+  const nameField = preset.length >= 2
+    ? '<div class="field ob-field"><span>' + esc(t("ob.name")) + "</span>" +
+        '<div class="input" style="display:flex;align-items:center;opacity:.85" id="ob-name-ro">' + esc(preset) + "</div></div>"
+    : '<label class="field ob-field"><span>' + esc(t("ob.name")) + "</span>" +
+        '<input class="input" id="ob-name" maxlength="160" autocomplete="organization" value="' + esc(OB.name) + '" placeholder="' + esc(t("ob.name_ph")) + '"></label>';
   return '<h1 class="ob-h1">' + esc(t("ob.s1_title")) + "</h1>" +
     '<p class="ob-sub">' + esc(t("ob.s1_sub")) + "</p>" +
-    '<label class="field ob-field"><span>' + esc(t("ob.name")) + "</span>" +
-      '<input class="input" id="ob-name" maxlength="160" autocomplete="organization" value="' + esc(OB.name) + '" placeholder="' + esc(t("ob.name_ph")) + '"></label>' +
+    nameField +
     '<div class="ob-niche"><span class="ob-niche-k">' + esc(t("ob.niche")) + "</span>" +
       '<div class="ob-chips" id="ob-niches">' + obNicheChips() + "</div></div>" +
     obTgHTML() +
@@ -39603,19 +39712,9 @@ async function obSaveStore() {
     if (input) { try { input.focus(); } catch (e) {} }
     return;
   }
-  if (!OB.tg.linked) {
-    /* Telegram'da «Start» bosilgan bo'lishi mumkin, lekin 3 s tekshiruvi hali
-       yetib kelmagan: avval serverdan bir marta so'rab olamiz (#47786). */
-    const st = await obTgServerStatus();
-    if (!st) {
-      obSetErr(t("ob.err_tg"));
-      OB.tg.help = true;
-      obPaintTg();
-      const tg = document.getElementById("ob-tg");
-      if (tg) { try { tg.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { tg.scrollIntoView(); } }
-      return;
-    }
-  }
+  /* 2026-12-08 (10-mutaxassis, 2.1/5): Telegram ulash to'lovdan oldin MAJBURIY
+     emas — mijoz avval tarifni ko'radi va to'lovni tanlaydi. Bot keyin
+     «Sozlamalar → Telegram» dan ulanadi (yoki onboarding oxirida taklif qilinadi). */
   OB.name = name;
   OB.busy = true;
   obSetErr("");

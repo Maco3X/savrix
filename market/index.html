@@ -2,10 +2,22 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#f3f4f6" />
-<title>SAVRIX Market — Telegram Mini App</title>
+<title>SAVRIX Market — O'zbekiston do'konlari bir joyda</title>
+<meta name="description" content="SAVRIX Market — O'zbekiston do'konlaridan mahsulot qidiring, narxni taqqoslang va Telegram'dan chiqmasdan buyurtma bering." />
+<link rel="canonical" href="https://savrix.uz/market/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="SAVRIX" />
+<meta property="og:title" content="SAVRIX Market — O'zbekiston do'konlari bir joyda" />
+<meta property="og:description" content="Mahsulot qidiring, narxni taqqoslang va Telegram'dan chiqmasdan buyurtma bering." />
+<meta property="og:url" content="https://savrix.uz/market/" />
+<meta property="og:image" content="https://savrix.uz/market/assets/logo-wide.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="SAVRIX Market" />
+<meta name="twitter:description" content="O'zbekiston do'konlari bir joyda — qidiring, taqqoslang, buyurtma bering." />
+<meta name="twitter:image" content="https://savrix.uz/market/assets/logo-wide.jpg" />
 <link rel="icon" href="assets/logo-icon.jpg">
 <link rel="apple-touch-icon" href="assets/logo-icon.jpg">
 <style>
@@ -1212,13 +1224,15 @@ html.tg-fs .sheet::before{opacity:0}
 .wsplash-bg{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;
 }
-.wsplash-fade{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.wsplash-fade img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;
+.wsplash-fade{
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;
+  /* bir xil fayl — brauzer keshidan, ikkinchi yuklama yo'q */
+  background:url(assets/welcome-bg.webp) center/cover no-repeat;
   filter:blur(15px);transform:scale(1.07);transform-origin:50% 72%;
   -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,0) 34%, rgba(0,0,0,.45) 48%, rgba(0,0,0,.9) 64%, #000 78%);
   mask-image:linear-gradient(to bottom, rgba(0,0,0,0) 34%, rgba(0,0,0,.45) 48%, rgba(0,0,0,.9) 64%, #000 78%);
 }
+.wsplash-bg{width:100%;height:100%;aspect-ratio:1080/1920}
 .wsplash-logo{
   position:absolute;left:50%;top:56%;width:14%;aspect-ratio:1/1;transform:translate(-50%,-50%);
   border-radius:22%;overflow:hidden;background:var(--ink-strong);
@@ -3450,7 +3464,7 @@ button.bst-card:active{background:var(--fill2)}
     <div class="hdr cart-hdr">
       <div class="cart-top">
         <button type="button" class="cart-back" id="cart-back" data-act="cart-tab-items" aria-label="Orqaga" style="display:none"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
-        <h1 id="cart-title" class="lt">Savatcha</h1>
+        <h2 id="cart-title" class="lt">Savatcha</h2>
         <button type="button" class="cart-edit" id="cart-edit" data-act="cart-edit">Tahrirlash</button>
       </div>
     </div>
@@ -3789,13 +3803,13 @@ button.bst-card:active{background:var(--fill2)}
     <div class="wsplash-inner">
       <div class="wsplash-frame">
         <div class="cover">
-          <img class="wsplash-bg" src="assets/welcome-bg.jpg" alt="SAVRIX">
-          <div class="wsplash-fade"><img src="assets/welcome-bg.jpg" alt=""></div>
+          <img class="wsplash-bg" src="assets/welcome-bg.webp" alt="SAVRIX" width="1080" height="1920" decoding="async" fetchpriority="high">
+          <div class="wsplash-fade"></div>
           <div class="wsplash-logo"><img src="assets/logo-icon.jpg" alt="SAVRIX"></div>
         </div>
       </div>
       <div class="wsplash-glass">
-        <h1 class="wsplash-title">Telegramdan Çiqmasdan<br>Xarid qiling</h1>
+        <h1 class="wsplash-title">Telegramdan chiqmasdan<br>xarid qiling</h1>
         <p class="wsplash-sub">Ortiqça ilovalarsiz<br>1 daqiqada buyurtma bering</p>
         <button type="button" class="wsplash-btn" id="welcome-start-btn">Boshlash</button>
       </div>
@@ -3989,6 +4003,10 @@ const DICT = {
     "cart.added": "Savatga qo'shildi", "cart.deleted": "{n} ta o'chirildi",
     "cart.noStock": "Bu mahsulot omborda yo'q", "cart.variantOut": "Bu variant omborda yo'q",
     "cart.limitStock": "Omborda yetarli emas", "cart.inCart": "Savatda {n} ta",
+    "cart.stockLimit": "Tugadi", "cart.deliveryNote": "Do'kon bilan kelishiladi",
+    "c.edit": "Tahrirlash",
+    "co.cashback": "Keshbek qaytadi: +{n} ball", "co.usePoints": "Ball ishlatish",
+    "co.pointsHint": "Mavjud: {n} ball", "co.pointsMax": "Ko'pi bilan {n} ball",
     "cart.negotiableNote": "Ba'zi mahsulot narxi do'kon bilan kelishiladi.",
     "co.title": "Buyurtma berish", "co.name": "Ism", "co.namePh": "Ismingiz",
     "co.phone": "Telefon", "co.phoneHint": "Do'kon buyurtmani tasdiqlash uchun qo'ng'iroq qiladi",
@@ -4123,6 +4141,10 @@ const DICT = {
     "cart.added": "Добавлено в корзину", "cart.deleted": "Удалено: {n}",
     "cart.noStock": "Товара нет в наличии", "cart.variantOut": "Этого варианта нет в наличии",
     "cart.limitStock": "Недостаточно на складе", "cart.inCart": "В корзине {n}",
+    "cart.stockLimit": "Закончилось", "cart.deliveryNote": "По договорённости с магазином",
+    "c.edit": "Изменить",
+    "co.cashback": "Вернётся кешбэк: +{n} баллов", "co.usePoints": "Использовать баллы",
+    "co.pointsHint": "Доступно: {n} баллов", "co.pointsMax": "Не более {n} баллов",
     "cart.negotiableNote": "Цена некоторых товаров согласуется с магазином.",
     "co.title": "Оформление заказа", "co.name": "Имя", "co.namePh": "Ваше имя",
     "co.phone": "Телефон", "co.phoneHint": "Магазин позвонит для подтверждения заказа",
@@ -4257,6 +4279,10 @@ const DICT = {
     "cart.added": "Added to cart", "cart.deleted": "{n} deleted",
     "cart.noStock": "This product is out of stock", "cart.variantOut": "This option is out of stock",
     "cart.limitStock": "Not enough stock", "cart.inCart": "{n} in cart",
+    "cart.stockLimit": "Out of stock", "cart.deliveryNote": "Agreed with the store",
+    "c.edit": "Edit",
+    "co.cashback": "Cashback: +{n} points", "co.usePoints": "Use points",
+    "co.pointsHint": "Available: {n} points", "co.pointsMax": "Up to {n} points",
     "cart.negotiableNote": "Some prices are agreed with the store.",
     "co.title": "Checkout", "co.name": "Name", "co.namePh": "Your name",
     "co.phone": "Phone", "co.phoneHint": "The store calls to confirm your order",
@@ -5133,8 +5159,13 @@ function addToCart(p, variant, qty){
   const key = itemKey(p.store.slug, p.id, v ? v.id : null);
   const found = cartItem(key);
   const addQty = Math.max(1, Number(qty) || 1);
-  const cap = v && v.stock ? v.stock : 99;
+  const cap = v && v.stock != null ? Math.max(0, Number(v.stock) || 0) : 99;
   if (found){
+    /* omborda 9 ta bo'lsa 9 tagacha; 10-chi bosishda «Tugadi» (Macho #72043) */
+    if (found.qty >= cap){
+      toast(t("cart.stockLimit"));
+      return false;
+    }
     found.qty = Math.min(cap, found.qty + addQty);
     toast(t("cart.inCart", { n: found.qty }));
   } else {
@@ -5734,16 +5765,30 @@ function renderHomeSections(){
     (Number(a.sold_count || 0) * 3 + Number(a.rating_count || 0)) || Number(b.id) - Number(a.id));
   const deals = all.filter(p => discountPct(p) > 0).sort((a, b) => discountPct(b) - discountPct(a));
   const forYou = personalizedForYou(all.slice());
+  /* 10-mutaxassis (3.2/1): 13 mahsulot 5 bo'limda takrorlanmasin.
+     Har mahsulot faqat bitta bo'limda chiqadi; soxta bo'lim (sotuv/reyting
+     signali yo'q «Talab kuchli», bo'sh «Chegirma», signal yo'q «Qiziqishlar»)
+     umuman ko'rsatilmaydi. */
+  const seen = {};
+  const take = (list, n) => {
+    const out = [];
+    list.forEach(p => {
+      const k = p.store.slug + "~" + p.id;
+      if (seen[k] || out.length >= n) return;
+      seen[k] = 1;
+      out.push(p);
+    });
+    return out;
+  };
+  const hasSales = all.some(p => Number(p.sold_count || 0) > 0 || Number(p.rating_count || 0) > 0);
+  const hasTaste = (S.fav && S.fav.length) || (S.cart && S.cart.length) || (S.orders && S.orders.length) || (S.recent && S.recent.length);
   let h = "";
-  h += homeCarousel(t("home.sNew"), fresh, 20);
-  h += homeCarousel(t("home.sTop"), top, 20);
-  if (deals.length){
-    h += homeCarousel(t("home.sDeal"), deals, 20);
-  }else{
-    h += '<div class="sec"><div class="sech"><h3>' + esc(t("home.sDeal")) + '</h3><span class="more">0 ' + esc(t("common.ta")) + '</span></div></div>' +
-      '<div class="hcar-empty">' + esc(t("home.dealsEmpty")) + '</div>';
-  }
-  h += homeCarousel(t("home.sForYou"), forYou, 20);
+  h += homeCarousel(t("home.sNew"), take(fresh, 10), 10);
+  if (hasSales) h += homeCarousel(t("home.sTop"), take(top, 10), 10);
+  if (deals.length) h += homeCarousel(t("home.sDeal"), take(deals, 10), 10);
+  if (hasTaste) h += homeCarousel(t("home.sForYou"), take(forYou, 10), 10);
+  const rest = take(fresh.concat(top), 40);
+  h += homeCarousel(t("home.sAll"), rest.length ? rest : [], 40);
   box.innerHTML = h;
 }
 
@@ -5752,9 +5797,10 @@ function gridCardHTML(p){
   const key = p.store.slug + "~" + p.id;
   const fav = isFav(p.store.slug, p.id);
   const oos = p.availability === "out" || p.available === false;
-  const stockTxt = oos ? "" : (p.availability === "low" ? t("prod.low") : "");
-  /* IMG_3351: rasmning chap tepa burchagida bitta oq pill — chegirma bo'lsa -22%,
-     bo'lmasa zaxira holati (Oz qoldi). Qoldig'i tugagan mahsulotda (IMG_3369)
+  /* Macho #72031: bor mahsulotda qoldiq yozuvi YO'Q — pill faqat chegirma uchun */
+  const stockTxt = "";
+  /* IMG_3351: rasmning chap tepa burchagida bitta oq pill — chegirma bo'lsa -22%.
+     Qoldig'i tugagan mahsulotda (IMG_3369)
      rasm oq-qora, pastda «MAVJUD EMAS» tasmasi — pill yuqorida takrorlanmaydi. */
   const pill = oos ? "" : (d
     ? '<span class="disc">-' + d + '%</span>'
@@ -6539,10 +6585,11 @@ function variantAttr(v, key, p){
   return "";
 }
 function stockText(p, v){
-  const av = v ? ((v.stock || 0) > 3 ? "in_stock" : ((v.stock || 0) > 0 ? "low" : "out")) : (p.availability || "in_stock");
+  /* Macho #72031: qoldiq soni ham, «Omborda mavjud» ham ko'rinmaydi.
+     Faqat tugagan mahsulotda yozuv bor — «Tugadi» / «MAVJUD EMAS». */
+  const av = v ? ((v.stock || 0) > 0 ? "in_stock" : "out") : (p.availability || "in_stock");
   if (av === "out") return { cls: "out", text: t("prod.out") };
-  if (av === "low") return { cls: "low", text: t("prod.low") };
-  return { cls: "", text: t("prod.inStock") };
+  return null;
 }
 function matchVariant(p){
   const vs = p.variants || [];
@@ -6601,9 +6648,8 @@ function productHTML(p){
   h += '<div class="pd-price"><span class="pd-p">' + esc(priceNum) + '</span><span class="pd-cur">' + esc(t("common.sum")) + '</span>' +
     (oldNum ? '<span class="pd-old">' + esc(oldNum) + '</span>' : '') +
     (d ? '<span class="pd-off">-' + d + '%</span>' : '') + '</div>';
-  /* 5) qoldiq */
-  h += '<div class="pd-stock ' + st.cls + '"><i></i>' + esc(st.text) +
-    (st.cls !== "out" && stockQty ? ' · ' + esc(t("prod.pieces", { n: num(stockQty) })) : '') + '</div>';
+  /* 5) qoldiq — faqat tugagan bo'lsa; son va «Omborda mavjud» ko'rinmaydi */
+  if (st) h += '<div class="pd-stock ' + st.cls + '"><i></i>' + esc(st.text) + '</div>';
   /* 6) reyting · sharh · yetkazish (faqat real ma'lumot bo'lsa) */
   const meta = [];
   if (Number(p.rating_count) > 0) {
@@ -6769,13 +6815,12 @@ function renderCart(){
     }
     const q = cartQty();
     const pts = Math.floor(cartTotal() / 1000);
-    let h = '<div class="cart-free-banner"><span class="cfb-em">🎉</span>' + esc(t("cart.freeBanner")) + '</div>';
+    let h = '';
     h += '<div class="cart-sub"><b>' + esc(t("cart.itemsN")) + '</b><span>· ' + esc(t("cart.pcs", { n: q })) + '</span></div>';
     h += '<div class="citems">' + S.cart.map(i => {
       const p = findP(i.slug, i.pid);
       const avail = p ? p.availability : i.availability;
-      const note = avail === "out" ? '<span class="cflag out">' + esc(t("prod.out")) + '</span>'
-        : (avail === "low" ? '<span class="cflag">' + esc(t("prod.low")) + '</span>' : '');
+      const note = avail === "out" ? '<span class="cflag out">' + esc(t("prod.out")) + '</span>' : '';
       const meta = [i.variant, i.store].filter(Boolean).join(" · ");
       return '<div class="citem2">' +
         (S.cartEdit ? '<button type="button" class="cminus" data-remove="' + esc(i.key) + '" aria-label="' + esc(t("common.delete")) + '">' +
@@ -6796,7 +6841,7 @@ function renderCart(){
     }).join("") + '</div>';
     h += '<div class="csum">' +
       '<div class="csrow"><span>' + esc(t("cart.sumItems", { n: q })) + '</span><b>' + esc(money(cartTotal(), "UZS")) + '</b></div>' +
-      '<div class="csrow"><span>' + esc(t("cart.sumDelivery")) + '</span><b class="free">' + esc(t("cart.free")) + '</b></div>' +
+      '<div class="csrow"><span>' + esc(t("cart.sumDelivery")) + '</span><b>' + esc(t("cart.deliveryNote")) + '</b></div>' +
       '<div class="csrow total"><span>' + esc(t("cart.sumTotal")) + '</span><b>' + esc(money(cartTotal(), "UZS")) + '</b></div>' +
       (pts > 0 ? '<div class="csrow cash"><span>' + esc(t("cart.cashback")) + '</span><b>' + IC.sparkle.replace("<svg", "<svg class=\"cico\"") + esc(t("cart.points", { n: num(pts) })) + '</b></div>' : '') +
     '</div>';
@@ -6882,10 +6927,10 @@ function cartStep(key, delta){
   if (!i) return;
   const p = findP(i.slug, i.pid);
   const v = p && p.variants ? p.variants.find(x => x.id === i.vid) : null;
-  const cap = v && v.stock ? v.stock : 99;
+  const cap = v && v.stock != null ? Math.max(0, Number(v.stock) || 0) : (i.stock != null ? Math.max(0, Number(i.stock) || 0) : 99);
   const next = Number(i.qty) + delta;
   if (next < 1){ S.cart = S.cart.filter(x => x.key !== key); delete S.sel[key]; }
-  else if (next > cap){ toast(t("cart.limitStock")); return; }
+  else if (cap && next > cap){ toast(t("cart.stockLimit")); return; }
   else i.qty = next;
   saveCart(); updateBadges(); renderCart();
 }
@@ -6920,6 +6965,8 @@ function openCheckout(){
   // Kalit yo'q bo'lsa eski oflayn usullar o'z joyida qoladi — soxta «onlayn» yo'q.
   const slugs = Object.keys(groups);
   S.chk.co = {};
+  S.chk.pts = {};
+  S.chk.loyalty = {};
   slugs.forEach(s => { S.chk.co[s] = { available: false }; });
   Promise.all(slugs.map(s => checkoutConfig(s).then(c => { S.chk.co[s] = c; }))).then(() => {
     if (!S.chk) return;
@@ -6929,11 +6976,19 @@ function openCheckout(){
     if (!chip) return;
     const opts = online
       ? [["cash", t("pay.cash")], ["transfer", t("pay.transfer")], ["online", t("pay.online")], ["online_card", t("pay.cardOnline")]]
-      : [["cash", t("pay.cash")], ["click", t("pay.click")], ["payme", t("pay.payme")], ["uzum", "Uzum"], ["card", t("pay.card")], ["transfer", t("pay.transfer")]];
+      : [["cash", t("pay.cash")], ["transfer", t("pay.transfer")]];
     if (!opts.some(x => x[0] === S.chk.pay)) S.chk.pay = "cash";
     chip.innerHTML = opts.map(x => '<button type="button" class="segbtn' + (x[0] === S.chk.pay ? " on" : "") + '" data-pay="' + x[0] + '">' + esc(x[1]) + '</button>').join("");
+    $("co-p2p").innerHTML = p2pHTML();
   });
-  const payOpts = [["cash", t("pay.cash")], ["click", t("pay.click")], ["payme", t("pay.payme")], ["uzum", "Uzum"], ["card", t("pay.card")], ["transfer", t("pay.transfer")]];
+  /* sodiqlik: kirgan xaridorning ballari — «Ball ishlatish» qatori shundan */
+  Promise.all(slugs.map(s => loyaltyConfig(s).then(c => { if (S.chk) S.chk.loyalty[s] = c; })))
+    .then(() => { slugs.forEach(s => renderPointsRow(s)); });
+  /* Kalit ulanmagan do'konlarda Click/Payme/Uzum/Karta tugmasi ko'rsatilmaydi —
+     ular bosilganda to'lov oynasi ochilmasdi (10-mutaxassis, 3.2/13-band). */
+  const payOpts = S.chk.online
+    ? [["cash", t("pay.cash")], ["transfer", t("pay.transfer")], ["online", t("pay.online")], ["online_card", t("pay.cardOnline")]]
+    : [["cash", t("pay.cash")], ["transfer", t("pay.transfer")]];
   const _paySel = getPayMethod();
   if (!payOpts.some(x => x[0] === _paySel)) S.chk.pay = "cash";
   const delOpts = [["courier", t("del.courier")], ["pickup", t("del.pickup")], ["taxi", t("del.taxi")], ["post", t("del.post")]];
@@ -6981,6 +7036,7 @@ function openCheckout(){
     '<div class="iosf-seg" id="co-pay">' +
       payOpts.map(x => '<button type="button" class="segbtn' + (x[0] === S.chk.pay ? " on" : "") + '" data-pay="' + x[0] + '">' + esc(x[1]) + '</button>').join("") +
     '</div>' +
+    '<div id="co-p2p"></div>' +
 
     '<div class="iosf-h">' + esc(t("co.sItems")) + '</div>';
   Object.keys(groups).forEach(slug => {
@@ -6991,6 +7047,8 @@ function openCheckout(){
       list.map(i => '<div class="sline"><span class="nm">' + esc(i.name) + (i.variant ? " · " + esc(i.variant) : "") + ' × ' + i.qty + '</span>' +
         '<b>' + esc(money(Number(i.price) * Number(i.qty), i.currency)) + '</b></div>').join("") +
       '<div class="sline total"><span>' + esc(t("cart.sumTotal")) + '</span><b>' + esc(money(sum, list[0].currency)) + '</b></div>' +
+      '<div class="sline cash"><span>' + esc(t("co.cashback", { n: num(Math.floor(sum / 1000)) })) + '</span></div>' +
+      '<div class="pts-slot" data-pts-slot="' + esc(slug) + '"></div>' +
     '</div>';
   });
   if (items.some(i => Number(i.price) <= 0)){
@@ -7035,6 +7093,7 @@ async function submitCheckout(){
       address: address || null, note: note || null,
       payment_method: (S.chk.pay === "online" ? "click" : S.chk.pay === "online_card" ? "card" : S.chk.pay),
       delivery_method: S.chk.del,
+      points_used: Number((S.chk.pts || {})[slug] || 0),
       idempotency_key: S.chk.idem[slug]
     };
     try{
@@ -7133,6 +7192,51 @@ function checkoutConfig(slug){
     .then(d => (d && typeof d.available === "boolean") ? d : { available: false })
     .catch(() => ({ available: false }))
     .then(d => { clearTimeout(timer); return d; });
+}
+function p2pHTML(){
+  /* «O'tkazma» tanlanganda do'konning qabul qiluvchi kartasi ko'rsatiladi.
+     Faqat karta kiritilgan do'kon uchun; kalit yo'q do'konlarda bo'sh. */
+  if (!S.chk || S.chk.pay !== "transfer") return "";
+  const slugs = {};
+  (S.chk.keys || []).forEach(k => { const it = cartItem(k); if (it) slugs[it.slug] = 1; });
+  const rows = [];
+  Object.keys(slugs).forEach(slug => {
+    const co = (S.chk.co || {})[slug] || {};
+    const card = co.p2p_card;
+    if (!card || !(card.number || card.masked)) return;
+    rows.push('<div class="sline"><span>' + esc(co.store_name || slug) + '</span><b>' +
+      esc(card.number || card.masked) + (card.holder ? ' · ' + esc(card.holder) : '') + '</b></div>');
+  });
+  if (!rows.length) return "";
+  return '<div class="iosf-card osum"><div class="osum-h"><b>' + esc(t("pay.transfer")) + '</b></div>' + rows.join("") +
+    '<div class="iosf-hint">' + esc(t("pay.cardHint")) + '</div></div>';
+}
+function loyaltyConfig(slug){
+  /* do'konning ball qoidasi + (kirgan bo'lsa) xaridorning balansi */
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 3500);
+  return fetch(API + "/public/stores/" + encodeURIComponent(slug) + "/loyalty", {
+    signal: ctrl.signal, headers: marketAuthHeaders()
+  })
+    .then(r => r.ok ? r.json() : null)
+    .catch(() => null)
+    .then(d => { clearTimeout(timer); return d || { enabled: false, balance: 0, signed_in: false }; });
+}
+function renderPointsRow(slug){
+  const slot = document.querySelector('[data-pts-slot="' + slug + '"]');
+  const loy = (S.chk && S.chk.loyalty) ? S.chk.loyalty[slug] : null;
+  if (!slot || !loy) return;
+  const min = Number(loy.min_redeem_points || 0);
+  if (!loy.enabled || !loy.signed_in || Number(loy.balance || 0) < Math.max(1, min)){
+    slot.innerHTML = "";
+    return;
+  }
+  const max = Math.min(Number(loy.balance || 0), 100000);
+  const value = Number((S.chk.pts && S.chk.pts[slug]) || 0);
+  slot.innerHTML = '<label class="irow"><span class="irl">' + esc(t("co.usePoints")) + '</span>' +
+    '<input type="number" inputmode="numeric" min="0" step="1" max="' + max + '" value="' + value + '" data-points="' + esc(slug) + '"></label>' +
+    '<div class="iosf-hint">' + esc(t("co.pointsHint", { n: num(loy.balance) })) +
+    ' · ' + esc(t("co.pointsMax", { n: num(max) })) + '</div>';
 }
 async function startOnlinePayments(results){
   const invoices = [], errors = [];
@@ -9220,17 +9324,29 @@ document.addEventListener("click", function(e){
   if (qbtn && S.cur){
     const step = qbtn.getAttribute("data-qty") === "+" ? 1 : -1;
     const active = matchVariant(S.cur);
-    const cap = active && active.stock ? Math.max(1, Number(active.stock) || 1) : 99;
-    S.pvqty = Math.max(1, Math.min(cap, (Number(S.pvqty) || 1) + step));
+    const cap = active && active.stock != null ? Math.max(1, Number(active.stock) || 1) : 99;
+    const nextQty = (Number(S.pvqty) || 1) + step;
+    if (step > 0 && nextQty > cap){ toast(t("cart.stockLimit")); return; }
+    S.pvqty = Math.max(1, Math.min(cap, nextQty));
     const box = qbtn.parentElement && qbtn.parentElement.querySelector("b");
     if (box) box.textContent = S.pvqty;
     renderProductCTA(S.cur);
     return;
   }
+  const ptsInput = el.closest("[data-points]");
+  if (ptsInput && S.chk){
+    const slug = ptsInput.getAttribute("data-points");
+    const loy = (S.chk.loyalty || {})[slug] || {};
+    S.chk.pts = S.chk.pts || {};
+    S.chk.pts[slug] = Math.min(Math.max(0, Math.floor(Number(ptsInput.value) || 0)), Number(loy.balance || 0));
+    return;
+  }
   const pay = el.closest("[data-pay]");
   if (pay && S.chk){
     S.chk.pay = pay.getAttribute("data-pay");
-    document.querySelectorAll("#co-pay .fchip").forEach(b => b.classList.toggle("on", b === pay));
+    document.querySelectorAll("#co-pay .segbtn").forEach(b => b.classList.toggle("on", b === pay));
+    const box = $("co-p2p");
+    if (box) box.innerHTML = p2pHTML();
     return;
   }
   const del = el.closest("[data-del]");
@@ -10223,7 +10339,8 @@ function storeProductCard(p){
   const d = discountPct(p);
   const key = (p.store && p.store.slug ? p.store.slug : ST.slug) + "~" + p.id;
   const oos = p.availability === "out" || p.available === false;
-  const stockTxt = oos ? "" : (p.availability === "low" ? t("prod.low") : "");
+  /* Macho #72031: bor mahsulotda qoldiq yozuvi ko'rinmaydi */
+  const stockTxt = "";
   const owner = !!(ST.page && ST.page.viewer && ST.page.viewer.is_owner);
   const pill = oos ? "" : (d
     ? '<span class="disc">-' + d + '%</span>'
