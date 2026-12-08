@@ -27801,7 +27801,7 @@ function chFormHTML(savedCh) {
   return '<section class="ch-hero">' +
     '<div class="ch-hero-h"><span class="ch-logo">' + icon("send", 19) + "</span>" +
       '<div class="ch-hero-t"><b>' + esc(t("ch.hero.title")) + "</b><span>" + esc(t("ch.hero.sub")) + "</span></div>" +
-      (savedCh ? '<span class="chip green ch-chip"><i></i>' + esc(t("ch.saved.badge")) + "</span>" : "") +
+      (savedCh ? '<span class="chip green ch-chip"><i></i>' + esc(t("ch.saved.badge") + (savedCh.username ? " · @" + savedCh.username : "")) + "</span>" : "") +
     "</div>" +
     '<div class="ch-form">' +
       '<input id="ch-input" class="ch-input" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="140" aria-label="' + esc(t("ch.hero.title")) + '" placeholder="' + esc(t("ch.input.ph")) + '" value="' + esc(value) + '">' +
