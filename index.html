@@ -8242,6 +8242,42 @@ body[data-page="onboarding"] .toasts{top:14px!important;bottom:auto!important;le
   border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
 .ig-steps{margin:12px 0 0;padding-left:18px;font-size:12px;line-height:1.55;color:var(--ink-2)}
 .ig-steps li{margin-bottom:5px}
+/* ===== Do'konning o'z Telegram boti (Macho #72887) — shisha/metall uslub ===== */
+.bot-card{margin-top:16px}
+.bot-step{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.bot-step:last-child{border-bottom:0}
+.bot-step-n{flex:0 0 22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
+.bot-step-b{min-width:0;flex:1}
+.bot-step-b b{display:block;font-size:13px;font-weight:600;color:var(--ink)}
+.bot-step-b p{margin:2px 0 0;font-size:12px;line-height:1.5;color:var(--ink-2)}
+.bot-chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.bot-copy{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:9px;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:12px;
+  cursor:pointer;max-width:100%}
+.bot-copy:hover{border-color:var(--ink-2)}
+.bot-copy code{font-size:12px;background:transparent;padding:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bot-token{margin-top:12px}
+.bot-token label{display:block;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+.bot-token-row{display:flex;gap:8px;flex-wrap:wrap}
+.bot-token-row input{flex:1 1 200px;min-width:0}
+.bot-token-hint{margin:6px 0 0;font-size:11.5px;line-height:1.5;color:var(--ink-2)}
+.bot-err{margin-top:10px;padding:9px 11px;border-radius:10px;font-size:12px;line-height:1.5;
+  background:rgba(190,60,60,.10);border:1px solid rgba(190,60,60,.25);color:var(--ink)}
+.bot-hero{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bot-hero-tx{flex:1 1 150px}
+.bot-hero-av{flex:0 0 40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+  background:var(--surface-2);border:1px solid var(--line);color:var(--ink)}
+.bot-hero-tx{min-width:0;flex:1}
+.bot-hero-tx b{display:block;font-size:14px}
+.bot-hero-tx span{font-size:11.5px;color:var(--ink-2);overflow-wrap:anywhere}
+.bot-qr{margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bot-qr svg{width:124px;height:124px;border-radius:12px;background:#fff;padding:6px;border:1px solid var(--line)}
+.bot-qr p{margin:0;font-size:12px;line-height:1.5;color:var(--ink-2);max-width:220px}
+.bot-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bot-note{margin:10px 0 0;font-size:11.5px;line-height:1.5;color:var(--ink-2)}
+@media (max-width:430px){.bot-token-row .btn{width:100%}
+  .bot-hero .btn{width:100%;justify-content:center}.bot-qr svg{width:104px;height:104px}}
 
 </style>
 </head>
@@ -20686,7 +20722,6 @@ function bindChartTips() {
     chart.addEventListener("pointerleave", () => { if (!chart.dataset.pinned) hide(); });
   });
 }
-
 /* Telefon Chat sahifasi: suhbat kartasi balandligi kanal chiplari qatorining haqiqiy
    balandligiga bog'liq (bir yoki ikki qator bo'lishi mumkin) — shu sabab JS o'lchab qo'yadi. */
 function syncInboxTopHeight() {
@@ -26039,6 +26074,286 @@ async function conTgbAct(act, el) {
   }
 }
 
+/* ============ Do'konning o'z Telegram boti (Macho #72887) ============
+   Egasi @BotFather'da `/newbot` qilib tokenni shu yerga qo'yadi; SAVRIX webhook,
+   bot nomi (do'konning o'z nomi), tavsifi, buyruqlari va Mini App tugmasini o'zi
+   sozlaydi. Token hech qachon qaytarilmaydi — faqat «ulangan/ulanmagan» holati. */
+const CON_BOT = { data: null, ready: false, loading: false, err: "", busy: false };
+
+function storeBotInfo() { return CON_BOT.data || null; }
+function storeBotOn() { const b = storeBotInfo(); return !!(b && b.connected); }
+
+async function storeBotLoad(force) {
+  if (typeof SVX === "undefined" || !SVX.live || !SVX.token || !SVX.storeCode) return;
+  if (CON_BOT.loading) return;
+  if (CON_BOT.ready && !force) return;
+  CON_BOT.loading = true;
+  CON_BOT.err = "";
+  try {
+    CON_BOT.data = await apiFetch(API_V1 + "/stores/" + encodeURIComponent(SVX.storeCode) + "/bot", { store: false, timeout: 30000 });
+  } catch (e) {
+    CON_BOT.err = (e && e.message) || String(e);
+  } finally {
+    CON_BOT.loading = false;
+    CON_BOT.ready = true;
+    if (ui.page === "connectors") render();
+  }
+}
+
+function botCopy(text, label) {
+  return '<button type="button" class="bot-copy" data-act="eco_copy" data-copy="' + esc(text) + '">' +
+    icon("copy", 12) + "<code>" + esc(text) + "</code></button>";
+}
+
+function storeBotErrorText(e) {
+  if (!e) return t("con.bot.err_generic");
+  if (e.code === "bot_token_invalid" || e.code === "bot_token_rejected" || e.code === "bot_token_in_use" ||
+      e.code === "bot_setup_failed" || e.code === "bot_token_not_bot") {
+    return e.message || t("con.bot.err_generic");
+  }
+  if (e.status === 401 || e.status === 403) return t("con.bot.err_token");
+  return e.message || t("con.bot.err_generic");
+}
+
+/* 3 qadam + ixtiyoriy rasm — BotFather'da egasi o'zi bosadi */
+function storeBotStepsHTML(b) {
+  const name = (b && b.suggested_name) || (curStore() || {}).name || "Do'kon";
+  const opts = (b && b.username_options && b.username_options.length ? b.username_options : [(b && b.suggested_username) || "myshop_bot"]);
+  const step = (n, title, body) =>
+    '<div class="bot-step"><span class="bot-step-n">' + n + "</span>" +
+    '<div class="bot-step-b"><b>' + esc(title) + "</b>" + (body || "") + "</div></div>";
+  return '<div class="bot-steps">' +
+    step(1, t("con.bot.s1"),
+      '<p>' + esc(t("con.bot.s1_d")) + '</p><div class="bot-chip-row">' +
+        '<a class="btn btn-soft btn-sm" href="' + esc(b && b.botfather_url ? b.botfather_url : "https://t.me/BotFather") +
+        '" target="_blank" rel="noopener">' + icon("send", 13) + "@BotFather</a>" +
+        botCopy("/newbot") + "</div>") +
+    step(2, t("con.bot.s2"),
+      '<p>' + esc(t("con.bot.s2_d")) + '</p><div class="bot-chip-row">' + botCopy(name) + "</div>") +
+    step(3, t("con.bot.s3"),
+      '<p>' + esc(t("con.bot.s3_d")) + '</p><div class="bot-chip-row">' +
+        opts.map(function (u) { return botCopy(u); }).join("") + "</div>") +
+    step(4, t("con.bot.s4"),
+      '<p>' + esc(t("con.bot.s4_d")) + '</p><div class="bot-chip-row">' + botCopy("/setuserpic") + "</div>") +
+    "</div>";
+}
+
+function storeBotHTML() {
+  if (typeof SVX === "undefined" || !SVX.live) return "";
+  if (typeof isStoreOwner === "function" && !isStoreOwner()) return "";
+  const b = storeBotInfo() || {};
+  const on = !!b.connected;
+  const pending = !on && b.status === "pending";
+  const chip = on
+    ? '<span class="chip green"><i></i>@' + esc(b.username || "") + "</span>"
+    : pending
+      ? '<span class="chip amber"><i></i>' + esc(t("con.bot.pending")) + "</span>"
+      : '<span class="chip slate"><i></i>' + esc(t("con.bot.off")) + "</span>";
+  let body = "";
+  if (on) {
+    body += '<div class="bot-hero">' +
+      '<span class="bot-hero-av">' + icon("send", 20) + "</span>" +
+      '<div class="bot-hero-tx"><b>@' + esc(b.username || "") + "</b><span>" + esc(b.bot_url || "") + "</span></div>" +
+      '<a class="btn btn-soft btn-sm" href="' + esc(b.bot_url || "#") + '" target="_blank" rel="noopener">' +
+        icon("link", 13) + esc(t("con.bot.open")) + "</a></div>";
+    if (b.qr_svg) {
+      body += '<div class="bot-qr">' + b.qr_svg + "<p>" + esc(t("con.bot.qr")) + "</p></div>";
+    }
+    body += '<div class="bot-acts">' +
+      '<button type="button" class="btn btn-ghost btn-sm" data-act="sb_refresh"' + (CON_BOT.busy ? " disabled" : "") + ">" +
+        icon("refresh", 13) + esc(t("con.bot.refresh")) + "</button>" +
+      '<button type="button" class="btn btn-ghost btn-sm" data-act="sb_disconnect"' + (CON_BOT.busy ? " disabled" : "") + ">" +
+        icon("x", 13) + esc(t("con.bot.disconnect")) + "</button></div>";
+    body += '<p class="bot-note">' + esc(t("con.bot.token_note")) + "</p>";
+  } else {
+    body += storeBotStepsHTML(b);
+    body += '<div class="bot-token"><label for="store-bot-token">' + esc(t("con.bot.token")) + "</label>" +
+      '<div class="bot-token-row">' +
+        '<input class="input" id="store-bot-token" type="password" autocomplete="new-password" spellcheck="false" ' +
+          'inputmode="text" placeholder="' + esc(t("con.bot.token_ph")) + '">' +
+        '<button type="button" class="btn btn-primary" data-act="sb_connect"' + (CON_BOT.busy ? " disabled" : "") + ">" +
+          (CON_BOT.busy ? esc(t("con.bot.connecting")) : icon("check", 14) + esc(t("con.bot.connect"))) + "</button>" +
+      "</div>" +
+      '<p class="bot-token-hint">' + esc(t("con.bot.token_hint")) + "</p></div>";
+  }
+  const err = CON_BOT.err || (b.last_error && !on ? b.last_error : "");
+  if (err) body += '<div class="bot-err">' + esc(err) + "</div>";
+  return '<div class="card bot-card"><div class="card-h"><div><h2>' + esc(t("con.bot.title")) + "</h2>" +
+    "<p>" + esc(t("con.bot.sub")) + '</p></div><span class="spacer"></span>' + chip + "</div>" +
+    '<div class="card-b">' + body +
+    '<p class="bot-note">' + esc(t("con.bot.shared")) + "</p></div></div>";
+}
+
+async function storeBotConnect() {
+  if (CON_BOT.busy) return;
+  const inp = document.getElementById("store-bot-token");
+  const token = String((inp && inp.value) || "").trim();
+  if (!token) {
+    toast(t("con.bot.need_token"), "warn");
+    if (inp) inp.focus();
+    return;
+  }
+  CON_BOT.busy = true;
+  CON_BOT.err = "";
+  if (inp) inp.value = "";
+  render();
+  try {
+    CON_BOT.data = await apiFetch(API_V1 + "/stores/" + encodeURIComponent(SVX.storeCode) + "/bot", {
+      method: "POST", store: false, body: { token: token }, timeout: 60000
+    });
+    CON_BOT.ready = true;
+    toast(t("con.bot.done", { u: "@" + ((CON_BOT.data && CON_BOT.data.username) || "") }));
+  } catch (e) {
+    CON_BOT.err = storeBotErrorText(e);
+    toast(CON_BOT.err, "err");
+  } finally {
+    CON_BOT.busy = false;
+    render();
+  }
+}
+
+async function storeBotRefresh() {
+  if (CON_BOT.busy) return;
+  CON_BOT.busy = true;
+  CON_BOT.err = "";
+  render();
+  try {
+    CON_BOT.data = await apiFetch(API_V1 + "/stores/" + encodeURIComponent(SVX.storeCode) + "/bot/refresh", {
+      method: "POST", store: false, timeout: 60000
+    });
+    CON_BOT.ready = true;
+    toast(t("con.bot.refreshed"));
+  } catch (e) {
+    CON_BOT.err = storeBotErrorText(e);
+    toast(CON_BOT.err, "err");
+  } finally {
+    CON_BOT.busy = false;
+    render();
+  }
+}
+
+async function storeBotDisconnect() {
+  if (CON_BOT.busy) return;
+  if (typeof window !== "undefined" && window.confirm && !window.confirm(t("con.bot.disconnect_ask"))) return;
+  CON_BOT.busy = true;
+  CON_BOT.err = "";
+  render();
+  try {
+    CON_BOT.data = await apiFetch(API_V1 + "/stores/" + encodeURIComponent(SVX.storeCode) + "/bot", {
+      method: "DELETE", store: false, timeout: 60000
+    });
+    CON_BOT.ready = true;
+    toast(t("con.bot.disconnected"));
+  } catch (e) {
+    CON_BOT.err = storeBotErrorText(e);
+    toast(CON_BOT.err, "err");
+  } finally {
+    CON_BOT.busy = false;
+    render();
+  }
+}
+
+/* ---- i18n: Telegram botim kartasi (uz / en / ru) ---- */
+Object.assign(I18N.uz, {
+  "con.bot.title": "Telegram botim",
+  "con.bot.sub": "Do'koningizning o'z boti — mijozlar sizga to'g'ridan-to'g'ri yozadi",
+  "con.bot.on": "Ulangan",
+  "con.bot.off": "Ulanmagan",
+  "con.bot.pending": "Sozlash tugamadi",
+  "con.bot.s1": "1. @BotFather'ni oching",
+  "con.bot.s1_d": "Telegramda @BotFather'ga «/newbot» yuboring.",
+  "con.bot.s2": "2. Bot nomini kiriting",
+  "con.bot.s2_d": "Do'koningiz nomini yozing — mijozlar botda shu nomni ko'radi:",
+  "con.bot.s3": "3. Username tanlang",
+  "con.bot.s3_d": "Username «bot» bilan tugashi va band bo'lmasligi kerak. Band bo'lsa quyidagilardan birini oling:",
+  "con.bot.s4": "4. Rasm — ixtiyoriy",
+  "con.bot.s4_d": "Bot rasmini @BotFather'da «/setuserpic» bilan o'zingiz qo'yasiz (majburiy emas).",
+  "con.bot.token": "Bot tokeni",
+  "con.bot.token_ph": "123456789:AA…",
+  "con.bot.token_hint": "BotFather yuborgan tokenni shu yerga qo'ying. Token serverda shifrlanib saqlanadi va hech qayerga ko'rsatilmaydi.",
+  "con.bot.connect": "Ulash",
+  "con.bot.connecting": "Tekshirilmoqda…",
+  "con.bot.need_token": "Avval bot tokenini qo'ying",
+  "con.bot.done": "Bot ulandi: {{u}}",
+  "con.bot.refresh": "Qayta sozlash",
+  "con.bot.refreshed": "Bot qayta sozlandi",
+  "con.bot.disconnect": "Uzish",
+  "con.bot.disconnect_ask": "Botni uzasizmi? Mijozlar botga yozolmay qoladi (tokenni qayta qo'ysangiz, yana ishlaydi).",
+  "con.bot.disconnected": "Bot uzildi",
+  "con.bot.open": "Botni ochish",
+  "con.bot.qr": "QR kodni do'koningizga qo'ying — skanerlagan mijoz botga tushadi.",
+  "con.bot.token_note": "Token faqat serverda shifrlangan holda turadi.",
+  "con.bot.shared": "Har do'konning o'z boti bo'ladi — umumiy @Savrixuzbot ham avvalgidek ishlaydi.",
+  "con.bot.err_token": "Token noto'g'ri yoki bekor qilingan.",
+  "con.bot.err_generic": "Bot ulanmadi. Qayta urinib ko'ring."
+});
+Object.assign(I18N.en, {
+  "con.bot.title": "My Telegram bot",
+  "con.bot.sub": "Your store's own bot — customers message you directly",
+  "con.bot.on": "Connected",
+  "con.bot.off": "Not connected",
+  "con.bot.pending": "Setup incomplete",
+  "con.bot.s1": "1. Open @BotFather",
+  "con.bot.s1_d": "In Telegram send «/newbot» to @BotFather.",
+  "con.bot.s2": "2. Enter the bot name",
+  "con.bot.s2_d": "Type your store's name — customers see it in the bot:",
+  "con.bot.s3": "3. Pick a username",
+  "con.bot.s3_d": "The username must end with «bot» and be free. If taken, use one of these:",
+  "con.bot.s4": "4. Picture — optional",
+  "con.bot.s4_d": "Set the bot picture yourself in @BotFather with «/setuserpic» (not required).",
+  "con.bot.token": "Bot token",
+  "con.bot.token_ph": "123456789:AA…",
+  "con.bot.token_hint": "Paste the token @BotFather sent. It is stored encrypted on the server and never shown back.",
+  "con.bot.connect": "Connect",
+  "con.bot.connecting": "Checking…",
+  "con.bot.need_token": "Paste the bot token first",
+  "con.bot.done": "Bot connected: {{u}}",
+  "con.bot.refresh": "Reconfigure",
+  "con.bot.refreshed": "Bot reconfigured",
+  "con.bot.disconnect": "Disconnect",
+  "con.bot.disconnect_ask": "Disconnect the bot? Customers will not be able to message it (re-enter the token to restore it).",
+  "con.bot.disconnected": "Bot disconnected",
+  "con.bot.open": "Open bot",
+  "con.bot.qr": "Put this QR in your shop — scanning it opens the bot.",
+  "con.bot.token_note": "The token is kept encrypted on the server only.",
+  "con.bot.shared": "Every store gets its own bot — the shared @Savrixuzbot keeps working as before.",
+  "con.bot.err_token": "The token is invalid or was revoked.",
+  "con.bot.err_generic": "The bot could not be connected. Try again."
+});
+Object.assign(I18N.ru, {
+  "con.bot.title": "Мой Telegram-бот",
+  "con.bot.sub": "Собственный бот магазина — клиенты пишут вам напрямую",
+  "con.bot.on": "Подключён",
+  "con.bot.off": "Не подключён",
+  "con.bot.pending": "Настройка не завершена",
+  "con.bot.s1": "1. Откройте @BotFather",
+  "con.bot.s1_d": "В Telegram отправьте @BotFather команду «/newbot».",
+  "con.bot.s2": "2. Введите имя бота",
+  "con.bot.s2_d": "Напишите название магазина — клиенты увидят его в боте:",
+  "con.bot.s3": "3. Выберите username",
+  "con.bot.s3_d": "Username должен заканчиваться на «bot» и быть свободным. Если занят — возьмите один из этих:",
+  "con.bot.s4": "4. Картинка — по желанию",
+  "con.bot.s4_d": "Картинку бота ставите сами в @BotFather командой «/setuserpic» (не обязательно).",
+  "con.bot.token": "Токен бота",
+  "con.bot.token_ph": "123456789:AA…",
+  "con.bot.token_hint": "Вставьте токен из @BotFather. Он хранится на сервере в зашифрованном виде и никогда не показывается.",
+  "con.bot.connect": "Подключить",
+  "con.bot.connecting": "Проверяем…",
+  "con.bot.need_token": "Сначала вставьте токен бота",
+  "con.bot.done": "Бот подключён: {{u}}",
+  "con.bot.refresh": "Настроить заново",
+  "con.bot.refreshed": "Бот настроен заново",
+  "con.bot.disconnect": "Отключить",
+  "con.bot.disconnect_ask": "Отключить бота? Клиенты не смогут ему писать (введите токен снова, чтобы вернуть).",
+  "con.bot.disconnected": "Бот отключён",
+  "con.bot.open": "Открыть бота",
+  "con.bot.qr": "Разместите QR в магазине — сканирование открывает бота.",
+  "con.bot.token_note": "Токен хранится только на сервере в зашифрованном виде.",
+  "con.bot.shared": "У каждого магазина свой бот — общий @Savrixuzbot работает как раньше.",
+  "con.bot.err_token": "Токен неверный или отозван.",
+  "con.bot.err_generic": "Не удалось подключить бота. Попробуйте ещё раз."
+});
+
 /* Integratsiyalar: faqat messenjer kanallari ko'rinadi (#42355, #42382).
    Payme / Click / Uzum / POS-ERP kartalari, bo'sh filtr chiplari va pastdagi
    texnik chiplar qatori olib tashlandi — sahifada bo'sh joy qolmaydi. */
@@ -26064,6 +26379,7 @@ PAGES.connectors = function () {
       '<button class="pill' + (ui.conFilter === p[0] ? " on" : "") + '" data-act="con_filter" data-f="' + p[0] + '">' + esc(t(p[1])) + "</button>").join("") + "</div>" +
       conMetaHTML() +
       conTgbHTML() +
+      (typeof storeBotHTML === "function" ? storeBotHTML() : "") +
       '<section class="card" style="margin-top:16px"><div class="card-h"><div><h2>' + esc(t("eco.tg.title")) + "</h2><p>" + esc(t("eco.tg.sub")) + '</p></div><span class="spacer"></span><span class="chip slate">' + esc(t("eco.tg.chip")) + "</span></div>" +
         '<div class="card-b">' + ecoChannelsHTML() + "</div></section>" +
       '<div class="connector-grid" style="margin-top:var(--space-4)">' + (list.length ? list.map(connectorCard).join("") : '<div class="empty">' + esc(t("con.no_results")) + "</div>") + "</div></div></div>";
@@ -28794,6 +29110,10 @@ function ecoAfterRender() {
     /* Telegram Business holati ham har safar serverdan (soxta «ulangan» yo'q) */
     if (ui.page === "connectors" && typeof conTgbLoad === "function") {
       try { conTgbLoad(false); } catch (e) {}
+    }
+    /* Do'konning o'z boti holati (Macho #72887) */
+    if (ui.page === "connectors" && typeof storeBotLoad === "function") {
+      try { storeBotLoad(false); } catch (e) {}
     }
     /* Telegram avto-post kanallari endi Integratsiyalarda (O'sishdagi takror olib
        tashlandi): ro'yxat shu yerda bir marta, xatosiz yuklanadi. */
@@ -37425,6 +37745,10 @@ function onClick(e) {
     case "con_add_open": openModal(connectorModal()); break;
     case "con_add_submit": addConnector(); break;
     case "con_filter": ui.conFilter = el.getAttribute("data-f"); render(); break;
+    /* Do'konning o'z Telegram boti (Macho #72887) */
+    case "sb_connect": storeBotConnect(); break;
+    case "sb_refresh": storeBotRefresh(); break;
+    case "sb_disconnect": storeBotDisconnect(); break;
     case "ai_save": saveAISettings(); break;
     /* Saqlangandan keyin maydonlar qulf: «O'zgartirish» ochadi, «Bekor qilish» yopadi */
     case "ai_edit": ui.aiEdit = true; render(); break;
