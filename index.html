@@ -37804,6 +37804,8 @@ function onClick(e) {
     case "plan_buy": buyPlanReplies(parseInt(el.getAttribute("data-n"), 10) || 1000); break;
     case "set_sec": {
       ui.setSection = el.getAttribute("data-sec") || null;
+      /* bo'lim almashganda hududlarning saqlanmagan belgilari tashlanadi (Macho #73314) */
+      ui.shipDirty = false; ui.shipErr = ""; ui.shipSavedAt = null;
       if (ui.page !== "settings") { ui.page = "settings"; if (location.hash !== "#/settings") location.hash = "#/settings"; }
       render();
       window.scrollTo(0, 0);
