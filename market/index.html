@@ -1342,7 +1342,7 @@ html.tg-fs .sheet::before{opacity:0}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 /* Floating draggable AI button & sheet */
 .ai-fab{
-  position:fixed;z-index:48;width:52px;height:52px;border-radius:50%;
+  position:fixed;z-index:65;width:52px;height:52px;border-radius:50%;
   background:linear-gradient(135deg,var(--blue) 0%,var(--blue-d) 100%);color:#fff;display:grid;place-items:center;
   box-shadow:0 12px 28px rgba(0,200,150,.34);border:1.5px solid rgba(255,255,255,.22);
   touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
@@ -1856,8 +1856,29 @@ html[data-mode="dark"] .tg-top-scrim{background:rgba(0,0,0,.7)}
 .sech .more{font-size:13px;font-weight:600;color:var(--blue);display:inline-flex;align-items:center;gap:1px}
 .hicon svg{width:19px;height:19px;stroke:var(--text);stroke-width:1.8}
 
+/* 2026-12-09 (Macho #73587): Qidiruv — Instagram Explore uslubidagi 3 ustunli
+   vertikal panjara. Kartochka ixcham: rasm + nom (1 qator) + narx. */
+.egrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 0 28px}
+.ecell{display:block;width:100%;padding:0;border:0;background:none;text-align:left;min-width:0}
+.ecell .eimg{position:relative;width:100%;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:var(--fill)}
+.ecell .eimg img{width:100%;height:100%;object-fit:cover;display:block}
+.ecell .eprice{position:absolute;left:4px;bottom:4px;max-width:calc(100% - 8px);
+  background:rgba(11,25,44,.72);color:#fff;font-size:9.5px;font-weight:700;line-height:1;
+  padding:3px 5px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ecell .enm{margin-top:4px;font-size:10.5px;line-height:12.5px;font-weight:500;color:var(--text);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.ecell .esn{margin-top:2px;font-size:9px;line-height:11px;color:var(--text3);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* ---------------- do'konlar — dumaloq avatarlar ---------------- */
 .stores{display:flex;gap:10px;padding:2px 16px 4px;overflow-x:auto;scrollbar-width:none}
+/* 2026-12-09 (Macho #73524): bosh sahifadagi «Do'konlar» — Stories qatori kabi
+   ixcham: qidiruv ostida, kichikroq dumaloq avatarlar, bir qatorda ko'proq do'kon. */
+#home-stores{padding:2px 16px 6px;gap:12px;scroll-snap-type:x proximity}
+#home-stores .store{flex:0 0 66px;width:66px;min-width:66px;gap:5px;scroll-snap-align:start}
+#home-stores .store .sav{width:56px;height:56px;flex:0 0 56px;font-size:19px}
+#home-stores .store .sn{font-size:10.5px;line-height:12px;max-width:66px}
+#home-stores .store .sr{font-size:9px;margin-top:1px;max-width:66px}
+#home-stores{margin-top:10px;margin-bottom:2px}
 .stores::-webkit-scrollbar{display:none}
 .store{
   flex:0 0 74px;width:74px;min-width:74px;background:none;border:0;padding:0;border-radius:0;
@@ -3317,6 +3338,13 @@ button.bst-card:active{background:var(--fill2)}
       </div>
     </div>
 
+    <!-- 2026-12-09 (Macho #73524/#73535): «Do'konlar» — Instagram Stories qatori
+         kabi: qidiruv satrining darhol ostida faqat dumaloq avatarlar + do'kon
+         nomi. Sarlavha («Do'konlar · Barchasi») ham, mahsulot soni qatori ham
+         yo'q. «Kategoriyalar» qatori bosh sahifadan olib tashlandi (Macho
+         #73502) — bo'limlar Katalog tabida qoladi. -->
+    <div class="stores" id="home-stores" style="display:none"></div>
+
     <!-- hero banner: 1-slayd ichida (pastda) haqiqiy sonlar kapsulasi -->
     <div class="bwrap">
       <div class="banner" id="banner"></div>
@@ -3327,19 +3355,6 @@ button.bst-card:active{background:var(--fill2)}
          Profil → «Mening ma'lumotlarim» dagi viloyat tanlovida belgilanadi. -->
 
     <div id="home-rows"></div>
-
-    <div class="sec">
-      <div class="sech"><h3 id="cat-strip-title">Kategoriyalar</h3><span class="more" data-tab="cat" id="cats-all">Barchasi ›</span></div>
-    </div>
-    <div class="cats" id="chips"></div>
-
-    <!-- 2026-12-08 (Macho #70004): «Do'konlar» — Kategoriyalar va Yangi orasida,
-         faqat haqiqiy API do'konlari (demo yo'q). -->
-    <div class="sec" id="home-stores-sec" style="display:none">
-      <div class="sech"><h3 id="home-stores-title">Do'konlar</h3>
-        <span class="more" data-act="stores-all" id="home-stores-all">Barchasi ›</span></div>
-    </div>
-    <div class="stores" id="home-stores" style="display:none"></div>
 
     <div id="home-secs"></div>
 
@@ -3406,6 +3421,12 @@ button.bst-card:active{background:var(--fill2)}
       <div class="bgrid" id="trending"></div>
       <div class="srow-h" style="margin-top:22px"><b id="kw-title">Ommabop so'rovlar</b></div>
       <div class="schips" id="kw-chips"></div>
+      <!-- 2026-12-09 (Macho #73562/#73573/#73587): Instagram Explore uslubi —
+           faqat OBUNA BO'LMAGAN do'konlarning mahsulotlari, 3 ustunli vertikal
+           panjara. Do'konlar ro'yxati chiqmaydi. -->
+      <div class="srow-h" style="margin-top:24px"><b id="explore-title">Siz uchun tavsiyalar</b></div>
+      <div class="snote" id="explore-note">Obuna bo'lmagan do'konlardan tanlandi</div>
+      <div class="egrid" id="explore"></div>
     </div>
     <div class="sbody" id="sresults" style="display:none"></div>
   </section>
@@ -3937,7 +3958,8 @@ const DICT = {
     "cat.allProducts": "Barcha mahsulotlar",
     "cat.empty": "Bu bo'limda hozircha mahsulot yo'q.",
     "cat.failed": "Bo'limlar yuklanmadi",
-    "search.recent": "Oxirgi qidiruvlar", "search.noRecent": "Hozircha qidiruv yo'q",
+  "search.explore": "Siz uchun tavsiyalar", "search.exploreNote": "Obuna bo'lmagan do'konlardan tanlandi",
+  "search.recent": "Oxirgi qidiruvlar", "search.noRecent": "Hozircha qidiruv yo'q",
     "search.trending": "Hozir savdoda", "search.trendNote": "Do'konlardagi mavjud mahsulotlar asosida",
     "search.results": "Natijalar", "search.count": "{n} ta",
     "search.notFound": "Mos mahsulot topilmadi.", "search.notFoundSub": "Boshqa so'z bilan qidirib ko'ring.",
@@ -4074,6 +4096,7 @@ const DICT = {
     "cat.allProducts": "Все товары",
     "cat.empty": "В этом разделе пока нет товаров.",
     "cat.failed": "Не удалось загрузить категории",
+    "search.explore": "Рекомендации для вас", "search.exploreNote": "Подобрано из магазинов, на которые вы не подписаны",
     "search.recent": "Недавние запросы", "search.noRecent": "Запросов пока нет",
     "search.trending": "Сейчас в продаже", "search.trendNote": "На основе товаров магазинов",
     "search.results": "Результаты", "search.count": "{n} шт.",
@@ -4211,6 +4234,7 @@ const DICT = {
     "cat.allProducts": "All products",
     "cat.empty": "No products in this category yet.",
     "cat.failed": "Couldn't load categories",
+    "search.explore": "For you", "search.exploreNote": "Picked from stores you don't follow yet",
     "search.recent": "Recent searches", "search.noRecent": "No searches yet",
     "search.trending": "Selling now", "search.trendNote": "Based on products in stores",
     "search.results": "Results", "search.count": "{n} found",
@@ -4902,11 +4926,11 @@ function applyStatic(){
   set('[data-tab="prof"] span', t("nav.prof"));
   set('[data-tab="cart"] span', t("nav.cart"));
   set("#cats-all", t("common.all") + " ›");
-  set("#home-stores-title", t("home.storesTitle"));
-  set("#home-stores-all", t("common.all") + " ›");
   ph("#q-home", t("home.searchPh"));
   ph("#q-main", t("search.ph"));
   ph("#v-cat .search input", t("search.ph"));
+  set("#explore-title", t("search.explore"));
+  set("#explore-note", t("search.exploreNote"));
   set("#recent-title", t("search.recent"));
   set("#recent-clear", t("common.clear"));
   set("#trend-title", t("search.trending"));
@@ -4969,7 +4993,10 @@ function searchProducts(params){
   /* 2026-12-08 (Macho #71201): qidiruv jurnali — do'kon panelidagi «Talab tahlili»
      shu yozuvlardan hisoblanadi. Faqat brauzer belgisi, shaxsiy ma'lumot yo'q. */
   try { if (!p.get("visitor")) p.set("visitor", marketVisitorId()); } catch(e) {}
-  return api("/public/market/search?" + p.toString());
+  /* 2026-12-09 (Macho #73385): Mini App ichida initData ham ketadi — shunda
+     server obunasi bor xaridorga faqat obuna bo'lgan do'konlarini qaytaradi
+     (Instagram'da «following» oqimi kabi). Brauzerda header yo'q — hammasi. */
+  return api("/public/market/search?" + p.toString(), { headers: marketAuthHeaders() });
 }
 
 /* ---------------------------- state ---------------------------- */
@@ -4998,6 +5025,8 @@ const S = {
   q: "",
   searchReqId: 0,
   searching: false,
+  explore: null,
+  exploreLoading: false,
   results: null,
   aiReply: "",
   img: null,
@@ -5258,7 +5287,7 @@ function showView(name){
   document.body.classList.toggle("cart-checkout", cartBar);
   if (name === "cart") renderCart();
   if (name === "prof") renderProfile();
-  if (name === "search"){ renderRecent(); renderTrending(); if (S.q || S.img || S.results) renderSearchState(); else setSearchIdle(); }
+  if (name === "search"){ renderRecent(); renderTrending(); renderExplore(); loadExplore(false); if (S.q || S.img || S.results) renderSearchState(); else setSearchIdle(); }
   if (name === "cat"){
     if (!S.cats.length) loadCats();
     else { renderCatRail(); if (!qs("#catpane .cp-head")) renderCatPane(); }
@@ -5539,7 +5568,7 @@ async function loadHome(force){
     $("grid").innerHTML = '<div class="errbox" style="grid-column:1/-1"><b>' + esc(t("home.failed")) + '</b>' +
       esc(err.message) + '<br><button data-act="retry-home">' + esc(t("common.retry")) + '</button></div>';
     $("home-rows").innerHTML = "";
-    $("chips").innerHTML = "";
+    if ($("chips")) $("chips").innerHTML = "";
     $("banner").innerHTML = '<div class="slide on"><h2>SAVRIX Market</h2><p>' + esc(err.message) + '</p></div>';
   }finally{
     S.loading = false;
@@ -6094,6 +6123,52 @@ function renderTrending(){
     ).join("");
   }
 }
+/* 2026-12-09 (Macho #73562/#73573/#73587): Qidiruv bo'limi = Instagram Explore.
+   Server `explore=1` bilan **obuna bo'lmagan** do'konlarning mahsulotlarini
+   qiziqishga qarab tartiblab beradi: 3 ustunli vertikal panjara, faqat
+   kartochkalar (do'konlar ro'yxati yo'q). Kartochkaga bosilsa — mahsulot
+   sahifasi (u yerdan do'kon/obuna ochiladi). */
+function renderExplore(){
+  const box = $("explore");
+  if (!box) return;
+  if (!S.explore){
+    box.innerHTML = skeletonGrid(6);
+    return;
+  }
+  const items = S.explore.items || [];
+  if (!items.length){
+    box.innerHTML = '<div class="empty" style="grid-column:1/-1"><span class="e">' + IC.bag + '</span>' +
+      esc(t("cat.empty")) + '</div>';
+    return;
+  }
+  box.innerHTML = items.map(p => {
+    const slug = (p.store && p.store.slug) || "";
+    const key = slug + "~" + p.id;
+    return '<button class="ecell" data-open="' + esc(key) + '">' +
+      '<div class="eimg">' + imgTag(p.image) +
+        '<span class="eprice">' + esc(money(p.price, p.currency)) + '</span></div>' +
+      '<div class="enm">' + esc(tiny(p.name, 60)) + '</div>' +
+      '<div class="esn">' + esc(tiny((p.store && p.store.name) || "", 26)) + '</div>' +
+      '</button>';
+  }).join("");
+}
+async function loadExplore(force){
+  if (S.exploreLoading) return;
+  if (S.explore && !force){ renderExplore(); return; }
+  S.exploreLoading = true;
+  renderExplore();
+  try{
+    const r = await searchProducts({ explore: 1, limit: 60 });
+    S.explore = r || { items: [] };
+    addIndexAll(S.explore.items || []);
+  }catch(e){
+    S.explore = { items: [] };
+  }finally{
+    S.exploreLoading = false;
+    renderExplore();
+  }
+}
+
 function setSearchIdle(){
   const a = $("sbody"), b = $("sresults");
   if (a) a.style.display = "";
@@ -9668,20 +9743,70 @@ async function sendAiChat(preset){
 function initAiFab(){
   const fab = $("ai-fab");
   if (!fab) return;
-  const clamp = (x, y) => {
-    const w = window.innerWidth || 390, h = window.innerHeight || 844;
-    const minX = 10, maxX = Math.max(minX, w - 62);
-    const minY = 70, maxY = Math.max(minY, h - 76);
-    return { x: Math.min(maxX, Math.max(minX, x)), y: Math.min(maxY, Math.max(minY, y)) };
+  const size = () => Math.round(fab.getBoundingClientRect().height) || 52;
+  /* 2026-12-09 (Macho #73498): tugma pastki navigatsiya paneli OSTIGA tushib
+     qolmaydi. Panel `position:absolute` bo'lgani uchun `window.innerHeight`
+     yetarli emas — haqiqiy joyi `getBoundingClientRect()` dan olinadi:
+       • pastki chegara = panelning TEPA cheti − 12px;
+       • tepa chegara  = header/safe-area ostidan (70px);
+       • chap/o'ng 10px.
+     Chegara yuklanishda, drag'da, resize'da, orientatsiyada va Telegram
+     viewport o'zgarganda qayta hisoblanadi; eski (noto'g'ri) localStorage
+     pozitsiyasi ham darhol yuqoriga `clamp` qilinadi. */
+  const limits = () => {
+    const w = window.innerWidth || document.documentElement.clientWidth || 390;
+    const h = window.innerHeight || document.documentElement.clientHeight || 844;
+    const s = size();
+    let barTop = 0;
+    try{
+      const bar = document.querySelector(".tabbar");
+      if (bar){
+        const r = bar.getBoundingClientRect();
+        const shown = r.height > 0 && r.width > 0 && getComputedStyle(bar).visibility !== "hidden";
+        if (shown && r.top > 0 && r.top < h) barTop = r.top;
+      }
+    }catch(e){}
+    const bottomEdge = barTop ? barTop - 12 : (h - 28);
+    return {
+      minX: 10,
+      maxX: Math.max(10, w - s - 10),
+      minY: 70,
+      maxY: Math.max(70, bottomEdge - s)
+    };
   };
+  const clamp = (x, y) => {
+    const L = limits();
+    return {
+      x: Math.min(L.maxX, Math.max(L.minX, x)),
+      y: Math.min(L.maxY, Math.max(L.minY, y))
+    };
+  };
+  const apply = p => { fab.style.left = p.x + "px"; fab.style.top = p.y + "px"; };
   let pos = lsGet("savrix_ai_fab_pos", null);
   if (!pos || typeof pos.x !== "number" || typeof pos.y !== "number"){
     pos = clamp((window.innerWidth || 390) - 66, (window.innerHeight || 844) - 138);
   }else{
     pos = clamp(pos.x, pos.y);
+    lsSet("savrix_ai_fab_pos", pos);
   }
-  const apply = p => { fab.style.left = p.x + "px"; fab.style.top = p.y + "px"; };
   apply(pos);
+
+  /* Panel/keyboard o'lchami keyin quriladi (Telegram WebApp, safe-area) —
+     bir necha marta qayta `clamp` qilamiz; foydalanuvchi qo'ygan joy saqlanadi. */
+  const reflow = () => {
+    pos = clamp(pos.x, pos.y);
+    apply(pos);
+  };
+  [0, 120, 480, 1200].forEach(ms => setTimeout(reflow, ms));
+  window.addEventListener("resize", reflow);
+  window.addEventListener("orientationchange", () => setTimeout(reflow, 220));
+  try {
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", reflow);
+  } catch(e){}
+  try {
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg && tg.onEvent) { tg.onEvent("viewportChanged", reflow); }
+  } catch(e){}
 
   let sx = 0, sy = 0, ox = 0, oy = 0, moved = false, activeId = null;
   fab.addEventListener("pointerdown", e => {
@@ -9707,6 +9832,10 @@ function initAiFab(){
     activeId = null;
     fab.classList.remove("drag");
     if (moved){
+      /* qo'yilgan joy saqlanadi (chetga snap qilinmaydi) — lekin panel ostiga
+         tushmaydi: oxirgi holat `clamp`dan o'tadi */
+      pos = clamp(pos.x, pos.y);
+      apply(pos);
       lsSet("savrix_ai_fab_pos", pos);
       haptic();
     }else{
@@ -9715,7 +9844,6 @@ function initAiFab(){
   };
   fab.addEventListener("pointerup", endDrag);
   fab.addEventListener("pointercancel", endDrag);
-  window.addEventListener("resize", () => { pos = clamp(pos.x, pos.y); apply(pos); });
   const inp = $("ai-input");
   if (inp){
     inp.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); sendAiChat(); } });
@@ -10285,6 +10413,27 @@ function themeGradient(hex){
 }
 
 /* ---------------------------- do'kon sahifasi ---------------------------- */
+/* 2026-12-09 (Macho #73385): Instagram bio havolasi (`?store=<slug>`) bosilganda
+   do'kon ochiladi va xaridor shu do'konga avtomatik obuna bo'ladi (Mini App
+   ichida, Telegram hisobi imzolangan bo'lsa). Bir marta — qayta yozilmaydi. */
+let _autoSubSlug = "";
+function autoSubscribeStore(slug){
+  const initData = marketInitData();
+  if (!slug || !initData) return;
+  const key = String(slug);
+  if (_autoSubSlug === key) return;
+  if (ST.page && ST.page.store && ST.page.store.following){ _autoSubSlug = key; return; }
+  _autoSubSlug = key;
+  apiAuth("/public/market/stores/" + encodeURIComponent(key) + "/subscribe", { method: "POST" })
+    .then(res => {
+      if (!ST.page || ST.slug !== key || !ST.page.store) return;
+      ST.page.store.following = !!(res && res.following);
+      if (res && typeof res.followers === "number") ST.page.store.followers = res.followers;
+      renderStorePage();
+    })
+    .catch(() => {});
+}
+
 async function openStore(slug){
   if (!slug) return;
   ST.slug = String(slug);
@@ -10311,6 +10460,11 @@ async function openStore(slug){
     renderStorePage();
     /* do'kon paneli: bu ochilish haqiqiy ko'rish sifatida yoziladi */
     trackEvent("store_view");
+    /* ?store=<slug> havolasi bilan kelingan bo'lsa — avtomatik obuna */
+    try{
+      const deep = String(deepLinkStore() || "").trim();
+      if (deep && deep.toLowerCase() === String(slug).toLowerCase()) autoSubscribeStore(slug);
+    }catch(e){}
   }catch(err){
     if (ST.slug !== String(slug)) return;
     $("store-body").innerHTML = '<div class="errbox" style="margin:16px"><b>' + esc(err.message) + '</b></div>';
@@ -11010,7 +11164,7 @@ async function loadStoreList(){
   try{
     /* 2026-12-08 (Macho #70004): «Do'konlar» — real API'dagi barcha faol do'konlar
        (10 mahsulot cheklovi yo'q), demo/soxta do'kon hech qachon qo'shilmaydi. */
-    const res = await api("/public/market/stores?min_products=0&limit=40");
+    const res = await api("/public/market/stores?min_products=0&limit=40", { headers: marketAuthHeaders() });
     S.stores = (res.items || []).map(st => ({
       slug: st.slug, name: st.name, count: st.products, img: st.banner_url || "",
       logo: st.logo_url || "", verified: !!st.verified, followers: st.followers || 0,
@@ -11048,27 +11202,21 @@ function homeStoresList(){
   return storeList();
 }
 function renderHomeStores(){
+  /* 2026-12-09 (Macho #73535): Stories qatori — sarlavha yo'q, faqat avatar +
+     do'kon nomi (mahsulot soni ko'rsatilmaydi). */
   const box = $("home-stores");
-  const sec = $("home-stores-sec");
-  if (!box || !sec) return;
+  if (!box) return;
   const stores = homeStoresList();
-  const title = $("home-stores-title");
-  const all = $("home-stores-all");
-  if (title) title.textContent = t("home.storesTitle");
-  if (all) all.textContent = t("common.all");
-  if (!stores.length){ sec.style.display = "none"; box.style.display = "none"; return; }
-  sec.style.display = "";
-  box.style.display = "";
   const rgn = rgnValue();
   const shown = rgn ? stores.filter(st => {
     const regs = st.delivery_regions || [];
     return !regs.length || regs.indexOf(rgn) >= 0;
   }) : stores;
-  if (!shown.length){ sec.style.display = "none"; box.style.display = "none"; return; }
+  if (!shown.length){ box.style.display = "none"; box.innerHTML = ""; return; }
+  box.style.display = "";
   box.innerHTML = shown.map(st =>
     '<button class="store" data-store="' + esc(st.slug) + '">' + storeAvatarBig(st) +
-      '<div class="si"><div class="sn">' + esc(st.name) + '</div>' +
-      '<div class="sr">' + esc(t("home.storeCount", { n: num(st.count) })) + '</div></div></button>').join("");
+      '<div class="si"><div class="sn">' + esc(st.name) + '</div></div></button>').join("");
 }
 
 /* «Barchasi ›» — barcha do'konlar ro'yxati (pastdan ochiladigan oyna) */
@@ -11266,6 +11414,7 @@ function boot(){
   if (S.orders.length) loadOften();
   resumePendingPayments();
   loadStoreList();
+  loadExplore(false);
   try{
     const storeSlug = deepLinkStore();
     if (storeSlug){ setTimeout(() => openStore(storeSlug), 60); return; }
