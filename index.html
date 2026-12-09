@@ -5234,47 +5234,60 @@ html.no-anim .page,html.no-anim .auth-card{opacity:1!important;transform:none!im
 .inbox-voicebar .voicebar-tx{flex:1 1 auto;min-width:0;font-size:11.5px;line-height:1.35;color:var(--ink-4);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* --- AI → Sozlamalar: forma oxiridagi «Saqlash» (Macho 08:45) ---
-   Uzun formani pastgacha to'ldirgan egasi tepaga qaytmasdan saqlaydi. */
+/* --- AI → Sozlamalar: karta oxiridagi «Saqlash» (Macho 08:45 → #73073) ---
+   Uzun formani pastgacha to'ldirgan egasi o'sha kartaning o'zida saqlaydi —
+   tepaga qaytish ham, sahifa bo'ylab bitta umumiy tugma ham kerak emas. */
 .ai-save-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding:12px 14px;
   border:1px solid var(--line-strong);border-radius:16px;background:var(--surface-2);box-shadow:var(--sh-1)}
 .ai-save-bar .asb-tx{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0;
   font-size:11.5px;line-height:1.4;color:var(--ink-4)}
 .ai-save-bar .asb-tx svg{flex:0 0 13px;color:var(--accent)}
 .ai-save-bar .btn{flex:0 0 auto;margin-left:auto}
+.ai-save-bar.is-editing .asb-tx svg{color:var(--accent)}
+.ai-save-bar.ai-card-bar{margin-top:14px;padding:10px 12px;border-radius:14px;background:var(--glass-2)}
 @media(max-width:520px){
   .ai-save-bar{padding:11px 12px;gap:8px;border-radius:14px}
   .ai-save-bar .asb-tx{flex:1 1 100%;font-size:11px}
-  .ai-save-bar .btn{width:100%;justify-content:center;margin-left:0;height:40px}
+  .ai-save-bar .btn{width:100%;justify-content:center;margin-left:0;height:44px;min-height:44px}
+}
+
+/* --- AI → Sozlamalar: har karta O'Z «✎»si bilan (Macho #73073) ---
+   Sahifa bo'ylab bitta «O'zgartirish» yo'q: karta sarlavhasidagi kichik qalam
+   faqat shu kartaning maydonlarini ochadi; «Saqlash / Bekor qilish» ham shu
+   kartaning ichida. Bir vaqtda bir nechta karta ochiq bo'lishi mumkin. */
+.ai-card-hact{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:0 0 auto;justify-content:flex-end}
+.ai-card-edit{width:32px;height:32px;flex:0 0 32px;margin-left:auto;display:grid;place-items:center;border-radius:9px;
+  border:1px solid var(--line-strong);background:var(--glass-4);color:var(--ink-3);
+  transition:background .24s var(--ease-out),border-color .24s var(--ease-out),color .24s var(--ease-out)}
+.ai-card-edit svg{width:14px;height:14px}
+.ai-card-edit:hover{color:var(--accent-strong);border-color:var(--accent-line);background:var(--surface-3)}
+.ai-card-edit.on{background:var(--accent-soft-2);border-color:var(--accent);color:var(--accent-strong)}
+.ai-card-saved{height:24px}
+@media(max-width:520px){
+  .ai-card-edit{width:44px;height:44px;flex:0 0 44px;border-radius:11px}
+  .ai-card-edit svg{width:16px;height:16px}
+  /* telefonda sarlavha ostida o'z qatorida: holat chipi chapda, «✎» o'ngda */
+  .ai-card-hact{flex:1 1 100%;justify-content:flex-end}
 }
 
 /* --- AI → Sozlamalar: saqlangandan keyin qulf (IMG_2884, Macho #44274) ---
-   Faqat YOZILADIGAN maydonlar qulflanadi (matn, raqam, vaqt, ko'rsatma);
+   Faqat YOZILADIGAN maydonlar qulflanadi (matn, raqam, vaqt, ko'rsatma) va ular
+   `readonly` — matnni belgilab ko'chirish mumkin, o'zgartirish esa faqat
+   kartaning o'z «✎»si bilan ochiladi.
    toggle'lar, til chiplari, select va slayd har doim bosiladi va tiniq
    yashil ko'rinadi — «hammasi o'chib qoldi» degan taassurot bo'lmasin. */
-.ai-head-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.ai-settings-body.is-locked .input:disabled,
-.ai-settings-body.is-locked .textarea:disabled{
+.ai-settings-body .input[data-locked="1"],
+.ai-settings-body .textarea[data-locked="1"]{
   background-color:transparent;border-color:var(--line-soft);color:var(--ink);
-  -webkit-text-fill-color:var(--ink);cursor:not-allowed;opacity:1}
+  -webkit-text-fill-color:var(--ink);cursor:default;opacity:1;resize:none}
 /* qulf belgisi — qaysi maydon yozilmaydi, darhol ko'rinadi */
-.ai-settings-body.is-locked input.input:disabled{
+.ai-settings-body input.input[data-locked="1"]{
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238D97A7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 9px center;padding-right:30px}
-.ai-settings-body.is-locked .input:disabled:focus,
-.ai-settings-body.is-locked .textarea:disabled:focus{box-shadow:none}
+.ai-settings-body [data-locked="1"]:focus{box-shadow:none}
 /* toggle va chiplar qulflanmaydi — rang xiralashmaydi */
 .ai-settings-body .switch input + span{opacity:1}
 .ai-settings-body .pill{cursor:pointer}
-.ai-save-bar.is-saved{border-color:var(--emerald-line);background:var(--surface-2)}
-.ai-save-bar.is-saved .asb-tx{gap:8px;flex-wrap:wrap}
-.ai-save-bar.is-saved .asb-tx .saved-badge{flex:0 0 auto;height:24px}
-.ai-save-bar.is-saved .asb-tx span{font-size:11.5px;line-height:1.35;color:var(--ink-4)}
-.ai-save-bar.is-editing .asb-tx svg{color:var(--accent)}
-@media(max-width:520px){
-  .ai-head-acts .btn{height:34px;padding:0 12px;font-size:12px}
-  .ai-save-bar.is-editing .btn{width:100%;margin-left:0}
-}
 @media(max-width:520px){
   .inbox-voicebar{margin-bottom:10px;gap:8px;flex-wrap:wrap;row-gap:4px}
   .inbox-voicebar .chip.voice-launch{height:32px;padding:0 12px;font-size:12px;max-width:100%;white-space:normal;line-height:1.2}
@@ -9266,8 +9279,9 @@ const I18N = {
     "ai.rule.noprice": "AI narx, chegirma yoki qoldiqni o'zi o'ylab topmaydi",
     "ai.rule.stock": "Ombor qoldig'ini to'g'ridan-to'g'ri o'zgartirmaydi",
     "ai.rule.audit": "Har bir muhim amal audit jurnaliga yoziladi",
-    "ai.saved": "AI sozlamalari saqlandi", "ai.save_hint": "O'zgarishlarni shu yerda saqlang — tepaga qaytish shart emas", "ai.summary": "Agent xulosasi",
-    "ai.saved_badge": "Saqlandi", "ai.saved_d": "Yoziladigan maydonlar qulflandi — o'zgartirish uchun «O'zgartirish»ni bosing.",
+    "ai.saved": "AI sozlamalari saqlandi", "ai.save_hint": "O'zgarishlarni shu kartada saqlang — faqat shu kartaning maydonlari yuboriladi", "ai.summary": "Agent xulosasi",
+    "ai.saved_badge": "Saqlandi", "ai.saved_d": "Har karta o'z tahririga ega — o'zgartirish uchun kartadagi qalam belgisini bosing.",
+    "ai.card_edit": "Shu kartani o'zgartirish",
     "ai.locked_hint": "Maydonlar qulflangan — tasodifan o'zgarib ketmaydi", "ai.edit_title": "Sozlamalarni o'zgartirish",
     "ai.edit_cancelled": "O'zgarishlar bekor qilindi — sozlamalar o'zgarmadi",
     /* Model va API kalit + tizim ko'rsatmasi */
@@ -10713,8 +10727,9 @@ const I18N = {
     "ai.rule.noprice": "AI never invents price, discount or stock",
     "ai.rule.stock": "AI never writes inventory directly",
     "ai.rule.audit": "Every important action is written to the audit log",
-    "ai.saved": "AI settings saved", "ai.save_hint": "Save your changes right here — no need to scroll back up", "ai.summary": "Agent summary",
-    "ai.saved_badge": "Saved", "ai.saved_d": "Text fields are locked — press «Edit» to change them.",
+    "ai.saved": "AI settings saved", "ai.save_hint": "Save your changes in this card — only its fields are sent", "ai.summary": "Agent summary",
+    "ai.saved_badge": "Saved", "ai.saved_d": "Every card has its own edit — press the pencil on the card you want to change.",
+    "ai.card_edit": "Edit this card",
     "ai.locked_hint": "Fields are locked — they cannot be changed by accident", "ai.edit_title": "Change settings",
     "ai.edit_cancelled": "Changes discarded — settings were not modified",
     /* Model & API key + system instruction */
@@ -12158,8 +12173,9 @@ const I18N = {
     "ai.rule.noprice": "AI не выдумывает цену, скидку или остаток",
     "ai.rule.stock": "AI не меняет склад напрямую",
     "ai.rule.audit": "Каждое важное действие попадает в audit log",
-    "ai.saved": "Настройки AI сохранены", "ai.save_hint": "Сохраните изменения здесь — возвращаться наверх не нужно", "ai.summary": "Сводка агента",
-    "ai.saved_badge": "Сохранено", "ai.saved_d": "Текстовые поля заблокированы — нажмите «Изменить», чтобы изменить.",
+    "ai.saved": "Настройки AI сохранены", "ai.save_hint": "Сохраните изменения в этой карточке — отправляются только её поля", "ai.summary": "Сводка агента",
+    "ai.saved_badge": "Сохранено", "ai.saved_d": "У каждой карточки своё изменение — нажмите карандаш на нужной карточке.",
+    "ai.card_edit": "Изменить эту карточку",
     "ai.locked_hint": "Поля заблокированы — их нельзя изменить случайно", "ai.edit_title": "Изменить настройки",
     "ai.edit_cancelled": "Изменения отменены — настройки не изменились",
     /* Модель и API-ключ + системная инструкция */
@@ -18175,8 +18191,11 @@ const ui = {
   setSection: null,
   /* AI sahifasi: «center» — AI Boshqaruv Markazi, «settings» — agent sozlamalari */
   aiTab: "center",
-  /* AI → Sozlamalar: saqlangandan keyin maydonlar qulflanadi, «O'zgartirish» ochadi */
-  aiEdit: false,
+  /* AI → Sozlamalar: har karta o'z tahrir rejimiga ega (Macho #73073) —
+     bir vaqtda bir nechta karta ochiq bo'lishi mumkin; saqlangandan keyin shu
+     kartada qisqa vaqt «✓ Saqlandi» ko'rinadi */
+  aiEditCards: {},
+  aiSavedCards: {},
   theme: "dark", /* faqat Tungi rejim — kunduzgi va tizim rejimlari olib tashlangan */
   prodView: viewPref("products"), invView: viewPref("inventory"), orderView: viewPref("orders"),
   /* «Mahsulotlar va Ombor» filtri: holat (all/low/out) va kategoriya */
@@ -20619,7 +20638,7 @@ function render(softForce) {
   ui.page = canonPage(ui.page);
   if (!roleCan(ui.page)) ui.page = homePage();
   /* AI sozlamalaridan chiqilsa, tugallanmagan tahrir yopiladi — qaytganda forma qulf turadi */
-  if (ui.page !== "ai") ui.aiEdit = false;
+  if (ui.page !== "ai") { ui.aiEditCards = {}; ui.aiSavedCards = {}; }
   const page = PAGES[ui.page] || PAGES.dashboard;
   const secKey = ui.page === "settings" ? ui.setSection || "" : "";
   /* sahifa (yoki Sozlamalar bo'limi) almashganda yumshoq kirish animatsiyasi o'ynaydi */
@@ -25352,27 +25371,85 @@ function aiSettingsTabs(tab) {
 }
 
 /* ---------------- AI settings (mavjud sahifa — AI Markazi ichida tab) ---------------- */
-/* Saqlangandan keyin forma qulflanadi: maydonlar faqat «O'zgartirish» bilan ochiladi.
-   Naqsh Super-Admin → Sozlamalar → karta bilan bir xil (IMG_2874 / #43263) — Macho
-   «saqlash bosdim, lekin ma'lumot oson o'zgaradi» dedi (IMG_2884). */
-function aiIsEditing() { return ui.aiEdit === true; }
-function aiLockAttr() { return aiIsEditing() ? "" : ' disabled aria-disabled="true"'; }
-function aiSavedBadge() {
-  return '<span class="chip green saved-badge">' + icon("check", 11) + esc(t("ai.saved_badge")) + "</span>";
+/* 2026-12-09 (Macho #73073): «nimaga tepada pastda ikkitasi bir xil ishni
+   qiladigan va butun bir oynani bitta tahrirlash tugmasiga qo'shib qo'ygansan,
+   har bittasida alohida bo'lishi kerakmasmi?» — sahifa burchagidagi va sahifa
+   oxiridagi umumiy «O'zgartirish / Saqlash» qatorlari olib tashlandi. Endi har
+   tahrirlanadigan karta sarlavhasida kichik «✎» turadi, tahrir rejimida esa
+   «Saqlash / Bekor qilish» o'sha kartaning ichida chiqadi. Bir vaqtda bir nechta
+   kartani ochish mumkin; saqlashda faqat shu kartaning maydonlari DOM'dan
+   o'qiladi, qolgan (qulflangan) maydonlar ham to'liq yuboriladi — hech bir
+   sozlama yo'qolmaydi va ochiq turgan boshqa kartaning tugallanmagan tahriri
+   tasodifan saqlanib qolmaydi. */
+const AI_CARDS = ["prompt", "sales", "agent", "limits"];
+const AI_CARD_FIELDS = {
+  prompt: ["ai-prompt"],
+  sales: ["ai-sales-prompt"],
+  agent: ["ai-store", "ai-tone", "ai-lang-uz", "ai-lang-ru", "ai-lang-en", "ai-open", "ai-close",
+    "ai-disc", "ai-notify-push", "ai-notify-tg", "ai-notify-sms",
+    "ai-h-angry", "ai-h-price", "ai-h-refund", "ai-h-unknown"],
+  limits: ["ai-cust-limit", "ai-stay-topic", "ai-limit-handoff", "ai-op-phone", "ai-op-username"]
+};
+function aiCardEditing(key) { return !!(ui.aiEditCards && ui.aiEditCards[key]); }
+function aiOpenCards() { return AI_CARDS.filter((k) => aiCardEditing(k)); }
+/* maydon qaysi kartaga tegishli — toggle/select bosilganda o'sha kartaning
+   indikatori «Saqlandi» bo'ladi */
+function aiCardOfField(id) {
+  const s = String(id || "");
+  if (/^ai-tool-/.test(s)) return "tools";
+  for (let i = 0; i < AI_CARDS.length; i++) {
+    if (AI_CARD_FIELDS[AI_CARDS[i]].indexOf(s) >= 0) return AI_CARDS[i];
+  }
+  return null;
+}
+/* Qulf: `disabled` o'rniga `readonly` — matn o'qiladi va belgilab ko'chiriladi,
+   yozish esa faqat kartaning o'z «✎»si bilan ochiladi (Macho #73073). */
+function aiLockAttr(key) { return aiCardEditing(key) ? "" : ' readonly aria-readonly="true" data-locked="1"'; }
+/* tugma uchun `readonly` ishlamaydi — u haqiqiy `disabled` bo'ladi */
+function aiLockBtn(key) { return aiCardEditing(key) ? "" : " disabled"; }
+/* saqlangandan keyin karta sarlavhasida qisqa vaqt turadigan «✓ Saqlandi» */
+function aiCardSavedChip(key) {
+  if (!ui.aiSavedCards || !ui.aiSavedCards[key]) return "";
+  return '<span class="chip green saved-badge ai-card-saved" data-saved-card="' + key + '">' + icon("check", 11) + esc(t("ai.saved_badge")) + "</span>";
+}
+/* karta sarlavhasidagi «✎» — faqat shu kartani ochadi (qayta bosilsa — bekor qiladi) */
+function aiCardHact(key, chip) {
+  const on = aiCardEditing(key);
+  return '<div class="ai-card-hact">' + (chip || "") + aiCardSavedChip(key) +
+    '<button type="button" class="ai-card-edit' + (on ? " on" : "") + '" data-act="ai_card_edit" data-card="' + key + '"' +
+    ' aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(t("ai.card_edit")) + '" title="' + esc(t("ai.card_edit")) + '">' +
+    icon("edit", 14) + "</button></div>";
+}
+/* tahrir rejimidagi kartaning o'z «Saqlash / Bekor qilish» qatori */
+function aiCardBar(key) {
+  if (!aiCardEditing(key)) return "";
+  return '<div class="ai-save-bar is-editing ai-card-bar">' +
+    '<div class="asb-tx">' + icon("edit", 13) + "<span>" + esc(t("ai.save_hint")) + "</span></div>" +
+    '<button type="button" class="btn btn-primary" data-act="ai_save" data-card="' + key + '">' + icon("check", 16) + "<span>" + esc(t("c.save")) + "</span></button>" +
+    '<button type="button" class="btn btn-ghost" data-act="ai_cancel" data-card="' + key + '">' + esc(t("c.cancel")) + "</button></div>";
+}
+/* saqlangan kartani belgilash; «✓ Saqlandi» 6 soniyadan keyin o'zi yo'qoladi */
+function aiMarkCardSaved(key) {
+  if (!key) return;
+  ui.aiSavedCards = ui.aiSavedCards || {};
+  ui.aiSavedCards[key] = Date.now();
+  setTimeout(() => {
+    if (!ui.aiSavedCards || !ui.aiSavedCards[key]) return;
+    delete ui.aiSavedCards[key];
+    const nodes = document.querySelectorAll('[data-saved-card="' + key + '"]');
+    Array.prototype.forEach.call(nodes, (n) => { if (n.parentNode) n.parentNode.removeChild(n); });
+  }, 6000);
 }
 PAGES.ai = function () {
   const tab = ui.aiTab === "settings" ? "settings" : "center";
   const onCount = state.tools.filter((x) => x.on).length;
+  /* Sahifa sarlavhasida umumiy «O'zgartirish/Saqlash» YO'Q — har karta o'z
+     «✎»siga ega (Macho #73073). */
   const head = pageHead(
     aiQuotaChip() + voiceLaunchHTML() +
     '<span class="chip green"><i></i>' + esc(t("ai.enabled")) + " · " + onCount + " / " + state.tools.length + " tools</span>" +
       aiSettingsTabs(tab),
-    tab === "settings"
-      ? (aiIsEditing()
-        ? '<button class="btn btn-primary" data-act="ai_save">' + icon("check", 16) + esc(t("c.save")) + "</button>"
-        : '<div class="ai-head-acts">' + aiSavedBadge() +
-          '<button type="button" class="btn btn-soft" data-act="ai_edit">' + icon("edit", 16) + esc(t("c.edit")) + "</button></div>")
-      : ""
+    ""
   );
   if (tab === "center") return head + aiCenter();
   return head + aiSettingsBody();
@@ -25509,55 +25586,49 @@ function aiQuotaCard() {
    shu yerga qo'yadi — AI sotuvchi, bot va ovozli yordamchi shunga qarab gaplashadi.
    Narx/qoldiq baribir faqat katalogdan olinadi (server tomonda ham shu qoida). */
 function aiSalesCard() {
+  const key = "sales";
   const a = state.aiSettings || {};
   const value = String(a.salesPrompt || "");
-  const LK = aiLockAttr();
+  const LK = aiLockAttr(key);
   return '<div class="card mt16 ai-sales-card">' +
     '<div class="card-h"><div><h2>' + icon("spark", 15) + " " + esc(t("ai.sales.title")) + '</h2><p>' + esc(t("ai.sales.sub")) + '</p></div>' +
-      '<div class="spacer"></div><span class="chip ' + (value.trim() ? "violet" : "slate") + '">' +
-        esc(value.trim() ? t("ai.prompt_custom") : t("ai.sales.empty")) + "</span></div>" +
+      '<div class="spacer"></div>' + aiCardHact(key, '<span class="chip ' + (value.trim() ? "violet" : "slate") + '">' +
+        esc(value.trim() ? t("ai.prompt_custom") : t("ai.sales.empty")) + "</span>") + "</div>" +
     '<div class="card-b">' +
       '<textarea class="textarea ai-prompt-area" id="ai-sales-prompt" rows="8" spellcheck="false" ' +
         'placeholder="' + esc(t("ai.sales.ph")) + '" aria-label="' + esc(t("ai.sales.title")) + '"' + LK + '>' + esc(value) + "</textarea>" +
       '<div class="row wrap ai-prompt-foot"><span class="tiny muted">' + icon("info", 11) + " " + esc(t("ai.sales.hint")) +
         " · <b id=\"ai-sales-count\">" + esc(t("ai.sales.chars", { n: fmtNum(value.length) })) + "</b></span></div>" +
+      aiCardBar(key) +
     "</div></div>";
 }
 
 /* Tizim ko'rsatmasi: standart matn (do'kon nomi + katalog to'ldirilgan) yoki egasi tahriri */
 function aiPromptCard() {
+  const key = "prompt";
   const prompt = aiEffectivePrompt(state.lang);
   const custom = aiPromptIsCustom();
-  const LK = aiLockAttr();
+  const LK = aiLockAttr(key);
   return '<div class="card mt16 ai-prompt-card">' +
     '<div class="card-h"><div><h2>' + icon("edit", 15) + " " + esc(t("ai.prompt.title")) + '</h2><p>' + esc(t("ai.prompt.sub")) + '</p></div>' +
-      '<div class="spacer"></div><span class="chip ' + (custom ? "violet" : "slate") + '">' + esc(custom ? t("ai.prompt_custom") : t("ai.prompt_default")) + "</span></div>" +
+      '<div class="spacer"></div>' + aiCardHact(key, '<span class="chip ' + (custom ? "violet" : "slate") + '">' + esc(custom ? t("ai.prompt_custom") : t("ai.prompt_default")) + "</span>") + "</div>" +
     '<div class="card-b">' +
       '<textarea class="textarea ai-prompt-area" id="ai-prompt" rows="16" spellcheck="false"' + LK + ' aria-label="' + esc(t("ai.prompt.title")) + '">' + esc(prompt) + "</textarea>" +
       '<div class="row wrap ai-prompt-foot"><span class="tiny muted">' + icon("lock", 11) + " " + esc(t("ai.prompt_hint")) +
         " · <b id=\"ai-prompt-count\">" + esc(t("ai.prompt_chars", { n: fmtNum(prompt.length) })) + '</b></span><span class="spacer"></span>' +
-        '<button type="button" class="btn btn-ghost btn-sm" data-act="ai_prompt_reset"' + LK + '>' + icon("refresh", 13) + esc(t("ai.prompt_reset")) + "</button></div>" +
+        '<button type="button" class="btn btn-ghost btn-sm" data-act="ai_prompt_reset"' + aiLockBtn(key) + '>' + icon("refresh", 13) + esc(t("ai.prompt_reset")) + "</button></div>" +
+      aiCardBar(key) +
     "</div></div>";
 }
 
-/* Pastdagi «Saqlash»: uzun formani to'ldirib, tepaga qaytish shart emas (Macho 08:45).
-   Yuqoridagi pageHead'dagi tugma bilan bir xil `data-act="ai_save"` — handler bitta.
-   Saqlangach shu joyda «✓ Saqlandi · O'zgartirish» turadi, sozlama yana qulflanadi. */
-function aiSaveBar() {
-  if (!aiIsEditing()) {
-    return '<div class="ai-save-bar is-saved">' +
-      '<div class="asb-tx">' + aiSavedBadge() + "<span>" + esc(t("ai.saved_d")) + "</span></div>" +
-      '<button type="button" class="btn btn-soft" data-act="ai_edit">' + icon("edit", 16) + "<span>" + esc(t("c.edit")) + "</span></button></div>";
-  }
-  return '<div class="ai-save-bar is-editing">' +
-    '<div class="asb-tx">' + icon("edit", 13) + "<span>" + esc(t("ai.save_hint")) + "</span></div>" +
-    '<button type="button" class="btn btn-primary" data-act="ai_save">' + icon("check", 16) + "<span>" + esc(t("c.save")) + "</span></button>" +
-    '<button type="button" class="btn btn-ghost" data-act="ai_cancel">' + esc(t("c.cancel")) + "</button></div>";
-}
+/* Pastdagi «Saqlash» qatori olib tashlandi (Macho #73073): endi «Saqlash /
+   Bekor qilish» har kartaning ichida — `aiCardBar()` uni faqat o'sha karta
+   tahrir rejimida bo'lganda chiqaradi. */
 
 function aiSettingsBody() {
   const a = state.aiSettings;
-  const LK = aiLockAttr();
+  const LK = aiLockAttr("agent");
+  const LKlim = aiLockAttr("limits");
   const lim = a.limits || { perCustomerDaily: 15, stayOnTopic: true, handoffOnLimit: true };
   const toneOpts = [["friendly", "ai.tone.friendly"], ["pro", "ai.tone.pro"], ["brief", "ai.tone.brief"]];
   const langs = [["uz", "O'zbekcha"], ["ru", "Русский"], ["en", "English"]];
@@ -25566,10 +25637,10 @@ function aiSettingsBody() {
   const chosenLangs = Array.isArray(a.langs) ? a.langs : [];
   const handoffOn = a.handoff && typeof a.handoff === "object" ? a.handoff : {};
   const handoffs = [["angry", "ai.handoff.angry"], ["price", "ai.handoff.price"], ["refund", "ai.handoff.refund"], ["unknown", "ai.handoff.unknown"]];
-  return '<div class="ai-settings-body' + (aiIsEditing() ? " is-editing" : " is-locked") + '">' + aiQuotaCard() + aiPromptCard() + aiSalesCard() + aiMemoryCard() +
+  return '<div class="ai-settings-body">' + aiQuotaCard() + aiPromptCard() + aiSalesCard() + aiMemoryCard() +
     '<div class="dash-split" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">' +
     '<div class="card"><div class="card-h"><div><h2>' + esc(t("aic.tab.settings")) + "</h2><p>" + esc(t("aic.settings.sub")) + "</p></div>" +
-      '<div class="spacer"></div>' + (aiIsEditing() ? "" : aiSavedBadge()) + "</div>" +
+      '<div class="spacer"></div>' + aiCardHact("agent") + "</div>" +
       '<div class="card-b">' +
         '<div class="form-grid">' +
           '<label class="field"><span>' + esc(t("ai.store_name")) + '</span><input class="input" id="ai-store" value="' + esc(a.storeName) + '"' + LK + '></label>' +
@@ -25600,6 +25671,7 @@ function aiSettingsBody() {
         '<div class="row wrap" style="gap:6px"><span class="chip slate">' + icon("lock", 11) + esc(t("ai.rule.noprice")) + "</span>" +
           '<span class="chip slate">' + icon("lock", 11) + esc(t("ai.rule.stock")) + "</span>" +
           '<span class="chip slate">' + icon("lock", 11) + esc(t("ai.rule.audit")) + "</span></div>" +
+      aiCardBar("agent") +
       "</div></div>" +
 
     '<div class="card"><div class="card-h"><div><h2>' + esc(t("ai.tools")) + "</h2><p>" + esc(t("ai.tools_sub")) + "</p></div></div>" +
@@ -25609,12 +25681,12 @@ function aiSettingsBody() {
       "</div></div>" +
   "</div>" +
   '<div class="card mt16 limit-card"><div class="card-h"><div><h2>' + icon("shield", 15) + " " + esc(t("limit.title")) + "</h2><p>" + esc(t("limit.sub")) + "</p></div>" +
-    '<div class="spacer"></div><span class="chip green"><i></i>' + esc(t("ai.enabled")) + "</span></div>" +
+    '<div class="spacer"></div>' + aiCardHact("limits", '<span class="chip green"><i></i>' + esc(t("ai.enabled")) + "</span>") + "</div>" +
     '<div class="card-b"><div class="limit-grid">' +
       '<div>' +
         '<div class="limit-inline">' +
           '<label class="field" style="margin:0"><span>' + esc(t("limit.per_customer")) + '</span>' +
-            '<div class="row wrap" style="gap:8px;align-items:center"><input type="number" class="input" id="ai-cust-limit" min="1" max="200" step="1" value="' + (lim.perCustomerDaily || 15) + '"' + LK + ' aria-label="' + esc(t("limit.per_customer")) + '">' +
+            '<div class="row wrap" style="gap:8px;align-items:center"><input type="number" class="input" id="ai-cust-limit" min="1" max="200" step="1" value="' + (lim.perCustomerDaily || 15) + '"' + LKlim + ' aria-label="' + esc(t("limit.per_customer")) + '">' +
             '<span class="chip slate">' + esc(t("limit.per_day")) + "</span>" +
             '<span class="tiny muted">' + icon("spark", 11) + " " + esc(t("limit.left_today")) + "</span></div></label>" +
         "</div>" +
@@ -25624,8 +25696,8 @@ function aiSettingsBody() {
         '<div class="switch-row"><div class="sw-txt"><b>' + esc(t("limit.handoff")) + "</b><p>" + esc(t("limit.handoff_d")) + "</p></div>" +
           '<label class="switch"><input type="checkbox" id="ai-limit-handoff"' + (lim.handoffOnLimit !== false ? " checked" : "") + "><span></span></label></div>" +
         '<div class="form-grid" style="margin-top:10px">' +
-          '<label class="field"><span>' + esc(t("ai.op_phone")) + '</span><input class="input" id="ai-op-phone" value="' + esc(a.operatorPhone || "") + '"' + LK + ' placeholder="+998 90 123 45 67"></label>' +
-          '<label class="field"><span>' + esc(t("limit.username")) + '</span><input class="input" id="ai-op-username" value="' + esc(a.operatorUsername || "") + '"' + LK + ' placeholder="@maco_operator"></label>' +
+          '<label class="field"><span>' + esc(t("ai.op_phone")) + '</span><input class="input" id="ai-op-phone" value="' + esc(a.operatorPhone || "") + '"' + LKlim + ' placeholder="+998 90 123 45 67"></label>' +
+          '<label class="field"><span>' + esc(t("limit.username")) + '</span><input class="input" id="ai-op-username" value="' + esc(a.operatorUsername || "") + '"' + LKlim + ' placeholder="@maco_operator"></label>' +
         "</div>" +
         '<div class="hint">' + esc(t("ai.op_phone_hint")) + "</div>" +
       "</div>" +
@@ -25635,9 +25707,7 @@ function aiSettingsBody() {
         '<div class="lp-foot">' + esc(t("limit.preview_foot", { limit: lim.perCustomerDaily || 15 })) + "</div>" +
         '<div class="lp-alert">' + icon("bell", 12) + "<span>" + esc(t("limit.preview_alert")) + "</span></div>" +
       "</div>" +
-    "</div></div></div>" +
-  /* Operator raqami / limit o'zgartirilgan joyning o'zida saqlash (Macho 08:45, IMG_2882) */
-  aiSaveBar() +
+    "</div></div>" + aiCardBar("limits") + "</div>" +
   '<div class="card mt16"><div class="card-h"><div><h2>' + esc(t("ai.summary")) + "</h2><p>" + esc(t("ai.summary_sub")) + "</p></div></div>" +
     '<div class="card-b"><div class="grid g4" style="gap:14px">' +
       '<div><div class="kpi-label">' + esc(t("ai.store_name")) + '</div><div style="font-size:16px;font-weight:650;margin-top:3px">' + esc(a.storeName) + "</div></div>" +
@@ -36144,18 +36214,22 @@ function addConnector() {
 /* AI → Sozlamalar maydonlarini holatdagi qiymatga keltiradi.
    Yumshoq qayta chizish (softPaint) kiritilgan qiymatni tiklab qo'yadi, shuning uchun
    «Bekor qilish» va saqlashdan keyin maydonlar shu yerga tushadi. */
-function syncAiFormFromState() {
+function syncAiFormFromState(card) {
   const a = state.aiSettings;
   const lim = a.limits || {};
-  const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
-  const chk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
+  /* `card` berilgan bo'lsa faqat shu kartaning maydonlari tiklanadi — boshqa
+     ochiq kartada yozilayotgan matn joyida qoladi (Macho #73073). */
+  const ids = card && AI_CARD_FIELDS[card] ? AI_CARD_FIELDS[card] : null;
+  const inCard = (id) => !ids || ids.indexOf(id) >= 0;
+  const set = (id, v) => { if (!inCard(id)) return; const el = document.getElementById(id); if (el) el.value = v; };
+  const chk = (id, v) => { if (!inCard(id)) return; const el = document.getElementById(id); if (el) el.checked = !!v; };
   set("ai-store", a.storeName || "");
   set("ai-tone", a.tone || "friendly");
   ["uz", "ru", "en"].forEach((l) => chk("ai-lang-" + l, (a.langs || []).indexOf(l) >= 0));
   set("ai-open", a.open || "09:00");
   set("ai-close", a.close || "20:00");
   set("ai-disc", a.discount || 0);
-  const dv = document.getElementById("ai-disc-val");
+  const dv = inCard("ai-disc") ? document.getElementById("ai-disc-val") : null;
   if (dv) dv.textContent = (a.discount || 0) + "%";
   chk("ai-notify-push", a.notifyPush !== false);
   chk("ai-notify-tg", a.notifyTelegram !== false);
@@ -36167,26 +36241,37 @@ function syncAiFormFromState() {
   chk("ai-limit-handoff", lim.handoffOnLimit !== false);
   set("ai-op-phone", a.operatorPhone || "");
   set("ai-op-username", a.operatorUsername || "");
-  const pr = document.getElementById("ai-prompt");
+  const pr = inCard("ai-prompt") ? document.getElementById("ai-prompt") : null;
   if (pr) pr.value = aiEffectivePrompt(state.lang);
-  const cnt = document.getElementById("ai-prompt-count");
+  const cnt = pr ? document.getElementById("ai-prompt-count") : null;
   if (cnt && pr) cnt.textContent = t("ai.prompt_chars", { n: fmtNum(pr.value.length) });
   /* savdo strategiyasi (Macho #70725) */
-  const sp = document.getElementById("ai-sales-prompt");
+  const sp = inCard("ai-sales-prompt") ? document.getElementById("ai-sales-prompt") : null;
   if (sp) sp.value = String(a.salesPrompt || "");
-  const spc = document.getElementById("ai-sales-count");
+  const spc = sp ? document.getElementById("ai-sales-count") : null;
   if (spc) spc.textContent = t("ai.sales.chars", { n: fmtNum(((sp && sp.value) || "").length) });
 }
 
 function saveAISettings(opts) {
   const a = state.aiSettings;
+  /* qaysi karta saqlanyapti (`opts.card`) — faqat shu kartaning maydonlari DOM'dan
+     o'qiladi; `keep` — tahrir rejimi yopilmaydi (toggle bosilganda) */
+  const card = (opts && opts.card) || null;
+  const keep = !!(opts && opts.keep);
   /* Sozlamalar tabi ko'rinmagan bo'lsa maydonlar yo'q — saqlash hech narsani buzmaydi */
   if (!document.getElementById("ai-store")) return;
-  /* Maydonlar qulflangan bo'lsa ham qiymat TO'LIQ o'qiladi: `disabled` faqat
-     tahrirlashni to'xtatadi (Macho 09:28 — «saqlashda hamma toggle o'chib qoldi»).
+  /* Maydonlar qulflangan bo'lsa ham qiymat TO'LIQ o'qiladi: `readonly` faqat
+     yozishni to'xtatadi (Macho 09:28 — «saqlashda hamma toggle o'chib qoldi»).
      Element topilmasa yoki qiymat bo'sh bo'lsa, xotiradagi eski qiymat qoladi —
-     hech bir maydon payload'dan tushib qolmaydi. */
-  const el = (id) => document.getElementById(id);
+     hech bir maydon payload'dan tushib qolmaydi.
+     Faqat boshqa OCHIQ kartalarning hali saqlanmagan tahriri yuborilmaydi —
+     ular xotiradagi qiymatda qoladi (Macho #73073). */
+  const skip = {};
+  aiOpenCards().forEach((k) => {
+    if (k === card) return;
+    (AI_CARD_FIELDS[k] || []).forEach((id) => { skip[id] = true; });
+  });
+  const el = (id) => (skip[id] ? null : document.getElementById(id));
   const v = (id, dflt) => { const e = el(id); return e ? e.value : (dflt == null ? "" : dflt); };
   const on = (id, dflt) => { const e = el(id); return e ? !!e.checked : !!dflt; };
   /* Tizim ko'rsatmasi do'kon nomi almashishidan OLDIN tekshiriladi: nom o'zgarishi
@@ -36242,21 +36327,24 @@ function saveAISettings(opts) {
     svxSaveStoreSettings({ ai_settings: svxAiSettingsPayload(), sales_prompt: String(a.salesPrompt || "") })
       .catch((e) => { if (typeof svxErrorToast === "function") svxErrorToast(e); });
   }
-  /* saqlangach forma darhol yana qulflanadi: «✓ Saqlandi» + «O'zgartirish» */
-  ui.aiEdit = false;
+  /* Saqlangan karta yana qulflanadi va sarlavhasida «✓ Saqlandi» chiqadi;
+     boshqa ochiq kartalar o'z holida qoladi (Macho #73073). */
+  if (card && !keep) aiMarkCardSaved(card);
+  if (card && !keep && ui.aiEditCards) delete ui.aiEditCards[card];
   render();
   /* Standart ko'rsatma do'kon nomi va katalogga bog'liq: saqlangach maydon yangilanadi
      (yumshoq qayta chizish eski qiymatni tiklab qo'yadi) */
-  syncAiFormFromState();
+  syncAiFormFromState(card);
   /* toggle/chiq/slayd o'zi qo'llanganda ovoz chiqarmaymiz */
   if (!(opts && opts.silent)) toast(t("ai.saved"));
 }
 
-/* «Bekor qilish»: saqlanmagan tahrir tashlanadi, forma yana qulflanadi */
-function cancelAIEdit() {
-  ui.aiEdit = false;
+/* «Bekor qilish»: faqat shu kartaning saqlanmagan tahriri tashlanadi */
+function cancelAICardEdit(card) {
+  if (!card) ui.aiEditCards = {};
+  else if (ui.aiEditCards) delete ui.aiEditCards[card];
   render();
-  syncAiFormFromState();
+  syncAiFormFromState(card || null);
   toast(t("ai.edit_cancelled"), "warn");
 }
 
@@ -37788,17 +37876,27 @@ function onClick(e) {
     case "sb_connect": storeBotConnect(); break;
     case "sb_refresh": storeBotRefresh(); break;
     case "sb_disconnect": storeBotDisconnect(); break;
-    case "ai_save": saveAISettings(); break;
-    /* Saqlangandan keyin maydonlar qulf: «O'zgartirish» ochadi, «Bekor qilish» yopadi */
-    case "ai_edit": ui.aiEdit = true; render(); break;
-    case "ai_cancel": cancelAIEdit(); break;
+    case "ai_save": saveAISettings({ card: el.getAttribute("data-card") || null }); break;
+    /* Har karta o'z «✎»si bilan ochiladi: bir vaqtda bir nechtasi ochiq bo'lishi mumkin,
+       saqlash/bekor qilish faqat shu kartaga tegishli (Macho #73073). */
+    case "ai_card_edit": {
+      const ck = el.getAttribute("data-card") || "";
+      if (AI_CARDS.indexOf(ck) < 0) break;
+      ui.aiEditCards = ui.aiEditCards || {};
+      if (ui.aiEditCards[ck]) { cancelAICardEdit(ck); break; }
+      ui.aiEditCards[ck] = true;
+      render();
+      break;
+    }
+    case "ai_cancel": cancelAICardEdit(el.getAttribute("data-card") || ""); break;
     /* Tizim ko'rsatmasini tiklash (kalit va model endi egasiga ko'rinmaydi) */
     case "ai_prompt_reset": resetAiPrompt(); break;
     /* AI Boshqaruv Markazi: tab va ruxsat rejimi (suhbat va tarix kartalari 2026-12-04 da olib tashlandi) */
     case "ai_tab": {
       /* 2.7: tab almashganda sahifa to'liq qayta chiziladi (soft-diff tabni tashlab ketmasin) */
       ui.aiTab = el.getAttribute("data-tab") === "settings" ? "settings" : "center";
-      ui.aiEdit = false;
+      ui.aiEditCards = {};
+      ui.aiSavedCards = {};
       if (typeof markChromeStale === "function") markChromeStale();
       render(true);
       break;
@@ -38269,15 +38367,16 @@ function onChange(e) {
     try { e.target.value = ""; } catch (e2) {}
     return;
   }
-  /* AI sozlamalari: toggle, til chipi, slayd va select qulflanmaydi (Macho #44274).
-     Qulflangan holatda ham bosiladi va darhol qo'llanadi — «Saqlash» kutilmaydi,
-     aks holda o'zgarish faqat ekranda qolib, qayta yuklashda yo'qoladi. */
-  if (!aiIsEditing() && el.closest && el.closest(".ai-settings-body")) {
-    const id = el.id || "";
-    if (/^ai-(notify|h-|tool-|stay-topic|limit-handoff|lang-|tone$|disc$)/.test(id)) {
-      saveAISettings({ silent: true });
-      return;
-    }
+  /* AI sozlamalari: toggle, til chipi, slayd va select darhol qo'llanadi (Macho #44274)
+     — kartaning «✎»si bosilishini kutmaydi, shunda o'zgarish faqat ekranda qolib
+     qayta yuklashda yo'qolmaydi. Saqlash faqat shu kartaga boradi; agar karta
+     tahrir rejimida bo'lsa, ochiq qoladi (`keep`) — matn uchun «Saqlash» baribir
+     qo'lda bosiladi (Macho #73073). */
+  if (el && el.id && el.closest && el.closest(".ai-settings-body") &&
+      /^ai-(notify|h-|tool-|stay-topic|limit-handoff|lang-|tone$|disc$)/.test(el.id)) {
+    const ck = aiCardOfField(el.id);
+    saveAISettings({ silent: true, card: ck, keep: aiCardEditing(ck) });
+    return;
   }
   /* AI sozlamalari: model tanlovi — sahifa qayta chizilmaydi (yozilgan ko'rsatma yo'qolmasin) */
   if (el.id === "ai-model") {
