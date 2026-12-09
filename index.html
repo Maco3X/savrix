@@ -2131,11 +2131,17 @@ html[data-theme="dark"] .store-row:hover{background:var(--accent-soft);border-co
 .set-row:hover{border-color:var(--emerald-line);background:var(--emerald-soft)}
 .set-row .srow-ic{width:34px;height:34px;border-radius:10px;flex:0 0 34px;display:grid;place-items:center;background:var(--surface-3);color:var(--ink-3)}
 .set-row .srow-txt{flex:1;min-width:0}
-.set-row .srow-txt b{display:block;font-size:13px}
+.set-row .srow-txt b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .set-row .srow-txt span{display:block;font-size:11px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .set-row .srow-val{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .set-row .srow-chev{color:var(--ink-3);display:flex}
 .set-note{display:flex;align-items:center;gap:var(--space-2);margin-top:var(--space-4);font-size:10.5px;color:var(--ink-3)}
+/* Xavfli/chiqish amali — pastda alohida karta, qizil, strelkasiz (@uxy.app 4-qoida) */
+.set-exit-group{margin-top:var(--space-5)}
+.set-row.set-row-danger{color:var(--danger,#e5484d);border-color:rgba(229,72,77,.28)}
+.set-row.set-row-danger:hover{background:rgba(229,72,77,.06);border-color:rgba(229,72,77,.45)}
+.set-row.set-row-danger .srow-ic{background:rgba(229,72,77,.1);color:inherit}
+.set-row.set-row-danger .srow-txt b{color:inherit;font-weight:700}
 .set-back{display:flex;align-items:center;margin-bottom:var(--space-3)}
 .set-sec-h{margin:0 0 var(--space-3)}
 .set-sec-h h2{margin:0;font-size:19px;letter-spacing:-.01em}
@@ -2257,6 +2263,11 @@ html[data-theme] .tg-card .btn-primary[disabled]{opacity:1;cursor:not-allowed;bo
 .tg-unlink{margin:8px auto 0;display:block;color:var(--ink-3)}
 .tg-hint{display:flex;gap:6px;align-items:flex-start;margin:10px 2px 0}
 .tg-note{margin:12px 2px 0;line-height:1.5}
+/* Uzish xatosi — karta ichida, jim yutilmaydi (Macho #73308) */
+.tg-err{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;padding:10px 12px;border-radius:12px;
+  background:rgba(229,72,77,.09);border:1px solid rgba(229,72,77,.28);color:var(--danger,#e5484d);
+  font-size:12px;font-weight:600;line-height:1.45}
+.tg-unlink.is-busy{opacity:.72;cursor:progress}
 /* Tarif to'lovi oynasidagi «Telegram'da to'lash» qatori */
 .tg-pay-link{display:flex;align-items:center;gap:9px;margin-top:12px;padding:11px 13px;border-radius:12px;
   border:1px solid var(--ch-tg-line);background:var(--ch-tg-soft);color:var(--ink);font-size:13px;
@@ -8238,7 +8249,12 @@ body[data-page="onboarding"] .toasts{top:14px!important;bottom:auto!important;le
 .uzum-done b{font-size:14px;letter-spacing:-.01em}
 .mt12{margin-top:12px}
 
-/* ===== Yetkazib berish hududlari (Macho #70725) ===== */
+/* ===== Yetkazib berish hududlari (Macho #70725, #73314) ===== */
+.ship-h{align-items:flex-start;flex-wrap:wrap;row-gap:8px}
+.ship-save{flex:0 0 auto;white-space:nowrap}
+.ship-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.ship-saved{font-size:11.5px;font-weight:700;color:var(--ok,#1a9d5a)}
+.ship-err{margin:8px 0 0;font-size:11.5px;color:var(--danger,#e5484d)}
 .ship-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .ship-pill{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid var(--line);
   border-radius:11px;background:var(--surface);font-size:12.5px;font-weight:600;color:var(--ink-2);
@@ -9392,11 +9408,22 @@ const I18N = {
     "store.need_name": "Do'kon nomini kiriting", "store.mine": "Do'konlarim", "store.mine_sub": "Almashtirish uchun do'konni tanlang",
     "set.upgrade_title": "Tarif va balans", "set.upgrade_sub": "Ko'proq AI javob, kanallar va imkoniyatlar",
     "set.upgrade_btn": "Tarifni yangilash / Balansni to'ldirish", "set.group.account": "Hisob va ilova",
-    "set.group.system": "Jamoa va tizim", "set.row.profile": "Biznes profili", "set.row.profile_d": "Do'kon nomi, shahar, manzil, operator kontakti",
+    "set.group.store": "Do'kon va profil",
+    "set.group.notify": "Xabarnoma va hudud",
+    "set.unit": "ta", "set.n_items": "{{n}} ta", "set.ship_n": "{{n}} ta hudud",
+    "set.row.regions": "Hududlar", "set.row.regions_d": "Yetkazib berish hududlari — Market filtri",
+    "set.row.support": "Yordam va aloqa", "set.row.support_d": "Murojaatlar, savollar va shikoyatlar",
+    "set.security_otp": "OTP · Faol",
+    "set.ship_save": "Saqlash", "set.ship_saving": "Saqlanmoqda…", "set.ship_saved": "✓ Saqlandi",
+    "set.ship_err": "Hududlarni saqlab bo'lmadi. Qayta urinib ko'ring.",
+    "set.ship_same": "O'zgarish yo'q — tanlang yoki belgini olib tashlang.",
+    "tg.unlinking": "Uzilmoqda…", "tg.unlink_fail": "Serverda hali bog'langan ko'rinyapti — birozdan so'ng qayta urinib ko'ring.",
+
+    "set.group.system": "Jamoa va tizim", "set.row.profile": "Biznes profili", "set.row.profile_d": "Nom, manzil va kontakt",
     "set.row.stores": "Do'konlar", "set.row.stores_d": "Ro'yxat, almashtirish, yangi do'kon",
-    "set.row.billing": "Tarif va balans", "set.row.billing_d": "Oylik limit, qo'shimcha paketlar va tariflar",
+    "set.row.billing": "Tarif va balans", "set.row.billing_d": "Limit, paketlar va tariflar",
     "set.row.notif": "Bildirishnomalar", "set.row.notif_d": "Limit, soxta chek va yangi buyurtma signallari",
-    "set.row.telegram": "Telegram", "set.row.telegram_d": "Mini App, bildirishnomalar va botda to'lov",
+    "set.row.telegram": "Telegram", "set.row.telegram_d": "Mini App va bildirishnomalar",
     "tg.sub": "Telegram ilova (Mini App) va bildirishnomalar",
     "tg.bot": "@Savrixuzbot", "tg.bot_sub": "Rasmiy bot",
     "tg.linked": "Bog'langan", "tg.unlinked": "Bog'lanmagan",
@@ -10838,11 +10865,22 @@ const I18N = {
     "store.need_name": "Enter the store name", "store.mine": "My stores", "store.mine_sub": "Pick a store to switch",
     "set.upgrade_title": "Plan & balance", "set.upgrade_sub": "More AI replies, channels and capabilities",
     "set.upgrade_btn": "Upgrade plan / Top up balance", "set.group.account": "Account and app",
-    "set.group.system": "Team and system", "set.row.profile": "Business profile", "set.row.profile_d": "Store name, city, address, operator contact",
+    "set.group.store": "Store and profile",
+    "set.group.notify": "Alerts and regions",
+    "set.unit": "items", "set.n_items": "{{n}}", "set.ship_n": "{{n}} regions",
+    "set.row.regions": "Regions", "set.row.regions_d": "Delivery regions — Market filter",
+    "set.row.support": "Help and contact", "set.row.support_d": "Requests, questions and complaints",
+    "set.security_otp": "OTP · Active",
+    "set.ship_save": "Save", "set.ship_saving": "Saving…", "set.ship_saved": "✓ Saved",
+    "set.ship_err": "Could not save the regions. Try again.",
+    "set.ship_same": "No changes — pick a region or clear one.",
+    "tg.unlinking": "Unlinking…", "tg.unlink_fail": "The server still shows it linked — try again in a moment.",
+
+    "set.group.system": "Team and system", "set.row.profile": "Business profile", "set.row.profile_d": "Name, address and contact",
     "set.row.stores": "Stores", "set.row.stores_d": "List, switch, add a store",
-    "set.row.billing": "Plan and balance", "set.row.billing_d": "Monthly limit, add-on packs and plans",
+    "set.row.billing": "Plan and balance", "set.row.billing_d": "Limit, packs and plans",
     "set.row.notif": "Notifications", "set.row.notif_d": "Limit, fake receipt and new order alerts",
-    "set.row.telegram": "Telegram", "set.row.telegram_d": "Mini App, notifications and payment in the bot",
+    "set.row.telegram": "Telegram", "set.row.telegram_d": "Mini App and alerts",
     "tg.sub": "Telegram app (Mini App) and notifications",
     "tg.bot": "@Savrixuzbot", "tg.bot_sub": "Official bot",
     "tg.linked": "Linked", "tg.unlinked": "Not linked",
@@ -12284,11 +12322,22 @@ const I18N = {
     "store.need_name": "Введите название магазина", "store.mine": "Мои магазины", "store.mine_sub": "Выберите магазин для переключения; филиалы — отдельной карточкой",
     "set.upgrade_title": "Тариф и баланс", "set.upgrade_sub": "Больше AI-ответов, каналов и возможностей",
     "set.upgrade_btn": "Сменить тариф / Пополнить баланс", "set.group.account": "Аккаунт и приложение",
-    "set.group.system": "Команда и система", "set.row.profile": "Профиль бизнеса", "set.row.profile_d": "Название, город, адрес, контакт оператора",
+    "set.group.store": "Магазин и профиль",
+    "set.group.notify": "Уведомления и регионы",
+    "set.unit": "шт.", "set.n_items": "{{n}} шт.", "set.ship_n": "{{n}} рег.",
+    "set.row.regions": "Регионы", "set.row.regions_d": "Регионы доставки — фильтр Market",
+    "set.row.support": "Помощь и связь", "set.row.support_d": "Обращения, вопросы и жалобы",
+    "set.security_otp": "OTP · Активно",
+    "set.ship_save": "Сохранить", "set.ship_saving": "Сохранение…", "set.ship_saved": "✓ Сохранено",
+    "set.ship_err": "Не удалось сохранить регионы. Попробуйте снова.",
+    "set.ship_same": "Изменений нет — выберите или снимите регион.",
+    "tg.unlinking": "Отключаем…", "tg.unlink_fail": "Сервер всё ещё показывает подключение — попробуйте чуть позже.",
+
+    "set.group.system": "Команда и система", "set.row.profile": "Профиль бизнеса", "set.row.profile_d": "Название, адрес и контакт",
     "set.row.stores": "Магазины и филиалы", "set.row.stores_d": "Список, переключение, новый филиал",
-    "set.row.billing": "Тариф и баланс", "set.row.billing_d": "Месячный лимит, пакеты и тарифы",
+    "set.row.billing": "Тариф и баланс", "set.row.billing_d": "Лимит, пакеты и тарифы",
     "set.row.notif": "Уведомления", "set.row.notif_d": "Сигналы о лимите, фейковом чеке и новом заказе",
-    "set.row.telegram": "Telegram", "set.row.telegram_d": "Mini App, уведомления и оплата в боте",
+    "set.row.telegram": "Telegram", "set.row.telegram_d": "Mini App и уведомления",
     "tg.sub": "Telegram-приложение (Mini App) и уведомления",
     "tg.bot": "@Savrixuzbot", "tg.bot_sub": "Официальный бот",
     "tg.linked": "Подключён", "tg.unlinked": "Не подключён",
@@ -16207,6 +16256,9 @@ async function svxLoadData(opts) {
        eski qurilmada saqlanib qolgan «Ulangan» belgilari tozalanadi */
     if (typeof svxNormalizeConnectors === "function") svxNormalizeConnectors();
     if (!SVX.storeCode) SVX.storeCode = me.active_store || (SVX.stores[0] && SVX.stores[0].store_code) || null;
+    /* telegram holati so'rovi boshlangan lahzadagi versiya: uzish/bog'lash shu
+       orada bo'lsa — kechikib kelgan eski javob qo'llanmaydi (Macho #73308) */
+    const tgVerAtStart = SVX.tgVer || 0;
     const [prods, ords, moves, receiptPage, quota, secrets, teamPage, tgStatus, custPage, analyticsData, inboxPage] = await Promise.all([
       apiFetch(API_V1 + "/products?limit=200"),
       apiFetch(API_V1 + "/orders?limit=200"),
@@ -16221,7 +16273,7 @@ async function svxLoadData(opts) {
       apiFetch(API_V1 + "/analytics/overview?days=7").catch(() => null),
       apiFetch(API_V1 + "/inbox?limit=50").catch(() => null)
     ]);
-    SVX.telegram = tgStatus || SVX.telegram;
+    if (tgStatus && (SVX.tgVer || 0) === tgVerAtStart) SVX.telegram = tgStatus;
     /* telegram holati ma'lum bo'lgach yana bir marta: «Ulangan» faqat haqiqiy bog'lanishda */
     if (typeof svxNormalizeConnectors === "function") svxNormalizeConnectors();
     svxPatchState(prods.items || [], ords.items || [], moves || []);
@@ -26187,6 +26239,18 @@ function setRow(sec, title, desc, ic, extra) {
     '<span class="srow-txt"><b>' + esc(t(title)) + "</b><span>" + esc(t(desc)) + "</span></span>" +
     (extra || "") + '<span class="srow-chev">' + icon("chevright", 16) + "</span></button>";
 }
+/* Qiymat — qatorning o'ngida (@uxy.app 2-qoida): foydalanuvchi kirib
+   tekshirmasdan ham joriy holatni ko'radi. */
+function setVal(v) {
+  return v ? '<span class="srow-val">' + esc(String(v)) + "</span>" : "";
+}
+/* Boshqa sahifaga olib boradigan qator (Sozlamalar ro'yxati uslubida) */
+function setNavRow(page, title, desc, ic, val) {
+  return '<button type="button" class="set-row" data-act="nav" data-page="' + page + '">' +
+    '<span class="srow-ic">' + icon(ic, 17) + "</span>" +
+    '<span class="srow-txt"><b>' + esc(t(title)) + "</b><span>" + esc(t(desc)) + "</span></span>" +
+    setVal(val) + '<span class="srow-chev">' + icon("chevright", 16) + "</span></button>";
+}
 
 function settingsIndex() {
   const s = curStore() || {};
@@ -26202,6 +26266,11 @@ function settingsIndex() {
   const planLine = trialNow
     ? t("plan.trial_name") + (trialDays == null ? "" : " · " + t("ss.trial_short", { n: trialDays }))
     : t("planname." + cur.id) + (cur.payg ? "" : " · " + fmtMoney(cur.price) + t("plan.per_month"));
+  /* Qatorlardagi joriy qiymatlar (2-qoida) */
+  const aSet = state.aiSettings || {};
+  const notifCount = ["notifyOrder", "notifyLimit", "notifyReceipt", "notifyLow"]
+    .filter((k) => aSet[k] !== false).length;
+  const regionCount = Array.isArray(state.deliveryRegions) ? state.deliveryRegions.length : 0;
   return pageHead('<span class="chip slate">' + icon("settings", 12) + esc(t("set.timezone")) + ": " + esc(state.business.timezone) + "</span>", "") +
     '<div class="set-hero">' +
       '<div class="set-account">' +
@@ -26215,27 +26284,42 @@ function settingsIndex() {
           (cur.payg ? '<span>' + icon("cash", 12) + esc(t("plan.wallet")) + ": <b>" + esc(fmtMoney(state.wallet.balance)) + "</b></span>" : "") + "</div>" +
         '<button class="btn btn-primary btn-sm" data-act="set_sec" data-sec="billing">' + icon("cash", 14) + esc(t("set.upgrade_btn")) + "</button></div>" +
     "</div>" +
-    /* Ilova tili — telefonda yuqori paneldagi almashtirgich o'rniga shu yerda (#32397) */
-    '<div class="set-group"><div class="set-group-h">' + esc(t("set.group.account")) + "</div>" +
-      '<div class="set-row lang-row">' +
-        '<span class="srow-ic">' + icon("globe", 17) + "</span>" +
-        '<span class="srow-txt"><b>' + esc(t("set.lang_title")) + "</b><span>" +
-          esc(t("set.lang_row_d", { lang: { uz: "O'zbekcha", en: "English", ru: "Русский" }[state.lang] || "O'zbekcha" })) + "</span></span>" +
-        '<span class="lang-seg set-lang-seg" role="group" aria-label="' + esc(t("set.lang_title")) + '">' +
-          [["uz", "O'zb"], ["en", "EN"], ["ru", "РУС"]].map((l) =>
-            '<button type="button" data-act="lang" data-lang="' + l[0] + '" class="' + (state.lang === l[0] ? "on" : "") + '">' + l[1] + "</button>").join("") +
-        "</span></div>" +
-      (isStoreOwner() ? setRow("profile", "set.row.profile", "set.row.profile_d", "user") : "") +
-      (isStoreOwner() ? setRow("stores", "set.row.stores", "set.row.stores_d", "pin", '<span class="srow-val">' + (state.stores || []).length + "</span>") : "") +
-      setRow("billing", "set.row.billing", "set.row.billing_d", "cash") +
-      (isStoreOwner() ? setRow("notif", "set.row.notif", "set.row.notif_d", "bell") : "") +
-      (isStoreOwner() ? setRow("telegram", "set.row.telegram", "set.row.telegram_d", "send",
-        '<span class="srow-val">' + esc(tgShortState()) + "</span>") : "") +
+    /* Ilova tili — telefonda yuqori paneldagi almashtirgich o'rniga shu yerda (#32397);
+       segment esa hozirgi qiymatni ko'rsatib turadi. */
+    '<div class="set-row lang-row" style="margin-bottom:var(--space-4)">' +
+      '<span class="srow-ic">' + icon("globe", 17) + "</span>" +
+      '<span class="srow-txt"><b>' + esc(t("set.lang_title")) + "</b><span>" +
+        esc(t("set.lang_row_d", { lang: { uz: "O'zbekcha", en: "English", ru: "Русский" }[state.lang] || "O'zbekcha" })) + "</span></span>" +
+      '<span class="lang-seg set-lang-seg" role="group" aria-label="' + esc(t("set.lang_title")) + '">' +
+        [["uz", "O'zb"], ["en", "EN"], ["ru", "РУС"]].map((l) =>
+          '<button type="button" data-act="lang" data-lang="' + l[0] + '" class="' + (state.lang === l[0] ? "on" : "") + '">' + l[1] + "</button>").join("") +
+      "</span></div>" +
+    /* 2026-12-09 (Macho #73665, @uxy.app 4 qoidasi): ro'yxat mantiqiy bo'limlarga
+       ajratildi — «Do'kon va profil» · «Xabarnoma va hudud» · «Tizim»; har qatorda
+       joriy qiymat, yangi oyna ochadigan qatorda «›», «Chiqish» esa pastda alohida
+       kartada, qizil va strelkasiz. */
+    '<div class="set-group"><div class="set-group-h">' + esc(t("set.group.store")) + "</div>" +
+      (isStoreOwner() ? setRow("profile", "set.row.profile", "set.row.profile_d", "user", setVal(s.name || state.business.name)) : "") +
+      (isStoreOwner() ? setRow("stores", "set.row.stores", "set.row.stores_d", "pin", setVal(t("set.n_items", { n: (state.stores || []).length || 1 }))) : "") +
+      setRow("billing", "set.row.billing", "set.row.billing_d", "cash", setVal(trialNow ? t("plan.trial_name") : t("planname." + cur.id))) +
+    "</div>" +
+    '<div class="set-group"><div class="set-group-h">' + esc(t("set.group.notify")) + "</div>" +
+      (isStoreOwner() ? setRow("notif", "set.row.notif", "set.row.notif_d", "bell", setVal(t("set.n_items", { n: notifCount }))) : "") +
+      (isStoreOwner() ? setRow("regions", "set.row.regions", "set.row.regions_d", "truck",
+        setVal(regionCount ? t("set.ship_n", { n: regionCount }) : t("set.ship_all"))) : "") +
+      (isStoreOwner() ? setRow("telegram", "set.row.telegram", "set.row.telegram_d", "send", setVal(tgShortState())) : "") +
     "</div>" +
     '<div class="set-group"><div class="set-group-h">' + esc(t("set.group.system")) + "</div>" +
-      (isStoreOwner() ? setRow("team", "set.row.team", "set.row.team_d", "users", '<span class="srow-val">' + state.members.length + "</span>") : "") +
-      (isStoreOwner() ? setRow("security", "set.row.security", "set.row.security_d", "lock") : "") +
+      (isStoreOwner() ? setRow("team", "set.row.team", "set.row.team_d", "users", setVal(t("set.n_items", { n: state.members.length }))) : "") +
+      (isStoreOwner() ? setRow("security", "set.row.security", "set.row.security_d", "lock", setVal(t("set.security_otp"))) : "") +
+      setNavRow("support", "set.row.support", "set.row.support_d", "help", "") +
     "</div>" +
+    /* Xavfli/chiqish amali — pastda alohida karta, qizil, strelkasiz (4-qoida) */
+    '<div class="set-group set-exit-group">' +
+      '<button type="button" class="set-row set-row-danger" data-act="logout">' +
+        '<span class="srow-ic">' + icon("logout", 17) + "</span>" +
+        '<span class="srow-txt"><b>' + esc(t("auth.logout")) + "</b></span>" +
+      "</button></div>" +
     '<div class="set-note">' + icon("alert", 12) + esc(t("set.note")) + "</div>";
 }
 
@@ -26312,8 +26396,12 @@ function settingsTelegram() {
       '<p class="tiny muted tg-hint">' + icon("lock", 11) + "<span>" + esc(t("tg.need_live")) + "</span></p>"
     : linked
       ? '<button class="btn btn-soft btn-block" data-act="tg_link">' + icon("refresh", 15) + esc(t("tg.relink_btn")) + "</button>" +
-        '<button class="btn btn-ghost btn-sm tg-unlink" data-act="tg_unlink">' + esc(t("tg.unlink")) + "</button>"
+        (ui.tgUnlinking
+          ? '<button class="btn btn-ghost btn-sm tg-unlink is-busy" disabled>' + icon("clock", 13) + esc(t("tg.unlinking")) + "</button>"
+          : '<button class="btn btn-ghost btn-sm tg-unlink" data-act="tg_unlink">' + esc(t("tg.unlink")) + "</button>")
       : '<button class="btn btn-primary btn-block" data-act="tg_link">' + icon("send", 15) + esc(t("tg.link_btn")) + "</button>";
+  /* xato jim yutilmaydi — karta ichida aniq sabab ko'rinadi (Macho #73308) */
+  const errLine = ui.tgErr ? '<p class="tg-err" role="alert">' + icon("alert", 12) + "<span>" + esc(ui.tgErr) + "</span></p>" : "";
   const rows = linked
     ? '<div class="tg-detail">' +
         '<div class="tg-row"><span>' + esc(t("tg.account")) + "</span><b>" + esc(user || "—") + "</b></div>" +
@@ -26335,7 +26423,7 @@ function settingsTelegram() {
         chip +
       "</div>" +
       '<ul class="tg-list">' + benefits + "</ul>" +
-      rows + waiting + btn +
+      rows + waiting + errLine + btn +
       '<p class="tiny muted tg-note">' + esc(t("tg.note")) + "</p>" +
     "</div></div>";
 }
@@ -26381,14 +26469,26 @@ const UZ_REGIONS = [
 
 /* Yetkazib berish hududlari (Macho #70725): belgilangan viloyatlar Market'da
    xaridorga filtr bo'lib chiqadi; hech biri tanlanmasa — hamma joyga yetkaziladi. */
-function shipRegionsCard() {
+function shipRegionsCard(compact) {
   const chosen = Array.isArray(state.deliveryRegions) ? state.deliveryRegions : [];
   const count = chosen.length;
-  return '<div class="card mt16 ship-regions-card">' +
-    '<div class="card-h"><div><h2>' + icon("truck", 15) + " " + esc(t("set.ship_title")) + '</h2><p>' + esc(t("set.ship_sub")) + "</p></div>" +
-      '<div class="spacer"></div><span class="chip ' + (count ? "green" : "slate") + '" id="ship-chip"><i></i>' +
-        '<span id="ship-chip-tx">' + esc(count ? t("set.ship_count", { n: count }) : t("set.ship_all")) + "</span></span></div>" +
+  const dirty = !!ui.shipDirty;
+  const saveBtn = '<button type="button" class="btn btn-primary btn-sm ship-save" data-act="ship_save"' + (dirty && !ui.shipSaving ? "" : " disabled") + ">" +
+    (ui.shipSaving ? esc(t("set.ship_saving")) : esc(t("set.ship_save"))) + "</button>";
+  /* `compact` — o'z bo'limida (Sozlamalar → Yetkazib berish hududlari): sarlavha
+     bo'lim boshida turadi, kartada takrorlanmaydi (Macho #73314). */
+  const head = compact
+    ? '<div class="card-h ship-h"><span class="chip ' + (count ? "green" : "slate") + '" id="ship-chip"><i></i>' +
+        '<span id="ship-chip-tx">' + esc(count ? t("set.ship_count", { n: count }) : t("set.ship_all")) + "</span></span>" +
+        '<span class="ship-saved" id="ship-saved"' + (ui.shipSavedAt ? "" : ' style="display:none"') + ">" + esc(t("set.ship_saved")) + "</span>" +
+        '<div class="spacer"></div>' + saveBtn + "</div>"
+    : '<div class="card-h ship-h"><div><h2>' + icon("truck", 15) + " " + esc(t("set.ship_title")) + '</h2><p>' + esc(t("set.ship_sub")) + "</p></div>" +
+        '<div class="spacer"></div>' + saveBtn + "</div>";
+  return '<div class="card' + (compact ? "" : " mt16") + ' ship-regions-card">' + head +
     '<div class="card-b">' +
+      (compact ? "" : '<div class="ship-top"><span class="chip ' + (count ? "green" : "slate") + '" id="ship-chip"><i></i>' +
+        '<span id="ship-chip-tx">' + esc(count ? t("set.ship_count", { n: count }) : t("set.ship_all")) + "</span></span>" +
+        '<span class="ship-saved" id="ship-saved"' + (ui.shipSavedAt ? "" : ' style="display:none"') + ">" + esc(t("set.ship_saved")) + "</span></div>") +
       '<div class="ship-grid">' +
         UZ_REGIONS.map((region, i) =>
           '<label class="ship-pill"><input type="checkbox" class="ship-cb" id="ship-region-' + i + '" value="' + esc(region) + '"' +
@@ -26396,7 +26496,45 @@ function shipRegionsCard() {
         ).join("") +
       "</div>" +
       '<p class="hint" style="margin-top:10px">' + icon("info", 11) + " " + esc(t("set.ship_hint")) + "</p>" +
+      '<p class="ship-err" id="ship-err"' + (ui.shipErr ? "" : ' style="display:none"') + ">" + esc(ui.shipErr || "") + "</p>" +
     "</div></div>";
+}
+/* Yetkazib berish hududlarini saqlash (Macho #73314) — faqat shu maydon yuboriladi. */
+async function shipSave() {
+  if (ui.shipSaving) return;
+  const boxes = document.querySelectorAll(".ship-cb");
+  const list = Array.prototype.slice.call(boxes).filter((cb) => cb.checked).map((cb) => cb.value);
+  const changed = JSON.stringify(list) !== JSON.stringify(state.deliveryRegions || []);
+  ui.shipDirty = false;
+  ui.shipSaving = true;
+  const closingCheck = false;
+  render();
+  try {
+    state.deliveryRegions = list;
+    save();
+    if (typeof SVX !== "undefined" && SVX.live && SVX.token && typeof svxSaveStoreSettings === "function") {
+      await svxSaveStoreSettings({ delivery_regions: list });
+    }
+    ui.shipSaving = false;
+    ui.shipSavedAt = Date.now();
+    ui.shipErr = "";
+    render();
+    if (changed) toast(t("set.ship_saved"));
+    clearTimeout(__shipSavedTimer);
+    __shipSavedTimer = setTimeout(function () { ui.shipSavedAt = null; const el = document.getElementById("ship-saved"); if (el) el.style.display = "none"; }, 6000);
+  } catch (e) {
+    ui.shipSaving = false;
+    ui.shipDirty = true;
+    ui.shipErr = (e && e.message) ? e.message : t("set.ship_err");
+    render();
+    toast(ui.shipErr, "err");
+  }
+}
+let __shipSavedTimer = 0;
+
+function settingsRegions() {
+  return settingsSectionHead("regions", t("set.row.regions"), t("set.ship_sub"), "") +
+    shipRegionsCard(true);
 }
 
 function settingsProfile() {
@@ -26427,8 +26565,7 @@ function settingsProfile() {
         GOAL_PRESETS.map((n) => '<button type="button" class="gq-btn" data-act="goal_set" data-v="' + n + '">' + esc(goalPresetLabel(n)) + "</button>").join("") + "</div>" +
       '<div class="form-grid"><label class="field"><span>' + esc(t("ai.op_phone")) + '</span><input class="input" id="set-op-phone" value="' + esc(a.operatorPhone || "") + '" placeholder="+998 90 123 45 67"></label>' +
       '<label class="field"><span>' + esc(t("limit.username")) + '</span><input class="input" id="set-op-username" value="' + esc(a.operatorUsername || "") + '" placeholder="@maco_operator"></label></div>' +
-      "</div></div>" +
-      shipRegionsCard();
+      "</div></div>";
 }
 
 function settingsStores() {
@@ -26972,6 +27109,7 @@ PAGES.settings = function () {
   if (sec === "billing") return settingsBilling();
   if (!setSectionAllowed(sec)) { ui.setSection = isStoreOwner() ? sec : "billing"; sec = ui.setSection; }
   if (sec === "notif") return settingsNotif();
+  if (sec === "regions") return settingsRegions();
   if (sec === "telegram") return settingsTelegram();
   if (sec === "team") return settingsTeam();
   if (sec === "security") return settingsSecurity();
@@ -37672,6 +37810,7 @@ function onClick(e) {
       break;
     }
     case "notif_save": saveNotifSettings(); break;
+    case "ship_save": shipSave(); break;
     case "tg_link": tgStartLink(); break;
     case "tg_unlink": tgUnlink(); break;
     case "store_open": openModal(storeModal()); break;
@@ -38037,6 +38176,16 @@ function onChange(e) {
     const tx = document.getElementById("ship-chip-tx");
     if (tx) tx.textContent = n ? t("set.ship_count", { n: n }) : t("set.ship_all");
     if (chip) chip.className = "chip " + (n ? "green" : "slate");
+    /* «Saqlash» faqat o'zgarish bo'lganda faollashadi (Macho #73314) */
+    ui.shipDirty = true;
+    ui.shipErr = "";
+    ui.shipSavedAt = null;
+    const btn = document.querySelector('[data-act="ship_save"]');
+    if (btn) btn.disabled = false;
+    const saved = document.getElementById("ship-saved");
+    if (saved) saved.style.display = "none";
+    const err = document.getElementById("ship-err");
+    if (err) err.style.display = "none";
     return;
   }
   /* kassa skaneri: rasmdan o'qish fayli */
@@ -39036,7 +39185,7 @@ async function tgStartLink() {
       tries++;
       if (ui.page !== "settings" || ui.setSection !== "telegram") { tgStopPoll(); ui.tgWaiting = false; return; }
       const st = await svxTelegramStatus();
-      if (st) SVX.telegram = st;
+      if (st) { SVX.telegram = st; SVX.tgVer = (SVX.tgVer || 0) + 1; }
       const done = !!(st && st.linked);
       if (done || tries >= 20) {
         tgStopPoll();
@@ -39054,15 +39203,40 @@ async function tgStartLink() {
     toast(e && e.message ? e.message : t("tg.err"), "err");
   }
 }
+/* Telegram hisobini uzish (Macho #73308). Avval tugma «Uzilmoqda…» bo'lib qulflanadi,
+   so'ng serverdan holat QAYTA o'qiladi: agar server hali «bog'langan» desa, jim
+   qolmay aniq xabar chiqadi. Har muvaffaqiyatli o'zgarish `SVX.tgVer` ni oshiradi —
+   shu bilan fonda kechikib kelgan eski `/auth/telegram/status` javobi kartani
+   qayta «Bog'langan» qilib qo'ya olmaydi (uzish «ishlamayapti» bo'lib ko'rinishining
+   sababi shu poyga edi). */
 async function tgUnlink() {
+  if (ui.tgUnlinking) return;
+  ui.tgUnlinking = true;
+  ui.tgErr = "";
+  render();
   try {
     const st = await svxTelegramUnlink();
-    SVX.telegram = st;
+    SVX.tgVer = (SVX.tgVer || 0) + 1;
+    SVX.telegram = st || { linked: false };
     ui.tgWaiting = false;
+    ui.tgLink = null;
+    /* tasdiq: serverdagi haqiqiy holat */
+    const fresh = await svxTelegramStatus();
+    if (fresh) { SVX.telegram = fresh; }
+    ui.tgUnlinking = false;
+    if (fresh && fresh.linked) {
+      ui.tgErr = t("tg.unlink_fail");
+      render();
+      toast(ui.tgErr, "err");
+      return;
+    }
     render();
     toast(t("tg.unlink_done"));
   } catch (e) {
-    toast(e && e.message ? e.message : t("tg.err"), "err");
+    ui.tgUnlinking = false;
+    ui.tgErr = (e && e.message) ? e.message : t("tg.err");
+    render();
+    toast(ui.tgErr, "err");
   }
 }
 

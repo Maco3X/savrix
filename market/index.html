@@ -554,6 +554,19 @@ html.tg-fs .sheet::before{opacity:0}
 .cp-sub{display:inline-flex;align-items:center;gap:5px;background:var(--fill2);border:1px solid var(--line);
   border-radius:20px;padding:6px 12px;font-size:10.5px;font-weight:700;color:var(--text2);margin-bottom:14px}
 .cp-sub.on{background:var(--acc);border-color:var(--acc);color:#fff}
+/* 2026-12-09 (Macho #73737): bo'lim plitkasidagi son, ichki bo'lim chiplari qatori,
+   bo'sh bo'lim va «Barcha mahsulotlar» sarlavhasi */
+.cp-item{position:relative}
+.cp-n{position:absolute;top:6px;right:6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;
+  background:rgba(0,0,0,.55);color:#fff;font-size:9.5px;font-weight:800;font-style:normal;
+  display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.cp-item.off .cp-ic{opacity:.45}
+.cp-item.off span{color:var(--text3)}
+.cp-item.off .cp-n{background:rgba(0,0,0,.28)}
+.cp-subs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.cp-subs .cp-sub{margin-bottom:0}
+.cp-head2{margin-top:18px}
+.cp-empty{grid-column:1/-1;padding:26px 8px;text-align:center;font-size:12.5px;color:var(--text3);line-height:1.6}
 .cp-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px;margin-top:6px}
 .cp-sec-block{padding-bottom:18px;margin-bottom:14px;border-bottom:1px solid var(--line)}
 .cp-sec-block:last-child{border-bottom:none}
@@ -2227,6 +2240,9 @@ html[data-mode="dark"] .hdisc{background:rgba(28,28,30,.82);color:#fff}
 .prow .pi{width:28px;height:28px}
 .prow .pi svg{width:20px;height:20px;stroke:var(--blue)}
 .prow .pv{font-size:15px;color:var(--text2);font-weight:400}
+#v-prof .prow .pv{max-width:42%;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-prof .prow{min-height:46px}
+#v-prof .prow .pl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prow .ch{color:var(--text3);font-size:17px}
 .pgrp{font-size:13px;font-weight:500;color:var(--text2);padding:18px 6px 7px;letter-spacing:0}
 .pfoot{font-size:11.5px;color:var(--text2);margin-top:18px}
@@ -3368,22 +3384,23 @@ button.bst-card:active{background:var(--fill2)}
 
   <!-- ================= CATEGORY ================= -->
   <section class="view" id="v-cat">
+    <!-- 2026-12-09 (Macho #73737): «Katalog» sarlavhasi olib tashlandi — qidiruv
+         satri sahifaning eng tepasida, ortiqcha bo'shliqsiz turadi. -->
     <div class="hdr">
-      <div class="topbar">
-        <div class="brand"><div class="name" id="cat-title">Kategoriya</div></div>
-        <div class="hicons">
+      <div class="topbar" style="gap:8px">
+        <div class="search" style="flex:1;min-width:0" data-act="search-go">
+          <svg class="mag" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input placeholder="Mahsulot qidiring" readonly tabindex="-1" aria-label="Qidiruv" />
+          <button class="sibtn" data-act="image" aria-label="Rasm orqali qidiruv">
+            <svg viewBox="0 0 24 24"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.2a2 2 0 0 0 1.7-1l.4-.6A2 2 0 0 1 10.5 3h3a2 2 0 0 1 1.7 1l.4.6a2 2 0 0 0 1.7 1h1.2A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5Z"/><circle cx="12" cy="12.5" r="3.2"/></svg>
+          </button>
+        </div>
+        <div class="hicons" style="flex:0 0 auto">
           <button class="ibtn" data-act="cart-go" aria-label="Savat">
             <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.4 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
             <i class="badge" id="badge-cat">0</i>
           </button>
         </div>
-      </div>
-      <div class="search" data-act="search-go">
-        <svg class="mag" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input placeholder="Mahsulot qidiring" readonly tabindex="-1" aria-label="Qidiruv" />
-        <button class="sibtn" data-act="image" aria-label="Rasm orqali qidiruv">
-          <svg viewBox="0 0 24 24"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.2a2 2 0 0 0 1.7-1l.4-.6A2 2 0 0 1 10.5 3h3a2 2 0 0 1 1.7 1l.4.6a2 2 0 0 0 1.7 1h1.2A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5Z"/><circle cx="12" cy="12.5" r="3.2"/></svg>
-        </button>
       </div>
     </div>
     <div class="catwrap">
@@ -3414,19 +3431,21 @@ button.bst-card:active{background:var(--fill2)}
       </div>
     </div>
     <div class="sbody" id="sbody">
-      <div class="srow-h"><b id="recent-title">Oxirgi qidiruvlar</b><span data-act="recent-clear" id="recent-clear">Tozalash</span></div>
-      <div class="schips" id="recent"></div>
-      <div class="srow-h" style="margin-top:24px"><b id="trend-title">Hozir savdoda</b></div>
-      <div class="snote" id="trend-note">Do'konlarda mavjud mahsulotlar asosida</div>
-      <div class="bgrid" id="trending"></div>
-      <div class="srow-h" style="margin-top:22px"><b id="kw-title">Ommabop so'rovlar</b></div>
-      <div class="schips" id="kw-chips"></div>
-      <!-- 2026-12-09 (Macho #73562/#73573/#73587): Instagram Explore uslubi —
-           faqat OBUNA BO'LMAGAN do'konlarning mahsulotlari, 3 ustunli vertikal
-           panjara. Do'konlar ro'yxati chiqmaydi. -->
-      <div class="srow-h" style="margin-top:24px"><b id="explore-title">Siz uchun tavsiyalar</b></div>
-      <div class="snote" id="explore-note">Obuna bo'lmagan do'konlardan tanlandi</div>
-      <div class="egrid" id="explore"></div>
+      <!-- 2026-12-09 (Macho #73704/#73712/#73716): Qidiruv tabi Instagram Explore
+           kabi toza — qidiruv satridan darhol keyin 3 ustunli panjara. Oxirgi
+           qidiruvlar va ommabop so'rovlar FAQAT maydon bosilganda (focus) va
+           matn hali yozilmaganda ko'rinadi. «Hozir savdoda» bloki olib tashlandi. -->
+      <div id="sfocus" style="display:none">
+        <div id="srecent-wrap" style="display:none">
+          <div class="srow-h"><b id="recent-title">Oxirgi qidiruvlar</b><span data-act="recent-clear" id="recent-clear">Tozalash</span></div>
+          <div class="schips" id="recent"></div>
+        </div>
+        <div class="srow-h" id="skw-wrap" style="margin-top:18px"><b id="kw-title">Ommabop so'rovlar</b></div>
+        <div class="schips" id="kw-chips"></div>
+      </div>
+      <div id="sexplore">
+        <div class="egrid" id="explore"></div>
+      </div>
     </div>
     <div class="sbody" id="sresults" style="display:none"></div>
   </section>
@@ -3957,6 +3976,7 @@ const DICT = {
     "cat.all": "Barcha bo'limlar", "cat.count": "{n} ta", "cat.products": "Mahsulotlar",
     "cat.allProducts": "Barcha mahsulotlar",
     "cat.empty": "Bu bo'limda hozircha mahsulot yo'q.",
+    "cat.allProducts": "Barcha mahsulotlar",
     "cat.failed": "Bo'limlar yuklanmadi",
   "search.explore": "Siz uchun tavsiyalar", "search.exploreNote": "Obuna bo'lmagan do'konlardan tanlandi",
   "search.recent": "Oxirgi qidiruvlar", "search.noRecent": "Hozircha qidiruv yo'q",
@@ -4034,6 +4054,20 @@ const DICT = {
     "prof.shopOpen": "Do'kon ochish", "prof.shopOpenSub": "Sotuvchi sifatida SAVRIX'da soting — savrix.uz",
     "prof.disclaimer": "Narx va mavjudlik do'konning o'zidan olinadi; SAVRIX faqat ko'rsatadi.",
     "prof.menu": "Menyu", "prof.often": "Tez-tez", "prof.lang": "Til",
+    /* 2026-12-09 (Macho #73665, @uxy.app): profil bo'limlari, qator qiymatlari */
+    "prof.h.groupAccount": "HISOB", "prof.h.groupOrders": "BUYURTMALAR VA OBUNA",
+    "prof.h.groupSettings": "SOZLAMALAR", "prof.h.groupHelp": "YORDAM",
+    "prof.myInfo": "Ma'lumotlarim", "prof.myPoints": "Mening ballarim",
+    "prof.myAddresses": "Manzillarim", "prof.payments": "To'lov usullari",
+    "prof.savedCards": "{n} ta karta", "prof.notSet": "Kiritilmagan",
+    "prof.nItems": "{n} ta", "prof.none": "—",
+    "prof.subs": "Obunalar", "prof.notifs": "Bildirishnomalar",
+    "prof.notifsOn": "{n} tasi yoqilgan", "prof.theme": "Mavzu",
+    "prof.helpCenter": "Yordam markazi", "prof.invite": "Taklif qilish",
+    "prof.about": "Ilova haqida", "prof.privacy": "Maxfiylik",
+    "prof.terms": "Foydalanish shartlari", "prof.mainApp": "Asosiy ilova (savrix.uz)",
+    "prof.noSubs": "Hozircha obuna yo'q",
+    "prof.noSubsSub": "Do'kon sahifasidan obuna bo'lsangiz, mahsulotlari shu yerda chiqadi.",
     "orders.title": "Buyurtmalarim", "orders.none": "Buyurtma yo'q",
     "orders.firstSub": "Birinchi buyurtmangiz shu yerda saqlanadi.",
     "orders.total": "Jami",
@@ -4095,6 +4129,7 @@ const DICT = {
     "cat.all": "Все категории", "cat.count": "{n} шт.", "cat.products": "Товары",
     "cat.allProducts": "Все товары",
     "cat.empty": "В этом разделе пока нет товаров.",
+    "cat.allProducts": "Все товары",
     "cat.failed": "Не удалось загрузить категории",
     "search.explore": "Рекомендации для вас", "search.exploreNote": "Подобрано из магазинов, на которые вы не подписаны",
     "search.recent": "Недавние запросы", "search.noRecent": "Запросов пока нет",
@@ -4172,6 +4207,19 @@ const DICT = {
     "prof.shopOpen": "Открыть магазин", "prof.shopOpenSub": "Продавайте на SAVRIX — savrix.uz",
     "prof.disclaimer": "Цены и наличие — от магазина; SAVRIX только показывает их.",
     "prof.menu": "Меню", "prof.often": "Часто", "prof.lang": "Язык",
+    "prof.h.groupAccount": "АККАУНТ", "prof.h.groupOrders": "ЗАКАЗЫ И ПОДПИСКИ",
+    "prof.h.groupSettings": "НАСТРОЙКИ", "prof.h.groupHelp": "ПОМОЩЬ",
+    "prof.myInfo": "Данные", "prof.myPoints": "Мои баллы",
+    "prof.myAddresses": "Мои адреса", "prof.payments": "Способы оплаты",
+    "prof.savedCards": "Карт: {n}", "prof.notSet": "Не указано",
+    "prof.nItems": "{n} шт.", "prof.none": "—",
+    "prof.subs": "Подписки", "prof.notifs": "Уведомления",
+    "prof.notifsOn": "Включено: {n}", "prof.theme": "Тема",
+    "prof.helpCenter": "Центр помощи", "prof.invite": "Пригласить друга",
+    "prof.about": "О приложении", "prof.privacy": "Конфиденциальность",
+    "prof.terms": "Условия использования", "prof.mainApp": "Основное приложение (savrix.uz)",
+    "prof.noSubs": "Подписок пока нет",
+    "prof.noSubsSub": "Подпишитесь на магазин — его товары появятся здесь.",
     "orders.title": "Мои заказы", "orders.none": "Заказов нет",
     "orders.firstSub": "Ваш первый заказ сохранится здесь.",
     "orders.total": "Итого",
@@ -4233,6 +4281,7 @@ const DICT = {
     "cat.all": "All categories", "cat.count": "{n} items", "cat.products": "Products",
     "cat.allProducts": "All products",
     "cat.empty": "No products in this category yet.",
+    "cat.allProducts": "All products",
     "cat.failed": "Couldn't load categories",
     "search.explore": "For you", "search.exploreNote": "Picked from stores you don't follow yet",
     "search.recent": "Recent searches", "search.noRecent": "No searches yet",
@@ -4310,6 +4359,19 @@ const DICT = {
     "prof.shopOpen": "Open a store", "prof.shopOpenSub": "Sell on SAVRIX — savrix.uz",
     "prof.disclaimer": "Prices and availability come from the store; SAVRIX only displays them.",
     "prof.menu": "Menu", "prof.often": "Frequent", "prof.lang": "Language",
+    "prof.h.groupAccount": "ACCOUNT", "prof.h.groupOrders": "ORDERS & SUBSCRIPTIONS",
+    "prof.h.groupSettings": "SETTINGS", "prof.h.groupHelp": "HELP",
+    "prof.myInfo": "My details", "prof.myPoints": "My points",
+    "prof.myAddresses": "My addresses", "prof.payments": "Payment methods",
+    "prof.savedCards": "{n} cards", "prof.notSet": "Not set",
+    "prof.nItems": "{n} items", "prof.none": "—",
+    "prof.subs": "Subscriptions", "prof.notifs": "Notifications",
+    "prof.notifsOn": "{n} enabled", "prof.theme": "Theme",
+    "prof.helpCenter": "Help center", "prof.invite": "Invite a friend",
+    "prof.about": "About the app", "prof.privacy": "Privacy",
+    "prof.terms": "Terms of use", "prof.mainApp": "Main app (savrix.uz)",
+    "prof.noSubs": "No subscriptions yet",
+    "prof.noSubsSub": "Follow a store and its products will appear here.",
     "orders.title": "My orders", "orders.none": "No orders",
     "orders.firstSub": "Your first order will appear here.",
     "orders.total": "Total",
@@ -5289,8 +5351,10 @@ function showView(name){
   if (name === "prof") renderProfile();
   if (name === "search"){ renderRecent(); renderTrending(); renderExplore(); loadExplore(false); if (S.q || S.img || S.results) renderSearchState(); else setSearchIdle(); }
   if (name === "cat"){
+    /* 2026-12-09 (#73737): mahsulotlar kech kelganda ham bo'lim sonlari yangilanadi —
+       avval panе bir marta «0 ta» bilan chizilib qotib qolardi. */
     if (!S.cats.length) loadCats();
-    else { renderCatRail(); if (!qs("#catpane .cp-head")) renderCatPane(); }
+    else { renderCatRail(); renderCatPane(); }
   }
   syncBackButton();
 }
@@ -6028,31 +6092,58 @@ function initCatScrollSpy(){
     }
   }, { passive: true });
 }
-async function renderCatPane(){
+/* 2026-12-09 (Macho #73737): Katalog — chapdagi kategoriya bosilganda o'ngda FAQAT
+   o'sha bo'lim ochiladi (skroll boshqa bo'limga sakramaydi). «Barchasi»da —
+   bo'lim plitkalari (mahsuloti borlari tepada, bo'shlari ixcham va pastda) va
+   ostida barcha mahsulotlar. Mahsulotning `category` i ichki bo'lim id'si
+   bo'lishi mumkin (`phones`, `cosmetics`) — shuning uchun ota-bo'limga ham
+   sanaladi; avval shu sabab bilan hamma bo'lim «0 ta» ko'rinardi. */
+function catMatch(p, c){
+  if (!c) return true;
+  const pc = p.category || p.category_id;
+  if (pc === c.id) return true;
+  return (c.children || []).some(s => s.id === pc);
+}
+function catItems(c){ return deliverable(S.all).filter(p => catMatch(p, c)); }
+function catSubsWithItems(c){
+  return (c.children || []).filter(s => deliverable(S.all).some(p => (p.category || p.category_id) === s.id));
+}
+function renderCatPane(){
   const pane = $("catpane");
   if (!pane) return;
   if (!S.cats.length){ pane.innerHTML = '<div class="sk" style="height:180px"></div>'; return; }
-  initCatScrollSpy();
-  let h = '<div class="cp-sec-block" id="catsec-all" data-catsec="">' +
-    '<div class="cp-head"><b>' + esc(t("cat.all")) + '</b><span>' + num(S.cats.length) + ' ' + esc(t("common.ta")) + '</span></div>' +
-    '<div class="cp-grid">' + S.cats.map(c =>
-      '<button class="cp-item" data-rail="' + esc(c.id) + '"><div class="cp-ic">' + (IC[CAT_ICON[c.id]] || IC.bag) + '</div>' +
-      '<span>' + esc(c.label) + '</span></button>').join("") + '</div></div>';
-  S.cats.forEach(c => {
-    const items = deliverable(S.all).filter(p => p.category === c.id || p.category_id === c.id);
-    const subs = c.children || [];
-    h += '<div class="cp-sec-block" id="catsec-' + esc(c.id) + '" data-catsec="' + esc(c.id) + '">' +
-      '<div class="cp-head" data-cat="' + esc(c.id) + '"><b>' + esc(c.label) + ' ›</b><span>' + num(items.length) + ' ' + esc(t("common.ta")) + '</span></div>';
-    if (subs.length){
-      h += '<div class="cp-grid" style="margin-bottom:10px">' + subs.map(s =>
-        '<button class="cp-item" data-sub="' + esc(s.id) + '" data-parent-cat="' + esc(c.id) + '"><div class="cp-ic">' + (IC[CAT_ICON[c.id]] || IC.bag) + '</div>' +
-        '<span>' + esc(s.label) + '</span></button>').join("") + '</div>';
+  const cat = catSel ? catById(catSel) : null;
+  if (!cat){
+    const all = deliverable(S.all);
+    const sorted = S.cats.slice().sort((a, b) => (catItems(b).length > 0 ? 1 : 0) - (catItems(a).length > 0 ? 1 : 0));
+    let h = '<div class="cp-head"><b>' + esc(t("cat.all")) + '</b><span>' + num(all.length) + ' ' + esc(t("common.ta")) + '</span></div>';
+    h += '<div class="cp-grid">' + sorted.map(c => {
+      const n = catItems(c).length;
+      return '<button class="cp-item' + (n ? "" : " off") + '" data-rail="' + esc(c.id) + '">' +
+        '<div class="cp-ic">' + (IC[CAT_ICON[c.id]] || IC.bag) + '</div>' +
+        '<span>' + esc(c.label) + '</span>' +
+        '<i class="cp-n">' + num(n) + '</i></button>';
+    }).join("") + '</div>';
+    if (all.length){
+      h += '<div class="cp-head cp-head2"><b>' + esc(t("cat.allProducts")) + '</b></div>' +
+        '<div class="cp-grid3">' + all.map(cpProductHTML).join("") + '</div>';
     }
-    h += '<div class="cp-grid3">' + (items.length
-      ? items.slice(0, 12).map(cpProductHTML).join("")
-      : '<div class="empty" style="grid-column:1/-1;padding:12px 0;font-size:11.5px">' + esc(t("cat.empty")) + '</div>') + '</div></div>';
-  });
+    pane.innerHTML = h;
+    try { pane.scrollTo({ top: 0 }); } catch(e) { pane.scrollTop = 0; }
+    return;
+  }
+  const items = catItems(cat);
+  const subs = catSubsWithItems(cat);
+  let h = '<div class="cp-head"><b>' + esc(cat.label) + '</b><span>' + num(items.length) + ' ' + esc(t("common.ta")) + '</span></div>';
+  if (subs.length){
+    h += '<div class="cp-subs">' + subs.map(s =>
+      '<button class="cp-sub" data-sub="' + esc(s.id) + '" data-parent-cat="' + esc(cat.id) + '">' + esc(s.label) + '</button>').join("") + '</div>';
+  }
+  h += '<div class="cp-grid3">' + (items.length
+    ? items.map(cpProductHTML).join("")
+    : '<div class="cp-empty">' + esc(t("cat.empty")) + '</div>') + '</div>';
   pane.innerHTML = h;
+  try { pane.scrollTo({ top: 0 }); } catch(e) { pane.scrollTop = 0; }
 }
 function cpProductHTML(p){
   return '<button class="cp-p" data-open="' + esc(p.store.slug + "~" + p.id) + '">' +
@@ -6060,25 +6151,19 @@ function cpProductHTML(p){
     '<div class="nm">' + esc(p.name) + '</div>' +
     '<div class="pr">' + priceHTML(p.price, p.currency) + '</div></button>';
 }
-async function filterCatSub(subId){
-  if (!catSel) return;
-  const cat = catById(catSel);
-  const sub = cat && cat.children ? cat.children.find(c => c.id === subId) : null;
+function filterCatSub(subId, parentId){
+  const cat = catById(parentId || catSel);
+  const sub = cat && (cat.children || []).find(c => c.id === subId);
   const pane = $("catpane");
-  pane.innerHTML =
-    '<div class="cp-head"><b>' + esc(sub ? sub.label : (cat ? cat.label : "")) + '</b><span id="cp-count"></span></div>' +
-    '<button class="cp-sub on" data-sub="' + esc(subId) + '">' + esc(sub ? sub.label : subId) + ' ›</button>' +
-    '<div class="cp-grid3" id="cp-products"><div class="sk" style="grid-column:1/-1;height:120px"></div></div>';
-  try{
-    const r = await searchProducts({ category: subId, limit: 100 });
-    addIndexAll(r.items || []);
-    $("cp-count").textContent = num(r.total || 0) + " " + t("common.ta");
-    $("cp-products").innerHTML = (r.items || []).length
-      ? r.items.map(cpProductHTML).join("")
-      : '<div class="empty" style="grid-column:1/-1">' + esc(t("cat.empty")) + '</div>';
-  }catch(err){
-    $("cp-products").innerHTML = '<div class="errbox" style="grid-column:1/-1">' + esc(err.message) + '</div>';
-  }
+  if (!pane || !cat) return;
+  const items = deliverable(S.all).filter(p => (p.category || p.category_id) === subId);
+  let h = '<div class="cp-head"><b>' + esc(sub ? sub.label : subId) + '</b><span>' + num(items.length) + ' ' + esc(t("common.ta")) + '</span></div>' +
+    '<button class="cp-sub" data-rail="' + esc(cat.id) + '">‹ ' + esc(cat.label) + '</button>';
+  h += items.length
+    ? '<div class="cp-grid3" id="cp-products">' + items.map(cpProductHTML).join("") + '</div>'
+    : '<div class="cp-empty">' + esc(t("cat.empty")) + '</div>';
+  pane.innerHTML = h;
+  try { pane.scrollTo({ top: 0 }); } catch(e) { pane.scrollTop = 0; }
 }
 
 /* ---------------------------- search ---------------------------- */
@@ -6094,22 +6179,22 @@ function pushRecent(q){
 function renderRecent(){
   const box = $("recent");
   if (!box) return;
-  box.innerHTML = S.recent.length
+  const has = !!(S.recent && S.recent.length);
+  box.innerHTML = has
     ? S.recent.map(x => '<button class="schip" data-recent="' + esc(x) + '">' + esc(x) + '</button>').join("")
-    : '<span style="font-size:11.5px;color:var(--text3)">' + esc(t("search.noRecent")) + '</span>';
+    : "";
+  /* 2026-12-09 (Macho #73716): oxirgi qidiruvlar bo'lmasa — «Oxirgi qidiruvlar»
+     bloki sarlavhasi va «Tozalash» bilan birga umuman ko'rinmaydi; faqat
+     «Ommabop so'rovlar» qoladi. */
+  const wrap = $("srecent-wrap");
+  if (wrap) wrap.style.display = has ? "" : "none";
   const clr = $("recent-clear");
-  if (clr) clr.style.visibility = S.recent.length ? "visible" : "hidden";
+  if (clr) clr.style.visibility = has ? "visible" : "hidden";
 }
 function renderTrending(){
-  const box = $("trending");
-  if (!box) return;
-  if (!S.all.length){ box.innerHTML = '<div class="sk" style="grid-column:1/-1;height:90px"></div>'; return; }
-  const list = S.all.slice().sort((a, b) => (b.sold_count || 0) - (a.sold_count || 0) || b.id - a.id).slice(0, 10);
-  box.innerHTML = list.map((p, i) =>
-    '<button class="bcell" data-open="' + esc(p.store.slug + "~" + p.id) + '">' +
-      '<div class="bimg">' + imgTag(p.image) + '<span class="bnum">' + (i + 1) + '</span></div>' +
-      '<span class="bnm">' + esc(tiny(p.name, 24)) + '</span></button>'
-  ).join("");
+  /* «Ommabop so'rovlar» chipe — qidiruv maydoni bosilganda ko'rinadi (Macho #73712).
+     «Hozir savdoda» bloki 2026-12-09 da olib tashlandi, shuning uchun kalit
+     so'zlar trend blokidan mustaqil hisoblanadi. */
   const kwBox = $("kw-chips");
   if (kwBox){
     const words = [];
@@ -6121,7 +6206,18 @@ function renderTrending(){
     kwBox.innerHTML = words.slice(0, 10).map(w =>
       '<button class="schip" data-recent="' + esc(w) + '">' + esc(w) + '</button>'
     ).join("");
+    const kwWrap = $("skw-wrap");
+    if (kwWrap) kwWrap.style.display = kwBox.innerHTML ? "" : "none";
   }
+  const box = $("trending");
+  if (!box) return;
+  if (!S.all.length){ box.innerHTML = ''; return; }
+  const list = S.all.slice().sort((a, b) => (b.sold_count || 0) - (a.sold_count || 0) || b.id - a.id).slice(0, 10);
+  box.innerHTML = list.map((p, i) =>
+    '<button class="bcell" data-open="' + esc(p.store.slug + "~" + p.id) + '">' +
+      '<div class="bimg">' + imgTag(p.image) + '<span class="bnum">' + (i + 1) + '</span></div>' +
+      '<span class="bnm">' + esc(tiny(p.name, 24)) + '</span></button>'
+  ).join("");
 }
 /* 2026-12-09 (Macho #73562/#73573/#73587): Qidiruv bo'limi = Instagram Explore.
    Server `explore=1` bilan **obuna bo'lmagan** do'konlarning mahsulotlarini
@@ -6169,10 +6265,26 @@ async function loadExplore(force){
   }
 }
 
+/* Qidiruv bo'limining 2 holati (Macho #73704/#73712/#73716):
+   • bo'sh va maydon tanlanmagan — faqat qidiruv satri + 3 ustunli panjara;
+   • maydon bosilgan va matn yo'q — oxirgi qidiruvlar (bo'lsa) + ommabop so'rovlar. */
+function searchFocusState(on){
+  const f = $("sfocus"), e = $("sexplore");
+  if (!f || !e) return;
+  f.style.display = on ? "" : "none";
+  e.style.display = on ? "none" : "";
+}
+function searchMaybeFocus(){
+  const inp = $("q-main");
+  const empty = !!(inp && !String(inp.value || "").trim());
+  searchFocusState(empty && document.activeElement === inp);
+}
 function setSearchIdle(){
   const a = $("sbody"), b = $("sresults");
   if (a) a.style.display = "";
   if (b){ b.style.display = "none"; b.innerHTML = ""; }
+  renderRecent();
+  searchMaybeFocus();
 }
 function renderSearchState(){
   const idle = $("sbody"), box = $("sresults");
@@ -7620,6 +7732,36 @@ function sttText(st){
 function sttBadge(st){ return '<span class="stt ' + sttCls(st) + '">' + esc(sttText(st)) + '</span>'; }
 function orderQty(o){ return (o.items || []).reduce((q, i) => q + (Number(i.qty) || 0), 0); }
 
+/* Profil → «Obuna bo'lgan do'konlar» (Macho #73665). Mini App ichida mahsulotlar
+   faqat obuna bo'lgan do'konlardan keladi (2026-12-08/09 obuna oqimi), shuning
+   uchun ko'rinadigan do'konlar ro'yxati — xaridorning obunalari. */
+function subscribedStores(){
+  const map = {};
+  (S.all || []).forEach(p => {
+    const st = p.store || {};
+    const slug = st.slug || "";
+    if (!slug) return;
+    if (!map[slug]) map[slug] = { slug: slug, name: st.name || slug, count: 0, logo: st.logo || st.logo_url || "" };
+    map[slug].count++;
+  });
+  return Object.keys(map).map(k => map[k]).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
+function openSubscriptions(){
+  const list = subscribedStores();
+  S.list = "subs";
+  listBack = null;
+  $("list-title").textContent = t("prof.subs");
+  $("list-body").innerHTML = list.length
+    ? '<div style="padding:10px 16px 24px">' + list.map(st =>
+        '<button class="prow" data-store="' + esc(st.slug) + '" style="background:var(--card);border:1px solid var(--sep);border-radius:14px;margin-bottom:8px;border-bottom:1px solid var(--sep)">' +
+          '<span class="pi sq sq-gray" style="border-radius:12px;overflow:hidden">' +
+            (st.logo ? '<img src="' + esc(st.logo) + '" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:12px" onerror="this.remove()">' : esc(initials(st.name))) +
+          '</span>' + esc(st.name) +
+          '<span class="pv">' + esc(t("prof.nItems", { n: st.count })) + '</span><span class="ch">›</span></button>').join("") + '</div>'
+    : '<div class="ord-empty" style="padding:30px 28px"><b style="font-size:16px">' + esc(t("prof.noSubs")) + '</b><p>' + esc(t("prof.noSubsSub")) + '</p></div>';
+  openSheet("sh-list");
+}
+
 function renderProfile(){
   const who = $("pwho");
   if (!who) return;
@@ -7682,22 +7824,49 @@ function renderProfile(){
   }
   $("pextra").innerHTML = extra;
 
-  /* Pastdagi ro'yxatda yuqoridagi 5 tezkor tugma (Sevimlilar · To'lovlar · Manzil ·
-     Mavzu · Sozlamalar) takrorlanmaydi (Macho #67300/#67353) — faqat qo'shimcha
-     bandlar; qiymatlar o'ng chetda, strelkaning darhol chapida (CSS). */
+  /* 2026-12-09 (Macho #73665, @uxy.app 4 qoidasi): qatorlar mantiqiy bo'limlarga
+     ajratilgan (HISOB · BUYURTMALAR VA OBUNA · SOZLAMALAR · YORDAM), har qatorning
+     o'ngida joriy qiymat turadi va yangi oyna ochadigan qatordagina «›» bor.
+     Amal bajaradigan qatorda strelka yo'q. */
+  const chev = '<span class="ch">›</span>';
+  const prow = (act, icCls, icSvg, label, value, opts) => {
+    const o = opts || {};
+    return '<button class="prow' + (o.cls ? " " + o.cls : "") + '" data-act="' + act + '"' +
+      (o.attrs || "") + '>' + '<span class="pi sq ' + icCls + '">' + icSvg + '</span>' + '<span class="pl">' + esc(label) + '</span>' +
+      (value ? '<span class="pv">' + esc(value) + '</span>' : "") + (o.noChev ? "" : chev) + '</button>';
+  };
+  const arw = (href, icCls, icSvg, label, value) =>
+    '<a class="prow" href="' + href + '" target="_blank" rel="noopener"><span class="pi sq ' + icCls + '">' + icSvg + '</span><span class="pl">' + esc(label) + '</span>' +
+      (value ? '<span class="pv">' + esc(value) + '</span>' : "") + chev + '</a>';
+  const grp = (k) => '<div class="pgrp">' + esc(k) + '</div>';
+  const langName = ({ uz: "O'zbekcha", ru: "Русский", en: "English" })[LANG] || "O'zbekcha";
+  const addrN = getAddresses().length;
+  const notifOn = Object.keys(getNotifPrefs()).filter(k => getNotifPrefs()[k]).length;
+  const cardSaved = getSavedCards();
+  const subsStores = subscribedStores();
   $("pmenu").innerHTML =
-    '<div class="pgrp">Hisob</div>' +
-    '<button class="prow" data-act="settings"><span class="pi sq sq-gray">' + SFI.gear + '</span>Mening ma\'lumotlarim<span class="ch">›</span></button>' +
-    '<button class="prow" data-act="notif-prefs"><span class="pi sq sq-red">' + SFI.bell + '</span>Bildirishnomalar<span class="ch">›</span></button>' +
-    '<button class="prow" data-act="lang-go"><span class="pi sq sq-blue">' + SFI.globe + '</span>Mamlakat va til<span class="pv">' + esc(({ uz: "UZ", ru: "RU", en: "EN" })[LANG] || "UZ") + '</span><span class="ch">›</span></button>' +
-    '<button class="prow" data-act="seen-all"><span class="pi sq sq-teal">' + SFI.clock + '</span>' + esc(t("prof.seen")) + '<span class="ch">›</span></button>' +
-    '<button class="prow" data-act="often-go"><span class="pi sq sq-orange">' + SFI.bag + '</span>' + esc(t("prof.often")) + '<span class="ch">›</span></button>' +
-    '<div class="pgrp">Yordam</div>' +
-    '<a class="prow" href="https://t.me/Savrixuzbot" target="_blank" rel="noopener"><span class="pi sq sq-gray">' + SFI.help + '</span>Yordam markazi<span class="ch">›</span></a>' +
-    '<button class="prow" data-act="about-go"><span class="pi sq sq-gray">' + SFI.info + '</span>Ilova haqida<span class="ch">›</span></button>' +
-    '<a class="prow" href="../privacy/"><span class="pi sq sq-blue">' + SFI.shield + '</span>Maxfiylik<span class="ch">›</span></a>' +
-    '<a class="prow" href="../terms/"><span class="pi sq sq-blue">' + SFI.doc + '</span>Foydalanish shartlari<span class="ch">›</span></a>' +
-    '<a class="prow" href="../index.html"><span class="pi sq sq-blue">' + SFI.shop + '</span>Asosiy ilova (savrix.uz)<span class="ch">›</span></a>';
+    grp(t("prof.h.groupAccount")) +
+      prow("myinfo", "sq-gray", SFI.info, t("prof.myInfo"), "") +
+      prow("points-open", "sq-orange", SFI.sparkle, t("prof.myPoints"), num(points)) +
+      prow("addresses-go", "sq-green", SFI.pin, t("prof.myAddresses"), addrN ? t("prof.nItems", { n: addrN }) : t("prof.notSet")) +
+      prow("paymethod-open", "sq-blue", SFI.card, t("prof.payments"), cardSaved.length ? t("prof.savedCards", { n: cardSaved.length }) : t("prof.notSet")) +
+    grp(t("prof.h.groupOrders")) +
+      prow("orders-all", "sq-blue", SFI.box, t("prof.myOrders"), S.orders.length ? t("prof.nItems", { n: S.orders.length }) : t("prof.none")) +
+      prow("subs-open", "sq-teal", SFI.shop, t("prof.subs"), subsStores.length ? t("prof.nItems", { n: subsStores.length }) : t("prof.none")) +
+      prow("fav-go", "sq-pink", SFI.heart, t("prof.fav"), S.fav.length ? t("prof.nItems", { n: S.fav.length }) : t("prof.none")) +
+    grp(t("prof.h.groupSettings")) +
+      prow("lang-go", "sq-blue", SFI.globe, t("prof.lang"), langName) +
+      prow("notif-prefs", "sq-red", SFI.bell, t("prof.notifs"), t("prof.notifsOn", { n: notifOn })) +
+      prow("theme-go", "sq-orange", SFI.palette, t("prof.theme"), currentTheme().name) +
+      prow("seen-all", "sq-teal", SFI.clock, t("prof.seen"), S.seen.length ? t("prof.nItems", { n: S.seen.length }) : t("prof.none")) +
+      prow("often-go", "sq-orange", SFI.bag, t("prof.often"), "") +
+    grp(t("prof.h.groupHelp")) +
+      arw("https://t.me/Savrixuzbot", "sq-gray", SFI.help, t("prof.helpCenter"), "") +
+      prow("referral", "sq-pink", SFI.gift, t("prof.invite"), "") +
+      prow("about-go", "sq-gray", SFI.info, t("prof.about"), "") +
+      arw("../privacy/", "sq-blue", SFI.shield, t("prof.privacy"), "") +
+      arw("../terms/", "sq-blue", SFI.doc, t("prof.terms"), "") +
+      arw("../index.html", "sq-blue", SFI.shop, t("prof.mainApp"), "");
 }
 function statusLabel(s){ return t("status." + (s || "NEW")); }
 function openProductDetails(tab){
@@ -8814,7 +8983,11 @@ function openExternal(url){
 function handleAction(act, el){
   switch(act){
     case "search-go": showView("search"); break;
-    case "back-home": showView("home"); break;
+    case "back-home":
+      /* orqaga/bekor: 3 ustunli panjara holatiga qaytadi (Macho #73712) */
+      searchFocusState(false);
+      showView("home");
+      break;
     case "image": pickImage(); break;
     case "ai-ask": aiAsk(); break;
     case "q-clear":
@@ -8822,6 +8995,9 @@ function handleAction(act, el){
       S.q = ""; S.results = null; S.aiReply = ""; S.img = null;
       $("q-clear").classList.remove("on");
       setSearchIdle();
+      /* maydon hali tanlangan bo'lsa — oxirgi/ommabop so'rovlar ko'rinadi */
+      try { $("q-main").focus(); } catch(e) {}
+      searchMaybeFocus();
       break;
     case "fav-go":
       S.cartTab = "fav"; showView("cart"); renderCart();
@@ -9065,6 +9241,7 @@ function handleAction(act, el){
       break;
     }
     case "about-go": openAbout(); break;
+    case "subs-open": openSubscriptions(); break;
     case "deals-go": openNotifications("deals"); break;
     case "reorder": reorder(el.getAttribute("data-code")); break;
     case "save-profile": saveProfile(); break;
@@ -9228,20 +9405,18 @@ document.addEventListener("click", function(e){
   }
   const rail = el.closest("[data-rail]");
   if (rail){
+    /* 2026-12-09 (Macho #73737): skroll emas — o'ng tarafda faqat shu bo'lim */
     const id = rail.getAttribute("data-rail") || "";
     catSel = id || null;
     renderCatRail();
-    const target = id ? $("catsec-" + id) : $("catsec-all");
-    const pane = $("catpane");
-    if (target && pane) pane.scrollTo({ top: Math.max(0, target.offsetTop - 8), behavior: "smooth" });
-    else if (pane) pane.scrollTop = 0;
+    renderCatPane();
     return;
   }
   const sub = el.closest("[data-sub]");
   if (sub){
     const pcat = sub.getAttribute("data-parent-cat");
     if (pcat) catSel = pcat;
-    filterCatSub(sub.getAttribute("data-sub"));
+    filterCatSub(sub.getAttribute("data-sub"), pcat);
     return;
   }
 
@@ -9489,6 +9664,22 @@ document.addEventListener("input", function(e){
     const p = $("lk-prev");
     if (p) p.innerHTML = linkPreviewHTML();
   }
+});
+
+/* Qidiruv maydoni: bosilganda oxirgi/ommabop so'rovlar, tashqariga chiqilganda
+   yana 3 ustunli panjara (Macho #73712/#73716). */
+document.addEventListener("focusin", function(e){
+  if (e.target && e.target.id === "q-main") searchMaybeFocus();
+});
+document.addEventListener("focusout", function(e){
+  if (!e.target || e.target.id !== "q-main") return;
+  setTimeout(function(){
+    const inp = $("q-main");
+    if (!inp) return;
+    if (document.activeElement === inp) return;
+    if (String(inp.value || "").trim()) return; /* matn bor — natijalar ko'rinadi */
+    searchFocusState(false);
+  }, 160);
 });
 
 document.addEventListener("keydown", function(e){
