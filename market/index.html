@@ -3354,10 +3354,11 @@ button.bst-card:active{background:var(--fill2)}
     background:linear-gradient(to bottom, rgba(8,10,13,.10) 0%, rgba(8,10,13,.30) 40%, rgba(8,10,13,.66) 68%, rgba(8,10,13,.92) 100%)}
   .wsplash-glass{z-index:2}
   .wsplash-glass::before{width:100vw;height:52%}
-  .wsplash-logo{width:76px;top:52%}
-  .wsplash-title{top:64%;font-size:27px;padding:0 40px}
-  .wsplash-sub{top:72.5%;font-size:15px;max-width:320px}
-  .wsplash-btn{top:82%;max-width:260px;width:260px;height:50px;font-size:16px}
+  /* joylashuv (logo/title/sub/btn foizlari) o'zgarmaydi — ular `applyWelcomeLayout()`
+     bilan moslashadi; faqat matn biroz kattaroq bo'ladi. */
+  .wsplash-title{font-size:25px;padding:0 40px}
+  .wsplash-sub{font-size:15px;max-width:320px}
+  .wsplash-btn{max-width:260px;width:43%;height:50px;font-size:16px}
 }
 </style>
 </head>
