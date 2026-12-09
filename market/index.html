@@ -340,6 +340,11 @@ html.tg-fs .sheet::before{opacity:0}
   .vbadge .vb-spin,.vbadge .vb-star{animation:none}
 }
 .sacts{display:flex;gap:8px;padding:16px 16px 2px}
+.sacts:empty{display:none}
+/* 2026-12-09 (Macho #73802): egasining amallari — 2 ustunli teng panjara */
+.sown{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 16px 2px}
+.sown .ebtn.own{width:100%;height:40px;justify-content:center;border-radius:12px}
+.sown .ebtn.v{grid-column:1/-1;height:38px;font-size:12.5px}
 /* Do'kon egasi: ikki ixcham tugma yonma-yon (Macho #65655) */
 .sacts-own{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 16px 2px}
 .ebtn.own{height:37px;font-size:13px;justify-content:center;padding:0 10px;width:100%}
@@ -3320,6 +3325,40 @@ button.bst-card:active{background:var(--fill2)}
 .bu-empty{margin-top:26px;text-align:center;font-size:12.5px;font-weight:600;color:var(--text3);line-height:1.55}
 .bu-skel{height:68px;border-radius:14px;background:var(--fill2);margin-bottom:8px;animation:bstShimmer 1.2s linear infinite}
 .bu-note{margin-top:12px;text-align:center;font-size:11px;font-weight:500;color:var(--text3);line-height:1.45}
+
+/* ==================================================================
+   2026-12-09 (Macho #73782/#73813/#73825): keng ekran (noutbuk, desktop)
+   Ilova telefondek toza turadi — markazda 520px ustun; pastki menyu,
+   banner va kartochkalar chetga chiqmaydi.
+   ================================================================== */
+@media (min-width:600px){
+  body{background:var(--fill2)}
+  .app{max-width:520px;margin:0 auto;overflow:hidden;
+    box-shadow:0 0 0 1px var(--sep), 0 30px 80px -50px rgba(0,0,0,.35)}
+  /* pastki kapsula va savat satri — app ustunida qat'iy markazda */
+  .tabbar{left:50%;right:auto;transform:translateX(-50%);
+    width:calc(100% - 24px);max-width:456px}
+  .checkbar{left:50%;right:auto;transform:translateX(-50%);
+    width:calc(100% - 24px);max-width:456px}
+  .toast{max-width:min(420px,90%)}
+
+  /* Welcome / splash: fon butun ekranni to'ldiradi, matn markazda toza ustunda.
+     Avval rasm balandlikka moslashib, ikki yonda keskin vertikal chiziq qolardi. */
+  .wsplash{background:#080A0D}
+  .wsplash-inner{max-width:520px;overflow:visible;background:transparent}
+  .wsplash-frame{overflow:visible}
+  .wsplash-frame>.cover{position:fixed;inset:0;width:100vw;height:100vh;aspect-ratio:auto;z-index:0}
+  .wsplash-bg{object-fit:cover;filter:blur(24px) brightness(.52) saturate(1.05);transform:scale(1.08)}
+  .wsplash-fade{display:none}
+  .wsplash-inner::after{position:fixed;inset:0;height:auto;z-index:1;
+    background:linear-gradient(to bottom, rgba(8,10,13,.10) 0%, rgba(8,10,13,.30) 40%, rgba(8,10,13,.66) 68%, rgba(8,10,13,.92) 100%)}
+  .wsplash-glass{z-index:2}
+  .wsplash-glass::before{width:100vw;height:52%}
+  .wsplash-logo{width:76px;top:52%}
+  .wsplash-title{top:64%;font-size:27px;padding:0 40px}
+  .wsplash-sub{top:72.5%;font-size:15px;max-width:320px}
+  .wsplash-btn{top:82%;max-width:260px;width:260px;height:50px;font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -9958,9 +9997,19 @@ function initAiFab(){
       }
     }catch(e){}
     const bottomEdge = barTop ? barTop - 12 : (h - 28);
+    /* 2026-12-09 (#73813): keng ekranda `.app` markazda 520px — tugma shu
+       ustun ichida qoladi (avval ekranning o'ng chetiga yopishardi). */
+    let colLeft = 0, colRight = w;
+    try{
+      const app = document.querySelector(".app");
+      if (app){
+        const r = app.getBoundingClientRect();
+        if (r.width > 0){ colLeft = r.left; colRight = r.right; }
+      }
+    }catch(e){}
     return {
-      minX: 10,
-      maxX: Math.max(10, w - s - 10),
+      minX: colLeft + 10,
+      maxX: Math.max(colLeft + 10, colRight - s - 10),
       minY: 70,
       maxY: Math.max(70, bottomEdge - s)
     };
@@ -10543,11 +10592,12 @@ function closeSimilar(){
 function renderSimilar(items){
   const row = $("similar-row");
   if (!row) return;
-  if (!items.length){
+  const list = publicSimilar(items);
+  if (!list.length){
     row.innerHTML = '<div class="dash-empty" style="padding:8px 4px">' + esc(t("similar.empty")) + '</div>';
     return;
   }
-  row.innerHTML = items.map(st => {
+  row.innerHTML = list.map(st => {
     const logo = st.logo_url
       ? '<div class="sim-logo"><img src="' + esc(st.logo_url) + '" alt="" onerror="this.parentNode.textContent=&quot;' + esc(initials(st.name || st.slug)) + '&quot;"></div>'
       : '<div class="sim-logo">' + esc(initials(st.name || st.slug)) + '</div>';
@@ -10745,20 +10795,14 @@ function renderStorePage(){
   /* #70031: havolalar ikonkalari va «Obuna bo'lish» bitta qatorda (videodagi kabi) */
   const orderedLinks = links.slice().sort((a, b) => (b.primary ? 1 : 0) - (a.primary ? 1 : 0));
 
-  h += '<div class="sacts' + (owner ? ' sacts-own' : '') + '">' +
+  h += '<div class="sacts">' +
     orderedLinks.map(l => {
       const name = l.label || linkLabel(l.url);
       return '<a class="slink" href="' + esc(l.url) +
         '" target="_blank" rel="noopener noreferrer" data-track-link="' + esc(l.url) + '" title="' + esc(name) + '" aria-label="' + esc(name) + '">' +
         linkIconHTML(l) + '</a>';
     }).join("");
-  if (owner){
-    /* Macho #65655: ikki katta tugma ustma-ust juda ko'p joy olardi — endi
-       yonma-yon, ixcham (37px) bir qatorda. */
-    h += '<button class="ebtn own" data-act="store-dashboard">' + IC.chart + '<span>' + esc(t("store.dashBtn")) + '</span></button>';
-    h += '<button class="ebtn own" data-act="store-edit">' + IC.pencil + '<span>' + esc(t("store.editShort")) + '</span></button>';
-    if (!st.verified) h += '<button class="ebtn own v" data-act="store-verified">' + IC.badge + '<span>Verified</span></button>';
-  } else {
+  if (!owner){
     const themeBtn = st.theme_color ? ' style="background:' + themeGradient(st.theme_color) + ';color:#fff"' : '';
     h += '<button class="fbtn' + (st.following ? " on" : "") + '"' + (st.following ? '' : themeBtn) + ' data-act="store-follow">' +
       (st.following ? esc(t("store.following")) : esc(t("store.follow"))) + '</button>';
@@ -10767,8 +10811,16 @@ function renderStorePage(){
   }
   h += '</div>';
 
-  /* (Macho #65655: «Profilni tahrirlash» va «Verified» yuqoridagi qatorga
-     ko'chdi — bu yerda takrorlanmaydi.) */
+  /* 2026-12-09 (Macho #73802): egasining amallari — ikonka pilli qatoridan
+     keyin alohida panjara: «Store dashboard» va «Edit» yonma-yon, teng kenglik
+     va teng balandlikda (mobilda ham, desktopda ham bir tekis). */
+  if (owner){
+    h += '<div class="sown">' +
+      '<button class="ebtn own" data-act="store-dashboard">' + IC.chart + '<span>' + esc(t("store.dashBtn")) + '</span></button>' +
+      '<button class="ebtn own" data-act="store-edit">' + IC.pencil + '<span>' + esc(t("store.editShort")) + '</span></button>' +
+      (!st.verified ? '<button class="ebtn own v" data-act="store-verified">' + IC.badge + '<span>Verified</span></button>' : "") +
+      '</div>';
+  }
 
   /* 👥 O'xshash do'konlar — endi DOIM ko'rinadi (avval faqat +👤 bosilganda
      pastdan ochilardi). Gorizontal karusel, iOS kartochkalarida. */
@@ -10800,6 +10852,13 @@ function renderStorePage(){
 }
 
 /* ---- O'xshash do'konlar: sahifa ichidagi karusel ---- */
+/* Sinov/demo do'konlar — karuselda ko'rinmaydi (server ham filtrlaydi; bu
+   yerga eski javob yoki kesh tushib qolsa ham himoya). */
+const HIDDEN_STORE_SLUGS = ["switch-test-b", "test-persist-qa", "ai-test-pickle"];
+function publicSimilar(items){
+  return (items || []).filter(st => st && st.slug &&
+    HIDDEN_STORE_SLUGS.indexOf(String(st.slug).trim().toLowerCase()) < 0);
+}
 function similarSkeleton(){
   return '<div class="sim-cd sk" style="height:70px"></div><div class="sim-cd sk" style="height:70px"></div>';
 }
@@ -10815,11 +10874,20 @@ function similarLogoColor(slug){
 function renderStoreSimilar(items){
   const row = $("store-sim-row");
   if (!row) return;
-  if (!items || !items.length){
-    row.innerHTML = '<div class="sim-empty">' + esc(t("similar.empty")) + '</div>';
+  const list = publicSimilar(items);
+  /* 2026-12-09 (Macho #73782): ro'yxatda haqiqiy do'kon qolmasa — «O'xshash
+     do'konlar» bloki va «+👤» tugmasi umuman ko'rinmaydi (bo'sh karta osilib qolmasin). */
+  const block = row.closest(".ssim");
+  const opener = document.querySelector('#store-body [data-act="similar-open"]');
+  if (!list.length){
+    if (block) block.style.display = "none";
+    if (opener) opener.style.display = "none";
+    row.innerHTML = "";
     return;
   }
-  row.innerHTML = items.map(st => {
+  if (block) block.style.display = "";
+  if (opener) opener.style.display = "";
+  row.innerHTML = list.map(st => {
     const name = st.name || st.slug;
     const logo = st.logo_url
       ? '<span class="sim-l"><img src="' + esc(st.logo_url) + '" alt="" onerror="this.remove()"></span>'
