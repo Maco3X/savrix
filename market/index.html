@@ -1792,26 +1792,6 @@ html[data-mode="dark"] .tg-top-scrim{background:rgba(0,0,0,.7)}
    f_01/f_03/f_05 namuna: 156px, radius 18px, chapda matn + oq «Ko'rish» pill,
    o'ngda rasm; barmoq bilan suriladi (scroll-snap), indikator banner OSTIDA. */
 .bwrap{margin:8px 16px 2px}
-/* Yetkazib berish hududi tugmasi (Macho #70725) */
-.rgn-row{margin:4px 16px 0;display:flex}
-.rgn-btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:999px;
-  border:1px solid var(--sep,#e5e7eb);background:var(--card,#fff);color:var(--text);
-  font-size:12.5px;font-weight:600;letter-spacing:-.1px;font-family:inherit;cursor:pointer;
-  box-shadow:0 1px 0 rgba(0,0,0,.02)}
-.rgn-btn svg{width:15px;height:15px;fill:none;stroke:var(--blue,#2563eb);stroke-width:1.9;
-  stroke-linecap:round;stroke-linejoin:round;flex:0 0 15px}
-.rgn-btn svg.chev{width:13px;height:13px;stroke:var(--text3,#8b9099);stroke-width:2;margin-left:1px}
-.rgn-btn span{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rgn-intro{margin:2px 16px 12px;font-size:12px;line-height:1.5;color:var(--text3,#8b9099)}
-.rgn-item{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:9px 16px;
-  background:none;border:0;border-bottom:.5px solid var(--sep,#eee);font-family:inherit;
-  font-size:15px;color:var(--text);text-align:left;letter-spacing:-.2px;cursor:pointer}
-.rgn-item:last-child{border-bottom:0}
-.rgn-item .ck{width:20px;height:20px;flex:0 0 20px;display:grid;place-items:center;color:var(--blue,#2563eb);opacity:0}
-.rgn-item.on .ck{opacity:1}
-.rgn-item.on{font-weight:600}
-.rgn-item .ck svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;
-  stroke-linecap:round;stroke-linejoin:round}
 .banner{
   display:flex;align-items:stretch;flex-wrap:nowrap;flex-direction:row;overflow-x:auto;overflow-y:hidden;
   scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;
@@ -3343,15 +3323,8 @@ button.bst-card:active{background:var(--fill2)}
       <div class="bdots" id="bdots" aria-hidden="true"></div>
     </div>
 
-    <!-- Yetkazib berish hududi (Macho #70725): tanlangan hududga yetkazadigan
-         do'konlar ko'rinadi — Coupang'dagi manzil tanlagich kabi. -->
-    <div class="rgn-row">
-      <button class="rgn-btn" type="button" data-act="region-sheet" aria-label="Yetkazib berish hududi">
-        <svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-        <span id="rgn-label">Barcha hududlar</span>
-        <svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
-      </button>
-    </div>
+    <!-- 2026-12-09 (Macho #72803): «Hudud» chipi olib tashlandi — hudud faqat
+         Profil → «Mening ma'lumotlarim» dagi viloyat tanlovida belgilanadi. -->
 
     <div id="home-rows"></div>
 
@@ -3499,15 +3472,6 @@ button.bst-card:active{background:var(--fill2)}
       <span>Profil</span>
     </button>
   </nav>
-
-  <!-- ================= DELIVERY REGION SHEET ================= -->
-  <div class="sheet" id="sh-region" aria-hidden="true">
-    <div class="sh-head">
-      <button class="round" data-act="close-sheet" aria-label="Yopish"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
-      <div class="t" id="rgn-title">Yetkazib berish hududi</div>
-    </div>
-    <div class="sh-body" id="rgn-body"></div>
-  </div>
 
   <!-- ================= PRODUCT SHEET ================= -->
   <div class="sheet" id="sh-product" aria-hidden="true">
@@ -3966,11 +3930,8 @@ const DICT = {
     "home.filterEmptySub": "Boshqa bo'limni tanlab ko'ring.",
     "home.failed": "Mahsulotlar yuklanmadi",
     "home.cats": "Kategoriyalar",
-    "region.title": "Yetkazib berish hududi", "region.sub": "Qaysi hududga yetkazib berilishini tanlang",
-    "region.all": "Barcha hududlar", "region.btn": "Hudud",
-    "region.note": "Faqat shu hududga yetkazadigan do'konlar ko'rinadi. Do'kon hududlarini SAVRIX panelida o'zi belgilaydi.",
     "region.empty": "Bu hududga yetkazadigan mahsulot topilmadi.",
-    "region.emptySub": "«Barcha hududlar»ni tanlab, boshqa do'konlarni ko'ring.",
+    "region.emptySub": "«Mening ma'lumotlarim» dagi hududni o'zgartirib ko'ring.",
     "home.sNew": "Yangi", "home.sTop": "Talab kuchli", "home.sDeal": "Chegirma", "home.sForYou": "Qiziqishlar", "home.sAll": "Barchasi",
     "cat.all": "Barcha bo'limlar", "cat.count": "{n} ta", "cat.products": "Mahsulotlar",
     "cat.allProducts": "Barcha mahsulotlar",
@@ -4106,11 +4067,8 @@ const DICT = {
     "home.filterEmptySub": "Попробуйте другой раздел.",
     "home.failed": "Не удалось загрузить товары",
     "home.cats": "Категории",
-    "region.title": "Регион доставки", "region.sub": "Выберите, куда доставляют магазины",
-    "region.all": "Все регионы", "region.btn": "Регион",
-    "region.note": "Показываются только магазины, доставляющие в этот регион. Магазин указывает свои регионы в панели SAVRIX.",
     "region.empty": "В этот регион доставки нет товаров.",
-    "region.emptySub": "Выберите «Все регионы», чтобы увидеть другие магазины.",
+    "region.emptySub": "Измените регион в «Мои данные».",
     "home.sNew": "Новинки", "home.sTop": "Популярные", "home.sDeal": "Скидки", "home.sForYou": "Для вас", "home.sAll": "Все товары",
     "cat.all": "Все категории", "cat.count": "{n} шт.", "cat.products": "Товары",
     "cat.allProducts": "Все товары",
@@ -4246,11 +4204,8 @@ const DICT = {
     "home.filterEmptySub": "Try another section.",
     "home.failed": "Couldn't load products",
     "home.cats": "Categories",
-    "region.title": "Delivery region", "region.sub": "Choose where stores deliver",
-    "region.all": "All regions", "region.btn": "Region",
-    "region.note": "Only stores that deliver to this region are shown. Each store sets its regions in the SAVRIX panel.",
     "region.empty": "No products deliver to this region.",
-    "region.emptySub": "Pick “All regions” to see other stores.",
+    "region.emptySub": "Change the region in “My details”.",
     "home.sNew": "New", "home.sTop": "Trending", "home.sDeal": "On sale", "home.sForYou": "For you", "home.sAll": "All products",
     "cat.all": "All categories", "cat.count": "{n} items", "cat.products": "Products",
     "cat.allProducts": "All products",
@@ -4384,7 +4339,9 @@ Object.assign(DICT.uz, {
   "cart.editHint": "O'chirish uchun − belgisini bosing",
   "co.noteShort": "Izoh", "co.submit": "Buyurtma berish · {sum}",
   "co.sContact": "Aloqa", "co.sDelivery": "Yetkazish", "co.sPayment": "To'lov usuli",
-  "co.sItems": "Buyurtma tarkibi", "co.savedAddr": "Saqlangan manzillar"
+  "co.sItems": "Buyurtma tarkibi", "co.savedAddr": "Saqlangan manzillar",
+  "co.addrTitle": "Yetkazib berish manzili", "co.addrChange": "O'zgartirish",
+  "co.addrAdd": "Manzil qo'shish", "co.addrNone": "Manzil hali qo'shilmagan"
 });
 Object.assign(DICT.ru, {
   "ai.manager": "Вызвать менеджера", "ai.role": "Торговый помощник",
@@ -4413,7 +4370,9 @@ Object.assign(DICT.ru, {
   "cart.editHint": "Нажмите −, чтобы удалить",
   "co.noteShort": "Коммент.", "co.submit": "Оформить заказ · {sum}",
   "co.sContact": "Контакты", "co.sDelivery": "Доставка", "co.sPayment": "Способ оплаты",
-  "co.sItems": "Состав заказа", "co.savedAddr": "Сохранённые адреса"
+  "co.sItems": "Состав заказа", "co.savedAddr": "Сохранённые адреса",
+  "co.addrTitle": "Адрес доставки", "co.addrChange": "Изменить",
+  "co.addrAdd": "Добавить адрес", "co.addrNone": "Адрес пока не добавлен"
 });
 Object.assign(DICT.en, {
   "ai.manager": "Call a manager", "ai.role": "Shopping assistant",
@@ -4442,7 +4401,9 @@ Object.assign(DICT.en, {
   "cart.editHint": "Tap − to remove",
   "co.noteShort": "Note", "co.submit": "Place order · {sum}",
   "co.sContact": "Contact", "co.sDelivery": "Delivery", "co.sPayment": "Payment method",
-  "co.sItems": "Order summary", "co.savedAddr": "Saved addresses"
+  "co.sItems": "Order summary", "co.savedAddr": "Saved addresses",
+  "co.addrTitle": "Delivery address", "co.addrChange": "Change",
+  "co.addrAdd": "Add address", "co.addrNone": "No address yet"
 });
 let LANG = (function(){
   const saved = lsGet("savrix_market_lang", "");
@@ -4930,7 +4891,6 @@ function applyStatic(){
   document.documentElement.lang = LANG;
   const set = (sel, txt) => { const el = qs(sel); if (el) el.textContent = txt; };
   set(".crop-hint", t("store.cropHint"));
-  if (typeof renderRegionBtn === "function") renderRegionBtn();
   set("#similar-sub", t("similar.sub"));
   set("#dash-title", t("dash.title"));
   set("#bst-title", t("bst.title"));
@@ -5324,6 +5284,17 @@ function openSheet(id){
 function closeSheet(){
   if (S.pay && S.pay.timer){ clearInterval(S.pay.timer); S.pay.timer = null; }
   if (!openSheetId) return;
+  /* «Manzillarim» checkout'dan ochilgan bo'lsa — yopilganda buyurtma
+     formasiga qaytadi (manzil tanlangani darhol ko'rinadi). */
+  if (openSheetId === "sh-addresses" && addrReturnToCheckout){
+    const ael = $("sh-addresses");
+    if (ael){ ael.classList.remove("on"); ael.setAttribute("aria-hidden", "true"); }
+    openSheetId = null;
+    addrReturnToCheckout = false;
+    backToCheckout();
+    syncBackButton();
+    return;
+  }
   /* Foydalanuvchilar ro'yxati — statistikadan ochilgan ichki ekran:
      Telegram «orqaga» va Escape ham statistikaga qaytaradi. */
   if (openSheetId === "sh-botusers"){ openBotStats(); return; }
@@ -5561,7 +5532,6 @@ async function loadHome(force){
     S.home = S.all.slice();
     addIndexAll(S.all);
     S.loaded = true;
-    renderRegionBtn();
     renderChips(); renderBanner(); renderHomeRows(); renderHomeStores(); renderHomeSections(); renderGrid(); renderTrending();
     loadMarketStats();
     if (S.view === "cat"){ renderCatRail(); renderCatPane(); }
@@ -5870,13 +5840,23 @@ function personalizedForYou(list){
     return score(b) - score(a) || (b.id - a.id);
   });
 }
-/* ---------- Yetkazib berish hududi (Macho #70725) ----------
-   Xaridor hududni tanlaydi; faqat shu hududga yetkazadigan do'kon mahsulotlari
-   ko'rinadi. `store.delivery_regions` bo'sh bo'lsa — do'kon hamma joyga
-   yetkazadi deb hisoblanadi (eski do'konlar yashirilib qolmaydi). */
-const REGION_KEY = "savrix_market_delivery_region";
-function rgnValue(){ return String(lsGet(REGION_KEY, "") || ""); }
-function rgnLabel(){ return rgnValue() || t("region.all"); }
+/* ---------- Yetkazib berish hududi — BITTA manba: profil hududi (Macho #72803) ----------
+   Avval bosh sahifada alohida «Hudud» chipi va oynasi bor edi — u «Mening
+   ma'lumotlarim» dagi viloyat tanlovini takrorlardi. Endi hudud faqat shu
+   yerda (profil → viloyat) belgilanadi; bo'sh bo'lsa — hamma hudud ko'rinadi.
+   `store.delivery_regions` bo'sh bo'lsa — do'kon hamma joyga yetkazadi deb
+   hisoblanadi (eski do'konlar yashirilib qolmaydi). */
+const REGION_LEGACY_KEY = "savrix_market_delivery_region";
+function rgnValue(){ return String(lsGet("savrix_market_region", "") || ""); }
+/* Eski chip qiymati bo'lsa — bir marta profil viloyatiga ko'chiriladi
+   (migratsiya), keyin o'sha kalit o'qilmaydi. Idempotent. */
+function migrateLegacyRegion(){
+  const legacy = String(lsGet(REGION_LEGACY_KEY, "") || "").trim();
+  if (!legacy) return false;
+  if (!String(lsGet("savrix_market_region", "") || "").trim()) lsSet("savrix_market_region", legacy);
+  lsSet(REGION_LEGACY_KEY, "");
+  return true;
+}
 function deliverable(list){
   const items = list || [];
   const r = rgnValue();
@@ -5885,35 +5865,6 @@ function deliverable(list){
     const regs = (p && p.store && p.store.delivery_regions) || [];
     return !regs.length || regs.indexOf(r) >= 0;
   });
-}
-function renderRegionBtn(){
-  const label = $("rgn-label");
-  if (label) label.textContent = rgnLabel();
-  const title = $("rgn-title");
-  if (title) title.textContent = t("region.title");
-  const btn = document.querySelector(".rgn-btn");
-  if (btn) btn.setAttribute("aria-label", t("region.title") + ": " + rgnLabel());
-}
-function renderRegionSheet(){
-  const cur = rgnValue();
-  const row = (val, label, on) =>
-    '<button class="rgn-item' + (on ? " on" : "") + '" data-act="region-pick" data-region="' + esc(val) + '">' +
-      '<span class="ck"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>' + esc(label) + '</button>';
-  const body = $("rgn-body");
-  if (body){
-    body.innerHTML = '<p class="rgn-intro">' + esc(t("region.note")) + '</p>' +
-      row("", t("region.all"), !cur) + REGIONS.map(r => row(r, r, cur === r)).join("");
-  }
-}
-function openRegionSheet(){ renderRegionSheet(); openSheet("sh-region"); }
-function setRegion(val){
-  lsSet(REGION_KEY, String(val || ""));
-  renderRegionBtn();
-  closeSheet();
-  renderHomeStores();
-  renderHomeSections();
-  if (S.view === "cat"){ renderCatRail(); renderCatPane(); }
-  renderGrid();
 }
 
 function filteredHome(){
@@ -6942,6 +6893,10 @@ function cartStep(key, delta){
 }
 
 /* ---------------------------- checkout ---------------------------- */
+/* 2026-12-09 (Macho #72742): manzil uchun BITTA manba — `savrix_market_addresses`.
+   Ilgari manzil 4 joyda yozilardi: profil tezkor tugmasi, «Mening ma'lumotlarim»
+   dagi erkin matn (`savrix_market_address`), Sozlamalar qatori va checkout
+   matni. Endi hamma joy shu ro'yxatdan o'qiydi; matn maydonlari olib tashlandi. */
 function getAddresses(){
   try { const a = JSON.parse(lsGet("savrix_market_addresses", "[]") || "[]"); return Array.isArray(a) ? a : []; } catch(e){ return []; }
 }
@@ -6950,6 +6905,26 @@ function defaultAddress(){
   const addrs = getAddresses();
   return addrs.find(a => a.isDefault) || addrs[0] || null;
 }
+/* Eski erkin matnli `savrix_market_address` qiymati — bir marta saqlangan
+   manzillarga ko'chiriladi (hech kimning manzili yo'qolmasin). Idempotent:
+   bayroq qo'yilgach qayta ishlamaydi va mavjud manzil takrorlanmaydi. */
+function migrateLegacyAddress(){
+  if (lsGet("savrix_market_addr_migrated", "") === "1") return false;
+  const legacy = String(lsGet("savrix_market_address", "") || "").trim();
+  const list = getAddresses();
+  const same = list.some(a => String(a.address || "").trim().toLowerCase() === legacy.toLowerCase());
+  if (legacy && !same){
+    const name = String(lsGet("savrix_market_name", "") || "").trim() || "Uy";
+    const phone = String(lsGet("savrix_market_phone", "") || "").trim();
+    list.push({ name: name, address: legacy, phone: phone, note: "", isDefault: !list.length });
+    saveAddresses(list);
+  }
+  lsSet("savrix_market_addr_migrated", "1");
+  return true;
+}
+/* Manzilni tanlash oynasi checkout'dan ochilgan bo'lsa — «orqaga» checkout'ga
+   qaytaradi (buyurtma formasi yo'qolmasin). */
+let addrReturnToCheckout = false;
 function openCheckout(){
   /* Savatchada tanlash yo'q — savatdagi hamma mahsulot buyurtmaga kiradi */
   const items = S.cart.slice();
@@ -6957,7 +6932,7 @@ function openCheckout(){
   const def = defaultAddress();
   const savedName = (def && def.name) || lsGet("savrix_market_name", "");
   const savedPhone = (def && def.phone) || lsGet("savrix_market_phone", "");
-  const savedAddr = (def && def.address) || lsGet("savrix_market_address", "");
+  const savedAddr = (def && def.address) || "";
   S.chk = {
     keys: items.map(i => i.key),
     pay: getPayMethod() || "cash", del: "courier", busy: false, idem: {}, edit: false,
@@ -6998,24 +6973,16 @@ function openCheckout(){
   const _paySel = getPayMethod();
   if (!payOpts.some(x => x[0] === _paySel)) S.chk.pay = "cash";
   const delOpts = [["courier", t("del.courier")], ["pickup", t("del.pickup")], ["taxi", t("del.taxi")], ["post", t("del.post")]];
-  const addrs = getAddresses();
   /* iOS 18 uslubi: guruhlangan oq kartalar, qatorlar, segmentlangan tanlov */
   let h = '<div class="iosf">';
-  if (addrs.length){
-    h += '<div class="iosf-h">' + esc(t("co.savedAddr")) + '</div>' +
-      '<div class="iosf-card">' + addrs.map((a, idx) =>
-        '<button type="button" class="irow pick' + (a.isDefault ? ' on' : '') + '" data-pick-addr="' + idx + '">' +
-          '<span class="irl grow">' + esc(tiny(a.name + ' · ' + a.address, 34)) + '</span>' +
-          '<span class="icheck">' + (a.isDefault ? IC.check : '') + '</span></button>').join("") + '</div>';
-  }
-  /* #70126: profil/saqlangan manzil bo'lsa — tayyor karta (qayta yozish shart emas) */
-  const ready = !!(S.chk.name && S.chk.phone && S.chk.address);
+  /* #70126 / #72742: manzil faqat saqlangan manzillardan tanlanadi —
+     qo'lda yoziladigan matn maydoni yo'q, bitta manba «Manzillarim». */
+  const ready = !!(S.chk.name && S.chk.phone);
   h += '<div class="iosf-h">' + esc(t("co.sContact")) + '</div>';
   if (ready && !S.chk.edit){
     h += '<div class="iosf-card co-ready" id="co-ready">' +
         '<div class="irow"><span class="irl">' + esc(t("co.name")) + '</span><span class="irv">' + esc(S.chk.name) + '</span></div>' +
         '<div class="irow"><span class="irl">' + esc(t("co.phone")) + '</span><span class="irv">' + esc(S.chk.phone) + '</span></div>' +
-        '<div class="irow"><span class="irl">' + esc(t("co.address")) + '</span><span class="irv tr">' + esc(S.chk.address) + '</span></div>' +
         '<button type="button" class="co-editbtn" data-act="co-edit">' + esc(t("c.edit")) + '</button>' +
       '</div>';
   }
@@ -7024,10 +6991,19 @@ function openCheckout(){
         '<input id="co-name" placeholder="' + esc(t("co.namePh")) + '" value="' + esc(S.chk.name) + '" autocomplete="name"></label>' +
       '<label class="irow"><span class="irl">' + esc(t("co.phone")) + '</span>' +
         '<input id="co-phone" type="tel" inputmode="tel" placeholder="+998 90 000 00 00" value="' + esc(S.chk.phone) + '" autocomplete="tel"></label>' +
-      '<label class="irow tall"><span class="irl">' + esc(t("co.address")) + '</span>' +
-        '<textarea id="co-addr" rows="1" placeholder="' + esc(t("co.addrPh")) + '">' + esc(S.chk.address) + '</textarea></label>' +
     '</div>' +
     '<div class="iosf-hint">' + esc(t("co.phoneHint")) + '</div>' +
+
+    '<div class="iosf-h">' + esc(t("co.addrTitle")) + '</div>' +
+    (S.chk.address
+      ? '<div class="iosf-card co-ready" id="co-addr-card">' +
+          '<div class="irow"><span class="irl">' + esc(t("co.address")) + '</span><span class="irv tr">' + esc(S.chk.address) + '</span></div>' +
+          '<button type="button" class="co-editbtn" data-act="co-addr-open">' + esc(t("co.addrChange")) + '</button>' +
+        '</div>'
+      : '<div class="iosf-card"><button type="button" class="irow" data-act="co-addr-open">' +
+          '<span class="irl grow">' + esc(t("co.addrNone")) + '</span>' +
+          '<span style="color:var(--blue);font-size:15px;font-weight:500">' + esc(t("co.addrAdd")) + ' ›</span>' +
+        '</button></div>') +
 
     '<div class="iosf-h">' + esc(t("co.sDelivery")) + '</div>' +
     '<div class="iosf-card">' +
@@ -7069,15 +7045,43 @@ function openCheckout(){
   btn.textContent = t("co.submit", { sum: money(selectedTotal(), "UZS") });
   openSheet("sh-checkout");
 }
+/* Checkout → «O'zgartirish»: yagona manba — «Manzillarim» oynasi.
+   Oynada yozilgan qiymatlar yo'qolmasin: avval ular S.chk ga yig'iladi,
+   «orqaga» bosilganda checkout o'sha qiymatlar bilan qayta ochiladi. */
+function coAddrOpen(){
+  if (!S.chk) return;
+  const n = $("co-name"), p = $("co-phone"), note = $("co-note");
+  if (n) S.chk.name = (n.value || "").trim();
+  if (p) S.chk.phone = (p.value || "").trim();
+  if (note) S.chk.note = (note.value || "").trim();
+  addrReturnToCheckout = true;
+  addrFormOpen = getAddresses().length ? addrFormOpen : true;
+  openAddresses();
+}
+function backToCheckout(){
+  if (!S.chk) return;
+  const def = defaultAddress();
+  S.chk.address = def ? String(def.address || "") : "";
+  const keep = { name: S.chk.name, phone: S.chk.phone, note: S.chk.note };
+  openCheckout();
+  if (!S.chk) return;
+  if (keep.name) S.chk.name = keep.name;
+  if (keep.phone) S.chk.phone = keep.phone;
+  if (keep.note) S.chk.note = keep.note;
+  const n = $("co-name"), p = $("co-phone"), note = $("co-note");
+  if (n && S.chk.name) n.value = S.chk.name;
+  if (p && S.chk.phone) p.value = S.chk.phone;
+  if (note && S.chk.note) note.value = S.chk.note;
+}
 async function submitCheckout(){
   if (!S.chk || S.chk.busy) return;
   const name = ($("co-name").value || "").trim();
   const phone = ($("co-phone").value || "").trim();
-  const address = ($("co-addr").value || "").trim();
+  const address = (S.chk.address || "").trim();
   const note = ($("co-note").value || "").trim();
   if (name.length < 2){ toast(t("co.errName")); $("co-name").focus(); return; }
   if (phone.replace(/\D/g, "").length < 7){ toast(t("co.errPhone")); $("co-phone").focus(); return; }
-  if (S.chk.del === "courier" && address.length < 4){ toast(t("co.errAddr")); $("co-addr").focus(); return; }
+  if (S.chk.del === "courier" && address.length < 4){ toast(t("co.errAddr")); coAddrOpen(); return; }
   const items = S.cart.filter(i => S.chk.keys.indexOf(i.key) > -1);
   if (!items.length){ toast(t("cart.empty")); return; }
 
@@ -7129,7 +7133,6 @@ async function submitCheckout(){
     saveOrders();
     lsSet("savrix_market_name", name);
     lsSet("savrix_market_phone", phone);
-    if (address) lsSet("savrix_market_address", address);
     saveCart();
     updateBadges();
     renderCart();
@@ -8400,21 +8403,6 @@ function ageChips(cur){
     '<button type="button" class="pchip' + (cur === a ? ' on' : '') + '" data-act="set-age" data-val="' + a + '">' + a + '</button>'
   ).join("") + '</div>';
 }
-function setKv(k, v, emptyText){
-  const val = String(v || "").trim();
-  return '<div class="set-kv"><span class="k">' + esc(k) + '</span>' +
-    '<span class="v' + (val ? '' : ' is-empty') + '">' + esc(val || emptyText || "Kiritilmagan") + '</span></div>';
-}
-
-function defAddrHtml(addrs){
-  const d = (addrs || []).find(a => a.isDefault) || (addrs || [])[0];
-  if (!d) return '<div class="set-note" style="padding:6px 0 10px">Hali manzil qo\'shilmagan — «Manzillar ›» orqali qo\'shing.</div>';
-  return '<div style="margin-top:4px">' +
-      setKv("Qabul qiluvchi", d.name) +
-      setKv("Manzil", d.address) +
-      setKv("Telefon", d.phone) +
-    '</div>';
-}
 /* ---------------- to'lov usuli (profil → To'lovlar) ----------------
    Faqat usul tanlanadi — karta raqami so'ralmaydi va saqlanmaydi. Tanlov
    localStorage'da qoladi va buyurtma rasmiylashtirishda oldindan tanlanadi. */
@@ -8496,12 +8484,11 @@ function myInfoHTML(){
   const n = profileIdentity();
   const name = lsGet("savrix_market_name", "");
   const phone = lsGet("savrix_market_phone", "");
-  const addr = lsGet("savrix_market_address", "");
   const region = lsGet("savrix_market_region", "");
   const gender = lsGet("savrix_market_gender", "");
   const age = lsGet("savrix_market_agegroup", "");
-  const addrs = getAddresses();
-  const defA = (addrs || []).find(a => a.isDefault) || (addrs || [])[0];
+  /* Manzil bu yerda yozilmaydi (Macho #72742): bitta joy — Profil → «Manzil»
+     (Manzillarim). Ilgari shu oynada alohida erkin matn va alohida qator bor edi. */
 
   const drow = (label, value) => '<div class="drow"><span class="dl">' + esc(label) + '</span>' +
     '<span class="dv">' + esc(String(value || "").trim() || "—") + '</span></div>';
@@ -8515,14 +8502,13 @@ function myInfoHTML(){
   const dataRows = settingsEditing
     ? field("Ism", "set-name", name || n.name, "Ismingiz") +
       field("Telefon", "set-phone", phone, "+998 90 000 00 00", "tel") +
-      field("Manzil", "set-addr", addr, "Ko'cha, uy, xonadon") +
       '<div class="drow"><span class="dl">Hudud</span>' +
         '<select id="set-region" aria-label="Hudud"><option value="">Tanlang</option>' +
           REGIONS.map(r => '<option value="' + esc(r) + '"' + (region === r ? " selected" : "") + '>' + esc(r) + '</option>').join("") +
         '</select></div>' +
       chipRow("Jinsi", "set-gender", [["erkak", "Erkak"], ["ayol", "Ayol"]], gender) +
       chipRow("Yosh toifasi", "set-age", AGE_GROUPS.map(a => [a, a]), age)
-    : drow("Ism", name || n.name) + drow("Telefon", phone || n.sub) + drow("Manzil", addr) +
+    : drow("Ism", name || n.name) + drow("Telefon", phone || n.sub) +
       drow("Hudud", region) + drow("Jinsi", genderLabel(gender)) + drow("Yosh toifasi", age);
 
   return (settingsEditing ? "" : '<div class="editb" style="margin:4px 16px 12px">' + IC.shield +
@@ -8530,15 +8516,7 @@ function myInfoHTML(){
     '<div class="set-gh2"><span>Mening ma\'lumotlarim</span>' +
       '<button type="button" data-act="' + (settingsEditing ? "settings-save" : "set-edit") + '">' +
         (settingsEditing ? "Saqlash" : "Tahrirlash") + '</button></div>' +
-    '<div class="set2-group">' + dataRows + '</div>' +
-    '<div class="set-gh2"><span>Asosiy manzil</span></div>' +
-    '<div class="set2-group">' +
-      '<button type="button" class="srow addr" data-act="addresses-go">' +
-        '<span class="ri sq-green">' + SFI.pin + '</span>' +
-        '<span class="rl">' + (defA ? esc(defA.address || defA.text || "") : "Manzil hali qo\'shilmagan") +
-          '<span>' + (defA ? esc(defA.name || "Uy") : "Qo\'shish uchun bosing") + '</span></span>' +
-        '<span class="chev">' + IC.chev + '</span></button>' +
-    '</div>';
+    '<div class="set2-group">' + dataRows + '</div>';
 }
 function renderSettingsScreen(){
   $("set-title").textContent = settingsScreen === "myinfo" ? "Mening ma'lumotlarim" : "Sozlamalar";
@@ -8705,18 +8683,21 @@ function openQuickMenu(){
 function saveProfile(){
   const name = ($("set-name").value || "").trim();
   const phone = ($("set-phone").value || "").trim();
-  const addr = ($("set-addr").value || "").trim();
   const gEl = document.querySelector('#set-body .pill[data-act="set-gender"].on, #set-body .pchip[data-act="set-gender"].on');
   const aEl = document.querySelector('#set-body .pill[data-act="set-age"].on, #set-body .pchip[data-act="set-age"].on');
   lsSet("savrix_market_name", name);
   lsSet("savrix_market_phone", phone);
-  lsSet("savrix_market_address", addr);
   lsSet("savrix_market_region", ($("set-region") && $("set-region").value) || lsGet("savrix_market_region", ""));
   lsSet("savrix_market_gender", gEl ? gEl.getAttribute("data-val") : lsGet("savrix_market_gender", ""));
   lsSet("savrix_market_agegroup", aEl ? aEl.getAttribute("data-val") : lsGet("savrix_market_agegroup", ""));
   toast(t("set.saved"));
   settingsEditing = false;
   renderProfile();
+  /* #72803: hudud endi shu yerda belgilanadi — ro'yxat darhol shunga mos filtrlanadi */
+  renderHomeStores();
+  renderHomeSections();
+  if (S.view === "cat"){ renderCatRail(); renderCatPane(); }
+  renderGrid();
   renderSettingsScreen();
 }
 async function setLang(l){
@@ -8747,8 +8728,6 @@ function openExternal(url){
 function handleAction(act, el){
   switch(act){
     case "search-go": showView("search"); break;
-    case "region-sheet": openRegionSheet(); break;
-    case "region-pick": setRegion(el.getAttribute("data-region") || ""); break;
     case "back-home": showView("home"); break;
     case "image": pickImage(); break;
     case "ai-ask": aiAsk(); break;
@@ -8908,7 +8887,7 @@ function handleAction(act, el){
     case "myinfo": openMyInfo(); break;
     case "set-edit": settingsEditing = true; renderSettingsScreen(); break;
     case "settings-save": saveProfile(); break;
-    case "addresses-go": addrFormOpen = false; openAddresses(); break;
+    case "addresses-go": addrReturnToCheckout = false; addrFormOpen = false; openAddresses(); break;
     case "addr-form": { addrFormOpen = !addrFormOpen; if (addrFormOpen) addrEditIdx = -1; openAddresses(); break; }
     case "theme-go": openThemePicker(); break;
     case "mode-pick": setModePref(el.getAttribute("data-v") || "light"); break;
@@ -8917,6 +8896,7 @@ function handleAction(act, el){
     case "notif-prefs": openNotifPrefs(); break;
     case "lang-go": openLanguagePicker(); break;
     case "stores-all": openStoresSheet(); break;
+    case "co-addr-open": coAddrOpen(); break;
     case "co-edit": {
       if (S.chk) S.chk.edit = true;
       const w = $("co-edit-wrap"); if (w) w.style.display = "";
@@ -9160,21 +9140,6 @@ document.addEventListener("click", function(e){
     openAddresses();
     return;
   }
-  const pickAddr = el.closest("[data-pick-addr]");
-  if (pickAddr){
-    const idx = Number(pickAddr.getAttribute("data-pick-addr"));
-    const a = getAddresses()[idx];
-    if (a){
-      if ($("co-name")) $("co-name").value = a.name || "";
-      if ($("co-phone")) $("co-phone").value = a.phone || "";
-      if ($("co-addr")) $("co-addr").value = a.address || "";
-      if ($("co-note") && a.note) $("co-note").value = a.note;
-      document.querySelectorAll("[data-pick-addr]").forEach(b => b.classList.remove("on"));
-      pickAddr.classList.add("on");
-    }
-    return;
-  }
-
   const rail = el.closest("[data-rail]");
   if (rail){
     const id = rail.getAttribute("data-rail") || "";
@@ -11275,6 +11240,10 @@ function boot(){
   initAiFab();
   initStoreExtras();
   applyStatic();
+  /* #72742: eski erkin matnli manzil → saqlangan manzillar ro'yxatiga (bir marta) */
+  migrateLegacyAddress();
+  /* #72803: eski «Hudud» chipi qiymati → profil viloyatiga (bir marta) */
+  migrateLegacyRegion();
   S.cart.forEach(i => { if (!(i.key in S.sel)) S.sel[i.key] = true; });
   updateBadges();
   renderProfile();
