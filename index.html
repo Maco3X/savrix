@@ -5244,7 +5244,10 @@ html.no-anim .page,html.no-anim .auth-card{opacity:1!important;transform:none!im
 .ai-save-bar .asb-tx svg{flex:0 0 13px;color:var(--accent)}
 .ai-save-bar .btn{flex:0 0 auto;margin-left:auto}
 .ai-save-bar.is-editing .asb-tx svg{color:var(--accent)}
-.ai-save-bar.ai-card-bar{margin-top:14px;padding:10px 12px;border-radius:14px;background:var(--glass-2)}
+.ai-save-bar.ai-card-bar{margin-top:14px;padding:10px 12px;border-radius:14px;background:var(--glass-2);justify-content:flex-end}
+/* karta ichida tugmalar bir-biridan uzilib ketmasin: ikkalasi o'ngda yonma-yon */
+.ai-save-bar.ai-card-bar .btn{margin-left:0}
+.ai-save-bar.ai-card-bar .asb-tx{margin-right:auto}
 @media(max-width:520px){
   .ai-save-bar{padding:11px 12px;gap:8px;border-radius:14px}
   .ai-save-bar .asb-tx{flex:1 1 100%;font-size:11px}
