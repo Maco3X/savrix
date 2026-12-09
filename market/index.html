@@ -8487,8 +8487,11 @@ function myInfoHTML(){
   const region = lsGet("savrix_market_region", "");
   const gender = lsGet("savrix_market_gender", "");
   const age = lsGet("savrix_market_agegroup", "");
-  /* Manzil bu yerda yozilmaydi (Macho #72742): bitta joy — Profil → «Manzil»
-     (Manzillarim). Ilgari shu oynada alohida erkin matn va alohida qator bor edi. */
+  /* Manzil bu yerda faqat O'QISH uchun (Macho #72742 #72820): bitta qator —
+     standart saqlangan manzil; bosilganda «Manzillarim» ochiladi. Tahrirlash
+     faqat o'sha oynada — bu yerda matn maydoni yoki alohida «Saqlash» yo'q. */
+  const addrs = getAddresses();
+  const defA = (addrs || []).find(a => a.isDefault) || (addrs || [])[0];
 
   const drow = (label, value) => '<div class="drow"><span class="dl">' + esc(label) + '</span>' +
     '<span class="dv">' + esc(String(value || "").trim() || "—") + '</span></div>';
@@ -8516,7 +8519,15 @@ function myInfoHTML(){
     '<div class="set-gh2"><span>Mening ma\'lumotlarim</span>' +
       '<button type="button" data-act="' + (settingsEditing ? "settings-save" : "set-edit") + '">' +
         (settingsEditing ? "Saqlash" : "Tahrirlash") + '</button></div>' +
-    '<div class="set2-group">' + dataRows + '</div>';
+    '<div class="set2-group">' + dataRows + '</div>' +
+    (settingsEditing ? "" :
+      '<div class="set2-group">' +
+        '<button type="button" class="srow" data-act="addresses-go">' +
+          '<span class="ri sq-green">' + SFI.pin + '</span>' +
+          '<span class="rl">' + (defA ? esc(defA.address || defA.text || "") : esc(t("co.addrNone"))) +
+            (defA && defA.name ? '<span>' + esc(defA.name) + '</span>' : '') + '</span>' +
+          '<span class="chev">' + IC.chev + '</span></button>' +
+      '</div>');
 }
 function renderSettingsScreen(){
   $("set-title").textContent = settingsScreen === "myinfo" ? "Mening ma'lumotlarim" : "Sozlamalar";
