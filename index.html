@@ -3944,7 +3944,9 @@ html[data-theme="dark"] .mini-tag.pos{background:var(--accent-soft);color:var(--
 .ana-tile .ana-val{font-size:20px;font-weight:800;letter-spacing:-.03em;color:var(--ink);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ana-foot{font-size:10.5px;color:var(--ink-3);line-height:1.4}
-.ana-tile.chart{padding:var(--space-3) var(--space-4)}
+/* Tooltip (chart-tip) ustunga nisbatan joylashadi — host positioned bo'lishi shart,
+   aks holda u sahifaning eng tepasiga chiqib qoladi (Macho #72898, 2026-12-09). */
+.ana-tile.chart{position:relative;padding:var(--space-3) var(--space-4)}
 .ana-tile-h{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap}
 .ana-legend{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;color:var(--ink-3)}
 .ana-legend i{width:7px;height:7px;border-radius:2px;display:inline-block}
@@ -20680,6 +20682,12 @@ function bindChartTips() {
     chart.dataset.tipBound = "1";
     const host = chart.parentElement;
     if (!host) return;
+    /* Host positioned bo'lmasa `.chart-tip{position:absolute}` eng yaqin positioned
+       ajdodga (sahifa) nisbatan joylashib, filtr chiplari ustiga chiqib qolardi
+       (Macho #72898). Shu yerda bir marta `relative` qilib qo'yiladi. */
+    try {
+      if (window.getComputedStyle(host).position === "static") host.style.position = "relative";
+    } catch (e) { host.style.position = "relative"; }
     let tip = host.querySelector(":scope > .chart-tip");
     if (!tip) {
       tip = document.createElement("div");
@@ -20688,6 +20696,8 @@ function bindChartTips() {
       host.appendChild(tip);
     }
     const mark = chart.querySelector(".ps-mark");
+    let pinnedEl = null;
+    let hideTimer = null;
     const show = (el) => {
       const text = el.getAttribute("data-tip") || "";
       if (!text) return;
@@ -20707,6 +20717,11 @@ function bindChartTips() {
         mark.hidden = false;
       }
     };
+    const clearPin = () => {
+      pinnedEl = null;
+      chart.dataset.pinned = "";
+      if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+    };
     const hide = () => {
       tip.hidden = true;
       chart.querySelectorAll("[data-tip]").forEach((x) => x.classList.remove("on"));
@@ -20715,13 +20730,37 @@ function bindChartTips() {
     chart.querySelectorAll("[data-tip]").forEach((el) => {
       el.addEventListener("pointerenter", () => show(el));
       el.addEventListener("focus", () => show(el));
-      el.addEventListener("click", (e) => { e.preventDefault(); chart.dataset.pinned = "1"; show(el); });
-      el.addEventListener("pointerleave", () => { if (!chart.dataset.pinned) hide(); });
-      el.addEventListener("blur", () => { if (!chart.dataset.pinned) hide(); });
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        /* telefondagi tap: o'sha ustunni yana bossa — yopiladi, aks holda
+           tooltip abadiy qotib qolardi. 4 soniyadan keyin o'zi ham yashiriladi. */
+        if (pinnedEl === el) { clearPin(); hide(); return; }
+        clearPin();
+        pinnedEl = el;
+        chart.dataset.pinned = "1";
+        show(el);
+        hideTimer = setTimeout(() => {
+          if (pinnedEl !== el) return;
+          clearPin();
+          hide();
+        }, 4000);
+      });
+      el.addEventListener("pointerleave", () => { if (!pinnedEl) hide(); });
+      el.addEventListener("blur", () => { if (!pinnedEl) hide(); });
     });
-    chart.addEventListener("pointerleave", () => { if (!chart.dataset.pinned) hide(); });
+    chart.addEventListener("pointerleave", () => { if (!pinnedEl) hide(); });
+    /* Tashqariga bosish / scroll / sahifa almashishi — pin tozalanadi. */
+    document.addEventListener("pointerdown", (ev) => {
+      if (!chart.isConnected) { clearPin(); return; }
+      if (!pinnedEl) return;
+      if (!chart.contains(ev.target)) { clearPin(); hide(); }
+    }, true);
+    window.addEventListener("scroll", () => {
+      if (pinnedEl && chart.isConnected) { clearPin(); hide(); }
+    }, { passive: true });
   });
 }
+
 /* Telefon Chat sahifasi: suhbat kartasi balandligi kanal chiplari qatorining haqiqiy
    balandligiga bog'liq (bir yoki ikki qator bo'lishi mumkin) — shu sabab JS o'lchab qo'yadi. */
 function syncInboxTopHeight() {
