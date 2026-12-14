@@ -990,6 +990,9 @@ html.tg-fs .sheet::before{opacity:0}
 .paycard .prow{display:flex;gap:8px}
 .paycard .prow .fld{flex:1;margin-bottom:9px}
 .paysms{font-size:10.5px;color:var(--ok);margin:0 0 9px;line-height:1.5}
+.fld-err{font-size:10.5px;color:var(--danger);margin-top:5px;line-height:1.4;display:none}
+.fld-err.on{display:block}
+.fld .inp.bad{border-color:var(--danger)}
 .paydead{font-size:10.5px;color:#991b1b;line-height:1.5;margin-top:9px}
 
 /* ---------- success ---------- */
@@ -3361,6 +3364,20 @@ button.bst-card:active{background:var(--fill2)}
   .wsplash-sub{font-size:15px;max-width:320px}
   .wsplash-btn{max-width:260px;width:43%;height:50px;font-size:16px}
 }
+
+/* ===== 2026-12-15: mobil teginish maydonlari (Apple HIG ~44px) =====
+   Header ikonkalari, karta ustidagi yurakcha/savat va qidiruv ichidagi
+   tugmalar 26-28px edi — telefonda oson o'tib ketadi. Faqat mobil kenglikda. */
+@media (max-width:768px){
+  .ibtn{width:40px;height:40px}
+  .round{width:40px;height:40px;flex:0 0 40px}
+  .lang-pill{height:38px}
+  .search .sibtn{width:32px;height:32px;flex:0 0 32px}
+  .fav{width:28px;height:28px}
+  .addbtn{width:32px;height:32px}
+  .headdone{height:38px}
+  .ai-send{width:36px;height:36px;flex:0 0 36px}
+}
 </style>
 </head>
 <body>
@@ -4073,6 +4090,8 @@ const DICT = {
     "pay.cardNumber": "Karta raqami", "pay.cardExpiry": "Muddat (MM/YY)",
     "pay.sendSms": "SMS kod yuborish", "pay.smsCode": "SMS kod", "pay.confirm": "Tasdiqlash",
     "pay.resend": "Kodni qayta yuborish", "pay.smsSent": "SMS kod yuborildi. Kodni kiriting.",
+    "pay.codeTo": "Kod {phone} raqamiga yuborildi", "pay.resend_in": "Qayta yuborish · {t}",
+    "pay.needCode": "Kodni to'liq kiriting (kamida 4 xona)",
     "pay.cardHint": "Karta ma'lumoti saqlanmaydi — to'lovni bank tasdiqlaydi.",
     "pay.errCard": "Karta raqamini to'liq kiriting", "pay.errExp": "Muddatni MM/YY ko'rinishida kiriting",
     "pay.errCode": "SMS kodni kiriting", "pay.later": "Keyinroq to'layman", "pay.finish": "Tayyor",
@@ -4226,6 +4245,8 @@ const DICT = {
     "pay.cardNumber": "Номер карты", "pay.cardExpiry": "Срок (ММ/ГГ)",
     "pay.sendSms": "Отправить SMS-код", "pay.smsCode": "SMS-код", "pay.confirm": "Подтвердить",
     "pay.resend": "Отправить код повторно", "pay.smsSent": "SMS-код отправлен. Введите его.",
+    "pay.codeTo": "Код отправлен на {phone}", "pay.resend_in": "Отправить снова · {t}",
+    "pay.needCode": "Введите код полностью (минимум 4 цифры)",
     "pay.cardHint": "Данные карты не сохраняются — платёж подтверждает банк.",
     "pay.errCard": "Введите полный номер карты", "pay.errExp": "Введите срок в формате ММ/ГГ",
     "pay.errCode": "Введите SMS-код", "pay.later": "Оплачу позже", "pay.finish": "Готово",
@@ -4378,6 +4399,8 @@ const DICT = {
     "pay.cardNumber": "Card number", "pay.cardExpiry": "Expiry (MM/YY)",
     "pay.sendSms": "Send SMS code", "pay.smsCode": "SMS code", "pay.confirm": "Confirm",
     "pay.resend": "Send the code again", "pay.smsSent": "The SMS code was sent. Enter it below.",
+    "pay.codeTo": "The code was sent to {phone}", "pay.resend_in": "Resend · {t}",
+    "pay.needCode": "Enter the full code (at least 4 digits)",
     "pay.cardHint": "Card details are not stored — the bank confirms the payment.",
     "pay.errCard": "Enter the full card number", "pay.errExp": "Enter the expiry as MM/YY",
     "pay.errCode": "Enter the SMS code", "pay.later": "I'll pay later", "pay.finish": "Done",
@@ -7547,13 +7570,61 @@ function cardFormHTML(inv){
 }
 function smsFormHTML(uuid){
   const u = esc(uuid);
+  const c = (S.pay && S.pay.cards && S.pay.cards[uuid]) || {};
+  /* server xabari (checkout.uz) yoki niqoblangan telefon — ekranda DOIMIY turadi,
+     toast kabi 3 soniyada uchib ketmaydi */
+  const where = c.phone
+    ? t("pay.codeTo", { phone: c.phone })
+    : (c.msg || t("pay.smsSent"));
+  const left = c.until ? Math.max(0, Math.ceil((c.until - Date.now()) / 1000)) : 0;
   return '<div class="paycard" id="pccard-' + u + '">' +
-    '<p class="paysms">' + esc(t("pay.smsSent")) + '</p>' +
-    '<div class="fld"><label>' + esc(t("pay.smsCode")) + '</label><div class="inp">' +
-      '<input id="pc-otp-' + u + '" inputmode="numeric" maxlength="8" placeholder="000000" autocomplete="one-time-code"></div></div>' +
-    '<button class="paybtn" style="width:100%" data-act="pay-card-confirm" data-uuid="' + u + '">' + esc(t("pay.confirm")) + '</button>' +
-    '<button class="paybtn ghost" style="width:100%;margin-top:8px" data-act="pay-card-resend" data-uuid="' + u + '">' + esc(t("pay.resend")) + '</button>' +
+    '<p class="paysms" id="pcmsg-' + u + '">' + esc(where) + '</p>' +
+    '<div class="fld"><label>' + esc(t("pay.smsCode")) + '</label><div class="inp" id="pcin-' + u + '">' +
+      '<input id="pc-otp-' + u + '" inputmode="numeric" maxlength="8" placeholder="000000" autocomplete="one-time-code" data-otp="' + u + '" oninput="payOtpInput(this)"></div>' +
+      '<div class="fld-err" id="pcerr-' + u + '">' + esc(t("pay.needCode")) + '</div></div>' +
+    '<button class="paybtn" style="width:100%" disabled data-act="pay-card-confirm" data-uuid="' + u + '">' + esc(t("pay.confirm")) + '</button>' +
+    '<button class="paybtn ghost" style="width:100%;margin-top:8px" disabled data-act="pay-card-resend" data-uuid="' + u + '" data-until="' + (c.until || 0) + '">' +
+      esc(left > 0 ? t("pay.resend_in", { t: payClock(left) }) : t("pay.resend")) + '</button>' +
+    '<div class="hint" style="font-size:10px;color:var(--text3);margin-top:9px;line-height:1.5">' + esc(t("pay.cardHint")) + '</div>' +
     '</div>';
+}
+
+/* Sanoq teskari: tugmada `data-until` (timestamp) turadi, shuning uchun oyna yopilib
+   qayta ochilsa ham vaqt to'g'ri qoladi. */
+function payClock(sec){
+  const s2 = Math.max(0, Math.ceil(sec));
+  return Math.floor(s2 / 60) + ":" + String(s2 % 60).padStart(2, "0");
+}
+function payTick(){
+  if (!S.pay) return;
+  document.querySelectorAll('[data-act="pay-card-resend"][data-until]').forEach(btn => {
+    const until = Number(btn.getAttribute('data-until')) || 0;
+    const left = until ? Math.max(0, Math.ceil((until - Date.now()) / 1000)) : 0;
+    btn.disabled = left > 0;
+    btn.textContent = left > 0 ? t("pay.resend_in", { t: payClock(left) }) : t("pay.resend");
+    if (left === 0 && until) btn.setAttribute('data-until', '0');
+  });
+}
+function payTickStart(){
+  if (!S.pay) return;
+  if (S.pay.tick) { clearInterval(S.pay.tick); S.pay.tick = null; }
+  S.pay.tick = setInterval(payTick, 1000);
+  payTick();
+}
+function payTickStop(){
+  if (S.pay && S.pay.tick) { clearInterval(S.pay.tick); S.pay.tick = null; }
+}
+/* kod yozilganda «Tasdiqlash» faqat kod yetarli bo'lganda faollashadi */
+function payOtpInput(inp){
+  const u = inp.getAttribute('data-otp');
+  const digits = String(inp.value || "").replace(/\D/g, "");
+  const ok = digits.length >= 4;
+  const btn = document.querySelector('[data-act="pay-card-confirm"][data-uuid="' + u + '"]');
+  if (btn && !btn.dataset.busy) btn.disabled = !ok;
+  const box = document.getElementById("pcin-" + u);
+  const err = document.getElementById("pcerr-" + u);
+  if (box) box.classList.toggle("bad", !ok && digits.length > 0);
+  if (err && ok) err.classList.remove("on");
 }
 function payInvoice(uuid){
   if (!S.pay) return null;
@@ -7578,6 +7649,7 @@ function applyPayState(inv){
     }
   }
   if (paid){
+    payTickStop();
     markOrderPaid(inv.code);
     dropPendingPayment(inv.uuid);
   }
@@ -7689,11 +7761,16 @@ async function payCardSend(uuid, resend){
     });
     S.pay.cards[uuid].token = r.payment_token;
     S.pay.cards[uuid].tokenAt = Date.now();
+    S.pay.cards[uuid].msg = r.message || "";
+    S.pay.cards[uuid].phone = r.masked_phone || "";
+    S.pay.cards[uuid].expiresIn = Number(r.expires_in || 300);
+    /* qayta yuborish faqat sanoq teskari tugagach — 30 soniya ichida ikkinchi SMS ketmaydi */
+    S.pay.cards[uuid].until = Date.now() + Math.max(15, Math.min(30, S.pay.cards[uuid].expiresIn || 30)) * 1000;
     const form = $("pccard-" + uuid);
     if (form) form.outerHTML = smsFormHTML(uuid);
+    payTickStart();
     const otp = $("pc-otp-" + uuid);
     if (otp) otp.focus();
-    toast(r.message || t("pay.smsSent"));
   }catch(err){
     toast(err.message || t("pay.startFailed"));
     if (btn) btn.disabled = false;
@@ -7704,10 +7781,17 @@ async function payCardConfirm(uuid){
   const card = S.pay.cards[uuid] || {};
   const otpEl = $("pc-otp-" + uuid);
   const code = String((otpEl && otpEl.value) || "").replace(/\D/g, "");
-  if (code.length < 4){ toast(t("pay.errCode")); if (otpEl) otpEl.focus(); return; }
+  const errEl = document.getElementById("pcerr-" + uuid);
+  const boxEl = document.getElementById("pcin-" + uuid);
+  if (code.length < 4){
+    if (errEl){ errEl.classList.add("on"); }
+    if (boxEl) boxEl.classList.add("bad");
+    if (otpEl) otpEl.focus();
+    return;
+  }
   if (!card.token){ toast(t("pay.notPaid")); return; }
   const btn = document.querySelector('[data-act="pay-card-confirm"][data-uuid="' + uuid + '"]');
-  if (btn) btn.disabled = true;
+  if (btn){ btn.disabled = true; btn.dataset.busy = "1"; }
   try{
     const r = await api("/public/checkout/confirm-card", {
       method: "POST",
@@ -7722,11 +7806,11 @@ async function payCardConfirm(uuid){
     if (r.paid) haptic("ok"); else toast(t("pay.notPaid"));
   }catch(err){
     toast(err.message || t("pay.notPaid"));
-    if (btn) btn.disabled = false;
+    if (btn){ btn.disabled = false; delete btn.dataset.busy; }
   }
 }
 function payLater(){
-  if (S.pay){ clearInterval(S.pay.timer); S.pay = null; }
+  if (S.pay){ clearInterval(S.pay.timer); payTickStop(); S.pay = null; }
   closeSheet();
   showView("home");
 }

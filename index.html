@@ -8277,6 +8277,17 @@ body[data-page="onboarding"] .toasts{top:14px!important;bottom:auto!important;le
 .ig-steps{margin:12px 0 0;padding-left:18px;font-size:12px;line-height:1.55;color:var(--ink-2)}
 .ig-steps li{margin-bottom:5px}
 
+
+/* ===== 2026-12-15: mobil teginish maydonlari (Apple HIG ~44px) =====
+   Telefonda 24-32px tugmalar barmoq bilan qiyin bosiladi; ko'rinish deyarli
+   o'zgarmaydi — faqat mobil kenglikda balandlik va padding oshadi. */
+@media (max-width:768px){
+  .lang-seg button{min-height:30px;padding:5px 9px}
+  .btn-sm{height:auto;min-height:34px}
+  .plan .plan-info,.land-plan .plan-info{min-height:28px;padding:5px 9px;align-items:center}
+  .topbar .icon-btn{min-width:38px;min-height:38px}
+  .mp-btn{min-height:46px}
+}
 </style>
 </head>
 <body>
@@ -13087,7 +13098,7 @@ Object.assign(I18N.uz, {
   "con.ig_review": "Meta App Review kutilmoqda",
   "con.plan_locked": "Bu kanal sizning tarifingizda yopiq",
 
-  "limit.title": "{{plan}} tarifining chegarasi",
+  "plan.limit_title": "{{plan}} tarifining chegarasi",
   "plan.locked_title": "Bu imkoniyat boshqa tarifda",
   "limit.cta": "Tariflarni ko'rish",
   "limit.modal_note": "Limitni oshirish uchun tarifni ko'taring — chegara darhol ochiladi.",
@@ -13220,7 +13231,7 @@ Object.assign(I18N.en, {
   "con.ig_review": "Waiting for Meta App Review",
   "con.plan_locked": "This channel is closed on your plan",
 
-  "limit.title": "{{plan}} plan limit",
+  "plan.limit_title": "{{plan}} plan limit",
   "plan.locked_title": "This feature is on another plan",
   "limit.cta": "See plans",
   "limit.modal_note": "Raise your plan to lift the limit — it opens immediately.",
@@ -13353,7 +13364,7 @@ Object.assign(I18N.ru, {
   "con.ig_review": "Ожидается проверка Meta",
   "con.plan_locked": "Этот канал закрыт на вашем тарифе",
 
-  "limit.title": "Лимит тарифа {{plan}}",
+  "plan.limit_title": "Лимит тарифа {{plan}}",
   "plan.locked_title": "Эта функция на другом тарифе",
   "limit.cta": "Посмотреть тарифы",
   "limit.modal_note": "Повысьте тариф, чтобы снять лимит — он откроется сразу.",
@@ -26752,7 +26763,7 @@ function manualPayModal(kind, ref) {
 function planLimitModal(e) {
   const d = (e && e.details) || {};
   const planName = d.plan ? t("planname." + d.plan) : "";
-  const title = e && e.code === "product_limit_reached" ? t("limit.title", { plan: planName }) : t("plan.locked_title");
+  const title = e && e.code === "product_limit_reached" ? t("plan.limit_title", { plan: planName }) : t("plan.locked_title");
   return '<div class="modal" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' +
     '<div class="modal-h"><div><h3>' + esc(title) + "</h3><p>" + esc(t("plan.info.per_month", { n: fmtNum((currentPlan() || {}).aiLimit || 0) })) + "</p></div>" +
       '<button class="modal-x" data-act="modal_close" aria-label="' + esc(t("c.close")) + '">' + icon("x", 18) + "</button></div>" +
